@@ -1,0 +1,66 @@
+{
+  "binaryMB": null,
+  "binding": "Rust crate in the lite engine addon",
+  "bindingBasis": "design (plans/01-research.md R7, plans/05-lite-engine.md); not yet validated by a spike",
+  "build": {
+    "plannedSpike": "CI build on win-x64/arm64, mac-x64/arm64, linux-x64/arm64 (glibc and musl) at each versionMap revision; record recipe, buildMinutes, binaryMB, linkMode and binding surface.",
+    "recipe": null,
+    "status": "needs-build"
+  },
+  "buildMinutes": null,
+  "component": "taffy",
+  "families": [
+    "chromium",
+    "gecko",
+    "webkit"
+  ],
+  "licence": {
+    "note": "research/components/prior-art.json",
+    "spdx": "MIT"
+  },
+  "linkMode": null,
+  "platforms": {
+    "linux-arm64": "needs-build",
+    "linux-arm64-musl": "needs-build",
+    "linux-x64": "needs-build",
+    "linux-x64-musl": "needs-build",
+    "mac-arm64": "needs-build",
+    "mac-x64": "needs-build",
+    "win-arm64": "needs-build",
+    "win-x64": "needs-build"
+  },
+  "prebuiltUpstream": null,
+  "review": "draft",
+  "role": "Flexbox/grid/block layout",
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "DEPS",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    }
+  ],
+  "versionMap": {
+    "brave-1.101": {
+      "note": "not tied to the browser version: one pinned release for every profile of this family",
+      "revision": "c74da34971bf2dceb597dedb937e7dbbf83a96dc",
+      "version": "v0.17.0"
+    },
+    "chrome-159": {
+      "note": "not tied to the browser version: one pinned release for every profile of this family",
+      "revision": "c74da34971bf2dceb597dedb937e7dbbf83a96dc",
+      "version": "v0.17.0"
+    },
+    "edge-159": {
+      "note": "not tied to the browser version: one pinned release for every profile of this family",
+      "revision": "c74da34971bf2dceb597dedb937e7dbbf83a96dc",
+      "version": "v0.17.0"
+    },
+    "firefox-162": {
+      "note": "not tied to the browser version: one pinned release for every profile of this family",
+      "revision": "c74da34971bf2dceb597dedb937e7dbbf83a96dc",
+      "version": "v0.17.0"
+    }
+  }
+}

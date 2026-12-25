@@ -1,0 +1,85 @@
+{
+  "source": [
+    "research/specs/hardware-concurrency.json",
+    "research/browsers/gecko-prefs.json",
+    "research/specs/value-rules.curated.json",
+    "research/specs/ua-client-hints.json",
+    "research/gpu-dataset/pilot/ua-ch-dev-host-2026-12-25.json"
+  ],
+  "generated": "2026-12-20",
+  "hardwareConcurrency": {
+    "spec": "https://html.spec.whatwg.org/multipage/workers.html#dom-navigator-hardwareconcurrency",
+    "min": 1,
+    "max": "logical processors available to the UA",
+    "uaMayLower": true,
+    "clamps": [
+      {
+        "browser": "safari",
+        "kind": "values",
+        "values": [4, 8],
+        "fromVersion": "15.4",
+        "basis": "BCD api.Navigator.hardwareConcurrency: \"The value of this property is clamped to 4 or 8 cores, to prevent device fingerprinting.\"",
+        "source": "research/specs/hardware-concurrency.json"
+      },
+      {
+        "browser": "firefox",
+        "kind": "max",
+        "max": 128,
+        "major": 162,
+        "basis": "dom.maxHardwareConcurrency = 128 on release-linux-x64, release-macos-arm64, release-windows-x64 (FIREFOX_162_0_1_RELEASE, modules/libpref/init/StaticPrefList.yaml:6171)",
+        "source": "research/browsers/gecko-prefs.json"
+      }
+    ]
+  },
+  "uaClientHints": {
+    "spec": {
+      "architecture": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-architecture",
+      "bitness": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-bitness"
+    },
+    "architectures": ["x86", "arm"],
+    "bitnesses": ["32", "64"],
+    "wow64": "32-bit binary on 64-bit Windows",
+    "osArch": {
+      "x64": {
+        "architecture": "x86",
+        "bitness": "64"
+      },
+      "x86": {
+        "architecture": "x86",
+        "bitness": "32"
+      },
+      "arm64": {
+        "architecture": "arm",
+        "bitness": "64"
+      },
+      "arm": {
+        "architecture": "arm",
+        "bitness": "32"
+      }
+    },
+    "observed": {
+      "date": "2026-12-25",
+      "host": "dev-win11-local",
+      "observations": [
+        {
+          "browser": "edge",
+          "product": "Edg/159.0.4402.78",
+          "os": "windows",
+          "osArch": "x64",
+          "architecture": "x86",
+          "bitness": "64",
+          "wow64": false
+        },
+        {
+          "browser": "chrome",
+          "product": "Chrome/158.0.8127.110",
+          "os": "windows",
+          "osArch": "x64",
+          "architecture": "x86",
+          "bitness": "64",
+          "wow64": false
+        }
+      ]
+    }
+  }
+}

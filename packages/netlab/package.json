@@ -1,0 +1,24 @@
+{
+  "name": "@devicelab/netlab",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Local network lab: per-run test CA, HTTPS HTTP/1.1 and HTTP/2 lab servers on loopback, data-driven TLS/HTTP scenarios (plans/11)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run"
+  }
+}

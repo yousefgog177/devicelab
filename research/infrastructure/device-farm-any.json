@@ -1,0 +1,73 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "*",
+        "basis": "real devices: every API is the device's own",
+        "value": true
+      }
+    ],
+    "firefox": [
+      {
+        "api": "*",
+        "basis": "real devices",
+        "value": true
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "real devices",
+        "value": true
+      }
+    ]
+  },
+  "category": "device-farm",
+  "doctor": "farm inventory endpoint lists the device; adb/usbmuxd reachability",
+  "id": "device-farm-any",
+  "limitations": [
+    {
+      "note": "Hosted farms are third-party accounts; devicelab research does not sign up to any (preamble rule).",
+      "status": "documented"
+    }
+  ],
+  "mechanism": "device-farm",
+  "needs": [
+    {
+      "kind": "hardware",
+      "status": "unverified",
+      "value": "physical devices per profile part, USB hubs with power control, network isolation"
+    },
+    {
+      "kind": "service",
+      "status": "unverified",
+      "value": "self-hosted STF/DeviceFarmer for Android; macOS hosts with Xcode for iOS/iPadOS Safari (WebDriver via safaridriver)"
+    }
+  ],
+  "os": "any",
+  "poc": {
+    "plan": "Stand up STF with 2 Android phones; run the harvest probe in Chrome for Android over CDP via adb forward; compare with emulated profiles.",
+    "status": "needs-device"
+  },
+  "profileFields": [
+    "os.name",
+    "devices.nfc"
+  ],
+  "review": "draft",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://docs.aws.amazon.com/devicefarm/latest/developerguide/welcome.html"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "README.md",
+      "repo": "DeviceFarmer/stf",
+      "revision": "415a8c17caea00c2bd701dc8c86cb7ff1a75c5a0"
+    }
+  ],
+  "summary": "Physical phones, tablets, laptops and desktops matching the profile set, reached through a remote-control layer. Prior art: AWS Device Farm (real phones/tablets, remote access in the browser, Appium automation; us-west-2 only), DeviceFarmer/STF (self-hosted Android remote control, experimental iOS on a Linux USB host).",
+  "test": "infra-tests/farm-smoke.spec.ts"
+}

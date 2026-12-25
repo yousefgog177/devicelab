@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/angle-strings.schema.json",
+  "title": "research/hardware/angle-strings.json: WebGL/WebGPU identity-string formats per backend and browser family, and per-GPU templates (collector angle-strings)",
+  "type": "object",
+  "required": ["collector", "revision", "generated", "angleRevision", "records"],
+  "properties": {
+    "collector": { "const": "angle-strings" },
+    "revision": { "type": "string" }, "angleRevision": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "angleRevisionSource": { "$ref": "common.schema.json#/$defs/source" },
+    "vendorNames": { "type": "object", "additionalProperties": { "type": "string" } },
+    "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "records": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object", "required": ["kind", "id", "family", "template", "rules", "sources", "review"],
+            "properties": {
+              "kind": { "const": "format" }, "id": { "type": "string" }, "family": { "enum": ["chromium", "gecko", "webkit"] },
+              "backend": { "type": "string" }, "os": { "type": "string" }, "applies": { "type": "string" }, "mOneScope": { "type": "boolean" },
+              "template": { "type": "string" }, "rules": { "type": "array", "items": { "type": "string" } },
+              "confirmedOnDevHost": { "type": "string" }, "status": { "type": "string" },
+              "sources": { "$ref": "common.schema.json#/$defs/sources" }, "review": { "$ref": "common.schema.json#/$defs/review" }
+            }
+          },
+          {
+            "type": "object", "required": ["kind", "gpu", "vendor", "device", "strings", "probe", "sources", "review"],
+            "properties": {
+              "kind": { "const": "subject-strings" }, "gpu": { "type": "string" }, "vendor": { "type": "string" }, "device": { "type": "string" }, "pciName": { "type": "string" },
+              "strings": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object", "required": ["status", "format"],
+                  "properties": {
+                    "status": { "enum": ["needs-probe", "derived-from-source"] },
+                    "format": { "type": "string" }, "template": { "type": "string" }, "value": { "type": "string" },
+                    "predicted": { "type": "string" }, "predictedFrom": { "type": "string" },
+                    "open": { "type": "array", "items": { "type": "string" } }, "fixedParts": { "type": "object" },
+                    "appliesTo": { "type": "array", "items": { "type": "string" } }
+                  }
+                }
+              },
+              "probe": { "type": "string" },
+              "sources": { "$ref": "common.schema.json#/$defs/sources" }, "review": { "$ref": "common.schema.json#/$defs/review" }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

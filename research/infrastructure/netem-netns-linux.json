@@ -1,0 +1,96 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "navigator.connection rtt/downlink/effectiveType (network-quality estimator), resource timing",
+        "basis": "NQE derives from observed traffic",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "resource timing",
+        "basis": "timing only",
+        "expected": true,
+        "value": "needs-probe"
+      },
+      {
+        "api": "navigator.connection",
+        "basis": "@mdn/browser-compat-data 8.1.14 api.NetworkInformation: firefox version_removed 32",
+        "value": false
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "network-shaping",
+  "doctor": "tc qdisc add netem succeeds in a scratch namespace",
+  "id": "netem-netns-linux",
+  "limitations": [
+    {
+      "note": "netem on egress only; ingress shaping needs an ifb device or shaping on the peer veth end.",
+      "status": "unverified"
+    }
+  ],
+  "mechanism": "netem-netns",
+  "needs": [
+    {
+      "kind": "kernel-module",
+      "status": "unverified",
+      "value": "sch_netem, sch_tbf (and ifb for ingress shaping)"
+    },
+    {
+      "kind": "package",
+      "status": "documented",
+      "value": "iproute2 (ip, tc)"
+    },
+    {
+      "kind": "privilege",
+      "status": "unverified",
+      "value": "root / CAP_NET_ADMIN (and CAP_SYS_ADMIN for namespaces)"
+    }
+  ],
+  "os": "linux",
+  "poc": {
+    "plan": "For each preset, measure page-visible RTT (fetch timing) and throughput against the network lab, and Chromium navigator.connection values after warm-up.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "network.shaping.preset",
+    "network.shaping.custom",
+    "network.shaping.schedule"
+  ],
+  "review": "cross-checked",
+  "sources": [
+    {
+      "kind": "dataset",
+      "name": "@mdn/browser-compat-data api.NetworkInformation",
+      "retrieved": "2026-12-20",
+      "url": "https://github.com/mdn/browser-compat-data/blob/v8.1.14/api/NetworkInformation.json",
+      "version": "8.1.14"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://man7.org/linux/man-pages/man8/tc-netem.8.html"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://man7.org/linux/man-pages/man8/tc-tbf.8.html"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://man7.org/linux/man-pages/man8/ip-netns.8.html"
+    }
+  ],
+  "summary": "Each session runs in its own network namespace (ip netns add / exec) connected by a veth pair; tc qdiscs on the veth apply netem (delay with jitter and distribution, loss incl. Gilbert-Elliott, duplication, corruption, reordering, rate, slot) and tbf (token bucket rate/burst/latency) per direction.",
+  "test": "infra-tests/net-netem.spec.ts"
+}

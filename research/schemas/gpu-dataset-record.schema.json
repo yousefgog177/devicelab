@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/gpu-dataset-record.schema.json",
+  "title": "GPU dataset record file: per-card GPU values with per-field provenance, confidence, layer tags and capture metadata",
+  "description": "A collector-generated file of GPU dataset records (research/gpu-dataset/records/*.json). Every field value carries provenance (measured, public or inferred), a confidence, a layer tag and its sources. Measured values also carry the capture metadata (browser and version, OS, driver, backend, date). Inferred values name the inference rule and the basis they were derived from, and can never be labelled measured. Layer tags follow research/gpu-identity-options.md Part II: A identity and capabilities, B numerical behaviour, render (reference-scene pixels), C driver decisions, D performance, E video, meta (spec-sheet facts that pages do not read directly).",
+  "type": "object",
+  "required": ["collector", "revision", "generated", "records"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "collector": { "type": "string" },
+    "revision": { "type": "string" },
+    "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "inferenceRules": { "type": "string", "description": "Path of the document defining the rule ids used in method fields" },
+    "records": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/record" } }
+  },
+  "$defs": {
+    "provenance": { "enum": ["measured", "public", "inferred"] },
+    "layer": { "enum": ["A", "B", "C", "D", "E", "render", "meta"] },
+    "confidence": {
+      "type": "object",
+      "required": ["score", "band"],
+      "additionalProperties": false,
+      "properties": {
+        "score": { "type": "number", "minimum": 0, "maximum": 1 },
+        "band": { "enum": ["high", "medium", "low"] },
+        "basis": { "type": "string", "description": "Why this score: rule default, agreement count, validation error, source rating" }
+      },
+      "allOf": [
+        { "if": { "properties": { "band": { "const": "high" } } }, "then": { "properties": { "score": { "minimum": 0.8 } } } },
+        { "if": { "properties": { "band": { "const": "medium" } } }, "then": { "properties": { "score": { "minimum": 0.5, "exclusiveMaximum": 0.8 } } } },
+        { "if": { "properties": { "band": { "const": "low" } } }, "then": { "properties": { "score": { "exclusiveMaximum": 0.5 } } } }
+      ]
+    },
+    "captureMeta": {
+      "type": "object",
+      "required": ["captureIds", "browser", "browserVersion", "os", "osVersion", "driverVersion", "backend", "date", "reference"],
+      "additionalProperties": false,
+      "properties": {
+        "captureIds": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^cap-" } },
+        "browser": { "type": "string" },
+        "browserVersion": { "type": "string" },
+        "os": { "type": "string" },
+        "osVersion": { "type": "string" },
+        "driverVersion": { "type": "string" },
+        "backend": { "type": "string", "description": "ANGLE backend for WebGL fields, WebGPU backend for WebGPU fields, e.g. d3d11, d3d12" },
+        "date": { "$ref": "common.schema.json#/$defs/date" },
+        "reference": { "type": "boolean" },
+        "agreement": { "type": "string", "description": "e.g. '5/5 captures identical' or 'median of 3, spread 4%'" }
+      }
+    },
+    "validFor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "browsers": { "type": "array", "items": { "type": "string" } },
+        "os": { "type": "array", "items": { "type": "string" } },
+        "backend": { "type": "array", "items": { "type": "string" } },
+        "driverBranch": { "type": "string" }
+      }
+    },
+    "field": {
+      "type": "object",
+      "required": ["value", "provenance", "confidence", "layer", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "value": {},
+        "unit": { "type": "string" },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "layer": { "$ref": "#/$defs/layer" },
+        "sources": { "$ref": "common.schema.json#/$defs/sources" },
+        "capture": { "$ref": "#/$defs/captureMeta" },
+        "method": { "type": "string", "pattern": "^R-[A-Z0-9-]+$", "description": "Inference rule id (phase0-plan.md section 3)" },
+        "basis": { "type": "array", "items": { "type": "string" }, "description": "Record ids and field paths the value was derived from" },
+        "validFor": { "$ref": "#/$defs/validFor" },
+        "status": { "enum": ["unverified", "needs-probe", "needs-device", "blocked-licence"] },
+        "notes": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "provenance": { "const": "measured" } } },
+          "then": {
+            "required": ["capture"],
+            "not": { "required": ["method"] },
+            "properties": { "sources": { "contains": { "properties": { "kind": { "const": "probe" } }, "required": ["kind"] } } }
+          }
+        },
+        {
+          "if": { "properties": { "provenance": { "const": "inferred" } } },
+          "then": {
+            "required": ["method", "basis"],
+            "not": { "required": ["capture"] },
+            "properties": { "confidence": { "properties": { "score": { "maximum": 0.9 } } } }
+          }
+        },
+        {
+          "if": { "properties": { "provenance": { "const": "public" } } },
+          "then": {
+            "not": { "required": ["capture"] },
+            "properties": { "sources": { "contains": { "properties": { "kind": { "enum": ["dataset", "vendor-doc", "source", "article", "spec"] } }, "required": ["kind"] } } }
+          }
+        }
+      ]
+    },
+    "record": {
+      "type": "object",
+      "required": ["kind", "id", "subject", "recordClass", "label", "context", "fields", "summary", "sources", "review"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "gpu-dataset-record" },
+        "id": { "type": "string", "pattern": "^gpurec-[a-z0-9-]+$" },
+        "subject": {
+          "type": "object",
+          "required": ["name", "pciVendor", "pciDevice", "family", "formFactor"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string" },
+            "pciVendor": { "type": "string", "pattern": "^0x[0-9a-f]{4}$" },
+            "pciDevice": { "type": "string", "pattern": "^0x[0-9a-f]{4}$" },
+            "pciDeviceAlternates": { "type": "array", "items": { "type": "string", "pattern": "^0x[0-9a-f]{4}$" } },
+            "die": { "type": "string" },
+            "family": {
+              "type": "object",
+              "required": ["id", "vendor", "architecture"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "devicelab architecture-family id, e.g. nvidia-blackwell (phase0-plan.md section 1)" },
+                "vendor": { "type": "string" },
+                "architecture": { "type": "string", "description": "WebGPU GPUAdapterInfo.architecture as Dawn reports it" }
+              }
+            },
+            "formFactor": { "enum": ["desktop", "laptop", "integrated", "datacenter", "soc"] }
+          }
+        },
+        "recordClass": { "enum": ["measured-pilot", "measured-reference", "inferred", "community-submitted", "community-accepted"] },
+        "label": {
+          "type": "object",
+          "required": ["reference", "text"],
+          "additionalProperties": false,
+          "properties": { "reference": { "type": "boolean" }, "text": { "type": "string" } }
+        },
+        "anchor": { "type": "string", "pattern": "^gpurec-", "description": "For inferred records: the measured record of the same architecture family the inference starts from" },
+        "context": {
+          "type": "object",
+          "required": ["browsers", "os", "backends"],
+          "additionalProperties": false,
+          "properties": {
+            "browsers": { "type": "array", "items": { "type": "string" } },
+            "os": { "type": "array", "items": { "type": "string" } },
+            "backends": { "type": "object", "additionalProperties": { "type": "string" } },
+            "driverBranch": { "type": "string" }
+          }
+        },
+        "fields": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^[A-Za-z0-9_.:@+-]+$" },
+          "additionalProperties": { "$ref": "#/$defs/field" }
+        },
+        "summary": {
+          "type": "object",
+          "required": ["measured", "public", "inferred"],
+          "additionalProperties": false,
+          "properties": {
+            "measured": { "type": "integer", "minimum": 0 },
+            "public": { "type": "integer", "minimum": 0 },
+            "inferred": { "type": "integer", "minimum": 0 },
+            "byLayer": { "type": "object" }
+          }
+        },
+        "licence": { "type": "string", "description": "SPDX id of the record data, plus attribution obligations of public sources (e.g. CC-BY-4.0 values from gpuinfo.org)" },
+        "attribution": { "type": "array", "items": { "type": "string" } },
+        "sources": { "$ref": "common.schema.json#/$defs/sources" },
+        "review": { "$ref": "common.schema.json#/$defs/review" }
+      },
+      "allOf": [
+        { "if": { "properties": { "recordClass": { "const": "inferred" } } }, "then": { "required": ["anchor"], "properties": { "label": { "properties": { "reference": { "const": false } } }, "summary": { "properties": { "measured": { "const": 0 } } } } } },
+        { "if": { "properties": { "recordClass": { "const": "measured-pilot" } } }, "then": { "properties": { "label": { "properties": { "reference": { "const": false } } } } } }
+      ]
+    }
+  }
+}

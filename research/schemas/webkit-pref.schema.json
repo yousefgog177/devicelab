@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/webkit-pref.schema.json",
+  "title": "WebKit UnifiedWebPreferences at a Safari release tag",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "const": "webkit-prefs"
+    },
+    "revision": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object"
+        }
+      ]
+    },
+    "generated": {
+      "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/date"
+    },
+    "safari": {
+      "type": "object",
+      "required": [
+        "stable",
+        "tagMatch"
+      ]
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "name",
+        "type",
+        "status",
+        "defaultValue",
+        "webkitDefault",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "category": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "humanReadableName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "defaultValue": {
+          "type": "object"
+        },
+        "webkitDefault": {},
+        "webkitDefaultIsConditional": {
+          "type": "boolean"
+        },
+        "statusImpliedDefault": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sources": {
+          "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/review"
+        }
+      }
+    }
+  }
+}

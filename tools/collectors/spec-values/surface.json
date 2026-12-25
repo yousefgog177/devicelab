@@ -1,0 +1,1402 @@
+{
+  "$comment": "Profile surface for track R1: every IDL member, CSS media feature or ECMAScript member whose page-visible value a field of the profile (plans/03-profiles-and-data.md section 1) influences. Each group becomes research/specs/<group>.md and research/specs/<group>.json. Entry forms: {api, hosts, member} for a member reached through a global object (hosts are the interfaces that expose it, mixins resolved automatically); {interface, members} for members of a non-global interface or dictionary ('*' = every attribute, operation and constant except event handlers); {mediaFeatures} for @media descriptors from @webref/css; {ecmascript} for ECMAScript built-ins (no IDL).",
+  "groups": [
+    {
+      "group": "hardware-concurrency",
+      "title": "navigator.hardwareConcurrency",
+      "profileFields": [
+        "cpu.hardwareConcurrency",
+        "cpu.ref"
+      ],
+      "entries": [
+        {
+          "api": "navigator.hardwareConcurrency",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "hardwareConcurrency"
+        }
+      ]
+    },
+    {
+      "group": "device-memory",
+      "title": "Device Memory API",
+      "profileFields": [
+        "memory.deviceMemoryGB"
+      ],
+      "entries": [
+        {
+          "api": "navigator.deviceMemory",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "deviceMemory"
+        }
+      ]
+    },
+    {
+      "group": "navigator-id",
+      "title": "NavigatorID: userAgent, appVersion, platform and the legacy constants",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent",
+        "os.name",
+        "os.version",
+        "os.arch"
+      ],
+      "entries": [
+        {
+          "api": "navigator.userAgent",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "userAgent"
+        },
+        {
+          "api": "navigator.appVersion",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "appVersion"
+        },
+        {
+          "api": "navigator.platform",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "platform"
+        },
+        {
+          "api": "navigator.appCodeName",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "appCodeName"
+        },
+        {
+          "api": "navigator.appName",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "appName"
+        },
+        {
+          "api": "navigator.product",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "product"
+        },
+        {
+          "api": "navigator.productSub",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "productSub"
+        },
+        {
+          "api": "navigator.vendor",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "vendor"
+        },
+        {
+          "api": "navigator.vendorSub",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "vendorSub"
+        },
+        {
+          "api": "navigator.oscpu",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "oscpu"
+        },
+        {
+          "api": "navigator.taintEnabled()",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "taintEnabled"
+        }
+      ]
+    },
+    {
+      "group": "ua-client-hints",
+      "title": "User-Agent Client Hints (navigator.userAgentData)",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "entries": [
+        {
+          "api": "navigator.userAgentData",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "userAgentData"
+        },
+        {
+          "interface": "NavigatorUAData",
+          "members": "*"
+        },
+        {
+          "interface": "UADataValues",
+          "members": "*",
+          "via": "NavigatorUAData.getHighEntropyValues()"
+        },
+        {
+          "interface": "UALowEntropyJSON",
+          "members": "*",
+          "via": "NavigatorUAData.toJSON()"
+        },
+        {
+          "interface": "NavigatorUABrandVersion",
+          "members": "*",
+          "via": "NavigatorUAData.brands"
+        }
+      ]
+    },
+    {
+      "group": "navigator-language",
+      "title": "navigator.language and navigator.languages",
+      "profileFields": [
+        "locale",
+        "browser.settings.languages"
+      ],
+      "entries": [
+        {
+          "api": "navigator.language",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "language"
+        },
+        {
+          "api": "navigator.languages",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "languages"
+        }
+      ]
+    },
+    {
+      "group": "navigator-settings",
+      "title": "Navigator members driven by browser settings",
+      "profileFields": [
+        "browser.settings.thirdPartyCookies",
+        "browser.settings.globalPrivacyControl",
+        "browser.settings.autoplay",
+        "network.shaping.preset"
+      ],
+      "entries": [
+        {
+          "api": "navigator.cookieEnabled",
+          "hosts": [
+            "Navigator"
+          ],
+          "member": "cookieEnabled"
+        },
+        {
+          "api": "navigator.onLine",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "onLine"
+        },
+        {
+          "api": "navigator.pdfViewerEnabled",
+          "hosts": [
+            "Navigator"
+          ],
+          "member": "pdfViewerEnabled"
+        },
+        {
+          "api": "navigator.plugins",
+          "hosts": [
+            "Navigator"
+          ],
+          "member": "plugins"
+        },
+        {
+          "api": "navigator.mimeTypes",
+          "hosts": [
+            "Navigator"
+          ],
+          "member": "mimeTypes"
+        },
+        {
+          "api": "navigator.javaEnabled()",
+          "hosts": [
+            "Navigator"
+          ],
+          "member": "javaEnabled"
+        },
+        {
+          "api": "navigator.globalPrivacyControl",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "globalPrivacyControl"
+        },
+        {
+          "api": "navigator.getAutoplayPolicy()",
+          "hosts": [
+            "Navigator"
+          ],
+          "member": "getAutoplayPolicy"
+        },
+        {
+          "api": "document.hasStorageAccess()",
+          "hosts": [
+            "Document"
+          ],
+          "member": "hasStorageAccess"
+        }
+      ]
+    },
+    {
+      "group": "webdriver",
+      "title": "navigator.webdriver",
+      "profileFields": [
+        "automation.protocol",
+        "automation.sessionBehaviour"
+      ],
+      "entries": [
+        {
+          "api": "navigator.webdriver",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "webdriver"
+        }
+      ]
+    },
+    {
+      "group": "screen",
+      "title": "Screen and ScreenOrientation",
+      "profileFields": [
+        "display.ref",
+        "display.screens",
+        "display.orientation"
+      ],
+      "entries": [
+        {
+          "api": "screen.width",
+          "hosts": [
+            "Screen"
+          ],
+          "member": "width"
+        },
+        {
+          "api": "screen.height",
+          "hosts": [
+            "Screen"
+          ],
+          "member": "height"
+        },
+        {
+          "api": "screen.availWidth",
+          "hosts": [
+            "Screen"
+          ],
+          "member": "availWidth"
+        },
+        {
+          "api": "screen.availHeight",
+          "hosts": [
+            "Screen"
+          ],
+          "member": "availHeight"
+        },
+        {
+          "api": "screen.colorDepth",
+          "hosts": [
+            "Screen"
+          ],
+          "member": "colorDepth"
+        },
+        {
+          "api": "screen.pixelDepth",
+          "hosts": [
+            "Screen"
+          ],
+          "member": "pixelDepth"
+        },
+        {
+          "api": "screen.orientation",
+          "hosts": [
+            "Screen"
+          ],
+          "member": "orientation"
+        },
+        {
+          "api": "screen.isExtended",
+          "hosts": [
+            "Screen"
+          ],
+          "member": "isExtended"
+        },
+        {
+          "interface": "ScreenOrientation",
+          "members": [
+            "type",
+            "angle"
+          ],
+          "via": "screen.orientation"
+        }
+      ]
+    },
+    {
+      "group": "window-geometry",
+      "title": "Window geometry and the visual viewport (CSSOM View)",
+      "profileFields": [
+        "display.ref",
+        "display.viewport",
+        "browser.settings.zoom"
+      ],
+      "entries": [
+        {
+          "api": "window.devicePixelRatio",
+          "hosts": [
+            "Window"
+          ],
+          "member": "devicePixelRatio"
+        },
+        {
+          "api": "window.innerWidth",
+          "hosts": [
+            "Window"
+          ],
+          "member": "innerWidth"
+        },
+        {
+          "api": "window.innerHeight",
+          "hosts": [
+            "Window"
+          ],
+          "member": "innerHeight"
+        },
+        {
+          "api": "window.outerWidth",
+          "hosts": [
+            "Window"
+          ],
+          "member": "outerWidth"
+        },
+        {
+          "api": "window.outerHeight",
+          "hosts": [
+            "Window"
+          ],
+          "member": "outerHeight"
+        },
+        {
+          "api": "window.screenX",
+          "hosts": [
+            "Window"
+          ],
+          "member": "screenX"
+        },
+        {
+          "api": "window.screenY",
+          "hosts": [
+            "Window"
+          ],
+          "member": "screenY"
+        },
+        {
+          "api": "window.screenLeft",
+          "hosts": [
+            "Window"
+          ],
+          "member": "screenLeft"
+        },
+        {
+          "api": "window.screenTop",
+          "hosts": [
+            "Window"
+          ],
+          "member": "screenTop"
+        },
+        {
+          "api": "window.visualViewport",
+          "hosts": [
+            "Window"
+          ],
+          "member": "visualViewport"
+        },
+        {
+          "interface": "VisualViewport",
+          "members": "*",
+          "via": "window.visualViewport"
+        }
+      ]
+    },
+    {
+      "group": "window-management",
+      "title": "Window Management (multi-screen)",
+      "profileFields": [
+        "display.screens"
+      ],
+      "entries": [
+        {
+          "api": "window.getScreenDetails()",
+          "hosts": [
+            "Window"
+          ],
+          "member": "getScreenDetails"
+        },
+        {
+          "interface": "ScreenDetails",
+          "members": "*",
+          "via": "window.getScreenDetails()"
+        },
+        {
+          "interface": "ScreenDetailed",
+          "members": "*",
+          "via": "ScreenDetails.screens"
+        }
+      ]
+    },
+    {
+      "group": "media-queries",
+      "title": "Media queries: matchMedia() and the media features a profile sets",
+      "profileFields": [
+        "display.ref",
+        "display.viewport",
+        "input.pointer",
+        "input.hover",
+        "input.touch",
+        "theme.colorScheme",
+        "theme.contrast",
+        "theme.forcedColors",
+        "theme.reducedMotion",
+        "theme.reducedTransparency",
+        "theme.invertedColors",
+        "performance.refreshRate"
+      ],
+      "entries": [
+        {
+          "api": "window.matchMedia()",
+          "hosts": [
+            "Window"
+          ],
+          "member": "matchMedia"
+        },
+        {
+          "mediaFeatures": [
+            "width",
+            "height",
+            "aspect-ratio",
+            "orientation",
+            "device-width",
+            "device-height",
+            "device-aspect-ratio",
+            "resolution",
+            "-webkit-device-pixel-ratio",
+            "color",
+            "color-index",
+            "monochrome",
+            "color-gamut",
+            "dynamic-range",
+            "video-dynamic-range",
+            "video-color-gamut",
+            "pointer",
+            "any-pointer",
+            "hover",
+            "any-hover",
+            "prefers-color-scheme",
+            "prefers-contrast",
+            "prefers-reduced-motion",
+            "prefers-reduced-transparency",
+            "prefers-reduced-data",
+            "forced-colors",
+            "inverted-colors",
+            "update",
+            "scan",
+            "grid",
+            "overflow-block",
+            "overflow-inline",
+            "display-mode",
+            "scripting",
+            "display-state",
+            "horizontal-viewport-segments",
+            "vertical-viewport-segments"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "intl-locale-timezone",
+      "title": "Locale and time zone as seen from ECMAScript (Intl and Date)",
+      "profileFields": [
+        "locale",
+        "timezone",
+        "locale.regional"
+      ],
+      "entries": [
+        {
+          "ecmascript": "Intl.DateTimeFormat.prototype.resolvedOptions()",
+          "spec": "ecma-402",
+          "anchor": "sec-intl.datetimeformat.prototype.resolvedoptions"
+        },
+        {
+          "ecmascript": "Intl.DateTimeFormat()",
+          "spec": "ecma-402",
+          "anchor": "sec-intl-datetimeformat-constructor"
+        },
+        {
+          "ecmascript": "Date.prototype.getTimezoneOffset()",
+          "spec": "ecma-262",
+          "anchor": "sec-date.prototype.gettimezoneoffset"
+        },
+        {
+          "ecmascript": "Date.prototype.toString()",
+          "spec": "ecma-262",
+          "anchor": "sec-date.prototype.tostring"
+        },
+        {
+          "ecmascript": "Intl.Locale.prototype.getWeekInfo()",
+          "spec": "intl-locale-info",
+          "anchor": "sec-Intl.Locale.prototype.getWeekInfo"
+        },
+        {
+          "ecmascript": "Intl.Locale.prototype.getHourCycles()",
+          "spec": "intl-locale-info",
+          "anchor": "sec-Intl.Locale.prototype.getHourCycles"
+        },
+        {
+          "ecmascript": "Intl.supportedValuesOf()",
+          "spec": "ecma-402",
+          "anchor": "sec-intl.supportedvaluesof"
+        }
+      ]
+    },
+    {
+      "group": "webgl",
+      "title": "WebGL 1 and 2 values that identify the GPU and driver",
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "gpu.powerPreference"
+      ],
+      "entries": [
+        {
+          "interface": "WebGLRenderingContext",
+          "members": [
+            "getParameter",
+            "getSupportedExtensions",
+            "getExtension",
+            "getShaderPrecisionFormat",
+            "getContextAttributes",
+            "drawingBufferWidth",
+            "drawingBufferHeight",
+            "drawingBufferColorSpace",
+            "isContextLost"
+          ]
+        },
+        {
+          "interface": "WebGL2RenderingContext",
+          "members": [
+            "getInternalformatParameter",
+            "getIndexedParameter"
+          ]
+        },
+        {
+          "interface": "WebGLShaderPrecisionFormat",
+          "members": "*",
+          "via": "WebGLRenderingContext.getShaderPrecisionFormat()"
+        },
+        {
+          "interface": "WEBGL_debug_renderer_info",
+          "members": "*",
+          "via": "WebGLRenderingContext.getExtension()"
+        }
+      ]
+    },
+    {
+      "group": "webgpu",
+      "title": "WebGPU adapter identity, features and limits",
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "gpu.powerPreference"
+      ],
+      "entries": [
+        {
+          "api": "navigator.gpu",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "gpu"
+        },
+        {
+          "interface": "GPU",
+          "members": "*"
+        },
+        {
+          "interface": "GPUAdapter",
+          "members": "*"
+        },
+        {
+          "interface": "GPUAdapterInfo",
+          "members": "*",
+          "via": "GPUAdapter.info"
+        },
+        {
+          "interface": "GPUSupportedLimits",
+          "members": "*",
+          "via": "GPUAdapter.limits"
+        }
+      ]
+    },
+    {
+      "group": "canvas",
+      "title": "Canvas 2D readback and text metrics (rasterisation-dependent values)",
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "fonts.ref",
+        "os.name"
+      ],
+      "entries": [
+        {
+          "api": "HTMLCanvasElement.toDataURL()",
+          "hosts": [
+            "HTMLCanvasElement"
+          ],
+          "member": "toDataURL"
+        },
+        {
+          "api": "HTMLCanvasElement.toBlob()",
+          "hosts": [
+            "HTMLCanvasElement"
+          ],
+          "member": "toBlob"
+        },
+        {
+          "api": "CanvasRenderingContext2D.getImageData()",
+          "hosts": [
+            "CanvasRenderingContext2D"
+          ],
+          "member": "getImageData"
+        },
+        {
+          "api": "CanvasRenderingContext2D.measureText()",
+          "hosts": [
+            "CanvasRenderingContext2D"
+          ],
+          "member": "measureText"
+        },
+        {
+          "interface": "TextMetrics",
+          "members": "*",
+          "via": "CanvasRenderingContext2D.measureText()"
+        }
+      ]
+    },
+    {
+      "group": "fonts",
+      "title": "Font availability: FontFaceSet.check() and Local Font Access",
+      "profileFields": [
+        "fonts.ref",
+        "fonts.addOns",
+        "fonts.extra"
+      ],
+      "entries": [
+        {
+          "interface": "FontFaceSet",
+          "members": [
+            "check",
+            "load",
+            "status"
+          ]
+        },
+        {
+          "api": "window.queryLocalFonts()",
+          "hosts": [
+            "Window"
+          ],
+          "member": "queryLocalFonts"
+        },
+        {
+          "interface": "FontData",
+          "members": "*",
+          "via": "window.queryLocalFonts()"
+        }
+      ]
+    },
+    {
+      "group": "permissions",
+      "title": "Permissions API and permission-state getters",
+      "profileFields": [
+        "permissions"
+      ],
+      "entries": [
+        {
+          "api": "navigator.permissions",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "permissions"
+        },
+        {
+          "interface": "Permissions",
+          "members": [
+            "query"
+          ]
+        },
+        {
+          "interface": "PermissionStatus",
+          "members": [
+            "state",
+            "name"
+          ]
+        },
+        {
+          "interface": "Notification",
+          "members": [
+            "permission",
+            "requestPermission",
+            "maxActions"
+          ]
+        },
+        {
+          "api": "navigator.wakeLock",
+          "hosts": [
+            "Navigator"
+          ],
+          "member": "wakeLock"
+        },
+        {
+          "interface": "WakeLock",
+          "members": "*"
+        },
+        {
+          "api": "navigator.requestMIDIAccess()",
+          "hosts": [
+            "Navigator"
+          ],
+          "member": "requestMIDIAccess"
+        },
+        {
+          "interface": "IdleDetector",
+          "members": "*"
+        }
+      ]
+    },
+    {
+      "group": "battery",
+      "title": "Battery Status API",
+      "profileFields": [
+        "devices.battery"
+      ],
+      "entries": [
+        {
+          "api": "navigator.getBattery()",
+          "hosts": [
+            "Navigator"
+          ],
+          "member": "getBattery"
+        },
+        {
+          "interface": "BatteryManager",
+          "members": "*",
+          "via": "navigator.getBattery()"
+        }
+      ]
+    },
+    {
+      "group": "network-information",
+      "title": "Network Information API",
+      "profileFields": [
+        "network.shaping.preset",
+        "network.shaping.custom"
+      ],
+      "entries": [
+        {
+          "api": "navigator.connection",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "connection"
+        },
+        {
+          "interface": "NetworkInformation",
+          "members": "*",
+          "via": "navigator.connection"
+        }
+      ]
+    },
+    {
+      "group": "media-devices",
+      "title": "Media Capture device enumeration",
+      "profileFields": [
+        "devices.cameras",
+        "devices.microphones",
+        "devices.speakers",
+        "permissions"
+      ],
+      "entries": [
+        {
+          "api": "navigator.mediaDevices",
+          "hosts": [
+            "Navigator"
+          ],
+          "member": "mediaDevices"
+        },
+        {
+          "interface": "MediaDevices",
+          "members": [
+            "enumerateDevices",
+            "getSupportedConstraints",
+            "getUserMedia",
+            "selectAudioOutput"
+          ]
+        },
+        {
+          "interface": "MediaDeviceInfo",
+          "members": "*",
+          "via": "MediaDevices.enumerateDevices()"
+        },
+        {
+          "interface": "InputDeviceInfo",
+          "members": "*",
+          "via": "MediaDevices.enumerateDevices()"
+        }
+      ]
+    },
+    {
+      "group": "audio-output",
+      "title": "Web Audio values that depend on the output device",
+      "profileFields": [
+        "devices.speakers",
+        "os.name"
+      ],
+      "entries": [
+        {
+          "interface": "BaseAudioContext",
+          "members": [
+            "sampleRate",
+            "renderQuantumSize"
+          ]
+        },
+        {
+          "interface": "AudioContext",
+          "members": [
+            "baseLatency",
+            "outputLatency",
+            "sinkId",
+            "getOutputTimestamp"
+          ]
+        },
+        {
+          "interface": "AudioDestinationNode",
+          "members": "*"
+        }
+      ]
+    },
+    {
+      "group": "speech-synthesis",
+      "title": "Speech synthesis voices",
+      "profileFields": [
+        "os.name",
+        "os.version",
+        "locale"
+      ],
+      "entries": [
+        {
+          "api": "window.speechSynthesis",
+          "hosts": [
+            "Window"
+          ],
+          "member": "speechSynthesis"
+        },
+        {
+          "interface": "SpeechSynthesis",
+          "members": [
+            "getVoices"
+          ]
+        },
+        {
+          "interface": "SpeechSynthesisVoice",
+          "members": "*",
+          "via": "SpeechSynthesis.getVoices()"
+        }
+      ]
+    },
+    {
+      "group": "storage",
+      "title": "Storage quota estimate and persistence",
+      "profileFields": [
+        "memory.diskGB",
+        "permissions"
+      ],
+      "entries": [
+        {
+          "api": "navigator.storage",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "storage"
+        },
+        {
+          "interface": "StorageManager",
+          "members": [
+            "estimate",
+            "persisted",
+            "persist"
+          ]
+        },
+        {
+          "interface": "StorageEstimate",
+          "members": "*",
+          "via": "StorageManager.estimate()"
+        }
+      ]
+    },
+    {
+      "group": "touch-pointer",
+      "title": "Touch and pointer capability (maxTouchPoints, touch event exposure)",
+      "profileFields": [
+        "input.touch",
+        "input.pointer",
+        "input.pen"
+      ],
+      "entries": [
+        {
+          "api": "navigator.maxTouchPoints",
+          "hosts": [
+            "Navigator"
+          ],
+          "member": "maxTouchPoints"
+        },
+        {
+          "api": "window.ontouchstart",
+          "hosts": [
+            "Window",
+            "Document",
+            "HTMLElement"
+          ],
+          "member": "ontouchstart"
+        },
+        {
+          "interface": "TouchEvent",
+          "members": []
+        }
+      ]
+    },
+    {
+      "group": "keyboard-map",
+      "title": "Keyboard Map",
+      "profileFields": [
+        "input.keyboardLayout"
+      ],
+      "entries": [
+        {
+          "api": "navigator.keyboard",
+          "hosts": [
+            "Navigator"
+          ],
+          "member": "keyboard"
+        },
+        {
+          "interface": "Keyboard",
+          "members": [
+            "getLayoutMap"
+          ]
+        },
+        {
+          "interface": "KeyboardLayoutMap",
+          "members": []
+        }
+      ]
+    },
+    {
+      "group": "geolocation",
+      "title": "Geolocation",
+      "profileFields": [
+        "devices.geolocation",
+        "permissions"
+      ],
+      "entries": [
+        {
+          "api": "navigator.geolocation",
+          "hosts": [
+            "Navigator"
+          ],
+          "member": "geolocation"
+        },
+        {
+          "interface": "Geolocation",
+          "members": "*"
+        },
+        {
+          "interface": "GeolocationCoordinates",
+          "members": "*",
+          "via": "Geolocation.getCurrentPosition()"
+        }
+      ]
+    },
+    {
+      "group": "gamepad",
+      "title": "Gamepad",
+      "profileFields": [
+        "devices.gamepads"
+      ],
+      "entries": [
+        {
+          "api": "navigator.getGamepads()",
+          "hosts": [
+            "Navigator"
+          ],
+          "member": "getGamepads"
+        },
+        {
+          "interface": "Gamepad",
+          "members": "*",
+          "via": "navigator.getGamepads()"
+        }
+      ]
+    },
+    {
+      "group": "device-access",
+      "title": "WebUSB, WebHID, Web Serial and Web Bluetooth device lists",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "entries": [
+        {
+          "api": "navigator.usb",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "usb"
+        },
+        {
+          "interface": "USB",
+          "members": [
+            "getDevices"
+          ]
+        },
+        {
+          "interface": "USBDevice",
+          "members": [
+            "usbVersionMajor",
+            "usbVersionMinor",
+            "usbVersionSubminor",
+            "deviceClass",
+            "deviceSubclass",
+            "deviceProtocol",
+            "vendorId",
+            "productId",
+            "deviceVersionMajor",
+            "deviceVersionMinor",
+            "deviceVersionSubminor",
+            "manufacturerName",
+            "productName",
+            "serialNumber"
+          ],
+          "via": "USB.getDevices()"
+        },
+        {
+          "api": "navigator.hid",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "hid"
+        },
+        {
+          "interface": "HID",
+          "members": [
+            "getDevices"
+          ]
+        },
+        {
+          "interface": "HIDDevice",
+          "members": [
+            "vendorId",
+            "productId",
+            "productName",
+            "collections"
+          ],
+          "via": "HID.getDevices()"
+        },
+        {
+          "api": "navigator.serial",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "serial"
+        },
+        {
+          "interface": "Serial",
+          "members": [
+            "getPorts"
+          ]
+        },
+        {
+          "interface": "SerialPort",
+          "members": [
+            "getInfo",
+            "connected"
+          ],
+          "via": "Serial.getPorts()"
+        },
+        {
+          "interface": "SerialPortInfo",
+          "members": "*",
+          "via": "SerialPort.getInfo()"
+        },
+        {
+          "api": "navigator.bluetooth",
+          "hosts": [
+            "Navigator"
+          ],
+          "member": "bluetooth"
+        },
+        {
+          "interface": "Bluetooth",
+          "members": [
+            "getAvailability",
+            "getDevices"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "webauthn",
+      "title": "WebAuthn platform-authenticator capability queries",
+      "profileFields": [
+        "devices.authenticators"
+      ],
+      "entries": [
+        {
+          "interface": "PublicKeyCredential",
+          "members": [
+            "isUserVerifyingPlatformAuthenticatorAvailable",
+            "isConditionalMediationAvailable",
+            "getClientCapabilities"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "sensors",
+      "title": "Generic Sensor family",
+      "profileFields": [
+        "devices.sensors"
+      ],
+      "entries": [
+        {
+          "interface": "Sensor",
+          "members": [
+            "activated",
+            "hasReading",
+            "timestamp"
+          ]
+        },
+        {
+          "interface": "Accelerometer",
+          "members": "*"
+        },
+        {
+          "interface": "Gyroscope",
+          "members": "*"
+        },
+        {
+          "interface": "Magnetometer",
+          "members": "*"
+        },
+        {
+          "interface": "AmbientLightSensor",
+          "members": "*"
+        },
+        {
+          "interface": "OrientationSensor",
+          "members": [
+            "quaternion"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "webxr",
+      "title": "WebXR session support",
+      "profileFields": [
+        "devices.xr"
+      ],
+      "entries": [
+        {
+          "api": "navigator.xr",
+          "hosts": [
+            "Navigator"
+          ],
+          "member": "xr"
+        },
+        {
+          "interface": "XRSystem",
+          "members": [
+            "isSessionSupported"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "web-nfc",
+      "title": "Web NFC (NDEFReader)",
+      "profileFields": [
+        "devices.nfc",
+        "permissions"
+      ],
+      "entries": [
+        {
+          "interface": "NDEFReader",
+          "members": "*"
+        }
+      ]
+    },
+    {
+      "group": "media-capabilities",
+      "title": "Codec and decode/encode capability queries",
+      "profileFields": [
+        "gpu.ref",
+        "os.name",
+        "browser.name",
+        "browser.version"
+      ],
+      "entries": [
+        {
+          "api": "navigator.mediaCapabilities",
+          "hosts": [
+            "Navigator",
+            "WorkerNavigator"
+          ],
+          "member": "mediaCapabilities"
+        },
+        {
+          "interface": "MediaCapabilities",
+          "members": "*"
+        },
+        {
+          "interface": "MediaCapabilitiesInfo",
+          "members": "*",
+          "via": "MediaCapabilities.decodingInfo()"
+        },
+        {
+          "api": "HTMLMediaElement.canPlayType()",
+          "hosts": [
+            "HTMLMediaElement"
+          ],
+          "member": "canPlayType"
+        },
+        {
+          "interface": "MediaSource",
+          "members": [
+            "isTypeSupported"
+          ]
+        },
+        {
+          "interface": "MediaRecorder",
+          "members": [
+            "isTypeSupported"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "hr-time",
+      "title": "Clocks and frame timing (High Resolution Time, requestAnimationFrame)",
+      "profileFields": [
+        "performance.clock",
+        "performance.refreshRate"
+      ],
+      "entries": [
+        {
+          "api": "performance.now()",
+          "hosts": [
+            "Performance"
+          ],
+          "member": "now"
+        },
+        {
+          "api": "performance.timeOrigin",
+          "hosts": [
+            "Performance"
+          ],
+          "member": "timeOrigin"
+        },
+        {
+          "api": "window.requestAnimationFrame()",
+          "hosts": [
+            "Window"
+          ],
+          "member": "requestAnimationFrame"
+        }
+      ]
+    },
+    {
+      "group": "compute-pressure",
+      "title": "Compute Pressure",
+      "profileFields": [
+        "cpu.ref",
+        "performance.cpuThrottle"
+      ],
+      "entries": [
+        {
+          "interface": "PressureObserver",
+          "members": [
+            "knownSources"
+          ]
+        },
+        {
+          "interface": "PressureRecord",
+          "members": [
+            "source",
+            "state"
+          ]
+        }
+      ]
+    }
+  ]
+}

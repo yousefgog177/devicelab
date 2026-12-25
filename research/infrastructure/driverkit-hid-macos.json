@@ -1,0 +1,138 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "WebHID",
+        "basis": "Chromium macOS HID service uses IOHIDManager (hid_service_mac.cc, not source-read in this pass)",
+        "expected": true,
+        "value": "needs-probe"
+      },
+      {
+        "api": "Gamepad",
+        "basis": "GameController and IOHID fetchers in device/gamepad",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "WebHID",
+        "basis": "@mdn/browser-compat-data 8.1.14 api.HID: firefox version_added false",
+        "value": false
+      },
+      {
+        "api": "Gamepad",
+        "basis": "not source-read in this pass",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "WebHID",
+        "basis": "@mdn/browser-compat-data 8.1.14 api.HID: safari version_added false",
+        "value": false
+      },
+      {
+        "api": "Gamepad",
+        "basis": "Safari supports the Gamepad API (BCD api.Gamepad safari 10.1); whether a virtual HID gamepad is exposed through GameController.framework needs a probe",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ]
+  },
+  "category": "virtual-device",
+  "doctor": "systemextensionsctl list shows the devicelab HID dext as [activated enabled]",
+  "id": "driverkit-hid-macos",
+  "limitations": [
+    {
+      "note": "DriverKit entitlements are granted by Apple per team on request; without them the PoC cannot run.",
+      "status": "documented"
+    },
+    {
+      "note": "macOS is outside the M1 profile set (research/pins.json assumedM1ProfileSet); this is an M2+ mechanism.",
+      "status": "documented"
+    }
+  ],
+  "mechanism": "driverkit-hid",
+  "needs": [
+    {
+      "kind": "entitlement",
+      "status": "documented",
+      "value": "com.apple.developer.driverkit (DriverKit development entitlement, requested from Apple)"
+    },
+    {
+      "kind": "entitlement",
+      "status": "documented",
+      "value": "com.apple.developer.hid.virtual.device (driver creates a virtual HID device)"
+    },
+    {
+      "kind": "entitlement",
+      "status": "unverified",
+      "value": "host app: System Extension capability (com.apple.developer.system-extension.install)"
+    },
+    {
+      "kind": "user-approval",
+      "status": "documented",
+      "value": "activation request from an app in /Applications; an admin approves the extension in System Settings > Privacy & Security (or an MDM system-extension policy on managed grid Macs)"
+    },
+    {
+      "kind": "signing",
+      "status": "unverified",
+      "value": "Developer ID signing and notarization of the app and dext (development builds need SIP/developer-mode relaxations on test hosts)"
+    }
+  ],
+  "os": "macos",
+  "poc": {
+    "plan": "Needs a macOS 14+ host with an Apple Developer team that has the DriverKit and HID virtual device entitlements granted; build a dext from the HIDDriverKit template, activate it, and check Chrome, Firefox and Safari as in the Linux test.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "devices.hid",
+    "devices.gamepads"
+  ],
+  "review": "draft",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://developer.apple.com/documentation/hiddriverkit"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://developer.apple.com/documentation/hiddriverkit/iouserhiddevice"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://developer.apple.com/documentation/driverkit"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://developer.apple.com/documentation/systemextensions"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://developer.apple.com/documentation/coremediaio/creating-a-camera-extension-with-core-media-i-o"
+    },
+    {
+      "kind": "dataset",
+      "name": "@mdn/browser-compat-data api.HID",
+      "retrieved": "2026-12-20",
+      "url": "https://github.com/mdn/browser-compat-data/blob/v8.1.14/api/HID.json",
+      "version": "8.1.14"
+    },
+    {
+      "kind": "dataset",
+      "name": "@mdn/browser-compat-data api.Gamepad",
+      "retrieved": "2026-12-20",
+      "url": "https://github.com/mdn/browser-compat-data/blob/v8.1.14/api/Gamepad.json",
+      "version": "8.1.14"
+    }
+  ],
+  "summary": "A DriverKit driver extension (dext) subclassing IOUserHIDDevice publishes a virtual HID device with the real report descriptor and IDs; the dext ships inside an app and is activated through the SystemExtensions framework.",
+  "test": "infra-tests/webhid-driverkit.spec.ts"
+}

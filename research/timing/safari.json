@@ -1,0 +1,450 @@
+{
+  "browser": "safari",
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "behaviour": "automation-defaults",
+      "condition": "Safari driven by safaridriver (WebDriver Classic/BiDi)",
+      "expected": {},
+      "id": "safari.automation-defaults.safaridriver",
+      "probe": {
+        "description": "Run T1-T9 in Safari stable by hand and under safaridriver; diff",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T10-automation-diff"
+      },
+      "review": "draft",
+      "session": "automation-defaults",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3015-3033",
+          "path": "Source/WebCore/page/Page.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "No timer-related launch defaults were found for safaridriver; whether an automation session changes hidden-page throttling is unknown. Playwright's WebKit is a separate build and not Safari."
+    },
+    {
+      "behaviour": "background-throttling",
+      "condition": "Page visually idle and HiddenPageDOMTimerThrottlingEnabled (true on Cocoa)",
+      "constants": [
+        "webkit.dom-timer.hidden-alignment",
+        "webkit.pref.HiddenPageDOMTimerThrottlingEnabled",
+        "webkit.pref.HiddenPageDOMTimerThrottlingAutoIncreases"
+      ],
+      "expected": {
+        "alignmentMs": 1000,
+        "autoIncreases": false
+      },
+      "id": "safari.background-throttling.hidden",
+      "probe": {
+        "description": "As for Chromium, on macOS Safari; include an occluded-window variant",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T4-background"
+      },
+      "review": "draft",
+      "session": "ordinary",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3015-3033",
+          "path": "Source/WebCore/page/Page.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3063-3092",
+          "path": "Source/WebCore/page/Page.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4640-4659",
+          "path": "Source/WebCore/dom/Document.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3667-3691",
+          "path": "Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "Page::updateTimerThrottlingState enables throttling when the page is visually idle; the page alignment interval becomes 1 s (hiddenPageAlignmentInterval; the auto-increasing variant is off by default). Document::domTimerAlignmentInterval applies it to timers that reached max nesting level."
+    },
+    {
+      "behaviour": "clock-resolution",
+      "condition": "performance.now()",
+      "constants": [
+        "webkit.performance.time-precision",
+        "webkit.performance.high-time-precision"
+      ],
+      "expected": {
+        "highPrecisionUs": 20,
+        "resolutionUs": {
+          "crossOriginIsolated": null,
+          "notIsolated": 1000
+        }
+      },
+      "id": "safari.clock-resolution.performance-now",
+      "probe": {
+        "description": "As for Chromium, on macOS Safari stable, normal and COOP/COEP pages",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T8-clock"
+      },
+      "review": "draft",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "73",
+          "path": "Source/WebCore/page/Performance.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "166-186",
+          "path": "Source/WebCore/page/Performance.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "104-107",
+          "path": "Source/WTF/wtf/Seconds.h",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "coarsen time (Editor's Draft 2026-11-06: 100 us, 5 us when cross-origin isolated)",
+          "url": "https://w3c.github.io/hr-time/#dfn-coarsen-time"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "Performance::reduceTimeResolution uses timePrecision, 1 ms by default; Performance::allowHighPrecisionTime switches it to Seconds::highTimePrecision() = 20 us. Its caller (and whether cross-origin isolation enables it in Safari) was not found in the files read."
+    },
+    {
+      "behaviour": "energy-saver",
+      "condition": "macOS/iOS Low Power Mode, or aggressive thermal mitigation",
+      "constants": [
+        "webkit.frame-rate.half-speed-reasons",
+        "webkit.frame-rate.half-speed-fps"
+      ],
+      "expected": {
+        "rafFpsAt60Hz": 30
+      },
+      "id": "safari.energy-saver.low-power-mode",
+      "probe": {
+        "description": "As above",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T7-energy-saver"
+      },
+      "review": "draft",
+      "session": "ordinary",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "30-60",
+          "path": "Source/WebCore/platform/graphics/AnimationFrameRate.h",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33-80",
+          "path": "Source/WebCore/platform/graphics/AnimationFrameRate.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2805-2836",
+          "path": "Source/WebCore/page/Page.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "LowPowerMode is a half-speed throttling reason: rendering updates (and so rAF) run at 30 fps on a 60 Hz display, or at half the chosen rate on others."
+    },
+    {
+      "behaviour": "interval-clamp",
+      "condition": "setInterval",
+      "constants": [
+        "webkit.dom-timer.repeating-min",
+        "webkit.dom-timer.max-nesting-repeating",
+        "webkit.dom-timer.non-observable-min",
+        "webkit.pref.DOMTimersThrottlingEnabled"
+      ],
+      "expected": {
+        "clampMs": 4,
+        "firstClampedRepetition": 5,
+        "minIntervalMs": 1,
+        "nonObservableMinMs": 1000
+      },
+      "id": "safari.interval-clamp.setinterval",
+      "probe": {
+        "description": "As for Chromium; add a variant whose callback changes nothing visible",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T2-setinterval"
+      },
+      "review": "draft",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "56-61",
+          "path": "Source/WebCore/page/DOMTimer.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "259-300",
+          "path": "Source/WebCore/page/DOMTimer.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "418-434",
+          "path": "Source/WebCore/page/DOMTimer.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2281-2290",
+          "path": "Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "Repeating timers have a 1 ms minimum from the start and reach max nesting at level 5, where the 4 ms page minimum applies; a repeating timer that makes no user-observable change can be throttled to 1 s when DOM timer throttling is enabled (default true)."
+    },
+    {
+      "behaviour": "nested-clamp",
+      "condition": "Chained setTimeout (one-shot) with timeout < 4 ms",
+      "conflict": "Differs from HTML (nesting level > 5) and from MDN's cross-browser statement; the WebKit tag is not yet mapped to a Safari release.",
+      "constants": [
+        "webkit.dom-timer.max-nesting-one-shot",
+        "webkit.dom-timer.default-minimum",
+        "webkit.dom-timer.nested-alignment",
+        "webkit.dom-timer.one-shot-min"
+      ],
+      "expected": {
+        "alignmentMs": 4,
+        "clampMs": 4,
+        "firstClampedChainIndex": 11
+      },
+      "id": "safari.nested-clamp.settimeout",
+      "probe": {
+        "description": "As for Chromium, on macOS Safari stable",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T1-nested-settimeout"
+      },
+      "review": "draft",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "56-61",
+          "path": "Source/WebCore/page/DOMTimer.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "169-190",
+          "path": "Source/WebCore/page/DOMTimer.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "418-450",
+          "path": "Source/WebCore/page/DOMTimer.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "51-56",
+          "path": "Source/WebCore/page/DOMTimer.h",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4640-4659",
+          "path": "Source/WebCore/dom/Document.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "timer initialization steps 5, 7, 11, 12.1; run steps after a timeout 4.3",
+          "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timer-initialisation-steps"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "WebKit does not use the spec threshold for one-shot timers: maxTimerNestingLevelForOneShotTimers = 10, and only at that depth is the interval raised to Settings minimumDOMTimerInterval (default 4 ms) and aligned to at least 4 ms (with a random per-process offset). Derived: chain timers 1-10 keep their delay, timer 11 onward is at least 4 ms."
+    },
+    {
+      "behaviour": "raf-hidden",
+      "condition": "Document hidden",
+      "expected": {
+        "rafRunsWhenHidden": false
+      },
+      "id": "safari.raf-hidden",
+      "review": "draft",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "event loop processing model: rendering opportunity; update the rendering (filter non-renderable documents removes hidden documents)",
+          "url": "https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering"
+        }
+      ],
+      "status": "spec-derived",
+      "summary": "Hidden documents do not get rendering updates, so rAF callbacks do not run."
+    },
+    {
+      "behaviour": "raf-pacing",
+      "condition": "Visible page; PreferPageRenderingUpdatesNear60FPSEnabled true (default except visionOS)",
+      "constants": [
+        "webkit.pref.PreferPageRenderingUpdatesNear60FPSEnabled",
+        "webkit.frame-rate.full-speed-fps",
+        "webkit.frame-rate.aggressive-interval"
+      ],
+      "expected": {
+        "fps": {
+          "60": 60,
+          "90": 90,
+          "120": 60,
+          "144": 72
+        },
+        "outsideViewportIntervalS": 10
+      },
+      "id": "safari.raf-pacing",
+      "probe": {
+        "description": "macOS host with a ProMotion (120 Hz) panel and an external 144 Hz monitor; record rAF intervals",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T9-raf"
+      },
+      "review": "draft",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "35-80",
+          "path": "Source/WebCore/platform/graphics/AnimationFrameRate.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2760-2794",
+          "path": "Source/WebCore/page/Page.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "6521-6533",
+          "path": "Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "With the preference on, the rendering-update rate is the display rate divided by integer(nominal/60) (unsigned integer division, then floor or ceil by the fractional part): 60 Hz -> 60, 90 Hz -> 90, 120 Hz -> 60, 144 Hz -> 72 fps (derived). Frames outside the viewport are throttled to one update per 10 s."
+    },
+    {
+      "behaviour": "timer-alignment",
+      "condition": "Cross-origin frame without user interaction; or Low Power Mode / thermal mitigation",
+      "constants": [
+        "webkit.dom-timer.cross-origin-alignment",
+        "webkit.dom-timer.low-power-alignment"
+      ],
+      "expected": {
+        "crossOriginAlignmentMs": 30,
+        "lowPowerAlignmentMs": 30
+      },
+      "id": "safari.timer-alignment.cross-origin",
+      "probe": {
+        "description": "macOS: enable Low Power Mode; measure timer lateness and rAF; repeat inside a cross-origin iframe before and after a click",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T7-energy-saver"
+      },
+      "review": "draft",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "51-56",
+          "path": "Source/WebCore/page/DOMTimer.h",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4640-4659",
+          "path": "Source/WebCore/dom/Document.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3063-3072",
+          "path": "Source/WebCore/page/Page.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "Max-nested timers in non-interacted cross-origin frames align to 30 ms; in Low Power Mode or thermal mitigation the page default alignment becomes 30 ms."
+    }
+  ],
+  "sourceRevision": "WebKit/WebKit@WebKit-7625.2.8.18.3",
+  "version": "unresolved in pins.json; WebKit tag used as proxy"
+}

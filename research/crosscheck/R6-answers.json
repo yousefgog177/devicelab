@@ -1,0 +1,145 @@
+[
+  {
+    "id": "X6.1",
+    "question": "jsdom: latest release tag and commit on 2026-12-20, licence file and manifest licence",
+    "answer": { "tag": "v31.3.0", "commit": "9ee247c02ae693a29eff4ecd1f610b313d62790b", "published": "2026-12-13", "manifestLicence": "MIT", "licenceFile": "LICENSE.txt", "licenceFileSha256": "61ea682a12fd21cda9f0faf9186b15e99de01aa921cc0d529789762946423eab", "licenceFileContents": "MIT for jsdom and derived CSS data, plus appended W3C Software and Document License (CSS Color 4 conversions) and Unicode License v3 notices; GitHub's detector returns NOASSERTION because of the extra notices", "agree": true },
+    "sources": [
+      { "kind": "dataset", "name": "npm registry (jsdom/latest: version, license, gitHead)", "url": "https://registry.npmjs.org/jsdom/latest", "retrieved": "2026-12-20" },
+      { "kind": "source", "repo": "jsdom/jsdom", "path": "LICENSE.txt", "revision": "9ee247c02ae693a29eff4ecd1f610b313d62790b", "checked": "2026-12-20" },
+      { "kind": "dataset", "name": "GitHub REST /repos/jsdom/jsdom/releases/latest and /license", "url": "https://api.github.com/repos/jsdom/jsdom/license", "retrieved": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X6.2",
+    "question": "whatwg-url and webidl-conversions: latest release tag and commit, licence",
+    "answer": {
+      "whatwg-url": { "tag": "v17.3.2", "commit": "b6011c512d2c01918f39e640d7d93a3ed811b576", "licence": "MIT", "licenceFile": "LICENSE.txt" },
+      "webidl-conversions": { "tag": "v8.0.1", "commit": "1c40227f0875ab17fbf5df0ea7590e837e4365c0", "licence": "BSD-2-Clause", "licenceFile": "LICENSE.md", "note": "BSD-2-Clause, not MIT as the plan's jsdom row implies" }
+    },
+    "sources": [
+      { "kind": "dataset", "name": "npm registry (latest: version, license, gitHead)", "url": "https://registry.npmjs.org/webidl-conversions/latest", "retrieved": "2026-12-20" },
+      { "kind": "dataset", "name": "npm registry (latest: version, license, gitHead)", "url": "https://registry.npmjs.org/whatwg-url/latest", "retrieved": "2026-12-20" },
+      { "kind": "dataset", "name": "GitHub REST /license", "url": "https://api.github.com/repos/jsdom/webidl-conversions/license", "retrieved": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X6.3",
+    "question": "Taffy: latest release tag and commit, licence",
+    "answer": { "tag": "v0.17.0", "commit": "c74da34971bf2dceb597dedb937e7dbbf83a96dc", "published": "2026-12-16", "manifestLicence": "MIT", "licenceFile": "LICENSE", "fileLicence": "MIT" },
+    "sources": [
+      { "kind": "dataset", "name": "crates.io API (taffy)", "url": "https://crates.io/api/v1/crates/taffy", "retrieved": "2026-12-20" },
+      { "kind": "source", "repo": "DioxusLabs/taffy", "path": "refs/tags/v0.17.0 (git ls-remote)", "revision": "v0.17.0", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X6.4",
+    "question": "Stylo (servo/stylo): latest release tag and commit, licence",
+    "answer": { "tag": "v0.26.0", "commit": "f8f9c17694db43ca9fa87c167ff2b0e482ddc846", "published": "2026-12-14", "manifestLicence": "MPL-2.0 (style/Cargo.toml, crates.io stylo 0.26.0)", "licenceFile": null, "note": "No top-level LICENSE file at v0.26.0 (GitHub /license returns Not Found); only sub-crate files (malloc_size_of, servo_arc: LICENSE-APACHE + LICENSE-MIT) and vendored markupsafe LICENSE.txt. MPL-2.0 is declared in manifests and per-file headers only." },
+    "sources": [
+      { "kind": "dataset", "name": "crates.io API (stylo)", "url": "https://crates.io/api/v1/crates/stylo", "retrieved": "2026-12-20" },
+      { "kind": "source", "repo": "servo/stylo", "path": "style/Cargo.toml; git tree listing", "revision": "v0.26.0", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X6.5",
+    "question": "Blitz: latest release tag and commit, licence",
+    "answer": { "githubReleases": "none (releases/latest 404)", "latestTag": "v0.3.0-beta.6", "commit": "1c447cb07a60249eeed942f080e6985224ed61ac", "cratesIo": { "newest": "0.3.0-beta.8 (2026-12-17)", "maxStable": "0.2.1" }, "licence": "MIT OR Apache-2.0", "licenceFiles": ["LICENSE-APACHE", "LICENSE-MIT"], "note": "crates.io has 0.3.0-beta.7/8 with no matching git tag" },
+    "sources": [
+      { "kind": "dataset", "name": "crates.io API (blitz, blitz-dom)", "url": "https://crates.io/api/v1/crates/blitz", "retrieved": "2026-12-20" },
+      { "kind": "source", "repo": "DioxusLabs/blitz", "path": "git ls-remote --tags; repository root listing", "revision": "v0.3.0-beta.6", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X6.6",
+    "question": "Servo: latest release tag and commit, licence",
+    "answer": { "tag": "v0.9.0", "commit": "d3c09dcb1e33f1106af961a2bb2e9db953b1edf8", "published": "2026-12-11", "licence": "MPL-2.0", "licenceFile": "LICENSE" },
+    "sources": [
+      { "kind": "dataset", "name": "GitHub REST releases/latest and /license", "url": "https://api.github.com/repos/servo/servo/releases/latest", "retrieved": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X6.7",
+    "question": "web-platform-tests: pin (no semver releases) and licence; wptrunner location",
+    "answer": { "releases": "only merge_pr_* tags; latest merge_pr_66945 (2026-12-19) at 5370066e7aff6272898aa4304dd48f518bc6d53e = HEAD on 2026-12-20", "licence": "BSD-3-Clause", "licenceFile": "LICENSE.md", "wptrunner": "tools/wptrunner (present at 5370066e)" },
+    "sources": [
+      { "kind": "source", "repo": "web-platform-tests/wpt", "path": "LICENSE.md; tools/wptrunner/setup.py", "revision": "5370066e7aff6272898aa4304dd48f518bc6d53e", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X6.8",
+    "question": "testssl.sh: latest release tag and commit, licence",
+    "answer": { "tag": "v3.2.5", "commit": "4f17be931a9d60f3f987975aea8221f1a8eaf7aa", "published": "2026-11-04", "licence": "GPL-2.0-only (GitHub detector: GPL-2.0)", "licenceFile": "LICENSE" },
+    "sources": [
+      { "kind": "dataset", "name": "GitHub REST releases/latest and /license", "url": "https://api.github.com/repos/testssl/testssl.sh/license", "retrieved": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X6.9",
+    "question": "h2spec: latest release tag and commit, licence",
+    "answer": { "tag": "v2.6.0", "commit": "70ac2294010887f48b18e2d64f5cccd48421fad1", "published": "2020-08-04", "licence": "MIT", "licenceFile": "LICENSE" },
+    "sources": [
+      { "kind": "dataset", "name": "GitHub REST releases/latest and /license", "url": "https://api.github.com/repos/summerwind/h2spec/license", "retrieved": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X6.10",
+    "question": "badssl.com: pin and licence",
+    "answer": { "releases": "none", "headCommit": "bfc80f7c2bf0873e2fdc9ba79f38a5afd93570fb", "licence": "Apache-2.0", "licenceFile": "LICENSE" },
+    "sources": [
+      { "kind": "dataset", "name": "GitHub REST /license; git ls-remote HEAD", "url": "https://api.github.com/repos/chromium/badssl.com/license", "retrieved": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X6.11",
+    "question": "QUIC interop runner: pin and licence",
+    "answer": { "releases": "none", "headCommit": "1458e18e271c55dae8acc972ee54714296b60c8f", "licence": "Apache-2.0 (text of LICENSE.md; GitHub detector NOASSERTION)", "licenceFile": "LICENSE.md", "licenceFileSha256": "0bb4faad1b1ad86a3a2b7b5abc39e95dce8d3ab8e3c0603beb8473ce834e2319" },
+    "sources": [
+      { "kind": "source", "repo": "quic-interop/quic-interop-runner", "path": "LICENSE.md", "revision": "1458e18e271c55dae8acc972ee54714296b60c8f", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X6.12",
+    "question": "qlog and qvis: pin and licence",
+    "answer": {
+      "qvis": { "releases": "none", "headCommit": "3db6acf239a1ab668afe67ea5cf84e6efbd35810", "licence": "MIT", "licenceFile": "LICENSE" },
+      "qlog": { "repo": "quicwg/qlog (IETF drafts)", "releases": "draft tags only (e.g. draft-marx-qlog-main-schema-03)", "headCommit": "1980ac7318da3a947f3a4f7362574a408b7d236e", "licence": "no open-source licence: LICENSE.md only points to CONTRIBUTING.md (IETF Trust / BCP 78-79 terms)" }
+    },
+    "sources": [
+      { "kind": "source", "repo": "quicwg/qlog", "path": "LICENSE.md", "revision": "1980ac7318da3a947f3a4f7362574a408b7d236e", "checked": "2026-12-20" },
+      { "kind": "dataset", "name": "GitHub REST /license", "url": "https://api.github.com/repos/quiclog/qvis/license", "retrieved": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X6.13",
+    "question": "Chromium test server at 159.0.8154.112: does the Python test server still exist, and where is EmbeddedTestServer?",
+    "answer": { "tagCommit": "320e043c27115e490236803d38a3bac84239eff5", "pythonTestserver": "absent: net/tools/testserver/testserver.py not found; net/tools/testserver contains only run_testserver.cc; net/test/spawned_test_server/ absent", "embeddedTestServer": "present: net/test/embedded_test_server/", "licence": "BSD-3-Clause (LICENSE, Copyright 2015 The Chromium Authors)" },
+    "sources": [
+      { "kind": "source", "repo": "chromium/src (chromium.googlesource.com gitiles)", "path": "net/tools/testserver; net/test/embedded_test_server; net/test/spawned_test_server; LICENSE", "revision": "159.0.8154.112", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X6.14",
+    "question": "Android Emulator and iOS Simulator: pinned version and licence terms",
+    "answer": {
+      "androidEmulator": { "stable": "37.3.10 (channel-0)", "dev": "37.4.4 (channel-2)", "licence": "android-sdk-license (binary package; not Apache-2.0)" },
+      "iosSimulator": { "xcode": "Xcode 27.3 (27C47), released 2026-12-14", "licence": "Xcode and Apple SDKs Agreement (proprietary)" }
+    },
+    "sources": [
+      { "kind": "vendor-doc", "url": "https://dl.google.com/android/repository/repository2-3.xml", "retrieved": "2026-12-20" },
+      { "kind": "vendor-doc", "url": "https://developer.apple.com/news/releases/rss/releases.rss", "retrieved": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X6.15",
+    "question": "Published test results: latest wpt.fyi aligned master run for Chrome, Firefox, Servo, Ladybird; jsdom's WPT expectations file and WPT pin",
+    "answer": {
+      "wptfyiAligned4": { "wptRevision": "378208ebc46feee452369329e2c06599f1d27ac8", "date": "2026-12-18", "chrome": "159.0.8154.112 (stable)", "firefox": "163.0b5 (beta; product=firefox without a label picks beta)", "servo": "0.9.0-e6a7c8e27 (nightly, experimental)", "ladybird": "1.0-8fef7d87513 (nightly, experimental)" },
+      "wptfyiAlignedStableChromeFirefox": { "wptRevision": "378208ebc4", "chrome": "159.0.8154.112", "firefox": "162.0.1" },
+      "jsdom": { "expectations": "test/web-platform-tests/to-run.yaml at v31.3.0 (blob c9a28c338f8927a49629a34c9cb7270ac1e0951c, 225990 bytes)", "wptSubmodule": "f4d3f2eba09697ebcb2f338b8f2d709a3ce85217" }
+    },
+    "sources": [
+      { "kind": "dataset", "name": "wpt.fyi /api/runs?aligned&product=chrome&product=firefox&product=servo&product=ladybird&label=master", "url": "https://wpt.fyi/api/runs?aligned&product=chrome&product=firefox&product=servo&product=ladybird&label=master&max-count=1", "retrieved": "2026-12-20" },
+      { "kind": "source", "repo": "jsdom/jsdom", "path": "test/web-platform-tests/", "revision": "v31.3.0", "checked": "2026-12-20" }
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "binaryMB": null,
+  "binding": "JavaScriptCore C API in a macOS helper (system framework) or a WebKit-tree build elsewhere",
+  "bindingBasis": "design (plans/01-research.md R7, plans/05-lite-engine.md); not yet validated by a spike",
+  "build": {
+    "plannedSpike": "CI build on win-x64/arm64, mac-x64/arm64, linux-x64/arm64 (glibc and musl) at each versionMap revision; record recipe, buildMinutes, binaryMB, linkMode and binding surface.",
+    "recipe": null,
+    "status": "needs-build"
+  },
+  "buildMinutes": null,
+  "component": "javascriptcore",
+  "families": [
+    "webkit"
+  ],
+  "licence": {
+    "note": "JavaScriptCore files carry LGPL and BSD headers; not checked file by file",
+    "spdx": "LGPL-2.0-or-later AND BSD-2-Clause",
+    "status": "unverified"
+  },
+  "linkMode": null,
+  "note": "Safari is outside the M1 set; no version map is required for R7.2.",
+  "platforms": {
+    "linux-arm64": "needs-build",
+    "linux-arm64-musl": "needs-build",
+    "linux-x64": "needs-build",
+    "linux-x64-musl": "needs-build",
+    "mac-arm64": "os-component",
+    "mac-x64": "os-component",
+    "win-arm64": "needs-build",
+    "win-x64": "needs-build"
+  },
+  "prebuiltUpstream": null,
+  "review": "draft",
+  "role": "JavaScript engine",
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "DEPS",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    }
+  ],
+  "versionMap": {}
+}

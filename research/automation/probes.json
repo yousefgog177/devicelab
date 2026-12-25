@@ -1,0 +1,214 @@
+{
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "browsers": [
+        "chrome-159",
+        "edge-159",
+        "brave-1.101",
+        "firefox-162",
+        "safari-27.3",
+        "Playwright bundled chromium/chromium-headless-shell/firefox/webkit 1.66.1"
+      ],
+      "hosts": [
+        "reference Windows 11 host",
+        "reference Ubuntu 24.04 host",
+        "reference macOS host (Safari 27.3)"
+      ],
+      "id": "webdriver-active",
+      "modes": [
+        "ordinary",
+        "cdp-pipe-launch-without-enable-automation",
+        "cdp-pipe-launch-with-enable-automation",
+        "cdp-port0-launch-with-enable-automation",
+        "chromedriver-classic-or-bidi",
+        "cdp-specific-port-attach",
+        "cdp-emulation-automation-override",
+        "headless-new",
+        "chrome-headless-shell",
+        "marionette",
+        "remote-agent-bidi",
+        "remote-agent-dynamic-start-non-automation",
+        "playwright-juggler",
+        "safaridriver",
+        "playwright-webkit"
+      ],
+      "output": "research/automation/probe-runs/webdriver-active/<host>/<browser>-<mode>.json",
+      "purpose": "Fill the indicator matrix cells marked needs-probe.",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "4. Interface; 8.1 New Session step 14; Editor's Draft 26 November 2026",
+          "url": "https://w3c.github.io/webdriver/#interface"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343-347,388-403",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2376-2398",
+          "path": "dom/base/Navigator.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "46-61,74-77",
+          "path": "Source/WebCore/Modules/webdriver/NavigatorWebDriver.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "steps": [
+        "Serve a local page that reads navigator.webdriver (value and typeof, and Object.getOwnPropertyDescriptor on Navigator.prototype) in: top window, same-origin iframe, cross-origin iframe (separate site so it is an OOPIF in Chromium), dedicated worker, shared worker, service worker.",
+        "Launch the browser in each mode, load the page, record each realm's result and the visible browser UI (screenshot of window chrome).",
+        "For Firefox, also read the value before and after starting the Remote Agent in an already-open document ([Cached] behaviour)."
+      ]
+    },
+    {
+      "browsers": [
+        "chrome-159"
+      ],
+      "commands": [
+        "Runtime.enable",
+        "Debugger.enable",
+        "Page.addScriptToEvaluateOnNewDocument",
+        "Page.createIsolatedWorld",
+        "Target.setAutoAttach",
+        "Runtime.runIfWaitingForDebugger",
+        "Emulation.setAutomationOverride",
+        "Emulation.setFocusEmulationEnabled"
+      ],
+      "hosts": [
+        "reference Windows 11 host"
+      ],
+      "id": "cdp-side-effects",
+      "output": "research/automation/probe-runs/cdp-side-effects/<host>/<command>.json",
+      "purpose": "Record observable state before and after each CDP command devicelab issues.",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1204-1237",
+          "path": "src/inspector/v8-runtime-agent-impl.cc",
+          "repo": "v8/v8",
+          "revision": "ac27cdef9f6b34eb0df0842974001cc4fcca4dbc"
+        }
+      ],
+      "status": "needs-probe",
+      "steps": [
+        "Probe page logs objects with getters to console before attach and counts getter invocations after Runtime.enable.",
+        "Measure Error.stack depth/format, performance.now() gaps and frame/worker start latency with and without Target.setAutoAttach(waitForDebuggerOnStart).",
+        "Enumerate window properties, document.currentScript, and Function.prototype.toString of built-ins before and after Page.addScriptToEvaluateOnNewDocument (isolated world) and Page.createIsolatedWorld.",
+        "Repeat with Debugger.enable."
+      ]
+    },
+    {
+      "browsers": [
+        "chrome-159",
+        "edge-159",
+        "brave-1.101",
+        "firefox-162"
+      ],
+      "hosts": [
+        "reference Windows 11 host",
+        "reference Ubuntu 24.04 host"
+      ],
+      "id": "ordinary-vs-automated",
+      "output": "research/automation/probe-runs/ordinary-vs-automated/<host>/<browser>.json",
+      "purpose": "Confirm the observed page-visible effect of every ordinary-vs-automated.json item.",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/GoogleChrome/chrome-launcher/blob/main/docs/chrome-flags-for-tools.md"
+        }
+      ],
+      "status": "needs-probe",
+      "steps": [
+        "Run the timing, feature and probe suites in an ordinary install with a used profile, then under Playwright 1.66.1, Puppeteer 26.3.0 and ChromeDriver/geckodriver with their defaults.",
+        "Diff results per item; record which differences are page-visible."
+      ]
+    },
+    {
+      "browsers": [
+        "chrome-159 stable",
+        "chrome-161 beta",
+        "edge-159 (own experimentation service; capture method to be established)"
+      ],
+      "hosts": [
+        "reference hosts per country/channel"
+      ],
+      "id": "variations-capture",
+      "output": "research/automation/variations-captures/<browser>-<version>-<channel>-<country>.json",
+      "purpose": "Store the variations seed and active variations of ordinary branded installs.",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "94,124-130",
+          "path": "components/variations/variations_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "steps": [
+        "Copy chrome://version \"Variations\" and \"Command-line variations\" text.",
+        "Copy the variations seed entries from the profile's Local State file (keys named in components/variations; see variations_switches.cc variations-test-seed-path description).",
+        "Record country, channel and date."
+      ]
+    },
+    {
+      "hosts": [
+        "any"
+      ],
+      "id": "signature-interop",
+      "output": "research/automation/probe-runs/signature-interop/<verifier>.json",
+      "purpose": "R14.4: verify devicelab request signatures with independent RFC 9421 verifiers.",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "5.2",
+          "url": "https://www.ietf.org/archive/id/draft-ietf-webbotauth-httpsig-protocol-01.txt"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/cloudflare/web-bot-auth"
+        }
+      ],
+      "status": "blocked",
+      "steps": [
+        "Blocked until devicelab's signer exists; then sign requests per draft-ietf-webbotauth-httpsig-protocol-01 and verify with each library."
+      ],
+      "verifiers": [
+        "cloudflare/web-bot-auth (TypeScript)",
+        "pyauth http-message-signatures (Python)",
+        "yaronf/httpsign (Go)"
+      ]
+    }
+  ]
+}

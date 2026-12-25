@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/webgpu-tiers.schema.json",
+  "title": "research/hardware/webgpu-tiers.json: Dawn adapter limit tiers, the tiering rule, and per-GPU adapter info (collector webgpu-tiers)",
+  "type": "object",
+  "required": ["collector", "revision", "generated", "dawnRevision", "records"],
+  "properties": {
+    "collector": { "const": "webgpu-tiers" }, "revision": { "type": "string" },
+    "dawnRevision": { "type": "string", "pattern": "^[0-9a-f]{40}$" }, "dawnRevisionSource": { "$ref": "common.schema.json#/$defs/source" },
+    "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["kind", "sources", "review"],
+        "properties": {
+          "kind": { "enum": ["limit-group", "tiering-rule", "adapter-info"] },
+          "group": { "type": "string" }, "tiers": { "type": "array", "items": { "type": "string" } },
+          "limits": {
+            "type": "array",
+            "items": {
+              "type": "object", "required": ["name", "scope", "class", "values"],
+              "properties": { "name": { "type": "string" }, "scope": { "enum": ["v1", "compat"] }, "class": { "enum": ["Maximum", "Alignment"] }, "values": { "type": "object" } }
+            }
+          },
+          "rule": { "type": "string" }, "consequence": { "type": "string" },
+          "gpu": { "type": "string" }, "vendor": { "type": "string" }, "device": { "type": "string" },
+          "dawnVendor": { "type": "string" }, "dawnArchitecture": { "type": ["string", "null"] },
+          "adapterInfo": { "type": "object", "required": ["vendor", "architecture", "device", "description"] },
+          "status": { "enum": ["needs-probe", "derived-from-source"] }, "statusNote": { "type": "string" },
+          "sources": { "$ref": "common.schema.json#/$defs/sources" }, "review": { "$ref": "common.schema.json#/$defs/review" }
+        }
+      }
+    }
+  }
+}

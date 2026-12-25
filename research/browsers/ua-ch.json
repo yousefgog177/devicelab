@@ -1,0 +1,597 @@
+{
+  "braveRevision": "v1.101.67",
+  "collector": "ua-ch",
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "brave": {
+        "brand": "Brave",
+        "checks": {
+          "brandIsBrave": true,
+          "fullVersionIsMajorDotZeros": true,
+          "patchAppliesBothMacros": true
+        },
+        "fullVersionListUsesMajorDotZeros": true
+      },
+      "constants": {
+        "greasedVersions": [
+          "8",
+          "99",
+          "24"
+        ],
+        "greaseyChars": [
+          " ",
+          "(",
+          ":",
+          "-",
+          ".",
+          "/",
+          ")",
+          ";",
+          "=",
+          "?",
+          "_"
+        ],
+        "permutationTableSizes": {
+          "2": 2,
+          "3": 6,
+          "4": 24
+        }
+      },
+      "description": "Chromium brand list: [GREASE, Chromium, product brand?, additional?] permuted by a fixed table indexed by major % (n!); GREASE brand \"Not<c1>A<c2>Brand\" with c1 = chars[major % 11], c2 = chars[(major+1) % 11], version [\"8\",\"99\",\"24\"][major % 3] (\".0.0.0\" appended in the full-version list). Serialized as an RFC 8941 list: \"brand\";v=\"version\", joined by \", \".",
+      "edgeVendorDocSamples": [
+        {
+          "major": 120,
+          "match": true,
+          "ported": "\"Not_A Brand\";v=\"8\", \"Chromium\";v=\"120\", \"Microsoft Edge\";v=\"120\"",
+          "sample": "\"Not_A Brand\";v=\"8\", \"Chromium\";v=\"120\", \"Microsoft Edge\";v=\"120\""
+        }
+      ],
+      "id": "ua-ch-algorithm",
+      "kind": "algorithm",
+      "port": "tools/collectors/ua-ch/brand-list.mjs",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "153-174,214-256,504-552",
+          "path": "components/embedder_support/user_agent_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "components/embedder_support/user_agent_utils_unittest.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "38-66",
+          "path": "third_party/blink/common/user_agent/user_agent_metadata.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "chromium_src/components/embedder_support/user_agent_utils.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "patches/components-embedder_support-user_agent_utils.cc.patch",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/microsoft-edge/web-platform/user-agent-guidance"
+        }
+      ],
+      "verification": [
+        {
+          "constantFailures": [],
+          "constantsMatchSource": true,
+          "failures": [],
+          "skipped": [
+            {
+              "kind": "skipped",
+              "line": 597,
+              "reason": "GetUserAgentBrandMajorVersionList uses the build's own version",
+              "test": "GenerateBrandVersionListAdditionalBrandVersions"
+            },
+            {
+              "kind": "skipped",
+              "line": 599,
+              "reason": "GetUserAgentBrandFullVersionList uses the build's own version",
+              "test": "GenerateBrandVersionListAdditionalBrandVersions"
+            },
+            {
+              "kind": "skipped",
+              "line": 601,
+              "reason": "depends on the build version (GetUserAgentBrandMajorVersionList)",
+              "test": "GenerateBrandVersionListAdditionalBrandVersions"
+            },
+            {
+              "kind": "skipped",
+              "line": 603,
+              "reason": "depends on the build version (GetUserAgentBrandMajorVersionList)",
+              "test": "GenerateBrandVersionListAdditionalBrandVersions"
+            },
+            {
+              "kind": "skipped",
+              "line": 606,
+              "reason": "depends on the build version (GetUserAgentBrandMajorVersionList)",
+              "test": "GenerateBrandVersionListAdditionalBrandVersions"
+            },
+            {
+              "kind": "skipped",
+              "line": 609,
+              "reason": "depends on the build version (GetUserAgentBrandMajorVersionList)",
+              "test": "GenerateBrandVersionListAdditionalBrandVersions"
+            },
+            {
+              "kind": "skipped",
+              "line": 638,
+              "reason": "DCHECK death test; the port throws RangeError for negative seeds",
+              "test": "GenerateBrandVersionListInvalidSeed"
+            },
+            {
+              "kind": "skipped",
+              "line": 640,
+              "reason": "DCHECK death test; the port throws RangeError for negative seeds",
+              "test": "GenerateBrandVersionListInvalidSeed"
+            }
+          ],
+          "tag": "159.0.8154.112",
+          "unhandled": [],
+          "unitTestAssertions": 23,
+          "unitTestPassed": 23
+        },
+        {
+          "constantFailures": [],
+          "constantsMatchSource": true,
+          "failures": [],
+          "skipped": [
+            {
+              "kind": "skipped",
+              "line": 597,
+              "reason": "GetUserAgentBrandMajorVersionList uses the build's own version",
+              "test": "GenerateBrandVersionListAdditionalBrandVersions"
+            },
+            {
+              "kind": "skipped",
+              "line": 599,
+              "reason": "GetUserAgentBrandFullVersionList uses the build's own version",
+              "test": "GenerateBrandVersionListAdditionalBrandVersions"
+            },
+            {
+              "kind": "skipped",
+              "line": 601,
+              "reason": "depends on the build version (GetUserAgentBrandMajorVersionList)",
+              "test": "GenerateBrandVersionListAdditionalBrandVersions"
+            },
+            {
+              "kind": "skipped",
+              "line": 603,
+              "reason": "depends on the build version (GetUserAgentBrandMajorVersionList)",
+              "test": "GenerateBrandVersionListAdditionalBrandVersions"
+            },
+            {
+              "kind": "skipped",
+              "line": 606,
+              "reason": "depends on the build version (GetUserAgentBrandMajorVersionList)",
+              "test": "GenerateBrandVersionListAdditionalBrandVersions"
+            },
+            {
+              "kind": "skipped",
+              "line": 609,
+              "reason": "depends on the build version (GetUserAgentBrandMajorVersionList)",
+              "test": "GenerateBrandVersionListAdditionalBrandVersions"
+            },
+            {
+              "kind": "skipped",
+              "line": 638,
+              "reason": "DCHECK death test; the port throws RangeError for negative seeds",
+              "test": "GenerateBrandVersionListInvalidSeed"
+            },
+            {
+              "kind": "skipped",
+              "line": 640,
+              "reason": "DCHECK death test; the port throws RangeError for negative seeds",
+              "test": "GenerateBrandVersionListInvalidSeed"
+            }
+          ],
+          "tag": "161.0.8219.4",
+          "unhandled": [],
+          "unitTestAssertions": 23,
+          "unitTestPassed": 23
+        }
+      ]
+    },
+    {
+      "brands": [
+        {
+          "brand": "Google Chrome",
+          "version": "159"
+        },
+        {
+          "brand": "Not/A)Brand",
+          "version": "8"
+        },
+        {
+          "brand": "Chromium",
+          "version": "159"
+        }
+      ],
+      "browserVersion": "159.0.8154.112",
+      "chromiumMajor": 159,
+      "fullVersionList": [
+        {
+          "brand": "Google Chrome",
+          "version": "159.0.8154.112"
+        },
+        {
+          "brand": "Not/A)Brand",
+          "version": "8.0.0.0"
+        },
+        {
+          "brand": "Chromium",
+          "version": "159.0.8154.112"
+        }
+      ],
+      "id": "ua-ch-chrome-stable",
+      "kind": "brand-list",
+      "product": "chrome",
+      "review": "draft",
+      "secChUa": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "secChUaFullVersionList": "\"Google Chrome\";v=\"159.0.8154.112\", \"Not/A)Brand\";v=\"8.0.0.0\", \"Chromium\";v=\"159.0.8154.112\"",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "153-174,214-256,504-552",
+          "path": "components/embedder_support/user_agent_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "components/embedder_support/user_agent_utils_unittest.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "38-66",
+          "path": "third_party/blink/common/user_agent/user_agent_metadata.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "derived-from-source"
+    },
+    {
+      "brands": [
+        {
+          "brand": "Google Chrome",
+          "version": "161"
+        },
+        {
+          "brand": "Chromium",
+          "version": "161"
+        },
+        {
+          "brand": "Not;A=Brand",
+          "version": "24"
+        }
+      ],
+      "browserVersion": "161.0.8219.4",
+      "chromiumMajor": 161,
+      "fullVersionList": [
+        {
+          "brand": "Google Chrome",
+          "version": "161.0.8219.4"
+        },
+        {
+          "brand": "Chromium",
+          "version": "161.0.8219.4"
+        },
+        {
+          "brand": "Not;A=Brand",
+          "version": "24.0.0.0"
+        }
+      ],
+      "id": "ua-ch-chrome-beta",
+      "kind": "brand-list",
+      "product": "chrome",
+      "review": "draft",
+      "secChUa": "\"Google Chrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+      "secChUaFullVersionList": "\"Google Chrome\";v=\"161.0.8219.4\", \"Chromium\";v=\"161.0.8219.4\", \"Not;A=Brand\";v=\"24.0.0.0\"",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "153-174,214-256,504-552",
+          "path": "components/embedder_support/user_agent_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "components/embedder_support/user_agent_utils_unittest.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "38-66",
+          "path": "third_party/blink/common/user_agent/user_agent_metadata.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "derived-from-source"
+    },
+    {
+      "brands": [
+        {
+          "brand": "Chromium",
+          "version": "159"
+        },
+        {
+          "brand": "Not/A)Brand",
+          "version": "8"
+        }
+      ],
+      "browserVersion": "159.0.8154.112",
+      "chromiumMajor": 159,
+      "fullVersionList": [
+        {
+          "brand": "Chromium",
+          "version": "159.0.8154.112"
+        },
+        {
+          "brand": "Not/A)Brand",
+          "version": "8.0.0.0"
+        }
+      ],
+      "id": "ua-ch-chromium-stable",
+      "kind": "brand-list",
+      "product": "chromium",
+      "review": "draft",
+      "secChUa": "\"Chromium\";v=\"159\", \"Not/A)Brand\";v=\"8\"",
+      "secChUaFullVersionList": "\"Chromium\";v=\"159.0.8154.112\", \"Not/A)Brand\";v=\"8.0.0.0\"",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "153-174,214-256,504-552",
+          "path": "components/embedder_support/user_agent_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "components/embedder_support/user_agent_utils_unittest.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "38-66",
+          "path": "third_party/blink/common/user_agent/user_agent_metadata.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "derived-from-source"
+    },
+    {
+      "brands": [
+        {
+          "brand": "Brave",
+          "version": "159"
+        },
+        {
+          "brand": "Not/A)Brand",
+          "version": "8"
+        },
+        {
+          "brand": "Chromium",
+          "version": "159"
+        }
+      ],
+      "browserVersion": "1.101.67",
+      "chromiumMajor": 159,
+      "fullVersionList": [
+        {
+          "brand": "Brave",
+          "version": "159.0.0.0"
+        },
+        {
+          "brand": "Not/A)Brand",
+          "version": "8.0.0.0"
+        },
+        {
+          "brand": "Chromium",
+          "version": "159.0.0.0"
+        }
+      ],
+      "id": "ua-ch-brave-stable",
+      "kind": "brand-list",
+      "product": "brave",
+      "review": "draft",
+      "secChUa": "\"Brave\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "secChUaFullVersionList": "\"Brave\";v=\"159.0.0.0\", \"Not/A)Brand\";v=\"8.0.0.0\", \"Chromium\";v=\"159.0.0.0\"",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "153-174,214-256,504-552",
+          "path": "components/embedder_support/user_agent_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "components/embedder_support/user_agent_utils_unittest.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "38-66",
+          "path": "third_party/blink/common/user_agent/user_agent_metadata.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "chromium_src/components/embedder_support/user_agent_utils.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "patches/components-embedder_support-user_agent_utils.cc.patch",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "status": "derived-from-source"
+    },
+    {
+      "brands": [
+        {
+          "brand": "Microsoft Edge",
+          "version": "159"
+        },
+        {
+          "brand": "Not/A)Brand",
+          "version": "8"
+        },
+        {
+          "brand": "Chromium",
+          "version": "159"
+        }
+      ],
+      "browserVersion": "159.0.4402.72",
+      "chromiumMajor": 159,
+      "fullVersionList": null,
+      "id": "ua-ch-edge-stable",
+      "kind": "brand-list",
+      "probe": "Launch Edge at this version on the Windows reference host, request a page from the network lab with Accept-CH: Sec-CH-UA-Full-Version-List, and record Sec-CH-UA, Sec-CH-UA-Full-Version-List and navigator.userAgentData.brands. The Sec-CH-UA value here assumes Edge keeps the upstream algorithm with brand \"Microsoft Edge\"; the full-version list is left null because the version Edge puts on the Chromium brand is closed-source.",
+      "product": "edge",
+      "review": "draft",
+      "secChUa": "\"Microsoft Edge\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "secChUaFullVersionList": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "153-174,214-256,504-552",
+          "path": "components/embedder_support/user_agent_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "components/embedder_support/user_agent_utils_unittest.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "38-66",
+          "path": "third_party/blink/common/user_agent/user_agent_metadata.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/microsoft-edge/web-platform/user-agent-guidance"
+        }
+      ],
+      "status": "needs-probe"
+    },
+    {
+      "brands": [
+        {
+          "brand": "Chromium",
+          "version": "160"
+        },
+        {
+          "brand": "Microsoft Edge",
+          "version": "160"
+        },
+        {
+          "brand": "Not)A;Brand",
+          "version": "99"
+        }
+      ],
+      "browserVersion": "160.0.4443.27",
+      "chromiumMajor": 160,
+      "fullVersionList": null,
+      "id": "ua-ch-edge-beta",
+      "kind": "brand-list",
+      "probe": "Launch Edge at this version on the Windows reference host, request a page from the network lab with Accept-CH: Sec-CH-UA-Full-Version-List, and record Sec-CH-UA, Sec-CH-UA-Full-Version-List and navigator.userAgentData.brands. The Sec-CH-UA value here assumes Edge keeps the upstream algorithm with brand \"Microsoft Edge\"; the full-version list is left null because the version Edge puts on the Chromium brand is closed-source.",
+      "product": "edge",
+      "review": "draft",
+      "secChUa": "\"Chromium\";v=\"160\", \"Microsoft Edge\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+      "secChUaFullVersionList": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "153-174,214-256,504-552",
+          "path": "components/embedder_support/user_agent_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "components/embedder_support/user_agent_utils_unittest.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "38-66",
+          "path": "third_party/blink/common/user_agent/user_agent_metadata.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/microsoft-edge/web-platform/user-agent-guidance"
+        }
+      ],
+      "status": "needs-probe"
+    }
+  ],
+  "revision": "159.0.8154.112,161.0.8219.4"
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devicelab scene: text-arabic-hebrew-bidi</title>
+<!-- devicelab capture kit DOM scene (kit 0.3.0): Arabic and Hebrew runs, mixed with Latin and digits (bidi reordering,
+     Arabic joining and shaping), in both base directions. -->
+<style>
+html, body { margin: 0; padding: 0; width: 800px; height: 600px; overflow: hidden; background: #fff; color: #000; }
+body { font: 18px/1.5 sans-serif; padding: 6px 10px; box-sizing: border-box; }
+p { margin: 0 0 6px; border-left: 2px solid #ccc; border-right: 2px solid #ccc; padding: 0 6px; }
+.serif { font-family: serif; } .s28 { font-size: 28px; } .s13 { font-size: 13px; }
+</style>
+</head>
+<body>
+<p dir="rtl" lang="ar" data-fp="ar-rtl">مرحبا بالعالم. هذا نص عربي للاختبار مع أرقام ١٢٣ و 456 وعلامات ترقيم، (أقواس) و«اقتباس».</p>
+<p dir="rtl" lang="ar" class="s28" data-fp="ar-28px">لا إله ـــ كتاب مكتبة بسم</p>
+<p dir="rtl" lang="ar" class="serif" data-fp="ar-serif">النص العربي بخط مختلف: الحروف المتصلة والمنفصلة ء آ أ ؤ إ ئ</p>
+<p dir="rtl" lang="he" data-fp="he-rtl">שלום עולם. זהו טקסט בעברית עם מספרים 2026 ו־(סוגריים) וסימני פיסוק.</p>
+<p dir="rtl" lang="he" class="serif" data-fp="he-serif">אבגדהוזחטיכלמנסעפצקרשת ךםןףץ</p>
+<p dir="ltr" lang="en" data-fp="ltr-mixed">LTR base: The word <span lang="ar">العربية</span> and <span lang="he">עברית</span> inside English, numbers 1-2-3, and "quotes".</p>
+<p dir="rtl" lang="ar" data-fp="rtl-mixed">قاعدة RTL: كلمة English داخل جملة عربية مع version 2.5.1 ورابط example.com.</p>
+<p dir="auto" data-fp="auto-dir">שלום English text after Hebrew start (dir=auto picks RTL).</p>
+<p dir="ltr" data-fp="bdi"><bdi>إيان</bdi>: 3 posts; <bdi>Anna</bdi>: 12 posts; <bdo dir="rtl">bdo reversed text</bdo>.</p>
+<p dir="rtl" lang="ar" class="s13" data-fp="ar-13px">نص صغير ١٣ بكسل: الخط العربي الصغير مع التشكيل: مُحَمَّد، كِتَابٌ.</p>
+<script>
+window.__devicelabScene = { scene: 'text-arabic-hebrew-bidi', version: 1, ready: (async () => { await document.fonts.ready; return { langs: ['ar', 'he', 'en'], directions: ['rtl', 'ltr', 'auto'] }; })() };
+</script>
+</body>
+</html>

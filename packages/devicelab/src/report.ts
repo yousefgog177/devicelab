@@ -1,0 +1,318 @@
+/**
+ * The applied report (plans/02 "The applied report", plans/09 "Reading the applied report"), in the vocabulary of
+ * docs/adr/0010-applied-report-statuses-mechanisms-evidence.md (@devicelab/schema `ReportEntry`, `AppliedReport`).
+ *
+ * Entries come from @devicelab/full: from the launch plan in a dry run (`phase: 'planned'`), or from the session's
+ * report after launch and read-back (`phase: 'session'`). Each entry carries `expected` (what the plan expects),
+ * `status` (what the session delivers; `exact` only with a matching evidence record, so a planned report has none),
+ * `basis` (the provenance label behind the profile value) and the derived `fidelity` (`predicted` for inferred
+ * values). This module adds what the engine does not know:
+ * - `basis` for entries the engine could not label, from the resolved profile's provenance (`basisInfoAt`), and the
+ *   layer that supplied each value (`source`);
+ * - the profile hash, parts and layers, the rule findings;
+ * - the engine choice and the resolved configuration with the layer of every value.
+ */
+import {
+  entriesFromPlan,
+  type AppliedReport as FullAppliedReport,
+  type ReportEntry as FullReportEntry,
+  type LaunchPlan,
+} from '@devicelab/full';
+import { type BasisInfo, basisInfoAt, type Resolution } from '@devicelab/profiles';
+import {
+  type Basis,
+  countStatuses,
+  type EvidenceRecord,
+  fidelityOf,
+  REPORT_STATUSES,
+  type ReportStatus,
+  type RuleFinding,
+} from '@devicelab/schema';
+import type { ConfigLayer, EngineChoice, ResolvedConfig } from './config.js';
+import type { PerformancePlan } from './perf.js';
+import { profileHash } from './profile-ref.js';
+import { DEVICELAB_VERSION } from './version.js';
+
+export type ReportPhase = 'planned' | 'session';
+/** ADR 0010 basis (`measured`, `public`, `inferred`, `authored`, `none`). */
+export type EntryBasis = Basis;
+
+/** One entry: schema `ReportEntry` (with `source`, the layer label that supplied the profile value). */
+export type AppliedReportEntry = FullReportEntry;
+
+export interface EngineSelection {
+  kind: 'full';
+  requested: EngineChoice;
+  selectedBy: ConfigLayer;
+  reason: string;
+}
+
+export interface AppliedReportDocument {
+  schemaVersion: '1';
+  kind: 'devicelab-applied-report';
+  phase: ReportPhase;
+  devicelabVersion: string;
+  session: { id: string | null; startedAt?: string; endedAt?: string; host: LaunchPlan['host'] };
+  profile: {
+    id: string;
+    hash: string;
+    parts: { ref: string; version: number; usedAt: string }[];
+    layers: string[];
+    findings: RuleFinding[];
+  };
+  engine: EngineSelection & {
+    browser: {
+      name: string;
+      version: string;
+      build: 'stock';
+      source: string;
+      product?: string;
+      executablePath?: string;
+    };
+    gpu: { tier: string };
+  };
+  config: { file?: string; values: ResolvedConfig['values']; sources: ResolvedConfig['sources'] };
+  entries: Record<string, AppliedReportEntry>;
+  /** Evidence records the session wrote; entries cite them by id (empty in a dry run). */
+  evidence: EvidenceRecord[];
+  /**
+   * The performance-shaping plan (@devicelab/perf): host facts, resource container, GPU clock commands (planned,
+   * `executed: false`, never run by launch()), predicted GPU metrics. Its entries are merged into `entries`.
+   */
+  performance?: PerformancePlan;
+  summary: Record<ReportStatus, number>;
+  /** Launching-side record of the protocol and the launch switches with the fields each serves. */
+  automation: {
+    protocol: 'cdp';
+    transport: 'pipe' | 'websocket';
+    launchSwitches: { switch: string; fields: string[] }[];
+  };
+  notes: string[];
+  warnings: string[];
+}
+
+export interface ReportSummary extends Record<ReportStatus, number> {
+  total: number;
+  byMechanism: Record<string, number>;
+  /** Counts per derived fidelity (`predicted` counts inferred profile values). */
+  byFidelity: Record<string, number>;
+}
+
+export interface ReportDiff {
+  added: string[];
+  removed: string[];
+  changed: { path: string; from: ReportStatus; to: ReportStatus }[];
+}
+
+/** Basis of a report field from the resolved profile's provenance (`none` for entries that are not profile values). */
+export function reportBasis(resolution: Resolution, field: string): BasisInfo {
+  if (field === 'session' || field.startsWith('automation.')) return { basis: 'none' };
+  return basisInfoAt(resolution.resolved, field);
+}
+
+/** Adds `source` (the layer that supplied each value); fidelity stays derived from status and basis. */
+function annotate(
+  entries: Record<string, FullReportEntry>,
+  resolution: Resolution,
+): Record<string, AppliedReportEntry> {
+  const out: Record<string, AppliedReportEntry> = {};
+  for (const [field, e] of Object.entries(entries)) {
+    const info = reportBasis(resolution, field);
+    const entry: AppliedReportEntry = { ...e };
+    if (info.source !== undefined && entry.source === undefined) entry.source = info.source;
+    entry.fidelity = fidelityOf(entry.status, entry.basis);
+    out[field] = entry;
+  }
+  return out;
+}
+
+export interface ReportInput {
+  resolution: Resolution;
+  plan: LaunchPlan;
+  engine: EngineSelection;
+  config: ResolvedConfig;
+  /** The session's report; omitted in a dry run. */
+  session?: FullAppliedReport;
+  executablePath?: string;
+  warnings?: string[];
+  /** The performance plan and its report entries (perf.ts `perfReportEntries`), merged into the engine's entries. */
+  performance?: { plan: PerformancePlan; entries: Record<string, FullReportEntry> };
+}
+
+/** A perf entry replaces an engine entry only when the engine delegated that field to @devicelab/perf. */
+function mergePerf(
+  base: Record<string, FullReportEntry>,
+  perf: Record<string, FullReportEntry> | undefined,
+): Record<string, FullReportEntry> {
+  if (!perf) return base;
+  const out = { ...base };
+  for (const [field, e] of Object.entries(perf)) {
+    const prev = out[field];
+    if (prev && prev.delegatedTo !== '@devicelab/perf') continue;
+    out[field] = e;
+  }
+  return out;
+}
+
+/** Builds the report document from a plan (dry run) or a session report. */
+export function buildReportDocument(input: ReportInput): AppliedReportDocument {
+  const { resolution, plan, engine, config, session } = input;
+  const entries = annotate(
+    mergePerf(
+      session ? session.entries : entriesFromPlan(plan, { basisOf: (f) => reportBasis(resolution, f).basis }),
+      input.performance?.entries,
+    ),
+    resolution,
+  );
+  const notes = session
+    ? [
+        'statuses after launch and read-back: exact only with a matching evidence record; planned-exact entries nothing read back are approximate / no-evidence (ADR 0010)',
+      ]
+    : [
+        'dry run: `expected` is what the launch plan expects; nothing is exact until a session reads it back (ADR 0010)',
+      ];
+  const transport = plan.args.includes('--remote-debugging-pipe') ? 'pipe' : 'websocket';
+  const browser: AppliedReportDocument['engine']['browser'] = {
+    name: plan.browser.name,
+    version: plan.browser.version,
+    build: 'stock',
+    source: plan.browser.source,
+    ...(session?.engine.browser.product === undefined ? {} : { product: session.engine.browser.product }),
+    ...(input.executablePath === undefined ? {} : { executablePath: input.executablePath }),
+  };
+  return {
+    schemaVersion: '1',
+    kind: 'devicelab-applied-report',
+    phase: session ? 'session' : 'planned',
+    devicelabVersion: DEVICELAB_VERSION,
+    session: {
+      id: session?.session.id ?? null,
+      ...(session ? { startedAt: session.session.startedAt } : {}),
+      ...(session?.session.endedAt === undefined ? {} : { endedAt: session.session.endedAt }),
+      host: plan.host,
+    },
+    profile: {
+      id: resolution.id,
+      hash: profileHash(resolution),
+      parts: resolution.resolved.parts.map((p) => ({ ref: p.ref, version: p.version, usedAt: p.usedAt })),
+      layers: resolution.resolved.layers.map((l) => `${l.layer}:${l.source}`),
+      findings: [...resolution.rules.findings],
+    },
+    engine: { ...engine, browser, gpu: { tier: plan.gpu.tier } },
+    config: {
+      ...(config.file === undefined ? {} : { file: config.file }),
+      values: config.values,
+      sources: config.sources,
+    },
+    entries,
+    evidence: session ? [...session.evidence] : [],
+    ...(input.performance ? { performance: structuredClone(input.performance.plan) } : {}),
+    summary: countStatuses(entries),
+    automation: session?.automation ?? {
+      protocol: 'cdp',
+      transport,
+      launchSwitches: plan.switches.map((s) => ({ switch: `--${s.name}`, fields: s.fields })),
+    },
+    notes,
+    warnings: [...(session?.warnings ?? plan.warnings), ...config.warnings, ...(input.warnings ?? [])],
+  };
+}
+
+/** `code: detail`, or the deviation or note when there is no reason. */
+export function reasonText(e: Pick<AppliedReportEntry, 'reason' | 'deviation' | 'note'>): string {
+  if (e.reason) return e.reason.detail ? `${e.reason.code}: ${e.reason.detail}` : e.reason.code;
+  return e.deviation ?? e.note ?? '';
+}
+
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** The applied report: a versioned JSON document with lookups and an HTML rendering. */
+export class Report {
+  readonly schemaVersion = '1';
+  readonly #doc: AppliedReportDocument;
+
+  constructor(doc: AppliedReportDocument) {
+    this.#doc = doc;
+  }
+
+  get phase(): ReportPhase {
+    return this.#doc.phase;
+  }
+
+  get profileId(): string {
+    return this.#doc.profile.id;
+  }
+
+  /** The versioned JSON document (a copy). */
+  toJSON(): AppliedReportDocument {
+    return structuredClone(this.#doc);
+  }
+
+  /** One entry by field path (`display.width`, `gpu.backend`). */
+  entry(path: string): AppliedReportEntry | undefined {
+    const e = this.#doc.entries[path];
+    return e === undefined ? undefined : structuredClone(e);
+  }
+
+  /** Every entry at or under a path prefix (`gpu`, `browser.settings`). */
+  area(prefix: string): Record<string, AppliedReportEntry> {
+    const out: Record<string, AppliedReportEntry> = {};
+    for (const [k, e] of Object.entries(this.#doc.entries)) {
+      if (k === prefix || k.startsWith(`${prefix}.`)) out[k] = structuredClone(e);
+    }
+    return out;
+  }
+
+  /** Counts per status, plus the total and counts per mechanism. */
+  summary(): ReportSummary {
+    const byMechanism: Record<string, number> = {};
+    const byFidelity: Record<string, number> = {};
+    for (const e of Object.values(this.#doc.entries)) {
+      byMechanism[e.mechanism] = (byMechanism[e.mechanism] ?? 0) + 1;
+      byFidelity[e.fidelity] = (byFidelity[e.fidelity] ?? 0) + 1;
+    }
+    return { ...this.#doc.summary, total: Object.keys(this.#doc.entries).length, byMechanism, byFidelity };
+  }
+
+  /** Entries added, removed and whose status changed, from this report to `other`. */
+  diff(other: Report): ReportDiff {
+    const a = this.#doc.entries;
+    const b = other.#doc.entries;
+    const changed: ReportDiff['changed'] = [];
+    for (const [k, e] of Object.entries(a)) {
+      const o = b[k];
+      if (o && o.status !== e.status) changed.push({ path: k, from: e.status, to: o.status });
+    }
+    return {
+      added: Object.keys(b).filter((k) => !(k in a)),
+      removed: Object.keys(a).filter((k) => !(k in b)),
+      changed,
+    };
+  }
+
+  /** A self-contained HTML rendering. */
+  toHTML(): string {
+    const d = this.#doc;
+    const rows = Object.entries(d.entries)
+      .sort(([x], [y]) => (x < y ? -1 : 1))
+      .map(
+        ([k, e]) =>
+          `<tr class="${e.status}"><td>${escapeHtml(k)}</td><td>${e.status}</td><td>${e.expected}</td><td class="fidelity-${e.fidelity}">${e.fidelity}</td><td>${escapeHtml(e.mechanismDetail)}</td><td>${e.basis}</td><td>${escapeHtml(JSON.stringify(e.applied ?? e.requested) ?? '')}</td><td>${escapeHtml(reasonText(e))}</td></tr>`,
+      )
+      .join('\n');
+    const counts = REPORT_STATUSES.map((s) => `${s} ${d.summary[s]}`).join(' · ');
+    return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>devicelab report: ${escapeHtml(d.profile.id)}</title>
+<style>body{font:14px system-ui,sans-serif;margin:2rem}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.25rem .5rem;text-align:left}tr.approximate td:nth-child(2){color:#a60}tr.unsupported td:nth-child(2){color:#b00}tr.reported td:nth-child(2){color:#06a}td.fidelity-predicted{font-style:italic;color:#740}</style>
+</head><body>
+<h1>${escapeHtml(d.profile.id)}</h1>
+<p>${d.phase === 'planned' ? 'Planned (dry run)' : `Session ${escapeHtml(d.session.id ?? '')}`} · engine ${d.engine.kind} · ${escapeHtml(d.engine.browser.name)} ${escapeHtml(d.engine.browser.version)} · ${counts}</p>
+<table><thead><tr><th>Field</th><th>Status</th><th>Expected</th><th>Fidelity</th><th>Mechanism</th><th>Basis</th><th>Value</th><th>Reason</th></tr></thead><tbody>
+${rows}
+</tbody></table>
+${d.notes.map((n) => `<p><em>${escapeHtml(n)}</em></p>`).join('\n')}
+</body></html>
+`;
+  }
+}

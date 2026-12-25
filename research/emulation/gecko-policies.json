@@ -1,0 +1,4265 @@
+{
+  "collector": "gecko-policies",
+  "counts": {
+    "policies": 128
+  },
+  "generated": "2026-12-20",
+  "preferencesPolicy": {
+    "allowedPrefixes": [
+      "accessibility.",
+      "alerts.",
+      "app.update.",
+      "browser.",
+      "datareporting.policy.",
+      "devtools.",
+      "dom.",
+      "extensions.",
+      "general.autoScroll",
+      "general.smoothScroll",
+      "geo.",
+      "gfx.",
+      "identity.fxaccounts.toolbar.",
+      "intl.",
+      "keyword.enabled",
+      "layers.",
+      "layout.",
+      "mathml.disabled",
+      "media.",
+      "network.",
+      "pdfjs.",
+      "places.",
+      "pref.",
+      "print.",
+      "privacy.baselineFingerprintingProtection",
+      "privacy.fingerprintingProtection",
+      "privacy.globalprivacycontrol.enabled",
+      "privacy.userContext.enabled",
+      "privacy.userContext.ui.enabled",
+      "sidebar.",
+      "signon.",
+      "spellchecker.",
+      "svg.context-properties.content.enabled",
+      "svg.disabled",
+      "toolkit.legacyUserProfileCustomizations.stylesheets",
+      "ui.",
+      "webgl.disabled",
+      "webgl.force-enabled",
+      "widget.",
+      "xpinstall.enabled",
+      "xpinstall.whitelist.required"
+    ],
+    "allowedSecurityPrefs": [
+      "security.block_fileuri_script_with_wrong_mime",
+      "security.csp.reporting.enabled",
+      "security.default_personal_cert",
+      "security.disable_button.openCertManager",
+      "security.disable_button.openDeviceManager",
+      "security.insecure_connection_text.enabled",
+      "security.insecure_connection_text.pbmode.enabled",
+      "security.mixed_content.block_active_content",
+      "security.mixed_content.block_display_content",
+      "security.mixed_content.upgrade_display_content",
+      "security.osclientcerts.autoload",
+      "security.OCSP.enabled",
+      "security.OCSP.require",
+      "security.pki.certificate_transparency.disable_for_hosts",
+      "security.pki.certificate_transparency.disable_for_spki_hashes",
+      "security.pki.certificate_transparency.mode",
+      "security.ssl.enable_ocsp_stapling",
+      "security.ssl.errorReporting.enabled",
+      "security.ssl.require_safe_negotiation",
+      "security.storage.encryption.sqlite.enabled",
+      "security.tls.enable_0rtt_data",
+      "security.tls.hello_downgrade_check",
+      "security.tls.version.enable-deprecated",
+      "security.warn_submit_secure_to_insecure",
+      "security.webauthn.always_allow_direct_attestation"
+    ],
+    "blockedPrefs": [
+      "app.update.channel",
+      "app.update.lastUpdateTime",
+      "app.update.migrated",
+      "browser.vpn_promo.disallowed_regions"
+    ],
+    "rule": "A pref under security.* must be listed in allowedSecurityPrefs; any other pref must start with one of allowedPrefixes; blockedPrefs are always refused.",
+    "sources": [
+      {
+        "checked": "2026-12-20",
+        "kind": "source",
+        "lines": "2836-2915",
+        "path": "browser/components/enterprisepolicies/Policies.sys.mjs",
+        "repo": "mozilla-firefox/firefox",
+        "revision": "FIREFOX_162_0_1_RELEASE"
+      }
+    ]
+  },
+  "records": [
+    {
+      "category": "Security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "68"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "68"
+        }
+      },
+      "description": "Provide configuration to WebExtensions, which they can read through the `storage.managed` API.",
+      "id": "3rdparty",
+      "keys": [
+        "Extensions"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "68",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "18",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Content settings",
+      "compatibility": {
+        "firefox": {
+          "version_added": "149.0.2"
+        },
+        "firefox_enterprise": {
+          "version_added": "149.0.2"
+        },
+        "firefox_esr": {
+          "version_added": "153"
+        }
+      },
+      "description": "Controls access to AI features: Translations, PDF alt text generation, smart tab groups, display summaries in link previews, AI chatbot in the sidebar, smart windows, on-device speech recognition and custom widgets. The `Default` value applies to all AI features, unless overridden by a specific feature.",
+      "id": "AIControls",
+      "keys": [
+        "CustomWidgets",
+        "Default",
+        "LinkPreviewKeyPoints",
+        "PDFAltText",
+        "SidebarChatbot",
+        "SmartTabGroups",
+        "SmartWindow",
+        "SpeechRecognition",
+        "Translations"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "149.0.2",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "62",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "89"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "78.11.0"
+        }
+      },
+      "description": "Define domains allowed to access Google Workspace.",
+      "id": "AllowedDomainsForApps",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "89",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "289",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "string"
+    },
+    {
+      "category": "Browser UI",
+      "compatibility": {
+        "firefox": {
+          "version_added": "124"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "128"
+        }
+      },
+      "description": "Enable or disable file selection dialogs.",
+      "id": "AllowFileSelectionDialogs",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "124",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "302",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Device update settings",
+      "compatibility": {
+        "firefox": {
+          "version_added": "75"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "68.7.0"
+        }
+      },
+      "description": "Enable or disable automatic application update.",
+      "id": "AppAutoUpdate",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "75",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "315",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Device update settings",
+      "compatibility": {
+        "firefox": {
+          "version_added": "102"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "102"
+        }
+      },
+      "description": "Prevent Firefox from being updated beyond the specified version.",
+      "id": "AppUpdatePin",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "102",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "328",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "string"
+    },
+    {
+      "category": "Device update settings",
+      "compatibility": {
+        "firefox": {
+          "version_added": "62"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60.2.0"
+        }
+      },
+      "description": "Change the URL for application update if you are providing Firefox updates from a custom update server.",
+      "id": "AppUpdateURL",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "62",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "341",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "unknown"
+    },
+    {
+      "category": "Authentication",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Configure sites that support integrated authentication.",
+      "id": "Authentication",
+      "keys": [
+        "AllowNonFQDN",
+        "AllowProxies",
+        "Delegated",
+        "Locked",
+        "NTLM",
+        "PrivateBrowsing",
+        "SPNEGO"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "354",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Password manager",
+      "compatibility": {
+        "firefox": {
+          "version_added": "125"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "115.10.0"
+        }
+      },
+      "description": "Enables or disables autofill for addresses.",
+      "id": "AutofillAddressEnabled",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "125",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "453",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Password manager",
+      "compatibility": {
+        "firefox": {
+          "version_added": "125"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "115.10.0"
+        }
+      },
+      "description": "Enables or disables autofill for payment methods.",
+      "id": "AutofillCreditCardEnabled",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "125",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "466",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "90"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "78.12.0"
+        }
+      },
+      "description": "Define a list of external protocols that can be used from listed origins without prompting the user.",
+      "id": "AutoLaunchProtocolsFromOrigins",
+      "itemKeys": [
+        "allowed_origins",
+        "protocol"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "90",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "479",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "array"
+    },
+    {
+      "category": "Device update settings",
+      "compatibility": {
+        "firefox": {
+          "version_added": "90"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "91"
+        },
+        "notes": "Only applicable to Windows."
+      },
+      "description": "Enable or disable automatic application update in the background, when the application is not running.",
+      "id": "BackgroundAppUpdate",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "90",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "513",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Extensions",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Block access to the Add-ons Manager (about:addons).",
+      "id": "BlockAboutAddons",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "527",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Block access to Advanced Preferences (about:config).",
+      "id": "BlockAboutConfig",
+      "restartRequired": false,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "540",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": false
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Block access to About Profiles (about:profiles).",
+      "id": "BlockAboutProfiles",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "553",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Block access to Troubleshooting Information (about:support).",
+      "id": "BlockAboutSupport",
+      "restartRequired": false,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "566",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Bookmarks",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": false
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Add bookmarks in either the bookmarks toolbar or menu. Use 'ManagedBookmarks' instead.",
+      "id": "Bookmarks",
+      "itemKeys": [
+        "Favicon",
+        "Folder",
+        "Placement",
+        "Title",
+        "URL"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "579",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "array"
+    },
+    {
+      "category": "Security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "146"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "153"
+        }
+      },
+      "description": "Disable backup or restore of profile data.",
+      "id": "BrowserDataBackup",
+      "keys": [
+        "AllowBackup",
+        "AllowRestore"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "146",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "635",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": [
+        "boolean",
+        "object"
+      ]
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "67"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60.7.0"
+        }
+      },
+      "description": "Enable or disable the detection of captive portals.",
+      "id": "CaptivePortal",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "67",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "661",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Certificate management",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Install and manage certificates.",
+      "id": "Certificates",
+      "keys": [
+        "ImportEnterpriseRoots",
+        "Install"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "674",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Local data storage",
+      "compatibility": {
+        "firefox": {
+          "version_added": "158"
+        },
+        "firefox_enterprise": {
+          "version_added": "158"
+        },
+        "firefox_esr": {
+          "version_added": false
+        }
+      },
+      "description": "Clear browsing data when the browser closes. Only the named categories are enforced.",
+      "id": "ClearOnShutdown",
+      "keys": [
+        "BrowsingHistoryAndDownloads",
+        "Cache",
+        "CookiesAndStorage",
+        "Exceptions",
+        "FormData",
+        "SiteSettings"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "158",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "711",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": [
+        "boolean",
+        "object"
+      ]
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "154"
+        },
+        "firefox_enterprise": {
+          "version_added": "154"
+        },
+        "firefox_esr": {
+          "version_added": false
+        }
+      },
+      "description": "Enable the CNSA 2.0 ML-KEM-1024 key agreement for TLS.",
+      "id": "CNSA2KeyAgreementEnabled",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "154",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "753",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Extensions",
+      "compatibility": {
+        "firefox": {
+          "version_added": "113"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "115"
+        }
+      },
+      "description": "Set policies related to Multi-Account Containers.",
+      "id": "Containers",
+      "keys": [
+        "Default"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "113",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "766",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Cloud reporting",
+      "compatibility": {
+        "firefox": {
+          "version_added": "125.0.1"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "128"
+        }
+      },
+      "description": "Configure Firefox to use an agent for Data Loss Prevention (DLP) that is compatible with the Google Chrome Content Analysis Connector Agent SDK.",
+      "id": "ContentAnalysis",
+      "keys": [
+        "AgentName",
+        "AgentTimeout",
+        "AllowUrlRegexList",
+        "BypassForSameTabOperations",
+        "ClientSignature",
+        "DefaultResult",
+        "DenyUrlRegexList",
+        "Enabled",
+        "InterceptionPoints",
+        "IsPerUser",
+        "MaxConnectionsCount",
+        "PipePathName",
+        "ShowBlockedResult",
+        "TimeoutResult"
+      ],
+      "restartRequired": false,
+      "review": "draft",
+      "since": "125.0.1",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "837",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Configure cookie preferences.",
+      "id": "Cookies",
+      "keys": [
+        "AcceptThirdParty",
+        "Allow",
+        "AllowSession",
+        "Behavior",
+        "BehaviorPrivateBrowsing",
+        "Block",
+        "Default",
+        "ExpireAtSessionEnd",
+        "Locked",
+        "RejectTracker"
+      ],
+      "restartRequired": false,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1002",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Startup",
+      "compatibility": {
+        "firefox": {
+          "version_added": "154"
+        },
+        "firefox_enterprise": {
+          "version_added": "154"
+        },
+        "firefox_esr": {
+          "version_added": "153.1"
+        }
+      },
+      "description": "Control whether the user can set Firefox as the default browser. If set to false, the default browser check is disabled and the controls for setting Firefox as the default browser are removed from the preferences.",
+      "id": "DefaultBrowserSettingEnabled",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "154",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1184",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Downloads",
+      "compatibility": {
+        "firefox": {
+          "version_added": "68"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "68"
+        }
+      },
+      "description": "Set the default download directory.",
+      "id": "DefaultDownloadDirectory",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "68",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1197",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "string"
+    },
+    {
+      "category": "Content settings",
+      "compatibility": {
+        "firefox": {
+          "version_added": "151"
+        },
+        "firefox_enterprise": {
+          "version_added": "151"
+        },
+        "firefox_esr": {
+          "version_added": "153"
+        }
+      },
+      "description": "Set the default permission for websites requesting access to serial ports through the Web Serial API.",
+      "id": "DefaultSerialGuardSetting",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "151",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1210",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "number"
+    },
+    {
+      "category": "Miscellaneous",
+      "compatibility": {
+        "firefox": {
+          "version_added": "119"
+        },
+        "firefox_enterprise": {
+          "version_added": false
+        },
+        "firefox_esr": {
+          "version_added": "128"
+        }
+      },
+      "description": "Disable account-based services, including sync.",
+      "id": "DisableAccounts",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "119",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1235",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Device update settings",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Turn off application updates within Firefox.",
+      "id": "DisableAppUpdate",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1248",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Printing",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Disable the built in PDF viewer.",
+      "id": "DisableBuiltinPDFViewer",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1261",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "76"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "68.8.0"
+        },
+        "notes": "Before Firefox 78 / Firefox ESR 68.11, setting a cipher to `false` also disabled it."
+      },
+      "description": "Disable specific cryptographic ciphers, listed below.",
+      "id": "DisabledCiphers",
+      "keys": [
+        "TLS_AES_128_GCM_SHA256",
+        "TLS_AES_256_GCM_SHA384",
+        "TLS_CHACHA20_POLY1305_SHA256",
+        "TLS_DHE_RSA_WITH_AES_128_CBC_SHA",
+        "TLS_DHE_RSA_WITH_AES_256_CBC_SHA",
+        "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA",
+        "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+        "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA",
+        "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+        "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+        "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+        "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+        "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+        "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+        "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+        "TLS_RSA_WITH_3DES_EDE_CBC_SHA",
+        "TLS_RSA_WITH_AES_128_CBC_SHA",
+        "TLS_RSA_WITH_AES_128_GCM_SHA256",
+        "TLS_RSA_WITH_AES_256_CBC_SHA",
+        "TLS_RSA_WITH_AES_256_GCM_SHA384"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "76",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1274",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Miscellaneous",
+      "compatibility": {
+        "firefox": {
+          "version_added": "75"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "68.7.0"
+        },
+        "notes": "Only applicable to Windows."
+      },
+      "description": "Prevent the default browser agent from taking any actions.",
+      "id": "DisableDefaultBrowserAgent",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "75",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1412",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Remove access to all developer tools.",
+      "id": "DisableDeveloperTools",
+      "restartRequired": false,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1426",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "127"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "128"
+        }
+      },
+      "description": "Disable the TLS Feature for Encrypted Client Hello.",
+      "id": "DisableEncryptedClientHello",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "127",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1439",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Browser UI",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Disable the menus for reporting sites (Submit Feedback, Report Deceptive Site).",
+      "id": "DisableFeedbackCommands",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1452",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Miscellaneous",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": false
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Disable Firefox Accounts integration (Sync).",
+      "id": "DisableFirefoxAccounts",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1465",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Miscellaneous",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Remove access to Firefox Screenshots.",
+      "id": "DisableFirefoxScreenshots",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1478",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Miscellaneous",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": false
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Disable Firefox studies (Shield).",
+      "id": "DisableFirefoxStudies",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1491",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Miscellaneous",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Disable the \"Forget\" button.",
+      "id": "DisableForgetButton",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1504",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Local data storage",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Turn off saving information on web forms and the search bar.",
+      "id": "DisableFormHistory",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1517",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Startup",
+      "compatibility": {
+        "firefox": {
+          "version_added": "155"
+        },
+        "firefox_enterprise": {
+          "version_added": "155"
+        },
+        "firefox_esr": {
+          "version_added": false
+        },
+        "notes": [
+          "Windows support added in 155, macOS support added in 156. Has no effect on Linux."
+        ]
+      },
+      "description": "Prevent Firefox from launching automatically when the user logs in, and prevent the user from enabling this setting.",
+      "id": "DisableLaunchOnLogin",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "155",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1530",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Miscellaneous",
+      "compatibility": {
+        "firefox": {
+          "version_added": "160"
+        },
+        "firefox_enterprise": {
+          "version_added": "160"
+        },
+        "firefox_esr": {
+          "version_added": false
+        },
+        "notes": [
+          "Only affects macOS. Ignored when set in the user's preferences or in a user-scope configuration profile."
+        ]
+      },
+      "description": "Ignore policies from the user's preferences and from user-scope configuration profiles on macOS.",
+      "id": "DisableMacOSUserPolicies",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "160",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1546",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Password manager",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": false
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Remove the master password functionality.",
+      "id": "DisableMasterPasswordCreation",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1562",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Password manager",
+      "compatibility": {
+        "firefox": {
+          "version_added": "71"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "68.3.0"
+        }
+      },
+      "description": "Do not allow passwords to be shown in saved logins.",
+      "id": "DisablePasswordReveal",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "71",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1575",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Miscellaneous",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": false
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Remove Pocket in the Firefox UI.",
+      "id": "DisablePocket",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1588",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Browsing restrictions",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": false
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Remove access to private browsing.",
+      "id": "DisablePrivateBrowsing",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1601",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Bookmarks",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Remove the ability to import data from other browsers.",
+      "id": "DisableProfileImport",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1614",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Miscellaneous",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Disable the Refresh Firefox button in Troubleshooting Information (about:support) and on support.mozilla.org, as well as the prompt offering to refresh Firefox when it hasn't been used for a while.",
+      "id": "DisableProfileRefresh",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1627",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Miscellaneous",
+      "compatibility": {
+        "firefox": {
+          "version_added": "148"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "153"
+        }
+      },
+      "description": "Prevent Firefox from applying performance, stability, and feature changes between updates.",
+      "id": "DisableRemoteImprovements",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "148",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1640",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "153"
+        },
+        "firefox_enterprise": {
+          "version_added": "153"
+        },
+        "firefox_esr": {
+          "version_added": "153"
+        }
+      },
+      "description": "Disable Remote Settings updates, stopping Firefox from receiving updated data such as blocklists, and accept the resulting security consequences.",
+      "id": "DisableRemoteSettingsAndAcceptSecurityConsequences",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "153",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1653",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        },
+        "notes": "On Windows, the Shift key shortcut to enter Troubleshoot Mode at startup can only be disabled using Group Policy."
+      },
+      "description": "Disable restarting in Troubleshoot Mode (Safe Mode).",
+      "id": "DisableSafeMode",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1666",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Certificate management",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Prevent the user from bypassing security in certain cases.",
+      "id": "DisableSecurityBypass",
+      "keys": [
+        "InvalidCertificate",
+        "SafeBrowsing"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1680",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Browser UI",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Remove the \"Set As Desktop Background...\" menuitem when right clicking on an image.",
+      "id": "DisableSetDesktopBackground",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1707",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Device update settings",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Prevent system add-ons from being installed or updated.",
+      "id": "DisableSystemAddonUpdate",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1720",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Miscellaneous",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": false
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        },
+        "notes": "From Firefox 83 / Firefox ESR 78.5, local storage of telemetry data is also turned off."
+      },
+      "description": "Prevent the upload of telemetry data.",
+      "id": "DisableTelemetry",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1733",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "110"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "115"
+        },
+        "notes": [
+          "Only applicable to Windows.",
+          "Set through Group Policy, Firefox does not load the dynamic blocklist. Set in `policies.json`, it only removes the option to block modules in `about:third-party`, and modules blocked earlier stay blocked."
+        ]
+      },
+      "description": "Prevent the user from using Third-party Module Information (about:third-party) to block third-party modules injected into the Firefox process.",
+      "id": "DisableThirdPartyModuleBlocking",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "110",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1747",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Bookmarks",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Set the initial state of the bookmarks toolbar.",
+      "id": "DisplayBookmarksToolbar",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1764",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "union"
+    },
+    {
+      "category": "Browser UI",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        },
+        "notes": "Only applicable to Windows and some Linux desktops."
+      },
+      "description": "Set the state of the menubar.",
+      "id": "DisplayMenuBar",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1805",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "union"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "63"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "68"
+        }
+      },
+      "description": "Configure DNS over HTTPS (DoH).",
+      "id": "DNSOverHTTPS",
+      "keys": [
+        "Enabled",
+        "ExcludedDomains",
+        "Fallback",
+        "Locked",
+        "ProviderURL"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "63",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1852",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Startup",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Don't check if Firefox is the default browser at startup.",
+      "id": "DontCheckDefaultBrowser",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1901",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Downloads",
+      "compatibility": {
+        "firefox": {
+          "version_added": "68"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "68"
+        }
+      },
+      "description": "Set and lock the download directory.",
+      "id": "DownloadDirectory",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "68",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1914",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "string"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Configure tracking protection.",
+      "id": "EnableTrackingProtection",
+      "keys": [
+        "BaselineExceptions",
+        "Category",
+        "ConvenienceExceptions",
+        "Cryptomining",
+        "EmailTracking",
+        "Exceptions",
+        "Fingerprinting",
+        "Locked",
+        "SuspectedFingerprinting",
+        "Value"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1927",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Content settings",
+      "compatibility": {
+        "firefox": {
+          "version_added": "77"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "68.9.0"
+        }
+      },
+      "description": "Enable or disable Encrypted Media Extensions and optionally lock it.",
+      "id": "EncryptedMediaExtensions",
+      "keys": [
+        "Enabled",
+        "Locked"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "77",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2038",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "102"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "102"
+        }
+      },
+      "description": "Disable warnings based on file extension for specific file types on domains.",
+      "id": "ExemptDomainFileTypePairsFromFileTypeDownloadWarnings",
+      "itemKeys": [
+        "domains",
+        "file_extension"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "102",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2064",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "array"
+    },
+    {
+      "category": "Extensions",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": false
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Control the installation, uninstallation and locking of extensions.",
+      "id": "Extensions",
+      "keys": [
+        "Install",
+        "Locked",
+        "Uninstall"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2098",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Extensions",
+      "compatibility": {
+        "firefox": {
+          "version_added": "69"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "68.1.0"
+        },
+        "notes": "From Firefox 85 / Firefox ESR 78.7, a theme installed by this policy becomes the active theme."
+      },
+      "description": "Manage all aspects of extensions.",
+      "id": "ExtensionSettings",
+      "keys": [
+        "*"
+      ],
+      "restartRequired": false,
+      "review": "draft",
+      "since": "69",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2140",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Extensions",
+      "compatibility": {
+        "firefox": {
+          "version_added": "67"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60.7.0"
+        }
+      },
+      "description": "Control extension updates.",
+      "id": "ExtensionUpdate",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "67",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2363",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Startup",
+      "compatibility": {
+        "firefox": {
+          "version_added": "68"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "68"
+        }
+      },
+      "description": "Customize the Firefox Home page.",
+      "id": "FirefoxHome",
+      "keys": [
+        "Highlights",
+        "Locked",
+        "Pocket",
+        "Search",
+        "Snippets",
+        "SponsoredPocket",
+        "SponsoredStories",
+        "SponsoredTopSites",
+        "Stories",
+        "TopSites",
+        "Weather",
+        "Widgets"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "68",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2376",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Search",
+      "compatibility": {
+        "firefox": {
+          "version_added": "118"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "115.3.0"
+        },
+        "notes": "Only available in some regions and locales."
+      },
+      "description": "Configure Firefox Suggest.",
+      "id": "FirefoxSuggest",
+      "keys": [
+        "ImproveSuggest",
+        "Locked",
+        "OnlineEnabled",
+        "SponsoredSuggestions",
+        "WebSuggestions"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "118",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2494",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Miscellaneous",
+      "compatibility": {
+        "firefox": {
+          "version_added": "144"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "140.4.0"
+        }
+      },
+      "description": "Configure generative AI features.",
+      "id": "GenerativeAI",
+      "keys": [
+        "Chatbot",
+        "Enabled",
+        "LinkPreviews",
+        "Locked",
+        "SmartWindow",
+        "TabGroups"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "144",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2543",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "104"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "102.2.0"
+        }
+      },
+      "description": "Whether to always go through the DNS server before sending a single word search string to a search engine.",
+      "id": "GoToIntranetSiteForSingleWordEntryInAddressBar",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "104",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2589",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "78"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "78"
+        }
+      },
+      "description": "Configure default application handlers.",
+      "id": "Handlers",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "78",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2602",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Miscellaneous",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Control hardware acceleration.",
+      "id": "HardwareAcceleration",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2701",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Startup",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Configure the default homepage and how Firefox starts.",
+      "id": "Homepage",
+      "keys": [
+        "Additional",
+        "Locked",
+        "NewTabOnRestore",
+        "StartPage",
+        "URL"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2714",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "127"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "128"
+        }
+      },
+      "description": "Configure sites that will not be upgraded to HTTPS.",
+      "id": "HttpAllowlist",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "127",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2783",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "array"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "127"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "128"
+        }
+      },
+      "description": "Configure HTTPS-Only Mode.",
+      "id": "HttpsOnlyMode",
+      "restartRequired": false,
+      "review": "draft",
+      "since": "127",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2797",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "string"
+    },
+    {
+      "category": "Extensions",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Configure the default extension install policy as well as origins for extension installs are allowed.",
+      "id": "InstallAddonsPermission",
+      "keys": [
+        "Allow",
+        "Default"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2832",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "149"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "153"
+        }
+      },
+      "description": "Control whether Firefox's built-in IP Protection (VPN) is available to users. When disabled, the feature is turned off and cannot be used.",
+      "id": "IPProtectionAvailable",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "149",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2859",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Miscellaneous",
+      "compatibility": {
+        "firefox": {
+          "version_added": "70"
+        },
+        "firefox_enterprise": {
+          "version_added": false
+        },
+        "firefox_esr": {
+          "version_added": "68.2.0"
+        },
+        "notes": [
+          "Only applicable to Windows.",
+          "Only takes effect when set through Group Policy. Firefox ignores it in `policies.json`."
+        ]
+      },
+      "description": "Disable the feature enforcing a separate profile for each installation.",
+      "id": "LegacyProfiles",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "70",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2872",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "76"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "78"
+        }
+      },
+      "description": "Enable default legacy SameSite cookie behavior setting.",
+      "id": "LegacySameSiteCookieBehaviorEnabled",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "76",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2889",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "76"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "78"
+        }
+      },
+      "description": "Revert to legacy SameSite behavior for cookies on specified sites.",
+      "id": "LegacySameSiteCookieBehaviorEnabledForDomainList",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "76",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2902",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "array"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "68"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "68"
+        }
+      },
+      "description": "Enable linking to local files by origin.",
+      "id": "LocalFileLinks",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "68",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2918",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "array"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "145"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "153"
+        }
+      },
+      "description": "Configure local network access security features.",
+      "id": "LocalNetworkAccess",
+      "keys": [
+        "BlockTrackers",
+        "EnablePrompting",
+        "Enabled",
+        "Locked",
+        "SkipDomains"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "145",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2934",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Bookmarks",
+      "compatibility": {
+        "firefox": {
+          "version_added": "83"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "78.5.0"
+        }
+      },
+      "description": "Configures a list of bookmarks managed by an administrator that cannot be changed by the user.",
+      "id": "ManagedBookmarks",
+      "itemKeys": [
+        "children",
+        "favicon",
+        "name",
+        "toplevel_name",
+        "url"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "83",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2975",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "array"
+    },
+    {
+      "category": "Device update settings",
+      "compatibility": {
+        "firefox": {
+          "version_added": "87"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "91"
+        }
+      },
+      "description": "Switch to manual updates only.",
+      "id": "ManualAppUpdateOnly",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "87",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3062",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Authentication",
+      "compatibility": {
+        "firefox": {
+          "version_added": "132.0.1"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "128.5.0"
+        },
+        "notes": "Only applicable to macOS."
+      },
+      "description": "Allow single sign-on for Microsoft Entra accounts.",
+      "id": "MicrosoftEntraSSO",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "132.0.1",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3075",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "67"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60.7.0"
+        }
+      },
+      "description": "Enable or disable network prediction (DNS prefetching).",
+      "id": "NetworkPrediction",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "67",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3089",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Startup",
+      "compatibility": {
+        "firefox": {
+          "version_added": "68"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "68"
+        }
+      },
+      "description": "Enable or disable the New Tab page.",
+      "id": "NewTabPage",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "68",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3102",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Bookmarks",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Disable the creation of default bookmarks.",
+      "id": "NoDefaultBookmarks",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3115",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Password manager",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Control whether or not Firefox offers to save passwords.",
+      "id": "OfferToSaveLogins",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3128",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Password manager",
+      "compatibility": {
+        "firefox": {
+          "version_added": "70"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "68.2.0"
+        }
+      },
+      "description": "Sets the default value of 'signon.rememberSignons' without locking it.",
+      "id": "OfferToSaveLoginsDefault",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "70",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3141",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Startup",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        },
+        "notes": "Multiple URLs separated by `|` are accepted from Firefox 83 / Firefox ESR 78.5."
+      },
+      "description": "Override the first run page.",
+      "id": "OverrideFirstRunPage",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3154",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "string"
+    },
+    {
+      "category": "Startup",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Override the upgrade page.",
+      "id": "OverridePostUpdatePage",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3168",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "unknown"
+    },
+    {
+      "category": "Password manager",
+      "compatibility": {
+        "firefox": {
+          "version_added": "70"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "68.2.0"
+        },
+        "notes": [
+          "Blocking `about:logins` was added in Firefox 70 / Firefox ESR 78.",
+          "From Firefox 153 / Firefox ESR 153, `false` also turns off the passwords sidebar."
+        ]
+      },
+      "description": "Enable or disable saving passwords to the password manager. If disabled, Passwords (about:logins) is also blocked.",
+      "id": "PasswordManagerEnabled",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "70",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3181",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Password manager",
+      "compatibility": {
+        "firefox": {
+          "version_added": "101"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "91.10.0"
+        }
+      },
+      "description": "Prevent Firefox from saving passwords for specific sites.",
+      "id": "PasswordManagerExceptions",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "101",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3198",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "array"
+    },
+    {
+      "category": "Printing",
+      "compatibility": {
+        "firefox": {
+          "version_added": "77"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "68.9.0"
+        }
+      },
+      "description": "Disable or configure PDF.js, the built-in PDF viewer.",
+      "id": "PDFjs",
+      "keys": [
+        "EnablePermissions",
+        "Enabled"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "77",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3212",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Content settings",
+      "compatibility": {
+        "firefox": {
+          "version_added": "62"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60.2.0"
+        }
+      },
+      "description": "Set permissions associated with camera, microphone, location, notifications, autoplay, and virtual reality.",
+      "id": "Permissions",
+      "keys": [
+        "Autoplay",
+        "Camera",
+        "Location",
+        "Microphone",
+        "Notifications",
+        "ScreenShare",
+        "VirtualReality"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "62",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3238",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Content settings",
+      "compatibility": {
+        "firefox": {
+          "version_added": "78"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "78"
+        }
+      },
+      "description": "Enable or disable Picture-in-Picture as well as prevent the user from enabling or disabling it (Locked).",
+      "id": "PictureInPicture",
+      "keys": [
+        "Enabled",
+        "Locked"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "78",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3491",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Content settings",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Allow certain websites to display popups and be redirected by third-party frames.",
+      "id": "PopupBlocking",
+      "keys": [
+        "Allow",
+        "Default",
+        "Locked"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3517",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "127"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "128"
+        }
+      },
+      "description": "Enable post-quantum key agreement for TLS.",
+      "id": "PostQuantumKeyAgreementEnabled",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "127",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3550",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "68"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "68"
+        }
+      },
+      "description": "Set and lock preferences.",
+      "id": "Preferences",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "68",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3563",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Password manager",
+      "compatibility": {
+        "firefox": {
+          "version_added": "79"
+        },
+        "firefox_enterprise": {
+          "version_added": false
+        },
+        "firefox_esr": {
+          "version_added": "78.1.0"
+        }
+      },
+      "description": "Require or prevent using a primary (formerly master) password.",
+      "id": "PrimaryPassword",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "79",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3648",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Printing",
+      "compatibility": {
+        "firefox": {
+          "version_added": "120"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "115.5.0"
+        }
+      },
+      "description": "Enable or disable printing.",
+      "id": "PrintingEnabled",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "120",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3661",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Browsing restrictions",
+      "compatibility": {
+        "firefox": {
+          "version_added": "130"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "128.3.0"
+        }
+      },
+      "description": "Set availability of private browsing mode.",
+      "id": "PrivateBrowsingModeAvailability",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "130",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3674",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "number"
+    },
+    {
+      "category": "Downloads",
+      "compatibility": {
+        "firefox": {
+          "version_added": "68"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "68"
+        }
+      },
+      "description": "Ask where to save each file before downloading.",
+      "id": "PromptForDownloadLocation",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "68",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3704",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Configure proxy settings.",
+      "id": "Proxy",
+      "keys": [
+        "AutoConfigURL",
+        "AutoLogin",
+        "FTPProxy",
+        "HTTPProxy",
+        "Locked",
+        "Mode",
+        "Passthrough",
+        "SOCKSProxy",
+        "SOCKSVersion",
+        "SSLProxy",
+        "UseHTTPProxyForAllProtocols",
+        "UseProxyForDNS"
+      ],
+      "restartRequired": false,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3717",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Miscellaneous",
+      "compatibility": {
+        "firefox": {
+          "version_added": "150"
+        },
+        "firefox_enterprise": {
+          "version_added": "150"
+        },
+        "firefox_esr": {
+          "version_added": "153"
+        }
+      },
+      "description": "Control relaunch behavior.",
+      "id": "RelaunchRequired",
+      "keys": [
+        "NotificationPeriodHours",
+        "RestartTimeOfDay"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "150",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3831",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Miscellaneous",
+      "compatibility": {
+        "firefox": {
+          "version_added": "64"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60.4.0"
+        },
+        "notes": "A string value is accepted from Firefox 68 / Firefox ESR 68, so an empty value (`\"\"`) can be set. Earlier versions accept only an array."
+      },
+      "description": "Set the list of requested locales for the application in order of preference.",
+      "id": "RequestedLocales",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "64",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3868",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": [
+        "string",
+        "array"
+      ]
+    },
+    {
+      "category": "Local data storage",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        },
+        "notes": "The object form was added in Firefox 68 / Firefox ESR 68. Earlier versions accept only `true` / `false`."
+      },
+      "description": "Clear specified data on shutdown, such as History, Cookies, Logins, Cache, Form History, Site Preferences and Offline Website Data.",
+      "id": "SanitizeOnShutdown",
+      "keys": [
+        "Cache",
+        "Cookies",
+        "Downloads",
+        "Exceptions",
+        "FormData",
+        "History",
+        "Locked",
+        "OfflineApps",
+        "Sessions",
+        "SiteSettings"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3885",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": [
+        "boolean",
+        "object"
+      ]
+    },
+    {
+      "category": "Search",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Set whether or not search bar is displayed.",
+      "id": "SearchBar",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3956",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "string"
+    },
+    {
+      "category": "Search",
+      "compatibility": {
+        "firefox": {
+          "version_added": "139"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Configure search engine settings.",
+      "id": "SearchEngines",
+      "keys": [
+        "Add",
+        "Default",
+        "DefaultPrivate",
+        "PreventInstalls",
+        "Remove"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "139",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3981",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Search",
+      "compatibility": {
+        "firefox": {
+          "version_added": "68"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "68"
+        }
+      },
+      "description": "Enable search suggestions.",
+      "id": "SearchSuggestEnabled",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "68",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4089",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Certificate management",
+      "compatibility": {
+        "firefox": {
+          "version_added": "64"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60.4.0"
+        }
+      },
+      "description": "Install PKCS #11 modules.",
+      "id": "SecurityDevices",
+      "keys": [
+        "Add",
+        "Delete"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "64",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4102",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Startup",
+      "compatibility": {
+        "firefox": {
+          "version_added": "88"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "78.10.0"
+        }
+      },
+      "description": "Show the home button on the toolbar.",
+      "id": "ShowHomeButton",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "88",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4155",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Browsing restrictions",
+      "compatibility": {
+        "firefox": {
+          "version_added": "150"
+        },
+        "firefox_enterprise": {
+          "version_added": "150"
+        },
+        "firefox_esr": {
+          "version_added": "153"
+        }
+      },
+      "description": "Fine grained control over policies for specific sites.",
+      "id": "SitePolicies",
+      "itemKeys": [
+        "Exceptions",
+        "Match",
+        "Policies"
+      ],
+      "restartRequired": false,
+      "review": "draft",
+      "since": "150",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4168",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "array"
+    },
+    {
+      "category": "Startup",
+      "compatibility": {
+        "firefox": {
+          "version_added": "138"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "140"
+        }
+      },
+      "description": "Configure display settings for the Firefox Terms of Use and Privacy Notice on startup. Reminder: Under the Enterprise Agreement and Data Processing Addendum, your organization is responsible for sharing any legally required notices with your Users and for their use of the Services.",
+      "id": "SkipTermsOfUse",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "138",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4255",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "66"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60.6.0"
+        }
+      },
+      "description": "Set and lock the maximum version of TLS.",
+      "id": "SSLVersionMax",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "66",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4268",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "string"
+    },
+    {
+      "category": "Network security",
+      "compatibility": {
+        "firefox": {
+          "version_added": "66"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60.6.0"
+        }
+      },
+      "description": "Set and lock the minimum version of TLS.",
+      "id": "SSLVersionMin",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "66",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4287",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "string"
+    },
+    {
+      "category": "Downloads",
+      "compatibility": {
+        "firefox": {
+          "version_added": "102"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "102"
+        }
+      },
+      "description": "Force downloads to start off in a local, temporary location rather than the default download directory.",
+      "id": "StartDownloadsInTempDirectory",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "102",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4306",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Browser UI",
+      "compatibility": {
+        "firefox": {
+          "version_added": "67"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60.7.0"
+        }
+      },
+      "description": "Add a menuitem to the help menu for specifying support information.",
+      "id": "SupportMenu",
+      "keys": [
+        "AccessKey",
+        "Title",
+        "URL"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "67",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4319",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Content settings",
+      "compatibility": {
+        "firefox": {
+          "version_added": "126"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "128"
+        }
+      },
+      "description": "Enable or disable webpage translation.",
+      "id": "TranslateEnabled",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "126",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4347",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Miscellaneous",
+      "compatibility": {
+        "firefox": {
+          "version_added": "75"
+        },
+        "firefox_enterprise": {
+          "version_added": false
+        },
+        "firefox_esr": {
+          "version_added": "68.7.0"
+        }
+      },
+      "description": "Prevent Firefox from messaging the user in certain situations.",
+      "id": "UserMessaging",
+      "keys": [
+        "ExtensionRecommendations",
+        "FeatureRecommendations",
+        "FirefoxLabs",
+        "Locked",
+        "MoreFromMozilla",
+        "SkipOnboarding",
+        "UrlbarInterventions",
+        "WhatsNew"
+      ],
+      "restartRequired": true,
+      "review": "draft",
+      "since": "75",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4360",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Printing",
+      "compatibility": {
+        "firefox": {
+          "version_added": "102"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "102"
+        }
+      },
+      "description": "Use the system print dialog instead of the print preview window.",
+      "id": "UseSystemPrintDialog",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "102",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4409",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Search",
+      "compatibility": {
+        "firefox": {
+          "version_added": "144"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "153"
+        }
+      },
+      "description": "Enable or disable visual search.",
+      "id": "VisualSearchEnabled",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "144",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4422",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Browsing restrictions",
+      "compatibility": {
+        "firefox": {
+          "version_added": "60"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "60"
+        }
+      },
+      "description": "Block websites from being visited.",
+      "id": "WebsiteFilter",
+      "keys": [
+        "Block",
+        "Exceptions"
+      ],
+      "restartRequired": false,
+      "review": "draft",
+      "since": "60",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4435",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "object"
+    },
+    {
+      "category": "Authentication",
+      "compatibility": {
+        "firefox": {
+          "version_added": "91"
+        },
+        "firefox_enterprise": {
+          "version_added": "149"
+        },
+        "firefox_esr": {
+          "version_added": "91"
+        },
+        "notes": "Only applicable to Windows."
+      },
+      "description": "Allow Windows single sign-on for Microsoft, work, and school accounts.",
+      "id": "WindowsSSO",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "91",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4472",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    },
+    {
+      "category": "Content settings",
+      "compatibility": {
+        "firefox": {
+          "version_added": "151"
+        },
+        "firefox_enterprise": {
+          "version_added": "151"
+        },
+        "firefox_esr": {
+          "version_added": "153"
+        }
+      },
+      "description": "Enable or disable support for the XSLTProcessor JavaScript API and the XSLT processing instruction.",
+      "id": "XSLTEnabled",
+      "restartRequired": true,
+      "review": "draft",
+      "since": "151",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4486",
+          "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "type": "boolean"
+    }
+  ],
+  "revision": "FIREFOX_162_0_1_RELEASE"
+}

@@ -1,0 +1,182 @@
+{
+  "crossCheckId": "X5.1",
+  "track": "R5",
+  "status": "conflict",
+  "created": "2026-12-20",
+  "record": {
+    "file": "research/emulation/cdp-protocol.json",
+    "pointer": "/records/21/commands/9",
+    "domain": "Emulation",
+    "value": {
+      "deprecated": false,
+      "experimental": false,
+      "line": 264,
+      "name": "setDeviceMetricsOverride",
+      "parameters": [
+        {
+          "name": "width",
+          "type": "integer"
+        },
+        {
+          "name": "height",
+          "type": "integer"
+        },
+        {
+          "name": "deviceScaleFactor",
+          "type": "number"
+        },
+        {
+          "name": "mobile",
+          "type": "boolean"
+        },
+        {
+          "experimental": true,
+          "name": "scale",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "experimental": true,
+          "name": "screenWidth",
+          "optional": true,
+          "type": "integer"
+        },
+        {
+          "experimental": true,
+          "name": "screenHeight",
+          "optional": true,
+          "type": "integer"
+        },
+        {
+          "experimental": true,
+          "name": "positionX",
+          "optional": true,
+          "type": "integer"
+        },
+        {
+          "experimental": true,
+          "name": "positionY",
+          "optional": true,
+          "type": "integer"
+        },
+        {
+          "experimental": true,
+          "name": "dontSetVisibleSize",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "screenOrientation",
+          "optional": true,
+          "type": "ScreenOrientation"
+        },
+        {
+          "experimental": true,
+          "name": "viewport",
+          "optional": true,
+          "type": "Page.Viewport"
+        },
+        {
+          "deprecated": true,
+          "experimental": true,
+          "name": "displayFeature",
+          "optional": true,
+          "type": "DisplayFeature"
+        },
+        {
+          "deprecated": true,
+          "experimental": true,
+          "name": "devicePosture",
+          "optional": true,
+          "type": "DevicePosture"
+        },
+        {
+          "enum": [
+            "overlay",
+            "classic",
+            "default"
+          ],
+          "experimental": true,
+          "name": "scrollbarType",
+          "optional": true,
+          "type": "enum"
+        },
+        {
+          "experimental": true,
+          "name": "screenOrientationLockEmulation",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "enum": [
+            "enable",
+            "default"
+          ],
+          "experimental": true,
+          "name": "viewportMeta",
+          "optional": true,
+          "type": "enum"
+        },
+        {
+          "enum": [
+            "mobile",
+            "default"
+          ],
+          "experimental": true,
+          "name": "textLayoutMode",
+          "optional": true,
+          "type": "enum"
+        }
+      ],
+      "returns": []
+    },
+    "domainSources": [
+      {
+        "kind": "dataset",
+        "name": "devtools-protocol (npm)",
+        "retrieved": "2026-12-20",
+        "url": "https://github.com/ChromeDevTools/devtools-protocol/blob/v0.0.1778351/pdl/domains/Emulation.pdl#L8",
+        "version": "0.0.1778351"
+      }
+    ],
+    "note": "Copy of the first-pass record (collector-generated; the file itself is not edited)"
+  },
+  "firstPass": {
+    "value": {
+      "scrollbarType": [
+        "overlay",
+        "classic",
+        "default"
+      ]
+    },
+    "sources": [
+      {
+        "kind": "dataset",
+        "name": "devtools-protocol (npm)",
+        "retrieved": "2026-12-20",
+        "url": "https://github.com/ChromeDevTools/devtools-protocol/blob/v0.0.1778351/pdl/domains/Emulation.pdl#L8",
+        "version": "0.0.1778351"
+      }
+    ]
+  },
+  "crossCheck": {
+    "value": {
+      "scrollbarType": [
+        "overlay",
+        "default"
+      ]
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "third_party/blink/public/devtools_protocol/domains/Emulation.pdl",
+        "revision": "159.0.8154.112",
+        "lines": "310-318",
+        "checked": "2026-12-20"
+      }
+    ],
+    "observation": "The npm package Emulation.pdl adds \"classic\" (comment: emulates classic scrollbars; overrides mobile; fails on Android, iOS and ChromeOS). The pinned-tag file has only overlay and default. A diff of the two files also shows the screen-settings bounds comments added in npm, and setVirtualKeyboardGeometryOverride present only at the pinned tag (already listed in cdp-protocol-versions.json npmVsPinned)."
+  },
+  "suggestedResolution": "Build cdp-protocol.json from the pinned-tag PDL (as cdp-protocol-versions.json does), or extend npmVsPinned to compare parameters and enum values and flag records that differ."
+}

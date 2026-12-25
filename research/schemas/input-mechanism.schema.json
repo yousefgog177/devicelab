@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/input-mechanism.schema.json",
+  "title": "R12 input automation mechanism record file",
+  "description": "research/accessibility/input-mechanisms.json: one record per way an automation client generates input or handles a browser-level interaction (file chooser, dialog, download, hit test), with whether the page sees trusted events and what else is page-visible.",
+  "type": "object",
+  "required": ["records"],
+  "properties": {
+    "$comment": { "type": "string" },
+    "records": { "type": "array", "items": { "$ref": "#/$defs/record" } }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "action", "protocol", "method", "browsers", "trusted", "status", "sources", "review"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^input:" },
+        "action": { "enum": ["pointer-mouse", "keyboard", "text-insert", "ime-composition", "drag-drop", "touch", "gesture", "actions", "file-chooser", "js-dialog", "download", "hit-test"] },
+        "protocol": { "enum": ["cdp", "webdriver-bidi", "webdriver", "juggler", "webkit-inspector", "injected-script", "os-injection"] },
+        "method": { "type": "string" },
+        "browsers": { "type": "array", "items": { "type": "string" } },
+        "trusted": { "description": "Whether page-observed events have isTrusted true", "enum": [true, false, "n/a", "needs-probe"] },
+        "trustedBasis": { "type": "string" },
+        "pageVisibleEffects": { "type": "array", "items": { "type": "string" } },
+        "usedBy": { "type": "array", "items": { "type": "string" } },
+        "status": { "enum": ["documented", "needs-probe", "unverified"] },
+        "probe": { "type": "string", "description": "The probe that confirms or measures the record on reference hosts" },
+        "sources": { "$ref": "common.schema.json#/$defs/sources" },
+        "review": { "$ref": "common.schema.json#/$defs/review" }
+      }
+    }
+  }
+}

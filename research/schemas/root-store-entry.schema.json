@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/root-store-entry.schema.json",
+  "title": "R8 root-store entry (root-stores.json)",
+  "description": "One record per certificate per store version: Chrome Root Store trust anchors and additional (intermediate) certs, Mozilla NSS builtins with TLS trust bits and distrust-after dates, Apple trust store roots.",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "const": "root-stores"
+    },
+    "revision": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "store",
+        "revision",
+        "kind",
+        "name",
+        "sha256",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "store": {
+          "enum": [
+            "chrome-root-store",
+            "mozilla-nss-builtins",
+            "apple-trust-store"
+          ]
+        },
+        "revision": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "trust-anchor",
+            "additional-cert"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "constraints": {
+          "type": "array"
+        },
+        "distrustAfter": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "serverAuthTrust": {
+          "type": "string"
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      }
+    }
+  }
+}

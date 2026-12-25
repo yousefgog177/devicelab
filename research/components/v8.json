@@ -1,0 +1,111 @@
+{
+  "binaryMB": null,
+  "binding": "rusty_v8 (Rust) out of process, exposed to Node.js over IPC",
+  "bindingBasis": "design (plans/01-research.md R7, plans/05-lite-engine.md); not yet validated by a spike",
+  "build": {
+    "plannedSpike": "CI build on win-x64/arm64, mac-x64/arm64, linux-x64/arm64 (glibc and musl) at each versionMap revision; record recipe, buildMinutes, binaryMB, linkMode and binding surface.",
+    "recipe": null,
+    "status": "needs-build"
+  },
+  "buildMinutes": null,
+  "component": "v8",
+  "families": [
+    "chromium"
+  ],
+  "licence": {
+    "file": "LICENSE",
+    "spdx": "BSD-3-Clause"
+  },
+  "linkMode": null,
+  "platforms": {
+    "linux-arm64": "needs-build",
+    "linux-arm64-musl": "needs-build",
+    "linux-x64": "needs-build",
+    "linux-x64-musl": "needs-build",
+    "mac-arm64": "needs-build",
+    "mac-x64": "needs-build",
+    "win-arm64": "needs-build",
+    "win-x64": "needs-build"
+  },
+  "prebuiltUpstream": {
+    "matches": "none of the M1 set: rusty_v8 v158.1.0 embeds V8 15.8.62.23 (README) while Chrome 159 uses V8 15.9.128.73; a rusty_v8 build against V8 15.9 is needed",
+    "project": "denoland/rusty_v8",
+    "release": "v158.1.0",
+    "targets": {
+      "linux-arm64": "aarch64-unknown-linux-gnu",
+      "linux-arm64-musl": "aarch64-unknown-linux-musl",
+      "linux-x64": "x86_64-unknown-linux-gnu",
+      "linux-x64-musl": "x86_64-unknown-linux-musl",
+      "mac-arm64": "aarch64-apple-darwin",
+      "mac-x64": "x86_64-apple-darwin",
+      "win-arm64": "aarch64-pc-windows-msvc",
+      "win-x64": "x86_64-pc-windows-msvc"
+    },
+    "url": "https://github.com/denoland/rusty_v8/releases/expanded_assets/v158.1.0",
+    "v8Version": "15.8.62.23"
+  },
+  "review": "draft",
+  "role": "JavaScript engine",
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "3331",
+      "path": "DEPS",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "include/v8-version.h",
+      "repo": "chromium.googlesource.com/v8/v8",
+      "revision": "ac27cdef9f6b34eb0df0842974001cc4fcca4dbc"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "package.json",
+      "repo": "brave/brave-core",
+      "revision": "v1.101.67"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "LICENSE",
+      "repo": "chromium.googlesource.com/v8/v8",
+      "revision": "ac27cdef9f6b34eb0df0842974001cc4fcca4dbc"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://github.com/denoland/rusty_v8/releases/expanded_assets/v158.1.0"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "README.md",
+      "repo": "denoland/rusty_v8",
+      "revision": "v158.1.0"
+    }
+  ],
+  "versionMap": {
+    "brave-1.101": {
+      "engineTag": "159.0.8154.113",
+      "revision": "ac27cdef9f6b34eb0df0842974001cc4fcca4dbc",
+      "version": "15.9.128.73"
+    },
+    "chrome-159": {
+      "engineTag": "159.0.8154.112",
+      "revision": "ac27cdef9f6b34eb0df0842974001cc4fcca4dbc",
+      "version": "15.9.128.73"
+    },
+    "edge-159": {
+      "engineTag": "159.0.8154.112",
+      "note": "Edge does not publish its Chromium build; assumed Chromium 159 at the Chrome pin",
+      "revision": "ac27cdef9f6b34eb0df0842974001cc4fcca4dbc",
+      "status": "unverified",
+      "version": "15.9.128.73"
+    }
+  }
+}

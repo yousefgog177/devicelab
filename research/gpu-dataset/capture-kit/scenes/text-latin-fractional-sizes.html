@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devicelab scene: text-latin-fractional-sizes</title>
+<!-- devicelab capture kit DOM scene (kit 0.3.0): fractional font sizes and 0.1px letter-spacing steps. -->
+<style>
+html, body { margin: 0; padding: 0; width: 800px; height: 600px; overflow: hidden; background: #fff; color: #000; }
+body { font: 16px/1.2 sans-serif; }
+section { padding: 4px 8px 0; white-space: nowrap; overflow: hidden; }
+h6 { margin: 0; font: 10px/12px monospace; color: #555; }
+.sans { font-family: sans-serif; } .serif { font-family: serif; } .mono { font-family: monospace; }
+.ls div { font-size: 13.333px; line-height: 17px; }
+</style>
+</head>
+<body>
+<section id="sizes"></section>
+<section class="ls" id="ls"></section>
+<script>
+const TEXT = 'Hamburgefonstiv quick brown fox 0123456789';
+const SIZES = [12.5, 13.333, 15.75];
+const sizes = document.getElementById('sizes');
+for (const fam of ['sans', 'serif', 'mono']) {
+  const g = document.createElement('div'); g.className = fam; g.dataset.fp = `sizes-${fam}`;
+  const h = document.createElement('h6'); h.textContent = `${fam}: 12.5 / 13.333 / 15.75 px, regular and bold`; sizes.append(h);
+  for (const s of SIZES) for (const w of ['normal', 'bold']) {
+    const d = document.createElement('div'); d.style.fontSize = `${s}px`; d.style.fontWeight = w; d.textContent = `${s}px ${TEXT}`; g.append(d);
+  }
+  sizes.append(g);
+}
+// letter-spacing 0 .. 1.0 px in 0.1 px steps at 13.333 px (sans-serif), then a subpixel x-offset sweep
+const ls = document.getElementById('ls'); ls.dataset.fp = 'letter-spacing-sans';
+const h = document.createElement('h6'); h.textContent = 'letter-spacing 0..1.0px (0.1px steps), 13.333px sans-serif; then margin-left 0..0.75px'; ls.append(h);
+const STEPS = [];
+for (let i = 0; i <= 10; i++) { const v = +(i / 10).toFixed(1); STEPS.push(v); const d = document.createElement('div'); d.style.letterSpacing = `${v}px`; d.textContent = `${v.toFixed(1)} ${TEXT}`; ls.append(d); }
+for (const off of [0, 0.25, 0.5, 0.75]) { const d = document.createElement('div'); d.style.marginLeft = `${off}px`; d.textContent = `x+${off} ${TEXT}`; ls.append(d); }
+window.__devicelabScene = { scene: 'text-latin-fractional-sizes', version: 1, ready: (async () => { await document.fonts.ready; return { sizesPx: SIZES, letterSpacingPx: STEPS, xOffsetsPx: [0, 0.25, 0.5, 0.75] }; })() };
+</script>
+</body>
+</html>

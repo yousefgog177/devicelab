@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devicelab scene: layout-flex-grid-rounding</title>
+<!-- devicelab capture kit DOM scene (kit 0.3.0): flex and grid tracks dividing 100px (and 99.5 / 100.25 / 101px) into 3
+     and 7 parts; alternating colours show where each engine puts the leftover fraction. Track rects are read back. -->
+<style>
+html, body { margin: 0; padding: 0; width: 800px; height: 600px; overflow: hidden; background: #fff; }
+.c { position: absolute; height: 24px; outline: 1px solid #ccc; }
+.flex { display: flex; } .flex > div { flex: 1 1 0; min-width: 0; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); } .grid7 { display: grid; grid-template-columns: repeat(7, 1fr); }
+.c > div:nth-child(odd) { background: #000; } .c > div:nth-child(even) { background: #f00; }
+.v { position: absolute; width: 24px; outline: 1px solid #ccc; display: flex; flex-direction: column; }
+.v > div { flex: 1 1 0; } .v > div:nth-child(odd) { background: #00f; } .v > div:nth-child(even) { background: #0c0; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const root = document.getElementById('root');
+const WIDTHS = [100, 99.5, 100.25, 101, 33.3333];
+const KINDS = [['flex', 3], ['flex', 7], ['grid3', 3], ['grid7', 7]];
+const boxes = [];
+WIDTHS.forEach((w, i) => KINDS.forEach(([k, n], j) => {
+  for (const xoff of [0, 0.5]) {
+    const c = document.createElement('div'); c.className = `c ${k}`; c.style.width = `${w}px`; c.style.left = `${10 + j * 190 + (xoff ? 95 : 0) + xoff}px`; c.style.top = `${10 + i * 40}px`;
+    for (let m = 0; m < n; m++) c.append(document.createElement('div'));
+    root.append(c); boxes.push({ kind: k, parts: n, width: w, xOffset: xoff, el: c });
+  }
+}));
+// vertical flex columns dividing 100px heights into 3 and 7
+[[100, 3], [100, 7], [99.5, 3], [100.25, 7], [101, 7]].forEach(([h, n], i) => {
+  const c = document.createElement('div'); c.className = 'v'; c.style.height = `${h}px`; c.style.left = `${10 + i * 40}px`; c.style.top = '220px';
+  for (let m = 0; m < n; m++) c.append(document.createElement('div'));
+  root.append(c); boxes.push({ kind: 'flex-column', parts: n, width: h, xOffset: 0, el: c });
+});
+// nested: 7 grid tracks each split by a 3-item flex
+const nested = document.createElement('div'); nested.className = 'c grid7'; nested.style.cssText += 'width:700px;left:10px;top:340px;height:40px';
+for (let m = 0; m < 7; m++) { const f = document.createElement('div'); f.className = 'flex'; f.style.background = 'none'; for (let q = 0; q < 3; q++) { const x = document.createElement('div'); x.style.background = ['#000', '#f00', '#fc0'][q]; f.append(x); } nested.append(f); }
+root.append(nested);
+const r6 = (v) => +v.toFixed(6);
+window.__devicelabScene = { scene: 'layout-flex-grid-rounding', version: 1, ready: (async () => ({
+  devicePixelRatio,
+  tracks: boxes.map((b) => ({ kind: b.kind, parts: b.parts, size: b.width, xOffset: b.xOffset, items: [...b.el.children].map((e) => { const r = e.getBoundingClientRect(); return b.kind === 'flex-column' ? [r6(r.top), r6(r.height)] : [r6(r.left), r6(r.width)]; }) })),
+}))() };
+</script>
+</body>
+</html>

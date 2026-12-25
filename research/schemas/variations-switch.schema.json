@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/variations-switch.schema.json",
+  "title": "Chromium variations / field-trial switch or fact",
+  "type": "object",
+  "required": [
+    "records"
+  ],
+  "properties": {
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "probe": {
+      "type": "string"
+    },
+    "captures": {
+      "type": "string"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "role",
+        "description",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "switch": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "enum": [
+            "pin-feature-state",
+            "testing-config",
+            "seed-source",
+            "filter-override",
+            "safe-mode",
+            "internal",
+            "fact"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "definedIn": {
+          "type": "string"
+        },
+        "seeAlso": {
+          "type": "string"
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      }
+    }
+  }
+}

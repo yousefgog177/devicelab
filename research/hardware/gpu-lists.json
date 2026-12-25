@@ -1,0 +1,4961 @@
+{
+  "collector": "gpu-lists",
+  "counts": {
+    "gpu-driver-bug-list": {
+      "byOs": {
+        "android": 80,
+        "any": 6,
+        "chromeos": 24,
+        "linux": 19,
+        "macosx": 9,
+        "win": 98
+      },
+      "entries": 236,
+      "maxId": 515
+    },
+    "software-rendering-list": {
+      "byOs": {
+        "android": 11,
+        "any": 4,
+        "chromeos": 3,
+        "linux": 21,
+        "macosx": 7,
+        "win": 36
+      },
+      "entries": 82,
+      "maxId": 189
+    }
+  },
+  "generated": "2026-12-20",
+  "method": "Static evaluation of gpu_control_list.cc matching for single-GPU subjects; see tools/collectors/gpu-lists/index.mjs and control-list.mjs",
+  "records": [
+    {
+      "matches": [
+        {
+          "description": "Some drivers are unable to reset the D3D device in the GPU process sandbox",
+          "features": [
+            "exit_on_context_lost"
+          ],
+          "id": 17,
+          "line": 5,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "On Intel GPUs MSAA performance is not acceptable for GPU rasterization",
+          "features": [
+            "msaa_is_slow"
+          ],
+          "id": 132,
+          "line": 387,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable KHR_blend_equation_advanced until cc shaders are updated",
+          "disabledExtensions": [
+            "GL_KHR_blend_equation_advanced",
+            "GL_KHR_blend_equation_advanced_coherent"
+          ],
+          "id": 206,
+          "line": 671,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Accelerated VP9 decoding is hanging on some videos.",
+          "features": [
+            "disable_accelerated_vp9_decode"
+          ],
+          "id": 226,
+          "line": 813,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 21.20.16.4542 (not supplied)"
+          ]
+        },
+        {
+          "description": "Expose WebGL's disjoint_timer_query extensions on platforms with site isolation",
+          "features": [
+            "enable_webgl_timer_query_extensions"
+          ],
+          "id": 256,
+          "line": 946,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Dynamic texture map crashes on Intel drivers less than version 24",
+          "features": [
+            "disable_nv12_dynamic_textures"
+          ],
+          "id": 303,
+          "line": 1198,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 0.0.99.9999 [intel_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Enable HDR video playing through overlay on older Intel Graphics drivers",
+          "features": [
+            "force_rgb10a2_overlay_support"
+          ],
+          "id": 346,
+          "line": 1601,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.6314 (not supplied)"
+          ]
+        },
+        {
+          "description": "Older Windows fails to report BGRA8 overlay support for Intel GPUs",
+          "features": [
+            "enable_bgra8_overlays_with_yuv_overlay_support"
+          ],
+          "id": 347,
+          "line": 1630,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "os.version < 10.0.26100.4061 (given 10.0.26100; needs the full version)"
+          ]
+        },
+        {
+          "description": "8x MSAA for WebGL contexts is slow on Win Intel",
+          "features": [
+            "max_msaa_sample_count_4"
+          ],
+          "id": 360,
+          "line": 1742,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Promote 2 videos to hardware overlays on Windows Intel platforms",
+          "features": [
+            "supports_two_yuv_hardware_overlays"
+          ],
+          "id": 362,
+          "line": 1754,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable software overlays for Intel GPUs. All Skylake+ devices support hw overlays, older devices peform poorly.",
+          "features": [
+            "disable_direct_composition_sw_video_overlays"
+          ],
+          "id": 371,
+          "line": 1861,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Intel GPUs do not promote downscaled overlays",
+          "features": [
+            "no_downscaled_overlay_promotion"
+          ],
+          "id": 380,
+          "line": 1969,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Only enable video processor super resolution on Intel Gen10+ GPUs and NVIDIA GPUs with 530+ drivers",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_version > 27.20.100.8681 (not supplied)"
+          ],
+          "features": [
+            "disable_vp_super_resolution"
+          ],
+          "id": 394,
+          "line": 2077,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional"
+        },
+        {
+          "description": "Don't use MPO on Intel TigerLake GPUs with old drivers due to VideoProcessorBlt crash.",
+          "features": [
+            "disable_direct_composition_video_overlays"
+          ],
+          "id": 395,
+          "line": 2112,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 27.20.100.9168 (not supplied)"
+          ]
+        },
+        {
+          "description": "VP9 decoder rejects submitted bitstream buffer on some old Intel drivers.",
+          "features": [
+            "disable_accelerated_vp9_decode"
+          ],
+          "id": 406,
+          "line": 2201,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 23.20.16.4974 and 23.20.16.5044 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable VP9 HW encode on Intel GPU with old drivers",
+          "features": [
+            "disable_accelerated_vp9_encode"
+          ],
+          "id": 411,
+          "line": 2258,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 30.0.100.9667 (not supplied)"
+          ]
+        },
+        {
+          "description": "Force to use the triple buffer video swap chain of direct composition",
+          "features": [
+            "force_dcomp_triple_buffer_video_swap_chain"
+          ],
+          "id": 413,
+          "line": 2292,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Only enable video processor auto HDR on NVIDIA GPUs with 550.50+ driver",
+          "features": [
+            "disable_vp_auto_hdr"
+          ],
+          "id": 414,
+          "line": 2308,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "GPU process crash when decoding HEVC on Intel with specific drivers.",
+          "features": [
+            "disable_accelerated_hevc_decode"
+          ],
+          "id": 420,
+          "line": 2352,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 20.19.15.4284 and 20.19.15.5172 (not supplied)"
+          ]
+        },
+        {
+          "description": "Updating multiplanar textures crashes in UpdateSubresourc1() with old Intel driver",
+          "features": [
+            "disable_d3d11_update_subresource1"
+          ],
+          "id": 429,
+          "line": 2499,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 21.20.16.4551 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable VP9 temporal layer encoding acceleration on Intel GPUs preceding Rocket Lake",
+          "features": [
+            "disable_vp9_hmft_temporal_encoding"
+          ],
+          "id": 431,
+          "line": 2517,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable VP9 temporal layer encoding acceleration on Intel GPUs with older drivers",
+          "features": [
+            "disable_vp9_hmft_temporal_encoding"
+          ],
+          "id": 432,
+          "line": 2545,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 31.0.101.5590 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable CBR encoding of HEVC on Intel GPUs with older drivers",
+          "features": [
+            "disable_hevc_hmft_cbr_encoding"
+          ],
+          "id": 434,
+          "line": 2584,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.5762 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable overlay promotion for clear video quads when their MPO quads would move",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_version >= 31.0.101.4471 (not supplied)"
+          ],
+          "features": [
+            "disable_video_overlay_if_moving"
+          ],
+          "id": 436,
+          "line": 2619,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional"
+        },
+        {
+          "description": "AV1 RTC decoding may crash driver on some of the Intel devices with old drivers",
+          "features": [
+            "use_first_valid_ref_for_av1_invalid_ref"
+          ],
+          "id": 437,
+          "line": 2648,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.6557 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable DComp texture support on older Windows versions",
+          "features": [
+            "disable_dcomp_texture"
+          ],
+          "id": 443,
+          "line": 2703,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "os.version < 10.0.26100.3624 (given 10.0.26100; needs the full version)"
+          ]
+        },
+        {
+          "description": "Older Intel GPU drivers fail to report BGRA8 overlay support on Windows",
+          "features": [
+            "enable_bgra8_overlays_with_yuv_overlay_support"
+          ],
+          "id": 451,
+          "line": 2780,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.6314 (not supplied)"
+          ]
+        },
+        {
+          "description": "Older Windows fails to report RGB10A2 overlay support for Intel GPUs",
+          "features": [
+            "force_rgb10a2_overlay_support"
+          ],
+          "id": 452,
+          "line": 2797,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "os.version < 10.0.26100.4061 (given 10.0.26100; needs the full version)"
+          ]
+        },
+        {
+          "description": "D3D12 HEVC hardware encoding produces bad images on Intel GPUs when long term reference is used",
+          "features": [
+            "disable_d3d12_hevc_encoding"
+          ],
+          "id": 455,
+          "line": 2858,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.6913 (not supplied)"
+          ]
+        },
+        {
+          "description": "D3D12 AVC hardware encoding does not support LTR on old Intel drivers.",
+          "features": [
+            "disable_d3d12_h264_encoding"
+          ],
+          "id": 459,
+          "line": 2902,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 31.0.101.2111 (not supplied)"
+          ]
+        },
+        {
+          "description": "Intel drivers don't support setting a frame as not referenced in D3D12 H264 encoder",
+          "features": [
+            "disable_d3d12_h264_encoder_non_reference_frames"
+          ],
+          "id": 463,
+          "line": 2962,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Old Intel drivers have video corruption issues for D3D12 AV1 VEA using multi-number reference frames.",
+          "features": [
+            "disable_d3d12_av1_multi_ref_encoding"
+          ],
+          "id": 464,
+          "line": 2975,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.7026 (not supplied)"
+          ]
+        },
+        {
+          "description": "Older (2020) intel iris driver seems to have an elevated crash rate when using HW accelerated video decode.",
+          "features": [
+            "disable_d3d11_video_decoder"
+          ],
+          "id": 465,
+          "line": 2992,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 27.20.100.8439 (not supplied)"
+          ]
+        },
+        {
+          "description": "D3D12 video encode may cause heap corruption on legacy Intel drivers.",
+          "features": [
+            "disable_d3d12_video_encoder"
+          ],
+          "id": 469,
+          "line": 3054,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 30.0.100.9955 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable D3D12 video encoder on Windows versions older 11 24H2",
+          "features": [
+            "disable_d3d12_video_encoder"
+          ],
+          "id": 470,
+          "line": 3070,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "os.version < 10.0.26100.2033 (given 10.0.26100; needs the full version)"
+          ]
+        },
+        {
+          "description": "D3D12 AV1 encoding high and professional profiles query causes unexpected driver behavior on some older drivers.",
+          "features": [
+            "limit_d3d12_av1_profile_to_main"
+          ],
+          "id": 479,
+          "line": 3173,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.6559 (not supplied)"
+          ]
+        },
+        {
+          "description": "D3D12 device creation crashes in legacy Intel drivers during DX12 info collection.",
+          "features": [
+            "disable_dx12_info_collection"
+          ],
+          "id": 495,
+          "line": 3375,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 20.20.1.1 (not supplied)"
+          ]
+        },
+        {
+          "description": "Intel drivers ask for D3D12 encoder recon pictures with an internal layout larger than the coded picture for packed 4:2:2/4:4:4 YUV input formats.",
+          "features": [
+            "d3d12_encode_packed_format_dpb_sizing"
+          ],
+          "id": 502,
+          "line": 3477,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Work around an Intel D3D12 driver issue by keeping the video upload buffers mapped and clearing them before release.",
+          "features": [
+            "d3d12_persistent_upload_buffer_map"
+          ],
+          "id": 510,
+          "line": 3577,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Creating a texture with initial data is unreliable on Intel D3D11 drivers",
+          "features": [
+            "dont_use_d3d11_initial_data"
+          ],
+          "id": 515,
+          "line": 3590,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Accelerated video decode interferes with GPU sandbox on older Intel drivers",
+          "features": [
+            "accelerated_video_decode"
+          ],
+          "id": 78,
+          "line": 390,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 8.15.10.2702 (not supplied)"
+          ]
+        },
+        {
+          "description": "Accelerated video decode on Intel driver 10.18.10.3308 is incompatible with the GPU sandbox",
+          "features": [
+            "accelerated_video_decode"
+          ],
+          "id": 87,
+          "line": 420,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 10.18.10.3308 (not supplied)"
+          ]
+        },
+        {
+          "description": "Intel driver version 8.15.10.1749 causes GPU process hangs.",
+          "features": [
+            "all"
+          ],
+          "id": 94,
+          "line": 501,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 8.15.10.1749 (not supplied)"
+          ]
+        },
+        {
+          "description": "GPU rasterization should only be enabled on NVIDIA, Intel, AMD RX-R2 GPUs with DX11+, certain QC devices+drivers or LISUAN GPUs.",
+          "exceptionNotes": [
+            "exception 1 removes the entry if: d3d11_feature_level >= 11.0 (not supplied)"
+          ],
+          "features": [
+            "gpu_tile_rasterization"
+          ],
+          "id": 122,
+          "line": 817,
+          "list": "software-rendering-list",
+          "match": "conditional"
+        },
+        {
+          "description": "Old Intel drivers cannot reliably support D3D11/WebGL2",
+          "features": [
+            "accelerated_webgl2"
+          ],
+          "id": 145,
+          "line": 1100,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 8.16.0.0 (not supplied)"
+          ]
+        },
+        {
+          "description": "Intel drivers older than 2010 on Windows are possibly unreliable",
+          "features": [
+            "accelerated_webgl",
+            "accelerated_2d_canvas"
+          ],
+          "id": 163,
+          "line": 1154,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 8.15.10.2262 (not supplied)"
+          ]
+        },
+        {
+          "description": "Accelerated video decode is broken with some older Intel drivers.",
+          "features": [
+            "accelerated_video_decode"
+          ],
+          "id": 165,
+          "line": 1188,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 10.18.10.3958 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable hardware MFT video encoder on older Intel drivers",
+          "features": [
+            "accelerated_video_encode"
+          ],
+          "id": 170,
+          "line": 1246,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 0.0.10.0 and 0.0.10.4425 [intel_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable hardware MFT video encoder on older Intel drivers",
+          "features": [
+            "accelerated_video_encode"
+          ],
+          "id": 171,
+          "line": 1265,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 0.0.13.0 and 0.0.13.5435 [intel_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable hardware MFT video encoder on older Intel drivers",
+          "features": [
+            "accelerated_video_encode"
+          ],
+          "id": 172,
+          "line": 1284,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 0.0.14.0 and 0.0.14.4264 [intel_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable hardware MFT video encoder on older Intel drivers",
+          "features": [
+            "accelerated_video_encode"
+          ],
+          "id": 173,
+          "line": 1303,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 0.0.15.0 and 0.0.15.4256 [intel_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable Graphite on very old Intel drivers",
+          "features": [
+            "skia_graphite"
+          ],
+          "id": 184,
+          "line": 1420,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 10.18.10.5161 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable Graphite on D3D11 feature level below 12.0 due to crashiness",
+          "features": [
+            "skia_graphite"
+          ],
+          "id": 188,
+          "line": 1496,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "d3d11_feature_level < 12.0 (not supplied)"
+          ]
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/software_rendering_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/gpu_driver_bug_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "430-587",
+          "path": "gpu/config/gpu_control_list.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1002-1172",
+          "path": "gpu/config/gpu_util.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "subject": {
+        "backend": "d3d11",
+        "device": "0x9a49",
+        "gpu": "intel-iris-xe-tgl-gt2",
+        "intelSeries": "tigerlake",
+        "os": "windows-11-26100",
+        "vendor": "0x8086"
+      },
+      "summary": {
+        "blocklistedFeaturesDefinite": [],
+        "conditional": 38,
+        "definite": 15,
+        "note": "Conditional matches depend on driver version/vendor, GL strings or OS build revision; the harvest probe reads chrome://gpu \"Driver Bug Workarounds\" and \"Problems Detected\" to settle them."
+      }
+    },
+    {
+      "matches": [
+        {
+          "description": "Some drivers are unable to reset the D3D device in the GPU process sandbox",
+          "features": [
+            "exit_on_context_lost"
+          ],
+          "id": 17,
+          "line": 5,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "On Intel GPUs MSAA performance is not acceptable for GPU rasterization",
+          "features": [
+            "msaa_is_slow"
+          ],
+          "id": 132,
+          "line": 387,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable KHR_blend_equation_advanced until cc shaders are updated",
+          "disabledExtensions": [
+            "GL_KHR_blend_equation_advanced",
+            "GL_KHR_blend_equation_advanced_coherent"
+          ],
+          "id": 206,
+          "line": 671,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Accelerated VP9 decoding is hanging on some videos.",
+          "features": [
+            "disable_accelerated_vp9_decode"
+          ],
+          "id": 226,
+          "line": 813,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 21.20.16.4542 (not supplied)"
+          ]
+        },
+        {
+          "description": "Expose WebGL's disjoint_timer_query extensions on platforms with site isolation",
+          "features": [
+            "enable_webgl_timer_query_extensions"
+          ],
+          "id": 256,
+          "line": 946,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Dynamic texture map crashes on Intel drivers less than version 24",
+          "features": [
+            "disable_nv12_dynamic_textures"
+          ],
+          "id": 303,
+          "line": 1198,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 0.0.99.9999 [intel_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Enable HDR video playing through overlay on older Intel Graphics drivers",
+          "features": [
+            "force_rgb10a2_overlay_support"
+          ],
+          "id": 346,
+          "line": 1601,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.6314 (not supplied)"
+          ]
+        },
+        {
+          "description": "8x MSAA for WebGL contexts is slow on Win Intel",
+          "features": [
+            "max_msaa_sample_count_4"
+          ],
+          "id": 360,
+          "line": 1742,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Promote 2 videos to hardware overlays on Windows Intel platforms",
+          "features": [
+            "supports_two_yuv_hardware_overlays"
+          ],
+          "id": 362,
+          "line": 1754,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable software overlays for Intel GPUs. All Skylake+ devices support hw overlays, older devices peform poorly.",
+          "features": [
+            "disable_direct_composition_sw_video_overlays"
+          ],
+          "id": 371,
+          "line": 1861,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Intel GPUs do not promote downscaled overlays",
+          "features": [
+            "no_downscaled_overlay_promotion"
+          ],
+          "id": 380,
+          "line": 1969,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Only enable video processor super resolution on Intel Gen10+ GPUs and NVIDIA GPUs with 530+ drivers",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_version > 27.20.100.8681 (not supplied)"
+          ],
+          "features": [
+            "disable_vp_super_resolution"
+          ],
+          "id": 394,
+          "line": 2077,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional"
+        },
+        {
+          "description": "Don't use MPO on Intel TigerLake GPUs with old drivers due to VideoProcessorBlt crash.",
+          "features": [
+            "disable_direct_composition_video_overlays"
+          ],
+          "id": 395,
+          "line": 2112,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 27.20.100.9168 (not supplied)"
+          ]
+        },
+        {
+          "description": "VP9 decoder rejects submitted bitstream buffer on some old Intel drivers.",
+          "features": [
+            "disable_accelerated_vp9_decode"
+          ],
+          "id": 406,
+          "line": 2201,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 23.20.16.4974 and 23.20.16.5044 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable VP9 HW encode on Intel GPU with old drivers",
+          "features": [
+            "disable_accelerated_vp9_encode"
+          ],
+          "id": 411,
+          "line": 2258,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 30.0.100.9667 (not supplied)"
+          ]
+        },
+        {
+          "description": "Force to use the triple buffer video swap chain of direct composition",
+          "features": [
+            "force_dcomp_triple_buffer_video_swap_chain"
+          ],
+          "id": 413,
+          "line": 2292,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Only enable video processor auto HDR on NVIDIA GPUs with 550.50+ driver",
+          "features": [
+            "disable_vp_auto_hdr"
+          ],
+          "id": 414,
+          "line": 2308,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "GPU process crash when decoding HEVC on Intel with specific drivers.",
+          "features": [
+            "disable_accelerated_hevc_decode"
+          ],
+          "id": 420,
+          "line": 2352,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 20.19.15.4284 and 20.19.15.5172 (not supplied)"
+          ]
+        },
+        {
+          "description": "Updating multiplanar textures crashes in UpdateSubresourc1() with old Intel driver",
+          "features": [
+            "disable_d3d11_update_subresource1"
+          ],
+          "id": 429,
+          "line": 2499,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 21.20.16.4551 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable VP9 temporal layer encoding acceleration on Intel GPUs preceding Rocket Lake",
+          "features": [
+            "disable_vp9_hmft_temporal_encoding"
+          ],
+          "id": 431,
+          "line": 2517,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable VP9 temporal layer encoding acceleration on Intel GPUs with older drivers",
+          "features": [
+            "disable_vp9_hmft_temporal_encoding"
+          ],
+          "id": 432,
+          "line": 2545,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 31.0.101.5590 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable CBR encoding of HEVC on Intel GPUs with older drivers",
+          "features": [
+            "disable_hevc_hmft_cbr_encoding"
+          ],
+          "id": 434,
+          "line": 2584,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.5762 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable overlay promotion for clear video quads when their MPO quads would move",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_version >= 31.0.101.4471 (not supplied)"
+          ],
+          "features": [
+            "disable_video_overlay_if_moving"
+          ],
+          "id": 436,
+          "line": 2619,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional"
+        },
+        {
+          "description": "AV1 RTC decoding may crash driver on some of the Intel devices with old drivers",
+          "features": [
+            "use_first_valid_ref_for_av1_invalid_ref"
+          ],
+          "id": 437,
+          "line": 2648,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.6557 (not supplied)"
+          ]
+        },
+        {
+          "description": "Older Intel GPU drivers fail to report BGRA8 overlay support on Windows",
+          "features": [
+            "enable_bgra8_overlays_with_yuv_overlay_support"
+          ],
+          "id": 451,
+          "line": 2780,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.6314 (not supplied)"
+          ]
+        },
+        {
+          "description": "D3D12 HEVC hardware encoding produces bad images on Intel GPUs when long term reference is used",
+          "features": [
+            "disable_d3d12_hevc_encoding"
+          ],
+          "id": 455,
+          "line": 2858,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.6913 (not supplied)"
+          ]
+        },
+        {
+          "description": "D3D12 AVC hardware encoding does not support LTR on old Intel drivers.",
+          "features": [
+            "disable_d3d12_h264_encoding"
+          ],
+          "id": 459,
+          "line": 2902,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 31.0.101.2111 (not supplied)"
+          ]
+        },
+        {
+          "description": "Intel drivers don't support setting a frame as not referenced in D3D12 H264 encoder",
+          "features": [
+            "disable_d3d12_h264_encoder_non_reference_frames"
+          ],
+          "id": 463,
+          "line": 2962,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Old Intel drivers have video corruption issues for D3D12 AV1 VEA using multi-number reference frames.",
+          "features": [
+            "disable_d3d12_av1_multi_ref_encoding"
+          ],
+          "id": 464,
+          "line": 2975,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.7026 (not supplied)"
+          ]
+        },
+        {
+          "description": "Older (2020) intel iris driver seems to have an elevated crash rate when using HW accelerated video decode.",
+          "features": [
+            "disable_d3d11_video_decoder"
+          ],
+          "id": 465,
+          "line": 2992,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 27.20.100.8439 (not supplied)"
+          ]
+        },
+        {
+          "description": "D3D12 video encode may cause heap corruption on legacy Intel drivers.",
+          "features": [
+            "disable_d3d12_video_encoder"
+          ],
+          "id": 469,
+          "line": 3054,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 30.0.100.9955 (not supplied)"
+          ]
+        },
+        {
+          "description": "D3D12 AV1 encoding high and professional profiles query causes unexpected driver behavior on some older drivers.",
+          "features": [
+            "limit_d3d12_av1_profile_to_main"
+          ],
+          "id": 479,
+          "line": 3173,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.6559 (not supplied)"
+          ]
+        },
+        {
+          "description": "D3D12 device creation crashes in legacy Intel drivers during DX12 info collection.",
+          "features": [
+            "disable_dx12_info_collection"
+          ],
+          "id": 495,
+          "line": 3375,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 20.20.1.1 (not supplied)"
+          ]
+        },
+        {
+          "description": "Intel drivers ask for D3D12 encoder recon pictures with an internal layout larger than the coded picture for packed 4:2:2/4:4:4 YUV input formats.",
+          "features": [
+            "d3d12_encode_packed_format_dpb_sizing"
+          ],
+          "id": 502,
+          "line": 3477,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Work around an Intel D3D12 driver issue by keeping the video upload buffers mapped and clearing them before release.",
+          "features": [
+            "d3d12_persistent_upload_buffer_map"
+          ],
+          "id": 510,
+          "line": 3577,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Creating a texture with initial data is unreliable on Intel D3D11 drivers",
+          "features": [
+            "dont_use_d3d11_initial_data"
+          ],
+          "id": 515,
+          "line": 3590,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Accelerated video decode interferes with GPU sandbox on older Intel drivers",
+          "features": [
+            "accelerated_video_decode"
+          ],
+          "id": 78,
+          "line": 390,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 8.15.10.2702 (not supplied)"
+          ]
+        },
+        {
+          "description": "Accelerated video decode on Intel driver 10.18.10.3308 is incompatible with the GPU sandbox",
+          "features": [
+            "accelerated_video_decode"
+          ],
+          "id": 87,
+          "line": 420,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 10.18.10.3308 (not supplied)"
+          ]
+        },
+        {
+          "description": "Intel driver version 8.15.10.1749 causes GPU process hangs.",
+          "features": [
+            "all"
+          ],
+          "id": 94,
+          "line": 501,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 8.15.10.1749 (not supplied)"
+          ]
+        },
+        {
+          "description": "GPU rasterization should only be enabled on NVIDIA, Intel, AMD RX-R2 GPUs with DX11+, certain QC devices+drivers or LISUAN GPUs.",
+          "exceptionNotes": [
+            "exception 1 removes the entry if: d3d11_feature_level >= 11.0 (not supplied)"
+          ],
+          "features": [
+            "gpu_tile_rasterization"
+          ],
+          "id": 122,
+          "line": 817,
+          "list": "software-rendering-list",
+          "match": "conditional"
+        },
+        {
+          "description": "Old Intel drivers cannot reliably support D3D11/WebGL2",
+          "features": [
+            "accelerated_webgl2"
+          ],
+          "id": 145,
+          "line": 1100,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 8.16.0.0 (not supplied)"
+          ]
+        },
+        {
+          "description": "Intel drivers older than 2010 on Windows are possibly unreliable",
+          "features": [
+            "accelerated_webgl",
+            "accelerated_2d_canvas"
+          ],
+          "id": 163,
+          "line": 1154,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 8.15.10.2262 (not supplied)"
+          ]
+        },
+        {
+          "description": "Accelerated video decode is broken with some older Intel drivers.",
+          "features": [
+            "accelerated_video_decode"
+          ],
+          "id": 165,
+          "line": 1188,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 10.18.10.3958 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable hardware MFT video encoder on older Intel drivers",
+          "features": [
+            "accelerated_video_encode"
+          ],
+          "id": 170,
+          "line": 1246,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 0.0.10.0 and 0.0.10.4425 [intel_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable hardware MFT video encoder on older Intel drivers",
+          "features": [
+            "accelerated_video_encode"
+          ],
+          "id": 171,
+          "line": 1265,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 0.0.13.0 and 0.0.13.5435 [intel_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable hardware MFT video encoder on older Intel drivers",
+          "features": [
+            "accelerated_video_encode"
+          ],
+          "id": 172,
+          "line": 1284,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 0.0.14.0 and 0.0.14.4264 [intel_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable hardware MFT video encoder on older Intel drivers",
+          "features": [
+            "accelerated_video_encode"
+          ],
+          "id": 173,
+          "line": 1303,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 0.0.15.0 and 0.0.15.4256 [intel_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable Graphite on very old Intel drivers",
+          "features": [
+            "skia_graphite"
+          ],
+          "id": 184,
+          "line": 1420,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 10.18.10.5161 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable Graphite on D3D11 feature level below 12.0 due to crashiness",
+          "features": [
+            "skia_graphite"
+          ],
+          "id": 188,
+          "line": 1496,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "d3d11_feature_level < 12.0 (not supplied)"
+          ]
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/software_rendering_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/gpu_driver_bug_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "430-587",
+          "path": "gpu/config/gpu_control_list.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1002-1172",
+          "path": "gpu/config/gpu_util.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "subject": {
+        "backend": "d3d11",
+        "device": "0x9a49",
+        "gpu": "intel-iris-xe-tgl-gt2",
+        "intelSeries": "tigerlake",
+        "os": "windows-11-26200",
+        "vendor": "0x8086"
+      },
+      "summary": {
+        "blocklistedFeaturesDefinite": [],
+        "conditional": 34,
+        "definite": 15,
+        "note": "Conditional matches depend on driver version/vendor, GL strings or OS build revision; the harvest probe reads chrome://gpu \"Driver Bug Workarounds\" and \"Problems Detected\" to settle them."
+      }
+    },
+    {
+      "matches": [
+        {
+          "description": "Some drivers are unable to reset the D3D device in the GPU process sandbox",
+          "features": [
+            "exit_on_context_lost"
+          ],
+          "id": 17,
+          "line": 5,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "On Intel GPUs MSAA performance is not acceptable for GPU rasterization",
+          "features": [
+            "msaa_is_slow"
+          ],
+          "id": 132,
+          "line": 387,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable KHR_blend_equation_advanced until cc shaders are updated",
+          "disabledExtensions": [
+            "GL_KHR_blend_equation_advanced",
+            "GL_KHR_blend_equation_advanced_coherent"
+          ],
+          "id": 206,
+          "line": 671,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Accelerated VP9 decoding is hanging on some videos.",
+          "features": [
+            "disable_accelerated_vp9_decode"
+          ],
+          "id": 226,
+          "line": 813,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 21.20.16.4542 (not supplied)"
+          ]
+        },
+        {
+          "description": "Expose WebGL's disjoint_timer_query extensions on platforms with site isolation",
+          "features": [
+            "enable_webgl_timer_query_extensions"
+          ],
+          "id": 256,
+          "line": 946,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Dynamic texture map crashes on Intel drivers less than version 24",
+          "features": [
+            "disable_nv12_dynamic_textures"
+          ],
+          "id": 303,
+          "line": 1198,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 0.0.99.9999 [intel_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Enable HDR video playing through overlay on older Intel Graphics drivers",
+          "features": [
+            "force_rgb10a2_overlay_support"
+          ],
+          "id": 346,
+          "line": 1601,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.6314 (not supplied)"
+          ]
+        },
+        {
+          "description": "Older Windows fails to report BGRA8 overlay support for Intel GPUs",
+          "features": [
+            "enable_bgra8_overlays_with_yuv_overlay_support"
+          ],
+          "id": 347,
+          "line": 1630,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "os.version < 10.0.26100.4061 (given 10.0.26100; needs the full version)"
+          ]
+        },
+        {
+          "description": "8x MSAA for WebGL contexts is slow on Win Intel",
+          "features": [
+            "max_msaa_sample_count_4"
+          ],
+          "id": 360,
+          "line": 1742,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Promote 2 videos to hardware overlays on Windows Intel platforms",
+          "features": [
+            "supports_two_yuv_hardware_overlays"
+          ],
+          "id": 362,
+          "line": 1754,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable software overlays for Intel GPUs. All Skylake+ devices support hw overlays, older devices peform poorly.",
+          "features": [
+            "disable_direct_composition_sw_video_overlays"
+          ],
+          "id": 371,
+          "line": 1861,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Intel GPUs do not promote downscaled overlays",
+          "features": [
+            "no_downscaled_overlay_promotion"
+          ],
+          "id": 380,
+          "line": 1969,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Only enable video processor super resolution on Intel Gen10+ GPUs and NVIDIA GPUs with 530+ drivers",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_version > 27.20.100.8681 (not supplied)"
+          ],
+          "features": [
+            "disable_vp_super_resolution"
+          ],
+          "id": 394,
+          "line": 2077,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional"
+        },
+        {
+          "description": "Don't use MPO on Intel TigerLake GPUs with old drivers due to VideoProcessorBlt crash.",
+          "features": [
+            "disable_direct_composition_video_overlays"
+          ],
+          "id": 395,
+          "line": 2112,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 27.20.100.9168 (not supplied)"
+          ]
+        },
+        {
+          "description": "VP9 decoder rejects submitted bitstream buffer on some old Intel drivers.",
+          "features": [
+            "disable_accelerated_vp9_decode"
+          ],
+          "id": 406,
+          "line": 2201,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 23.20.16.4974 and 23.20.16.5044 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable VP9 HW encode on Intel GPU with old drivers",
+          "features": [
+            "disable_accelerated_vp9_encode"
+          ],
+          "id": 411,
+          "line": 2258,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 30.0.100.9667 (not supplied)"
+          ]
+        },
+        {
+          "description": "Force to use the triple buffer video swap chain of direct composition",
+          "features": [
+            "force_dcomp_triple_buffer_video_swap_chain"
+          ],
+          "id": 413,
+          "line": 2292,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Only enable video processor auto HDR on NVIDIA GPUs with 550.50+ driver",
+          "features": [
+            "disable_vp_auto_hdr"
+          ],
+          "id": 414,
+          "line": 2308,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "GPU process crash when decoding HEVC on Intel with specific drivers.",
+          "features": [
+            "disable_accelerated_hevc_decode"
+          ],
+          "id": 420,
+          "line": 2352,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 20.19.15.4284 and 20.19.15.5172 (not supplied)"
+          ]
+        },
+        {
+          "description": "Updating multiplanar textures crashes in UpdateSubresourc1() with old Intel driver",
+          "features": [
+            "disable_d3d11_update_subresource1"
+          ],
+          "id": 429,
+          "line": 2499,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 21.20.16.4551 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable VP9 temporal layer encoding acceleration on Intel GPUs with older drivers",
+          "features": [
+            "disable_vp9_hmft_temporal_encoding"
+          ],
+          "id": 432,
+          "line": 2545,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 31.0.101.5590 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable CBR encoding of HEVC on Intel GPUs with older drivers",
+          "features": [
+            "disable_hevc_hmft_cbr_encoding"
+          ],
+          "id": 434,
+          "line": 2584,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.5762 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable overlay promotion for clear video quads when their MPO quads would move",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_version >= 31.0.101.4471 (not supplied)"
+          ],
+          "features": [
+            "disable_video_overlay_if_moving"
+          ],
+          "id": 436,
+          "line": 2619,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional"
+        },
+        {
+          "description": "AV1 RTC decoding may crash driver on some of the Intel devices with old drivers",
+          "features": [
+            "use_first_valid_ref_for_av1_invalid_ref"
+          ],
+          "id": 437,
+          "line": 2648,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.6557 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable DComp texture support on older Windows versions",
+          "features": [
+            "disable_dcomp_texture"
+          ],
+          "id": 443,
+          "line": 2703,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "os.version < 10.0.26100.3624 (given 10.0.26100; needs the full version)"
+          ]
+        },
+        {
+          "description": "Video decoded into array texture may show artifacts on some Intel GPUs.",
+          "features": [
+            "disable_decode_into_array_texture"
+          ],
+          "id": 450,
+          "line": 2759,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 32.0.101.6079 and 32.0.101.6971 (not supplied)"
+          ]
+        },
+        {
+          "description": "Older Intel GPU drivers fail to report BGRA8 overlay support on Windows",
+          "features": [
+            "enable_bgra8_overlays_with_yuv_overlay_support"
+          ],
+          "id": 451,
+          "line": 2780,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.6314 (not supplied)"
+          ]
+        },
+        {
+          "description": "Older Windows fails to report RGB10A2 overlay support for Intel GPUs",
+          "features": [
+            "force_rgb10a2_overlay_support"
+          ],
+          "id": 452,
+          "line": 2797,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "os.version < 10.0.26100.4061 (given 10.0.26100; needs the full version)"
+          ]
+        },
+        {
+          "description": "D3D12 HEVC hardware encoding produces bad images on Intel GPUs when long term reference is used",
+          "features": [
+            "disable_d3d12_hevc_encoding"
+          ],
+          "id": 455,
+          "line": 2858,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.6913 (not supplied)"
+          ]
+        },
+        {
+          "description": "D3D12 AVC hardware encoding does not support LTR on old Intel drivers.",
+          "features": [
+            "disable_d3d12_h264_encoding"
+          ],
+          "id": 459,
+          "line": 2902,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 31.0.101.2111 (not supplied)"
+          ]
+        },
+        {
+          "description": "Intel drivers don't support setting a frame as not referenced in D3D12 H264 encoder",
+          "features": [
+            "disable_d3d12_h264_encoder_non_reference_frames"
+          ],
+          "id": 463,
+          "line": 2962,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Old Intel drivers have video corruption issues for D3D12 AV1 VEA using multi-number reference frames.",
+          "features": [
+            "disable_d3d12_av1_multi_ref_encoding"
+          ],
+          "id": 464,
+          "line": 2975,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.7026 (not supplied)"
+          ]
+        },
+        {
+          "description": "Share nv12 texture from D3D11 to D3D12 may show corruption on some Intel GPUs.",
+          "features": [
+            "disable_sharing_nv12_from_d3d11_to_d3d12"
+          ],
+          "id": 467,
+          "line": 3022,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "D3D12 video encode may cause heap corruption on legacy Intel drivers.",
+          "features": [
+            "disable_d3d12_video_encoder"
+          ],
+          "id": 469,
+          "line": 3054,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 30.0.100.9955 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable D3D12 video encoder on Windows versions older 11 24H2",
+          "features": [
+            "disable_d3d12_video_encoder"
+          ],
+          "id": 470,
+          "line": 3070,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "os.version < 10.0.26100.2033 (given 10.0.26100; needs the full version)"
+          ]
+        },
+        {
+          "description": "D3D12 AV1 encoding high and professional profiles query causes unexpected driver behavior on some older drivers.",
+          "features": [
+            "limit_d3d12_av1_profile_to_main"
+          ],
+          "id": 479,
+          "line": 3173,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.6559 (not supplied)"
+          ]
+        },
+        {
+          "description": "D3D12 device creation crashes in legacy Intel drivers during DX12 info collection.",
+          "features": [
+            "disable_dx12_info_collection"
+          ],
+          "id": 495,
+          "line": 3375,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 20.20.1.1 (not supplied)"
+          ]
+        },
+        {
+          "description": "Intel drivers ask for D3D12 encoder recon pictures with an internal layout larger than the coded picture for packed 4:2:2/4:4:4 YUV input formats.",
+          "features": [
+            "d3d12_encode_packed_format_dpb_sizing"
+          ],
+          "id": 502,
+          "line": 3477,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Work around an Intel D3D12 driver issue by keeping the video upload buffers mapped and clearing them before release.",
+          "features": [
+            "d3d12_persistent_upload_buffer_map"
+          ],
+          "id": 510,
+          "line": 3577,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Creating a texture with initial data is unreliable on Intel D3D11 drivers",
+          "features": [
+            "dont_use_d3d11_initial_data"
+          ],
+          "id": 515,
+          "line": 3590,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Accelerated video decode interferes with GPU sandbox on older Intel drivers",
+          "features": [
+            "accelerated_video_decode"
+          ],
+          "id": 78,
+          "line": 390,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 8.15.10.2702 (not supplied)"
+          ]
+        },
+        {
+          "description": "Accelerated video decode on Intel driver 10.18.10.3308 is incompatible with the GPU sandbox",
+          "features": [
+            "accelerated_video_decode"
+          ],
+          "id": 87,
+          "line": 420,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 10.18.10.3308 (not supplied)"
+          ]
+        },
+        {
+          "description": "Intel driver version 8.15.10.1749 causes GPU process hangs.",
+          "features": [
+            "all"
+          ],
+          "id": 94,
+          "line": 501,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 8.15.10.1749 (not supplied)"
+          ]
+        },
+        {
+          "description": "GPU rasterization should only be enabled on NVIDIA, Intel, AMD RX-R2 GPUs with DX11+, certain QC devices+drivers or LISUAN GPUs.",
+          "exceptionNotes": [
+            "exception 1 removes the entry if: d3d11_feature_level >= 11.0 (not supplied)"
+          ],
+          "features": [
+            "gpu_tile_rasterization"
+          ],
+          "id": 122,
+          "line": 817,
+          "list": "software-rendering-list",
+          "match": "conditional"
+        },
+        {
+          "description": "Old Intel drivers cannot reliably support D3D11/WebGL2",
+          "features": [
+            "accelerated_webgl2"
+          ],
+          "id": 145,
+          "line": 1100,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 8.16.0.0 (not supplied)"
+          ]
+        },
+        {
+          "description": "Intel drivers older than 2010 on Windows are possibly unreliable",
+          "features": [
+            "accelerated_webgl",
+            "accelerated_2d_canvas"
+          ],
+          "id": 163,
+          "line": 1154,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 8.15.10.2262 (not supplied)"
+          ]
+        },
+        {
+          "description": "Accelerated video decode is broken with some older Intel drivers.",
+          "features": [
+            "accelerated_video_decode"
+          ],
+          "id": 165,
+          "line": 1188,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 10.18.10.3958 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable hardware MFT video encoder on older Intel drivers",
+          "features": [
+            "accelerated_video_encode"
+          ],
+          "id": 170,
+          "line": 1246,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 0.0.10.0 and 0.0.10.4425 [intel_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable hardware MFT video encoder on older Intel drivers",
+          "features": [
+            "accelerated_video_encode"
+          ],
+          "id": 171,
+          "line": 1265,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 0.0.13.0 and 0.0.13.5435 [intel_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable hardware MFT video encoder on older Intel drivers",
+          "features": [
+            "accelerated_video_encode"
+          ],
+          "id": 172,
+          "line": 1284,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 0.0.14.0 and 0.0.14.4264 [intel_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable hardware MFT video encoder on older Intel drivers",
+          "features": [
+            "accelerated_video_encode"
+          ],
+          "id": 173,
+          "line": 1303,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 0.0.15.0 and 0.0.15.4256 [intel_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable Graphite on very old Intel drivers",
+          "features": [
+            "skia_graphite"
+          ],
+          "id": 184,
+          "line": 1420,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 10.18.10.5161 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable Graphite on D3D11 feature level below 12.0 due to crashiness",
+          "features": [
+            "skia_graphite"
+          ],
+          "id": 188,
+          "line": 1496,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "d3d11_feature_level < 12.0 (not supplied)"
+          ]
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/software_rendering_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/gpu_driver_bug_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "430-587",
+          "path": "gpu/config/gpu_control_list.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1002-1172",
+          "path": "gpu/config/gpu_util.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "subject": {
+        "backend": "d3d11",
+        "device": "0x7d55",
+        "gpu": "intel-arc-graphics-mtl",
+        "intelSeries": "meteorlake",
+        "os": "windows-11-26100",
+        "vendor": "0x8086"
+      },
+      "summary": {
+        "blocklistedFeaturesDefinite": [],
+        "conditional": 38,
+        "definite": 15,
+        "note": "Conditional matches depend on driver version/vendor, GL strings or OS build revision; the harvest probe reads chrome://gpu \"Driver Bug Workarounds\" and \"Problems Detected\" to settle them."
+      }
+    },
+    {
+      "matches": [
+        {
+          "description": "Some drivers are unable to reset the D3D device in the GPU process sandbox",
+          "features": [
+            "exit_on_context_lost"
+          ],
+          "id": 17,
+          "line": 5,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "On Intel GPUs MSAA performance is not acceptable for GPU rasterization",
+          "features": [
+            "msaa_is_slow"
+          ],
+          "id": 132,
+          "line": 387,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable KHR_blend_equation_advanced until cc shaders are updated",
+          "disabledExtensions": [
+            "GL_KHR_blend_equation_advanced",
+            "GL_KHR_blend_equation_advanced_coherent"
+          ],
+          "id": 206,
+          "line": 671,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Accelerated VP9 decoding is hanging on some videos.",
+          "features": [
+            "disable_accelerated_vp9_decode"
+          ],
+          "id": 226,
+          "line": 813,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 21.20.16.4542 (not supplied)"
+          ]
+        },
+        {
+          "description": "Expose WebGL's disjoint_timer_query extensions on platforms with site isolation",
+          "features": [
+            "enable_webgl_timer_query_extensions"
+          ],
+          "id": 256,
+          "line": 946,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Dynamic texture map crashes on Intel drivers less than version 24",
+          "features": [
+            "disable_nv12_dynamic_textures"
+          ],
+          "id": 303,
+          "line": 1198,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 0.0.99.9999 [intel_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Enable HDR video playing through overlay on older Intel Graphics drivers",
+          "features": [
+            "force_rgb10a2_overlay_support"
+          ],
+          "id": 346,
+          "line": 1601,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.6314 (not supplied)"
+          ]
+        },
+        {
+          "description": "8x MSAA for WebGL contexts is slow on Win Intel",
+          "features": [
+            "max_msaa_sample_count_4"
+          ],
+          "id": 360,
+          "line": 1742,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Promote 2 videos to hardware overlays on Windows Intel platforms",
+          "features": [
+            "supports_two_yuv_hardware_overlays"
+          ],
+          "id": 362,
+          "line": 1754,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable software overlays for Intel GPUs. All Skylake+ devices support hw overlays, older devices peform poorly.",
+          "features": [
+            "disable_direct_composition_sw_video_overlays"
+          ],
+          "id": 371,
+          "line": 1861,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Intel GPUs do not promote downscaled overlays",
+          "features": [
+            "no_downscaled_overlay_promotion"
+          ],
+          "id": 380,
+          "line": 1969,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Only enable video processor super resolution on Intel Gen10+ GPUs and NVIDIA GPUs with 530+ drivers",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_version > 27.20.100.8681 (not supplied)"
+          ],
+          "features": [
+            "disable_vp_super_resolution"
+          ],
+          "id": 394,
+          "line": 2077,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional"
+        },
+        {
+          "description": "Don't use MPO on Intel TigerLake GPUs with old drivers due to VideoProcessorBlt crash.",
+          "features": [
+            "disable_direct_composition_video_overlays"
+          ],
+          "id": 395,
+          "line": 2112,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 27.20.100.9168 (not supplied)"
+          ]
+        },
+        {
+          "description": "VP9 decoder rejects submitted bitstream buffer on some old Intel drivers.",
+          "features": [
+            "disable_accelerated_vp9_decode"
+          ],
+          "id": 406,
+          "line": 2201,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 23.20.16.4974 and 23.20.16.5044 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable VP9 HW encode on Intel GPU with old drivers",
+          "features": [
+            "disable_accelerated_vp9_encode"
+          ],
+          "id": 411,
+          "line": 2258,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 30.0.100.9667 (not supplied)"
+          ]
+        },
+        {
+          "description": "Force to use the triple buffer video swap chain of direct composition",
+          "features": [
+            "force_dcomp_triple_buffer_video_swap_chain"
+          ],
+          "id": 413,
+          "line": 2292,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Only enable video processor auto HDR on NVIDIA GPUs with 550.50+ driver",
+          "features": [
+            "disable_vp_auto_hdr"
+          ],
+          "id": 414,
+          "line": 2308,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "GPU process crash when decoding HEVC on Intel with specific drivers.",
+          "features": [
+            "disable_accelerated_hevc_decode"
+          ],
+          "id": 420,
+          "line": 2352,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 20.19.15.4284 and 20.19.15.5172 (not supplied)"
+          ]
+        },
+        {
+          "description": "Updating multiplanar textures crashes in UpdateSubresourc1() with old Intel driver",
+          "features": [
+            "disable_d3d11_update_subresource1"
+          ],
+          "id": 429,
+          "line": 2499,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 21.20.16.4551 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable VP9 temporal layer encoding acceleration on Intel GPUs with older drivers",
+          "features": [
+            "disable_vp9_hmft_temporal_encoding"
+          ],
+          "id": 432,
+          "line": 2545,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 31.0.101.5590 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable CBR encoding of HEVC on Intel GPUs with older drivers",
+          "features": [
+            "disable_hevc_hmft_cbr_encoding"
+          ],
+          "id": 434,
+          "line": 2584,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.5762 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable overlay promotion for clear video quads when their MPO quads would move",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_version >= 31.0.101.4471 (not supplied)"
+          ],
+          "features": [
+            "disable_video_overlay_if_moving"
+          ],
+          "id": 436,
+          "line": 2619,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional"
+        },
+        {
+          "description": "AV1 RTC decoding may crash driver on some of the Intel devices with old drivers",
+          "features": [
+            "use_first_valid_ref_for_av1_invalid_ref"
+          ],
+          "id": 437,
+          "line": 2648,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.6557 (not supplied)"
+          ]
+        },
+        {
+          "description": "Video decoded into array texture may show artifacts on some Intel GPUs.",
+          "features": [
+            "disable_decode_into_array_texture"
+          ],
+          "id": 450,
+          "line": 2759,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 32.0.101.6079 and 32.0.101.6971 (not supplied)"
+          ]
+        },
+        {
+          "description": "Older Intel GPU drivers fail to report BGRA8 overlay support on Windows",
+          "features": [
+            "enable_bgra8_overlays_with_yuv_overlay_support"
+          ],
+          "id": 451,
+          "line": 2780,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.6314 (not supplied)"
+          ]
+        },
+        {
+          "description": "D3D12 HEVC hardware encoding produces bad images on Intel GPUs when long term reference is used",
+          "features": [
+            "disable_d3d12_hevc_encoding"
+          ],
+          "id": 455,
+          "line": 2858,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.6913 (not supplied)"
+          ]
+        },
+        {
+          "description": "D3D12 AVC hardware encoding does not support LTR on old Intel drivers.",
+          "features": [
+            "disable_d3d12_h264_encoding"
+          ],
+          "id": 459,
+          "line": 2902,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 31.0.101.2111 (not supplied)"
+          ]
+        },
+        {
+          "description": "Intel drivers don't support setting a frame as not referenced in D3D12 H264 encoder",
+          "features": [
+            "disable_d3d12_h264_encoder_non_reference_frames"
+          ],
+          "id": 463,
+          "line": 2962,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Old Intel drivers have video corruption issues for D3D12 AV1 VEA using multi-number reference frames.",
+          "features": [
+            "disable_d3d12_av1_multi_ref_encoding"
+          ],
+          "id": 464,
+          "line": 2975,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.7026 (not supplied)"
+          ]
+        },
+        {
+          "description": "Share nv12 texture from D3D11 to D3D12 may show corruption on some Intel GPUs.",
+          "features": [
+            "disable_sharing_nv12_from_d3d11_to_d3d12"
+          ],
+          "id": 467,
+          "line": 3022,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "D3D12 video encode may cause heap corruption on legacy Intel drivers.",
+          "features": [
+            "disable_d3d12_video_encoder"
+          ],
+          "id": 469,
+          "line": 3054,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 30.0.100.9955 (not supplied)"
+          ]
+        },
+        {
+          "description": "D3D12 AV1 encoding high and professional profiles query causes unexpected driver behavior on some older drivers.",
+          "features": [
+            "limit_d3d12_av1_profile_to_main"
+          ],
+          "id": 479,
+          "line": 3173,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.101.6559 (not supplied)"
+          ]
+        },
+        {
+          "description": "D3D12 device creation crashes in legacy Intel drivers during DX12 info collection.",
+          "features": [
+            "disable_dx12_info_collection"
+          ],
+          "id": 495,
+          "line": 3375,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 20.20.1.1 (not supplied)"
+          ]
+        },
+        {
+          "description": "Intel drivers ask for D3D12 encoder recon pictures with an internal layout larger than the coded picture for packed 4:2:2/4:4:4 YUV input formats.",
+          "features": [
+            "d3d12_encode_packed_format_dpb_sizing"
+          ],
+          "id": 502,
+          "line": 3477,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Work around an Intel D3D12 driver issue by keeping the video upload buffers mapped and clearing them before release.",
+          "features": [
+            "d3d12_persistent_upload_buffer_map"
+          ],
+          "id": 510,
+          "line": 3577,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Creating a texture with initial data is unreliable on Intel D3D11 drivers",
+          "features": [
+            "dont_use_d3d11_initial_data"
+          ],
+          "id": 515,
+          "line": 3590,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Accelerated video decode interferes with GPU sandbox on older Intel drivers",
+          "features": [
+            "accelerated_video_decode"
+          ],
+          "id": 78,
+          "line": 390,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 8.15.10.2702 (not supplied)"
+          ]
+        },
+        {
+          "description": "Accelerated video decode on Intel driver 10.18.10.3308 is incompatible with the GPU sandbox",
+          "features": [
+            "accelerated_video_decode"
+          ],
+          "id": 87,
+          "line": 420,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 10.18.10.3308 (not supplied)"
+          ]
+        },
+        {
+          "description": "Intel driver version 8.15.10.1749 causes GPU process hangs.",
+          "features": [
+            "all"
+          ],
+          "id": 94,
+          "line": 501,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 8.15.10.1749 (not supplied)"
+          ]
+        },
+        {
+          "description": "GPU rasterization should only be enabled on NVIDIA, Intel, AMD RX-R2 GPUs with DX11+, certain QC devices+drivers or LISUAN GPUs.",
+          "exceptionNotes": [
+            "exception 1 removes the entry if: d3d11_feature_level >= 11.0 (not supplied)"
+          ],
+          "features": [
+            "gpu_tile_rasterization"
+          ],
+          "id": 122,
+          "line": 817,
+          "list": "software-rendering-list",
+          "match": "conditional"
+        },
+        {
+          "description": "Old Intel drivers cannot reliably support D3D11/WebGL2",
+          "features": [
+            "accelerated_webgl2"
+          ],
+          "id": 145,
+          "line": 1100,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 8.16.0.0 (not supplied)"
+          ]
+        },
+        {
+          "description": "Intel drivers older than 2010 on Windows are possibly unreliable",
+          "features": [
+            "accelerated_webgl",
+            "accelerated_2d_canvas"
+          ],
+          "id": 163,
+          "line": 1154,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 8.15.10.2262 (not supplied)"
+          ]
+        },
+        {
+          "description": "Accelerated video decode is broken with some older Intel drivers.",
+          "features": [
+            "accelerated_video_decode"
+          ],
+          "id": 165,
+          "line": 1188,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 10.18.10.3958 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable hardware MFT video encoder on older Intel drivers",
+          "features": [
+            "accelerated_video_encode"
+          ],
+          "id": 170,
+          "line": 1246,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 0.0.10.0 and 0.0.10.4425 [intel_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable hardware MFT video encoder on older Intel drivers",
+          "features": [
+            "accelerated_video_encode"
+          ],
+          "id": 171,
+          "line": 1265,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 0.0.13.0 and 0.0.13.5435 [intel_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable hardware MFT video encoder on older Intel drivers",
+          "features": [
+            "accelerated_video_encode"
+          ],
+          "id": 172,
+          "line": 1284,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 0.0.14.0 and 0.0.14.4264 [intel_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable hardware MFT video encoder on older Intel drivers",
+          "features": [
+            "accelerated_video_encode"
+          ],
+          "id": 173,
+          "line": 1303,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 0.0.15.0 and 0.0.15.4256 [intel_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable Graphite on very old Intel drivers",
+          "features": [
+            "skia_graphite"
+          ],
+          "id": 184,
+          "line": 1420,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 10.18.10.5161 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable Graphite on D3D11 feature level below 12.0 due to crashiness",
+          "features": [
+            "skia_graphite"
+          ],
+          "id": 188,
+          "line": 1496,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "d3d11_feature_level < 12.0 (not supplied)"
+          ]
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/software_rendering_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/gpu_driver_bug_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "430-587",
+          "path": "gpu/config/gpu_control_list.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1002-1172",
+          "path": "gpu/config/gpu_util.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "subject": {
+        "backend": "d3d11",
+        "device": "0x7d55",
+        "gpu": "intel-arc-graphics-mtl",
+        "intelSeries": "meteorlake",
+        "os": "windows-11-26200",
+        "vendor": "0x8086"
+      },
+      "summary": {
+        "blocklistedFeaturesDefinite": [],
+        "conditional": 34,
+        "definite": 15,
+        "note": "Conditional matches depend on driver version/vendor, GL strings or OS build revision; the harvest probe reads chrome://gpu \"Driver Bug Workarounds\" and \"Problems Detected\" to settle them."
+      }
+    },
+    {
+      "matches": [
+        {
+          "description": "Some drivers are unable to reset the D3D device in the GPU process sandbox",
+          "features": [
+            "exit_on_context_lost"
+          ],
+          "id": 17,
+          "line": 5,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Zero-copy NV12 video displays incorrect colors on NVIDIA drivers.",
+          "features": [
+            "disable_dxgi_zero_copy_video"
+          ],
+          "id": 185,
+          "line": 642,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 21.21.13.7576 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable KHR_blend_equation_advanced until cc shaders are updated",
+          "disabledExtensions": [
+            "GL_KHR_blend_equation_advanced",
+            "GL_KHR_blend_equation_advanced_coherent"
+          ],
+          "id": 206,
+          "line": 671,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Expose WebGL's disjoint_timer_query extensions on platforms with site isolation",
+          "features": [
+            "enable_webgl_timer_query_extensions"
+          ],
+          "id": 256,
+          "line": 946,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Per NVIDIA, software and hardware overlays don't work properly prior to this driver.",
+          "features": [
+            "disable_direct_composition_video_overlays"
+          ],
+          "id": 304,
+          "line": 1215,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 456.38 [nvidia_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable D3D11VideoDecoder due to crashes on NVIDIA on older drivers",
+          "features": [
+            "disable_d3d11_video_decoder"
+          ],
+          "id": 328,
+          "line": 1440,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 451.48 [nvidia_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable hardware MFT H.264 encoder on older NVIDIA drivers",
+          "features": [
+            "disable_accelerated_h264_encode"
+          ],
+          "id": 337,
+          "line": 1486,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 24.21.13.9858 (not supplied)"
+          ]
+        },
+        {
+          "description": "Only enable video processor super resolution on Intel Gen10+ GPUs and NVIDIA GPUs with 530+ drivers",
+          "exceptionNotes": [
+            "exception 1 removes the entry if: driver_version > 530.00 [nvidia_driver] (not supplied)"
+          ],
+          "features": [
+            "disable_vp_super_resolution"
+          ],
+          "id": 394,
+          "line": 2077,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional"
+        },
+        {
+          "description": "Only enable video processor auto HDR on NVIDIA GPUs with 550.50+ driver",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_version > 550.50 [nvidia_driver] (not supplied)"
+          ],
+          "features": [
+            "disable_vp_auto_hdr"
+          ],
+          "id": 414,
+          "line": 2308,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional"
+        },
+        {
+          "description": "Disable VP9 k-SVC video decoding on non-Intel GPUs",
+          "features": [
+            "disable_d3d11_vp9_ksvc_decoding"
+          ],
+          "id": 426,
+          "line": 2442,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable DComp texture support on older Windows versions",
+          "features": [
+            "disable_dcomp_texture"
+          ],
+          "id": 443,
+          "line": 2703,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "os.version < 10.0.26100.3624 (given 10.0.26100; needs the full version)"
+          ]
+        },
+        {
+          "description": "NV12 upload (creating a texture with init data or using UpdateSubresource) fails on a range of NVidia drivers",
+          "features": [
+            "disable_nv12_upload"
+          ],
+          "id": 453,
+          "line": 2824,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 32.0.15.7500 and 32.0.15.7658 (not supplied)"
+          ]
+        },
+        {
+          "description": "NV12 upload (creating a texture with init data or using UpdateSubresource) fails on a range of NVidia drivers",
+          "features": [
+            "disable_nv12_upload"
+          ],
+          "id": 454,
+          "line": 2841,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 32.0.15.7216 and 32.0.15.7327 (not supplied)"
+          ]
+        },
+        {
+          "description": "D3D12 AVC hardware encoding produces corrupted bitstream on NVidia GPUs with old drivers",
+          "features": [
+            "disable_d3d12_h264_encoding"
+          ],
+          "id": 457,
+          "line": 2885,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.15.7602 (not supplied)"
+          ]
+        },
+        {
+          "description": "D3D12 AV1 hardware encoding produces corrupted bitstream on NVidia GPUs.",
+          "features": [
+            "disable_d3d12_av1_encoding"
+          ],
+          "id": 460,
+          "line": 2919,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.15.8129 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable D3D12 video encoder on Windows versions older 11 24H2",
+          "features": [
+            "disable_d3d12_video_encoder"
+          ],
+          "id": 470,
+          "line": 3070,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "os.version < 10.0.26100.2033 (given 10.0.26100; needs the full version)"
+          ]
+        },
+        {
+          "description": "NVIDIA video processor can succeed while zeroing YUV copies tagged BT.2020 PQ (G2084) or G22 left chroma siting. Identity copies retag both processor color spaces to BT.2020 G22 top-left.",
+          "features": [
+            "use_g22_topleft_color_space_for_yuv_vp"
+          ],
+          "id": 497,
+          "line": 3405,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version > 591.86 [nvidia_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Delaying D3D11 flush to GPU causes flickering with Skia Graphite on NVIDIA GPUs.",
+          "features": [
+            "disable_graphite_d3d11_delay_flush"
+          ],
+          "id": 506,
+          "line": 3528,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "NVidia driver 185.93 is crashy on Windows",
+          "features": [
+            "accelerated_video_decode"
+          ],
+          "id": 59,
+          "line": 307,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 8.15.11.8593 (not supplied)"
+          ]
+        },
+        {
+          "description": "Accelerated video decode interferes with GPU sandbox on certain NVIDIA drivers",
+          "features": [
+            "accelerated_video_decode"
+          ],
+          "id": 90,
+          "line": 437,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 8.17.12.5729 and 8.17.12.8026 (not supplied)"
+          ]
+        },
+        {
+          "description": "Accelerated video decode interferes with GPU sandbox on certain NVIDIA drivers",
+          "features": [
+            "accelerated_video_decode"
+          ],
+          "id": 91,
+          "line": 456,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 9.18.13.0783 and 9.18.13.1090 (not supplied)"
+          ]
+        },
+        {
+          "description": "GPU rasterization should only be enabled on NVIDIA, Intel, AMD RX-R2 GPUs with DX11+, certain QC devices+drivers or LISUAN GPUs.",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: d3d11_feature_level >= 11.0 (not supplied)"
+          ],
+          "features": [
+            "gpu_tile_rasterization"
+          ],
+          "id": 122,
+          "line": 817,
+          "list": "software-rendering-list",
+          "match": "conditional"
+        },
+        {
+          "description": "Disable D3D11/WebGL2 on older nVidia drivers",
+          "features": [
+            "accelerated_webgl2"
+          ],
+          "id": 142,
+          "line": 1055,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 8.17.12.6973 (not supplied)"
+          ]
+        },
+        {
+          "description": "NVidia drivers older than 2010 on Windows are possibly unreliable",
+          "features": [
+            "accelerated_webgl",
+            "accelerated_2d_canvas"
+          ],
+          "id": 164,
+          "line": 1171,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 8.17.11.9621 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable video encoding on NVidia drivers older than summer 2018",
+          "features": [
+            "accelerated_video_encode"
+          ],
+          "id": 175,
+          "line": 1334,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 24.21.13.9826 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable Graphite on D3D11 feature level below 12.0 due to crashiness",
+          "features": [
+            "skia_graphite"
+          ],
+          "id": 188,
+          "line": 1496,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "d3d11_feature_level < 12.0 (not supplied)"
+          ]
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/software_rendering_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/gpu_driver_bug_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "430-587",
+          "path": "gpu/config/gpu_control_list.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1002-1172",
+          "path": "gpu/config/gpu_util.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "subject": {
+        "backend": "d3d11",
+        "device": "0x2882",
+        "gpu": "nvidia-geforce-rtx-4060",
+        "intelSeries": "unknown",
+        "os": "windows-11-26100",
+        "vendor": "0x10de"
+      },
+      "summary": {
+        "blocklistedFeaturesDefinite": [],
+        "conditional": 21,
+        "definite": 5,
+        "note": "Conditional matches depend on driver version/vendor, GL strings or OS build revision; the harvest probe reads chrome://gpu \"Driver Bug Workarounds\" and \"Problems Detected\" to settle them."
+      }
+    },
+    {
+      "matches": [
+        {
+          "description": "Some drivers are unable to reset the D3D device in the GPU process sandbox",
+          "features": [
+            "exit_on_context_lost"
+          ],
+          "id": 17,
+          "line": 5,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Zero-copy NV12 video displays incorrect colors on NVIDIA drivers.",
+          "features": [
+            "disable_dxgi_zero_copy_video"
+          ],
+          "id": 185,
+          "line": 642,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 21.21.13.7576 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable KHR_blend_equation_advanced until cc shaders are updated",
+          "disabledExtensions": [
+            "GL_KHR_blend_equation_advanced",
+            "GL_KHR_blend_equation_advanced_coherent"
+          ],
+          "id": 206,
+          "line": 671,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Expose WebGL's disjoint_timer_query extensions on platforms with site isolation",
+          "features": [
+            "enable_webgl_timer_query_extensions"
+          ],
+          "id": 256,
+          "line": 946,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Per NVIDIA, software and hardware overlays don't work properly prior to this driver.",
+          "features": [
+            "disable_direct_composition_video_overlays"
+          ],
+          "id": 304,
+          "line": 1215,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 456.38 [nvidia_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable D3D11VideoDecoder due to crashes on NVIDIA on older drivers",
+          "features": [
+            "disable_d3d11_video_decoder"
+          ],
+          "id": 328,
+          "line": 1440,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 451.48 [nvidia_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable hardware MFT H.264 encoder on older NVIDIA drivers",
+          "features": [
+            "disable_accelerated_h264_encode"
+          ],
+          "id": 337,
+          "line": 1486,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 24.21.13.9858 (not supplied)"
+          ]
+        },
+        {
+          "description": "Only enable video processor super resolution on Intel Gen10+ GPUs and NVIDIA GPUs with 530+ drivers",
+          "exceptionNotes": [
+            "exception 1 removes the entry if: driver_version > 530.00 [nvidia_driver] (not supplied)"
+          ],
+          "features": [
+            "disable_vp_super_resolution"
+          ],
+          "id": 394,
+          "line": 2077,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional"
+        },
+        {
+          "description": "Only enable video processor auto HDR on NVIDIA GPUs with 550.50+ driver",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_version > 550.50 [nvidia_driver] (not supplied)"
+          ],
+          "features": [
+            "disable_vp_auto_hdr"
+          ],
+          "id": 414,
+          "line": 2308,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional"
+        },
+        {
+          "description": "Disable VP9 k-SVC video decoding on non-Intel GPUs",
+          "features": [
+            "disable_d3d11_vp9_ksvc_decoding"
+          ],
+          "id": 426,
+          "line": 2442,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "NV12 upload (creating a texture with init data or using UpdateSubresource) fails on a range of NVidia drivers",
+          "features": [
+            "disable_nv12_upload"
+          ],
+          "id": 453,
+          "line": 2824,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 32.0.15.7500 and 32.0.15.7658 (not supplied)"
+          ]
+        },
+        {
+          "description": "NV12 upload (creating a texture with init data or using UpdateSubresource) fails on a range of NVidia drivers",
+          "features": [
+            "disable_nv12_upload"
+          ],
+          "id": 454,
+          "line": 2841,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 32.0.15.7216 and 32.0.15.7327 (not supplied)"
+          ]
+        },
+        {
+          "description": "D3D12 AVC hardware encoding produces corrupted bitstream on NVidia GPUs with old drivers",
+          "features": [
+            "disable_d3d12_h264_encoding"
+          ],
+          "id": 457,
+          "line": 2885,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.15.7602 (not supplied)"
+          ]
+        },
+        {
+          "description": "D3D12 AV1 hardware encoding produces corrupted bitstream on NVidia GPUs.",
+          "features": [
+            "disable_d3d12_av1_encoding"
+          ],
+          "id": 460,
+          "line": 2919,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 32.0.15.8129 (not supplied)"
+          ]
+        },
+        {
+          "description": "NVIDIA video processor can succeed while zeroing YUV copies tagged BT.2020 PQ (G2084) or G22 left chroma siting. Identity copies retag both processor color spaces to BT.2020 G22 top-left.",
+          "features": [
+            "use_g22_topleft_color_space_for_yuv_vp"
+          ],
+          "id": 497,
+          "line": 3405,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version > 591.86 [nvidia_driver] (not supplied)"
+          ]
+        },
+        {
+          "description": "Delaying D3D11 flush to GPU causes flickering with Skia Graphite on NVIDIA GPUs.",
+          "features": [
+            "disable_graphite_d3d11_delay_flush"
+          ],
+          "id": 506,
+          "line": 3528,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "NVidia driver 185.93 is crashy on Windows",
+          "features": [
+            "accelerated_video_decode"
+          ],
+          "id": 59,
+          "line": 307,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 8.15.11.8593 (not supplied)"
+          ]
+        },
+        {
+          "description": "Accelerated video decode interferes with GPU sandbox on certain NVIDIA drivers",
+          "features": [
+            "accelerated_video_decode"
+          ],
+          "id": 90,
+          "line": 437,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 8.17.12.5729 and 8.17.12.8026 (not supplied)"
+          ]
+        },
+        {
+          "description": "Accelerated video decode interferes with GPU sandbox on certain NVIDIA drivers",
+          "features": [
+            "accelerated_video_decode"
+          ],
+          "id": 91,
+          "line": 456,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 9.18.13.0783 and 9.18.13.1090 (not supplied)"
+          ]
+        },
+        {
+          "description": "GPU rasterization should only be enabled on NVIDIA, Intel, AMD RX-R2 GPUs with DX11+, certain QC devices+drivers or LISUAN GPUs.",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: d3d11_feature_level >= 11.0 (not supplied)"
+          ],
+          "features": [
+            "gpu_tile_rasterization"
+          ],
+          "id": 122,
+          "line": 817,
+          "list": "software-rendering-list",
+          "match": "conditional"
+        },
+        {
+          "description": "Disable D3D11/WebGL2 on older nVidia drivers",
+          "features": [
+            "accelerated_webgl2"
+          ],
+          "id": 142,
+          "line": 1055,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 8.17.12.6973 (not supplied)"
+          ]
+        },
+        {
+          "description": "NVidia drivers older than 2010 on Windows are possibly unreliable",
+          "features": [
+            "accelerated_webgl",
+            "accelerated_2d_canvas"
+          ],
+          "id": 164,
+          "line": 1171,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 8.17.11.9621 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable video encoding on NVidia drivers older than summer 2018",
+          "features": [
+            "accelerated_video_encode"
+          ],
+          "id": 175,
+          "line": 1334,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 24.21.13.9826 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable Graphite on D3D11 feature level below 12.0 due to crashiness",
+          "features": [
+            "skia_graphite"
+          ],
+          "id": 188,
+          "line": 1496,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "d3d11_feature_level < 12.0 (not supplied)"
+          ]
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/software_rendering_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/gpu_driver_bug_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "430-587",
+          "path": "gpu/config/gpu_control_list.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1002-1172",
+          "path": "gpu/config/gpu_util.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "subject": {
+        "backend": "d3d11",
+        "device": "0x2882",
+        "gpu": "nvidia-geforce-rtx-4060",
+        "intelSeries": "unknown",
+        "os": "windows-11-26200",
+        "vendor": "0x10de"
+      },
+      "summary": {
+        "blocklistedFeaturesDefinite": [],
+        "conditional": 19,
+        "definite": 5,
+        "note": "Conditional matches depend on driver version/vendor, GL strings or OS build revision; the harvest probe reads chrome://gpu \"Driver Bug Workarounds\" and \"Problems Detected\" to settle them."
+      }
+    },
+    {
+      "matches": [
+        {
+          "description": "Disable partial swaps on Mesa drivers (detected with GL_RENDERER)",
+          "features": [
+            "disable_post_sub_buffers_for_onscreen_surfaces"
+          ],
+          "id": 68,
+          "line": 100,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_renderer ~ /.*Mesa.*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "Linux Mesa drivers crash on glTexSubImage2D() to texture storage bound to FBO",
+          "features": [
+            "disable_texture_storage"
+          ],
+          "id": 131,
+          "line": 371,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_vendor ~ /Mesa/ (not supplied)",
+            "driver_version < 10.6 (not supplied)"
+          ]
+        },
+        {
+          "description": "Vivante GC1000 with EXT_multisampled_render_to_texture fails glReadPixels",
+          "disabledExtensions": [
+            "GL_EXT_multisampled_render_to_texture"
+          ],
+          "id": 153,
+          "line": 470,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_vendor ~ /Vivante Corporation/ (not supplied)",
+            "gl_renderer ~ /Vivante GC1000/ (not supplied)"
+          ]
+        },
+        {
+          "description": "Framebuffer discarding can hurt performance on non-tilers",
+          "features": [
+            "disable_discard_framebuffer"
+          ],
+          "id": 159,
+          "line": 501,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_vendor ~ /NVIDIA.*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable partial swaps on Mesa drivers (detected with GL_VERSION)",
+          "features": [
+            "disable_post_sub_buffers_for_onscreen_surfaces"
+          ],
+          "id": 190,
+          "line": 658,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_version_string ~ /.*Mesa.*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable KHR_blend_equation_advanced until cc shaders are updated",
+          "disabledExtensions": [
+            "GL_KHR_blend_equation_advanced",
+            "GL_KHR_blend_equation_advanced_coherent"
+          ],
+          "id": 206,
+          "line": 671,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Expose WebGL's disjoint_timer_query extensions on platforms with site isolation",
+          "features": [
+            "enable_webgl_timer_query_extensions"
+          ],
+          "id": 256,
+          "line": 946,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Crash in glQueryCounter() and glBeginQuery() with VMware driver ",
+          "disabledExtensions": [
+            "GL_ARB_timer_query",
+            "GL_EXT_timer_query",
+            "GL_EXT_disjoint_timer_query",
+            "GL_EXT_disjoint_timer_query_webgl2"
+          ],
+          "features": [
+            "disable_timestamp_queries"
+          ],
+          "id": 265,
+          "line": 1009,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_vendor ~ /VMware.*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "Some drivers can't recover after OUT_OF_MEM and context lost",
+          "features": [
+            "exit_on_context_lost"
+          ],
+          "id": 283,
+          "line": 1095,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable GL_MESA_framebuffer_flip_y for desktop GL",
+          "disabledExtensions": [
+            "GL_MESA_framebuffer_flip_y"
+          ],
+          "id": 315,
+          "line": 1308,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable RGB to YUV hardware conversion on NVIDIA Linux",
+          "features": [
+            "disable_rgb_to_yuv_conversion"
+          ],
+          "id": 474,
+          "line": 3119,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_vendor ~ /NVIDIA.*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "Program binaries don't contain transform feedback varyings on Mali GPUs",
+          "features": [
+            "disable_program_caching_for_transform_feedback"
+          ],
+          "id": 478,
+          "line": 3160,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_vendor ~ /ARM.*/ (not supplied)",
+            "gl_renderer ~ /Mali.*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "GL driver is software rendered. GPU acceleration is disabled",
+          "features": [
+            "all"
+          ],
+          "id": 3,
+          "line": 5,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_renderer ~ /(?i).*(software|llvmpipe|softpipe).*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "ATI/AMD cards with older drivers in Linux are crash-prone",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_vendor ~ /.*AMD.*/ (not supplied) and driver_version >= 8.98 [lexical] (not supplied)",
+            "exception 1 removes the entry if: driver_vendor ~ /Mesa/ (not supplied) and driver_version >= 10.0.4 (not supplied)"
+          ],
+          "features": [
+            "all"
+          ],
+          "id": 27,
+          "line": 105,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_vendor ~ /ATI.*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "ATI/AMD cards with third-party drivers in Linux are crash-prone",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_vendor ~ /Mesa/ (not supplied) and driver_version >= 10.0.4 (not supplied)"
+          ],
+          "features": [
+            "all"
+          ],
+          "id": 28,
+          "line": 134,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_vendor ~ /X\\.Org.*/ (not supplied)",
+            "gl_renderer ~ /.*AMD.*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "ATI/AMD cards with third-party drivers in Linux are crash-prone",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_vendor ~ /Mesa/ (not supplied) and driver_version >= 10.0.4 (not supplied)"
+          ],
+          "features": [
+            "all"
+          ],
+          "id": 29,
+          "line": 156,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_vendor ~ /X\\.Org.*/ (not supplied)",
+            "gl_renderer ~ /.*ATI.*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "NVIDIA cards with nouveau drivers in Linux are unstable",
+          "features": [
+            "all"
+          ],
+          "id": 30,
+          "line": 178,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_vendor ~ /(?i)nouveau.*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "NVIDIA linux drivers older than 295.* are assumed to be buggy",
+          "features": [
+            "all"
+          ],
+          "id": 47,
+          "line": 251,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_vendor ~ /NVIDIA/ (not supplied)",
+            "driver_version < 295 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable VMware virtualized renderer on older Mesa",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_vendor ~ /Mesa/ (not supplied) and driver_version >= 9.2.1 (not supplied) and gl_renderer ~ /.*SVGA3D.*/ (not supplied)"
+          ],
+          "features": [
+            "all"
+          ],
+          "id": 50,
+          "line": 268,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_vendor ~ /VMware.*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "NVIDIA linux drivers are unstable when using multiple Open GL contexts and with low memory",
+          "features": [
+            "accelerated_video_decode"
+          ],
+          "id": 56,
+          "line": 290,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_vendor ~ /NVIDIA/ (not supplied)",
+            "driver_version < 331.38 (not supplied)"
+          ]
+        },
+        {
+          "description": "GLX indirect rendering (X remoting) is not supported",
+          "features": [
+            "all"
+          ],
+          "id": 93,
+          "line": 486,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "direct_rendering_version < 2 (not supplied)"
+          ]
+        },
+        {
+          "description": "Mesa driver 10.1.3 renders incorrectly and crashes on multiple vendors",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: gl_renderer ~ /.*SVGA3D.*/ (not supplied)",
+            "exception 1 removes the entry if: gl_renderer ~ /.*llvmpipe.*/ (not supplied)",
+            "exception 2 removes the entry if: gl_renderer ~ /Mesa OffScreen/ (not supplied)"
+          ],
+          "features": [
+            "all"
+          ],
+          "id": 134,
+          "line": 955,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_vendor ~ /Mesa/ (not supplied)",
+            "driver_version <= 10.1.3 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable webgpu on vk via gl interop",
+          "exceptionNotes": [
+            "exception 1 removes the entry if: driver_version >= 535.183.01 (not supplied)"
+          ],
+          "features": [
+            "webgpu_on_vk_via_gl_interop"
+          ],
+          "id": 186,
+          "line": 1448,
+          "list": "software-rendering-list",
+          "match": "conditional"
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/software_rendering_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/gpu_driver_bug_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "430-587",
+          "path": "gpu/config/gpu_control_list.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1002-1172",
+          "path": "gpu/config/gpu_util.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "subject": {
+        "backend": "opengl",
+        "device": "0x2882",
+        "gpu": "nvidia-geforce-rtx-4060",
+        "intelSeries": "unknown",
+        "os": "ubuntu-24.04",
+        "vendor": "0x10de"
+      },
+      "summary": {
+        "blocklistedFeaturesDefinite": [],
+        "conditional": 19,
+        "definite": 4,
+        "note": "Conditional matches depend on driver version/vendor, GL strings or OS build revision; the harvest probe reads chrome://gpu \"Driver Bug Workarounds\" and \"Problems Detected\" to settle them."
+      }
+    },
+    {
+      "matches": [
+        {
+          "description": "Some drivers are unable to reset the D3D device in the GPU process sandbox",
+          "features": [
+            "exit_on_context_lost"
+          ],
+          "id": 17,
+          "line": 5,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable KHR_blend_equation_advanced until cc shaders are updated",
+          "disabledExtensions": [
+            "GL_KHR_blend_equation_advanced",
+            "GL_KHR_blend_equation_advanced_coherent"
+          ],
+          "id": 206,
+          "line": 671,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Zero-copy DXGI video hangs or displays incorrect colors on older AMD drivers",
+          "features": [
+            "disable_dxgi_zero_copy_video"
+          ],
+          "id": 219,
+          "line": 741,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 23.20.826.5120 (not supplied)"
+          ]
+        },
+        {
+          "description": "Expose WebGL's disjoint_timer_query extensions on platforms with site isolation",
+          "features": [
+            "enable_webgl_timer_query_extensions"
+          ],
+          "id": 256,
+          "line": 946,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Video overlay path is buggy on certain AMD devices/drivers",
+          "features": [
+            "disable_direct_composition_video_overlays"
+          ],
+          "id": 277,
+          "line": 1050,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 8.17.10.1129 (not supplied)"
+          ]
+        },
+        {
+          "description": "Don't use video processor scaling on non-Intel, non-NVIDIA GPUs and older AMD GPUs",
+          "exceptionNotes": [
+            "exception 2 removes the entry if: driver_version >= 31.0.14001.45012 (not supplied)"
+          ],
+          "features": [
+            "disable_vp_scaling"
+          ],
+          "id": 309,
+          "line": 1245,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional"
+        },
+        {
+          "description": "Hardware overlays fail to work on older AMD drivers",
+          "features": [
+            "disable_direct_composition_video_overlays"
+          ],
+          "id": 322,
+          "line": 1395,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 23.20.826.5120 (not supplied)"
+          ]
+        },
+        {
+          "description": "dynamic textures fail to work on AMD GPUs",
+          "features": [
+            "disable_nv12_dynamic_textures"
+          ],
+          "id": 324,
+          "line": 1428,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Software overlays fail to work reliably on AMD devices",
+          "features": [
+            "disable_direct_composition_sw_video_overlays"
+          ],
+          "id": 364,
+          "line": 1794,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 31.0.22023.1014 (not supplied)"
+          ]
+        },
+        {
+          "description": "Only enable video processor super resolution on Intel Gen10+ GPUs and NVIDIA GPUs with 530+ drivers",
+          "features": [
+            "disable_vp_super_resolution"
+          ],
+          "id": 394,
+          "line": 2077,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable Media Foundation Clear Playback on older AMD drivers.",
+          "features": [
+            "disable_media_foundation_clear_playback"
+          ],
+          "id": 408,
+          "line": 2218,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 26.20.15002.61 (not supplied)"
+          ]
+        },
+        {
+          "description": "Only enable video processor auto HDR on NVIDIA GPUs with 550.50+ driver",
+          "features": [
+            "disable_vp_auto_hdr"
+          ],
+          "id": 414,
+          "line": 2308,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable SVC video encoding on AMD GPUs that can't change bitrate in SVC mode",
+          "features": [
+            "disable_svc_encoding"
+          ],
+          "id": 424,
+          "line": 2414,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 31.0.21029.6002 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable VP9 k-SVC video decoding on non-Intel GPUs",
+          "features": [
+            "disable_d3d11_vp9_ksvc_decoding"
+          ],
+          "id": 426,
+          "line": 2442,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable overlay promotion for clear video quads when their MPO quads would move",
+          "features": [
+            "disable_video_overlay_if_moving"
+          ],
+          "id": 436,
+          "line": 2619,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Forcing RGB10A2 overlay due to MSFT bug, this enables HDR to take overlay path for AMD",
+          "features": [
+            "force_rgb10a2_overlay_support"
+          ],
+          "id": 442,
+          "line": 2691,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable DComp texture support on older Windows versions",
+          "features": [
+            "disable_dcomp_texture"
+          ],
+          "id": 443,
+          "line": 2703,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "os.version < 10.0.26100.3624 (given 10.0.26100; needs the full version)"
+          ]
+        },
+        {
+          "description": "Disable software bitrate control for H.264 encoding on AMD GPUs on Windows.",
+          "features": [
+            "disable_h264_accelerator_sw_brc"
+          ],
+          "id": 449,
+          "line": 2745,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "D3D12 video encoder produces video streams with artifacts on AMD GPUs.",
+          "features": [
+            "disable_d3d12_video_encoder"
+          ],
+          "id": 461,
+          "line": 2936,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable D3D12 video encoder on Windows versions older 11 24H2",
+          "features": [
+            "disable_d3d12_video_encoder"
+          ],
+          "id": 470,
+          "line": 3070,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "os.version < 10.0.26100.2033 (given 10.0.26100; needs the full version)"
+          ]
+        },
+        {
+          "description": "Shared-handle D3D11 video decoder output textures cause visual corruption on top rows on AMD GPUs.",
+          "features": [
+            "disable_d3d11_video_decoder_shared_handle"
+          ],
+          "id": 507,
+          "line": 3540,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "GPU rasterization should only be enabled on NVIDIA, Intel, AMD RX-R2 GPUs with DX11+, certain QC devices+drivers or LISUAN GPUs.",
+          "exceptionNotes": [
+            "exception 2 removes the entry if: driver_version >= 8.17.10.1366 (not supplied) and d3d11_feature_level >= 11.0 (not supplied)"
+          ],
+          "features": [
+            "gpu_tile_rasterization"
+          ],
+          "id": 122,
+          "line": 817,
+          "list": "software-rendering-list",
+          "match": "conditional"
+        },
+        {
+          "description": "Some AMD drivers have rendering glitches with GPU Rasterization",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_version >= 8.17.10.1507 (not supplied)"
+          ],
+          "features": [
+            "gpu_tile_rasterization"
+          ],
+          "id": 124,
+          "line": 881,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version > 8.17.10.1460 (not supplied)"
+          ]
+        },
+        {
+          "description": "GPU Rasterization is disabled on pre-GCN AMD cards",
+          "features": [
+            "gpu_tile_rasterization"
+          ],
+          "id": 139,
+          "line": 1034,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 8.17.10.1429 and 8.17.10.1433 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable use of D3D11/WebGL2 on older AMD drivers",
+          "features": [
+            "accelerated_webgl2"
+          ],
+          "id": 144,
+          "line": 1084,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 8.17.10.1070 (not supplied)"
+          ]
+        },
+        {
+          "description": "8.17.10.* AMD drivers are buggy",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_version >= 8.17.10.1433 (not supplied)"
+          ],
+          "features": [
+            "all"
+          ],
+          "id": 166,
+          "line": 1204,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 8.17.10 (not supplied)"
+          ]
+        },
+        {
+          "description": "8.17.10.* AMD drivers trigger hangs in video stack",
+          "features": [
+            "accelerated_video_decode"
+          ],
+          "id": 167,
+          "line": 1230,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 8.17.10 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable Graphite on D3D11 feature level below 12.0 due to crashiness",
+          "features": [
+            "skia_graphite"
+          ],
+          "id": 188,
+          "line": 1496,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "d3d11_feature_level < 12.0 (not supplied)"
+          ]
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/software_rendering_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/gpu_driver_bug_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "430-587",
+          "path": "gpu/config/gpu_control_list.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1002-1172",
+          "path": "gpu/config/gpu_util.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "subject": {
+        "backend": "d3d11",
+        "device": "0x7480",
+        "gpu": "amd-radeon-rx-7600",
+        "intelSeries": "unknown",
+        "os": "windows-11-26100",
+        "vendor": "0x1002"
+      },
+      "summary": {
+        "blocklistedFeaturesDefinite": [],
+        "conditional": 16,
+        "definite": 12,
+        "note": "Conditional matches depend on driver version/vendor, GL strings or OS build revision; the harvest probe reads chrome://gpu \"Driver Bug Workarounds\" and \"Problems Detected\" to settle them."
+      }
+    },
+    {
+      "matches": [
+        {
+          "description": "Some drivers are unable to reset the D3D device in the GPU process sandbox",
+          "features": [
+            "exit_on_context_lost"
+          ],
+          "id": 17,
+          "line": 5,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable KHR_blend_equation_advanced until cc shaders are updated",
+          "disabledExtensions": [
+            "GL_KHR_blend_equation_advanced",
+            "GL_KHR_blend_equation_advanced_coherent"
+          ],
+          "id": 206,
+          "line": 671,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Zero-copy DXGI video hangs or displays incorrect colors on older AMD drivers",
+          "features": [
+            "disable_dxgi_zero_copy_video"
+          ],
+          "id": 219,
+          "line": 741,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 23.20.826.5120 (not supplied)"
+          ]
+        },
+        {
+          "description": "Expose WebGL's disjoint_timer_query extensions on platforms with site isolation",
+          "features": [
+            "enable_webgl_timer_query_extensions"
+          ],
+          "id": 256,
+          "line": 946,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Video overlay path is buggy on certain AMD devices/drivers",
+          "features": [
+            "disable_direct_composition_video_overlays"
+          ],
+          "id": 277,
+          "line": 1050,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 8.17.10.1129 (not supplied)"
+          ]
+        },
+        {
+          "description": "Don't use video processor scaling on non-Intel, non-NVIDIA GPUs and older AMD GPUs",
+          "exceptionNotes": [
+            "exception 2 removes the entry if: driver_version >= 31.0.14001.45012 (not supplied)"
+          ],
+          "features": [
+            "disable_vp_scaling"
+          ],
+          "id": 309,
+          "line": 1245,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional"
+        },
+        {
+          "description": "Hardware overlays fail to work on older AMD drivers",
+          "features": [
+            "disable_direct_composition_video_overlays"
+          ],
+          "id": 322,
+          "line": 1395,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 23.20.826.5120 (not supplied)"
+          ]
+        },
+        {
+          "description": "dynamic textures fail to work on AMD GPUs",
+          "features": [
+            "disable_nv12_dynamic_textures"
+          ],
+          "id": 324,
+          "line": 1428,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Software overlays fail to work reliably on AMD devices",
+          "features": [
+            "disable_direct_composition_sw_video_overlays"
+          ],
+          "id": 364,
+          "line": 1794,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 31.0.22023.1014 (not supplied)"
+          ]
+        },
+        {
+          "description": "Only enable video processor super resolution on Intel Gen10+ GPUs and NVIDIA GPUs with 530+ drivers",
+          "features": [
+            "disable_vp_super_resolution"
+          ],
+          "id": 394,
+          "line": 2077,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable Media Foundation Clear Playback on older AMD drivers.",
+          "features": [
+            "disable_media_foundation_clear_playback"
+          ],
+          "id": 408,
+          "line": 2218,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version <= 26.20.15002.61 (not supplied)"
+          ]
+        },
+        {
+          "description": "Only enable video processor auto HDR on NVIDIA GPUs with 550.50+ driver",
+          "features": [
+            "disable_vp_auto_hdr"
+          ],
+          "id": 414,
+          "line": 2308,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable SVC video encoding on AMD GPUs that can't change bitrate in SVC mode",
+          "features": [
+            "disable_svc_encoding"
+          ],
+          "id": 424,
+          "line": 2414,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 31.0.21029.6002 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable VP9 k-SVC video decoding on non-Intel GPUs",
+          "features": [
+            "disable_d3d11_vp9_ksvc_decoding"
+          ],
+          "id": 426,
+          "line": 2442,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable overlay promotion for clear video quads when their MPO quads would move",
+          "features": [
+            "disable_video_overlay_if_moving"
+          ],
+          "id": 436,
+          "line": 2619,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Forcing RGB10A2 overlay due to MSFT bug, this enables HDR to take overlay path for AMD",
+          "features": [
+            "force_rgb10a2_overlay_support"
+          ],
+          "id": 442,
+          "line": 2691,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable software bitrate control for H.264 encoding on AMD GPUs on Windows.",
+          "features": [
+            "disable_h264_accelerator_sw_brc"
+          ],
+          "id": 449,
+          "line": 2745,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "D3D12 video encoder produces video streams with artifacts on AMD GPUs.",
+          "features": [
+            "disable_d3d12_video_encoder"
+          ],
+          "id": 461,
+          "line": 2936,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Shared-handle D3D11 video decoder output textures cause visual corruption on top rows on AMD GPUs.",
+          "features": [
+            "disable_d3d11_video_decoder_shared_handle"
+          ],
+          "id": 507,
+          "line": 3540,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "GPU rasterization should only be enabled on NVIDIA, Intel, AMD RX-R2 GPUs with DX11+, certain QC devices+drivers or LISUAN GPUs.",
+          "exceptionNotes": [
+            "exception 2 removes the entry if: driver_version >= 8.17.10.1366 (not supplied) and d3d11_feature_level >= 11.0 (not supplied)"
+          ],
+          "features": [
+            "gpu_tile_rasterization"
+          ],
+          "id": 122,
+          "line": 817,
+          "list": "software-rendering-list",
+          "match": "conditional"
+        },
+        {
+          "description": "Some AMD drivers have rendering glitches with GPU Rasterization",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_version >= 8.17.10.1507 (not supplied)"
+          ],
+          "features": [
+            "gpu_tile_rasterization"
+          ],
+          "id": 124,
+          "line": 881,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version > 8.17.10.1460 (not supplied)"
+          ]
+        },
+        {
+          "description": "GPU Rasterization is disabled on pre-GCN AMD cards",
+          "features": [
+            "gpu_tile_rasterization"
+          ],
+          "id": 139,
+          "line": 1034,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version between 8.17.10.1429 and 8.17.10.1433 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable use of D3D11/WebGL2 on older AMD drivers",
+          "features": [
+            "accelerated_webgl2"
+          ],
+          "id": 144,
+          "line": 1084,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 8.17.10.1070 (not supplied)"
+          ]
+        },
+        {
+          "description": "8.17.10.* AMD drivers are buggy",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_version >= 8.17.10.1433 (not supplied)"
+          ],
+          "features": [
+            "all"
+          ],
+          "id": 166,
+          "line": 1204,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 8.17.10 (not supplied)"
+          ]
+        },
+        {
+          "description": "8.17.10.* AMD drivers trigger hangs in video stack",
+          "features": [
+            "accelerated_video_decode"
+          ],
+          "id": 167,
+          "line": 1230,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version = 8.17.10 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable Graphite on D3D11 feature level below 12.0 due to crashiness",
+          "features": [
+            "skia_graphite"
+          ],
+          "id": 188,
+          "line": 1496,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "d3d11_feature_level < 12.0 (not supplied)"
+          ]
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/software_rendering_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/gpu_driver_bug_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "430-587",
+          "path": "gpu/config/gpu_control_list.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1002-1172",
+          "path": "gpu/config/gpu_util.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "subject": {
+        "backend": "d3d11",
+        "device": "0x7480",
+        "gpu": "amd-radeon-rx-7600",
+        "intelSeries": "unknown",
+        "os": "windows-11-26200",
+        "vendor": "0x1002"
+      },
+      "summary": {
+        "blocklistedFeaturesDefinite": [],
+        "conditional": 14,
+        "definite": 12,
+        "note": "Conditional matches depend on driver version/vendor, GL strings or OS build revision; the harvest probe reads chrome://gpu \"Driver Bug Workarounds\" and \"Problems Detected\" to settle them."
+      }
+    },
+    {
+      "matches": [
+        {
+          "description": "Disable partial swaps on Mesa drivers (detected with GL_RENDERER)",
+          "features": [
+            "disable_post_sub_buffers_for_onscreen_surfaces"
+          ],
+          "id": 68,
+          "line": 100,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_renderer ~ /.*Mesa.*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "Linux Mesa drivers crash on glTexSubImage2D() to texture storage bound to FBO",
+          "features": [
+            "disable_texture_storage"
+          ],
+          "id": 131,
+          "line": 371,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_vendor ~ /Mesa/ (not supplied)",
+            "driver_version < 10.6 (not supplied)"
+          ]
+        },
+        {
+          "description": "On Intel GPUs MSAA performance is not acceptable for GPU rasterization",
+          "features": [
+            "msaa_is_slow"
+          ],
+          "id": 132,
+          "line": 387,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Vivante GC1000 with EXT_multisampled_render_to_texture fails glReadPixels",
+          "disabledExtensions": [
+            "GL_EXT_multisampled_render_to_texture"
+          ],
+          "id": 153,
+          "line": 470,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_vendor ~ /Vivante Corporation/ (not supplied)",
+            "gl_renderer ~ /Vivante GC1000/ (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable partial swaps on Mesa drivers (detected with GL_VERSION)",
+          "features": [
+            "disable_post_sub_buffers_for_onscreen_surfaces"
+          ],
+          "id": 190,
+          "line": 658,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_version_string ~ /.*Mesa.*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable KHR_blend_equation_advanced until cc shaders are updated",
+          "disabledExtensions": [
+            "GL_KHR_blend_equation_advanced",
+            "GL_KHR_blend_equation_advanced_coherent"
+          ],
+          "id": 206,
+          "line": 671,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Expose WebGL's disjoint_timer_query extensions on platforms with site isolation",
+          "features": [
+            "enable_webgl_timer_query_extensions"
+          ],
+          "id": 256,
+          "line": 946,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Crash in glQueryCounter() and glBeginQuery() with VMware driver ",
+          "disabledExtensions": [
+            "GL_ARB_timer_query",
+            "GL_EXT_timer_query",
+            "GL_EXT_disjoint_timer_query",
+            "GL_EXT_disjoint_timer_query_webgl2"
+          ],
+          "features": [
+            "disable_timestamp_queries"
+          ],
+          "id": 265,
+          "line": 1009,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_vendor ~ /VMware.*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "Some drivers can't recover after OUT_OF_MEM and context lost",
+          "features": [
+            "exit_on_context_lost"
+          ],
+          "id": 283,
+          "line": 1095,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable GL_MESA_framebuffer_flip_y for desktop GL",
+          "disabledExtensions": [
+            "GL_MESA_framebuffer_flip_y"
+          ],
+          "id": 315,
+          "line": 1308,
+          "list": "gpu-driver-bug-list",
+          "match": "definite"
+        },
+        {
+          "description": "Disable RGB to YUV hardware conversion on NVIDIA Linux",
+          "features": [
+            "disable_rgb_to_yuv_conversion"
+          ],
+          "id": 474,
+          "line": 3119,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_vendor ~ /NVIDIA.*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "Program binaries don't contain transform feedback varyings on Mali GPUs",
+          "features": [
+            "disable_program_caching_for_transform_feedback"
+          ],
+          "id": 478,
+          "line": 3160,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_vendor ~ /ARM.*/ (not supplied)",
+            "gl_renderer ~ /Mali.*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "Older intel iHD drivers allocate too few tiles for AV1 decode, leading to potential memory corruption.",
+          "features": [
+            "disable_accelerated_av1_decode"
+          ],
+          "id": 500,
+          "line": 3448,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_version < 23.2.4 (not supplied)"
+          ]
+        },
+        {
+          "description": "Mesa drivers on Intel GPUs on Linux require prior GL work to be finished before Dawn accesses a Vulkan-backed shared image that was last written by GL",
+          "features": [
+            "finish_gl_before_dawn_vulkan_image_access"
+          ],
+          "id": 504,
+          "line": 3503,
+          "list": "gpu-driver-bug-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_vendor ~ /Mesa/ (not supplied)"
+          ]
+        },
+        {
+          "description": "GL driver is software rendered. GPU acceleration is disabled",
+          "features": [
+            "all"
+          ],
+          "id": 3,
+          "line": 5,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_renderer ~ /(?i).*(software|llvmpipe|softpipe).*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "Older Intel mesa drivers are crash-prone",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_version >= 8.0 (not supplied)",
+            "exception 1 removes the entry if: driver_version > 8.0.2 (not supplied)",
+            "exception 2 removes the entry if: driver_version > 8.0.4 (not supplied)",
+            "exception 3 removes the entry if: driver_version >= 9.1 (not supplied)",
+            "exception 4 removes the entry if: driver_version >= 10.0.1 (not supplied)"
+          ],
+          "features": [
+            "all"
+          ],
+          "id": 17,
+          "line": 38,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_vendor ~ /Mesa/ (not supplied)",
+            "driver_version < 10.1 (not supplied)"
+          ]
+        },
+        {
+          "description": "ATI/AMD cards with older drivers in Linux are crash-prone",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_vendor ~ /.*AMD.*/ (not supplied) and driver_version >= 8.98 [lexical] (not supplied)",
+            "exception 1 removes the entry if: driver_vendor ~ /Mesa/ (not supplied) and driver_version >= 10.0.4 (not supplied)"
+          ],
+          "features": [
+            "all"
+          ],
+          "id": 27,
+          "line": 105,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_vendor ~ /ATI.*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "ATI/AMD cards with third-party drivers in Linux are crash-prone",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_vendor ~ /Mesa/ (not supplied) and driver_version >= 10.0.4 (not supplied)"
+          ],
+          "features": [
+            "all"
+          ],
+          "id": 28,
+          "line": 134,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_vendor ~ /X\\.Org.*/ (not supplied)",
+            "gl_renderer ~ /.*AMD.*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "ATI/AMD cards with third-party drivers in Linux are crash-prone",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_vendor ~ /Mesa/ (not supplied) and driver_version >= 10.0.4 (not supplied)"
+          ],
+          "features": [
+            "all"
+          ],
+          "id": 29,
+          "line": 156,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_vendor ~ /X\\.Org.*/ (not supplied)",
+            "gl_renderer ~ /.*ATI.*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable VMware virtualized renderer on older Mesa",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_vendor ~ /Mesa/ (not supplied) and driver_version >= 9.2.1 (not supplied) and gl_renderer ~ /.*SVGA3D.*/ (not supplied)"
+          ],
+          "features": [
+            "all"
+          ],
+          "id": 50,
+          "line": 268,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "gl_vendor ~ /VMware.*/ (not supplied)"
+          ]
+        },
+        {
+          "description": "GLX indirect rendering (X remoting) is not supported",
+          "features": [
+            "all"
+          ],
+          "id": 93,
+          "line": 486,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "direct_rendering_version < 2 (not supplied)"
+          ]
+        },
+        {
+          "description": "Mesa driver 10.1.3 renders incorrectly and crashes on multiple vendors",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: gl_renderer ~ /.*SVGA3D.*/ (not supplied)",
+            "exception 1 removes the entry if: gl_renderer ~ /.*llvmpipe.*/ (not supplied)",
+            "exception 2 removes the entry if: gl_renderer ~ /Mesa OffScreen/ (not supplied)"
+          ],
+          "features": [
+            "all"
+          ],
+          "id": 134,
+          "line": 955,
+          "list": "software-rendering-list",
+          "match": "conditional",
+          "openConditions": [
+            "driver_vendor ~ /Mesa/ (not supplied)",
+            "driver_version <= 10.1.3 (not supplied)"
+          ]
+        },
+        {
+          "description": "Disable webgpu on vk via gl interop",
+          "exceptionNotes": [
+            "exception 0 removes the entry if: driver_vendor ~ /Mesa/ (not supplied) and driver_version >= 22.0 (not supplied)"
+          ],
+          "features": [
+            "webgpu_on_vk_via_gl_interop"
+          ],
+          "id": 186,
+          "line": 1448,
+          "list": "software-rendering-list",
+          "match": "conditional"
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/software_rendering_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/gpu_driver_bug_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "430-587",
+          "path": "gpu/config/gpu_control_list.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1002-1172",
+          "path": "gpu/config/gpu_util.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "subject": {
+        "backend": "opengl",
+        "device": "0x4680",
+        "gpu": "intel-uhd-770-adl-s",
+        "intelSeries": "alderlake",
+        "os": "ubuntu-24.04",
+        "vendor": "0x8086"
+      },
+      "summary": {
+        "blocklistedFeaturesDefinite": [],
+        "conditional": 18,
+        "definite": 5,
+        "note": "Conditional matches depend on driver version/vendor, GL strings or OS build revision; the harvest probe reads chrome://gpu \"Driver Bug Workarounds\" and \"Problems Detected\" to settle them."
+      }
+    }
+  ],
+  "revision": "159.0.8154.112",
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "gpu/config/software_rendering_list.json",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "gpu/config/gpu_driver_bug_list.json",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    }
+  ]
+}

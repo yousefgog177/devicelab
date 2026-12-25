@@ -1,0 +1,129 @@
+{
+  "$schema": "../../../packages/schema/json-schema/part.schema.json",
+  "kind": "theme",
+  "id": "windows-11-26100-chromium",
+  "version": 2,
+  "data": {
+    "family": "chromium",
+    "os": "windows-11-26100"
+  },
+  "provenance": {
+    "data.family": {
+      "field": "browser",
+      "note": "subject definition: engine family of brave-1.101, chrome-159, edge-159",
+      "record": "research/os/harvest-status.json#windows-11-26100/brave-1.101+chrome-159+edge-159"
+    },
+    "data.os": {
+      "field": "os",
+      "note": "subject definition: the OS of the planned harvest",
+      "record": "research/os/harvest-status.json#windows-11-26100/brave-1.101+chrome-159+edge-159"
+    }
+  },
+  "meta": {
+    "contentSha256": "0fbae9952acb48eb378bf48351031727226cff52bd5e648d66758b3d2409c06b",
+    "counts": {
+      "inferred": 0,
+      "measured": 0,
+      "missing": 8,
+      "public": 0,
+      "unlabelled": 2
+    },
+    "crossChecks": {
+      "single-source": 2
+    },
+    "generated": "2026-12-20",
+    "generator": "packages/data-pipeline (generateParts)",
+    "harvest": {
+      "browsers": [
+        "brave-1.101",
+        "chrome-159",
+        "edge-159"
+      ],
+      "captures": [
+        "default and per-script fallback font choices",
+        "emoji font",
+        "focus ring and selection colours",
+        "keyboard layout maps and IME behaviour",
+        "native theme: form-control and scrollbar renderings and metrics",
+        "speech-synthesis voices",
+        "system colours (light, dark) and forced-colours contrast themes",
+        "theme engine per control (browser-drawn vs OS)",
+        "wheel and scrolling behaviour"
+      ],
+      "file": "research/os/harvest-status.json",
+      "status": "needs-probe"
+    },
+    "label": "Theme for windows-11-26100 with the chromium engine family (generated from research)",
+    "missing": {
+      "data.accentColor": {
+        "field": "captures",
+        "probe": "Harvest probe in full mode on a windows-11-26100 reference host with chrome-159: render the control/scrollbar/colour test pages, read getComputedStyle for system colours under each colour scheme and contrast theme, enumerate speechSynthesis.getVoices(), and record fallback fonts via the DevTools CSS.getPlatformFontsForNode (Chromium) or document.fonts/inspector equivalents (Firefox).",
+        "reason": "OS default accent colour (AccentColor): every harvest of windows-11-26100 with brave-1.101, chrome-159, edge-159 is needs-probe in research/os/harvest-status.json; no harvest has run",
+        "record": "research/os/harvest-status.json#windows-11-26100/brave-1.101+chrome-159+edge-159",
+        "status": "needs-probe"
+      },
+      "data.colorSchemes": {
+        "field": "captures",
+        "probe": "Harvest probe in full mode on a windows-11-26100 reference host with chrome-159: render the control/scrollbar/colour test pages, read getComputedStyle for system colours under each colour scheme and contrast theme, enumerate speechSynthesis.getVoices(), and record fallback fonts via the DevTools CSS.getPlatformFontsForNode (Chromium) or document.fonts/inspector equivalents (Firefox).",
+        "reason": "system colours per colour scheme (light, dark): every harvest of windows-11-26100 with brave-1.101, chrome-159, edge-159 is needs-probe in research/os/harvest-status.json; no harvest has run",
+        "record": "research/os/harvest-status.json#windows-11-26100/brave-1.101+chrome-159+edge-159",
+        "status": "needs-probe"
+      },
+      "data.contrastThemes": {
+        "field": "captures",
+        "probe": "Harvest probe in full mode on a windows-11-26100 reference host with chrome-159: render the control/scrollbar/colour test pages, read getComputedStyle for system colours under each colour scheme and contrast theme, enumerate speechSynthesis.getVoices(), and record fallback fonts via the DevTools CSS.getPlatformFontsForNode (Chromium) or document.fonts/inspector equivalents (Firefox).",
+        "reason": "forced-colours contrast theme colour sets: every harvest of windows-11-26100 with brave-1.101, chrome-159, edge-159 is needs-probe in research/os/harvest-status.json; no harvest has run",
+        "record": "research/os/harvest-status.json#windows-11-26100/brave-1.101+chrome-159+edge-159",
+        "status": "needs-probe"
+      },
+      "data.controls": {
+        "field": "captures",
+        "probe": "Harvest probe in full mode on a windows-11-26100 reference host with chrome-159: render the control/scrollbar/colour test pages, read getComputedStyle for system colours under each colour scheme and contrast theme, enumerate speechSynthesis.getVoices(), and record fallback fonts via the DevTools CSS.getPlatformFontsForNode (Chromium) or document.fonts/inspector equivalents (Firefox).",
+        "reason": "form-control intrinsic sizes, padding, borders and baselines per state: every harvest of windows-11-26100 with brave-1.101, chrome-159, edge-159 is needs-probe in research/os/harvest-status.json; no harvest has run",
+        "record": "research/os/harvest-status.json#windows-11-26100/brave-1.101+chrome-159+edge-159",
+        "status": "needs-probe"
+      },
+      "data.focusAndSelection": {
+        "field": "captures",
+        "probe": "Harvest probe in full mode on a windows-11-26100 reference host with chrome-159: render the control/scrollbar/colour test pages, read getComputedStyle for system colours under each colour scheme and contrast theme, enumerate speechSynthesis.getVoices(), and record fallback fonts via the DevTools CSS.getPlatformFontsForNode (Chromium) or document.fonts/inspector equivalents (Firefox).",
+        "reason": "focus ring and selection colours: every harvest of windows-11-26100 with brave-1.101, chrome-159, edge-159 is needs-probe in research/os/harvest-status.json; no harvest has run",
+        "record": "research/os/harvest-status.json#windows-11-26100/brave-1.101+chrome-159+edge-159",
+        "status": "needs-probe"
+      },
+      "data.scrollbar": {
+        "field": "captures",
+        "probe": "Harvest probe in full mode on a windows-11-26100 reference host with chrome-159: render the control/scrollbar/colour test pages, read getComputedStyle for system colours under each colour scheme and contrast theme, enumerate speechSynthesis.getVoices(), and record fallback fonts via the DevTools CSS.getPlatformFontsForNode (Chromium) or document.fonts/inspector equivalents (Firefox).",
+        "reason": "scrollbar style (classic or overlay), arrows, auto-hide and the width it takes: every harvest of windows-11-26100 with brave-1.101, chrome-159, edge-159 is needs-probe in research/os/harvest-status.json; no harvest has run",
+        "record": "research/os/harvest-status.json#windows-11-26100/brave-1.101+chrome-159+edge-159",
+        "status": "needs-probe"
+      },
+      "data.scrollbarWidth": {
+        "field": "captures",
+        "probe": "Harvest probe in full mode on a windows-11-26100 reference host with chrome-159: render the control/scrollbar/colour test pages, read getComputedStyle for system colours under each colour scheme and contrast theme, enumerate speechSynthesis.getVoices(), and record fallback fonts via the DevTools CSS.getPlatformFontsForNode (Chromium) or document.fonts/inspector equivalents (Firefox).",
+        "reason": "classic scrollbar thickness in CSS px: every harvest of windows-11-26100 with brave-1.101, chrome-159, edge-159 is needs-probe in research/os/harvest-status.json; no harvest has run",
+        "record": "research/os/harvest-status.json#windows-11-26100/brave-1.101+chrome-159+edge-159",
+        "status": "needs-probe"
+      },
+      "data.systemColors": {
+        "field": "captures",
+        "probe": "Harvest probe in full mode on a windows-11-26100 reference host with chrome-159: render the control/scrollbar/colour test pages, read getComputedStyle for system colours under each colour scheme and contrast theme, enumerate speechSynthesis.getVoices(), and record fallback fonts via the DevTools CSS.getPlatformFontsForNode (Chromium) or document.fonts/inspector equivalents (Firefox).",
+        "reason": "computed value of every CSS system colour: every harvest of windows-11-26100 with brave-1.101, chrome-159, edge-159 is needs-probe in research/os/harvest-status.json; no harvest has run",
+        "record": "research/os/harvest-status.json#windows-11-26100/brave-1.101+chrome-159+edge-159",
+        "status": "needs-probe"
+      }
+    },
+    "note": "Generated from research by @devicelab/data-pipeline. Only the subject (OS and engine family) is defined: research has no harvested appearance values yet, so every appearance value is listed missing with its probe.",
+    "reference": false,
+    "review": {
+      "draft": 2
+    },
+    "sources": [
+      "devicelab-harvest-plan"
+    ],
+    "status": "preview",
+    "subject": {
+      "file": "research/os/harvest-status.json",
+      "id": "windows-11-26100/brave-1.101+chrome-159+edge-159"
+    }
+  }
+}

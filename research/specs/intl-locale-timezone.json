@@ -1,0 +1,701 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "intl-locale-timezone",
+  "profileFields": [
+    "locale",
+    "timezone",
+    "locale.regional"
+  ],
+  "records": [
+    {
+      "api": "Date.prototype.getTimezoneOffset()",
+      "bcd": {
+        "key": "javascript.builtins.Date.getTimezoneOffset",
+        "support": {
+          "chrome": {
+            "versionAdded": "1"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": "1"
+          }
+        }
+      },
+      "definedOn": "Date",
+      "exposure": [
+        "*"
+      ],
+      "extAttrs": [],
+      "group": "intl-locale-timezone",
+      "hosts": [],
+      "interface": "Date",
+      "kind": "ecmascript",
+      "member": "Date.prototype.getTimezoneOffset()",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "test/built-ins/Date/prototype/getTimezoneOffset/name.js",
+          "repo": "tc39/test262",
+          "revision": "2d7b22ad527737bf5017469aacffb5fa7ba19c60"
+        }
+      ],
+      "profileFields": [
+        "locale",
+        "timezone",
+        "locale.regional"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.prototype.gettimezoneoffset"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "21.4.4.11",
+          "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.prototype.gettimezoneoffset"
+        },
+        {
+          "kind": "dataset",
+          "name": "w3c/webref ed/ids",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (javascript.builtins.Date.getTimezoneOffset)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.prototype.gettimezoneoffset",
+        "anchorVerified": "verified",
+        "crawled": "14 December 2026",
+        "shortname": "ecmascript",
+        "status": "Editor's Draft",
+        "title": "ECMAScript® 2027 Language Specification",
+        "url": "https://tc39.es/ecma262/multipage/"
+      },
+      "type": null,
+      "valueRules": {
+        "algorithm": "(tv - LocalTime(tv)) / msPerMinute; NaN for an invalid date",
+        "derivedFrom": "timezone",
+        "note": "not an IDL member; see curated rules",
+        "status": "spec-rule",
+        "type": "number",
+        "unit": "minutes, positive west of UTC"
+      },
+      "wpt": [],
+      "wptFiles": [],
+      "wptNone": {
+        "reason": "tested outside WPT (see otherTests)"
+      }
+    },
+    {
+      "api": "Date.prototype.toString()",
+      "bcd": {
+        "key": "javascript.builtins.Date.toString",
+        "support": {
+          "chrome": {
+            "versionAdded": "1"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": "1"
+          }
+        }
+      },
+      "definedOn": "Date",
+      "exposure": [
+        "*"
+      ],
+      "extAttrs": [],
+      "group": "intl-locale-timezone",
+      "hosts": [],
+      "interface": "Date",
+      "kind": "ecmascript",
+      "member": "Date.prototype.toString()",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "test/built-ins/Date/prototype/toString/name.js",
+          "repo": "tc39/test262",
+          "revision": "2d7b22ad527737bf5017469aacffb5fa7ba19c60"
+        }
+      ],
+      "profileFields": [
+        "locale",
+        "timezone",
+        "locale.regional"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.prototype.tostring"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "21.4.4.41",
+          "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.prototype.tostring"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "21.4.4.41.3",
+          "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-timezoneestring"
+        },
+        {
+          "kind": "dataset",
+          "name": "w3c/webref ed/ids",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (javascript.builtins.Date.toString)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.prototype.tostring",
+        "anchorVerified": "verified",
+        "crawled": "14 December 2026",
+        "shortname": "ecmascript",
+        "status": "Editor's Draft",
+        "title": "ECMAScript® 2027 Language Specification",
+        "url": "https://tc39.es/ecma262/multipage/"
+      },
+      "type": null,
+      "valueRules": {
+        "algorithm": "DateString + ' ' + TimeString + TimeZoneString; TimeZoneString = UTC offset of SystemTimeZoneIdentifier() at tv ('+hhmm' or '-hhmm') followed by an optional implementation-defined zone name in parentheses",
+        "derivedFrom": "timezone, locale (zone name)",
+        "note": "not an IDL member; see curated rules",
+        "status": "spec-rule",
+        "type": "string"
+      },
+      "wpt": [],
+      "wptFiles": [],
+      "wptNone": {
+        "reason": "tested outside WPT (see otherTests)"
+      }
+    },
+    {
+      "api": "Intl.DateTimeFormat.prototype.resolvedOptions()",
+      "bcd": {
+        "key": "javascript.builtins.Intl.DateTimeFormat.resolvedOptions",
+        "support": {
+          "chrome": {
+            "versionAdded": "24"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "29"
+          },
+          "safari": {
+            "versionAdded": "10"
+          }
+        }
+      },
+      "definedOn": "Intl.DateTimeFormat",
+      "exposure": [
+        "*"
+      ],
+      "extAttrs": [],
+      "group": "intl-locale-timezone",
+      "hosts": [],
+      "interface": "Intl",
+      "kind": "ecmascript",
+      "member": "Intl.DateTimeFormat.prototype.resolvedOptions()",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "test/intl402/DateTimeFormat/prototype/resolvedOptions/name.js",
+          "repo": "tc39/test262",
+          "revision": "2d7b22ad527737bf5017469aacffb5fa7ba19c60"
+        }
+      ],
+      "profileFields": [
+        "locale",
+        "timezone",
+        "locale.regional"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://tc39.es/ecma402/#sec-intl.datetimeformat.prototype.resolvedoptions"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://tc39.es/ecma402/#sec-createdatetimeformat"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "21.4.1.24",
+          "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-systemtimezoneidentifier"
+        },
+        {
+          "kind": "dataset",
+          "name": "w3c/webref ed/ids",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (javascript.builtins.Intl.DateTimeFormat.resolvedOptions)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://tc39.es/ecma402/#sec-intl.datetimeformat.prototype.resolvedoptions",
+        "anchorVerified": "verified",
+        "crawled": "12 December 2026",
+        "shortname": "ecma-402",
+        "status": "Editor's Draft",
+        "title": "ECMAScript® 2027 Internationalization API Specification",
+        "url": "https://tc39.es/ecma402/"
+      },
+      "type": null,
+      "valueRules": {
+        "derivedFrom": "timezone, locale, locale.regional",
+        "fields": {
+          "locale": "best available locale for the requested/default locale",
+          "timeZone": "SystemTimeZoneIdentifier() when no timeZone option is given"
+        },
+        "note": "not an IDL member; see curated rules",
+        "status": "spec-rule",
+        "type": "object"
+      },
+      "wpt": [],
+      "wptFiles": [],
+      "wptNone": {
+        "reason": "tested outside WPT (see otherTests)"
+      }
+    },
+    {
+      "api": "Intl.DateTimeFormat()",
+      "bcd": {
+        "key": "javascript.builtins.Intl.DateTimeFormat",
+        "support": {
+          "chrome": {
+            "versionAdded": "24"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "29"
+          },
+          "safari": {
+            "versionAdded": "10"
+          }
+        }
+      },
+      "definedOn": "Intl.DateTimeFormat()",
+      "exposure": [
+        "*"
+      ],
+      "extAttrs": [],
+      "group": "intl-locale-timezone",
+      "hosts": [],
+      "interface": "Intl",
+      "kind": "ecmascript",
+      "member": "Intl.DateTimeFormat()",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "test/intl402/DateTimeFormat/name.js",
+          "repo": "tc39/test262",
+          "revision": "2d7b22ad527737bf5017469aacffb5fa7ba19c60"
+        }
+      ],
+      "profileFields": [
+        "locale",
+        "timezone",
+        "locale.regional"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://tc39.es/ecma402/#sec-intl-datetimeformat-constructor"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://tc39.es/ecma402/#sec-createdatetimeformat"
+        },
+        {
+          "kind": "dataset",
+          "name": "w3c/webref ed/ids",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (javascript.builtins.Intl.DateTimeFormat)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://tc39.es/ecma402/#sec-intl-datetimeformat-constructor",
+        "anchorVerified": "verified",
+        "crawled": "12 December 2026",
+        "shortname": "ecma-402",
+        "status": "Editor's Draft",
+        "title": "ECMAScript® 2027 Internationalization API Specification",
+        "url": "https://tc39.es/ecma402/"
+      },
+      "type": null,
+      "valueRules": {
+        "defaults": {
+          "locale": "default locale negotiated from the host",
+          "timeZone": "SystemTimeZoneIdentifier()"
+        },
+        "derivedFrom": "timezone, locale",
+        "note": "not an IDL member; see curated rules",
+        "status": "spec-rule",
+        "type": "object"
+      },
+      "wpt": [],
+      "wptFiles": [],
+      "wptNone": {
+        "reason": "tested outside WPT (see otherTests)"
+      }
+    },
+    {
+      "api": "Intl.Locale.prototype.getHourCycles()",
+      "bcd": {
+        "key": "javascript.builtins.Intl.Locale.getHourCycles",
+        "support": {
+          "chrome": {
+            "versionAdded": "130"
+          },
+          "edge": {
+            "versionAdded": "130"
+          },
+          "firefox": {
+            "versionAdded": "153"
+          },
+          "safari": {
+            "versionAdded": "17"
+          }
+        }
+      },
+      "definedOn": "Intl.Locale",
+      "exposure": [
+        "*"
+      ],
+      "extAttrs": [],
+      "group": "intl-locale-timezone",
+      "hosts": [],
+      "interface": "Intl",
+      "kind": "ecmascript",
+      "member": "Intl.Locale.prototype.getHourCycles()",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "test/intl402/Locale/prototype/getHourCycles/name.js",
+          "repo": "tc39/test262",
+          "revision": "2d7b22ad527737bf5017469aacffb5fa7ba19c60"
+        }
+      ],
+      "profileFields": [
+        "locale",
+        "timezone",
+        "locale.regional"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://tc39.es/proposal-intl-locale-info/#sec-Intl.Locale.prototype.getHourCycles"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "1.4.4",
+          "url": "https://tc39.es/proposal-intl-locale-info/#sec-Intl.Locale.prototype.getHourCycles"
+        },
+        {
+          "kind": "dataset",
+          "name": "w3c/webref ed/ids",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (javascript.builtins.Intl.Locale.getHourCycles)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://tc39.es/proposal-intl-locale-info/#sec-Intl.Locale.prototype.getHourCycles",
+        "anchorVerified": "verified",
+        "crawled": "6 July 2026",
+        "shortname": "tc39-intl-locale-info",
+        "status": "Editor's Draft",
+        "title": "Intl Locale Info Proposal",
+        "url": "https://tc39.es/proposal-intl-locale-info/"
+      },
+      "type": null,
+      "valueRules": {
+        "algorithm": "HourCyclesOfLocale(loc)",
+        "derivedFrom": "locale, locale.regional.hourCycle",
+        "items": "hour cycle strings (h11, h12, h23, h24)",
+        "note": "not an IDL member; see curated rules",
+        "status": "spec-rule",
+        "type": "array"
+      },
+      "wpt": [],
+      "wptFiles": [],
+      "wptNone": {
+        "reason": "tested outside WPT (see otherTests)"
+      }
+    },
+    {
+      "api": "Intl.Locale.prototype.getWeekInfo()",
+      "bcd": {
+        "key": "javascript.builtins.Intl.Locale.getWeekInfo",
+        "support": {
+          "chrome": {
+            "versionAdded": "130"
+          },
+          "edge": {
+            "versionAdded": "130"
+          },
+          "firefox": {
+            "versionAdded": "153"
+          },
+          "safari": {
+            "versionAdded": "17"
+          }
+        }
+      },
+      "definedOn": "Intl.Locale",
+      "exposure": [
+        "*"
+      ],
+      "extAttrs": [],
+      "group": "intl-locale-timezone",
+      "hosts": [],
+      "interface": "Intl",
+      "kind": "ecmascript",
+      "member": "Intl.Locale.prototype.getWeekInfo()",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "test/intl402/Locale/prototype/getWeekInfo/name.js",
+          "repo": "tc39/test262",
+          "revision": "2d7b22ad527737bf5017469aacffb5fa7ba19c60"
+        }
+      ],
+      "profileFields": [
+        "locale",
+        "timezone",
+        "locale.regional"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://tc39.es/proposal-intl-locale-info/#sec-Intl.Locale.prototype.getWeekInfo"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "1.4.8",
+          "url": "https://tc39.es/proposal-intl-locale-info/#sec-Intl.Locale.prototype.getWeekInfo"
+        },
+        {
+          "kind": "dataset",
+          "name": "w3c/webref ed/ids",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (javascript.builtins.Intl.Locale.getWeekInfo)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://tc39.es/proposal-intl-locale-info/#sec-Intl.Locale.prototype.getWeekInfo",
+        "anchorVerified": "verified",
+        "crawled": "6 July 2026",
+        "shortname": "tc39-intl-locale-info",
+        "status": "Editor's Draft",
+        "title": "Intl Locale Info Proposal",
+        "url": "https://tc39.es/proposal-intl-locale-info/"
+      },
+      "type": null,
+      "valueRules": {
+        "derivedFrom": "locale, locale.regional.firstDayOfWeek",
+        "fields": [
+          "firstDay",
+          "weekend",
+          "minimalDays"
+        ],
+        "note": "Stage 3 proposal (Intl Locale Info); values come from CLDR week data for the locale or its -u-fw- extension",
+        "status": "spec-rule",
+        "type": "object"
+      },
+      "wpt": [],
+      "wptFiles": [],
+      "wptNone": {
+        "reason": "tested outside WPT (see otherTests)"
+      }
+    },
+    {
+      "api": "Intl.supportedValuesOf()",
+      "bcd": {
+        "key": "javascript.builtins.Intl.supportedValuesOf",
+        "support": {
+          "chrome": {
+            "versionAdded": "99"
+          },
+          "edge": {
+            "versionAdded": "99"
+          },
+          "firefox": {
+            "versionAdded": "93"
+          },
+          "safari": {
+            "versionAdded": "15.4"
+          }
+        }
+      },
+      "definedOn": "Intl.supportedValuesOf()",
+      "exposure": [
+        "*"
+      ],
+      "extAttrs": [],
+      "group": "intl-locale-timezone",
+      "hosts": [],
+      "interface": "Intl",
+      "kind": "ecmascript",
+      "member": "Intl.supportedValuesOf()",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "test/intl402/Intl/supportedValuesOf/name.js",
+          "repo": "tc39/test262",
+          "revision": "2d7b22ad527737bf5017469aacffb5fa7ba19c60"
+        }
+      ],
+      "profileFields": [
+        "locale",
+        "timezone",
+        "locale.regional"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://tc39.es/ecma402/#sec-intl.supportedvaluesof"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "8.3.2",
+          "url": "https://tc39.es/ecma402/#sec-intl.supportedvaluesof"
+        },
+        {
+          "kind": "dataset",
+          "name": "w3c/webref ed/ids",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (javascript.builtins.Intl.supportedValuesOf)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://tc39.es/ecma402/#sec-intl.supportedvaluesof",
+        "anchorVerified": "verified",
+        "crawled": "12 December 2026",
+        "shortname": "ecma-402",
+        "status": "Editor's Draft",
+        "title": "ECMAScript® 2027 Internationalization API Specification",
+        "url": "https://tc39.es/ecma402/"
+      },
+      "type": null,
+      "valueRules": {
+        "derivedFrom": "browser.engine.tzdata",
+        "note": "for key 'timeZone' lists the available primary time zone identifiers of the implementation's tzdata; the profile timezone must be one of them",
+        "status": "spec-rule",
+        "type": "array"
+      },
+      "wpt": [],
+      "wptFiles": [],
+      "wptNone": {
+        "reason": "tested outside WPT (see otherTests)"
+      }
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "summary": "Intl.DateTimeFormat's timeZone option defaults to SystemTimeZoneIdentifier(), the host environment's current time zone (an IANA primary identifier or an offset string), which resolvedOptions().timeZone then reports; Date.prototype.getTimezoneOffset() returns (t - LocalTime(t)) / msPerMinute, i.e. minutes west of UTC for the same host zone. The profile's timezone must therefore be a primary identifier in the browser's tzdata. Tests live in test262, not WPT.",
+  "title": "Locale and time zone as seen from ECMAScript (Intl and Date)"
+}

@@ -1,0 +1,779 @@
+{
+  "collector": "display-records",
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "colorDepth": {
+        "rule": "Chromium reports 24 bits (8 per component) unless the display colour spaces support HDR, then 30; Blink returns 24 when the depth is unknown. pixelDepth equals colorDepth.",
+        "sources": [
+          {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "lines": "281-287",
+            "path": "ui/display/display.h",
+            "repo": "chromium/src",
+            "revision": "159.0.8154.112"
+          },
+          {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "lines": "345-351",
+            "path": "ui/display/display.cc",
+            "repo": "chromium/src",
+            "revision": "159.0.8154.112"
+          },
+          {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "lines": "102-115",
+            "path": "third_party/blink/renderer/core/frame/screen.cc",
+            "repo": "chromium/src",
+            "revision": "159.0.8154.112"
+          }
+        ],
+        "value": 24
+      },
+      "css": {
+        "derivation": "gfx::ScaleToEnclosingRect(physical, 1/scale)",
+        "height": 1080,
+        "sources": [
+          {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "lines": "293-294",
+            "path": "ui/display/win/screen_win.cc",
+            "repo": "chromium/src",
+            "revision": "159.0.8154.112"
+          }
+        ],
+        "width": 1920
+      },
+      "devicePixelRatio": 1,
+      "display": "1080p-100pct",
+      "gamut": {
+        "note": "Generic SDR desktop monitor assumed for M1; confirm the device-farm monitor with matchMedia(\"(color-gamut: p3)\") by probe",
+        "status": "assumed",
+        "value": "srgb"
+      },
+      "hdr": {
+        "note": "HDR off assumed; with HDR on Chromium reports colorDepth 30",
+        "status": "assumed",
+        "value": false
+      },
+      "kind": "display",
+      "orientation": "landscape-primary",
+      "perOs": {
+        "ubuntu-24.04": {
+          "avail": {
+            "note": "Depends on the GNOME Shell top bar and Ubuntu dock and on how each browser reads the work area under Wayland or X11",
+            "status": "needs-probe"
+          },
+          "exactScale": true,
+          "logicalSize": {
+            "height": 1080,
+            "width": 1920
+          },
+          "note": "Integer scale; no experimental feature needed.",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "32-36",
+              "path": "src/backends/meta-monitor.c",
+              "repo": "GNOME/mutter",
+              "revision": "46.0"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "2008-2067",
+              "path": "src/backends/meta-monitor.c",
+              "repo": "GNOME/mutter",
+              "revision": "46.0"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "1980-1989",
+              "path": "src/backends/meta-monitor.c",
+              "repo": "GNOME/mutter",
+              "revision": "46.0"
+            }
+          ]
+        },
+        "windows-11": {
+          "avail": {
+            "derivation": "enclosing((physical height - 48 DIP taskbar x scale) / scale); taskbar at the bottom, default size, not auto-hidden",
+            "height": 1032,
+            "status": "needs-probe",
+            "width": 1920
+          },
+          "defaultScaleNote": "100% is 96 DPI. The Windows 8.1 default-scaling table lists 100% only for low-density panels; a 1080p desktop monitor at 100% is a common user/OEM choice.",
+          "sources": [
+            {
+              "kind": "vendor-doc",
+              "retrieved": "2026-12-20",
+              "url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/dpi-related-apis-and-registry-settings"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "298-299",
+              "path": "ui/display/win/screen_win.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "host": "dev-win11-local",
+              "kind": "probe",
+              "run": "research/notes/R4-probes/dev-host-text-display.json"
+            }
+          ]
+        }
+      },
+      "physical": {
+        "height": 1080,
+        "width": 1920
+      },
+      "refreshRate": {
+        "note": "Not fixed by the M1 profile set; record the device-farm monitor rate by probe",
+        "status": "assumed",
+        "value": 60
+      },
+      "review": "draft",
+      "scaleFactor": 1,
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/dpi-related-apis-and-registry-settings"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "293-294",
+          "path": "ui/display/win/screen_win.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "32-36",
+          "path": "src/backends/meta-monitor.c",
+          "repo": "GNOME/mutter",
+          "revision": "46.0"
+        }
+      ]
+    },
+    {
+      "colorDepth": {
+        "rule": "Chromium reports 24 bits (8 per component) unless the display colour spaces support HDR, then 30; Blink returns 24 when the depth is unknown. pixelDepth equals colorDepth.",
+        "sources": [
+          {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "lines": "281-287",
+            "path": "ui/display/display.h",
+            "repo": "chromium/src",
+            "revision": "159.0.8154.112"
+          },
+          {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "lines": "345-351",
+            "path": "ui/display/display.cc",
+            "repo": "chromium/src",
+            "revision": "159.0.8154.112"
+          },
+          {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "lines": "102-115",
+            "path": "third_party/blink/renderer/core/frame/screen.cc",
+            "repo": "chromium/src",
+            "revision": "159.0.8154.112"
+          }
+        ],
+        "value": 24
+      },
+      "css": {
+        "derivation": "gfx::ScaleToEnclosingRect(physical, 1/scale)",
+        "height": 1152,
+        "sources": [
+          {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "lines": "293-294",
+            "path": "ui/display/win/screen_win.cc",
+            "repo": "chromium/src",
+            "revision": "159.0.8154.112"
+          }
+        ],
+        "width": 2048
+      },
+      "devicePixelRatio": 1.25,
+      "display": "1440p-125pct",
+      "gamut": {
+        "note": "Generic SDR desktop monitor assumed for M1; confirm the device-farm monitor with matchMedia(\"(color-gamut: p3)\") by probe",
+        "status": "assumed",
+        "value": "srgb"
+      },
+      "hdr": {
+        "note": "HDR off assumed; with HDR on Chromium reports colorDepth 30",
+        "status": "assumed",
+        "value": false
+      },
+      "kind": "display",
+      "orientation": "landscape-primary",
+      "perOs": {
+        "ubuntu-24.04": {
+          "avail": {
+            "note": "Depends on the GNOME Shell top bar and Ubuntu dock and on how each browser reads the work area under Wayland or X11",
+            "status": "needs-probe"
+          },
+          "exactScale": true,
+          "logicalSize": {
+            "height": 1152,
+            "width": 2048
+          },
+          "note": "Fractional scale. mutter keeps s when w and h are multiples of s (true here), so the logical size is exact. GNOME 46 lists fractional layout (scale-monitor-framebuffer) as an experimental feature, so the reference host must enable it under Wayland; confirm by probe.",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "32-36",
+              "path": "src/backends/meta-monitor.c",
+              "repo": "GNOME/mutter",
+              "revision": "46.0"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "2008-2067",
+              "path": "src/backends/meta-monitor.c",
+              "repo": "GNOME/mutter",
+              "revision": "46.0"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "1980-1989",
+              "path": "src/backends/meta-monitor.c",
+              "repo": "GNOME/mutter",
+              "revision": "46.0"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "117-122",
+              "path": "data/org.gnome.mutter.gschema.xml.in",
+              "repo": "GNOME/mutter",
+              "revision": "46.0"
+            }
+          ]
+        },
+        "windows-11": {
+          "avail": {
+            "derivation": "enclosing((physical height - 48 DIP taskbar x scale) / scale); taskbar at the bottom, default size, not auto-hidden",
+            "height": 1104,
+            "status": "observed-on-dev-host",
+            "width": 2048
+          },
+          "defaultScaleNote": "The documented default for a 24-inch QHD (2560x1440, 122 DPI) panel is 125%.",
+          "sources": [
+            {
+              "kind": "vendor-doc",
+              "retrieved": "2026-12-20",
+              "url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/dpi-related-apis-and-registry-settings"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "298-299",
+              "path": "ui/display/win/screen_win.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "host": "dev-win11-local",
+              "kind": "probe",
+              "run": "research/notes/R4-probes/dev-host-text-display.json"
+            }
+          ]
+        }
+      },
+      "physical": {
+        "height": 1440,
+        "width": 2560
+      },
+      "refreshRate": {
+        "note": "Not fixed by the M1 profile set; record the device-farm monitor rate by probe",
+        "status": "assumed",
+        "value": 60
+      },
+      "review": "draft",
+      "scaleFactor": 1.25,
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/dpi-related-apis-and-registry-settings"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "293-294",
+          "path": "ui/display/win/screen_win.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "32-36",
+          "path": "src/backends/meta-monitor.c",
+          "repo": "GNOME/mutter",
+          "revision": "46.0"
+        }
+      ]
+    },
+    {
+      "colorDepth": {
+        "rule": "Chromium reports 24 bits (8 per component) unless the display colour spaces support HDR, then 30; Blink returns 24 when the depth is unknown. pixelDepth equals colorDepth.",
+        "sources": [
+          {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "lines": "281-287",
+            "path": "ui/display/display.h",
+            "repo": "chromium/src",
+            "revision": "159.0.8154.112"
+          },
+          {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "lines": "345-351",
+            "path": "ui/display/display.cc",
+            "repo": "chromium/src",
+            "revision": "159.0.8154.112"
+          },
+          {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "lines": "102-115",
+            "path": "third_party/blink/renderer/core/frame/screen.cc",
+            "repo": "chromium/src",
+            "revision": "159.0.8154.112"
+          }
+        ],
+        "value": 24
+      },
+      "css": {
+        "derivation": "gfx::ScaleToEnclosingRect(physical, 1/scale)",
+        "height": 1440,
+        "sources": [
+          {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "lines": "293-294",
+            "path": "ui/display/win/screen_win.cc",
+            "repo": "chromium/src",
+            "revision": "159.0.8154.112"
+          }
+        ],
+        "width": 2560
+      },
+      "devicePixelRatio": 1.5,
+      "display": "4k-150pct",
+      "gamut": {
+        "note": "Generic SDR desktop monitor assumed for M1; confirm the device-farm monitor with matchMedia(\"(color-gamut: p3)\") by probe",
+        "status": "assumed",
+        "value": "srgb"
+      },
+      "hdr": {
+        "note": "HDR off assumed; with HDR on Chromium reports colorDepth 30",
+        "status": "assumed",
+        "value": false
+      },
+      "kind": "display",
+      "orientation": "landscape-primary",
+      "perOs": {
+        "ubuntu-24.04": {
+          "avail": {
+            "note": "Depends on the GNOME Shell top bar and Ubuntu dock and on how each browser reads the work area under Wayland or X11",
+            "status": "needs-probe"
+          },
+          "exactScale": true,
+          "logicalSize": {
+            "height": 1440,
+            "width": 2560
+          },
+          "note": "Fractional scale. mutter keeps s when w and h are multiples of s (true here), so the logical size is exact. GNOME 46 lists fractional layout (scale-monitor-framebuffer) as an experimental feature, so the reference host must enable it under Wayland; confirm by probe.",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "32-36",
+              "path": "src/backends/meta-monitor.c",
+              "repo": "GNOME/mutter",
+              "revision": "46.0"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "2008-2067",
+              "path": "src/backends/meta-monitor.c",
+              "repo": "GNOME/mutter",
+              "revision": "46.0"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "1980-1989",
+              "path": "src/backends/meta-monitor.c",
+              "repo": "GNOME/mutter",
+              "revision": "46.0"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "117-122",
+              "path": "data/org.gnome.mutter.gschema.xml.in",
+              "repo": "GNOME/mutter",
+              "revision": "46.0"
+            }
+          ]
+        },
+        "windows-11": {
+          "avail": {
+            "derivation": "enclosing((physical height - 48 DIP taskbar x scale) / scale); taskbar at the bottom, default size, not auto-hidden",
+            "height": 1392,
+            "status": "needs-probe",
+            "width": 2560
+          },
+          "defaultScaleNote": "The documented default for a 23-inch 4K panel is 200%; 150% is allowed (>= 1440 lines) and is the M1 choice, so the device-farm monitor size decides whether it is the OS default or a user setting.",
+          "sources": [
+            {
+              "kind": "vendor-doc",
+              "retrieved": "2026-12-20",
+              "url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/dpi-related-apis-and-registry-settings"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "298-299",
+              "path": "ui/display/win/screen_win.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "host": "dev-win11-local",
+              "kind": "probe",
+              "run": "research/notes/R4-probes/dev-host-text-display.json"
+            }
+          ]
+        }
+      },
+      "physical": {
+        "height": 2160,
+        "width": 3840
+      },
+      "refreshRate": {
+        "note": "Not fixed by the M1 profile set; record the device-farm monitor rate by probe",
+        "status": "assumed",
+        "value": 60
+      },
+      "review": "draft",
+      "scaleFactor": 1.5,
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/dpi-related-apis-and-registry-settings"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "293-294",
+          "path": "ui/display/win/screen_win.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "32-36",
+          "path": "src/backends/meta-monitor.c",
+          "repo": "GNOME/mutter",
+          "revision": "46.0"
+        }
+      ]
+    },
+    {
+      "kind": "rules",
+      "os": "windows-11",
+      "review": "draft",
+      "rules": {
+        "allowedScaleFactorsByVerticalLines": {
+          "rule": "Default scale factors keep at least 720 effective lines (documented for the Windows 8.1 scaling mode; Windows 11 Settings offers more steps, not covered by this document)",
+          "sources": [
+            {
+              "kind": "vendor-doc",
+              "retrieved": "2026-12-20",
+              "url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/dpi-related-apis-and-registry-settings"
+            }
+          ],
+          "status": "partial",
+          "value": {
+            "1080-1439": [
+              1,
+              1.25,
+              1.5
+            ],
+            "900-1079": [
+              1,
+              1.25
+            ],
+            "<900": [
+              1
+            ],
+            ">=1440": [
+              1,
+              1.25,
+              1.5,
+              2
+            ]
+          }
+        },
+        "colorDepth": {
+          "rule": "Chromium reports 24 bits (8 per component) unless the display colour spaces support HDR, then 30; Blink returns 24 when the depth is unknown. pixelDepth equals colorDepth.",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "281-287",
+              "path": "ui/display/display.h",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "345-351",
+              "path": "ui/display/display.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "102-115",
+              "path": "third_party/blink/renderer/core/frame/screen.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ],
+          "value": 24
+        },
+        "cssScreenFromPhysical": {
+          "rule": "Chromium on Windows: screen bounds and work area in DIPs are gfx::ScaleToEnclosingRect(physical rect, 1/scale); screen.avail* comes from the work area (MONITORINFO.rcWork)",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "293-294",
+              "path": "ui/display/win/screen_win.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "298-299",
+              "path": "ui/display/win/screen_win.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "133-137",
+              "path": "third_party/blink/renderer/core/frame/screen.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        "scaleToDpi": {
+          "rule": "96 DPI corresponds to 100%",
+          "sources": [
+            {
+              "kind": "vendor-doc",
+              "retrieved": "2026-12-20",
+              "url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/dpi-related-apis-and-registry-settings"
+            }
+          ],
+          "value": {
+            "1": 96,
+            "2": 192,
+            "1.25": 120,
+            "1.5": 144
+          }
+        },
+        "taskbarHeight": {
+          "observed": "Dev host (Windows build 26300, 2560x1440 at 120 DPI, default taskbar): work area 2560x1380 physical px, so the taskbar is 60 px = 48 DIP. Confirm on windows-11-26100/26200 reference hosts at 100% and 150%.",
+          "sources": [
+            {
+              "host": "dev-win11-local",
+              "kind": "probe",
+              "run": "research/notes/R4-probes/dev-host-text-display.json"
+            }
+          ],
+          "status": "needs-probe",
+          "unit": "DIP",
+          "value": 48
+        }
+      },
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/dpi-related-apis-and-registry-settings"
+        },
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/notes/R4-probes/dev-host-text-display.json"
+        }
+      ]
+    },
+    {
+      "kind": "rules",
+      "note": "Pinned to the mutter 46.0 tag on the assumption that Ubuntu 24.04 ships GNOME 46; read the exact mutter package version on the reference host (needs-probe)",
+      "os": "ubuntu-24.04",
+      "review": "draft",
+      "rules": {
+        "defaultScale": {
+          "rule": "The default picks the supported scale whose logical DPI along the diagonal is closest to 135 (panels under 20 in) or 110 (20 in and over); with the no-fractional constraint it is floored to an integer",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "1880-1954",
+              "path": "src/backends/meta-monitor.c",
+              "repo": "GNOME/mutter",
+              "revision": "46.0"
+            }
+          ]
+        },
+        "fractionalLayout": {
+          "rule": "scale-monitor-framebuffer is an experimental mutter feature in GNOME 46",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "117-122",
+              "path": "data/org.gnome.mutter.gschema.xml.in",
+              "repo": "GNOME/mutter",
+              "revision": "46.0"
+            }
+          ]
+        },
+        "scaleSteps": {
+          "rule": "Supported scales are 1.0-4.0 in steps of 0.25, each moved to the closest value giving an integral logical size; the logical size must stay at least 800x480",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "32-36",
+              "path": "src/backends/meta-monitor.c",
+              "repo": "GNOME/mutter",
+              "revision": "46.0"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "2008-2067",
+              "path": "src/backends/meta-monitor.c",
+              "repo": "GNOME/mutter",
+              "revision": "46.0"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "1980-1989",
+              "path": "src/backends/meta-monitor.c",
+              "repo": "GNOME/mutter",
+              "revision": "46.0"
+            }
+          ],
+          "value": {
+            "max": 4,
+            "min": 1,
+            "minimumLogicalArea": "800x480",
+            "stepsPerInteger": 4
+          }
+        }
+      },
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "32-36",
+          "path": "src/backends/meta-monitor.c",
+          "repo": "GNOME/mutter",
+          "revision": "46.0"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2008-2067",
+          "path": "src/backends/meta-monitor.c",
+          "repo": "GNOME/mutter",
+          "revision": "46.0"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1980-1989",
+          "path": "src/backends/meta-monitor.c",
+          "repo": "GNOME/mutter",
+          "revision": "46.0"
+        }
+      ],
+      "status": "partial"
+    },
+    {
+      "kind": "rules",
+      "note": "Archived Apple guide; scaled (\"looks like\") modes are not covered and need a probe on a Mac",
+      "os": "macos (later families)",
+      "review": "draft",
+      "rules": {
+        "backingScaleFactor": {
+          "rule": "The backing scale factor of a window, view or layer is 1.0 or 2.0; screen sizes are in points",
+          "sources": [
+            {
+              "kind": "vendor-doc",
+              "retrieved": "2026-12-20",
+              "url": "https://developer.apple.com/library/archive/documentation/GraphicsAnimation/Conceptual/HighResolutionOSX/Explained/Explained.html"
+            }
+          ],
+          "value": [
+            1,
+            2
+          ]
+        }
+      },
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/library/archive/documentation/GraphicsAnimation/Conceptual/HighResolutionOSX/Explained/Explained.html"
+        }
+      ],
+      "status": "partial"
+    }
+  ],
+  "revision": "chromium 159.0.8154.112; mutter 46.0"
+}

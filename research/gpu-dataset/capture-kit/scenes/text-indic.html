@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devicelab scene: text-indic</title>
+<!-- devicelab capture kit DOM scene (kit 0.3.0): Devanagari, Bengali and Tamil clusters (conjuncts, reph, vowel signs). -->
+<style>
+html, body { margin: 0; padding: 0; width: 800px; height: 600px; overflow: hidden; background: #fff; color: #000; }
+body { font: 20px/1.6 sans-serif; padding: 6px 10px; box-sizing: border-box; }
+p { margin: 0 0 4px; }
+.serif { font-family: serif; } .s32 { font-size: 32px; line-height: 1.4; } .s14 { font-size: 14px; }
+</style>
+</head>
+<body>
+<p lang="hi" data-fp="hi">नमस्ते दुनिया। हिन्दी देवनागरी लिपि: क्षत्रिय, श्री, द्वार, अर्थ, कृष्ण, ह्रस्व, ज्ञान।</p>
+<p lang="hi" class="s32" data-fp="hi-32px">क्ष त्र ज्ञ र्क क्र द्ध ट्ट ङ्क</p>
+<p lang="hi" class="serif" data-fp="hi-serif">संस्कृतम्: ॐ नमः शिवाय। अङ्क १२३४५।</p>
+<p lang="bn" data-fp="bn">বাংলা লিপি: ক্ষ, জ্ঞ, ন্ত, স্ত্র, র্ক, ক্র, বাংলাদেশ, ভাষা। ১২৩৪৫</p>
+<p lang="bn" class="s32" data-fp="bn-32px">ক্ষ ন্ত্র র্ধ্ব কৌ</p>
+<p lang="ta" data-fp="ta">தமிழ் எழுத்து: வணக்கம் உலகம். கொ கோ கௌ க்ஷ ஸ்ரீ. ௧௨௩</p>
+<p lang="ta" class="s32" data-fp="ta-32px">தமிழ் கொ கௌ</p>
+<p lang="hi" class="s14" data-fp="hi-14px">14px: छोटा पाठ देवनागरी में, संयुक्ताक्षर और मात्राएँ ि ी ु ू ृ े ै ो ौ ं ः ँ।</p>
+<p lang="en" data-fp="mixed">Mixed: Latin, हिन्दी, বাংলা, தமிழ் in one line.</p>
+<script>
+window.__devicelabScene = { scene: 'text-indic', version: 1, ready: (async () => { await document.fonts.ready; return { langs: ['hi', 'bn', 'ta'] }; })() };
+</script>
+</body>
+</html>

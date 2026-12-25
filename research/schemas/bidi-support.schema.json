@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/bidi-support.schema.json",
+  "title": "WebDriver BiDi module/command/event support matrix",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "chromiumBidi": {
+      "type": "object"
+    },
+    "webkit": {
+      "type": "object"
+    },
+    "classicExtensionCommands": {
+      "type": "array"
+    },
+    "firefoxMarionetteCommands": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "record": {
+      "required": [
+        "chromium",
+        "firefox",
+        "id",
+        "kind",
+        "module",
+        "review",
+        "sources",
+        "spec",
+        "webkit"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "module": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "command",
+            "event"
+          ]
+        },
+        "spec": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "firefox": {
+          "enum": [
+            "supported",
+            "partial",
+            "absent",
+            "unsupported",
+            "declared"
+          ]
+        },
+        "chromium": {
+          "enum": [
+            "supported",
+            "partial",
+            "absent",
+            "unsupported",
+            "declared"
+          ]
+        },
+        "webkit": {
+          "enum": [
+            "supported",
+            "partial",
+            "absent",
+            "unsupported",
+            "declared"
+          ]
+        },
+        "firefoxPartialLines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "webkitCondition": {
+          "type": "string"
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

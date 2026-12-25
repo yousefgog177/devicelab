@@ -1,0 +1,803 @@
+{
+  "collector": "processing-models",
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "algorithms": [
+        {
+          "anchor": "https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering",
+          "anchorVerified": true,
+          "intro": "A window event loop eventLoop must also run the following in parallel, as long as it exists:",
+          "name": "update the rendering (window event loop, in parallel)",
+          "source": {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "path": "ed/algorithms/html.json",
+            "repo": "w3c/webref",
+            "revision": "d6710620eff8d1e783500c0592c596caefe93d44"
+          },
+          "spec": "html",
+          "specCrawl": {
+            "date": "16 December 2026",
+            "url": "https://html.spec.whatwg.org/multipage/"
+          },
+          "steps": [
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#navigable",
+                  "text": "navigable"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#nav-document",
+                  "text": "active document"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#relevant-agent",
+                  "text": "relevant agent"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-agent-event-loop",
+                  "text": "event loop"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#rendering-opportunity",
+                  "text": "rendering opportunity"
+                }
+              ],
+              "n": "1",
+              "text": "Wait until at least one navigable whose active document's relevant agent's event loop is eventLoop might have a rendering opportunity."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#last-render-opportunity-time",
+                  "text": "last render opportunity time"
+                },
+                {
+                  "href": "https://w3c.github.io/hr-time/#dfn-unsafe-shared-current-time",
+                  "text": "unsafe shared current time"
+                }
+              ],
+              "n": "2",
+              "text": "Set eventLoop's last render opportunity time to the unsafe shared current time."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#rendering-opportunity",
+                  "text": "rendering opportunity"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#queue-a-global-task",
+                  "text": "queue a global task"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#rendering-task-source",
+                  "text": "rendering task source"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#nav-window",
+                  "text": "active window"
+                }
+              ],
+              "n": "3",
+              "steps": [
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#last-render-opportunity-time",
+                      "text": "last render opportunity time"
+                    }
+                  ],
+                  "n": "3.1",
+                  "text": "Let frameTimestamp be eventLoop's last render opportunity time."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#fully-active",
+                      "text": "fully active"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/dom.html#document",
+                      "text": "Document"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#relevant-agent",
+                      "text": "relevant agent"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-agent-event-loop",
+                      "text": "event loop"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#doc-container-document",
+                      "text": "container document"
+                    },
+                    {
+                      "href": "https://dom.spec.whatwg.org/#concept-shadow-including-tree-order",
+                      "text": "shadow-including tree order"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#navigable-container",
+                      "text": "navigable containers"
+                    },
+                    {
+                      "href": "https://dom.spec.whatwg.org/#concept-node-tree",
+                      "text": "node tree"
+                    }
+                  ],
+                  "n": "3.2",
+                  "text": "Let docs be all fully active Document objects whose relevant agent's event loop is eventLoop, sorted arbitrarily except that the following conditions must be met: Any Document B whose container document is A must be listed after A in the list.If there are two documents A and B that both have the same non-null container document C, then the order of A and B in the list must match the shadow-including tree order of their respective navigable containers in C's node tree. In the steps below that iterate over docs, each Document must be processed in the order it is found in the list."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/dom.html#document",
+                      "text": "Document"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/dom.html#render-blocked",
+                      "text": "render-blocked"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/interaction.html#visibility-state",
+                      "text": "visibility state"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-view-transitions/#document-rendering-suppression-for-view-transitions",
+                      "text": "suppressed for view transitions"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#node-navigable",
+                      "text": "node navigable"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#rendering-opportunity",
+                      "text": "rendering opportunity"
+                    }
+                  ],
+                  "n": "3.3",
+                  "text": "Filter non-renderable documents: Remove from docs any Document object doc for which any of the following are true: doc is render-blocked;doc's visibility state is \"hidden\";doc's rendering is suppressed for view transitions; ordoc's node navigable doesn't currently have a rendering opportunity."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/dom.html#document",
+                      "text": "Document"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#node-navigable",
+                      "text": "node navigable"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#list-of-animation-frame-callbacks",
+                      "text": "map of animation frame callbacks"
+                    }
+                  ],
+                  "n": "3.4",
+                  "text": "Unnecessary rendering: Remove from docs any Document object doc for which all of the following are true: the user agent believes that updating the rendering of doc's node navigable would have no visible effect; anddoc's map of animation frame callbacks is empty."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/dom.html#document",
+                      "text": "Document"
+                    }
+                  ],
+                  "n": "3.5",
+                  "text": "Remove from docs all Document objects for which the user agent believes that it's preferable to skip updating the rendering for other reasons."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/browsing-the-web.html#reveal",
+                      "text": "reveal"
+                    }
+                  ],
+                  "n": "3.6",
+                  "text": "For each doc of docs, reveal doc."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/interaction.html#flush-autofocus-candidates",
+                      "text": "flush autofocus candidates"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#node-navigable",
+                      "text": "node navigable"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#top-level-traversable",
+                      "text": "top-level traversable"
+                    }
+                  ],
+                  "n": "3.7",
+                  "text": "For each doc of docs, flush autofocus candidates for doc if its node navigable is a top-level traversable."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/cssom-view/#document-run-the-resize-steps",
+                      "text": "run the resize steps"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/references.html#refsCSSOMVIEW",
+                      "text": "[CSSOMVIEW]"
+                    }
+                  ],
+                  "n": "3.8",
+                  "text": "For each doc of docs, run the resize steps for doc. [CSSOMVIEW]"
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/cssom-view/#document-run-the-scroll-steps",
+                      "text": "run the scroll steps"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/references.html#refsCSSOMVIEW",
+                      "text": "[CSSOMVIEW]"
+                    }
+                  ],
+                  "n": "3.9",
+                  "text": "For each doc of docs, run the scroll steps for doc. [CSSOMVIEW]"
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/cssom-view/#evaluate-media-queries-and-report-changes",
+                      "text": "evaluate media queries and report changes"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/references.html#refsCSSOMVIEW",
+                      "text": "[CSSOMVIEW]"
+                    }
+                  ],
+                  "n": "3.10",
+                  "text": "For each doc of docs, evaluate media queries and report changes for doc. [CSSOMVIEW]"
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/web-animations-1/#update-animations-and-send-events",
+                      "text": "update animations and send events"
+                    },
+                    {
+                      "href": "https://w3c.github.io/hr-time/#dfn-relative-high-resolution-time",
+                      "text": "relative high resolution time"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-relevant-global",
+                      "text": "relevant global object"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/references.html#refsWEBANIMATIONS",
+                      "text": "[WEBANIMATIONS]"
+                    }
+                  ],
+                  "n": "3.11",
+                  "text": "For each doc of docs, update animations and send events for doc, passing in relative high resolution time given frameTimestamp and doc's relevant global object as the timestamp. [WEBANIMATIONS]"
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://fullscreen.spec.whatwg.org/#run-the-fullscreen-steps",
+                      "text": "run the fullscreen steps"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/references.html#refsFULLSCREEN",
+                      "text": "[FULLSCREEN]"
+                    }
+                  ],
+                  "n": "3.12",
+                  "text": "For each doc of docs, run the fullscreen steps for doc. [FULLSCREEN]"
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/canvas.html#canvasrenderingcontext2d",
+                      "text": "CanvasRenderingContext2D"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/canvas.html#offscreencanvasrenderingcontext2d",
+                      "text": "OffscreenCanvasRenderingContext2D"
+                    }
+                  ],
+                  "n": "3.13",
+                  "steps": [
+                    {
+                      "links": [
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/canvas.html#dom-context-2d-canvas",
+                          "text": "canvas"
+                        },
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/canvas.html#canvasrenderingcontext2d",
+                          "text": "CanvasRenderingContext2D"
+                        },
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/canvas.html#associated-offscreencanvas-object",
+                          "text": "associated OffscreenCanvas object"
+                        }
+                      ],
+                      "n": "3.13.1",
+                      "text": "Let canvas be the value of context's canvas attribute, if context is a CanvasRenderingContext2D, or the associated OffscreenCanvas object for context otherwise."
+                    },
+                    {
+                      "links": [
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-context-lost",
+                          "text": "context lost"
+                        }
+                      ],
+                      "n": "3.13.2",
+                      "text": "Set context's context lost to true."
+                    },
+                    {
+                      "links": [
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/canvas.html#reset-the-rendering-context-to-its-default-state",
+                          "text": "Reset the rendering context to its default state"
+                        }
+                      ],
+                      "n": "3.13.3",
+                      "text": "Reset the rendering context to its default state given context."
+                    },
+                    {
+                      "links": [
+                        {
+                          "href": "https://dom.spec.whatwg.org/#concept-event-fire",
+                          "text": "firing an event"
+                        },
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/indices.html#event-contextlost",
+                          "text": "contextlost"
+                        },
+                        {
+                          "href": "https://dom.spec.whatwg.org/#dom-event-cancelable",
+                          "text": "cancelable"
+                        }
+                      ],
+                      "n": "3.13.4",
+                      "text": "Let shouldRestore be the result of firing an event named contextlost at canvas, with the cancelable attribute initialized to true."
+                    },
+                    {
+                      "n": "3.13.5",
+                      "text": "If shouldRestore is false, then abort these steps."
+                    },
+                    {
+                      "n": "3.13.6",
+                      "text": "Attempt to restore context by creating a backing storage using context's attributes and associating them with context. If this fails, then abort these steps."
+                    },
+                    {
+                      "links": [
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-context-lost",
+                          "text": "context lost"
+                        }
+                      ],
+                      "n": "3.13.7",
+                      "text": "Set context's context lost to false."
+                    },
+                    {
+                      "links": [
+                        {
+                          "href": "https://dom.spec.whatwg.org/#concept-event-fire",
+                          "text": "Fire an event"
+                        },
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/indices.html#event-contextrestored",
+                          "text": "contextrestored"
+                        }
+                      ],
+                      "n": "3.13.8",
+                      "text": "Fire an event named contextrestored at canvas."
+                    }
+                  ],
+                  "text": "For each doc of docs, if the user agent detects that the backing storage associated with a CanvasRenderingContext2D or an OffscreenCanvasRenderingContext2D, context, has been lost, then it must run the context lost steps for each such context:"
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#run-the-animation-frame-callbacks",
+                      "text": "run the animation frame callbacks"
+                    },
+                    {
+                      "href": "https://w3c.github.io/hr-time/#dfn-relative-high-resolution-time",
+                      "text": "relative high resolution time"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-relevant-global",
+                      "text": "relevant global object"
+                    }
+                  ],
+                  "n": "3.14",
+                  "text": "For each doc of docs, run the animation frame callbacks for doc, passing in the relative high resolution time given frameTimestamp and doc's relevant global object as the timestamp."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://w3c.github.io/hr-time/#dfn-unsafe-shared-current-time",
+                      "text": "unsafe shared current time"
+                    }
+                  ],
+                  "n": "3.15",
+                  "text": "Let unsafeStyleAndLayoutStartTime be the unsafe shared current time."
+                },
+                {
+                  "n": "3.16",
+                  "steps": [
+                    {
+                      "n": "3.16.1",
+                      "text": "Let resizeObserverDepth be 0."
+                    },
+                    {
+                      "n": "3.16.2",
+                      "steps": [
+                        {
+                          "n": "3.16.2.1",
+                          "text": "Recalculate styles and update layout for doc."
+                        },
+                        {
+                          "n": "3.16.2.2",
+                          "text": "Let hadInitialVisibleContentVisibilityDetermination be false."
+                        },
+                        {
+                          "links": [
+                            {
+                              "href": "https://drafts.csswg.org/css-contain/#propdef-content-visibility",
+                              "text": "'auto'"
+                            },
+                            {
+                              "href": "https://drafts.csswg.org/css-contain/#content-visibility",
+                              "text": "'content-visibility'"
+                            }
+                          ],
+                          "n": "3.16.2.3",
+                          "steps": [
+                            {
+                              "links": [
+                                {
+                                  "href": "https://drafts.csswg.org/css-contain/#proximity-to-the-viewport",
+                                  "text": "proximity to the viewport"
+                                },
+                                {
+                                  "href": "https://drafts.csswg.org/css-contain/#relevant-to-the-user",
+                                  "text": "relevant to the user"
+                                }
+                              ],
+                              "n": "3.16.2.3.1",
+                              "text": "Let checkForInitialDetermination be true if element's proximity to the viewport is not determined and it is not relevant to the user. Otherwise, let checkForInitialDetermination be false."
+                            },
+                            {
+                              "links": [
+                                {
+                                  "href": "https://drafts.csswg.org/css-contain/#proximity-to-the-viewport",
+                                  "text": "proximity to the viewport"
+                                }
+                              ],
+                              "n": "3.16.2.3.2",
+                              "text": "Determine proximity to the viewport for element."
+                            },
+                            {
+                              "links": [
+                                {
+                                  "href": "https://drafts.csswg.org/css-contain/#relevant-to-the-user",
+                                  "text": "relevant to the user"
+                                }
+                              ],
+                              "n": "3.16.2.3.3",
+                              "text": "If checkForInitialDetermination is true and element is now relevant to the user, then set hadInitialVisibleContentVisibilityDetermination to true."
+                            }
+                          ],
+                          "text": "For each element element with 'auto' used value of 'content-visibility':"
+                        },
+                        {
+                          "links": [
+                            {
+                              "href": "https://infra.spec.whatwg.org/#iteration-continue",
+                              "text": "continue"
+                            }
+                          ],
+                          "n": "3.16.2.4",
+                          "text": "If hadInitialVisibleContentVisibilityDetermination is true, then continue."
+                        },
+                        {
+                          "links": [
+                            {
+                              "href": "https://drafts.csswg.org/resize-observer-1/#gather-active-observations-h",
+                              "text": "Gather active resize observations at depth"
+                            }
+                          ],
+                          "n": "3.16.2.5",
+                          "text": "Gather active resize observations at depth resizeObserverDepth for doc."
+                        },
+                        {
+                          "links": [
+                            {
+                              "href": "https://drafts.csswg.org/resize-observer-1/#has-active-observations-h",
+                              "text": "has active resize observations"
+                            }
+                          ],
+                          "n": "3.16.2.6",
+                          "steps": [
+                            {
+                              "links": [
+                                {
+                                  "href": "https://drafts.csswg.org/resize-observer-1/#broadcast-resize-notifications-h",
+                                  "text": "broadcasting active resize observations"
+                                }
+                              ],
+                              "n": "3.16.2.6.1",
+                              "text": "Set resizeObserverDepth to the result of broadcasting active resize observations given doc."
+                            },
+                            {
+                              "links": [
+                                {
+                                  "href": "https://infra.spec.whatwg.org/#iteration-continue",
+                                  "text": "Continue"
+                                }
+                              ],
+                              "n": "3.16.2.6.2",
+                              "text": "Continue."
+                            }
+                          ],
+                          "text": "If doc has active resize observations:"
+                        },
+                        {
+                          "links": [
+                            {
+                              "href": "https://infra.spec.whatwg.org/#iteration-break",
+                              "text": "break"
+                            }
+                          ],
+                          "n": "3.16.2.7",
+                          "text": "Otherwise, break."
+                        }
+                      ],
+                      "text": "While true:"
+                    },
+                    {
+                      "links": [
+                        {
+                          "href": "https://drafts.csswg.org/resize-observer-1/#has-skipped-observations-h",
+                          "text": "has skipped resize observations"
+                        },
+                        {
+                          "href": "https://drafts.csswg.org/resize-observer-1/#deliver-resize-error",
+                          "text": "deliver resize loop error"
+                        }
+                      ],
+                      "n": "3.16.3",
+                      "text": "If doc has skipped resize observations, then deliver resize loop error given doc."
+                    }
+                  ],
+                  "text": "For each doc of docs:"
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/interaction.html#focused-area-of-the-document",
+                      "text": "focused area"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/interaction.html#focusable-area",
+                      "text": "focusable area"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/interaction.html#focusing-steps",
+                      "text": "focusing steps"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css2/#viewport",
+                      "text": "viewport"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-relevant-global",
+                      "text": "relevant global object"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/nav-history-apis.html#window-navigation-api",
+                      "text": "navigation API"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/nav-history-apis.html#focus-changed-during-ongoing-navigation",
+                      "text": "focus changed during ongoing navigation"
+                    }
+                  ],
+                  "n": "3.17",
+                  "text": "For each doc of docs, if the focused area of doc is not a focusable area, then run the focusing steps for doc's viewport, and set doc's relevant global object's navigation API's focus changed during ongoing navigation to false."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-view-transitions/#perform-pending-transition-operations",
+                      "text": "perform pending transition operations"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/references.html#refsCSSVIEWTRANSITIONS",
+                      "text": "[CSSVIEWTRANSITIONS]"
+                    }
+                  ],
+                  "n": "3.18",
+                  "text": "For each doc of docs, perform pending transition operations for doc. [CSSVIEWTRANSITIONS]"
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://w3c.github.io/IntersectionObserver/#run-the-update-intersection-observations-steps",
+                      "text": "run the update intersection observations steps"
+                    },
+                    {
+                      "href": "https://w3c.github.io/hr-time/#dfn-relative-high-resolution-time",
+                      "text": "relative high resolution time"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-relevant-global",
+                      "text": "relevant global object"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/references.html#refsINTERSECTIONOBSERVER",
+                      "text": "[INTERSECTIONOBSERVER]"
+                    }
+                  ],
+                  "n": "3.19",
+                  "text": "For each doc of docs, run the update intersection observations steps for doc, passing in the relative high resolution time given now and doc's relevant global object as the timestamp. [INTERSECTIONOBSERVER]"
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://w3c.github.io/long-animation-frames/#record-rendering-time",
+                      "text": "record rendering time"
+                    }
+                  ],
+                  "n": "3.20",
+                  "text": "For each doc of docs, record rendering time for doc given unsafeStyleAndLayoutStartTime."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://w3c.github.io/paint-timing/#mark-paint-timing",
+                      "text": "mark paint timing"
+                    }
+                  ],
+                  "n": "3.21",
+                  "text": "For each doc of docs, mark paint timing for doc."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#node-navigable",
+                      "text": "node navigable"
+                    }
+                  ],
+                  "n": "3.22",
+                  "text": "For each doc of docs, update the rendering or user interface of doc and its node navigable to reflect the current state."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-position-4/#process-top-layer-removals",
+                      "text": "process top layer removals"
+                    }
+                  ],
+                  "n": "3.23",
+                  "text": "For each doc of docs, process top layer removals given doc."
+                }
+              ],
+              "text": "For each navigable that has a rendering opportunity, queue a global task on the rendering task source given navigable's active window to update the rendering:"
+            }
+          ]
+        },
+        {
+          "anchor": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#run-the-animation-frame-callbacks",
+          "anchorVerified": true,
+          "intro": "To run the animation frame callbacks for a target object target with a timestamp now:",
+          "name": "run the animation frame callbacks",
+          "source": {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "path": "ed/algorithms/html.json",
+            "repo": "w3c/webref",
+            "revision": "d6710620eff8d1e783500c0592c596caefe93d44"
+          },
+          "spec": "html",
+          "specCrawl": {
+            "date": "16 December 2026",
+            "url": "https://html.spec.whatwg.org/multipage/"
+          },
+          "steps": [
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#list-of-animation-frame-callbacks",
+                  "text": "map of animation frame callbacks"
+                }
+              ],
+              "n": "1",
+              "text": "Let callbacks be target's map of animation frame callbacks."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://infra.spec.whatwg.org/#map-getting-the-keys",
+                  "text": "getting the keys"
+                }
+              ],
+              "n": "2",
+              "text": "Let callbackHandles be the result of getting the keys of callbacks."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://infra.spec.whatwg.org/#list-iterate",
+                  "text": "For each"
+                },
+                {
+                  "href": "https://infra.spec.whatwg.org/#map-exists",
+                  "text": "exists"
+                }
+              ],
+              "n": "3",
+              "steps": [
+                {
+                  "n": "3.1",
+                  "text": "Let callback be callbacks[handle]."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://infra.spec.whatwg.org/#map-remove",
+                      "text": "Remove"
+                    }
+                  ],
+                  "n": "3.2",
+                  "text": "Remove callbacks[handle]."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://webidl.spec.whatwg.org/#invoke-a-callback-function",
+                      "text": "Invoke"
+                    }
+                  ],
+                  "n": "3.3",
+                  "text": "Invoke callback with « now » and \"report\"."
+                }
+              ],
+              "text": "For each handle in callbackHandles, if handle exists in callbacks:"
+            }
+          ]
+        }
+      ],
+      "liteSection": "plans/05-lite-engine.md \"The frame loop\"",
+      "model": "update-the-rendering",
+      "problems": [],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "ed/algorithms/html.json",
+          "repo": "w3c/webref",
+          "revision": "d6710620eff8d1e783500c0592c596caefe93d44"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#run-the-animation-frame-callbacks"
+        }
+      ],
+      "title": "Rendering opportunities and \"update the rendering\""
+    }
+  ],
+  "revision": "w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 w3c/csswg-drafts@11f4e10fa4ef5de6b627a24d29a1571425b64f7e"
+}

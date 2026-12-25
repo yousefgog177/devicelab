@@ -1,0 +1,76 @@
+{
+  "$schema": "../../../packages/schema/json-schema/part.schema.json",
+  "kind": "os",
+  "id": "windows-11-26100-generated",
+  "version": 1,
+  "data": {
+    "build": "26100",
+    "name": "windows",
+    "version": "11"
+  },
+  "provenance": {
+    "data.build": {
+      "field": "windows-11-26100",
+      "note": "subject definition: the pinned OS build chosen for the M1 profile set, not a measured or vendor-stated value",
+      "record": "research/pins.json#assumedM1ProfileSet.os"
+    },
+    "data.name": {
+      "field": "windows-11-26100",
+      "note": "subject definition: the pinned OS build chosen for the M1 profile set, not a measured or vendor-stated value",
+      "record": "research/pins.json#assumedM1ProfileSet.os"
+    },
+    "data.version": {
+      "field": "windows-11-26100",
+      "note": "subject definition: the pinned OS build chosen for the M1 profile set, not a measured or vendor-stated value",
+      "record": "research/pins.json#assumedM1ProfileSet.os"
+    }
+  },
+  "meta": {
+    "contentSha256": "b2726233c7c57a9faad0eff27b6cf5404aab38cf78529fc4315cd5e43f5abdde",
+    "counts": {
+      "inferred": 0,
+      "measured": 0,
+      "missing": 1,
+      "public": 0,
+      "unlabelled": 3
+    },
+    "crossChecks": {
+      "single-source": 3
+    },
+    "generated": "2026-12-20",
+    "generator": "packages/data-pipeline (generateParts)",
+    "harvest": {
+      "browsers": [
+        "brave-1.101",
+        "chrome-159",
+        "edge-159"
+      ],
+      "file": "research/os/harvest-status.json",
+      "note": "theme, system colours, fonts, voices, keyboard and wheel captures for this OS need the harvest probe on a reference host",
+      "status": "needs-probe"
+    },
+    "label": "Windows 11 build 26100 (generated from research)",
+    "missing": {
+      "data.uaPlatformVersion": {
+        "field": "valueRules.algorithm",
+        "probe": "navigator.userAgentData.getHighEntropyValues(['platformVersion']) on a reference host of this build",
+        "reason": "the UA-CH spec takes it from the Windows.Foundation.UniversalApiContract version of the build; research records no value for build 26100",
+        "record": "research/specs/value-rules.curated.json#records.UADataValues.platformVersion",
+        "status": "needs-probe"
+      }
+    },
+    "note": "Generated from research by @devicelab/data-pipeline. Identity values define the pinned OS; arch comes from the cpu part.",
+    "reference": false,
+    "review": {
+      "draft": 3
+    },
+    "sources": [
+      "devicelab-pins"
+    ],
+    "status": "preview",
+    "subject": {
+      "file": "research/pins.json",
+      "id": "windows-11-26100"
+    }
+  }
+}

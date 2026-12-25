@@ -1,0 +1,1003 @@
+{
+  "collector": "manual-R8-stack-internals",
+  "revision": {
+    "chromium/src": "159.0.8154.112",
+    "chromium/src (cronet native)": "145.0.7632.159",
+    "mozilla-firefox/firefox": "FIREFOX_162_0_1_RELEASE",
+    "quiche": "ac027f3065b8dcdf268386040785a5dc759f79a9",
+    "WebKit/WebKit": "b70ba622fbfb8aacb0d90a2261ef40af1972cfa2"
+  },
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "id": "chromium-net.socket-pool.per-group",
+      "stack": "chromium-net",
+      "topic": "Socket pool limit per group (host/port/privacy group)",
+      "value": {
+        "normal": 6,
+        "websocket": 255
+      },
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "net/socket/client_socket_pool_manager.cc",
+          "revision": "159.0.8154.112",
+          "lines": "46-58",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "cross-checked"
+    },
+    {
+      "id": "chromium-net.socket-pool.per-pool",
+      "stack": "chromium-net",
+      "topic": "Socket soft cap per pool",
+      "value": {
+        "normal": 256,
+        "websocket": 256
+      },
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "net/socket/client_socket_pool_manager.cc",
+          "revision": "159.0.8154.112",
+          "lines": "40-44",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "cross-checked"
+    },
+    {
+      "id": "chromium-net.socket-pool.per-proxy-chain",
+      "stack": "chromium-net",
+      "topic": "Socket limit per proxy chain",
+      "value": {
+        "normal": 128,
+        "websocket": 128
+      },
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "net/socket/client_socket_pool_manager.cc",
+          "revision": "159.0.8154.112",
+          "lines": "60-66",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "cross-checked",
+      "knob": "policy MaxConnectionsPerProxy",
+      "notes": "The plan text assumed 32; the source at the pinned tag says 128."
+    },
+    {
+      "id": "chromium-net.http-stream-pool.limits",
+      "stack": "chromium-net",
+      "topic": "HttpStreamPool (Happy Eyeballs v3 path) default limits",
+      "value": {
+        "maxStreamSocketsPerPool": 256,
+        "maxStreamSocketsPerGroup": 6
+      },
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "net/http/http_stream_pool.h",
+          "revision": "159.0.8154.112",
+          "lines": "96-141",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "net/http/http_stream_pool.cc",
+          "revision": "159.0.8154.112",
+          "lines": "67-73",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "knob": "feature HappyEyeballsV3 (disabled by default at 159) with field-trial params for the limits; policy HappyEyeballsV3Enabled",
+      "notes": "net/base/features.cc line 136: BASE_FEATURE(kHappyEyeballsV3, FEATURE_DISABLED_BY_DEFAULT)."
+    },
+    {
+      "id": "chromium-net.job-controller.racing",
+      "stack": "chromium-net",
+      "topic": "HttpStreamFactory::JobController races a main (TCP) job and an alternative (QUIC) job; main job may be delayed when a SPDY session exists",
+      "value": "main_job / alternative_job_ with delay_main_job_with_available_spdy_session and main_job_wait_time_",
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "net/http/http_stream_factory_job_controller.cc",
+          "revision": "159.0.8154.112",
+          "lines": "143-239",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "net/http/http_stream_factory_job_controller.cc",
+          "revision": "159.0.8154.112",
+          "lines": "653",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "chromium-net.quic.session-pool",
+      "stack": "chromium-net",
+      "topic": "QuicSessionPool owns QUIC sessions and crypto configs",
+      "value": "class QuicSessionPool",
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "net/quic/quic_session_pool.h",
+          "revision": "159.0.8154.112",
+          "lines": "346",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "chromium-net.quic.versions",
+      "stack": "chromium-net",
+      "topic": "QUIC versions offered by default",
+      "value": [
+        "RFCv1"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "net/quic/quic_context.h",
+          "revision": "159.0.8154.112",
+          "lines": "23-46",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "quiche",
+          "path": "quiche/quic/core/quic_versions.cc",
+          "revision": "ac027f3065b8dcdf268386040785a5dc759f79a9",
+          "lines": "42-117",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "knob": "switch quic-version",
+      "notes": "QUICHE supports 4 versions incl. RFCv2; Chrome defaults to RFCv1 only; Draft29 appears in an obsolete list."
+    },
+    {
+      "id": "chromium-net.quic.timeouts",
+      "stack": "chromium-net",
+      "topic": "QUIC idle timeout defaults in QuicParams",
+      "value": {
+        "idleTimeoutSeconds": "30 (300 when the long-idle variant is selected)",
+        "maxIdleTimeBeforeCryptoHandshakeSeconds": "quic::kInitialIdleTimeoutSecs"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "net/quic/quic_context.h",
+          "revision": "159.0.8154.112",
+          "lines": "71-171",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "notes": "Read from QuicParams defaults; which branch applies needs reading QuicContext callers."
+    },
+    {
+      "id": "chromium-net.alt-svc.storage",
+      "stack": "chromium-net",
+      "topic": "Alt-Svc and broken alternative services stored in HttpServerProperties (keyed with NetworkAnonymizationKey)",
+      "value": "HttpServerProperties::MarkAlternativeServiceBroken / ...UntilDefaultNetworkChanges",
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "net/http/http_server_properties.h",
+          "revision": "159.0.8154.112",
+          "lines": "95",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "net/http/http_server_properties.h",
+          "revision": "159.0.8154.112",
+          "lines": "359-366",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "chromium-net.alt-svc.broken-backoff",
+      "stack": "chromium-net",
+      "topic": "Broken alternative service backoff",
+      "value": {
+        "initialDelaySeconds": 300,
+        "minDelaySeconds": 1,
+        "maxShift": 18,
+        "rule": "delay = initial << min(broken_count, 18)"
+      },
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "net/http/broken_alternative_services.cc",
+          "revision": "159.0.8154.112",
+          "lines": "24-51",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "chromium-net.http2.settings",
+      "stack": "chromium-net",
+      "topic": "HTTP/2 SETTINGS sent by Chrome",
+      "value": {
+        "SETTINGS_ENABLE_PUSH": 0,
+        "SETTINGS_HEADER_TABLE_SIZE": "kSpdyMaxHeaderTableSize",
+        "SETTINGS_INITIAL_WINDOW_SIZE": 6291456,
+        "SETTINGS_MAX_HEADER_LIST_SIZE": "kSpdyMaxHeaderListSize",
+        "sessionMaxRecvWindowBytes": 15728640
+      },
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "net/http/http_network_session.cc",
+          "revision": "159.0.8154.112",
+          "lines": "48-84",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "cross-checked"
+    },
+    {
+      "id": "chromium-net.http2.stream-limits",
+      "stack": "chromium-net",
+      "topic": "HTTP/2 concurrent stream defaults",
+      "value": {
+        "initialMaxConcurrentStreams": 100,
+        "maxConcurrentStreamLimit": 256,
+        "defaultInitialWindowSize": 65535
+      },
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "net/spdy/spdy_session.h",
+          "revision": "159.0.8154.112",
+          "lines": "78-84",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "net/spdy/spdy_session.cc",
+          "revision": "159.0.8154.112",
+          "lines": "383",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "chromium-net.nak",
+      "stack": "chromium-net",
+      "topic": "NetworkAnonymizationKey partitions sockets, Alt-Svc, DNS and other state",
+      "value": "class NetworkAnonymizationKey",
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "net/base/network_anonymization_key.h",
+          "revision": "159.0.8154.112",
+          "lines": "71",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "chromium-net.netlog.event-types",
+      "stack": "chromium-net",
+      "topic": "NetLog event types defined at the tag",
+      "value": 650,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "net/log/net_log_event_type_list.h",
+          "revision": "159.0.8154.112",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "notes": "Count of EVENT_TYPE( lines."
+    },
+    {
+      "id": "chromium-net.layer.cert-verifier",
+      "stack": "chromium-net",
+      "topic": "Certificate verification: CertVerifyProcBuiltin lives in //net; the verifier is created inside the cert-verifier service",
+      "value": "net + cert-verifier-service",
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "net/cert/cert_verify_proc_builtin.h",
+          "revision": "159.0.8154.112",
+          "lines": "64",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "services/cert_verifier/cert_verifier_creation.cc",
+          "revision": "159.0.8154.112",
+          "lines": "211",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "layer": "cert-verifier-service"
+    },
+    {
+      "id": "chromium-net.layer.ct-enforcement",
+      "stack": "chromium-net",
+      "topic": "Certificate Transparency policy enforcement is a component (ChromeCTPolicyEnforcer), not //net; Cronet must supply its own",
+      "value": "components/certificate_transparency",
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "components/certificate_transparency/chrome_ct_policy_enforcer.h",
+          "revision": "159.0.8154.112",
+          "lines": "52",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "layer": "component"
+    },
+    {
+      "id": "chromium-net.layer.crlset",
+      "stack": "chromium-net",
+      "topic": "CRLSet format and checking in //net; delivery by the browser component updater (signed with a pinned key)",
+      "value": "net (CRLSet) + browser (component installer)",
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "net/cert/crl_set.h",
+          "revision": "159.0.8154.112",
+          "lines": "30",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "chrome/browser/component_updater/crl_set_component_installer.cc",
+          "revision": "159.0.8154.112",
+          "lines": "35-143",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "layer": "browser"
+    },
+    {
+      "id": "chromium-net.layer.https-upgrades",
+      "stack": "chromium-net",
+      "topic": "HTTPS-Upgrades / HTTPS-First are a browser-layer URLLoader interceptor, not //net",
+      "value": "chrome/browser/ssl",
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "chrome/browser/ssl/https_upgrades_interceptor.h",
+          "revision": "159.0.8154.112",
+          "lines": "47",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "layer": "browser"
+    },
+    {
+      "id": "chromium-net.layer.local-network-access",
+      "stack": "chromium-net",
+      "topic": "Local/Private Network Access checks live in the network service",
+      "value": "services/network",
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "services/network/local_network_access_checker.h",
+          "revision": "159.0.8154.112",
+          "lines": "49",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "layer": "network-service"
+    },
+    {
+      "id": "chromium-net.layer.hsts",
+      "stack": "chromium-net",
+      "topic": "HSTS state and the static preload list are //net (TransportSecurityState)",
+      "value": "net",
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "net/http/transport_security_state.h",
+          "revision": "159.0.8154.112",
+          "lines": "73",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "layer": "net"
+    },
+    {
+      "id": "chromium-net.layer.network-service",
+      "stack": "chromium-net",
+      "topic": "NetworkService (services/network) hosts //net contexts for the browser",
+      "value": "services/network",
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "services/network/network_service.h",
+          "revision": "159.0.8154.112",
+          "lines": "100",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "layer": "network-service"
+    },
+    {
+      "id": "cronet.native-api.removed",
+      "stack": "cronet",
+      "topic": "Cronet native (C) API and desktop package at the pinned tag",
+      "value": "components/cronet/native is absent at 159.0.8154.112; cronet_package depends only on //components/cronet/android. At 145.0.7632.159 native/ existed (cronet_c.h, cronet.idl) and non-Android cronet_package copied native headers.",
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "components/cronet/BUILD.gn",
+          "revision": "159.0.8154.112",
+          "lines": "94-97",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "components/cronet/BUILD.gn",
+          "revision": "145.0.7632.159",
+          "lines": "98-230",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "components/cronet/native/include/cronet_c.h",
+          "revision": "145.0.7632.159",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "notes": "Directory listings saved in .cache/sources/r8-stacks/cronet-dir-*.json. The exact milestone of removal is between 145 and 159 (needs-history). R8.4 (desktop Cronet build) therefore needs an ADR: pin an older Cronet, restore native/ in an devicelab patch, or use //net directly."
+    },
+    {
+      "id": "cronet.readme",
+      "stack": "cronet",
+      "topic": "Cronet scope per README",
+      "value": "Chromium network stack packaged for Android; iOS dropped in M108",
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "components/cronet/README.md",
+          "revision": "159.0.8154.112",
+          "lines": "1-9",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "cronet.build.recipe",
+      "stack": "cronet",
+      "topic": "Cronet build recipe from upstream docs",
+      "value": "cr_cronet.py gn [--release]; autoninja -C <out_dir> cronet_package",
+      "status": "needs-build",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "components/cronet/build_instructions.md",
+          "revision": "159.0.8154.112",
+          "lines": "19-75",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "components/cronet/tools/cr_cronet.py",
+          "revision": "159.0.8154.112",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "recipe": "Android (supported at 159): fetch chromium with target_os=[\"android\"]; ./components/cronet/tools/cr_cronet.py gn --release; autoninja -C out/Release cronet_package. Desktop Windows/macOS/Linux native: check out 145.0.7632.159 (last pinned tag verified to contain components/cronet/native), gn gen with the non-Android args from cr_cronet.py at that tag, autoninja cronet_package and cronet_native_unittests; record output libcronet.<ver>.so/.dll/.dylib and cronet_c.h."
+    },
+    {
+      "id": "cronet.config.inputs",
+      "stack": "cronet",
+      "topic": "How trust anchors, client certificates and DNS rules reach Cronet",
+      "value": "UrlRequestContextConfig experimental options JSON (host resolver rules, QUIC params) in components/cronet/url_request_context_config.cc; trust anchors and client certs need-probe on the C API at 145",
+      "status": "unverified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "components/cronet/url_request_context_config.cc",
+          "revision": "159.0.8154.112",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "necko-neqo.max-connections",
+      "stack": "necko-neqo",
+      "topic": "Total HTTP connection limit",
+      "value": {
+        "desktop": 900,
+        "android": 128
+      },
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "mozilla-firefox/firefox",
+          "path": "modules/libpref/init/all.js",
+          "revision": "FIREFOX_162_0_1_RELEASE",
+          "lines": "1124-1131",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "cross-checked",
+      "knob": "network.http.max-connections"
+    },
+    {
+      "id": "necko-neqo.max-per-server",
+      "stack": "necko-neqo",
+      "topic": "Persistent connections per server / per proxy",
+      "value": {
+        "perServer": 6,
+        "perProxy": 32,
+        "urgentStartExcessPerHost": 3
+      },
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "mozilla-firefox/firefox",
+          "path": "modules/libpref/init/all.js",
+          "revision": "FIREFOX_162_0_1_RELEASE",
+          "lines": "1136-1145",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "cross-checked",
+      "knob": "network.http.max-persistent-connections-per-server / -per-proxy"
+    },
+    {
+      "id": "necko-neqo.http3.enable",
+      "stack": "necko-neqo",
+      "topic": "HTTP/3 enabled by default",
+      "value": true,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "mozilla-firefox/firefox",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "revision": "FIREFOX_162_0_1_RELEASE",
+          "lines": "17133-17136",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "knob": "network.http.http3.enable"
+    },
+    {
+      "id": "necko-neqo.http3.priority",
+      "stack": "necko-neqo",
+      "topic": "HTTP/3 extensible priorities enabled",
+      "value": true,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "mozilla-firefox/firefox",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "revision": "FIREFOX_162_0_1_RELEASE",
+          "lines": "17286-17289",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "knob": "network.http.http3.priority"
+    },
+    {
+      "id": "necko-neqo.neqo.version",
+      "stack": "necko-neqo",
+      "topic": "neqo version vendored in Firefox",
+      "value": "0.36.0 (neqo-transport); TLS through nss-rs 0.16.2",
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "mozilla-firefox/firefox",
+          "path": "third_party/rust/neqo-transport/Cargo.toml",
+          "revision": "FIREFOX_162_0_1_RELEASE",
+          "lines": "16",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "mozilla-firefox/firefox",
+          "path": "third_party/rust/nss-rs/Cargo.toml",
+          "revision": "FIREFOX_162_0_1_RELEASE",
+          "lines": "16",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "layer": "rust-crate"
+    },
+    {
+      "id": "necko-neqo.neqo.quic-versions",
+      "stack": "necko-neqo",
+      "topic": "QUIC versions known to neqo",
+      "value": [
+        "Version2 (0x6b3343cf)",
+        "Version1",
+        "Draft29"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "mozilla-firefox/firefox",
+          "path": "third_party/rust/neqo-transport/src/version.rs",
+          "revision": "FIREFOX_162_0_1_RELEASE",
+          "lines": "17-22",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "layer": "rust-crate"
+    },
+    {
+      "id": "necko-neqo.neqo.congestion-control",
+      "stack": "necko-neqo",
+      "topic": "Congestion control used by Firefox HTTP/3",
+      "value": "Cubic (network.http.http3.cc_algorithm = 1; 0 = NewReno)",
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "mozilla-firefox/firefox",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "revision": "FIREFOX_162_0_1_RELEASE",
+          "lines": "17329-17335",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "mozilla-firefox/firefox",
+          "path": "third_party/rust/neqo-transport/src/cc/mod.rs",
+          "revision": "FIREFOX_162_0_1_RELEASE",
+          "lines": "30-137",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "knob": "network.http.http3.cc_algorithm"
+    },
+    {
+      "id": "necko-neqo.neqo.idle-timeout",
+      "stack": "necko-neqo",
+      "topic": "neqo default idle timeout",
+      "value": "30 s",
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "mozilla-firefox/firefox",
+          "path": "third_party/rust/neqo-transport/src/connection/params.rs",
+          "revision": "FIREFOX_162_0_1_RELEASE",
+          "lines": "227",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "layer": "rust-crate"
+    },
+    {
+      "id": "necko-neqo.moz-log.modules",
+      "stack": "necko-neqo",
+      "topic": "MOZ_LOG modules for HTTP",
+      "value": [
+        "nsHttp",
+        "HttpIO",
+        "nsIOService"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "mozilla-firefox/firefox",
+          "path": "netwerk/protocol/http/nsHttpHandler.cpp",
+          "revision": "FIREFOX_162_0_1_RELEASE",
+          "lines": "146-147",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "mozilla-firefox/firefox",
+          "path": "netwerk/base/nsIOService.cpp",
+          "revision": "FIREFOX_162_0_1_RELEASE",
+          "lines": "106",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "notes": "Rust crates (neqo_transport, neqo_http3, ...) log through gecko_logger with their module paths as MOZ_LOG names (xpcom/rust/gecko_logger/src/lib.rs); exact names need-probe."
+    },
+    {
+      "id": "necko-neqo.socket-process",
+      "stack": "necko-neqo",
+      "topic": "Socket process enablement per platform",
+      "value": "not confirmed from the fetched prefs (network.process.enabled not found in StaticPrefList.yaml/all.js at the tag)",
+      "status": "needs-probe",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "mozilla-firefox/firefox",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "revision": "FIREFOX_162_0_1_RELEASE",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "probe": "about:support / about:processes on Firefox 162 Windows and Linux: record whether a Socket process exists."
+    },
+    {
+      "id": "nss.build.recipe",
+      "stack": "nss",
+      "topic": "NSS standalone build",
+      "value": "build.sh (gyp + ninja) per security/nss/readme.md",
+      "status": "needs-build",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "mozilla-firefox/firefox",
+          "path": "security/nss/build.sh",
+          "revision": "FIREFOX_162_0_1_RELEASE",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "mozilla-firefox/firefox",
+          "path": "security/nss/readme.md",
+          "revision": "FIREFOX_162_0_1_RELEASE",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "recipe": "git clone nss (tag NSS_3_134_RTM) and nspr side by side; ./nss/build.sh -o (optimized) [--enable-fips]; outputs dist/Release/{lib,bin}; run ./nss/tests/all.sh ssl subset; handshake each lab config with tstclnt -h <host> -p <port> -V tls1.0:tls1.3."
+    },
+    {
+      "id": "necko-neqo.build.recipe",
+      "stack": "necko-neqo",
+      "topic": "neqo standalone build",
+      "value": "cargo build with NSS from the system or NSS_DIR",
+      "status": "needs-build",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "mozilla-firefox/firefox",
+          "path": "third_party/rust/nss-rs/build.rs",
+          "revision": "FIREFOX_162_0_1_RELEASE",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "mozilla-firefox/firefox",
+          "path": "third_party/rust/nss-rs/README.md",
+          "revision": "FIREFOX_162_0_1_RELEASE",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "mozilla/neqo",
+          "path": "README.md",
+          "revision": "v0.36.0",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "recipe": "git clone https://github.com/mozilla/neqo -b v0.36.0; set NSS_DIR to an NSS checkout (or NSS_PREBUILT=1 with a system NSS meeting nss-rs minimum); cargo build --release --bin neqo-client --bin neqo-server; run neqo-client https://<lab-host>:<port>/ against each lab HTTP/3 config."
+    },
+    {
+      "id": "apple-cfnetwork.max-connections-per-host",
+      "stack": "apple-cfnetwork",
+      "topic": "URLSession HTTP/1.1 connections per host",
+      "value": 6,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/httpmaximumconnectionsperhost",
+          "retrieved": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "knob": "URLSessionConfiguration.httpMaximumConnectionsPerHost",
+      "notes": "Per session; ignored by HTTP/2 and later. Safari/WebKit limits need-probe."
+    },
+    {
+      "id": "apple-cfnetwork.http3-discovery",
+      "stack": "apple-cfnetwork",
+      "topic": "HTTP/3 discovery",
+      "value": "Default false for assumesHTTP3Capable; when true, URLSession races QUIC without HTTP/3 service discovery (otherwise Alt-Svc / HTTPS records).",
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "url": "https://developer.apple.com/documentation/foundation/urlrequest/assumeshttp3capable",
+          "retrieved": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "knob": "URLRequest.assumesHTTP3Capable"
+    },
+    {
+      "id": "apple-cfnetwork.protocol-metrics",
+      "stack": "apple-cfnetwork",
+      "topic": "Negotiated protocol readback",
+      "value": "URLSessionTaskTransactionMetrics.networkProtocolName (ALPN id, e.g. h2, h3) and negotiatedTLSProtocolVersion",
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "url": "https://developer.apple.com/documentation/foundation/urlsessiontasktransactionmetrics/networkprotocolname",
+          "retrieved": "2026-12-20"
+        },
+        {
+          "kind": "vendor-doc",
+          "url": "https://developer.apple.com/documentation/foundation/urlsessiontasktransactionmetrics/negotiatedtlsprotocolversion",
+          "retrieved": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "apple-cfnetwork.quic",
+      "stack": "apple-cfnetwork",
+      "topic": "Network.framework QUIC",
+      "value": "NWProtocolQUIC with NWProtocolQUIC.Options (iOS 15 / macOS 12+)",
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "url": "https://developer.apple.com/documentation/network/nwprotocolquic",
+          "retrieved": "2026-12-20"
+        },
+        {
+          "kind": "vendor-doc",
+          "url": "https://developer.apple.com/documentation/network/nwprotocolquic/options",
+          "retrieved": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "apple-cfnetwork.logging",
+      "stack": "apple-cfnetwork",
+      "topic": "Logging",
+      "value": "log stream --predicate 'subsystem == \"com.apple.network\" OR subsystem == \"com.apple.CFNetwork\"'",
+      "status": "needs-probe",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "url": "https://developer.apple.com/documentation/network",
+          "retrieved": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "probe": "Run on the macOS reference host during a Safari load and record the subsystems actually emitting."
+    },
+    {
+      "id": "webkit-networkprocess.session",
+      "stack": "webkit-networkprocess",
+      "topic": "NetworkSessionCocoa wraps URLSession for WebKit; ITP via ResourceLoadStatisticsStore",
+      "value": "NetworkSessionCocoa.mm / ResourceLoadStatisticsStore.h",
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "WebKit/WebKit",
+          "path": "Source/WebKit/NetworkProcess/cocoa/NetworkSessionCocoa.mm",
+          "revision": "b70ba622fbfb8aacb0d90a2261ef40af1972cfa2",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "WebKit/WebKit",
+          "path": "Source/WebKit/NetworkProcess/Classifier/ResourceLoadStatisticsStore.h",
+          "revision": "b70ba622fbfb8aacb0d90a2261ef40af1972cfa2",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "notes": "WebKit commit is not a Safari-branch tag; Safari version mapping is open in pins.json."
+    },
+    {
+      "id": "apple-cfnetwork.helper.build",
+      "stack": "apple-cfnetwork",
+      "topic": "macOS helper (Swift, URLSession + Network.framework)",
+      "value": "swift build of a small CLI that applies per-request TLS options and prints URLSessionTaskMetrics",
+      "status": "needs-build",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "url": "https://developer.apple.com/documentation/foundation/urlsessiontaskmetrics",
+          "retrieved": "2026-12-20"
+        }
+      ],
+      "review": "draft",
+      "recipe": "On macOS 26+: swift package init --type executable; use URLSessionConfiguration (tlsMinimumSupportedProtocolVersion, httpMaximumConnectionsPerHost), URLRequest.assumesHTTP3Capable, URLSessionDelegate challenge handler for lab CA/client certs; print metrics JSON; swift build -c release."
+    }
+  ]
+}

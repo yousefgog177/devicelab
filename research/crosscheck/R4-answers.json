@@ -1,0 +1,342 @@
+[
+  {
+    "id": "X4.1",
+    "question": "Blink LayoutUnit fixed-point precision at Chromium 159?",
+    "answer": {
+      "LayoutUnit": "FixedPoint<6, int32_t> (1/64 px)",
+      "TextRunLayoutUnit": "FixedPoint<16, int32_t> (1/65536 px)",
+      "InlineLayoutUnit": "FixedPoint<16, int64_t>"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "third_party/blink/renderer/platform/geometry/layout_unit.h",
+        "revision": "159.0.8154.112",
+        "lines": "473-475",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "third_party/blink/renderer/platform/geometry/layout_unit.h",
+        "revision": "159.0.8154.112",
+        "lines": "81-91",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X4.2",
+    "question": "Gecko app units per CSS pixel at FIREFOX_162_0_1_RELEASE?",
+    "answer": {
+      "AppUnitsPerCSSPixel": 60,
+      "AppUnitsPerCSSInch": 5760
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "gfx/src/AppUnits.h",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "11-13",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X4.3",
+    "question": "WebKit LayoutUnit fractional bits at WebKit-7625.2.8.18.3?",
+    "answer": {
+      "kLayoutUnitFractionalBits": 6,
+      "kFixedPointDenominator": 64
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "WebKit/WebKit",
+        "path": "Source/WebCore/platform/LayoutUnit.h",
+        "revision": "WebKit-7625.2.8.18.3",
+        "lines": "63-64",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X4.4",
+    "question": "Which values do --force-color-profile and --force-raster-color-profile accept in Chromium 159, and what happens with an invalid value?",
+    "answer": {
+      "values": [
+        "srgb",
+        "display-p3-d65",
+        "rec2020",
+        "scrgb-linear",
+        "hdr10",
+        "extended-srgb",
+        "generic-rgb",
+        "color-spin-gamma24"
+      ],
+      "invalid": "LOG(ERROR) \"Invalid forced color profile\" and falls back to sRGB",
+      "sharedParser": "ForcedColorProfileStringToColorSpace (both switches)",
+      "note": "The switch comment in display_switches.cc lists only srgb, generic-rgb and color-spin-gamma24 (stale)"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "ui/display/util/display_util.cc",
+        "revision": "159.0.8154.112",
+        "lines": "272-297",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "ui/display/display_switches.cc",
+        "revision": "159.0.8154.112",
+        "lines": "23-30",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "ui/display/display.cc",
+        "revision": "159.0.8154.112",
+        "lines": "106-111",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X4.5",
+    "question": "Default and meaning of gfx.color_management.mode in Firefox 162?",
+    "answer": {
+      "default": 2,
+      "meanings": {
+        "0": "off",
+        "1": "full",
+        "2": "tagged images only"
+      }
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "modules/libpref/init/StaticPrefList.yaml",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "7752-7757",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X4.6",
+    "question": "Does Firefox 162 decode JPEG XL by default, and under which build flag and pref?",
+    "answer": {
+      "decodesByDefault": true,
+      "buildFlag": "MOZ_JXL, on by default (option --disable-jxl)",
+      "pref": "image.jxl.enabled = true (defined only under #ifdef MOZ_JXL)"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "toolkit/moz.configure",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "977-989",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "modules/libpref/init/StaticPrefList.yaml",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "9544-9549",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X4.7",
+    "question": "Does Chromium 159 decode JPEG XL by default, and under which build flag and feature?",
+    "answer": {
+      "decodesByDefault": true,
+      "buildFlag": "enable_jxl_decoder = true (third_party/blink/renderer/config.gni) -> BUILDFLAG(ENABLE_JXL_DECODER)",
+      "feature": "kJXLImageFormat FEATURE_ENABLED_BY_DEFAULT",
+      "decoder": "jxl-rs (//third_party/rust/jxl/v0_8)"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "third_party/blink/renderer/config.gni",
+        "revision": "159.0.8154.112",
+        "lines": "18-20",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "third_party/blink/common/features.cc",
+        "revision": "159.0.8154.112",
+        "lines": "953-955",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "third_party/blink/renderer/platform/image-decoders/BUILD.gn",
+        "revision": "159.0.8154.112",
+        "lines": "94-99",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "third_party/blink/renderer/platform/image-decoders/image_decoder.cc",
+        "revision": "159.0.8154.112",
+        "lines": "223-226",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X4.8",
+    "question": "Is Skia Graphite enabled by default per OS in Chromium 159, and how are Intel GPUs on Windows handled?",
+    "answer": {
+      "kSkiaGraphite": {
+        "windows": true,
+        "apple": true,
+        "linux": false
+      },
+      "intelOnWindows": "governed by kSkiaGraphiteWinIntel (disabled by default) when kLateGraphiteFeatureCheck is enabled (enabled by default on Windows), so Intel GPUs on Windows default to Ganesh",
+      "kLateGraphiteFeatureCheck": {
+        "windows": true,
+        "other": false
+      }
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "gpu/config/gpu_finch_features.cc",
+        "revision": "159.0.8154.112",
+        "lines": "376-390",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "gpu/config/gpu_finch_features.cc",
+        "revision": "159.0.8154.112",
+        "lines": "417-425",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X4.9",
+    "question": "When does Chromium on Linux enable subpixel positioning for text, and what hinting results?",
+    "answer": {
+      "rule": "If antialiasing is off: hinting FULL, no subpixel rendering or positioning. Else, unless --disable-font-subpixel-positioning: subpixel_positioning = device_scale_factor > 1.0 (non-ChromeOS); when on, hinting = NONE.",
+      "atDPR": {
+        "1": false,
+        "1.25": true,
+        "1.5": true
+      }
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "ui/gfx/font_render_params_linux.cc",
+        "revision": "159.0.8154.112",
+        "lines": "250-272",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X4.10",
+    "question": "Which host settings set Chromium text rasterizer parameters on Windows?",
+    "answer": {
+      "defaults": {
+        "antialiasing": false,
+        "subpixel_positioning": false,
+        "hinting": "MEDIUM",
+        "subpixel_rendering": "NONE"
+      },
+      "SPI_GETFONTSMOOTHING": "on -> antialiasing and subpixel_positioning true",
+      "SPI_GETFONTSMOOTHINGTYPE": "FE_FONTSMOOTHINGCLEARTYPE -> subpixel_rendering from SPI_GETFONTSMOOTHINGORIENTATION (RGB/BGR, else NONE)",
+      "gammaContrast": "kUseGammaContrastRegistrySettings (enabled by default): if HKCU\\SOFTWARE\\Microsoft\\Avalon.Graphics\\<primary display> exists, contrast and gamma from IDWriteRenderingParams (clamped to Skia ranges); otherwise SK_GAMMA_CONTRAST / SK_GAMMA_EXPONENT"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "ui/gfx/font_render_params_win.cc",
+        "revision": "159.0.8154.112",
+        "lines": "40-105",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "ui/gfx/font_util_win.cc",
+        "revision": "159.0.8154.112",
+        "lines": "25-94",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "ui/base/ui_base_features.cc",
+        "revision": "159.0.8154.112",
+        "lines": "428-429",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X4.11",
+    "question": "Which Firefox prefs override DirectWrite ClearType parameters, and their defaults?",
+    "answer": {
+      "prefs": {
+        "gfx.font_rendering.cleartype_params.gamma": -1,
+        "gfx.font_rendering.cleartype_params.enhanced_contrast": -1,
+        "gfx.font_rendering.cleartype_params.cleartype_level": -1,
+        "gfx.font_rendering.cleartype_params.pixel_structure": -1,
+        "gfx.font_rendering.cleartype_params.rendering_mode": -1
+      },
+      "meaning": "-1 = use the system value"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "modules/libpref/init/all.js",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "2209-2213",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X4.12",
+    "question": "Does Firefox 162 gate AVIF behind a pref, and which AV1 decoder does it use?",
+    "answer": {
+      "imageAvifEnabledPref": "absent (AVIF always on)",
+      "decoderPref": "image.avif.use-dav1d = true (dav1d; false selects libaom)"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "modules/libpref/init/StaticPrefList.yaml",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "9526-9529",
+        "checked": "2026-12-20"
+      }
+    ]
+  }
+]

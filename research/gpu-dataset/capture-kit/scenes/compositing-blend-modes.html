@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devicelab scene: compositing-blend-modes</title>
+<!-- devicelab capture kit DOM scene (kit 0.3.0): mix-blend-mode (16 modes + plus-lighter) of a gradient circle over a
+     gradient tile, background-blend-mode, isolation: isolate vs auto, and an opacity group vs per-element alpha. -->
+<style>
+html, body { margin: 0; padding: 0; width: 800px; height: 600px; overflow: hidden; background: #fff; }
+.tile { position: absolute; width: 88px; height: 88px; background: linear-gradient(135deg, #f00, #ff0 50%, #00f); }
+.dot { position: absolute; left: 22px; top: 22px; width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(circle, #0f0, rgba(0, 128, 255, 0.8)); }
+.bbm { position: absolute; width: 88px; height: 60px; background-image: radial-gradient(circle at 30% 40%, #0c0, transparent 70%), linear-gradient(to right, #f80, #08f); }
+.grp { position: absolute; width: 180px; height: 90px; background: #ddd; }
+.grp div { position: absolute; width: 60px; height: 60px; border-radius: 50%; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const MODES = ['normal', 'multiply', 'screen', 'overlay', 'darken', 'lighten', 'color-dodge', 'color-burn', 'hard-light', 'soft-light', 'difference', 'exclusion', 'hue', 'saturation', 'color', 'luminosity', 'plus-lighter'];
+const root = document.getElementById('root');
+MODES.forEach((m, i) => { const t = document.createElement('div'); t.className = 'tile'; t.style.left = `${8 + (i % 8) * 98}px`; t.style.top = `${8 + Math.floor(i / 8) * 98}px`; t.style.isolation = 'isolate'; const d = document.createElement('div'); d.className = 'dot'; d.style.mixBlendMode = m; t.append(d); root.append(t); });
+// background-blend-mode row
+const BBM = ['normal', 'multiply', 'screen', 'overlay', 'darken', 'lighten', 'difference', 'luminosity'];
+BBM.forEach((m, i) => { const b = document.createElement('div'); b.className = 'bbm'; b.style.left = `${8 + i * 98}px`; b.style.top = '308px'; b.style.backgroundBlendMode = m; root.append(b); });
+// isolation and opacity groups
+const group = (x, y, css, kids) => { const g = document.createElement('div'); g.className = 'grp'; g.style.left = `${x}px`; g.style.top = `${y}px`; g.style.cssText += css; for (const [l, t, c, extra] of kids) { const k = document.createElement('div'); k.style.cssText = `left:${l}px;top:${t}px;background:${c};${extra ?? ''}`; g.append(k); } root.append(g); };
+const pair = (extra) => [[30, 15, '#f00', extra], [80, 15, '#00f', extra]];
+group(8, 384, '', pair('mix-blend-mode:multiply'));
+group(196, 384, 'isolation:isolate', pair('mix-blend-mode:multiply'));
+group(384, 384, 'opacity:0.5', pair(''));
+group(572, 384, '', pair('opacity:0.5'));
+group(8, 490, 'background:linear-gradient(90deg,#000,#fff)', pair('mix-blend-mode:difference'));
+group(196, 490, 'background:linear-gradient(90deg,#000,#fff);isolation:isolate', [[30, 15, 'rgba(255,0,0,.6)', 'mix-blend-mode:screen'], [80, 15, 'rgba(0,0,255,.6)', 'mix-blend-mode:screen']]);
+group(384, 490, 'opacity:0.7;will-change:opacity', pair('mix-blend-mode:hard-light'));
+group(572, 490, 'filter:opacity(0.5)', pair(''));
+window.__devicelabScene = { scene: 'compositing-blend-modes', version: 1, ready: (async () => ({ mixBlendModes: MODES.map((m) => [m, CSS.supports('mix-blend-mode', m)]), backgroundBlendModes: BBM, proxyOf: 'kit.js sceneCompositingBlendModes (variantId canvas2d-composite-ops)' }))() };
+</script>
+</body>
+</html>

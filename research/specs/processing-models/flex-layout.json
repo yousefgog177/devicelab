@@ -1,0 +1,743 @@
+{
+  "collector": "processing-models",
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "algorithms": [
+        {
+          "anchor": "https://drafts.csswg.org/css-flexbox-1/#layout-algorithm",
+          "anchorVerified": true,
+          "intro": "The following sections define the algorithm for laying out a flex container and its contents.",
+          "name": "flex layout algorithm",
+          "source": {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "path": "ed/algorithms/css-flexbox-1.json",
+            "repo": "w3c/webref",
+            "revision": "d6710620eff8d1e783500c0592c596caefe93d44"
+          },
+          "spec": "css-flexbox-1",
+          "specCrawl": {
+            "date": "8 May 2026",
+            "specRevision": "11f4e10fa4ef5de6b627a24d29a1571425b64f7e",
+            "url": "https://drafts.csswg.org/css-flexbox-1/"
+          },
+          "steps": [
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#flex-items",
+                  "text": "§ 4 Flex Items"
+                }
+              ],
+              "n": "1",
+              "text": "Generate anonymous flex items as described in § 4 Flex Items."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#flex-container",
+                  "text": "flex container"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#definite",
+                  "text": "definite size"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-sizing-3/#min-content-constraint",
+                  "text": "min"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-sizing-3/#max-content-constraint",
+                  "text": "max-content constraint"
+                }
+              ],
+              "n": "2",
+              "text": "Determine the available main and cross space for the flex items. For each dimension, if that dimension of the flex container’s content box is a definite size, use that; if that dimension of the flex container is being sized under a min or max-content constraint, the available space in that dimension is that constraint; otherwise, subtract the flex container’s margin, border, and padding from the space available to the flex container in that dimension and use that value."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#flex-base-size",
+                  "text": "flex base size"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#main-size",
+                  "text": "main sizes"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-sizing-3/#propdef-box-sizing",
+                  "text": "box-sizing"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#hypothetical-main-size",
+                  "text": "hypothetical main size"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-cascade-5/#used-value",
+                  "text": "used"
+                }
+              ],
+              "n": "3",
+              "steps": [
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#definite",
+                      "text": "definite"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#flex-flex-basis",
+                      "text": "flex basis"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#flex-base-size",
+                      "text": "flex base size"
+                    }
+                  ],
+                  "n": "3.1",
+                  "text": "If the item has a definite used flex basis, that’s the flex base size."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-sizing-4/#preferred-aspect-ratio",
+                      "text": "preferred aspect ratio"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#flex-flex-basis",
+                      "text": "flex basis"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#valdef-flex-basis-content",
+                      "text": "content"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#definite",
+                      "text": "definite"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#cross-size",
+                      "text": "cross size"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#flex-base-size",
+                      "text": "flex base size"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-cascade-5/#used-value",
+                      "text": "used"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#flex-item",
+                      "text": "flex item"
+                    }
+                  ],
+                  "n": "3.2",
+                  "text": "If the flex item has ... a preferred aspect ratio, a used flex basis of content, and a definite cross size, then the flex base size is calculated from its used cross size and the flex item’s aspect ratio."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#flex-flex-basis",
+                      "text": "flex basis"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#valdef-flex-basis-content",
+                      "text": "content"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-sizing-3/#available",
+                      "text": "available space"
+                    },
+                    {
+                      "href": "https://www.w3.org/TR/CSS2/tables.html#auto-table-layout",
+                      "text": "automatic table layout"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#biblio-css2",
+                      "text": "[CSS2]"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#flex-base-size",
+                      "text": "flex base size"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#main-size",
+                      "text": "main size"
+                    }
+                  ],
+                  "n": "3.3",
+                  "text": "If the used flex basis is content or depends on its available space, and the flex container is being sized under a min-content or max-content constraint (e.g. when performing automatic table layout [CSS2]), size the item under that constraint. The flex base size is the item’s resulting main size."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#flex-flex-basis",
+                      "text": "flex basis"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#valdef-flex-basis-content",
+                      "text": "content"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-sizing-3/#available",
+                      "text": "available space"
+                    },
+                    {
+                      "href": "https://www.w3.org/TR/css3-writing-modes/#orthogonal-flows",
+                      "text": "the rules for a box in an orthogonal flow"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#biblio-css3-writing-modes",
+                      "text": "[CSS3-WRITING-MODES]"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#flex-base-size",
+                      "text": "flex base size"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#main-size",
+                      "text": "main size"
+                    }
+                  ],
+                  "n": "3.4",
+                  "text": "Otherwise, if the used flex basis is content or depends on its available space, the available main size is infinite, and the flex item’s inline axis is parallel to the main axis, lay the item out using the rules for a box in an orthogonal flow [CSS3-WRITING-MODES]. The flex base size is the item’s max-content main size."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-sizing-3/#available",
+                      "text": "available space"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#flex-flex-basis",
+                      "text": "flex basis"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#main-size",
+                      "text": "main size"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#valdef-flex-basis-content",
+                      "text": "content"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-sizing-3/#valdef-width-max-content",
+                      "text": "max-content"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#cross-size",
+                      "text": "cross size"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#flex-item",
+                      "text": "flex item"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-sizing-4/#preferred-aspect-ratio",
+                      "text": "preferred aspect ratio"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#valdef-flex-basis-auto",
+                      "text": "auto"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#definite",
+                      "text": "definite"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-sizing-3/#valdef-width-fit-content",
+                      "text": "fit-content"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#flex-base-size",
+                      "text": "flex base size"
+                    }
+                  ],
+                  "n": "3.5",
+                  "text": "Otherwise, size the item into the available space using its used flex basis in place of its main size, treating a value of content as max-content. If a cross size is needed to determine the main size (e.g. when the flex item’s main size is in its block axis, or when it has a preferred aspect ratio) and the flex item’s cross size is auto and not definite, in this calculation use fit-content as the flex item’s cross size. The flex base size is the item’s resulting main size."
+                }
+              ],
+              "text": "Determine the flex base size and hypothetical main size of each item: When determining the flex base size, the item’s min and max main sizes are ignored (no clamping occurs). Furthermore, the sizing calculations that floor the content box size at zero when applying box-sizing are also ignored. (For example, an item with a specified size of zero, positive padding, and box-sizing: border-box will have an outer flex base size of zero—​and hence a negative inner flex base size.) The hypothetical main size is the item’s flex base size clamped according to its used min and max main sizes (and flooring the content box size at zero)."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#main-size",
+                  "text": "main size"
+                }
+              ],
+              "n": "4",
+              "text": "Determine the main size of the flex container using the rules of the formatting context in which it participates."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#single-line-flex-container",
+                  "text": "single-line"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-sizing-3/#inner-size",
+                  "text": "inner"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#pagination",
+                  "text": "§ 10 Fragmenting Flex Layout"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-sizing-3/#outer-size",
+                  "text": "outer"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#hypothetical-main-size",
+                  "text": "hypothetical main size"
+                }
+              ],
+              "n": "5",
+              "text": "Collect flex items into flex lines: If the flex container is single-line, collect all the flex items into a single flex line. Otherwise, starting from the first uncollected item, collect consecutive items one by one until the first time that the next collected item would not fit into the flex container’s inner main size (or until a forced break is encountered, see § 10 Fragmenting Flex Layout). If the very first uncollected item wouldn’t fit, collect just it into the line. For this step, the size of a flex item is its outer hypothetical main size. Repeat until all flex items have been collected into flex lines."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#resolve-flexible-lengths",
+                  "text": "Resolve the flexible lengths"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#main-size",
+                  "text": "main size"
+                }
+              ],
+              "n": "6",
+              "text": "Resolve the flexible lengths of all the flex items to find their used main size. See § 9.7 Resolving Flexible Lengths."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-display-4/#in-flow",
+                  "text": "in-flow"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-display-4/#block-level-box",
+                  "text": "block-level box"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#main-size",
+                  "text": "main size"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-sizing-3/#valdef-width-auto",
+                  "text": "auto"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-sizing-3/#valdef-width-fit-content",
+                  "text": "fit-content"
+                }
+              ],
+              "n": "7",
+              "text": "Determine the hypothetical cross size of each item by performing layout as if it were an in-flow block-level box with the used main size and the given available space, treating auto as fit-content."
+            },
+            {
+              "n": "8",
+              "steps": [
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#propdef-align-self",
+                      "text": "align-self"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#valdef-align-items-baseline",
+                      "text": "baseline"
+                    }
+                  ],
+                  "n": "8.1",
+                  "text": "Collect all the flex items whose inline-axis is parallel to the main-axis, whose align-self is baseline, and whose cross-axis margins are both non-auto. Find the largest of the distances between each item’s baseline and its hypothetical outer cross-start edge, and the largest of the distances between each item’s baseline and its hypothetical outer cross-end edge, and sum these two values."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#hypothetical-cross-size",
+                      "text": "hypothetical cross size"
+                    }
+                  ],
+                  "n": "8.2",
+                  "text": "Among all the items not collected by the previous step, find the largest outer hypothetical cross size."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#cross-size",
+                      "text": "cross size"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#flex-line",
+                      "text": "flex line"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#single-line-flex-container",
+                      "text": "single-line"
+                    }
+                  ],
+                  "n": "8.3",
+                  "text": "The used cross size of the flex line is the largest of the numbers found in the previous two steps and zero. If the flex container is single-line, then clamp the line’s cross-size to be within the container’s computed min and max cross sizes."
+                }
+              ],
+              "text": "Otherwise, for each flex line:"
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#definite",
+                  "text": "definite"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#cross-size",
+                  "text": "cross size"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#propdef-align-content",
+                  "text": "align-content"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#valdef-align-content-stretch",
+                  "text": "stretch"
+                }
+              ],
+              "n": "9",
+              "text": "Handle 'align-content: stretch'. If the flex container has a definite cross size, align-content is stretch, and the sum of the flex lines' cross sizes is less than the flex container’s inner cross size, increase the cross size of each flex line by equal amounts such that the sum of their cross sizes exactly equals the flex container’s inner cross size."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-display-4/#propdef-visibility",
+                  "text": "visibility: collapse"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#cross-size",
+                  "text": "cross size"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#algo-line-break",
+                  "text": "collecting items into lines"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#main-size",
+                  "text": "main size"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#algo-cross-line",
+                  "text": "calculating the cross size of the lines"
+                }
+              ],
+              "n": "10",
+              "text": "Collapse visibility:collapse items. If any flex items have visibility: collapse, note the cross size of the line they’re in as the item’s strut size, and restart layout from the beginning. In this second layout round, when collecting items into lines, treat the collapsed items as having zero main size. For the rest of the algorithm following that step, ignore the collapsed items entirely (as if they were display:none) except that after calculating the cross size of the lines, if any line’s cross size is less than the largest strut size among all the collapsed items in the line, set its cross size to that strut size. Skip this step in the second layout round."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#cross-size",
+                  "text": "cross size"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#cross-axis",
+                  "text": "cross axis"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#flex-line",
+                  "text": "flex line’s"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#flex-container",
+                  "text": "flex container’s"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#hypothetical-cross-size",
+                  "text": "hypothetical cross size"
+                }
+              ],
+              "n": "11",
+              "text": "Determine the used cross size of each flex item. If a flex item’s cross size depends on the available space in the cross axis, recalculate its cross size using the flex line’s cross size (rather than the flex container’s) as the available space. Otherwise, the used cross size is the item’s hypothetical cross size. If the flex item’s cross size changed as a result, redo layout for its contents, treating this used size as its definite cross size so that percentage-sized children can be resolved."
+            },
+            {
+              "n": "12",
+              "steps": [
+                {
+                  "n": "12.1",
+                  "text": "If the remaining free space is positive and at least one main-axis margin on this line is auto, distribute the free space equally among these margins. Otherwise, set all auto margins to zero."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#propdef-justify-content",
+                      "text": "justify-content"
+                    }
+                  ],
+                  "n": "12.2",
+                  "text": "Align the items along the main-axis per justify-content."
+                }
+              ],
+              "text": "Distribute any remaining free space. For each flex line:"
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-writing-modes-4/#block-start",
+                  "text": "block-start"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-writing-modes-4/#inline-start",
+                  "text": "inline-start"
+                }
+              ],
+              "n": "13",
+              "text": "Resolve cross-axis auto margins. If a flex item has auto cross-axis margins: If its outer cross size (treating those auto margins as zero) is less than the cross size of its flex line, distribute the difference in those sizes equally to the auto margins. Otherwise, if the block-start or inline-start margin (whichever is in the cross axis) is auto, set it to zero. Set the opposite margin so that the outer cross size of the item equals the cross size of its flex line."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#propdef-align-self",
+                  "text": "align-self"
+                }
+              ],
+              "n": "14",
+              "text": "Align all flex items along the cross-axis per align-self, if neither of the item’s cross-axis margins are auto."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-display-4/#formatting-context",
+                  "text": "formatting context"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#cross-size",
+                  "text": "cross size"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#flex-line",
+                  "text": "flex lines"
+                }
+              ],
+              "n": "15",
+              "text": "Determine the flex container’s used cross size using the rules of the formatting context in which it participates. If a content-based cross size is needed, use the sum of the flex lines' cross sizes."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#propdef-align-content",
+                  "text": "align-content"
+                }
+              ],
+              "n": "16",
+              "text": "Align all flex lines per align-content."
+            }
+          ]
+        },
+        {
+          "anchor": "https://drafts.csswg.org/css-flexbox-1/#resolve-flexible-lengths",
+          "anchorVerified": true,
+          "intro": "To resolve the flexible lengths of the items within a flex line:",
+          "name": "resolve the flexible lengths",
+          "source": {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "path": "ed/algorithms/css-flexbox-1.json",
+            "repo": "w3c/webref",
+            "revision": "d6710620eff8d1e783500c0592c596caefe93d44"
+          },
+          "spec": "css-flexbox-1",
+          "specCrawl": {
+            "date": "8 May 2026",
+            "specRevision": "11f4e10fa4ef5de6b627a24d29a1571425b64f7e",
+            "url": "https://drafts.csswg.org/css-flexbox-1/"
+          },
+          "steps": [
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#main-size",
+                  "text": "main size"
+                }
+              ],
+              "n": "1",
+              "text": "Determine the used flex factor. Sum the outer hypothetical main sizes of all items on the line. If the sum is less than the flex container’s inner main size, use the flex grow factor for the rest of this algorithm; otherwise, use the flex shrink factor."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#flex-base-size",
+                  "text": "flex base size"
+                }
+              ],
+              "n": "2",
+              "text": "Each item in the flex line has a target main size, initially set to its flex base size. Each item is initially unfrozen and may become frozen."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#target-main-size",
+                  "text": "target main size"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#hypothetical-main-size",
+                  "text": "hypothetical main size"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#flex-flex-grow-factor",
+                  "text": "flex grow factor"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#flex-base-size",
+                  "text": "flex base size"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#flex-flex-shrink-factor",
+                  "text": "flex shrink factor"
+                }
+              ],
+              "n": "3",
+              "text": "Size inflexible items. Freeze, setting its target main size to its hypothetical main size… any item that has a flex factor of zero if using the flex grow factor: any item that has a flex base size greater than its hypothetical main size if using the flex shrink factor: any item that has a flex base size smaller than its hypothetical main size"
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#main-size",
+                  "text": "main size"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#target-main-size",
+                  "text": "target main size"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#flex-base-size",
+                  "text": "flex base size"
+                }
+              ],
+              "n": "4",
+              "text": "Calculate initial free space. Sum the outer sizes of all items on the line, and subtract this from the flex container’s inner main size. For frozen items, use their outer target main size; for other items, use their outer flex base size."
+            },
+            {
+              "n": "5",
+              "steps": [
+                {
+                  "n": "5.1",
+                  "text": "Check for flexible items. If all the flex items on the line are frozen, exit this loop."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#initial-free-space",
+                      "text": "initial free space"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#remaining-free-space",
+                      "text": "remaining free space"
+                    }
+                  ],
+                  "n": "5.2",
+                  "text": "Calculate the remaining free space as for initial free space, above. If the sum of the unfrozen flex items’ flex factors is less than one, multiply the initial free space by this sum. If the magnitude of this value is less than the magnitude of the remaining free space, use this as the remaining free space."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#remaining-free-space",
+                      "text": "remaining free space"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#flex-flex-grow-factor",
+                      "text": "flex grow factor"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#target-main-size",
+                      "text": "target main size"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#flex-base-size",
+                      "text": "flex base size"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#flex-flex-shrink-factor",
+                      "text": "flex shrink factor"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#scaled-flex-shrink-factor",
+                      "text": "scaled flex shrink factor"
+                    }
+                  ],
+                  "n": "5.3",
+                  "text": "If the remaining free space is non-zero, distribute it proportional to the flex factors: If using the flex grow factor For every unfrozen item on the line, find the ratio of the item’s flex grow factor to the sum of the flex grow factors of all unfrozen items on the line. Set the item’s target main size to its flex base size plus a fraction of the remaining free space proportional to the ratio. If using the flex shrink factor For every unfrozen item on the line, multiply its flex shrink factor by its inner flex base size, and note this as its scaled flex shrink factor. Find the ratio of the item’s scaled flex shrink factor to the sum of the scaled flex shrink factors of all unfrozen items on the line. Set the item’s target main size to its flex base size minus a fraction of the absolute value of the remaining free space proportional to the ratio."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#target-main-size",
+                      "text": "target main size"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-cascade-5/#used-value",
+                      "text": "used"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-flexbox-1/#main-size",
+                      "text": "main sizes"
+                    }
+                  ],
+                  "n": "5.4",
+                  "text": "Fix min/max violations. Clamp each non-frozen item’s target main size by its used min and max main sizes and floor its content-box size at zero. If the item’s target main size was made smaller by this, it’s a max violation. If the item’s target main size was made larger by this, it’s a min violation."
+                },
+                {
+                  "n": "5.5",
+                  "text": "Freeze over-flexed items. The total violation is the sum of the adjustments from the previous step ∑(clamped size - unclamped size). If the total violation is: Zero Freeze all items. Positive Freeze all the items with min violations. Negative Freeze all the items with max violations."
+                },
+                {
+                  "n": "5.6",
+                  "text": "Return to the start of this loop."
+                }
+              ],
+              "text": "Loop:"
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#main-size",
+                  "text": "main size"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-flexbox-1/#target-main-size",
+                  "text": "target main size"
+                }
+              ],
+              "n": "6",
+              "text": "Set each item’s used main size to its target main size."
+            }
+          ]
+        }
+      ],
+      "liteSection": "plans/05-lite-engine.md \"Layout modes\" (Taffy)",
+      "model": "flex-layout",
+      "problems": [],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "ed/algorithms/css-flexbox-1.json",
+          "repo": "w3c/webref",
+          "revision": "d6710620eff8d1e783500c0592c596caefe93d44"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/css-flexbox-1/#layout-algorithm"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/css-flexbox-1/#resolve-flexible-lengths"
+        }
+      ],
+      "title": "Flex layout algorithm (CSS Flexbox 1 section 9)"
+    }
+  ],
+  "revision": "w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 w3c/csswg-drafts@11f4e10fa4ef5de6b627a24d29a1571425b64f7e"
+}

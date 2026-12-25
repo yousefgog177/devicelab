@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devicelab scene: images-icc-profiles</title>
+<!-- devicelab capture kit DOM scene (kit 0.3.0): the same 64x64 picture (saturated primaries, a grey ramp, mid tones) as
+     PNG files written byte-for-byte by the page, differing only in colour tagging: untagged, sRGB chunk, gAMA 1/2.2,
+     gAMA 1.0, cHRM (Display P3 primaries) + gAMA 1/2.2, and iCCP with two ICC v2 matrix/TRC profiles built here (Display
+     P3 primaries with a gamma 2.2 curve, Adobe RGB (1998) primaries with gamma 563/256). Shown pixelated at 1.5x so the
+     colour conversion, not the resampling, dominates. Not covered: JPEG with embedded ICC and ICC v4 profiles (would need
+     a JPEG writer or fixture files; the kit downloads nothing). Pixels depend on the output colour profile
+     (--force-color-profile sweeps in the manifest). -->
+<style>
+html, body { margin: 0; padding: 0; width: 800px; height: 600px; overflow: hidden; background: #808080; }
+img { position: absolute; width: 96px; height: 96px; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// ---- in-page image byte writers (devicelab capture kit 0.3.0 scenes) ----
+// Fixed bytes for every browser: PNG with stored (uncompressed) deflate blocks, 24-bit BMP, GIF with 9-bit LZW codes and
+// a clear code every 250 literals. No encoder of the browser is involved, so only the decoders differ between browsers.
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = (b) => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+const be32 = (v) => [(v >>> 24) & 255, (v >>> 16) & 255, (v >>> 8) & 255, v & 255];
+const be16 = (v) => [(v >>> 8) & 255, v & 255];
+const le32 = (v) => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+const le16 = (v) => [v & 255, (v >>> 8) & 255];
+const ascii = (s) => [...s].map((c) => c.charCodeAt(0));
+const append = (dst, src) => { for (let i = 0; i < src.length; i++) dst.push(src[i]); return dst; };
+function zlibStored(data) {
+  const out = [0x78, 0x01]; let i = 0;
+  do { const n = Math.min(65535, data.length - i); out.push(i + n >= data.length ? 1 : 0, n & 255, n >>> 8, ~n & 255, (~n >>> 8) & 255); for (let j = 0; j < n; j++) out.push(data[i + j]); i += n; } while (i < data.length);
+  let a = 1, b = 0; for (let k = 0; k < data.length; k++) { a = (a + data[k]) % 65521; b = (b + a) % 65521; }
+  return append(out, be32(((b << 16) | a) >>> 0));
+}
+function pngChunk(type, data) { const td = append(ascii(type), data); return append(append(be32(data.length), td), be32(crc32(td))); }
+function pngRows(w, h, rgba) { const raw = []; for (let y = 0; y < h; y++) { raw.push(0); for (let x = 0; x < w * 4; x++) raw.push(rgba[y * w * 4 + x]); } return raw; }
+// chunks: [[type, bytes]] inserted before IDAT (sRGB, gAMA, cHRM, iCCP)
+function encodePng(w, h, rgba, chunks = []) {
+  const out = [137, 80, 78, 71, 13, 10, 26, 10];
+  append(out, pngChunk('IHDR', [...be32(w), ...be32(h), 8, 6, 0, 0, 0]));
+  for (const [t, d] of chunks) append(out, pngChunk(t, d));
+  append(out, pngChunk('IDAT', zlibStored(pngRows(w, h, rgba))));
+  append(out, pngChunk('IEND', []));
+  return new Uint8Array(out);
+}
+// APNG: every frame is full size, delay delayNum/delayDen seconds, dispose none, blend source
+function encodeApng(w, h, frames, delayNum, delayDen) {
+  const out = [137, 80, 78, 71, 13, 10, 26, 10]; let seq = 0;
+  append(out, pngChunk('IHDR', [...be32(w), ...be32(h), 8, 6, 0, 0, 0]));
+  append(out, pngChunk('acTL', [...be32(frames.length), ...be32(0)]));
+  frames.forEach((rgba, i) => {
+    append(out, pngChunk('fcTL', [...be32(seq++), ...be32(w), ...be32(h), ...be32(0), ...be32(0), ...be16(delayNum), ...be16(delayDen), 0, 0]));
+    const z = zlibStored(pngRows(w, h, rgba));
+    append(out, i === 0 ? pngChunk('IDAT', z) : pngChunk('fdAT', append(be32(seq++), z)));
+  });
+  append(out, pngChunk('IEND', []));
+  return new Uint8Array(out);
+}
+function encodeBmp24(w, h, rgba) {
+  const rowBytes = (w * 3 + 3) & ~3; const size = 54 + rowBytes * h;
+  const out = [...ascii('BM'), ...le32(size), 0, 0, 0, 0, ...le32(54), ...le32(40), ...le32(w), ...le32(h), ...le16(1), ...le16(24), ...le32(0), ...le32(rowBytes * h), ...le32(2835), ...le32(2835), ...le32(0), ...le32(0)];
+  for (let y = h - 1; y >= 0; y--) { for (let x = 0; x < w; x++) { const p = (y * w + x) * 4; out.push(rgba[p + 2], rgba[p + 1], rgba[p]); } for (let k = w * 3; k < rowBytes; k++) out.push(0); }
+  return new Uint8Array(out);
+}
+function gifLzw(indices) {
+  const codes = [256]; let lit = 0;
+  for (const v of indices) { if (lit === 250) { codes.push(256); lit = 0; } codes.push(v); lit++; }
+  codes.push(257);
+  const bytes = []; let acc = 0, bits = 0;
+  for (const c of codes) { acc |= c << bits; bits += 9; while (bits >= 8) { bytes.push(acc & 255); acc >>>= 8; bits -= 8; } }
+  if (bits) bytes.push(acc & 255);
+  const out = [8]; for (let i = 0; i < bytes.length; i += 255) { const n = Math.min(255, bytes.length - i); out.push(n); for (let j = 0; j < n; j++) out.push(bytes[i + j]); }
+  out.push(0); return out;
+}
+// palette: up to 256 [r,g,b]; frames: arrays of palette indices; delayCs per frame (GIF centiseconds); loop forever when animated
+function encodeGif(w, h, palette, frames, delayCs = 0) {
+  const out = [...ascii('GIF89a'), ...le16(w), ...le16(h), 0xf7, 0, 0];
+  for (let i = 0; i < 256; i++) { const c = palette[i] ?? [0, 0, 0]; out.push(c[0], c[1], c[2]); }
+  if (frames.length > 1) append(out, [0x21, 0xff, 0x0b, ...ascii('NETSCAPE2.0'), 0x03, 0x01, 0, 0, 0]);
+  for (const f of frames) {
+    if (frames.length > 1) append(out, [0x21, 0xf9, 0x04, 0x04, ...le16(delayCs), 0, 0]);
+    append(out, [0x2c, 0, 0, 0, 0, ...le16(w), ...le16(h), 0]);
+    append(out, gifLzw(f));
+  }
+  out.push(0x3b); return new Uint8Array(out);
+}
+// blob: URLs, not data: URLs: a data: URL of a few hundred KB in an img src attribute stalls DevTools DOM.querySelectorAll
+// (every attribute is pushed to the client), which the runner uses to collect platform fonts
+const blobUrl = (mime, bytes) => URL.createObjectURL(new Blob([bytes], { type: mime }));
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+const sha256Hex = async (bytes) => (crypto.subtle ? hex(await crypto.subtle.digest('SHA-256', bytes)) : null);
+const indexedToRgba = (idx, palette) => { const o = new Uint8Array(idx.length * 4); idx.forEach((v, i) => { const c = palette[v]; o[i * 4] = c[0]; o[i * 4 + 1] = c[1]; o[i * 4 + 2] = c[2]; o[i * 4 + 3] = 255; }); return o; };
+const loaded = (img) => (img.decode ? img.decode().catch(() => null) : new Promise((r) => { img.onload = img.onerror = r; }));
+// ---- end of image byte writers ----
+const W = 64, H = 64; const rgba = new Uint8Array(W * H * 4);
+const PRIM = [[255, 0, 0], [0, 255, 0], [0, 0, 255], [255, 255, 0], [0, 255, 255], [255, 0, 255], [255, 255, 255], [0, 0, 0]];
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+  let c;
+  if (y < 16) c = PRIM[x >> 3];
+  else if (y < 32) { const g = Math.round((x / (W - 1)) * 255); c = [g, g, g]; }
+  else if (y < 48) c = [[200, 150, 120], [90, 140, 60], [60, 90, 160], [230, 200, 80], [128, 128, 128], [180, 60, 60], [40, 160, 160], [160, 80, 200]][x >> 3];
+  else { const t = x / (W - 1); c = [Math.round(255 * t), Math.round(128 * (1 - t)), Math.round(255 * (1 - t))]; }
+  rgba.set([c[0], c[1], c[2], 255], (y * W + x) * 4);
+}
+const s15 = (v) => be32(Math.round(v * 65536) >>> 0);
+const pad4 = (a) => { while (a.length % 4) a.push(0); return a; };
+// ICC v2 display profile, RGB matrix/TRC: desc, cprt, wtpt (D50), rXYZ/gXYZ/bXYZ (D50-adapted colorants), one shared curv
+function iccMatrixTrc(name, cols, gamma) {
+  const desc = pad4([...ascii('desc'), 0, 0, 0, 0, ...be32(name.length + 1), ...ascii(name), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...new Array(67).fill(0)]);
+  const cprt = pad4([...ascii('text'), 0, 0, 0, 0, ...ascii('No copyright, use freely'), 0]);
+  const xyz = (v) => [...ascii('XYZ '), 0, 0, 0, 0, ...s15(v[0]), ...s15(v[1]), ...s15(v[2])];
+  const curv = pad4([...ascii('curv'), 0, 0, 0, 0, ...be32(1), ...be16(Math.round(gamma * 256))]);
+  const elems = [['desc', desc], ['cprt', cprt], ['wtpt', xyz([0.9642, 1.0, 0.8249])], ['rXYZ', xyz(cols[0])], ['gXYZ', xyz(cols[1])], ['bXYZ', xyz(cols[2])]];
+  const tags = []; let off = 128 + 4 + 9 * 12; const data = [];
+  for (const [sig, d] of elems) { tags.push([sig, off, d.length]); append(data, d); off += d.length; }
+  for (const sig of ['rTRC', 'gTRC', 'bTRC']) tags.push([sig, off, 14]);
+  append(data, curv); off += curv.length;
+  const head = [...be32(off), 0, 0, 0, 0, 0x02, 0x10, 0, 0, ...ascii('mntr'), ...ascii('RGB '), ...ascii('XYZ '), ...be16(2026), ...be16(12), ...be16(25), 0, 0, 0, 0, 0, 0, ...ascii('acsp'), ...new Array(4 + 4 + 4 + 4 + 8 + 4).fill(0), ...s15(0.9642), ...s15(1.0), ...s15(0.8249), ...new Array(4 + 16 + 28).fill(0)];
+  const table = be32(tags.length); for (const [sig, o, n] of tags) append(table, [...ascii(sig), ...be32(o), ...be32(n)]);
+  return new Uint8Array([...head, ...table, ...data]);
+}
+const P3 = [[0.515102, 0.241196, -0.001053], [0.291965, 0.692218, 0.041884], [0.157153, 0.066586, 0.784073]];
+const ADOBE = [[0.609741, 0.311111, 0.019470], [0.205276, 0.625671, 0.060867], [0.149185, 0.063217, 0.744568]];
+const iccp = (name, prof) => ['iCCP', [...ascii(name), 0, 0, ...zlibStored(prof)]];
+const chrm = (pts) => ['cHRM', pts.flatMap((v) => be32(Math.round(v * 100000)))];
+const VARIANTS = [
+  ['untagged', []],
+  ['srgb-chunk', [['sRGB', [0]]]],
+  ['gama-2.2', [['gAMA', be32(45455)]]],
+  ['gama-1.0', [['gAMA', be32(100000)]]],
+  ['chrm-p3-gama-2.2', [chrm([0.3127, 0.329, 0.68, 0.32, 0.265, 0.69, 0.15, 0.06]), ['gAMA', be32(45455)]]],
+  ['iccp-p3-gamma2.2', [iccp('Display P3 gamma 2.2 (devicelab)', iccMatrixTrc('Display P3 primaries, gamma 2.2 (devicelab test)', P3, 2.2))]],
+  ['iccp-adobe-rgb-1998', [iccp('Adobe RGB 1998 compatible (devicelab)', iccMatrixTrc('Adobe RGB (1998) primaries, gamma 563/256 (devicelab test)', ADOBE, 563 / 256))]],
+];
+const root = document.getElementById('root'); const imgs = []; const files = [];
+VARIANTS.forEach(([name, chunks], i) => {
+  const bytes = encodePng(W, H, rgba, chunks); files.push([name, bytes]);
+  const im = new Image(); im.src = blobUrl('image/png', bytes); im.style.left = `${8 + (i % 7) * 112}px`; im.style.top = '8px'; root.append(im); imgs.push(im);
+});
+// second row: the same images over white and black backgrounds at 2x pixelated (larger patches for colour metrics)
+VARIANTS.forEach(([, ], i) => { const im = new Image(); im.src = imgs[i].src; im.style.cssText = `left:${8 + (i % 4) * 196}px;top:${120 + Math.floor(i / 4) * 200}px;width:192px;height:192px`; root.append(im); imgs.push(im); });
+window.__devicelabScene = { scene: 'images-icc-profiles', version: 1, ready: (async () => {
+  await Promise.all(imgs.map(loaded));
+  return { variants: await Promise.all(files.map(async ([n, b]) => ({ name: n, bytes: b.length, sha256: await sha256Hex(b) }))), notCovered: ['jpeg-embedded-icc', 'icc-v4'] };
+})() };
+</script>
+</body>
+</html>

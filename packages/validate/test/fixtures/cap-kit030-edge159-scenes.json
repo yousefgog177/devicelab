@@ -1,0 +1,552 @@
+{
+  "captureId": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-scenes-042414",
+  "schemaVersion": "0.3.0",
+  "kit": {
+    "version": "0.3.0"
+  },
+  "metadata": {
+    "capturedAt": "2026-12-25T04:24:14.855Z",
+    "host": {
+      "label": "dev-win11-local",
+      "isReference": true,
+      "os": {
+        "name": "windows",
+        "version": "10.0.26300",
+        "arch": "x64",
+        "patch": {
+          "build": "26300",
+          "ubr": 10251,
+          "full": "10.0.26300.10251",
+          "displayVersion": "26H2",
+          "source": "registry HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion (CurrentBuild, UBR, DisplayVersion)"
+        }
+      },
+      "cpuModel": "12th Gen Intel(R) Core(TM) i9-12900KF",
+      "gpu": {
+        "source": "native",
+        "sourceDetail": "DXGI adapter enumeration (first non-software adapter) and the display-class registry entry with the same PCI ids (driver version)",
+        "pciVendor": "0x10de",
+        "pciDevice": "0x2c05",
+        "subSysId": "0x89f41043",
+        "revision": 161,
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.16.2147",
+        "name": "NVIDIA GeForce RTX 5070 Ti",
+        "d3d11FeatureLevel": "12.1",
+        "d3d11FeatureLevelSource": "native: D3D11CreateDevice on this DXGI adapter (D3D_DRIVER_TYPE_UNKNOWN, levels 12_1..9_1, as Chromium CollectD3D11FeatureInfo)",
+        "adapters": [
+          {
+            "pciVendor": "0x10de",
+            "pciDevice": "0x2c05",
+            "subSysId": "0x89f41043",
+            "revision": 161,
+            "name": "NVIDIA GeForce RTX 5070 Ti",
+            "d3d11FeatureLevel": "12.1"
+          },
+          {
+            "pciVendor": "0x1414",
+            "pciDevice": "0x008c",
+            "subSysId": "0x00000000",
+            "revision": 0,
+            "name": "Microsoft Basic Render Driver",
+            "d3d11FeatureLevel": "12.1"
+          }
+        ],
+        "crossCheck": [
+          {
+            "source": "vulkaninfo",
+            "agrees": true,
+            "pciVendor": "0x10de",
+            "pciDevice": "0x2c05",
+            "name": "NVIDIA GeForce RTX 5070 Ti"
+          },
+          {
+            "source": "nvidia-smi",
+            "agrees": true,
+            "name": "NVIDIA GeForce RTX 5070 Ti",
+            "driverVersion": "621.47"
+          },
+          {
+            "source": "cdp-systeminfo of this session",
+            "agrees": true,
+            "pciVendor": "0x10de",
+            "pciDevice": "0x2c05",
+            "driverVersion": "32.0.16.2147"
+          }
+        ]
+      }
+    },
+    "browser": {
+      "name": "edge",
+      "product": "Edg/159.0.4402.78",
+      "version": "159.0.4402.78",
+      "revision": "@61046c966d521af1a09faa023fb22cbcbb7fe70e",
+      "jsVersion": "15.9.17.7",
+      "protocolVersion": "1.3",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+    },
+    "launch": {
+      "headless": false,
+      "switches": ["--no-first-run", "--no-default-browser-check"],
+      "profile": "fresh temporary user-data-dir, deleted after the run",
+      "pageOrigin": "http-loopback-coop-coep"
+    },
+    "gpu": {
+      "pciVendor": "0x10de",
+      "pciDevice": "0x2c05",
+      "subSysId": "0x89f41043",
+      "revision": 161,
+      "driverVendor": "NVIDIA",
+      "driverVersion": "32.0.16.2147"
+    },
+    "backend": {
+      "angle": "d3d11",
+      "angleSource": "parsed from CDP SystemInfo auxAttributes.glImplementationParts (no probe page)",
+      "webgpu": "d3d12",
+      "webgpuSource": "Dawn default backend for Windows in Chromium; not readable from the page",
+      "glImplementationParts": "(gl=egl-angle,angle=d3d11)",
+      "skiaBackendType": "GraphiteDawnD3D11"
+    }
+  },
+  "browserCapture": null,
+  "renders": {
+    "kitVersion": "0.3.0",
+    "implementation": "kit-v0.3-dom",
+    "manifest": {
+      "path": "reference/scenes/manifest.json",
+      "sha256": "57bffbaffb1f883454db12c0d979f8ed7379722b4c6a8275f0fbf1ca583631a4",
+      "manifestVersion": 1,
+      "generated": "2026-12-20"
+    },
+    "gpuPath": "hardware",
+    "gpuPathSwitches": [],
+    "selection": "all DOM scenes",
+    "dprOverride": null,
+    "scenes": [
+      {
+        "key": "render.text-cjk@1x",
+        "scene": "text-cjk",
+        "implementation": "kit-v0.3-dom",
+        "variant": "kit-v0.3-dom: scenes/text-cjk.html v1",
+        "page": "scenes/text-cjk.html",
+        "pageSha256": "9c187b6564c31559ebe7b57dca8e742a288f4c26062fa59111ff3917e354ee7f",
+        "pageVersion": 1,
+        "viewport": [800, 600],
+        "cssViewport": [800, 600],
+        "dpr": 1,
+        "deviceScaleFactor": 1,
+        "gpuPath": "hardware",
+        "width": 800,
+        "height": 600,
+        "rgbaSha256": "732eda5e22e2bc4e84d3798481b74985ac0fa0bc748139d2f476a7ea0a2a37c8",
+        "pngSha256": "dcd4f692e5a24bd1a2f03a74afc3d8a7767dbe2a55a90bf10846ced3b04955b8",
+        "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-scenes-042414/render/text-cjk@1x.png",
+        "capturedAt": "2026-12-25T04:23:00.704Z",
+        "fonts": {
+          "document": [
+            {
+              "familyName": "Yu Gothic",
+              "postScriptName": "YuGothic-Regular",
+              "isCustomFont": false,
+              "glyphCount": 238
+            },
+            {
+              "familyName": "Malgun Gothic",
+              "postScriptName": "MalgunGothic",
+              "isCustomFont": false,
+              "glyphCount": 146
+            },
+            {
+              "familyName": "Microsoft YaHei",
+              "postScriptName": "MicrosoftYaHei",
+              "isCustomFont": false,
+              "glyphCount": 122
+            },
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "isCustomFont": false,
+              "glyphCount": 102
+            },
+            {
+              "familyName": "微軟正黑體",
+              "postScriptName": "MicrosoftJhengHeiRegular",
+              "isCustomFont": false,
+              "glyphCount": 50
+            },
+            {
+              "familyName": "SimSun",
+              "postScriptName": "SimSun",
+              "isCustomFont": false,
+              "glyphCount": 32
+            }
+          ]
+        }
+      },
+      {
+        "key": "render.text-cjk@1.25x",
+        "scene": "text-cjk",
+        "implementation": "kit-v0.3-dom",
+        "variant": "kit-v0.3-dom: scenes/text-cjk.html v1",
+        "page": "scenes/text-cjk.html",
+        "pageSha256": "9c187b6564c31559ebe7b57dca8e742a288f4c26062fa59111ff3917e354ee7f",
+        "pageVersion": 1,
+        "viewport": [800, 600],
+        "cssViewport": [800, 600],
+        "dpr": 1.25,
+        "deviceScaleFactor": 1.25,
+        "gpuPath": "hardware",
+        "width": 1000,
+        "height": 750,
+        "rgbaSha256": "0d064dc0c67baf44bc14d481d00455a2426f66381e8ac01e982864a4150687d2",
+        "pngSha256": "701c82ddec530a4aabc7b30a1fa2eba2ea9fa20d9010005ff7a3b4e40bf043fa",
+        "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-scenes-042414/render/text-cjk@1.25x.png",
+        "capturedAt": "2026-12-25T04:23:01.628Z",
+        "fonts": {
+          "document": [
+            {
+              "familyName": "Yu Gothic",
+              "postScriptName": "YuGothic-Regular",
+              "isCustomFont": false,
+              "glyphCount": 238
+            },
+            {
+              "familyName": "Malgun Gothic",
+              "postScriptName": "MalgunGothic",
+              "isCustomFont": false,
+              "glyphCount": 146
+            },
+            {
+              "familyName": "Microsoft YaHei",
+              "postScriptName": "MicrosoftYaHei",
+              "isCustomFont": false,
+              "glyphCount": 122
+            },
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "isCustomFont": false,
+              "glyphCount": 102
+            },
+            {
+              "familyName": "微軟正黑體",
+              "postScriptName": "MicrosoftJhengHeiRegular",
+              "isCustomFont": false,
+              "glyphCount": 50
+            },
+            {
+              "familyName": "SimSun",
+              "postScriptName": "SimSun",
+              "isCustomFont": false,
+              "glyphCount": 32
+            }
+          ]
+        }
+      },
+      {
+        "key": "render.text-cjk@1.5x",
+        "scene": "text-cjk",
+        "implementation": "kit-v0.3-dom",
+        "variant": "kit-v0.3-dom: scenes/text-cjk.html v1",
+        "page": "scenes/text-cjk.html",
+        "pageSha256": "9c187b6564c31559ebe7b57dca8e742a288f4c26062fa59111ff3917e354ee7f",
+        "pageVersion": 1,
+        "viewport": [800, 600],
+        "cssViewport": [800, 600],
+        "dpr": 1.5,
+        "deviceScaleFactor": 1.5,
+        "gpuPath": "hardware",
+        "width": 1200,
+        "height": 900,
+        "rgbaSha256": "eac9e1ccd066638eb9adfc1bf2f468b3f2cfad5088bad7b44dfe50e926975a13",
+        "pngSha256": "7dc1e66677eb723f11947d84d8404b7d1d0a594b2deae1e19834868f2b700ce6",
+        "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-scenes-042414/render/text-cjk@1.5x.png",
+        "capturedAt": "2026-12-25T04:23:02.631Z",
+        "fonts": {
+          "document": [
+            {
+              "familyName": "Yu Gothic",
+              "postScriptName": "YuGothic-Regular",
+              "isCustomFont": false,
+              "glyphCount": 238
+            },
+            {
+              "familyName": "Malgun Gothic",
+              "postScriptName": "MalgunGothic",
+              "isCustomFont": false,
+              "glyphCount": 146
+            },
+            {
+              "familyName": "Microsoft YaHei",
+              "postScriptName": "MicrosoftYaHei",
+              "isCustomFont": false,
+              "glyphCount": 122
+            },
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "isCustomFont": false,
+              "glyphCount": 102
+            },
+            {
+              "familyName": "微軟正黑體",
+              "postScriptName": "MicrosoftJhengHeiRegular",
+              "isCustomFont": false,
+              "glyphCount": 50
+            },
+            {
+              "familyName": "SimSun",
+              "postScriptName": "SimSun",
+              "isCustomFont": false,
+              "glyphCount": 32
+            }
+          ]
+        }
+      },
+      {
+        "key": "render.text-emoji@1x",
+        "scene": "text-emoji",
+        "implementation": "kit-v0.3-dom",
+        "variant": "kit-v0.3-dom: scenes/text-emoji.html v1",
+        "page": "scenes/text-emoji.html",
+        "pageSha256": "1a721d25f9660755b982026290223b43b861cc4d761adc5a5008f78f9d8ace6f",
+        "pageVersion": 1,
+        "viewport": [800, 600],
+        "cssViewport": [800, 600],
+        "dpr": 1,
+        "deviceScaleFactor": 1,
+        "gpuPath": "hardware",
+        "width": 800,
+        "height": 600,
+        "rgbaSha256": "b4d1bcf9ec5ca17c759741c735786ceab12a461811c7706545602495169f5cf4",
+        "pngSha256": "c60b7c03b0378a5b5468b763d514135c8507a53f6ca974dfd83cc4c77ea340d1",
+        "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-scenes-042414/render/text-emoji@1x.png",
+        "capturedAt": "2026-12-25T04:23:09.472Z",
+        "fonts": {
+          "document": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "isCustomFont": false,
+              "glyphCount": 360
+            },
+            {
+              "familyName": "Segoe UI Emoji",
+              "postScriptName": "SegoeUIEmoji",
+              "isCustomFont": false,
+              "glyphCount": 146
+            },
+            {
+              "familyName": "Segoe UI Symbol",
+              "postScriptName": "SegoeUISymbol",
+              "isCustomFont": false,
+              "glyphCount": 8
+            }
+          ]
+        }
+      },
+      {
+        "key": "render.layout-zoom.zoom-90@1x",
+        "scene": "layout-zoom",
+        "variantId": "zoom-90",
+        "implementation": "kit-v0.3-dom",
+        "variant": "kit-v0.3-dom: scenes/layout-fractional-boxes.html v1, zoom-90 (page zoom emulated: deviceScaleFactor = dpr x zoom, CSS viewport = round(viewport / zoom); the layout-fractional-boxes page)",
+        "page": "scenes/layout-fractional-boxes.html",
+        "pageSha256": "b6fb5d271a6fdd6d1fdc7e051d0b1cbeda3a710ee46d33272630a20799769edb",
+        "pageVersion": 1,
+        "viewport": [800, 600],
+        "cssViewport": [889, 667],
+        "dpr": 1,
+        "zoom": 0.9,
+        "deviceScaleFactor": 0.9,
+        "gpuPath": "hardware",
+        "width": 800,
+        "height": 600,
+        "rgbaSha256": "8fe9c6237d082cf44adbf4b781fb43b2965b3c6fc44233e511873f56f4f8e24c",
+        "pngSha256": "f61b1a82bb19a44ca59f2ac4a2cd0ad6b4b2e47c024b900d8bc7c117a3a0f652",
+        "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-scenes-042414/render/layout-zoom--zoom-90@1x.png",
+        "capturedAt": "2026-12-25T04:23:26.960Z",
+        "fonts": {
+          "document": []
+        }
+      },
+      {
+        "key": "render.layout-zoom.zoom-90@1.25x",
+        "scene": "layout-zoom",
+        "variantId": "zoom-90",
+        "implementation": "kit-v0.3-dom",
+        "variant": "kit-v0.3-dom: scenes/layout-fractional-boxes.html v1, zoom-90 (page zoom emulated: deviceScaleFactor = dpr x zoom, CSS viewport = round(viewport / zoom); the layout-fractional-boxes page)",
+        "page": "scenes/layout-fractional-boxes.html",
+        "pageSha256": "b6fb5d271a6fdd6d1fdc7e051d0b1cbeda3a710ee46d33272630a20799769edb",
+        "pageVersion": 1,
+        "viewport": [800, 600],
+        "cssViewport": [889, 667],
+        "dpr": 1.25,
+        "zoom": 0.9,
+        "deviceScaleFactor": 1.125,
+        "gpuPath": "hardware",
+        "width": 1000,
+        "height": 750,
+        "rgbaSha256": "045e614af76d26191d46775f0530e69d1a2e2128bc69f570329d40416211f5b1",
+        "pngSha256": "25ceec7f657652eacd77cba18383249cf93d5b9d9f45561ac249c60303128c85",
+        "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-scenes-042414/render/layout-zoom--zoom-90@1.25x.png",
+        "capturedAt": "2026-12-25T04:23:27.883Z",
+        "fonts": {
+          "document": []
+        }
+      },
+      {
+        "key": "render.layout-zoom.zoom-90@1.5x",
+        "scene": "layout-zoom",
+        "variantId": "zoom-90",
+        "implementation": "kit-v0.3-dom",
+        "variant": "kit-v0.3-dom: scenes/layout-fractional-boxes.html v1, zoom-90 (page zoom emulated: deviceScaleFactor = dpr x zoom, CSS viewport = round(viewport / zoom); the layout-fractional-boxes page)",
+        "page": "scenes/layout-fractional-boxes.html",
+        "pageSha256": "b6fb5d271a6fdd6d1fdc7e051d0b1cbeda3a710ee46d33272630a20799769edb",
+        "pageVersion": 1,
+        "viewport": [800, 600],
+        "cssViewport": [889, 667],
+        "dpr": 1.5,
+        "zoom": 0.9,
+        "deviceScaleFactor": 1.35,
+        "gpuPath": "hardware",
+        "width": 1200,
+        "height": 900,
+        "rgbaSha256": "9fa37b678c41310e4eeed2abbbb9c3d06fd8ca22298675b35933828a05fb536e",
+        "pngSha256": "7dfd416699bff4bb7d5c0d6e798087871eb6f08ddcc4449239e2a4d66d99f671",
+        "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-scenes-042414/render/layout-zoom--zoom-90@1.5x.png",
+        "capturedAt": "2026-12-25T04:23:28.826Z",
+        "fonts": {
+          "document": []
+        }
+      },
+      {
+        "key": "render.images-scaling@1x",
+        "scene": "images-scaling",
+        "implementation": "kit-v0.3-dom",
+        "variant": "kit-v0.3-dom: scenes/images-scaling.html v1",
+        "page": "scenes/images-scaling.html",
+        "pageSha256": "7a25d72d325ef332381b92b2567ac7654f3948294299fbcf79939bb90b6ead6b",
+        "pageVersion": 1,
+        "viewport": [800, 600],
+        "cssViewport": [800, 600],
+        "dpr": 1,
+        "deviceScaleFactor": 1,
+        "gpuPath": "hardware",
+        "width": 800,
+        "height": 600,
+        "rgbaSha256": "4695a7af88502a8a0760777def73c70f2f74ec12dbe2ec37308b7033ec31ddd7",
+        "pngSha256": "b6aaf41924e969ccb72946c1a391e986430eaa4cef13334cb0fd972fd92cb651",
+        "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-scenes-042414/render/images-scaling@1x.png",
+        "capturedAt": "2026-12-25T04:23:47.501Z",
+        "fonts": {
+          "document": []
+        }
+      },
+      {
+        "key": "render.svg-basic@1x",
+        "scene": "svg-basic",
+        "implementation": "kit-v0.3-dom",
+        "variant": "kit-v0.3-dom: scenes/svg-basic.html v1",
+        "page": "scenes/svg-basic.html",
+        "pageSha256": "383ae7277ef7cd3d991785c47ba1b66baf1f99ac53384fe352d102cc3c389408",
+        "pageVersion": 1,
+        "viewport": [800, 600],
+        "cssViewport": [800, 600],
+        "dpr": 1,
+        "deviceScaleFactor": 1,
+        "gpuPath": "hardware",
+        "width": 800,
+        "height": 600,
+        "rgbaSha256": "d9ca1de18297942f103d9dc6c541a7914798af3bb43a2d0de220e3b1828b2d86",
+        "pngSha256": "f552e4fe0d8872c464dbbd279d03f9281967c71ab6397ee056512ae46523f415",
+        "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-scenes-042414/render/svg-basic@1x.png",
+        "capturedAt": "2026-12-25T04:24:04.969Z",
+        "fonts": {
+          "document": []
+        }
+      },
+      {
+        "key": "render.svg-basic@1.25x",
+        "scene": "svg-basic",
+        "implementation": "kit-v0.3-dom",
+        "variant": "kit-v0.3-dom: scenes/svg-basic.html v1",
+        "page": "scenes/svg-basic.html",
+        "pageSha256": "383ae7277ef7cd3d991785c47ba1b66baf1f99ac53384fe352d102cc3c389408",
+        "pageVersion": 1,
+        "viewport": [800, 600],
+        "cssViewport": [800, 600],
+        "dpr": 1.25,
+        "deviceScaleFactor": 1.25,
+        "gpuPath": "hardware",
+        "width": 1000,
+        "height": 750,
+        "rgbaSha256": "711bca320bfdb46c0f350fcd88bc4d1c46fe5df2d11c29f1edcef1f6a9d1e1e6",
+        "pngSha256": "d8f1a79d49bf82d25e8b44eac7db98d122fbf51f951a754b5944818afa46c4df",
+        "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-scenes-042414/render/svg-basic@1.25x.png",
+        "capturedAt": "2026-12-25T04:24:05.903Z",
+        "fonts": {
+          "document": []
+        }
+      },
+      {
+        "key": "render.svg-basic@1.5x",
+        "scene": "svg-basic",
+        "implementation": "kit-v0.3-dom",
+        "variant": "kit-v0.3-dom: scenes/svg-basic.html v1",
+        "page": "scenes/svg-basic.html",
+        "pageSha256": "383ae7277ef7cd3d991785c47ba1b66baf1f99ac53384fe352d102cc3c389408",
+        "pageVersion": 1,
+        "viewport": [800, 600],
+        "cssViewport": [800, 600],
+        "dpr": 1.5,
+        "deviceScaleFactor": 1.5,
+        "gpuPath": "hardware",
+        "width": 1200,
+        "height": 900,
+        "rgbaSha256": "156c2e1d43f56744166ea3d8f80d9cd037c6587467d0f0f732aa2c0bc85911a1",
+        "pngSha256": "1d8da117016aefa78991912e1e0d55877c3b769bb5bd2009adf417c8651eaa73",
+        "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-scenes-042414/render/svg-basic@1.5x.png",
+        "capturedAt": "2026-12-25T04:24:06.883Z",
+        "fonts": {
+          "document": []
+        }
+      }
+    ],
+    "skipped": [
+      {
+        "scene": "canvas2d-paths",
+        "reason": "read back in-page by kit.js (browserCapture.layers.pixels), not by screenshot"
+      },
+      {
+        "scene": "canvas2d-text",
+        "reason": "Canvas 2D scene: belongs in kit.js (in-page readback) and is not implemented there yet"
+      },
+      {
+        "scene": "canvas2d-images-filters",
+        "reason": "read back in-page by kit.js (browserCapture.layers.pixels), not by screenshot"
+      },
+      {
+        "scene": "canvas2d-p3",
+        "reason": "read back in-page by kit.js (browserCapture.layers.pixels), not by screenshot"
+      },
+      {
+        "scene": "webgl-triangles-msaa",
+        "reason": "read back in-page by kit.js (browserCapture.layers.pixels), not by screenshot"
+      },
+      {
+        "scene": "webgl-precision",
+        "reason": "read back in-page by kit.js (browserCapture.layers.pixels), not by screenshot"
+      },
+      {
+        "scene": "webgl-texture-filtering",
+        "reason": "read back in-page by kit.js (browserCapture.layers.pixels), not by screenshot"
+      },
+      {
+        "scene": "webgpu-basic",
+        "reason": "read back in-page by kit.js (browserCapture.layers.pixels), not by screenshot"
+      }
+    ],
+    "errors": []
+  }
+}

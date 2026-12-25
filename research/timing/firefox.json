@@ -1,0 +1,564 @@
+{
+  "browser": "firefox",
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "behaviour": "automation-defaults",
+      "condition": "Playwright 1.66.1 patched Firefox build with its playwright.cfg",
+      "constants": [
+        "playwright.firefox-pref.focusmanager.testmode",
+        "playwright.firefox-pref.widget.windows.window_occlusion_tracking.enabled",
+        "playwright.firefox-pref.threads.lower_mainthread_priority_in_background.enabled",
+        "playwright.firefox-pref.dom.ipc.processPriorityManager.enabled",
+        "playwright.firefox-pref.dom.min_background_timeout_value"
+      ],
+      "expected": {
+        "focusTestMode": true,
+        "occlusionTracking": false,
+        "timerPrefsChanged": false
+      },
+      "id": "firefox.automation-defaults.playwright",
+      "probe": {
+        "description": "As for Chromium; also check whether focusmanager.testmode keeps visibilityState \"visible\" for a background window",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T10-automation-diff"
+      },
+      "review": "draft",
+      "session": "automation-defaults",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "90-99",
+          "path": "browser_patches/firefox/preferences/playwright.cfg",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "420-428",
+          "path": "browser_patches/firefox/preferences/playwright.cfg",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "Playwright sets focusmanager.testmode=true, widget.windows.window_occlusion_tracking.enabled=false, threads.lower_mainthread_priority_in_background.enabled=false and dom.ipc.processPriorityManager.enabled=false. It does not change dom.min_background_timeout_value or budget throttling, so background timer throttling is expected to remain."
+    },
+    {
+      "behaviour": "automation-defaults",
+      "condition": "Firefox launched by Puppeteer 26.3.0 (WebDriver BiDi) with its default profile prefs",
+      "constants": [
+        "puppeteer.firefox-pref.focusmanager.testmode"
+      ],
+      "expected": {
+        "focusTestMode": true,
+        "timerPrefsChanged": false
+      },
+      "id": "firefox.automation-defaults.puppeteer",
+      "probe": {
+        "description": "As for Chromium",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T10-automation-diff"
+      },
+      "review": "draft",
+      "session": "automation-defaults",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "330-340",
+          "path": "packages/browsers/src/browser-data/firefox.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "Puppeteer sets focusmanager.testmode=true and no timer, occlusion or process-priority prefs."
+    },
+    {
+      "behaviour": "background-throttling",
+      "condition": "Window in the background (IsBackgroundInternal) and not active; a window playing audio is active",
+      "constants": [
+        "gecko.pref.dom.min_background_timeout_value",
+        "gecko.timeout.audio-exempt"
+      ],
+      "expected": {
+        "audioExempt": true,
+        "minDelayMs": 1000
+      },
+      "id": "firefox.background-throttling.hidden",
+      "probe": {
+        "description": "As for Chromium",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T4-background"
+      },
+      "review": "cross-checked",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "93-120",
+          "path": "dom/base/TimeoutManager.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "208-281",
+          "path": "dom/base/TimeoutManager.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4107-4111",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "kind": "article",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "Background windows get a minimum scheduling delay of dom.min_background_timeout_value = 1000 ms. MDN adds that Firefox for Android uses 15 minutes for inactive tabs."
+    },
+    {
+      "behaviour": "clock-resolution",
+      "condition": "Content callers; privacy.reduceTimerPrecision true (default)",
+      "constants": [
+        "gecko.pref.privacy.reduceTimerPrecision",
+        "gecko.pref.privacy.resistFingerprinting.reduceTimerPrecision.microseconds",
+        "gecko.pref.privacy.resistFingerprinting.reduceTimerPrecision.jitter",
+        "gecko.rfp.unconditional-us",
+        "gecko.rfp.time-atom-ms",
+        "gecko.rfp.coi-uses-unconditional"
+      ],
+      "expected": {
+        "jitter": {
+          "crossOriginIsolated": false,
+          "notIsolated": true
+        },
+        "resolutionUs": {
+          "crossOriginIsolated": 20,
+          "notIsolated": 1000,
+          "resistFingerprinting": 16667
+        }
+      },
+      "id": "firefox.clock-resolution.performance-now",
+      "probe": {
+        "description": "As for Chromium",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T8-clock"
+      },
+      "review": "cross-checked",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "538-561",
+          "path": "toolkit/components/resistfingerprinting/nsRFPService.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "729-805",
+          "path": "toolkit/components/resistfingerprinting/nsRFPService.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "889-914",
+          "path": "toolkit/components/resistfingerprinting/nsRFPService.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "18759-18859",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "coarsen time (Editor's Draft 2026-11-06: 100 us, 5 us when cross-origin isolated)",
+          "url": "https://w3c.github.io/hr-time/#dfn-coarsen-time"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "Normal callers are clamped to privacy.resistFingerprinting.reduceTimerPrecision.microseconds = 1000 us (1 ms) with random-midpoint jitter; cross-origin-isolated callers get the unconditional 20 us clamp without jitter; under privacy.resistFingerprinting the resolution is at least 16.667 ms."
+    },
+    {
+      "behaviour": "cpu-budget-throttling",
+      "condition": "Background, not active, starting dom.timeout.throttling_delay (30 s) after document load; not when the global has active IndexedDB databases or peer connections (the code comment also lists open WebSockets)",
+      "constants": [
+        "gecko.pref.dom.timeout.background_budget_regeneration_rate",
+        "gecko.pref.dom.timeout.background_throttling_max_budget",
+        "gecko.pref.dom.timeout.budget_throttling_max_delay",
+        "gecko.pref.dom.timeout.throttling_delay",
+        "gecko.pref.dom.timeout.enable_budget_timer_throttling",
+        "gecko.pref.dom.timeout.foreground_throttling_max_budget"
+      ],
+      "expected": {
+        "foreground": false,
+        "maxBudgetMs": 50,
+        "maxDelayMs": 15000,
+        "regenerationRate": 100,
+        "startsAfterLoadMs": 30000
+      },
+      "id": "firefox.cpu-budget-throttling",
+      "probe": {
+        "description": "As for Chromium",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T5-background-cpu"
+      },
+      "review": "cross-checked",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "41-90",
+          "path": "dom/base/TimeoutManager.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "208-281",
+          "path": "dom/base/TimeoutManager.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1319-1371",
+          "path": "dom/base/TimeoutManager.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1373-1405",
+          "path": "dom/base/TimeoutManager.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5754-5833",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "Background budget regenerates 1 ms per 100 ms (1% CPU), capped at 50 ms; when negative, the minimum delay becomes -budget x 100, at most 15 s (dom.timeout.budget_throttling_max_delay). Foreground budget throttling is off (max budget -1)."
+    },
+    {
+      "behaviour": "energy-saver",
+      "condition": "Desktop",
+      "expected": {
+        "present": false
+      },
+      "id": "firefox.energy-saver",
+      "review": "draft",
+      "session": "ordinary",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5754-5833",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "status": "unverified",
+      "summary": "No Firefox desktop energy-saver mode that changes timers or frame rate was found in the prefs read at this tag; not confirmed from a vendor document."
+    },
+    {
+      "behaviour": "intensive-throttling",
+      "condition": "Desktop",
+      "constants": [
+        "gecko.pref.dom.suspend_inactive.enabled"
+      ],
+      "expected": {
+        "present": false
+      },
+      "id": "firefox.intensive-throttling",
+      "probe": {
+        "description": "Confirm no 60 s alignment appears in a 12-minute hidden run",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T4-background"
+      },
+      "review": "draft",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "208-281",
+          "path": "dom/base/TimeoutManager.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "6576-6579",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "No once-per-minute tier was found in TimeoutManager at this tag; budget throttling (max 15 s delay) is the strongest desktop mechanism read. dom.suspend_inactive.enabled defaults to true only on Android."
+    },
+    {
+      "behaviour": "interval-clamp",
+      "condition": "setInterval with interval < 4 ms",
+      "expected": {
+        "clampMs": 4,
+        "firstClampedRepetition": 5
+      },
+      "id": "firefox.interval-clamp.setinterval",
+      "probe": {
+        "description": "As for Chromium",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T2-setinterval"
+      },
+      "review": "draft",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1046-1054",
+          "path": "dom/base/TimeoutManager.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "326-338",
+          "path": "dom/base/TimeoutManager.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "Each repetition increments the timeout nesting level until it reaches 5, after which CalculateDelay applies the 4 ms minimum."
+    },
+    {
+      "behaviour": "load-deferral",
+      "condition": "Timeouts that come due while the document is loading",
+      "conflict": "MDN says Firefox defers setTimeout during page load; the pref default at FIREFOX_162_0_1_RELEASE is false.",
+      "expected": {
+        "deferDuringLoad": false
+      },
+      "id": "firefox.load-deferral",
+      "probe": {
+        "description": "Page with a 5 s streaming subresource schedules setTimeout(f,0) during load; record when f runs relative to the load event",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T11-load-deferral"
+      },
+      "review": "cross-checked",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5796-5799",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "121-133",
+          "path": "dom/base/TimeoutManager.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "kind": "article",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "dom.timeout.defer_during_load defaults to false at this tag, so the idle-queue deferral during load that MDN describes is off by default."
+    },
+    {
+      "behaviour": "nested-clamp",
+      "condition": "Chained setTimeout with timeout < 4 ms (dom.min_timeout_value)",
+      "constants": [
+        "gecko.pref.dom.clamp.timeout.nesting.level",
+        "gecko.pref.dom.min_timeout_value",
+        "gecko.timeout.clamp-comparison"
+      ],
+      "expected": {
+        "clampMs": 4,
+        "firstClampedChainIndex": 5
+      },
+      "id": "firefox.nested-clamp.settimeout",
+      "probe": {
+        "description": "As for Chromium",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T1-nested-settimeout"
+      },
+      "review": "cross-checked",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "326-338",
+          "path": "dom/base/TimeoutManager.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "536-545",
+          "path": "dom/base/TimeoutManager.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2767-2770",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4102-4105",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "timer initialization steps 5, 7, 11, 12.1; run steps after a timeout 4.3",
+          "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timer-initialisation-steps"
+        },
+        {
+          "kind": "article",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "A new timeout gets nesting level = current level + 1 (capped at dom.clamp.timeout.nesting.level = 5), and CalculateDelay clamps to dom.min_timeout_value (4 ms) when the level is >= 5. Derived from the code: the 5th timer of a chain is the first clamped, two earlier than Chromium."
+    },
+    {
+      "behaviour": "raf-hidden",
+      "condition": "Document hidden",
+      "expected": {
+        "rafRunsWhenHidden": false
+      },
+      "id": "firefox.raf-hidden",
+      "review": "draft",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "event loop processing model: rendering opportunity; update the rendering (filter non-renderable documents removes hidden documents)",
+          "url": "https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering"
+        }
+      ],
+      "status": "spec-derived",
+      "summary": "Hidden documents do not get rendering updates, so rAF callbacks do not run."
+    },
+    {
+      "behaviour": "raf-pacing",
+      "condition": "Visible page; layout.frame_rate = -1 (use the platform vsync rate)",
+      "constants": [
+        "gecko.pref.layout.frame_rate",
+        "gecko.pref.layout.throttled_frame_rate"
+      ],
+      "expected": {
+        "intervalMs": {
+          "60": 16.67,
+          "90": 11.11,
+          "120": 8.33,
+          "144": 6.94
+        },
+        "throttledFps": 1
+      },
+      "id": "firefox.raf-pacing",
+      "probe": {
+        "description": "As for Chromium; add an offscreen cross-origin iframe variant to observe the 1 fps throttled rate",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T9-raf"
+      },
+      "review": "draft",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "11987-11990",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "12125-12129",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "538-550",
+          "path": "toolkit/components/resistfingerprinting/nsRFPService.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "event loop processing model: rendering opportunity; update the rendering (filter non-renderable documents removes hidden documents)",
+          "url": "https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "layout.frame_rate -1 means the refresh driver follows vsync, so rAF is expected at the display rate; throttled refresh drivers run at layout.throttled_frame_rate = 1 fps. Under resistFingerprinting rAF runs at 60 Hz (nsRFPService comment)."
+    }
+  ],
+  "sourceRevision": "mozilla-firefox/firefox@FIREFOX_162_0_1_RELEASE",
+  "version": "162.0.1"
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/exception-message.schema.json",
+  "title": "Exception types and message templates",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "const": "exception-messages"
+    },
+    "revision": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object"
+        }
+      ]
+    },
+    "generated": {
+      "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "family",
+        "engineLayer",
+        "key",
+        "exceptionType",
+        "template",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "family": {
+          "enum": [
+            "chromium",
+            "gecko",
+            "webkit"
+          ]
+        },
+        "engineLayer": {
+          "enum": [
+            "dom-bindings",
+            "dom-exception",
+            "js-engine"
+          ]
+        },
+        "key": {
+          "type": "string"
+        },
+        "exceptionType": {
+          "type": "string"
+        },
+        "domExceptionName": {
+          "type": "string"
+        },
+        "legacyCode": {
+          "type": "integer"
+        },
+        "template": {
+          "type": "string"
+        },
+        "argCount": {
+          "type": "integer"
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sources": {
+          "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/review"
+        }
+      }
+    }
+  }
+}

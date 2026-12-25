@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/timer-constant.schema.json",
+  "title": "Timer, throttling, time-coarsening and frame-pacing constants extracted from browser and framework sources (R11, collector timer-constants)",
+  "type": "object",
+  "required": ["collector", "revision", "generated", "records"],
+  "properties": {
+    "collector": { "const": "timer-constants" },
+    "revision": { "type": "string", "description": "Space-separated <tree>@<tag> list of every source revision read" },
+    "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "problems": { "type": "array", "items": { "type": "string" }, "description": "Extractors that did not match at this revision (empty when every constant was found)" },
+    "records": { "type": "array", "items": { "$ref": "#/$defs/constant" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "constant": {
+      "type": "object",
+      "required": ["id", "name", "value", "browsers", "matched", "sources", "review"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z]+\\.[A-Za-z0-9_.-]+$" },
+        "name": { "type": "string", "description": "Identifier, preference or switch name as written in the source" },
+        "value": { "description": "Extracted value: number, feature default (enabled/disabled), boolean presence, preference value, or a per-platform map of WebKit preference defaults" },
+        "unit": { "type": "string" },
+        "prefType": { "type": "string" },
+        "note": { "type": "string" },
+        "matched": { "type": "string", "description": "The matched source text, whitespace-collapsed, for review" },
+        "browsers": { "type": "array", "items": { "enum": ["chrome", "edge", "brave", "firefox", "safari"] }, "minItems": 1 },
+        "sources": { "$ref": "common.schema.json#/$defs/sources" },
+        "review": { "$ref": "common.schema.json#/$defs/review" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

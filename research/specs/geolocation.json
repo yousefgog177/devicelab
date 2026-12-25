@@ -1,0 +1,1731 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "geolocation",
+  "profileFields": [
+    "devices.geolocation",
+    "permissions"
+  ],
+  "records": [
+    {
+      "api": "Geolocation.clearWatch()",
+      "bcd": {
+        "key": "api.Geolocation.clearWatch",
+        "support": {
+          "chrome": {
+            "versionAdded": "5"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "3.5"
+          },
+          "safari": {
+            "versionAdded": "5"
+          }
+        }
+      },
+      "definedOn": "Geolocation",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "geolocation",
+      "hosts": [
+        "Geolocation"
+      ],
+      "interface": "Geolocation",
+      "kind": "idl-operation",
+      "member": "clearWatch",
+      "profileFields": [
+        "devices.geolocation",
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "clearWatch(long watchId)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/geolocation/#dom-geolocation-clearwatch"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Geolocation.clearWatch)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/geolocation/#dom-geolocation-clearwatch",
+        "anchorVerified": "verified",
+        "crawled": "18 November 2026",
+        "shortname": "geolocation",
+        "specRevision": "4576e8fc21a57a931b240e475e7c0ed4fd3c1a7a",
+        "status": "Candidate Recommendation Draft",
+        "title": "Geolocation",
+        "trUrl": "https://www.w3.org/TR/geolocation/",
+        "url": "https://w3c.github.io/geolocation/"
+      },
+      "type": "undefined",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "undefined"
+      },
+      "wpt": [
+        "geolocation/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "geolocation/clearWatch_TypeError.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "geolocation/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/non-fully-active.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/PositionOptions.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/watchPosition_permission_deny.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/watchPosition-accuracyMode.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/watchposition-timeout.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "Geolocation.getCurrentPosition()",
+      "bcd": {
+        "key": "api.Geolocation.getCurrentPosition",
+        "support": {
+          "chrome": {
+            "versionAdded": "5"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "3.5"
+          },
+          "safari": {
+            "versionAdded": "5"
+          }
+        }
+      },
+      "definedOn": "Geolocation",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "geolocation",
+      "hosts": [
+        "Geolocation"
+      ],
+      "interface": "Geolocation",
+      "kind": "idl-operation",
+      "member": "getCurrentPosition",
+      "profileFields": [
+        "devices.geolocation",
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "getCurrentPosition(PositionCallback successCallback, optional PositionErrorCallback? errorCallback, optional PositionOptions options)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/geolocation/#dom-geolocation-getcurrentposition"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Geolocation.getCurrentPosition)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/geolocation/#dom-geolocation-getcurrentposition",
+        "anchorVerified": "verified",
+        "crawled": "18 November 2026",
+        "shortname": "geolocation",
+        "specRevision": "4576e8fc21a57a931b240e475e7c0ed4fd3c1a7a",
+        "status": "Candidate Recommendation Draft",
+        "title": "Geolocation",
+        "trUrl": "https://www.w3.org/TR/geolocation/",
+        "url": "https://w3c.github.io/geolocation/"
+      },
+      "type": "undefined",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "undefined"
+      },
+      "wpt": [
+        "geolocation/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/disabled-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/enabled-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/enabled-on-self-origin-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition_permission_deny.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition_TypeError.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-accuracyMode-cache.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-accuracyMode.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-error.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-success.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/heading-stationary.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "geolocation/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/non-fully-active.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/non-secure-context-https-iframe.http.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/non-secure-contexts.http.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/PositionOptions.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/tojson.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "Geolocation.watchPosition()",
+      "bcd": {
+        "key": "api.Geolocation.watchPosition",
+        "support": {
+          "chrome": {
+            "versionAdded": "5"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "3.5"
+          },
+          "safari": {
+            "versionAdded": "5"
+          }
+        }
+      },
+      "definedOn": "Geolocation",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "geolocation",
+      "hosts": [
+        "Geolocation"
+      ],
+      "interface": "Geolocation",
+      "kind": "idl-operation",
+      "member": "watchPosition",
+      "profileFields": [
+        "devices.geolocation",
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "watchPosition(PositionCallback successCallback, optional PositionErrorCallback? errorCallback, optional PositionOptions options)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/geolocation/#dom-geolocation-watchposition"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Geolocation.watchPosition)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/geolocation/#dom-geolocation-watchposition",
+        "anchorVerified": "verified",
+        "crawled": "18 November 2026",
+        "shortname": "geolocation",
+        "specRevision": "4576e8fc21a57a931b240e475e7c0ed4fd3c1a7a",
+        "status": "Candidate Recommendation Draft",
+        "title": "Geolocation",
+        "trUrl": "https://www.w3.org/TR/geolocation/",
+        "url": "https://w3c.github.io/geolocation/"
+      },
+      "type": "long",
+      "valueRules": {
+        "range": {
+          "max": 2147483647,
+          "min": -2147483648
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "wpt": [
+        "geolocation/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/disabled-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "geolocation/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/non-fully-active.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/non-secure-contexts.http.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/PositionOptions.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "geolocation/watchPosition_permission_deny.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "geolocation/watchPosition_TypeError.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "geolocation/watchPosition-accuracyMode.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "geolocation/watchposition-timeout.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "GeolocationCoordinates.accuracy",
+      "bcd": {
+        "key": "api.GeolocationCoordinates.accuracy",
+        "support": {
+          "chrome": {
+            "versionAdded": "5"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "3.5"
+          },
+          "safari": {
+            "versionAdded": "5"
+          }
+        }
+      },
+      "definedOn": "GeolocationCoordinates",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "geolocation",
+      "hosts": [
+        "GeolocationCoordinates"
+      ],
+      "interface": "GeolocationCoordinates",
+      "kind": "idl-attribute",
+      "member": "accuracy",
+      "profileFields": [
+        "devices.geolocation",
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/geolocation/#dom-geolocationcoordinates-accuracy"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.GeolocationCoordinates.accuracy)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/geolocation/#dom-geolocationcoordinates-accuracy",
+        "anchorVerified": "verified",
+        "crawled": "18 November 2026",
+        "shortname": "geolocation",
+        "specRevision": "4576e8fc21a57a931b240e475e7c0ed4fd3c1a7a",
+        "status": "Candidate Recommendation Draft",
+        "title": "Geolocation",
+        "trUrl": "https://www.w3.org/TR/geolocation/",
+        "url": "https://w3c.github.io/geolocation/"
+      },
+      "type": "double",
+      "valueRules": {
+        "finite": true,
+        "status": "idl-only",
+        "type": "number"
+      },
+      "via": "Geolocation.getCurrentPosition()",
+      "wpt": [
+        "geolocation/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/enabled-by-permission-policy-attribute-redirect-on-load.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/enabled-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/enabled-on-self-origin-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-accuracyMode-cache.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-accuracyMode.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-success.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/heading-stationary.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "geolocation/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/non-fully-active.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/tojson.https.window.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "geolocation/watchPosition-accuracyMode.https.html"
+        }
+      ]
+    },
+    {
+      "api": "GeolocationCoordinates.altitude",
+      "bcd": {
+        "key": "api.GeolocationCoordinates.altitude",
+        "support": {
+          "chrome": {
+            "versionAdded": "5"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "3.5"
+          },
+          "safari": {
+            "versionAdded": "5"
+          }
+        }
+      },
+      "definedOn": "GeolocationCoordinates",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "geolocation",
+      "hosts": [
+        "GeolocationCoordinates"
+      ],
+      "interface": "GeolocationCoordinates",
+      "kind": "idl-attribute",
+      "member": "altitude",
+      "profileFields": [
+        "devices.geolocation",
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/geolocation/#dom-geolocationcoordinates-altitude"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.GeolocationCoordinates.altitude)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/geolocation/#dom-geolocationcoordinates-altitude",
+        "anchorVerified": "verified",
+        "crawled": "18 November 2026",
+        "shortname": "geolocation",
+        "specRevision": "4576e8fc21a57a931b240e475e7c0ed4fd3c1a7a",
+        "status": "Candidate Recommendation Draft",
+        "title": "Geolocation",
+        "trUrl": "https://www.w3.org/TR/geolocation/",
+        "url": "https://w3c.github.io/geolocation/"
+      },
+      "type": "double?",
+      "valueRules": {
+        "finite": true,
+        "nullable": true,
+        "status": "idl-only",
+        "type": "number"
+      },
+      "via": "Geolocation.getCurrentPosition()",
+      "wpt": [
+        "geolocation/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/enabled-by-permission-policy-attribute-redirect-on-load.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-accuracyMode-cache.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-accuracyMode.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "geolocation/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/watchPosition-accuracyMode.https.html"
+        }
+      ]
+    },
+    {
+      "api": "GeolocationCoordinates.altitudeAccuracy",
+      "bcd": {
+        "key": "api.GeolocationCoordinates.altitudeAccuracy",
+        "support": {
+          "chrome": {
+            "versionAdded": "5"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "3.5"
+          },
+          "safari": {
+            "versionAdded": "5"
+          }
+        }
+      },
+      "definedOn": "GeolocationCoordinates",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "geolocation",
+      "hosts": [
+        "GeolocationCoordinates"
+      ],
+      "interface": "GeolocationCoordinates",
+      "kind": "idl-attribute",
+      "member": "altitudeAccuracy",
+      "profileFields": [
+        "devices.geolocation",
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/geolocation/#dom-geolocationcoordinates-altitudeaccuracy"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.GeolocationCoordinates.altitudeAccuracy)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/geolocation/#dom-geolocationcoordinates-altitudeaccuracy",
+        "anchorVerified": "verified",
+        "crawled": "18 November 2026",
+        "shortname": "geolocation",
+        "specRevision": "4576e8fc21a57a931b240e475e7c0ed4fd3c1a7a",
+        "status": "Candidate Recommendation Draft",
+        "title": "Geolocation",
+        "trUrl": "https://www.w3.org/TR/geolocation/",
+        "url": "https://w3c.github.io/geolocation/"
+      },
+      "type": "double?",
+      "valueRules": {
+        "finite": true,
+        "nullable": true,
+        "status": "idl-only",
+        "type": "number"
+      },
+      "via": "Geolocation.getCurrentPosition()",
+      "wpt": [
+        "geolocation/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/enabled-by-permission-policy-attribute-redirect-on-load.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-accuracyMode-cache.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-accuracyMode.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "geolocation/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/watchPosition-accuracyMode.https.html"
+        }
+      ]
+    },
+    {
+      "api": "GeolocationCoordinates.heading",
+      "bcd": {
+        "key": "api.GeolocationCoordinates.heading",
+        "support": {
+          "chrome": {
+            "versionAdded": "5"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "3.5"
+          },
+          "safari": {
+            "versionAdded": "5"
+          }
+        }
+      },
+      "definedOn": "GeolocationCoordinates",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "geolocation",
+      "hosts": [
+        "GeolocationCoordinates"
+      ],
+      "interface": "GeolocationCoordinates",
+      "kind": "idl-attribute",
+      "member": "heading",
+      "profileFields": [
+        "devices.geolocation",
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/geolocation/#dom-geolocationcoordinates-heading"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.GeolocationCoordinates.heading)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/geolocation/#dom-geolocationcoordinates-heading",
+        "anchorVerified": "verified",
+        "crawled": "18 November 2026",
+        "shortname": "geolocation",
+        "specRevision": "4576e8fc21a57a931b240e475e7c0ed4fd3c1a7a",
+        "status": "Candidate Recommendation Draft",
+        "title": "Geolocation",
+        "trUrl": "https://www.w3.org/TR/geolocation/",
+        "url": "https://w3c.github.io/geolocation/"
+      },
+      "type": "double?",
+      "valueRules": {
+        "finite": true,
+        "nullable": true,
+        "status": "idl-only",
+        "type": "number"
+      },
+      "via": "Geolocation.getCurrentPosition()",
+      "wpt": [
+        "geolocation/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/enabled-by-permission-policy-attribute-redirect-on-load.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-accuracyMode-cache.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-accuracyMode.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/heading-stationary.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "geolocation/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/watchPosition-accuracyMode.https.html"
+        }
+      ]
+    },
+    {
+      "api": "GeolocationCoordinates.latitude",
+      "bcd": {
+        "key": "api.GeolocationCoordinates.latitude",
+        "support": {
+          "chrome": {
+            "versionAdded": "5"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "3.5"
+          },
+          "safari": {
+            "versionAdded": "5"
+          }
+        }
+      },
+      "definedOn": "GeolocationCoordinates",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "geolocation",
+      "hosts": [
+        "GeolocationCoordinates"
+      ],
+      "interface": "GeolocationCoordinates",
+      "kind": "idl-attribute",
+      "member": "latitude",
+      "profileFields": [
+        "devices.geolocation",
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/geolocation/#dom-geolocationcoordinates-latitude"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.GeolocationCoordinates.latitude)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/geolocation/#dom-geolocationcoordinates-latitude",
+        "anchorVerified": "verified",
+        "crawled": "18 November 2026",
+        "shortname": "geolocation",
+        "specRevision": "4576e8fc21a57a931b240e475e7c0ed4fd3c1a7a",
+        "status": "Candidate Recommendation Draft",
+        "title": "Geolocation",
+        "trUrl": "https://www.w3.org/TR/geolocation/",
+        "url": "https://w3c.github.io/geolocation/"
+      },
+      "type": "double",
+      "valueRules": {
+        "finite": true,
+        "status": "idl-only",
+        "type": "number"
+      },
+      "via": "Geolocation.getCurrentPosition()",
+      "wpt": [
+        "geolocation/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/enabled-by-permission-policy-attribute-redirect-on-load.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/enabled-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/enabled-on-self-origin-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-accuracyMode-cache.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-accuracyMode.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-success.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/heading-stationary.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "geolocation/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/non-fully-active.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/tojson.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/watchPosition-accuracyMode.https.html"
+        }
+      ]
+    },
+    {
+      "api": "GeolocationCoordinates.longitude",
+      "bcd": {
+        "key": "api.GeolocationCoordinates.longitude",
+        "support": {
+          "chrome": {
+            "versionAdded": "5"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "3.5"
+          },
+          "safari": {
+            "versionAdded": "5"
+          }
+        }
+      },
+      "definedOn": "GeolocationCoordinates",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "geolocation",
+      "hosts": [
+        "GeolocationCoordinates"
+      ],
+      "interface": "GeolocationCoordinates",
+      "kind": "idl-attribute",
+      "member": "longitude",
+      "profileFields": [
+        "devices.geolocation",
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/geolocation/#dom-geolocationcoordinates-longitude"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.GeolocationCoordinates.longitude)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/geolocation/#dom-geolocationcoordinates-longitude",
+        "anchorVerified": "verified",
+        "crawled": "18 November 2026",
+        "shortname": "geolocation",
+        "specRevision": "4576e8fc21a57a931b240e475e7c0ed4fd3c1a7a",
+        "status": "Candidate Recommendation Draft",
+        "title": "Geolocation",
+        "trUrl": "https://www.w3.org/TR/geolocation/",
+        "url": "https://w3c.github.io/geolocation/"
+      },
+      "type": "double",
+      "valueRules": {
+        "finite": true,
+        "status": "idl-only",
+        "type": "number"
+      },
+      "via": "Geolocation.getCurrentPosition()",
+      "wpt": [
+        "geolocation/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/enabled-by-permission-policy-attribute-redirect-on-load.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/enabled-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/enabled-on-self-origin-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-accuracyMode-cache.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-accuracyMode.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-success.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/heading-stationary.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "geolocation/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/non-fully-active.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/tojson.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/watchPosition-accuracyMode.https.html"
+        }
+      ]
+    },
+    {
+      "api": "GeolocationCoordinates.speed",
+      "bcd": {
+        "key": "api.GeolocationCoordinates.speed",
+        "support": {
+          "chrome": {
+            "versionAdded": "5"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "3.5"
+          },
+          "safari": {
+            "versionAdded": "5"
+          }
+        }
+      },
+      "definedOn": "GeolocationCoordinates",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "geolocation",
+      "hosts": [
+        "GeolocationCoordinates"
+      ],
+      "interface": "GeolocationCoordinates",
+      "kind": "idl-attribute",
+      "member": "speed",
+      "profileFields": [
+        "devices.geolocation",
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/geolocation/#dom-geolocationcoordinates-speed"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.GeolocationCoordinates.speed)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/geolocation/#dom-geolocationcoordinates-speed",
+        "anchorVerified": "verified",
+        "crawled": "18 November 2026",
+        "shortname": "geolocation",
+        "specRevision": "4576e8fc21a57a931b240e475e7c0ed4fd3c1a7a",
+        "status": "Candidate Recommendation Draft",
+        "title": "Geolocation",
+        "trUrl": "https://www.w3.org/TR/geolocation/",
+        "url": "https://w3c.github.io/geolocation/"
+      },
+      "type": "double?",
+      "valueRules": {
+        "finite": true,
+        "nullable": true,
+        "status": "idl-only",
+        "type": "number"
+      },
+      "via": "Geolocation.getCurrentPosition()",
+      "wpt": [
+        "geolocation/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/enabled-by-permission-policy-attribute-redirect-on-load.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-accuracyMode-cache.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-accuracyMode.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/heading-stationary.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "geolocation/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/watchPosition-accuracyMode.https.html"
+        }
+      ]
+    },
+    {
+      "api": "GeolocationCoordinates.toJSON()",
+      "bcd": {
+        "key": "api.GeolocationCoordinates.toJSON",
+        "support": {
+          "chrome": {
+            "versionAdded": "126"
+          },
+          "edge": {
+            "versionAdded": "126"
+          },
+          "firefox": {
+            "versionAdded": "129"
+          },
+          "safari": {
+            "versionAdded": "18"
+          }
+        }
+      },
+      "definedOn": "GeolocationCoordinates",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "Default"
+      ],
+      "group": "geolocation",
+      "hosts": [
+        "GeolocationCoordinates"
+      ],
+      "interface": "GeolocationCoordinates",
+      "kind": "idl-operation",
+      "member": "toJSON",
+      "profileFields": [
+        "devices.geolocation",
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "toJSON()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/geolocation/#dom-geolocationcoordinates-tojson"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.GeolocationCoordinates.toJSON)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/geolocation/#dom-geolocationcoordinates-tojson",
+        "anchorVerified": "verified",
+        "crawled": "18 November 2026",
+        "shortname": "geolocation",
+        "specRevision": "4576e8fc21a57a931b240e475e7c0ed4fd3c1a7a",
+        "status": "Candidate Recommendation Draft",
+        "title": "Geolocation",
+        "trUrl": "https://www.w3.org/TR/geolocation/",
+        "url": "https://w3c.github.io/geolocation/"
+      },
+      "type": "object",
+      "valueRules": {
+        "interface": "object",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "via": "Geolocation.getCurrentPosition()",
+      "wpt": [
+        "geolocation/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-accuracyMode.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-success.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "geolocation/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/tojson.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "navigator.geolocation",
+      "bcd": {
+        "key": "api.Navigator.geolocation",
+        "support": {
+          "chrome": {
+            "versionAdded": "5"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "3.5"
+          },
+          "safari": {
+            "versionAdded": "5"
+          }
+        }
+      },
+      "definedOn": "Navigator (partial)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "SameObject"
+      ],
+      "group": "geolocation",
+      "hosts": [
+        "Navigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "geolocation",
+      "profileFields": [
+        "devices.geolocation",
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": true,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/geolocation/#dom-navigator-geolocation"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.geolocation)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/geolocation/#dom-navigator-geolocation",
+        "anchorVerified": "verified",
+        "crawled": "18 November 2026",
+        "shortname": "geolocation",
+        "specRevision": "4576e8fc21a57a931b240e475e7c0ed4fd3c1a7a",
+        "status": "Candidate Recommendation Draft",
+        "title": "Geolocation",
+        "trUrl": "https://www.w3.org/TR/geolocation/",
+        "url": "https://w3c.github.io/geolocation/"
+      },
+      "type": "Geolocation",
+      "valueRules": {
+        "interface": "Geolocation",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "geolocation/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/clearWatch_TypeError.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/disabled-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/enabled-by-permission-policy-attribute-redirect-on-load.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/enabled-by-permission-policy-attribute.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/enabled-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/enabled-on-self-origin-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition_permission_deny.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition_TypeError.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-accuracyMode-cache.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-accuracyMode.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-error.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/getCurrentPosition-success.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/heading-stationary.https.html"
+        },
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "geolocation/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/non-fully-active.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/non-secure-context-https-iframe.http.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/non-secure-contexts.http.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/permission.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/PositionOptions.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/tojson.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/watchPosition_permission_deny.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/watchPosition_TypeError.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/watchPosition-accuracyMode.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "geolocation/watchposition-timeout.https.window.js"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "title": "Geolocation"
+}

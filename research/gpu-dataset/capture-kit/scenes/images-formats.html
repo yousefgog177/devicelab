@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devicelab scene: images-formats</title>
+<!-- devicelab capture kit DOM scene (kit 0.3.0): one 48x48 16-colour picture as PNG, BMP and GIF written byte-for-byte by
+     this page (identical bytes in every browser; the decoded pixels must also be identical), and as JPEG (baseline,
+     quality 0.92), WebP lossy (0.8) and WebP at quality 1.0 encoded by the browser's own canvas encoder (bytes depend on
+     the browser build; their SHA-256 is recorded). Each image is shown at 2x with default smoothing (top row) and
+     pixelated (bottom row). Not covered: progressive JPEG, AVIF and JPEG XL, which need fixture files (no in-browser
+     encoder; the kit downloads nothing); the browser's support for encoding them is recorded. -->
+<style>
+html, body { margin: 0; padding: 0; width: 800px; height: 600px; overflow: hidden; background: #fff; }
+img { position: absolute; width: 96px; height: 96px; }
+.px { image-rendering: pixelated; }
+.ref { position: absolute; left: 8px; top: 260px; width: 384px; height: 384px; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// ---- in-page image byte writers (devicelab capture kit 0.3.0 scenes) ----
+// Fixed bytes for every browser: PNG with stored (uncompressed) deflate blocks, 24-bit BMP, GIF with 9-bit LZW codes and
+// a clear code every 250 literals. No encoder of the browser is involved, so only the decoders differ between browsers.
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = (b) => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+const be32 = (v) => [(v >>> 24) & 255, (v >>> 16) & 255, (v >>> 8) & 255, v & 255];
+const be16 = (v) => [(v >>> 8) & 255, v & 255];
+const le32 = (v) => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+const le16 = (v) => [v & 255, (v >>> 8) & 255];
+const ascii = (s) => [...s].map((c) => c.charCodeAt(0));
+const append = (dst, src) => { for (let i = 0; i < src.length; i++) dst.push(src[i]); return dst; };
+function zlibStored(data) {
+  const out = [0x78, 0x01]; let i = 0;
+  do { const n = Math.min(65535, data.length - i); out.push(i + n >= data.length ? 1 : 0, n & 255, n >>> 8, ~n & 255, (~n >>> 8) & 255); for (let j = 0; j < n; j++) out.push(data[i + j]); i += n; } while (i < data.length);
+  let a = 1, b = 0; for (let k = 0; k < data.length; k++) { a = (a + data[k]) % 65521; b = (b + a) % 65521; }
+  return append(out, be32(((b << 16) | a) >>> 0));
+}
+function pngChunk(type, data) { const td = append(ascii(type), data); return append(append(be32(data.length), td), be32(crc32(td))); }
+function pngRows(w, h, rgba) { const raw = []; for (let y = 0; y < h; y++) { raw.push(0); for (let x = 0; x < w * 4; x++) raw.push(rgba[y * w * 4 + x]); } return raw; }
+// chunks: [[type, bytes]] inserted before IDAT (sRGB, gAMA, cHRM, iCCP)
+function encodePng(w, h, rgba, chunks = []) {
+  const out = [137, 80, 78, 71, 13, 10, 26, 10];
+  append(out, pngChunk('IHDR', [...be32(w), ...be32(h), 8, 6, 0, 0, 0]));
+  for (const [t, d] of chunks) append(out, pngChunk(t, d));
+  append(out, pngChunk('IDAT', zlibStored(pngRows(w, h, rgba))));
+  append(out, pngChunk('IEND', []));
+  return new Uint8Array(out);
+}
+// APNG: every frame is full size, delay delayNum/delayDen seconds, dispose none, blend source
+function encodeApng(w, h, frames, delayNum, delayDen) {
+  const out = [137, 80, 78, 71, 13, 10, 26, 10]; let seq = 0;
+  append(out, pngChunk('IHDR', [...be32(w), ...be32(h), 8, 6, 0, 0, 0]));
+  append(out, pngChunk('acTL', [...be32(frames.length), ...be32(0)]));
+  frames.forEach((rgba, i) => {
+    append(out, pngChunk('fcTL', [...be32(seq++), ...be32(w), ...be32(h), ...be32(0), ...be32(0), ...be16(delayNum), ...be16(delayDen), 0, 0]));
+    const z = zlibStored(pngRows(w, h, rgba));
+    append(out, i === 0 ? pngChunk('IDAT', z) : pngChunk('fdAT', append(be32(seq++), z)));
+  });
+  append(out, pngChunk('IEND', []));
+  return new Uint8Array(out);
+}
+function encodeBmp24(w, h, rgba) {
+  const rowBytes = (w * 3 + 3) & ~3; const size = 54 + rowBytes * h;
+  const out = [...ascii('BM'), ...le32(size), 0, 0, 0, 0, ...le32(54), ...le32(40), ...le32(w), ...le32(h), ...le16(1), ...le16(24), ...le32(0), ...le32(rowBytes * h), ...le32(2835), ...le32(2835), ...le32(0), ...le32(0)];
+  for (let y = h - 1; y >= 0; y--) { for (let x = 0; x < w; x++) { const p = (y * w + x) * 4; out.push(rgba[p + 2], rgba[p + 1], rgba[p]); } for (let k = w * 3; k < rowBytes; k++) out.push(0); }
+  return new Uint8Array(out);
+}
+function gifLzw(indices) {
+  const codes = [256]; let lit = 0;
+  for (const v of indices) { if (lit === 250) { codes.push(256); lit = 0; } codes.push(v); lit++; }
+  codes.push(257);
+  const bytes = []; let acc = 0, bits = 0;
+  for (const c of codes) { acc |= c << bits; bits += 9; while (bits >= 8) { bytes.push(acc & 255); acc >>>= 8; bits -= 8; } }
+  if (bits) bytes.push(acc & 255);
+  const out = [8]; for (let i = 0; i < bytes.length; i += 255) { const n = Math.min(255, bytes.length - i); out.push(n); for (let j = 0; j < n; j++) out.push(bytes[i + j]); }
+  out.push(0); return out;
+}
+// palette: up to 256 [r,g,b]; frames: arrays of palette indices; delayCs per frame (GIF centiseconds); loop forever when animated
+function encodeGif(w, h, palette, frames, delayCs = 0) {
+  const out = [...ascii('GIF89a'), ...le16(w), ...le16(h), 0xf7, 0, 0];
+  for (let i = 0; i < 256; i++) { const c = palette[i] ?? [0, 0, 0]; out.push(c[0], c[1], c[2]); }
+  if (frames.length > 1) append(out, [0x21, 0xff, 0x0b, ...ascii('NETSCAPE2.0'), 0x03, 0x01, 0, 0, 0]);
+  for (const f of frames) {
+    if (frames.length > 1) append(out, [0x21, 0xf9, 0x04, 0x04, ...le16(delayCs), 0, 0]);
+    append(out, [0x2c, 0, 0, 0, 0, ...le16(w), ...le16(h), 0]);
+    append(out, gifLzw(f));
+  }
+  out.push(0x3b); return new Uint8Array(out);
+}
+// blob: URLs, not data: URLs: a data: URL of a few hundred KB in an img src attribute stalls DevTools DOM.querySelectorAll
+// (every attribute is pushed to the client), which the runner uses to collect platform fonts
+const blobUrl = (mime, bytes) => URL.createObjectURL(new Blob([bytes], { type: mime }));
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+const sha256Hex = async (bytes) => (crypto.subtle ? hex(await crypto.subtle.digest('SHA-256', bytes)) : null);
+const indexedToRgba = (idx, palette) => { const o = new Uint8Array(idx.length * 4); idx.forEach((v, i) => { const c = palette[v]; o[i * 4] = c[0]; o[i * 4 + 1] = c[1]; o[i * 4 + 2] = c[2]; o[i * 4 + 3] = 255; }); return o; };
+const loaded = (img) => (img.decode ? img.decode().catch(() => null) : new Promise((r) => { img.onload = img.onerror = r; }));
+// ---- end of image byte writers ----
+const PAL = [[0, 0, 0], [255, 255, 255], [255, 0, 0], [0, 255, 0], [0, 0, 255], [255, 255, 0], [0, 255, 255], [255, 0, 255], [128, 128, 128], [192, 192, 192], [128, 0, 0], [0, 128, 0], [0, 0, 128], [255, 128, 0], [64, 32, 16], [240, 200, 160]];
+const W = 48, H = 48; const idx = new Uint8Array(W * H);
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+  let v;
+  if (x < 24 && y < 24) v = ((x >> 2) + (y >> 2)) % 16;                 // 4px blocks cycling the palette
+  else if (x >= 24 && y < 24) v = (x + y) & 1 ? 0 : 1;                  // one-pixel checkerboard
+  else if (x < 24) v = Math.abs(x - (y - 24)) <= 1 ? 2 : (x % 6 < 3 ? 15 : 14); // diagonal over stripes
+  else v = 8 + (((x - 24) >> 3) % 8);                                    // grey/colour columns
+  idx[y * W + x] = v;
+}
+const rgba = indexedToRgba(idx, PAL);
+const root = document.getElementById('root');
+const files = [];
+const add = (name, mime, bytes, encodedBy) => files.push({ name, mime, bytes, encodedBy });
+add('png', 'image/png', encodePng(W, H, rgba), 'page (stored deflate)');
+add('bmp', 'image/bmp', encodeBmp24(W, H, rgba), 'page (24-bit BI_RGB)');
+add('gif', 'image/gif', encodeGif(W, H, PAL, [idx]), 'page (9-bit LZW)');
+window.__devicelabScene = { scene: 'images-formats', version: 1, ready: (async () => {
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d');
+  ctx.putImageData(new ImageData(new Uint8ClampedArray(rgba), W, H), 0, 0);
+  const blob = (type, q) => new Promise((r) => c.toBlob(r, type, q));
+  const encoderSupport = {};
+  for (const [name, type, q] of [['jpeg', 'image/jpeg', 0.92], ['webp-lossy', 'image/webp', 0.8], ['webp-q1', 'image/webp', 1.0], ['avif', 'image/avif', 0.8], ['jxl', 'image/jxl', 0.8]]) {
+    const b = await blob(type, q); encoderSupport[name] = b ? b.type : null;
+    if (b && b.type === type) add(name, type, new Uint8Array(await b.arrayBuffer()), `browser canvas toBlob(${type}, ${q})`);
+  }
+  const shown = [];
+  files.forEach((f, i) => {
+    for (const row of [0, 1]) { const im = new Image(); im.src = blobUrl(f.mime, f.bytes); im.style.left = `${8 + i * 108}px`; im.style.top = `${8 + row * 116}px`; if (row) im.className = 'px'; root.append(im); shown.push(im); }
+  });
+  const ref = new Image(); ref.className = 'ref'; ref.src = files[0] && blobUrl('image/png', files[0].bytes); root.append(ref); shown.push(ref);
+  await Promise.all(shown.map(loaded));
+  return { picture: '48x48, 16-colour palette', files: await Promise.all(files.map(async (f) => ({ name: f.name, mime: f.mime, bytes: f.bytes.length, sha256: await sha256Hex(f.bytes), encodedBy: f.encodedBy }))), canvasEncoderResultType: encoderSupport, decoded: shown.slice(0, files.length * 2).filter((_, i) => i % 2 === 0).map((im, i) => [files[i].name, im.naturalWidth, im.naturalHeight]), notCovered: ['jpeg-progressive', 'avif', 'jxl'] };
+})() };
+</script>
+</body>
+</html>

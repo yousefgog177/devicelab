@@ -1,0 +1,129 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "WebHID",
+        "basis": "hid_service_win.cc enumerates GUID_DEVINTERFACE_HID interfaces, which Hidclass creates for VHF collections; FIDO usage page always blocked (hid_blocklist.cc)",
+        "expected": true,
+        "value": "needs-probe"
+      },
+      {
+        "api": "Gamepad",
+        "basis": "Chromium on Windows reads gamepads through XInput, Windows.Gaming.Input, GameInput and Raw Input fetchers (device/gamepad); which one claims a VHF device depends on its VID/PID and usages",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "WebHID",
+        "basis": "@mdn/browser-compat-data 8.1.14 api.HID: firefox version_added false",
+        "value": false
+      },
+      {
+        "api": "Gamepad",
+        "basis": "Firefox Windows gamepad backend not source-read in this pass",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "virtual-device",
+  "doctor": "check the devicelab VHF source driver package is installed (pnputil /enum-drivers), and that test-signing is on when the package is test-signed",
+  "id": "vhf-windows",
+  "limitations": [
+    {
+      "note": "XInput-class controllers (Xbox) are normally served by xusb22.sys, not HID; a VHF device with Xbox VID/PID will appear through Raw Input/HID only, which can change the Gamepad API mapping relative to a real Xbox pad.",
+      "status": "needs-probe"
+    },
+    {
+      "note": "Test-signing mode shows a desktop watermark and is visible to native code; production hosts need attestation-signed drivers.",
+      "status": "unverified"
+    }
+  ],
+  "mechanism": "vhf",
+  "needs": [
+    {
+      "kind": "os-version",
+      "status": "documented",
+      "value": "Windows 10 or later (VHF introduced in Windows 10)"
+    },
+    {
+      "kind": "driver",
+      "status": "documented",
+      "value": "devicelab HID source driver (KMDF) with Vhf.sys declared as lower filter in its INF"
+    },
+    {
+      "kind": "signing",
+      "status": "documented",
+      "value": "kernel-mode code signing on 64-bit Windows: test-signing (bcdedit /set testsigning on, reboot, admin) for grid hosts, or attestation/WHQL signing for production"
+    },
+    {
+      "kind": "privilege",
+      "status": "unverified",
+      "value": "Administrator to install the driver package (pnputil/devcon)"
+    }
+  ],
+  "os": "windows",
+  "poc": {
+    "plan": "Build the devicelab VHF source driver from the Windows-driver-samples VHF pattern, test-sign it on a Windows 11 26100 grid host, create an Xbox-compatible and a vendor-defined device, and check navigator.hid and navigator.getGamepads() in Chrome 159, Edge 159 and Firefox 162.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "devices.hid",
+    "devices.gamepads"
+  ],
+  "review": "draft",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/hid/virtual-hid-framework--vhf-"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/the-testsigning-boot-configuration-option"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "139-141",
+      "path": "services/device/hid/hid_service_win.cc",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "39-41",
+      "path": "services/device/public/cpp/hid/hid_blocklist.cc",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "directory listing: xinput_data_fetcher_win.cc, wgi_data_fetcher_win.cc, gameinput_data_fetcher.cc, raw_input_data_fetcher_win.cc",
+      "path": "device/gamepad",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "kind": "dataset",
+      "name": "@mdn/browser-compat-data api.HID",
+      "retrieved": "2026-12-20",
+      "url": "https://github.com/mdn/browser-compat-data/blob/v8.1.14/api/HID.json",
+      "version": "8.1.14"
+    }
+  ],
+  "summary": "Virtual HID Framework: a KMDF or WDM HID source driver links Vhfkm.lib, calls VhfCreate with a VHF_CONFIG holding the report descriptor and vendor/product IDs, and submits input reports; Vhf.sys (lower filter declared in the INF) plus the Hidclass/Mshidkmdf pair enumerate top-level collections like a real HID device.",
+  "test": "infra-tests/webhid-vhf.spec.ts"
+}

@@ -1,0 +1,84 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "Web Serial",
+        "basis": "serial_device_enumerator_win.cc enumerates GUID_DEVINTERFACE_COMPORT and the serenum bus enumerator; Usbser.sys registers COM port interfaces",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "Web Serial",
+        "basis": "@mdn/browser-compat-data 8.1.14 api.Serial lists firefox version_added 151; Windows enumeration not source-read",
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "virtual-device",
+  "doctor": "as usbip-win2-windows",
+  "id": "cdc-acm-usbip-windows",
+  "limitations": [],
+  "mechanism": "cdc-acm-usbip",
+  "needs": [
+    {
+      "kind": "driver",
+      "status": "documented",
+      "value": "usbip-win2 (see usbip-win2-windows); in-box Usbser.sys via Usbser.inf"
+    },
+    {
+      "kind": "privilege",
+      "status": "documented",
+      "value": "Administrator for usbip-win2 installation only"
+    }
+  ],
+  "os": "windows",
+  "poc": {
+    "plan": "As the Linux test, on a Windows 11 grid host with Chrome, Edge 159 and Firefox 162.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "devices.serial"
+  ],
+  "review": "cross-checked",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-driver-installation-based-on-compatible-ids"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "8-22,107-140",
+      "path": "README.md",
+      "repo": "vadimgrn/usbip-win2",
+      "revision": "77a781eaedc7f6b6cb171a92d378dee408ad7408"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "454-459,570",
+      "path": "services/device/serial/serial_device_enumerator_win.cc",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "kind": "dataset",
+      "name": "@mdn/browser-compat-data api.Serial",
+      "retrieved": "2026-12-20",
+      "url": "https://github.com/mdn/browser-compat-data/blob/v8.1.14/api/Serial.json",
+      "version": "8.1.14"
+    }
+  ],
+  "summary": "CDC-ACM devices attached through usbip-win2 bind the in-box Usbser.sys (loaded automatically for USB\\Class_02 communications devices) and appear as COM ports.",
+  "test": "infra-tests/webserial-usbip-win.spec.ts"
+}

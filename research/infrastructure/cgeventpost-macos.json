@@ -1,0 +1,74 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "KeyboardEvent / MouseEvent (isTrusted true)",
+        "basis": "OS-level input",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "same",
+        "basis": "OS-level input",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "same",
+        "basis": "OS-level input",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ]
+  },
+  "category": "input-injection",
+  "doctor": "CGPreflightPostEventAccess() returns true for the agent",
+  "id": "cgeventpost-macos",
+  "limitations": [
+    {
+      "note": "macOS is outside the M1 profile set; touch/pen are not available through CGEvent.",
+      "status": "unverified"
+    }
+  ],
+  "mechanism": "cgeventpost",
+  "needs": [
+    {
+      "kind": "user-approval",
+      "status": "documented",
+      "value": "the posting process must be granted access in Privacy & Security (Accessibility); CGPreflightPostEventAccess/CGRequestPostEventAccess check and request it; MDM PPPC profile on managed grid Macs"
+    }
+  ],
+  "os": "macos",
+  "poc": {
+    "plan": "macOS 14 host; post key and mouse events into Safari, Chrome, Firefox; no touch path exists on macOS (trackpad gestures need separate study).",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "input.pointer",
+    "input.keyboardLayout"
+  ],
+  "review": "draft",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://developer.apple.com/documentation/coregraphics/cgevent/post(tap:)"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpreflightposteventaccess()"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://support.apple.com/guide/mac-help/allow-accessibility-apps-to-access-your-mac-mh43185/mac"
+    }
+  ],
+  "summary": "CGEvent post(tap:) / CGEventPost posts Quartz keyboard and mouse events at an event-tap location, passing through any taps there.",
+  "test": "infra-tests/input-cgevent.spec.ts"
+}

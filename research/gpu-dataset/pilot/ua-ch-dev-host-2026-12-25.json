@@ -1,0 +1,125 @@
+{
+  "description": "UA Client Hints as reported by stock browsers on the development host. Headless (the HeadlessChrome token in the UA string is the headless marker; headed browsers omit it). Measured, NON-REFERENCE.",
+  "kind": "ua-ch-observation",
+  "host": {
+    "label": "dev-win11-local",
+    "isReference": false,
+    "os": {
+      "name": "windows",
+      "version": "10.0.26300",
+      "build": "26300.10251",
+      "displayVersion": "26H2"
+    }
+  },
+  "date": "2026-12-25",
+  "method": "navigator.userAgentData.getHighEntropyValues([platformVersion, architecture, bitness, model, uaFullVersion, fullVersionList, wow64, formFactors]) on a file:// page in a fresh profile, via CDP Runtime.evaluate",
+  "observations": [
+    {
+      "browser": "edge",
+      "product": "Edg/159.0.4402.78",
+      "headless": true,
+      "values": {
+        "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "brands": [
+          {
+            "brand": "Microsoft Edge",
+            "version": "159"
+          },
+          {
+            "brand": "Not/A)Brand",
+            "version": "8"
+          },
+          {
+            "brand": "Chromium",
+            "version": "159"
+          }
+        ],
+        "mobile": false,
+        "platform": "Windows",
+        "architecture": "x86",
+        "bitness": "64",
+        "formFactors": [
+          "Desktop"
+        ],
+        "fullVersionList": [
+          {
+            "brand": "Microsoft Edge",
+            "version": "159.0.4402.78"
+          },
+          {
+            "brand": "Not/A)Brand",
+            "version": "8.0.0.0"
+          },
+          {
+            "brand": "Chromium",
+            "version": "159.0.8154.113"
+          }
+        ],
+        "model": "",
+        "platformVersion": "19.0.0",
+        "uaFullVersion": "159.0.4402.78",
+        "wow64": false
+      }
+    },
+    {
+      "browser": "chrome",
+      "product": "Chrome/158.0.8127.110",
+      "headless": true,
+      "values": {
+        "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "brands": [
+          {
+            "brand": "Chromium",
+            "version": "158"
+          },
+          {
+            "brand": "Not.A/Brand",
+            "version": "24"
+          },
+          {
+            "brand": "Google Chrome",
+            "version": "158"
+          }
+        ],
+        "mobile": false,
+        "platform": "Windows",
+        "architecture": "x86",
+        "bitness": "64",
+        "formFactors": [
+          "Desktop"
+        ],
+        "fullVersionList": [
+          {
+            "brand": "Chromium",
+            "version": "158.0.8127.110"
+          },
+          {
+            "brand": "Not.A/Brand",
+            "version": "24.0.0.0"
+          },
+          {
+            "brand": "Google Chrome",
+            "version": "158.0.8127.110"
+          }
+        ],
+        "model": "",
+        "platformVersion": "19.0.0",
+        "uaFullVersion": "158.0.8127.110",
+        "wow64": false
+      }
+    },
+    {
+      "browser": "brave",
+      "product": "Chrome/159.0.8154.113",
+      "headless": true
+    }
+  ],
+  "sources": [
+    {
+      "kind": "probe",
+      "run": "research/gpu-dataset/pilot/ua-ch-dev-host-2026-12-25.json",
+      "host": "dev-win11-local"
+    }
+  ],
+  "review": "draft"
+}

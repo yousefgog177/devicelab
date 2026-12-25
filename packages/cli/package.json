@@ -1,0 +1,38 @@
+{
+  "name": "@devicelab/cli",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "The devicelab command-line tool (plans/09)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "devicelab": "./dist/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit"
+  },
+  "dependencies": {
+    "devicelab": "workspace:*",
+    "@devicelab/schema": "workspace:*",
+    "@devicelab/profiles": "workspace:*",
+    "@devicelab/rules": "workspace:*",
+    "@devicelab/graphics": "workspace:*",
+    "@devicelab/full": "workspace:*",
+    "@devicelab/validate": "workspace:*",
+    "@devicelab/perf": "workspace:*",
+    "@devicelab/netlab": "workspace:*"
+  }
+}

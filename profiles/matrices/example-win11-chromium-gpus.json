@@ -1,0 +1,37 @@
+{
+  "$schema": "../../packages/schema/json-schema/matrix.schema.json",
+  "matrix": "example-win11-chromium-gpus",
+  "description": "EXAMPLE matrix: Chrome and Edge on the four dataset GPU parts at two display sizes. For tests and documentation only.",
+  "base": "example-win11-chromium-base",
+  "axes": {
+    "browser.ref": [
+      "browser/chrome",
+      "browser/edge"
+    ],
+    "gpu.ref": [
+      "gpu/nvidia-rtx-5060-ti",
+      "gpu/nvidia-rtx-5070",
+      "gpu/nvidia-rtx-5070-ti",
+      "gpu/nvidia-rtx-5080"
+    ],
+    "display.ref": [
+      "display/1080p-100pct",
+      "display/1440p-125pct"
+    ]
+  },
+  "exclude": [
+    {
+      "browser.ref": "browser/edge",
+      "display.ref": "display/1080p-100pct"
+    }
+  ],
+  "include": [
+    {
+      "browser.ref": "browser/chrome",
+      "gpu.ref": "gpu/nvidia-rtx-5080",
+      "display.ref": "display/1440p-125pct",
+      "network.shaping.preset": "4g"
+    }
+  ],
+  "idTemplate": "example-win11-{browser.ref|basename}-{gpu.ref|basename}-{display.ref|basename}-{network.shaping.preset}"
+}

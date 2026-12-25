@@ -1,0 +1,8 @@
+[
+  {
+    "id": "R13.1",
+    "status": "partial",
+    "evidence": "research/infrastructure/*.json (36 records, schema research/schemas/infrastructure-mechanism.schema.json, ajv-valid), research/infrastructure.md, research/briefs/R13.md, research/notes/R13-notes.md",
+    "reason": "Privilege and dependency records exist for every listed mechanism (virtual HID/USB/serial/camera/audio/display on Linux, Windows and macOS; input injection and IMEs; cpufreq, Windows power settings, job objects, cgroup v2, nvidia-smi, rocm-smi/amd-smi, resctrl MBA; netem, WinDivert, dnctl/pf; host grid; device farm), each citing vendor or kernel docs and, for browser visibility, browser source at the pinned tags or BCD 8.1.14. No proof of concept has run: every poc is needs-probe (device-farm needs-device), because they need prepared Ubuntu 24.04, Windows 11 and macOS hosts with root/admin, driver signing, specific GPUs and an MBA-capable CPU. The planned run per mechanism is in each record's poc.plan."
+  }
+]

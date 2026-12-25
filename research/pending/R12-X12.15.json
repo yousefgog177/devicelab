@@ -1,0 +1,78 @@
+{
+  "id": "R12-X12.15",
+  "track": "R12",
+  "created": "2026-12-20",
+  "recordRef": "research/accessibility/automation-input-surface.json#cdp:Page.setInterceptFileChooserDialog",
+  "fileRevision": "devtools-protocol 0.0.1778351; webdriver-bidi and webdriver EDs 2026-12-20; playwright v1.66.1",
+  "record": {
+    "deprecated": false,
+    "description": "Intercept file chooser requests and transfer control to protocol clients. When file chooser interception is enabled, native file chooser dialog is not shown. Instead, a protocol event `Page.fileChooserOpened` is emitted.",
+    "domain": "Page",
+    "experimental": false,
+    "id": "cdp:Page.setInterceptFileChooserDialog",
+    "kind": "command",
+    "name": "setInterceptFileChooserDialog",
+    "parameters": [
+      "enabled",
+      "cancel",
+      "mode"
+    ],
+    "protocol": "cdp",
+    "review": "draft",
+    "sources": [
+      {
+        "kind": "dataset",
+        "name": "devtools-protocol",
+        "retrieved": "2026-12-20",
+        "url": "https://www.npmjs.com/package/devtools-protocol",
+        "version": "0.0.1778351"
+      }
+    ]
+  },
+  "firstPass": {
+    "value": {
+      "parameters": [
+        "enabled",
+        "cancel",
+        "mode"
+      ]
+    },
+    "sources": [
+      {
+        "kind": "dataset",
+        "name": "devtools-protocol",
+        "retrieved": "2026-12-20",
+        "url": "https://www.npmjs.com/package/devtools-protocol",
+        "version": "0.0.1778351"
+      }
+    ]
+  },
+  "crossCheck": {
+    "value": {
+      "parameters": [
+        "enabled",
+        "cancel (experimental, optional)"
+      ],
+      "mode": "absent at Chromium 159.0.8154.112"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+        "revision": "159.0.8154.112",
+        "lines": "1324-1331",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "dataset",
+        "name": "devtools-protocol",
+        "url": "https://unpkg.com/devtools-protocol@0.0.1778351/json/browser_protocol.json",
+        "version": "0.0.1778351",
+        "retrieved": "2026-12-20"
+      }
+    ]
+  },
+  "resolutionHint": "Record the protocol revision each surface record describes; for Chrome 159 behaviour extract from the pdl at the pinned tag (the package is newer). Check whether Playwright 1.66.1 / Puppeteer 26.3.0 send mode to Chrome 159.",
+  "note": "Collector-generated file; review field not edited."
+}

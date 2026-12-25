@@ -1,0 +1,441 @@
+{
+  "collector": "os-controls",
+  "generated": "2026-12-20",
+  "note": "live: the limit can be changed while the session runs. Effects on page-visible behaviour (navigator.hardwareConcurrency is unaffected by quotas; affinity can change it on some OSes) need probes, see research/notes/R5-notes.md.",
+  "records": [
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "cpu.max",
+          "line": 1143,
+          "pattern": "/<dt>cpu\\.max<\\/dt>/",
+          "text": "<dt>cpu.max</dt><dd><p>A read-write two value file which exists on non-root cgroups."
+        },
+        {
+          "found": true,
+          "label": "$MAX $PERIOD",
+          "line": 1146,
+          "pattern": "/\\$MAX \\$PERIOD/",
+          "text": "<div class=\"highlight-none notranslate\"><div class=\"highlight\"><pre><span></span>$MAX $PERIOD"
+        }
+      ],
+      "control": "cgroup v2 cpu.max",
+      "id": "linux.cgroup2.cpu.max",
+      "knob": "cpu.max = \"$MAX $PERIOD\" (microseconds; \"max\" = no limit)",
+      "live": true,
+      "os": "linux",
+      "profileFields": [
+        "performance.cpuThrottle"
+      ],
+      "review": "draft",
+      "scope": "cgroup (one per session)",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+        }
+      ],
+      "verification": "anchors-found"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "cpuset.cpus",
+          "line": 2323,
+          "pattern": "/<dt>cpuset\\.cpus<\\/dt>/",
+          "text": "<dt>cpuset.cpus</dt><dd><p>A read-write multiple values file which exists on non-root"
+        }
+      ],
+      "control": "cgroup v2 cpuset.cpus",
+      "id": "linux.cgroup2.cpuset.cpus",
+      "knob": "cpuset.cpus = CPU list (e.g. \"0-3,8\")",
+      "live": true,
+      "os": "linux",
+      "profileFields": [
+        "cpu.enforceCores",
+        "cpu.hybrid"
+      ],
+      "review": "draft",
+      "scope": "cgroup (one per session)",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+        }
+      ],
+      "verification": "anchors-found"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "io.max",
+          "line": 1977,
+          "pattern": "/<dt>io\\.max<\\/dt>/",
+          "text": "<dt>io.max</dt><dd><p>A read-write nested-keyed file which exists on non-root"
+        },
+        {
+          "found": true,
+          "label": "example",
+          "line": 2007,
+          "pattern": "/rbps=2097152 wiops=120/",
+          "text": "<div class=\"highlight-none notranslate\"><div class=\"highlight\"><pre><span></span>echo &quot;8:16 rbps=2097152 wiops=120&quot; &gt; io.max"
+        }
+      ],
+      "control": "cgroup v2 io.max",
+      "id": "linux.cgroup2.io.max",
+      "knob": "io.max = \"MAJ:MIN rbps= wbps= riops= wiops=\"",
+      "live": true,
+      "os": "linux",
+      "profileFields": [
+        "memory.diskGB"
+      ],
+      "review": "draft",
+      "scope": "cgroup (one per session)",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+        }
+      ],
+      "verification": "anchors-found"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "memory.max",
+          "line": 1297,
+          "pattern": "/<dt>memory\\.max<\\/dt>/",
+          "text": "<dt>memory.max</dt><dd><p>A read-write single value file which exists on non-root"
+        },
+        {
+          "found": true,
+          "label": "memory.high",
+          "line": 1276,
+          "pattern": "/<dt>memory\\.high<\\/dt>/",
+          "text": "<dt>memory.high</dt><dd><p>A read-write single value file which exists on non-root"
+        }
+      ],
+      "control": "cgroup v2 memory.max",
+      "id": "linux.cgroup2.memory.max",
+      "knob": "memory.max = bytes or \"max\"; OOM killer runs in the cgroup when exceeded",
+      "live": true,
+      "os": "linux",
+      "profileFields": [
+        "memory.enforceGB"
+      ],
+      "review": "draft",
+      "scope": "cgroup (one per session)",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+        }
+      ],
+      "verification": "anchors-found"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "CPUQuota=",
+          "line": 133,
+          "pattern": "/CPUQuota=/",
+          "text": "configuration, so users should be careful to not mistake one for the other.</p><p><a name=\"v232\"></a>Added in version 232.</p></dd><dt id=\"CPUQuota=\"><span class=\"term\"><code class"
+        },
+        {
+          "found": true,
+          "label": "AllowedCPUs=",
+          "line": 146,
+          "pattern": "/AllowedCPUs=/",
+          "text": "<a class=\"ulink\" href=\"https://docs.kernel.org/scheduler/sched-design-CFS.html\" target=\"_top\">CFS Scheduler</a>.</p><p>Example: <code class=\"varname\">CPUQuotaPeriodSec=10ms</code> "
+        },
+        {
+          "found": true,
+          "label": "MemoryMax=",
+          "line": 196,
+          "pattern": "/MemoryMax=/",
+          "text": "(see also <code class=\"varname\">EffectiveMemoryMax=</code>).</p><p>While <code class=\"varname\">StartupMemoryHigh=</code> applies to the startup and shutdown phases of the system,"
+        },
+        {
+          "found": true,
+          "label": "IOReadBandwidthMax=",
+          "line": 288,
+          "pattern": "/IOReadBandwidthMax=/",
+          "text": "does not cover complex storage and in particular RAID and volume management storage devices.</p><p><a name=\"v230\"></a>Added in version 230.</p></dd><dt id=\"IOReadBandwidthMax=devic"
+        }
+      ],
+      "control": "systemd transient scope properties",
+      "id": "linux.systemd.scope",
+      "knob": "CPUQuota=, AllowedCPUs=, MemoryMax=, IOReadBandwidthMax= (systemd-run --scope / --user) map onto the cgroup v2 files above",
+      "live": true,
+      "os": "linux",
+      "profileFields": [
+        "performance.cpuThrottle",
+        "cpu.enforceCores",
+        "memory.enforceGB"
+      ],
+      "review": "draft",
+      "scope": "systemd unit / scope",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html"
+        }
+      ],
+      "verification": "anchors-found"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "-c clamp",
+          "line": 55,
+          "pattern": "/clamp/",
+          "text": "[<code class=\"Fl\">-c</code> <var class=\"Ar\">clamp</var>]"
+        },
+        {
+          "found": true,
+          "label": "memory limit",
+          "line": 111,
+          "pattern": "/memory limit/",
+          "text": "<dd>Run the program with specified memory limit (in MiB).</dd>"
+        },
+        {
+          "found": true,
+          "label": "throttle",
+          "line": 92,
+          "pattern": "/throttle/",
+          "text": "string like &quot;default&quot; or &quot;throttle&quot;, which is"
+        }
+      ],
+      "control": "taskpolicy(8): QoS clamp, I/O policy, memory limit",
+      "id": "macos.taskpolicy",
+      "knob": "taskpolicy -c utility|background|maintenance (QoS clamp), -d/-g I/O policy (throttle), -m <MiB> memory limit; there is no CPU-quota or CPU-affinity flag, so cpu.enforceCores on macOS is satisfied by host selection",
+      "live": false,
+      "os": "macos",
+      "profileFields": [
+        "performance.cpuThrottle",
+        "memory.enforceGB"
+      ],
+      "review": "draft",
+      "scope": "process tree (children inherit)",
+      "sources": [
+        {
+          "kind": "article",
+          "retrieved": "2026-12-20",
+          "url": "https://keith.github.io/xcode-man-pages/taskpolicy.8.html"
+        }
+      ],
+      "verification": "anchors-found"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "JOB_OBJECT_LIMIT_AFFINITY",
+          "line": 75,
+          "pattern": "/JOB_OBJECT_LIMIT_AFFINITY/",
+          "text": "<meta name=\"ms.keywords\" content=\"*PJOBOBJECT_BASIC_LIMIT_INFORMATION, JOBOBJECT_BASIC_LIMIT_INFORMATION, JOBOBJECT_BASIC_LIMIT_INFORMATION structure, JOB_OBJECT_LIMIT_ACTIVE_PROCE"
+        },
+        {
+          "found": true,
+          "label": "Affinity member",
+          "line": 815,
+          "pattern": "/Affinity/",
+          "text": "ULONG_PTR     Affinity;"
+        },
+        {
+          "found": true,
+          "label": "JobObjectGroupInformationEx",
+          "line": 75,
+          "pattern": "/JobObjectGroupInformationEx/",
+          "text": "<meta name=\"ms.keywords\" content=\"JobObjectAssociateCompletionPortInformation, JobObjectBasicLimitInformation, JobObjectBasicUIRestrictions, JobObjectCpuRateControlInformation, Job"
+        }
+      ],
+      "control": "Job object affinity",
+      "id": "windows.job.affinity",
+      "knob": "JOBOBJECT_BASIC_LIMIT_INFORMATION.Affinity with JOB_OBJECT_LIMIT_AFFINITY (JobObjectGroupInformationEx for >64 logical processors)",
+      "live": true,
+      "os": "windows",
+      "profileFields": [
+        "cpu.enforceCores",
+        "cpu.hybrid"
+      ],
+      "review": "draft",
+      "scope": "job",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_limit_information"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/windows/win32/api/jobapi2/nf-jobapi2-setinformationjobobject"
+        }
+      ],
+      "verification": "anchors-found"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "JOB_OBJECT_CPU_RATE_CONTROL_HARD_CAP",
+          "line": 75,
+          "pattern": "/JOB_OBJECT_CPU_RATE_CONTROL_HARD_CAP/",
+          "text": "<meta name=\"ms.keywords\" content=\"*PJOBOBJECT_CPU_RATE_CONTROL_INFORMATION, JOBOBJECT_CPU_RATE_CONTROL_INFORMATION, JOBOBJECT_CPU_RATE_CONTROL_INFORMATION structure, JOB_OBJECT_ CP"
+        },
+        {
+          "found": true,
+          "label": "CpuRate",
+          "line": 18,
+          "pattern": "/CpuRate/",
+          "text": "<meta name=\"description\" content=\"Contains CPU rate control information for a job object. This structure is used by the SetInformationJobObject and QueryInformationJobObject functi"
+        },
+        {
+          "found": true,
+          "label": "JobObjectCpuRateControlInformation",
+          "line": 75,
+          "pattern": "/JobObjectCpuRateControlInformation/",
+          "text": "<meta name=\"ms.keywords\" content=\"JobObjectAssociateCompletionPortInformation, JobObjectBasicLimitInformation, JobObjectBasicUIRestrictions, JobObjectCpuRateControlInformation, Job"
+        }
+      ],
+      "control": "Job object CPU rate control",
+      "id": "windows.job.cpu-rate",
+      "knob": "SetInformationJobObject(JobObjectCpuRateControlInformation) with JOB_OBJECT_CPU_RATE_CONTROL_ENABLE | JOB_OBJECT_CPU_RATE_CONTROL_HARD_CAP and CpuRate (cycles per 10,000)",
+      "live": true,
+      "os": "windows",
+      "profileFields": [
+        "performance.cpuThrottle"
+      ],
+      "review": "draft",
+      "scope": "job (one per session; child processes inherit)",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_cpu_rate_control_information"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/windows/win32/api/jobapi2/nf-jobapi2-setinformationjobobject"
+        }
+      ],
+      "verification": "anchors-found"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "MaxIops",
+          "line": 810,
+          "pattern": "/MaxIops/",
+          "text": "LONG64 MaxIops;"
+        },
+        {
+          "found": true,
+          "label": "MaxBandwidth",
+          "line": 811,
+          "pattern": "/MaxBandwidth/",
+          "text": "LONG64 MaxBandwidth;"
+        }
+      ],
+      "control": "Job object I/O rate control",
+      "id": "windows.job.io-rate",
+      "knob": "JOBOBJECT_IO_RATE_CONTROL_INFORMATION (MaxIops, MaxBandwidth) via SetIoRateControlInformationJobObject",
+      "live": true,
+      "os": "windows",
+      "profileFields": [
+        "memory.diskGB"
+      ],
+      "review": "draft",
+      "scope": "job",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/windows/win32/api/jobapi2/ns-jobapi2-jobobject_io_rate_control_information"
+        }
+      ],
+      "verification": "anchors-found"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "JobMemoryLimit",
+          "line": 808,
+          "pattern": "/JobMemoryLimit/",
+          "text": "SIZE_T                            JobMemoryLimit;"
+        },
+        {
+          "found": true,
+          "label": "JOB_OBJECT_LIMIT_JOB_MEMORY",
+          "line": 824,
+          "pattern": "/JOB_OBJECT_LIMIT_JOB_MEMORY/",
+          "text": "<a href=\"/en-us/windows/desktop/api/winnt/ns-winnt-jobobject_basic_limit_information\" data-linktype=\"absolute-path\">JOBOBJECT_BASIC_LIMIT_INFORMATION</a> structure specifies the <b"
+        }
+      ],
+      "control": "Job object memory limit",
+      "id": "windows.job.memory",
+      "knob": "JOBOBJECT_EXTENDED_LIMIT_INFORMATION.JobMemoryLimit with JOB_OBJECT_LIMIT_JOB_MEMORY",
+      "live": true,
+      "os": "windows",
+      "profileFields": [
+        "memory.enforceGB"
+      ],
+      "review": "draft",
+      "scope": "job",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_extended_limit_information"
+        }
+      ],
+      "verification": "anchors-found"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "nested jobs",
+          "line": 757,
+          "pattern": "/nested jobs/i",
+          "text": "<p>To associate a process with a job, use the <a href=\"/en-us/windows/win32/api/jobapi2/nf-jobapi2-assignprocesstojobobject\" data-linktype=\"absolute-path\"><strong>AssignProcessToJo"
+        }
+      ],
+      "control": "Nested jobs",
+      "id": "windows.job.nesting",
+      "knob": "A session job can sit inside the browser's own sandbox jobs because jobs nest; limits of a parent job bound the child",
+      "live": true,
+      "os": "windows",
+      "profileFields": [
+        "performance.cpuThrottle",
+        "memory.enforceGB"
+      ],
+      "review": "draft",
+      "scope": "job hierarchy",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects"
+        }
+      ],
+      "verification": "anchors-found"
+    }
+  ],
+  "revision": "vendor docs retrieved 2026-12-20"
+}

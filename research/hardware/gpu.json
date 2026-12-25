@@ -1,0 +1,1057 @@
+{
+  "collector": "gpu-lists/compose-gpu-records",
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "assumed": true,
+      "driver": {
+        "probe": "Record the driver version and date from chrome://gpu and the OS (Windows: DXGI/WMI; Linux: GL_VERSION / Mesa version) on the reference host",
+        "status": "needs-probe"
+      },
+      "gpu": "intel-iris-xe-tgl-gt2",
+      "gpuLists": {
+        "windows-11-26100/d3d11": {
+          "blocklistedFeaturesDefinite": [],
+          "conditional": [
+            "gpu-driver-bug-list#226",
+            "gpu-driver-bug-list#303",
+            "gpu-driver-bug-list#346",
+            "gpu-driver-bug-list#347",
+            "gpu-driver-bug-list#394",
+            "gpu-driver-bug-list#395",
+            "gpu-driver-bug-list#406",
+            "gpu-driver-bug-list#411",
+            "gpu-driver-bug-list#420",
+            "gpu-driver-bug-list#429",
+            "gpu-driver-bug-list#432",
+            "gpu-driver-bug-list#434",
+            "gpu-driver-bug-list#436",
+            "gpu-driver-bug-list#437",
+            "gpu-driver-bug-list#443",
+            "gpu-driver-bug-list#451",
+            "gpu-driver-bug-list#452",
+            "gpu-driver-bug-list#455",
+            "gpu-driver-bug-list#459",
+            "gpu-driver-bug-list#464",
+            "gpu-driver-bug-list#465",
+            "gpu-driver-bug-list#469",
+            "gpu-driver-bug-list#470",
+            "gpu-driver-bug-list#479",
+            "gpu-driver-bug-list#495",
+            "software-rendering-list#78",
+            "software-rendering-list#87",
+            "software-rendering-list#94",
+            "software-rendering-list#122",
+            "software-rendering-list#145",
+            "software-rendering-list#163",
+            "software-rendering-list#165",
+            "software-rendering-list#170",
+            "software-rendering-list#171",
+            "software-rendering-list#172",
+            "software-rendering-list#173",
+            "software-rendering-list#184",
+            "software-rendering-list#188"
+          ],
+          "definite": [
+            "gpu-driver-bug-list#17",
+            "gpu-driver-bug-list#132",
+            "gpu-driver-bug-list#206",
+            "gpu-driver-bug-list#256",
+            "gpu-driver-bug-list#360",
+            "gpu-driver-bug-list#362",
+            "gpu-driver-bug-list#371",
+            "gpu-driver-bug-list#380",
+            "gpu-driver-bug-list#413",
+            "gpu-driver-bug-list#414",
+            "gpu-driver-bug-list#431",
+            "gpu-driver-bug-list#463",
+            "gpu-driver-bug-list#502",
+            "gpu-driver-bug-list#510",
+            "gpu-driver-bug-list#515"
+          ]
+        },
+        "windows-11-26200/d3d11": {
+          "blocklistedFeaturesDefinite": [],
+          "conditional": [
+            "gpu-driver-bug-list#226",
+            "gpu-driver-bug-list#303",
+            "gpu-driver-bug-list#346",
+            "gpu-driver-bug-list#394",
+            "gpu-driver-bug-list#395",
+            "gpu-driver-bug-list#406",
+            "gpu-driver-bug-list#411",
+            "gpu-driver-bug-list#420",
+            "gpu-driver-bug-list#429",
+            "gpu-driver-bug-list#432",
+            "gpu-driver-bug-list#434",
+            "gpu-driver-bug-list#436",
+            "gpu-driver-bug-list#437",
+            "gpu-driver-bug-list#451",
+            "gpu-driver-bug-list#455",
+            "gpu-driver-bug-list#459",
+            "gpu-driver-bug-list#464",
+            "gpu-driver-bug-list#465",
+            "gpu-driver-bug-list#469",
+            "gpu-driver-bug-list#479",
+            "gpu-driver-bug-list#495",
+            "software-rendering-list#78",
+            "software-rendering-list#87",
+            "software-rendering-list#94",
+            "software-rendering-list#122",
+            "software-rendering-list#145",
+            "software-rendering-list#163",
+            "software-rendering-list#165",
+            "software-rendering-list#170",
+            "software-rendering-list#171",
+            "software-rendering-list#172",
+            "software-rendering-list#173",
+            "software-rendering-list#184",
+            "software-rendering-list#188"
+          ],
+          "definite": [
+            "gpu-driver-bug-list#17",
+            "gpu-driver-bug-list#132",
+            "gpu-driver-bug-list#206",
+            "gpu-driver-bug-list#256",
+            "gpu-driver-bug-list#360",
+            "gpu-driver-bug-list#362",
+            "gpu-driver-bug-list#371",
+            "gpu-driver-bug-list#380",
+            "gpu-driver-bug-list#413",
+            "gpu-driver-bug-list#414",
+            "gpu-driver-bug-list#431",
+            "gpu-driver-bug-list#463",
+            "gpu-driver-bug-list#502",
+            "gpu-driver-bug-list#510",
+            "gpu-driver-bug-list#515"
+          ]
+        }
+      },
+      "intelSeries": "tigerlake",
+      "kind": "gpu",
+      "os": [
+        "windows-11-26100",
+        "windows-11-26200"
+      ],
+      "pciDevice": "0x9a49",
+      "pciName": "11th Gen Core Processor GT2 [Iris Xe Graphics]",
+      "pciVendor": "0x8086",
+      "review": "draft",
+      "role": "Windows laptop iGPU (alternative 1)",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "pci.ids (PCI ID Repository)",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/pciutils/pciids/blob/7ee17872000bb86239b3ab1cf980c4399a330907/pci.ids#L41185",
+          "version": "2026.12.19 (2026-12-19 03:15:02)"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/software_rendering_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/gpu_driver_bug_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2809-2810",
+          "path": "src/libANGLE/Display.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2360-2374",
+          "path": "src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "src/dawn/gpu_info.json",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        },
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/notes/R3-probes/dev-host-edge159-angle-backends.json"
+        }
+      ],
+      "unmasked": {
+        "windows:chromium/d3d11": {
+          "appliesTo": [
+            "chrome-159",
+            "edge-159",
+            "brave-1.101 (unverified: Brave farbling may alter, see R2 brave-diff)"
+          ],
+          "fixedParts": {
+            "deviceId": "0x00009A49",
+            "shaderModel": "5_0 (assumes D3D feature level >= 11_0)",
+            "vendorShort": "Intel",
+            "version": "D3D11"
+          },
+          "format": "angle-d3d11",
+          "open": [
+            "dxgiAdapterDescription"
+          ],
+          "status": "needs-probe",
+          "template": "ANGLE (Intel, {dxgiAdapterDescription} (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "windows:chromium/vendor": {
+          "format": "chromium-unmasked-vendor",
+          "status": "derived-from-source",
+          "value": "Google Inc. (Intel)"
+        }
+      },
+      "vendorName": "Intel Corporation",
+      "webgl": {
+        "note": "Backend matters: on the dev host (RTX 5070 Ti, Edge 159) MAX_TEXTURE_SIZE was 16384 on D3D11 and 32768 on Vulkan, so parameters are recorded per backend",
+        "probe": "Harvest probe (tools/collectors/angle-strings/probe/probe.html extended with the full WebGL 1/2 parameter, extension and shader-precision dump and GPUSupportedLimits/features) on a reference host with this GPU, per M1 browser and backend",
+        "status": "needs-probe"
+      },
+      "webgpu": {
+        "adapterInfo": {
+          "architecture": "gen-12lp",
+          "description": "",
+          "device": "",
+          "vendor": "intel"
+        },
+        "dawnArchitecture": "Gen 12 LP",
+        "limits": {
+          "note": "Chromium reports tier values only (see webgpu-tiers.json); the tier per limit group depends on the adapter and backend",
+          "probe": "Harvest probe (tools/collectors/angle-strings/probe/probe.html extended with the full WebGL 1/2 parameter, extension and shader-precision dump and GPUSupportedLimits/features) on a reference host with this GPU, per M1 browser and backend",
+          "status": "needs-probe"
+        }
+      }
+    },
+    {
+      "assumed": true,
+      "driver": {
+        "probe": "Record the driver version and date from chrome://gpu and the OS (Windows: DXGI/WMI; Linux: GL_VERSION / Mesa version) on the reference host",
+        "status": "needs-probe"
+      },
+      "gpu": "intel-arc-graphics-mtl",
+      "gpuLists": {
+        "windows-11-26100/d3d11": {
+          "blocklistedFeaturesDefinite": [],
+          "conditional": [
+            "gpu-driver-bug-list#226",
+            "gpu-driver-bug-list#303",
+            "gpu-driver-bug-list#346",
+            "gpu-driver-bug-list#347",
+            "gpu-driver-bug-list#394",
+            "gpu-driver-bug-list#395",
+            "gpu-driver-bug-list#406",
+            "gpu-driver-bug-list#411",
+            "gpu-driver-bug-list#420",
+            "gpu-driver-bug-list#429",
+            "gpu-driver-bug-list#432",
+            "gpu-driver-bug-list#434",
+            "gpu-driver-bug-list#436",
+            "gpu-driver-bug-list#437",
+            "gpu-driver-bug-list#443",
+            "gpu-driver-bug-list#450",
+            "gpu-driver-bug-list#451",
+            "gpu-driver-bug-list#452",
+            "gpu-driver-bug-list#455",
+            "gpu-driver-bug-list#459",
+            "gpu-driver-bug-list#464",
+            "gpu-driver-bug-list#469",
+            "gpu-driver-bug-list#470",
+            "gpu-driver-bug-list#479",
+            "gpu-driver-bug-list#495",
+            "software-rendering-list#78",
+            "software-rendering-list#87",
+            "software-rendering-list#94",
+            "software-rendering-list#122",
+            "software-rendering-list#145",
+            "software-rendering-list#163",
+            "software-rendering-list#165",
+            "software-rendering-list#170",
+            "software-rendering-list#171",
+            "software-rendering-list#172",
+            "software-rendering-list#173",
+            "software-rendering-list#184",
+            "software-rendering-list#188"
+          ],
+          "definite": [
+            "gpu-driver-bug-list#17",
+            "gpu-driver-bug-list#132",
+            "gpu-driver-bug-list#206",
+            "gpu-driver-bug-list#256",
+            "gpu-driver-bug-list#360",
+            "gpu-driver-bug-list#362",
+            "gpu-driver-bug-list#371",
+            "gpu-driver-bug-list#380",
+            "gpu-driver-bug-list#413",
+            "gpu-driver-bug-list#414",
+            "gpu-driver-bug-list#463",
+            "gpu-driver-bug-list#467",
+            "gpu-driver-bug-list#502",
+            "gpu-driver-bug-list#510",
+            "gpu-driver-bug-list#515"
+          ]
+        },
+        "windows-11-26200/d3d11": {
+          "blocklistedFeaturesDefinite": [],
+          "conditional": [
+            "gpu-driver-bug-list#226",
+            "gpu-driver-bug-list#303",
+            "gpu-driver-bug-list#346",
+            "gpu-driver-bug-list#394",
+            "gpu-driver-bug-list#395",
+            "gpu-driver-bug-list#406",
+            "gpu-driver-bug-list#411",
+            "gpu-driver-bug-list#420",
+            "gpu-driver-bug-list#429",
+            "gpu-driver-bug-list#432",
+            "gpu-driver-bug-list#434",
+            "gpu-driver-bug-list#436",
+            "gpu-driver-bug-list#437",
+            "gpu-driver-bug-list#450",
+            "gpu-driver-bug-list#451",
+            "gpu-driver-bug-list#455",
+            "gpu-driver-bug-list#459",
+            "gpu-driver-bug-list#464",
+            "gpu-driver-bug-list#469",
+            "gpu-driver-bug-list#479",
+            "gpu-driver-bug-list#495",
+            "software-rendering-list#78",
+            "software-rendering-list#87",
+            "software-rendering-list#94",
+            "software-rendering-list#122",
+            "software-rendering-list#145",
+            "software-rendering-list#163",
+            "software-rendering-list#165",
+            "software-rendering-list#170",
+            "software-rendering-list#171",
+            "software-rendering-list#172",
+            "software-rendering-list#173",
+            "software-rendering-list#184",
+            "software-rendering-list#188"
+          ],
+          "definite": [
+            "gpu-driver-bug-list#17",
+            "gpu-driver-bug-list#132",
+            "gpu-driver-bug-list#206",
+            "gpu-driver-bug-list#256",
+            "gpu-driver-bug-list#360",
+            "gpu-driver-bug-list#362",
+            "gpu-driver-bug-list#371",
+            "gpu-driver-bug-list#380",
+            "gpu-driver-bug-list#413",
+            "gpu-driver-bug-list#414",
+            "gpu-driver-bug-list#463",
+            "gpu-driver-bug-list#467",
+            "gpu-driver-bug-list#502",
+            "gpu-driver-bug-list#510",
+            "gpu-driver-bug-list#515"
+          ]
+        }
+      },
+      "intelSeries": "meteorlake",
+      "kind": "gpu",
+      "os": [
+        "windows-11-26100",
+        "windows-11-26200"
+      ],
+      "pciDevice": "0x7d55",
+      "pciName": "Meteor Lake-P [Intel Arc Graphics]",
+      "pciVendor": "0x8086",
+      "review": "draft",
+      "role": "Windows laptop iGPU (alternative 2)",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "pci.ids (PCI ID Repository)",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/pciutils/pciids/blob/7ee17872000bb86239b3ab1cf980c4399a330907/pci.ids#L40625",
+          "version": "2026.12.19 (2026-12-19 03:15:02)"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/software_rendering_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/gpu_driver_bug_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2809-2810",
+          "path": "src/libANGLE/Display.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2360-2374",
+          "path": "src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "src/dawn/gpu_info.json",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        },
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/notes/R3-probes/dev-host-edge159-angle-backends.json"
+        }
+      ],
+      "unmasked": {
+        "windows:chromium/d3d11": {
+          "appliesTo": [
+            "chrome-159",
+            "edge-159",
+            "brave-1.101 (unverified: Brave farbling may alter, see R2 brave-diff)"
+          ],
+          "fixedParts": {
+            "deviceId": "0x00007D55",
+            "shaderModel": "5_0 (assumes D3D feature level >= 11_0)",
+            "vendorShort": "Intel",
+            "version": "D3D11"
+          },
+          "format": "angle-d3d11",
+          "open": [
+            "dxgiAdapterDescription"
+          ],
+          "status": "needs-probe",
+          "template": "ANGLE (Intel, {dxgiAdapterDescription} (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "windows:chromium/vendor": {
+          "format": "chromium-unmasked-vendor",
+          "status": "derived-from-source",
+          "value": "Google Inc. (Intel)"
+        }
+      },
+      "vendorName": "Intel Corporation",
+      "webgl": {
+        "note": "Backend matters: on the dev host (RTX 5070 Ti, Edge 159) MAX_TEXTURE_SIZE was 16384 on D3D11 and 32768 on Vulkan, so parameters are recorded per backend",
+        "probe": "Harvest probe (tools/collectors/angle-strings/probe/probe.html extended with the full WebGL 1/2 parameter, extension and shader-precision dump and GPUSupportedLimits/features) on a reference host with this GPU, per M1 browser and backend",
+        "status": "needs-probe"
+      },
+      "webgpu": {
+        "adapterInfo": {
+          "architecture": "xe-lpg",
+          "description": "",
+          "device": "",
+          "vendor": "intel"
+        },
+        "dawnArchitecture": "Xe LPG",
+        "limits": {
+          "note": "Chromium reports tier values only (see webgpu-tiers.json); the tier per limit group depends on the adapter and backend",
+          "probe": "Harvest probe (tools/collectors/angle-strings/probe/probe.html extended with the full WebGL 1/2 parameter, extension and shader-precision dump and GPUSupportedLimits/features) on a reference host with this GPU, per M1 browser and backend",
+          "status": "needs-probe"
+        }
+      }
+    },
+    {
+      "assumed": true,
+      "driver": {
+        "probe": "Record the driver version and date from chrome://gpu and the OS (Windows: DXGI/WMI; Linux: GL_VERSION / Mesa version) on the reference host",
+        "status": "needs-probe"
+      },
+      "gpu": "nvidia-geforce-rtx-4060",
+      "gpuLists": {
+        "ubuntu-24.04/opengl": {
+          "blocklistedFeaturesDefinite": [],
+          "conditional": [
+            "gpu-driver-bug-list#68",
+            "gpu-driver-bug-list#131",
+            "gpu-driver-bug-list#153",
+            "gpu-driver-bug-list#159",
+            "gpu-driver-bug-list#190",
+            "gpu-driver-bug-list#265",
+            "gpu-driver-bug-list#474",
+            "gpu-driver-bug-list#478",
+            "software-rendering-list#3",
+            "software-rendering-list#27",
+            "software-rendering-list#28",
+            "software-rendering-list#29",
+            "software-rendering-list#30",
+            "software-rendering-list#47",
+            "software-rendering-list#50",
+            "software-rendering-list#56",
+            "software-rendering-list#93",
+            "software-rendering-list#134",
+            "software-rendering-list#186"
+          ],
+          "definite": [
+            "gpu-driver-bug-list#206",
+            "gpu-driver-bug-list#256",
+            "gpu-driver-bug-list#283",
+            "gpu-driver-bug-list#315"
+          ]
+        },
+        "windows-11-26100/d3d11": {
+          "blocklistedFeaturesDefinite": [],
+          "conditional": [
+            "gpu-driver-bug-list#185",
+            "gpu-driver-bug-list#304",
+            "gpu-driver-bug-list#328",
+            "gpu-driver-bug-list#337",
+            "gpu-driver-bug-list#394",
+            "gpu-driver-bug-list#414",
+            "gpu-driver-bug-list#443",
+            "gpu-driver-bug-list#453",
+            "gpu-driver-bug-list#454",
+            "gpu-driver-bug-list#457",
+            "gpu-driver-bug-list#460",
+            "gpu-driver-bug-list#470",
+            "gpu-driver-bug-list#497",
+            "software-rendering-list#59",
+            "software-rendering-list#90",
+            "software-rendering-list#91",
+            "software-rendering-list#122",
+            "software-rendering-list#142",
+            "software-rendering-list#164",
+            "software-rendering-list#175",
+            "software-rendering-list#188"
+          ],
+          "definite": [
+            "gpu-driver-bug-list#17",
+            "gpu-driver-bug-list#206",
+            "gpu-driver-bug-list#256",
+            "gpu-driver-bug-list#426",
+            "gpu-driver-bug-list#506"
+          ]
+        },
+        "windows-11-26200/d3d11": {
+          "blocklistedFeaturesDefinite": [],
+          "conditional": [
+            "gpu-driver-bug-list#185",
+            "gpu-driver-bug-list#304",
+            "gpu-driver-bug-list#328",
+            "gpu-driver-bug-list#337",
+            "gpu-driver-bug-list#394",
+            "gpu-driver-bug-list#414",
+            "gpu-driver-bug-list#453",
+            "gpu-driver-bug-list#454",
+            "gpu-driver-bug-list#457",
+            "gpu-driver-bug-list#460",
+            "gpu-driver-bug-list#497",
+            "software-rendering-list#59",
+            "software-rendering-list#90",
+            "software-rendering-list#91",
+            "software-rendering-list#122",
+            "software-rendering-list#142",
+            "software-rendering-list#164",
+            "software-rendering-list#175",
+            "software-rendering-list#188"
+          ],
+          "definite": [
+            "gpu-driver-bug-list#17",
+            "gpu-driver-bug-list#206",
+            "gpu-driver-bug-list#256",
+            "gpu-driver-bug-list#426",
+            "gpu-driver-bug-list#506"
+          ]
+        }
+      },
+      "intelSeries": null,
+      "kind": "gpu",
+      "os": [
+        "windows-11-26100",
+        "windows-11-26200",
+        "ubuntu-24.04"
+      ],
+      "pciDevice": "0x2882",
+      "pciName": "AD107 [GeForce RTX 4060]",
+      "pciVendor": "0x10de",
+      "review": "draft",
+      "role": "Windows mid-range desktop dGPU; Linux discrete GPU",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "pci.ids (PCI ID Repository)",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/pciutils/pciids/blob/7ee17872000bb86239b3ab1cf980c4399a330907/pci.ids#L13768",
+          "version": "2026.12.19 (2026-12-19 03:15:02)"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/software_rendering_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/gpu_driver_bug_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2809-2810",
+          "path": "src/libANGLE/Display.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2360-2374",
+          "path": "src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "src/dawn/gpu_info.json",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        },
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/notes/R3-probes/dev-host-edge159-angle-backends.json"
+        }
+      ],
+      "unmasked": {
+        "linux:chromium/opengl": {
+          "appliesTo": [
+            "chrome-159"
+          ],
+          "format": "angle-opengl",
+          "open": [
+            "GL_VENDOR",
+            "GL_RENDERER",
+            "glVersionMajorMinor"
+          ],
+          "status": "needs-probe",
+          "template": "ANGLE ({GL_VENDOR}, {GL_RENDERER}, OpenGL {glVersionMajorMinor})"
+        },
+        "linux:chromium/vendor": {
+          "format": "chromium-unmasked-vendor",
+          "open": [
+            "GL_VENDOR"
+          ],
+          "status": "needs-probe",
+          "template": "Google Inc. ({GL_VENDOR})"
+        },
+        "linux:firefox/unmaskedRenderer": {
+          "appliesTo": [
+            "firefox-162"
+          ],
+          "format": "firefox-webgl",
+          "predicted": "NVIDIA GeForce GTX 980, or similar",
+          "predictedFrom": "hypothetical raw GL_RENDERER \"NVIDIA GeForce RTX 4060/PCIe/SSE2\" built from the pci.ids marketing name; only the model-number tokens affect the bucket",
+          "status": "needs-probe"
+        },
+        "windows:chromium/d3d11": {
+          "appliesTo": [
+            "chrome-159",
+            "edge-159",
+            "brave-1.101 (unverified: Brave farbling may alter, see R2 brave-diff)"
+          ],
+          "fixedParts": {
+            "deviceId": "0x00002882",
+            "shaderModel": "5_0 (assumes D3D feature level >= 11_0)",
+            "vendorShort": "NVIDIA",
+            "version": "D3D11"
+          },
+          "format": "angle-d3d11",
+          "open": [
+            "dxgiAdapterDescription"
+          ],
+          "status": "needs-probe",
+          "template": "ANGLE (NVIDIA, {dxgiAdapterDescription} (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "windows:chromium/vendor": {
+          "format": "chromium-unmasked-vendor",
+          "status": "derived-from-source",
+          "value": "Google Inc. (NVIDIA)"
+        }
+      },
+      "vendorName": "NVIDIA Corporation",
+      "webgl": {
+        "note": "Backend matters: on the dev host (RTX 5070 Ti, Edge 159) MAX_TEXTURE_SIZE was 16384 on D3D11 and 32768 on Vulkan, so parameters are recorded per backend",
+        "probe": "Harvest probe (tools/collectors/angle-strings/probe/probe.html extended with the full WebGL 1/2 parameter, extension and shader-precision dump and GPUSupportedLimits/features) on a reference host with this GPU, per M1 browser and backend",
+        "status": "needs-probe"
+      },
+      "webgpu": {
+        "adapterInfo": {
+          "architecture": "lovelace",
+          "description": "",
+          "device": "",
+          "vendor": "nvidia"
+        },
+        "dawnArchitecture": "Lovelace",
+        "limits": {
+          "note": "Chromium reports tier values only (see webgpu-tiers.json); the tier per limit group depends on the adapter and backend",
+          "probe": "Harvest probe (tools/collectors/angle-strings/probe/probe.html extended with the full WebGL 1/2 parameter, extension and shader-precision dump and GPUSupportedLimits/features) on a reference host with this GPU, per M1 browser and backend",
+          "status": "needs-probe"
+        }
+      }
+    },
+    {
+      "assumed": true,
+      "driver": {
+        "probe": "Record the driver version and date from chrome://gpu and the OS (Windows: DXGI/WMI; Linux: GL_VERSION / Mesa version) on the reference host",
+        "status": "needs-probe"
+      },
+      "gpu": "amd-radeon-rx-7600",
+      "gpuLists": {
+        "windows-11-26100/d3d11": {
+          "blocklistedFeaturesDefinite": [],
+          "conditional": [
+            "gpu-driver-bug-list#219",
+            "gpu-driver-bug-list#277",
+            "gpu-driver-bug-list#309",
+            "gpu-driver-bug-list#322",
+            "gpu-driver-bug-list#364",
+            "gpu-driver-bug-list#408",
+            "gpu-driver-bug-list#424",
+            "gpu-driver-bug-list#443",
+            "gpu-driver-bug-list#470",
+            "software-rendering-list#122",
+            "software-rendering-list#124",
+            "software-rendering-list#139",
+            "software-rendering-list#144",
+            "software-rendering-list#166",
+            "software-rendering-list#167",
+            "software-rendering-list#188"
+          ],
+          "definite": [
+            "gpu-driver-bug-list#17",
+            "gpu-driver-bug-list#206",
+            "gpu-driver-bug-list#256",
+            "gpu-driver-bug-list#324",
+            "gpu-driver-bug-list#394",
+            "gpu-driver-bug-list#414",
+            "gpu-driver-bug-list#426",
+            "gpu-driver-bug-list#436",
+            "gpu-driver-bug-list#442",
+            "gpu-driver-bug-list#449",
+            "gpu-driver-bug-list#461",
+            "gpu-driver-bug-list#507"
+          ]
+        },
+        "windows-11-26200/d3d11": {
+          "blocklistedFeaturesDefinite": [],
+          "conditional": [
+            "gpu-driver-bug-list#219",
+            "gpu-driver-bug-list#277",
+            "gpu-driver-bug-list#309",
+            "gpu-driver-bug-list#322",
+            "gpu-driver-bug-list#364",
+            "gpu-driver-bug-list#408",
+            "gpu-driver-bug-list#424",
+            "software-rendering-list#122",
+            "software-rendering-list#124",
+            "software-rendering-list#139",
+            "software-rendering-list#144",
+            "software-rendering-list#166",
+            "software-rendering-list#167",
+            "software-rendering-list#188"
+          ],
+          "definite": [
+            "gpu-driver-bug-list#17",
+            "gpu-driver-bug-list#206",
+            "gpu-driver-bug-list#256",
+            "gpu-driver-bug-list#324",
+            "gpu-driver-bug-list#394",
+            "gpu-driver-bug-list#414",
+            "gpu-driver-bug-list#426",
+            "gpu-driver-bug-list#436",
+            "gpu-driver-bug-list#442",
+            "gpu-driver-bug-list#449",
+            "gpu-driver-bug-list#461",
+            "gpu-driver-bug-list#507"
+          ]
+        }
+      },
+      "intelSeries": null,
+      "kind": "gpu",
+      "os": [
+        "windows-11-26100",
+        "windows-11-26200"
+      ],
+      "pciDevice": "0x7480",
+      "pciName": "Navi 33 [Radeon RX 7600/7600 XT/7600M XT/7600S/7700S / PRO W7600]",
+      "pciVendor": "0x1002",
+      "review": "draft",
+      "role": "Windows AMD desktop dGPU",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "pci.ids (PCI ID Repository)",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/pciutils/pciids/blob/7ee17872000bb86239b3ab1cf980c4399a330907/pci.ids#L4243",
+          "version": "2026.12.19 (2026-12-19 03:15:02)"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/software_rendering_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/gpu_driver_bug_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2809-2810",
+          "path": "src/libANGLE/Display.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2360-2374",
+          "path": "src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "src/dawn/gpu_info.json",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        },
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/notes/R3-probes/dev-host-edge159-angle-backends.json"
+        }
+      ],
+      "unmasked": {
+        "windows:chromium/d3d11": {
+          "appliesTo": [
+            "chrome-159",
+            "edge-159",
+            "brave-1.101 (unverified: Brave farbling may alter, see R2 brave-diff)"
+          ],
+          "fixedParts": {
+            "deviceId": "0x00007480",
+            "shaderModel": "5_0 (assumes D3D feature level >= 11_0)",
+            "vendorShort": "AMD",
+            "version": "D3D11"
+          },
+          "format": "angle-d3d11",
+          "open": [
+            "dxgiAdapterDescription"
+          ],
+          "status": "needs-probe",
+          "template": "ANGLE (AMD, {dxgiAdapterDescription} (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "windows:chromium/vendor": {
+          "format": "chromium-unmasked-vendor",
+          "status": "derived-from-source",
+          "value": "Google Inc. (AMD)"
+        }
+      },
+      "vendorName": "Advanced Micro Devices, Inc. [AMD/ATI]",
+      "webgl": {
+        "note": "Backend matters: on the dev host (RTX 5070 Ti, Edge 159) MAX_TEXTURE_SIZE was 16384 on D3D11 and 32768 on Vulkan, so parameters are recorded per backend",
+        "probe": "Harvest probe (tools/collectors/angle-strings/probe/probe.html extended with the full WebGL 1/2 parameter, extension and shader-precision dump and GPUSupportedLimits/features) on a reference host with this GPU, per M1 browser and backend",
+        "status": "needs-probe"
+      },
+      "webgpu": {
+        "adapterInfo": {
+          "architecture": "rdna-3",
+          "description": "",
+          "device": "",
+          "vendor": "amd"
+        },
+        "dawnArchitecture": "RDNA 3",
+        "limits": {
+          "note": "Chromium reports tier values only (see webgpu-tiers.json); the tier per limit group depends on the adapter and backend",
+          "probe": "Harvest probe (tools/collectors/angle-strings/probe/probe.html extended with the full WebGL 1/2 parameter, extension and shader-precision dump and GPUSupportedLimits/features) on a reference host with this GPU, per M1 browser and backend",
+          "status": "needs-probe"
+        }
+      }
+    },
+    {
+      "assumed": true,
+      "driver": {
+        "probe": "Record the driver version and date from chrome://gpu and the OS (Windows: DXGI/WMI; Linux: GL_VERSION / Mesa version) on the reference host",
+        "status": "needs-probe"
+      },
+      "gpu": "intel-uhd-770-adl-s",
+      "gpuLists": {
+        "ubuntu-24.04/opengl": {
+          "blocklistedFeaturesDefinite": [],
+          "conditional": [
+            "gpu-driver-bug-list#68",
+            "gpu-driver-bug-list#131",
+            "gpu-driver-bug-list#153",
+            "gpu-driver-bug-list#190",
+            "gpu-driver-bug-list#265",
+            "gpu-driver-bug-list#474",
+            "gpu-driver-bug-list#478",
+            "gpu-driver-bug-list#500",
+            "gpu-driver-bug-list#504",
+            "software-rendering-list#3",
+            "software-rendering-list#17",
+            "software-rendering-list#27",
+            "software-rendering-list#28",
+            "software-rendering-list#29",
+            "software-rendering-list#50",
+            "software-rendering-list#93",
+            "software-rendering-list#134",
+            "software-rendering-list#186"
+          ],
+          "definite": [
+            "gpu-driver-bug-list#132",
+            "gpu-driver-bug-list#206",
+            "gpu-driver-bug-list#256",
+            "gpu-driver-bug-list#283",
+            "gpu-driver-bug-list#315"
+          ]
+        }
+      },
+      "intelSeries": "alderlake",
+      "kind": "gpu",
+      "os": [
+        "ubuntu-24.04"
+      ],
+      "pciDevice": "0x4680",
+      "pciName": "Alder Lake-S GT1 [UHD Graphics 770]",
+      "pciVendor": "0x8086",
+      "review": "draft",
+      "role": "Linux integrated GPU",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "pci.ids (PCI ID Repository)",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/pciutils/pciids/blob/7ee17872000bb86239b3ab1cf980c4399a330907/pci.ids#L39474",
+          "version": "2026.12.19 (2026-12-19 03:15:02)"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/software_rendering_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "gpu/config/gpu_driver_bug_list.json",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2809-2810",
+          "path": "src/libANGLE/Display.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2360-2374",
+          "path": "src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "src/dawn/gpu_info.json",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        },
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/notes/R3-probes/dev-host-edge159-angle-backends.json"
+        }
+      ],
+      "unmasked": {
+        "linux:chromium/opengl": {
+          "appliesTo": [
+            "chrome-159"
+          ],
+          "format": "angle-opengl",
+          "open": [
+            "GL_VENDOR",
+            "GL_RENDERER",
+            "glVersionMajorMinor"
+          ],
+          "status": "needs-probe",
+          "template": "ANGLE ({GL_VENDOR}, {GL_RENDERER}, OpenGL {glVersionMajorMinor})"
+        },
+        "linux:chromium/vendor": {
+          "format": "chromium-unmasked-vendor",
+          "open": [
+            "GL_VENDOR"
+          ],
+          "status": "needs-probe",
+          "template": "Google Inc. ({GL_VENDOR})"
+        },
+        "linux:firefox/unmaskedRenderer": {
+          "appliesTo": [
+            "firefox-162"
+          ],
+          "format": "firefox-webgl",
+          "predicted": "Intel(R) HD Graphics 400, or similar",
+          "predictedFrom": "hypothetical raw GL_RENDERER \"Mesa Intel(R) UHD Graphics 770 (driver codename)\" built from the pci.ids marketing name; only the model-number tokens affect the bucket",
+          "status": "needs-probe"
+        }
+      },
+      "vendorName": "Intel Corporation",
+      "webgl": {
+        "note": "Backend matters: on the dev host (RTX 5070 Ti, Edge 159) MAX_TEXTURE_SIZE was 16384 on D3D11 and 32768 on Vulkan, so parameters are recorded per backend",
+        "probe": "Harvest probe (tools/collectors/angle-strings/probe/probe.html extended with the full WebGL 1/2 parameter, extension and shader-precision dump and GPUSupportedLimits/features) on a reference host with this GPU, per M1 browser and backend",
+        "status": "needs-probe"
+      },
+      "webgpu": {
+        "adapterInfo": {
+          "architecture": "gen-12lp",
+          "description": "",
+          "device": "",
+          "vendor": "intel"
+        },
+        "dawnArchitecture": "Gen 12 LP",
+        "limits": {
+          "note": "Chromium reports tier values only (see webgpu-tiers.json); the tier per limit group depends on the adapter and backend",
+          "probe": "Harvest probe (tools/collectors/angle-strings/probe/probe.html extended with the full WebGL 1/2 parameter, extension and shader-precision dump and GPUSupportedLimits/features) on a reference host with this GPU, per M1 browser and backend",
+          "status": "needs-probe"
+        }
+      }
+    }
+  ],
+  "revision": "159.0.8154.112; pci.ids 2026.12.19; angle a7c669049dfa4981aa817c3132148d7e765645e2; dawn 0538bada48babf48af3401c0a34706536fd46a3d"
+}

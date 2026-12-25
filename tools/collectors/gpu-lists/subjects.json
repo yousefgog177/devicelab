@@ -1,0 +1,15 @@
+{
+  "$comment": "Assumed M1 GPU subjects (research/pins.json assumedM1ProfileSet.gpus). PCI ids are confirmed against pci.ids by the pci-ids collector. The exact models are an open decision; each assumed choice is listed in research/notes/R3-notes.md. Each subject is evaluated as a single-GPU system on each OS/backend it is profiled on.",
+  "osTargets": {
+    "windows-11-26100": { "type": "win", "version": "10.0.26100", "backends": ["d3d11"] },
+    "windows-11-26200": { "type": "win", "version": "10.0.26200", "backends": ["d3d11"] },
+    "ubuntu-24.04": { "type": "linux", "version": "6.8.0", "versionNote": "Ubuntu 24.04 GA kernel line assumed; Chromium uses the kernel release as the Linux OS version. HWE kernels are newer; no list entry at this tag distinguishes them.", "backends": ["opengl"] }
+  },
+  "gpus": [
+    { "id": "intel-iris-xe-tgl-gt2", "role": "Windows laptop iGPU (alternative 1)", "vendor": "0x8086", "device": "0x9a49", "os": ["windows-11-26100", "windows-11-26200"] },
+    { "id": "intel-arc-graphics-mtl", "role": "Windows laptop iGPU (alternative 2)", "vendor": "0x8086", "device": "0x7d55", "os": ["windows-11-26100", "windows-11-26200"] },
+    { "id": "nvidia-geforce-rtx-4060", "role": "Windows mid-range desktop dGPU; Linux discrete GPU", "vendor": "0x10de", "device": "0x2882", "os": ["windows-11-26100", "windows-11-26200", "ubuntu-24.04"] },
+    { "id": "amd-radeon-rx-7600", "role": "Windows AMD desktop dGPU", "vendor": "0x1002", "device": "0x7480", "os": ["windows-11-26100", "windows-11-26200"] },
+    { "id": "intel-uhd-770-adl-s", "role": "Linux integrated GPU", "vendor": "0x8086", "device": "0x4680", "os": ["ubuntu-24.04"] }
+  ]
+}

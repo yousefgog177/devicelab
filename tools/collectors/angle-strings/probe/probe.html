@@ -1,0 +1,9 @@
+<!doctype html><html><body><pre id=out></pre><script>
+const r={};
+try{const c=document.createElement('canvas');const gl=c.getContext('webgl2')||c.getContext('webgl');const e=gl.getExtension('WEBGL_debug_renderer_info');
+r.webgl={renderer:gl.getParameter(gl.RENDERER),vendor:gl.getParameter(gl.VENDOR),unmaskedRenderer:e&&gl.getParameter(e.UNMASKED_RENDERER_WEBGL),unmaskedVendor:e&&gl.getParameter(e.UNMASKED_VENDOR_WEBGL),version:gl.getParameter(gl.VERSION),MAX_TEXTURE_SIZE:gl.getParameter(gl.MAX_TEXTURE_SIZE),MAX_SAMPLES:gl.getParameter(gl.MAX_SAMPLES)};}catch(x){r.webglError=String(x)}
+r.screen={width:screen.width,height:screen.height,availWidth:screen.availWidth,availHeight:screen.availHeight,colorDepth:screen.colorDepth,pixelDepth:screen.pixelDepth,dpr:devicePixelRatio};
+r.ua=navigator.userAgent;
+document.getElementById('out').textContent=JSON.stringify(r);
+(async()=>{try{const a=await navigator.gpu.requestAdapter();r.webgpu={info:{vendor:a.info.vendor,architecture:a.info.architecture,device:a.info.device,description:a.info.description},limits:{}};for(const k in a.limits)r.webgpu.limits[k]=a.limits[k];}catch(x){r.webgpuError=String(x)}document.getElementById('out').textContent=JSON.stringify(r);})();
+</script></body></html>

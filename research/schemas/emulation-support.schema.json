@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/emulation-support.schema.json",
+  "title": "R5 emulation support: one record per profile field per browser family",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "families": {
+      "type": "object"
+    },
+    "counts": {
+      "type": "object"
+    },
+    "unresolvedReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fieldCount": {
+      "type": "integer"
+    }
+  },
+  "$defs": {
+    "record": {
+      "required": [
+        "family",
+        "field",
+        "mechanism",
+        "readBack",
+        "review",
+        "sources",
+        "status"
+      ],
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "family": {
+          "enum": [
+            "chromium",
+            "gecko",
+            "webkit"
+          ]
+        },
+        "mechanism": {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "cdp",
+                "switch",
+                "policy",
+                "edge-policy",
+                "chromium-pref",
+                "devicelab-build",
+                "bidi",
+                "gecko-pref",
+                "gecko-policy",
+                "marionette",
+                "webkit-automation",
+                "webdriver-classic",
+                "resource-control",
+                "host",
+                "os-user",
+                "not-applied",
+                "unsupported"
+              ]
+            },
+            "command": {
+              "type": "string"
+            },
+            "switch": {
+              "type": "string"
+            },
+            "policy": {
+              "type": "string"
+            },
+            "pref": {
+              "type": "string"
+            },
+            "uriTemplate": {
+              "type": "string"
+            },
+            "params": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sourceOfTruth": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "controls": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "since": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "versionRange": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "to": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "checkedAt": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "platforms": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "basis": {
+                  "type": "string"
+                }
+              }
+            },
+            "scope": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "live": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "experimental": {
+              "type": "boolean"
+            },
+            "deprecated": {
+              "type": "boolean"
+            },
+            "support": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "unresolved": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "cdp",
+                  "switch",
+                  "policy",
+                  "edge-policy",
+                  "chromium-pref",
+                  "devicelab-build",
+                  "bidi",
+                  "gecko-pref",
+                  "gecko-policy",
+                  "marionette",
+                  "webkit-automation",
+                  "webdriver-classic",
+                  "resource-control",
+                  "host",
+                  "os-user",
+                  "not-applied",
+                  "unsupported"
+                ]
+              },
+              "command": {
+                "type": "string"
+              },
+              "switch": {
+                "type": "string"
+              },
+              "policy": {
+                "type": "string"
+              },
+              "pref": {
+                "type": "string"
+              },
+              "uriTemplate": {
+                "type": "string"
+              },
+              "params": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "sourceOfTruth": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "controls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "since": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "versionRange": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "to": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "checkedAt": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "platforms": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "basis": {
+                    "type": "string"
+                  }
+                }
+              },
+              "scope": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "live": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "experimental": {
+                "type": "boolean"
+              },
+              "deprecated": {
+                "type": "boolean"
+              },
+              "support": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "unresolved": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "readBack": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "documented",
+            "needs-probe",
+            "needs-device",
+            "unverified",
+            "unsupported",
+            "not-applied"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        },
+        "absenceCheckedIn": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "apiExposure": {
+          "type": "object"
+        },
+        "policyHistory": {
+          "type": "object"
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

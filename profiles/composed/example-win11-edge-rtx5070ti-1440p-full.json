@@ -1,0 +1,33 @@
+{
+  "$schema": "../../packages/schema/json-schema/profile.schema.json",
+  "id": "example-win11-edge-rtx5070ti-1440p-full",
+  "extends": "example-win11-edge-rtx5070ti-1440p",
+  "description": "EXAMPLE profile: example-win11-edge-rtx5070ti-1440p composed with the generated parts (CPU Intel Core Ultra 7 155H, Windows 11 build 26300 OS and fonts, Windows 11 Chromium theme, 1440p at 125% display measured by an OS probe). Generated parts are preview data from a non-reference development host, not reference values. For tests and documentation only.",
+  "tags": {
+    "$append": [
+      "composed"
+    ]
+  },
+  "cpu": {
+    "ref": "cpu/intel-core-ultra-7-155h",
+    "hardwareConcurrency": 22
+  },
+  "os": {
+    "ref": "os/windows-11-26300"
+  },
+  "fonts": {
+    "ref": "fonts/windows-11-26300"
+  },
+  "theme": {
+    "ref": "theme/windows-11-26200-chromium"
+  },
+  "display": {
+    "ref": "display/1440p-125pct-generated"
+  },
+  "provenance": {
+    "cpu.hardwareConcurrency": {
+      "record": "research/hardware/cpu.json#intel-core-ultra-7-155h",
+      "note": "logical processors = threads of the cpu part (6P x 2 + 10E x 1 = 22); replaces the parent's example value 16"
+    }
+  }
+}

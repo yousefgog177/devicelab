@@ -1,0 +1,1781 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "webgl",
+  "profileFields": [
+    "gpu.ref",
+    "gpu.backend",
+    "gpu.powerPreference"
+  ],
+  "records": [
+    {
+      "api": "WEBGL_debug_renderer_info.UNMASKED_RENDERER_WEBGL",
+      "definedOn": "WEBGL_debug_renderer_info",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "webgl",
+      "hosts": [
+        "WEBGL_debug_renderer_info"
+      ],
+      "interface": "WEBGL_debug_renderer_info",
+      "kind": "idl-const",
+      "member": "UNMASKED_RENDERER_WEBGL",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/extensions/webgl-debug-renderer-info.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        }
+      ],
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "gpu.powerPreference"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/extensions/WEBGL_debug_renderer_info/"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://registry.khronos.org/webgl/extensions/WEBGL_debug_renderer_info/",
+        "anchorVerified": "no-fragment",
+        "crawled": "21 August 2026",
+        "shortname": "WEBGL_debug_renderer_info",
+        "status": "Editor's Draft",
+        "title": "WebGL WEBGL_debug_renderer_info Khronos Ratified Extension Specification",
+        "url": "https://registry.khronos.org/webgl/extensions/WEBGL_debug_renderer_info/"
+      },
+      "type": "GLenum",
+      "valueRules": {
+        "constant": 37446,
+        "derivedFrom": "gpu.ref (unmasked renderer per browser and backend)",
+        "getParameterReturns": "RENDERER string of the underlying graphics driver (DOMString)",
+        "range": {
+          "max": 4294967295,
+          "min": 0
+        },
+        "status": "spec-rule",
+        "type": "GLenum"
+      },
+      "via": "WebGLRenderingContext.getExtension()",
+      "wpt": [
+        "webgl/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webgl/idlharness.any.js"
+        }
+      ]
+    },
+    {
+      "api": "WEBGL_debug_renderer_info.UNMASKED_VENDOR_WEBGL",
+      "definedOn": "WEBGL_debug_renderer_info",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "webgl",
+      "hosts": [
+        "WEBGL_debug_renderer_info"
+      ],
+      "interface": "WEBGL_debug_renderer_info",
+      "kind": "idl-const",
+      "member": "UNMASKED_VENDOR_WEBGL",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/extensions/webgl-debug-renderer-info.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        }
+      ],
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "gpu.powerPreference"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/extensions/WEBGL_debug_renderer_info/"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://registry.khronos.org/webgl/extensions/WEBGL_debug_renderer_info/",
+        "anchorVerified": "no-fragment",
+        "crawled": "21 August 2026",
+        "shortname": "WEBGL_debug_renderer_info",
+        "status": "Editor's Draft",
+        "title": "WebGL WEBGL_debug_renderer_info Khronos Ratified Extension Specification",
+        "url": "https://registry.khronos.org/webgl/extensions/WEBGL_debug_renderer_info/"
+      },
+      "type": "GLenum",
+      "valueRules": {
+        "constant": 37445,
+        "derivedFrom": "gpu.ref (unmasked vendor per browser and backend)",
+        "getParameterReturns": "VENDOR string of the underlying graphics driver (DOMString)",
+        "range": {
+          "max": 4294967295,
+          "min": 0
+        },
+        "status": "spec-rule",
+        "type": "GLenum"
+      },
+      "via": "WebGLRenderingContext.getExtension()",
+      "wpt": [
+        "webgl/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webgl/idlharness.any.js"
+        }
+      ]
+    },
+    {
+      "api": "WebGL2RenderingContext.getIndexedParameter()",
+      "bcd": {
+        "key": "api.WebGL2RenderingContext.getIndexedParameter",
+        "support": {
+          "chrome": {
+            "versionAdded": "56"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "51"
+          },
+          "safari": {
+            "versionAdded": "15"
+          }
+        }
+      },
+      "definedOn": "WebGL2RenderingContextBase (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "webgl",
+      "hosts": [
+        "WebGL2RenderingContext"
+      ],
+      "interface": "WebGL2RenderingContext",
+      "kind": "idl-operation",
+      "member": "getIndexedParameter",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance2/state/gl-get-calls.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        }
+      ],
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "gpu.powerPreference"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "getIndexedParameter(GLenum target, GLuint index)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/2.0/"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.WebGL2RenderingContext.getIndexedParameter)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://registry.khronos.org/webgl/specs/latest/2.0/",
+        "anchorVerified": "no-fragment",
+        "crawled": "17 July 2026",
+        "shortname": "webgl2",
+        "status": "Editor's Draft",
+        "title": "WebGL 2.0 Specification",
+        "url": "https://registry.khronos.org/webgl/specs/latest/2.0/"
+      },
+      "type": "any",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "any"
+      },
+      "wpt": [
+        "webgl/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webgl/idlharness.any.js"
+        }
+      ]
+    },
+    {
+      "api": "WebGL2RenderingContext.getInternalformatParameter()",
+      "bcd": {
+        "key": "api.WebGL2RenderingContext.getInternalformatParameter",
+        "support": {
+          "chrome": {
+            "versionAdded": "56"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "51"
+          },
+          "safari": {
+            "versionAdded": "15"
+          }
+        }
+      },
+      "definedOn": "WebGL2RenderingContextBase (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "webgl",
+      "hosts": [
+        "WebGL2RenderingContext"
+      ],
+      "interface": "WebGL2RenderingContext",
+      "kind": "idl-operation",
+      "member": "getInternalformatParameter",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance2/state/gl-get-calls.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        }
+      ],
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "gpu.powerPreference"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "getInternalformatParameter(GLenum target, GLenum internalformat, GLenum pname)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/2.0/"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.WebGL2RenderingContext.getInternalformatParameter)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://registry.khronos.org/webgl/specs/latest/2.0/",
+        "anchorVerified": "no-fragment",
+        "crawled": "17 July 2026",
+        "shortname": "webgl2",
+        "status": "Editor's Draft",
+        "title": "WebGL 2.0 Specification",
+        "url": "https://registry.khronos.org/webgl/specs/latest/2.0/"
+      },
+      "type": "any",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "any"
+      },
+      "wpt": [
+        "webgl/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webgl/idlharness.any.js"
+        }
+      ]
+    },
+    {
+      "api": "WebGLRenderingContext.drawingBufferColorSpace",
+      "bcd": {
+        "key": "api.WebGLRenderingContext.drawingBufferColorSpace",
+        "support": {
+          "chrome": {
+            "versionAdded": "104"
+          },
+          "edge": {
+            "versionAdded": "104"
+          },
+          "firefox": {
+            "versionAdded": "132"
+          },
+          "safari": {
+            "versionAdded": "16.4"
+          }
+        }
+      },
+      "definedOn": "WebGLRenderingContextBase (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "webgl",
+      "hosts": [
+        "WebGLRenderingContext"
+      ],
+      "interface": "WebGLRenderingContext",
+      "kind": "idl-attribute",
+      "member": "drawingBufferColorSpace",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/state/gl-get-calls.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        },
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/extensions/get-extension.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        }
+      ],
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "gpu.powerPreference"
+      ],
+      "readonly": false,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#DOM-WebGLRenderingContext-drawingBufferColorSpace"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.WebGLRenderingContext.drawingBufferColorSpace)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://registry.khronos.org/webgl/specs/latest/1.0/#DOM-WebGLRenderingContext-drawingBufferColorSpace",
+        "anchorVerified": "verified",
+        "crawled": "17 July 2026",
+        "shortname": "webgl1",
+        "status": "Editor's Draft",
+        "title": "WebGL Specification",
+        "url": "https://registry.khronos.org/webgl/specs/latest/1.0/"
+      },
+      "type": "PredefinedColorSpace",
+      "valueRules": {
+        "enum": [
+          "srgb",
+          "srgb-linear",
+          "display-p3",
+          "display-p3-linear"
+        ],
+        "enumName": "PredefinedColorSpace",
+        "status": "idl-enum",
+        "type": "enum"
+      },
+      "wpt": [
+        "webgl/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webgl/idlharness.any.js"
+        }
+      ]
+    },
+    {
+      "api": "WebGLRenderingContext.drawingBufferHeight",
+      "bcd": {
+        "key": "api.WebGLRenderingContext.drawingBufferHeight",
+        "support": {
+          "chrome": {
+            "versionAdded": "9"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "4"
+          },
+          "safari": {
+            "versionAdded": "5.1"
+          }
+        }
+      },
+      "definedOn": "WebGLRenderingContextBase (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "webgl",
+      "hosts": [
+        "WebGLRenderingContext"
+      ],
+      "interface": "WebGLRenderingContext",
+      "kind": "idl-attribute",
+      "member": "drawingBufferHeight",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/state/gl-get-calls.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        },
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/extensions/get-extension.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        }
+      ],
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "gpu.powerPreference"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#DOM-WebGLRenderingContext-drawingBufferHeight"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.WebGLRenderingContext.drawingBufferHeight)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://registry.khronos.org/webgl/specs/latest/1.0/#DOM-WebGLRenderingContext-drawingBufferHeight",
+        "anchorVerified": "verified",
+        "crawled": "17 July 2026",
+        "shortname": "webgl1",
+        "status": "Editor's Draft",
+        "title": "WebGL Specification",
+        "url": "https://registry.khronos.org/webgl/specs/latest/1.0/"
+      },
+      "type": "GLsizei",
+      "valueRules": {
+        "range": {
+          "max": 2147483647,
+          "min": -2147483648
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "wpt": [
+        "webgl/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webgl/idlharness.any.js"
+        }
+      ]
+    },
+    {
+      "api": "WebGLRenderingContext.drawingBufferWidth",
+      "bcd": {
+        "key": "api.WebGLRenderingContext.drawingBufferWidth",
+        "support": {
+          "chrome": {
+            "versionAdded": "9"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "4"
+          },
+          "safari": {
+            "versionAdded": "5.1"
+          }
+        }
+      },
+      "definedOn": "WebGLRenderingContextBase (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "webgl",
+      "hosts": [
+        "WebGLRenderingContext"
+      ],
+      "interface": "WebGLRenderingContext",
+      "kind": "idl-attribute",
+      "member": "drawingBufferWidth",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/state/gl-get-calls.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        },
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/extensions/get-extension.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        }
+      ],
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "gpu.powerPreference"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#DOM-WebGLRenderingContext-drawingBufferWidth"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.WebGLRenderingContext.drawingBufferWidth)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://registry.khronos.org/webgl/specs/latest/1.0/#DOM-WebGLRenderingContext-drawingBufferWidth",
+        "anchorVerified": "verified",
+        "crawled": "17 July 2026",
+        "shortname": "webgl1",
+        "status": "Editor's Draft",
+        "title": "WebGL Specification",
+        "url": "https://registry.khronos.org/webgl/specs/latest/1.0/"
+      },
+      "type": "GLsizei",
+      "valueRules": {
+        "range": {
+          "max": 2147483647,
+          "min": -2147483648
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "wpt": [
+        "webgl/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webgl/idlharness.any.js"
+        }
+      ]
+    },
+    {
+      "api": "WebGLRenderingContext.getContextAttributes()",
+      "bcd": {
+        "key": "api.WebGLRenderingContext.getContextAttributes",
+        "support": {
+          "chrome": {
+            "versionAdded": "9"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "4"
+          },
+          "safari": {
+            "versionAdded": "5.1"
+          }
+        }
+      },
+      "definedOn": "WebGLRenderingContextBase (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [
+        "WebGLHandlesContextLoss"
+      ],
+      "group": "webgl",
+      "hosts": [
+        "WebGLRenderingContext"
+      ],
+      "interface": "WebGLRenderingContext",
+      "kind": "idl-operation",
+      "member": "getContextAttributes",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/context/context-attributes-alpha-depth-stencil-antialias.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        },
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/state/gl-get-calls.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        },
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/extensions/get-extension.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        }
+      ],
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "gpu.powerPreference"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "getContextAttributes()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#WebGLContextAttributes"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.WebGLRenderingContext.getContextAttributes)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://registry.khronos.org/webgl/specs/latest/1.0/#WebGLContextAttributes",
+        "anchorVerified": "verified",
+        "crawled": "17 July 2026",
+        "shortname": "webgl1",
+        "status": "Editor's Draft",
+        "title": "WebGL Specification",
+        "url": "https://registry.khronos.org/webgl/specs/latest/1.0/"
+      },
+      "type": "WebGLContextAttributes?",
+      "valueRules": {
+        "interface": "WebGLContextAttributes",
+        "nullable": true,
+        "status": "spec-rule",
+        "type": "WebGLContextAttributes or null"
+      },
+      "wpt": [
+        "webgl/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webgl/idlharness.any.js"
+        }
+      ]
+    },
+    {
+      "api": "WebGLRenderingContext.getExtension()",
+      "bcd": {
+        "key": "api.WebGLRenderingContext.getExtension",
+        "support": {
+          "chrome": {
+            "versionAdded": "9"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "4"
+          },
+          "safari": {
+            "versionAdded": "5.1"
+          }
+        }
+      },
+      "definedOn": "WebGLRenderingContextBase (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "webgl",
+      "hosts": [
+        "WebGLRenderingContext"
+      ],
+      "interface": "WebGLRenderingContext",
+      "kind": "idl-operation",
+      "member": "getExtension",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/state/gl-get-calls.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        },
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/extensions/get-extension.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        }
+      ],
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "gpu.powerPreference"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "getExtension(DOMString name)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#EXTENSION_QUERIES"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.WebGLRenderingContext.getExtension)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://registry.khronos.org/webgl/specs/latest/1.0/#EXTENSION_QUERIES",
+        "anchorVerified": "verified",
+        "crawled": "17 July 2026",
+        "shortname": "webgl1",
+        "status": "Editor's Draft",
+        "title": "WebGL Specification",
+        "url": "https://registry.khronos.org/webgl/specs/latest/1.0/"
+      },
+      "type": "object?",
+      "valueRules": {
+        "interface": "object",
+        "nullable": true,
+        "status": "spec-rule",
+        "type": "object or null"
+      },
+      "wpt": [
+        "webgl/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webgl/compressed-tex-sub-image-2d-without-base-image.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webgl/idlharness.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webgl/texStorage-format-checks.html"
+        }
+      ]
+    },
+    {
+      "api": "WebGLRenderingContext.getParameter()",
+      "bcd": {
+        "key": "api.WebGLRenderingContext.getParameter",
+        "support": {
+          "chrome": {
+            "versionAdded": "9"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "4"
+          },
+          "safari": {
+            "versionAdded": "5.1"
+          }
+        }
+      },
+      "definedOn": "WebGLRenderingContextBase (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "webgl",
+      "hosts": [
+        "WebGLRenderingContext"
+      ],
+      "interface": "WebGLRenderingContext",
+      "kind": "idl-operation",
+      "member": "getParameter",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/state/gl-get-calls.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        },
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/extensions/get-extension.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        }
+      ],
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "gpu.powerPreference"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "getParameter(GLenum pname)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#GETPARAMETER"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "5.14.3",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#GETPARAMETER"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.WebGLRenderingContext.getParameter)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://registry.khronos.org/webgl/specs/latest/1.0/#GETPARAMETER",
+        "anchorVerified": "verified",
+        "crawled": "17 July 2026",
+        "shortname": "webgl1",
+        "status": "Editor's Draft",
+        "title": "WebGL Specification",
+        "url": "https://registry.khronos.org/webgl/specs/latest/1.0/"
+      },
+      "type": "any",
+      "valueRules": {
+        "derivedFrom": "gpu.ref, gpu.backend",
+        "numericParameters": "implementation-dependent GPU/driver limits: harvested per GPU part and backend (R3)",
+        "status": "spec-rule",
+        "strings": {
+          "RENDERER": "renderer name, stable across releases",
+          "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 1.0[ <vendor-specific>] (WebGL 2: WebGL GLSL ES 3.00...)",
+          "VENDOR": "company responsible for the WebGL implementation, stable across releases",
+          "VERSION": "WebGL 1.0[ <vendor-specific>] (WebGL 2: WebGL 2.0...)"
+        },
+        "type": "any"
+      },
+      "wpt": [
+        "webgl/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webgl/copyTexImage2D-unsized-effective-format.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webgl/framebuffer-initial-state.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "webgl/getParameter-stencil-masks.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "webgl/getParameter-texture-binding-webgl1.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webgl/idlharness.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webgl/stencilMaskSeparate-front-and-back.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webgl/texImage2D-source-ignores-unpack-alignment.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webgl/texImage3D-size-limits.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webgl/webgl2-drawing-buffer-bits.html"
+        }
+      ]
+    },
+    {
+      "api": "WebGLRenderingContext.getShaderPrecisionFormat()",
+      "bcd": {
+        "key": "api.WebGLRenderingContext.getShaderPrecisionFormat",
+        "support": {
+          "chrome": {
+            "versionAdded": "9"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "4"
+          },
+          "safari": {
+            "versionAdded": "5.1"
+          }
+        }
+      },
+      "definedOn": "WebGLRenderingContextBase (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "webgl",
+      "hosts": [
+        "WebGLRenderingContext"
+      ],
+      "interface": "WebGLRenderingContext",
+      "kind": "idl-operation",
+      "member": "getShaderPrecisionFormat",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/misc/shader-precision-format.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        },
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/state/gl-get-calls.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        },
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/extensions/get-extension.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        }
+      ],
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "gpu.powerPreference"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "getShaderPrecisionFormat(GLenum shadertype, GLenum precisiontype)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#WebGLShaderPrecisionFormat"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.WebGLRenderingContext.getShaderPrecisionFormat)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://registry.khronos.org/webgl/specs/latest/1.0/#WebGLShaderPrecisionFormat",
+        "anchorVerified": "verified",
+        "crawled": "17 July 2026",
+        "shortname": "webgl1",
+        "status": "Editor's Draft",
+        "title": "WebGL Specification",
+        "url": "https://registry.khronos.org/webgl/specs/latest/1.0/"
+      },
+      "type": "WebGLShaderPrecisionFormat?",
+      "valueRules": {
+        "derivedFrom": "gpu.ref, gpu.backend",
+        "interface": "WebGLShaderPrecisionFormat",
+        "nullable": true,
+        "precisionTypes": [
+          "LOW_FLOAT",
+          "MEDIUM_FLOAT",
+          "HIGH_FLOAT",
+          "LOW_INT",
+          "MEDIUM_INT",
+          "HIGH_INT"
+        ],
+        "shaderTypes": [
+          "FRAGMENT_SHADER",
+          "VERTEX_SHADER"
+        ],
+        "status": "spec-rule",
+        "type": "WebGLShaderPrecisionFormat or null"
+      },
+      "wpt": [
+        "webgl/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webgl/idlharness.any.js"
+        }
+      ]
+    },
+    {
+      "api": "WebGLRenderingContext.getSupportedExtensions()",
+      "bcd": {
+        "key": "api.WebGLRenderingContext.getSupportedExtensions",
+        "support": {
+          "chrome": {
+            "versionAdded": "9"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "4"
+          },
+          "safari": {
+            "versionAdded": "5.1"
+          }
+        }
+      },
+      "definedOn": "WebGLRenderingContextBase (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "webgl",
+      "hosts": [
+        "WebGLRenderingContext"
+      ],
+      "interface": "WebGLRenderingContext",
+      "kind": "idl-operation",
+      "member": "getSupportedExtensions",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/state/gl-get-calls.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        },
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/extensions/get-extension.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        }
+      ],
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "gpu.powerPreference"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "getSupportedExtensions()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#EXTENSION_QUERIES"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.WebGLRenderingContext.getSupportedExtensions)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://registry.khronos.org/webgl/specs/latest/1.0/#EXTENSION_QUERIES",
+        "anchorVerified": "verified",
+        "crawled": "17 July 2026",
+        "shortname": "webgl1",
+        "status": "Editor's Draft",
+        "title": "WebGL Specification",
+        "url": "https://registry.khronos.org/webgl/specs/latest/1.0/"
+      },
+      "type": "sequence<DOMString>?",
+      "valueRules": {
+        "derivedFrom": "gpu.ref, gpu.backend, browser.version",
+        "items": "extension name strings",
+        "nullable": true,
+        "status": "spec-rule",
+        "type": "array"
+      },
+      "wpt": [
+        "webgl/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webgl/idlharness.any.js"
+        }
+      ]
+    },
+    {
+      "api": "WebGLRenderingContext.isContextLost()",
+      "bcd": {
+        "key": "api.WebGLRenderingContext.isContextLost",
+        "support": {
+          "chrome": {
+            "versionAdded": "9"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "4"
+          },
+          "safari": {
+            "versionAdded": "5.1"
+          }
+        }
+      },
+      "definedOn": "WebGLRenderingContextBase (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [
+        "WebGLHandlesContextLoss"
+      ],
+      "group": "webgl",
+      "hosts": [
+        "WebGLRenderingContext"
+      ],
+      "interface": "WebGLRenderingContext",
+      "kind": "idl-operation",
+      "member": "isContextLost",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/state/gl-get-calls.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        },
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/extensions/get-extension.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        }
+      ],
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "gpu.powerPreference"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "isContextLost()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.WebGLRenderingContext.isContextLost)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://registry.khronos.org/webgl/specs/latest/1.0/",
+        "anchorVerified": "no-fragment",
+        "crawled": "17 July 2026",
+        "shortname": "webgl1",
+        "status": "Editor's Draft",
+        "title": "WebGL Specification",
+        "url": "https://registry.khronos.org/webgl/specs/latest/1.0/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "wpt": [
+        "webgl/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webgl/idlharness.any.js"
+        }
+      ]
+    },
+    {
+      "api": "WebGLShaderPrecisionFormat.precision",
+      "bcd": {
+        "key": "api.WebGLShaderPrecisionFormat.precision",
+        "support": {
+          "chrome": {
+            "versionAdded": "9"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "4"
+          },
+          "safari": {
+            "versionAdded": "5.1"
+          }
+        }
+      },
+      "definedOn": "WebGLShaderPrecisionFormat",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "webgl",
+      "hosts": [
+        "WebGLShaderPrecisionFormat"
+      ],
+      "interface": "WebGLShaderPrecisionFormat",
+      "kind": "idl-attribute",
+      "member": "precision",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/misc/shader-precision-format.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        },
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/state/gl-get-calls.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        },
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/extensions/get-extension.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        }
+      ],
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "gpu.powerPreference"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#DOM-WebGLShaderPrecisionFormat-precision"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#WebGLShaderPrecisionFormat"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.WebGLShaderPrecisionFormat.precision)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://registry.khronos.org/webgl/specs/latest/1.0/#DOM-WebGLShaderPrecisionFormat-precision",
+        "anchorVerified": "verified",
+        "crawled": "17 July 2026",
+        "shortname": "webgl1",
+        "status": "Editor's Draft",
+        "title": "WebGL Specification",
+        "url": "https://registry.khronos.org/webgl/specs/latest/1.0/"
+      },
+      "type": "GLint",
+      "valueRules": {
+        "meaning": "bits of precision",
+        "range": {
+          "max": 2147483647,
+          "min": -2147483648
+        },
+        "status": "spec-rule",
+        "type": "integer"
+      },
+      "via": "WebGLRenderingContext.getShaderPrecisionFormat()",
+      "wpt": [
+        "webgl/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webgl/attached-shaders-after-delete.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webgl/getUniformLocation-uniform-block-member.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webgl/idlharness.any.js"
+        }
+      ]
+    },
+    {
+      "api": "WebGLShaderPrecisionFormat.rangeMax",
+      "bcd": {
+        "key": "api.WebGLShaderPrecisionFormat.rangeMax",
+        "support": {
+          "chrome": {
+            "versionAdded": "9"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "4"
+          },
+          "safari": {
+            "versionAdded": "5.1"
+          }
+        }
+      },
+      "definedOn": "WebGLShaderPrecisionFormat",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "webgl",
+      "hosts": [
+        "WebGLShaderPrecisionFormat"
+      ],
+      "interface": "WebGLShaderPrecisionFormat",
+      "kind": "idl-attribute",
+      "member": "rangeMax",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/misc/shader-precision-format.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        },
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/state/gl-get-calls.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        },
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/extensions/get-extension.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        }
+      ],
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "gpu.powerPreference"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#DOM-WebGLShaderPrecisionFormat-rangeMax"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#WebGLShaderPrecisionFormat"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.WebGLShaderPrecisionFormat.rangeMax)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://registry.khronos.org/webgl/specs/latest/1.0/#DOM-WebGLShaderPrecisionFormat-rangeMax",
+        "anchorVerified": "verified",
+        "crawled": "17 July 2026",
+        "shortname": "webgl1",
+        "status": "Editor's Draft",
+        "title": "WebGL Specification",
+        "url": "https://registry.khronos.org/webgl/specs/latest/1.0/"
+      },
+      "type": "GLint",
+      "valueRules": {
+        "meaning": "log2 of |maximum representable value|",
+        "range": {
+          "max": 2147483647,
+          "min": -2147483648
+        },
+        "status": "spec-rule",
+        "type": "integer"
+      },
+      "via": "WebGLRenderingContext.getShaderPrecisionFormat()",
+      "wpt": [
+        "webgl/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webgl/idlharness.any.js"
+        }
+      ]
+    },
+    {
+      "api": "WebGLShaderPrecisionFormat.rangeMin",
+      "bcd": {
+        "key": "api.WebGLShaderPrecisionFormat.rangeMin",
+        "support": {
+          "chrome": {
+            "versionAdded": "9"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "4"
+          },
+          "safari": {
+            "versionAdded": "5.1"
+          }
+        }
+      },
+      "definedOn": "WebGLShaderPrecisionFormat",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "webgl",
+      "hosts": [
+        "WebGLShaderPrecisionFormat"
+      ],
+      "interface": "WebGLShaderPrecisionFormat",
+      "kind": "idl-attribute",
+      "member": "rangeMin",
+      "otherTests": [
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/misc/shader-precision-format.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        },
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/state/gl-get-calls.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        },
+        {
+          "exists": true,
+          "path": "sdk/tests/conformance/extensions/get-extension.html",
+          "repo": "KhronosGroup/WebGL",
+          "revision": "39443210f7f81db4773eb104facadfb85d05dfa4"
+        }
+      ],
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "gpu.powerPreference"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#DOM-WebGLShaderPrecisionFormat-rangeMin"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#WebGLShaderPrecisionFormat"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.WebGLShaderPrecisionFormat.rangeMin)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://registry.khronos.org/webgl/specs/latest/1.0/#DOM-WebGLShaderPrecisionFormat-rangeMin",
+        "anchorVerified": "verified",
+        "crawled": "17 July 2026",
+        "shortname": "webgl1",
+        "status": "Editor's Draft",
+        "title": "WebGL Specification",
+        "url": "https://registry.khronos.org/webgl/specs/latest/1.0/"
+      },
+      "type": "GLint",
+      "valueRules": {
+        "meaning": "log2 of |minimum representable value|",
+        "range": {
+          "max": 2147483647,
+          "min": -2147483648
+        },
+        "status": "spec-rule",
+        "type": "integer"
+      },
+      "via": "WebGLRenderingContext.getShaderPrecisionFormat()",
+      "wpt": [
+        "webgl/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webgl/idlharness.any.js"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "summary": "WebGL getParameter(VERSION) has the form 'WebGL 1.0 <vendor-specific>' and SHADING_LANGUAGE_VERSION 'WebGL GLSL ES 1.0 <vendor-specific>'; VENDOR is the company responsible for the WebGL implementation and RENDERER a renderer name, both stable across releases (browsers report masked values). The WEBGL_debug_renderer_info extension adds UNMASKED_VENDOR_WEBGL (0x9245) and UNMASKED_RENDERER_WEBGL (0x9246), which return the underlying driver's VENDOR and RENDERER strings. getShaderPrecisionFormat() returns rangeMin/rangeMax (log2 of the representable range) and precision (bits). All other getParameter values are implementation-dependent GPU and driver limits, harvested per GPU part (R3), not spec-derived.",
+  "title": "WebGL 1 and 2 values that identify the GPU and driver"
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/brave-diff.schema.json",
+  "title": "Brave differences from Chromium (Shields, farbling, UA, feature overrides)",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "const": "brave-diff"
+    },
+    "revision": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object"
+        }
+      ]
+    },
+    "generated": {
+      "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "area",
+        "name",
+        "value",
+        "description",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "area": {
+          "enum": [
+            "shields-default",
+            "farbling",
+            "user-agent",
+            "feature-override",
+            "brave-feature",
+            "shields-logic",
+            "pref-default"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sources": {
+          "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/review"
+        }
+      }
+    }
+  }
+}

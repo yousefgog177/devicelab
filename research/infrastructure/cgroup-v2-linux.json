@@ -1,0 +1,67 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "benchmark scores; navigator.hardwareConcurrency under cpuset",
+        "basis": "whether Chromium counts affinity-restricted CPUs needs probing",
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "same",
+        "basis": "same",
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "perf-shaping",
+  "doctor": "cgroup2 mounted; controllers available in the session parent",
+  "id": "cgroup-v2-linux",
+  "limitations": [
+    {
+      "note": "cpu.max throttles in periods (default 100 ms), adding scheduling jitter that a slower CPU would not show; R11 timing probe should measure it.",
+      "status": "needs-probe"
+    }
+  ],
+  "mechanism": "cgroup-v2",
+  "needs": [
+    {
+      "kind": "kernel-config",
+      "status": "documented",
+      "value": "cgroup v2 unified hierarchy with cpu, cpuset, memory controllers enabled in the parent's cgroup.subtree_control"
+    },
+    {
+      "kind": "privilege",
+      "status": "unverified",
+      "value": "root or a delegated cgroup subtree (e.g. systemd user slice delegation)"
+    }
+  ],
+  "os": "linux",
+  "poc": {
+    "plan": "systemd-run --scope -p CPUQuota=50% -p AllowedCPUs=0-3 -p MemoryMax=4G around the browser; record Speedometer 3, hardwareConcurrency, OOM behaviour.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "performance.cpuThrottle",
+    "cpu.enforceCores",
+    "memory.enforceGB"
+  ],
+  "review": "cross-checked",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+    }
+  ],
+  "summary": "cgroup v2 controllers on the session's cgroup: cpu.max (\"$MAX $PERIOD\" bandwidth limit) for the calibrated CPU remainder, cpuset.cpus for enforceCores, memory.max for enforceGB.",
+  "test": "infra-tests/perf-cgroup.spec.ts"
+}

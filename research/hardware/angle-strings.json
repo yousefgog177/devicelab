@@ -1,0 +1,894 @@
+{
+  "angleRevision": "a7c669049dfa4981aa817c3132148d7e765645e2",
+  "angleRevisionSource": {
+    "checked": "2026-12-20",
+    "kind": "source",
+    "lines": "333",
+    "path": "DEPS",
+    "repo": "chromium/src",
+    "revision": "159.0.8154.112"
+  },
+  "collector": "angle-strings",
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "backend": "d3d11",
+      "confirmedOnDevHost": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "family": "chromium",
+      "id": "angle-d3d11",
+      "kind": "format",
+      "os": "windows",
+      "review": "draft",
+      "rules": [
+        "{dxgiAdapterDescription} is DXGI_ADAPTER_DESC.Description from the driver (needs probe per GPU and driver).",
+        "{deviceId} is printed by gl::FmtHex: \"0x\" then 8 upper-case hex digits, zero padded.",
+        "\"Direct3D11on12\" replaces \"Direct3D11\" when ANGLE runs D3D11 on 12 (--use-angle=d3d11on12).",
+        "{sm} is 5_0 for feature levels 11_0 to 12_1, 4_1 for 10_1, 4_0 for 10_0.",
+        "Version element is \"D3D11\" for WebGL; non-WebGL contexts append \"-<driver version>\"."
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2360-2374",
+          "path": "src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2494-2505",
+          "path": "src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4380-4389",
+          "path": "src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "102",
+          "path": "src/common/log_utils.h",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "119",
+          "path": "src/common/log_utils.h",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "225-268",
+          "path": "src/libANGLE/renderer/driver_utils.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/notes/R3-probes/dev-host-edge159-angle-backends.json"
+        }
+      ],
+      "template": "ANGLE ({vendorShort}, {dxgiAdapterDescription} ({deviceId:0x%08X}) Direct3D11 vs_{sm} ps_{sm}, D3D11)"
+    },
+    {
+      "backend": "metal",
+      "family": "chromium",
+      "id": "angle-metal",
+      "kind": "format",
+      "mOneScope": false,
+      "os": "macos",
+      "review": "draft",
+      "rules": [
+        "For WebGL the version element is the literal \"Unspecified Version\"."
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "188-213",
+          "path": "src/libANGLE/renderer/metal/DisplayMtl.mm",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        }
+      ],
+      "template": "ANGLE ({vendorShort}, ANGLE Metal Renderer: {MTLDevice.name}, Unspecified Version)"
+    },
+    {
+      "backend": "opengl",
+      "family": "chromium",
+      "id": "angle-opengl",
+      "kind": "format",
+      "os": "linux",
+      "review": "draft",
+      "rules": [
+        "Vendor and renderer are the native driver GL_VENDOR and GL_RENDERER strings (commas removed).",
+        "On Linux with AMD, sanitizeAMDGPURendererString cuts the renderer at \", DRM \" (adding \")\") or at \" (DRM \".",
+        "For WebGL the version is \"OpenGL \" plus the GL_VERSION text up to the first space (e.g. a \"4.6 (Core Profile) Mesa ...\" version yields \"OpenGL 4.6\").",
+        "This is the default Linux backend: GetEGLInitDisplays adds ANGLE_OPENGL then ANGLE_OPENGLES when ANGLE D3D is unavailable, and ANGLE Vulkan only when kDefaultANGLEVulkan (disabled by default) is on and Skia uses Vulkan. A field-trial seed can change this, so the harvest probe must confirm it."
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "189-210",
+          "path": "src/libANGLE/renderer/gl/DisplayGL.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "37-52",
+          "path": "src/libANGLE/renderer/gl/DisplayGL.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "57-83",
+          "path": "src/libANGLE/renderer/gl/DisplayGL.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2593",
+          "path": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "86-145",
+          "path": "ui/gl/init/gl_display_initializer.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "411-412",
+          "path": "ui/gl/gl_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "template": "ANGLE ({GL_VENDOR}, {GL_RENDERER (AMD: DRM/kernel suffix stripped)}, OpenGL {first token of GL_VERSION})"
+    },
+    {
+      "backend": "vulkan",
+      "confirmedOnDevHost": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 5070 Ti (0x00002C05)), NVIDIA)",
+      "family": "chromium",
+      "id": "angle-vulkan",
+      "kind": "format",
+      "os": "windows, linux",
+      "review": "draft",
+      "rules": [
+        "The Vulkan API version is the device apiVersion (driver dependent: needs probe).",
+        "For WebGL the version element is the driver name only; non-WebGL appends \"-<decoded driver version>\"."
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5365-5392",
+          "path": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5395-5408",
+          "path": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "102",
+          "path": "src/common/log_utils.h",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/notes/R3-probes/dev-host-edge159-angle-backends.json"
+        }
+      ],
+      "template": "ANGLE ({vendorShort}, Vulkan {apiMajor}.{apiMinor}.{apiPatch} ({\"NVIDIA \" if NVIDIA}{VkPhysicalDeviceProperties.deviceName} ({deviceID:0x%08X})), {VkPhysicalDeviceDriverProperties.driverName or vendorShort})"
+    },
+    {
+      "applies": "All ANGLE backends: UNMASKED_RENDERER_WEBGL in Chrome, Edge and Brave (Blink returns ANGLE GL_RENDERER unchanged through the passthrough command decoder)",
+      "family": "chromium",
+      "id": "chromium-angle-frontend",
+      "kind": "format",
+      "review": "draft",
+      "rules": [
+        "Commas are removed from each of the three elements before joining (so commas only appear as the two separators).",
+        "WebGL contexts call generateRendererString(includeFullVersion = !isWebGL()), so the driver version is omitted from {backendVersion} for WebGL.",
+        "The ANGLE_GL_RENDERER environment variable overrides the whole string."
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2809-2810",
+          "path": "src/libANGLE/Display.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2799-2807",
+          "path": "src/libANGLE/Display.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3677",
+          "path": "src/libANGLE/Context.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4356-4373",
+          "path": "third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1892-1916",
+          "path": "gpu/command_buffer/service/gles2_cmd_decoder_passthrough_doers.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "template": "ANGLE ({backendVendor}, {backendRendererDescription}, {backendVersion})"
+    },
+    {
+      "applies": "gl.RENDERER and gl.VENDOR without the debug extension",
+      "family": "chromium",
+      "id": "chromium-masked",
+      "kind": "format",
+      "review": "draft",
+      "rules": [],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4262",
+          "path": "third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/notes/R3-probes/dev-host-edge159-angle-backends.json"
+        }
+      ],
+      "template": "RENDERER = \"WebKit WebGL\"; VENDOR = \"WebKit\""
+    },
+    {
+      "applies": "UNMASKED_VENDOR_WEBGL",
+      "confirmedOnDevHost": "Google Inc. (NVIDIA)",
+      "family": "chromium",
+      "id": "chromium-unmasked-vendor",
+      "kind": "format",
+      "review": "draft",
+      "rules": [
+        "{backendVendor} is the backend getVendorString(); for D3D11, Vulkan and Metal this is ANGLE GetVendorString(PCI vendor id): {\"AMD\":\"AMD\",\"ARM\":\"ARM\",\"APPLE\":\"Apple\",\"BROADCOM\":\"Broadcom\",\"GOOGLE\":\"Google\",\"INTEL\":\"Intel\",\"MESA\":\"Mesa\",\"MICROSOFT\":\"Microsoft\",\"NVIDIA\":\"NVIDIA\",\"POWERVR\":\"Imagination Technologies\",\"QUALCOMM_DXGI\":\"Qualcomm\",\"SAMSUNG\":\"Samsung Electronics Co., Ltd.\",\"VIVANTE\":\"Vivante\",\"VMWARE\":\"VMware\",\"VIRTIO\":\"VirtIO\"}"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2760-2765",
+          "path": "src/libANGLE/Display.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "225-268",
+          "path": "src/libANGLE/renderer/driver_utils.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/notes/R3-probes/dev-host-edge159-angle-backends.json"
+        }
+      ],
+      "template": "Google Inc. ({backendVendor})"
+    },
+    {
+      "applies": "GPUAdapterInfo",
+      "family": "chromium",
+      "id": "chromium-webgpu-adapter-info",
+      "kind": "format",
+      "review": "draft",
+      "rules": [
+        "Blink copies wgpu AdapterInfo vendor/architecture/device/description; the dev-host probe shows device and description empty in an ordinary session. The masking point is in Dawn/Chromium adapter-info handling and is to be cited by the next pass."
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "98-106",
+          "path": "third_party/blink/renderer/modules/webgpu/gpu_adapter.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/notes/R3-probes/dev-host-edge159-angle-backends.json"
+        }
+      ],
+      "status": "partial",
+      "template": "vendor = Dawn vendor name (lower case, e.g. \"nvidia\"); architecture = Dawn architecture name (e.g. \"blackwell\"); device = \"\"; description = \"\" in ordinary sessions"
+    },
+    {
+      "family": "gecko",
+      "id": "firefox-webgl",
+      "kind": "format",
+      "os": "all",
+      "review": "draft",
+      "rules": [
+        "SanitizeRenderer maps the device name to a representative bucket (for example any GeForce with model number 900-7999 -> \"GeForce GTX 980\", prefixed \"NVIDIA \" when the string starts with NVIDIA; Radeon RX/R5/R7/R9 -> \"Radeon R9 200 Series\"; Intel \"...Graphics NNN\" with NNN < 1000 -> \"Intel(R) HD Graphics 400\"; Intel \"...Graphics\" with no number -> \"Intel(R) HD Graphics\") and appends \", or similar\".",
+        "ANGLE D3D strings keep the vendor and the \" Direct3D11 vs_5_0 ps_5_0\" suffix: \"ANGLE (<vendor>, <bucket> Direct3D11 vs_5_0 ps_5_0), or similar\".",
+        "Native GL strings: \"<name> OpenGL Engine\", \"<name>/PCIe/SSE2\" and \"<name> (<anything>)\" are reduced to <name> before bucketing.",
+        "Resist-fingerprinting targets (WebGLRenderInfo, WebGLRendererConstant) replace both with \"Mozilla\"."
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "297-376",
+          "path": "dom/canvas/SanitizeRenderer.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "25-224",
+          "path": "dom/canvas/SanitizeRenderer.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2568-2583",
+          "path": "dom/canvas/ClientWebGLContext.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2533-2550",
+          "path": "dom/canvas/ClientWebGLContext.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "21196-21199",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "21007-21010",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "template": "UNMASKED_RENDERER_WEBGL = SanitizeRenderer(raw GL_RENDERER) when webgl.sanitize-unmasked-renderer (default true); RENDERER = the same sanitised string when webgl.enable-renderer-query (default true), else \"Mozilla\"; VENDOR = \"Mozilla\"; UNMASKED_VENDOR_WEBGL = raw GL vendor unless a fingerprinting-protection target applies"
+    },
+    {
+      "device": "0x7480",
+      "gpu": "amd-radeon-rx-7600",
+      "kind": "subject-strings",
+      "pciName": "Navi 33 [Radeon RX 7600/7600 XT/7600M XT/7600S/7700S / PRO W7600]",
+      "probe": "Harvest probe on a reference host with this GPU: read UNMASKED_RENDERER_WEBGL/UNMASKED_VENDOR_WEBGL, RENDERER/VENDOR and GPUAdapterInfo in each M1 browser and backend (tools/collectors/angle-strings/probe/probe.html).",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2809-2810",
+          "path": "src/libANGLE/Display.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2360-2374",
+          "path": "src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5365-5392",
+          "path": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "189-210",
+          "path": "src/libANGLE/renderer/gl/DisplayGL.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "297-376",
+          "path": "dom/canvas/SanitizeRenderer.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "kind": "dataset",
+          "name": "pci.ids (PCI ID Repository)",
+          "retrieved": "2026-12-20",
+          "url": "research/hardware/pci-ids.json"
+        }
+      ],
+      "strings": {
+        "windows:chromium/d3d11": {
+          "appliesTo": [
+            "chrome-159",
+            "edge-159",
+            "brave-1.101 (unverified: Brave farbling may alter, see R2 brave-diff)"
+          ],
+          "fixedParts": {
+            "deviceId": "0x00007480",
+            "shaderModel": "5_0 (assumes D3D feature level >= 11_0)",
+            "vendorShort": "AMD",
+            "version": "D3D11"
+          },
+          "format": "angle-d3d11",
+          "open": [
+            "dxgiAdapterDescription"
+          ],
+          "status": "needs-probe",
+          "template": "ANGLE (AMD, {dxgiAdapterDescription} (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "windows:chromium/vendor": {
+          "format": "chromium-unmasked-vendor",
+          "status": "derived-from-source",
+          "value": "Google Inc. (AMD)"
+        }
+      },
+      "vendor": "0x1002"
+    },
+    {
+      "device": "0x7d55",
+      "gpu": "intel-arc-graphics-mtl",
+      "kind": "subject-strings",
+      "pciName": "Meteor Lake-P [Intel Arc Graphics]",
+      "probe": "Harvest probe on a reference host with this GPU: read UNMASKED_RENDERER_WEBGL/UNMASKED_VENDOR_WEBGL, RENDERER/VENDOR and GPUAdapterInfo in each M1 browser and backend (tools/collectors/angle-strings/probe/probe.html).",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2809-2810",
+          "path": "src/libANGLE/Display.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2360-2374",
+          "path": "src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5365-5392",
+          "path": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "189-210",
+          "path": "src/libANGLE/renderer/gl/DisplayGL.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "297-376",
+          "path": "dom/canvas/SanitizeRenderer.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "kind": "dataset",
+          "name": "pci.ids (PCI ID Repository)",
+          "retrieved": "2026-12-20",
+          "url": "research/hardware/pci-ids.json"
+        }
+      ],
+      "strings": {
+        "windows:chromium/d3d11": {
+          "appliesTo": [
+            "chrome-159",
+            "edge-159",
+            "brave-1.101 (unverified: Brave farbling may alter, see R2 brave-diff)"
+          ],
+          "fixedParts": {
+            "deviceId": "0x00007D55",
+            "shaderModel": "5_0 (assumes D3D feature level >= 11_0)",
+            "vendorShort": "Intel",
+            "version": "D3D11"
+          },
+          "format": "angle-d3d11",
+          "open": [
+            "dxgiAdapterDescription"
+          ],
+          "status": "needs-probe",
+          "template": "ANGLE (Intel, {dxgiAdapterDescription} (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "windows:chromium/vendor": {
+          "format": "chromium-unmasked-vendor",
+          "status": "derived-from-source",
+          "value": "Google Inc. (Intel)"
+        }
+      },
+      "vendor": "0x8086"
+    },
+    {
+      "device": "0x9a49",
+      "gpu": "intel-iris-xe-tgl-gt2",
+      "kind": "subject-strings",
+      "pciName": "11th Gen Core Processor GT2 [Iris Xe Graphics]",
+      "probe": "Harvest probe on a reference host with this GPU: read UNMASKED_RENDERER_WEBGL/UNMASKED_VENDOR_WEBGL, RENDERER/VENDOR and GPUAdapterInfo in each M1 browser and backend (tools/collectors/angle-strings/probe/probe.html).",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2809-2810",
+          "path": "src/libANGLE/Display.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2360-2374",
+          "path": "src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5365-5392",
+          "path": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "189-210",
+          "path": "src/libANGLE/renderer/gl/DisplayGL.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "297-376",
+          "path": "dom/canvas/SanitizeRenderer.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "kind": "dataset",
+          "name": "pci.ids (PCI ID Repository)",
+          "retrieved": "2026-12-20",
+          "url": "research/hardware/pci-ids.json"
+        }
+      ],
+      "strings": {
+        "windows:chromium/d3d11": {
+          "appliesTo": [
+            "chrome-159",
+            "edge-159",
+            "brave-1.101 (unverified: Brave farbling may alter, see R2 brave-diff)"
+          ],
+          "fixedParts": {
+            "deviceId": "0x00009A49",
+            "shaderModel": "5_0 (assumes D3D feature level >= 11_0)",
+            "vendorShort": "Intel",
+            "version": "D3D11"
+          },
+          "format": "angle-d3d11",
+          "open": [
+            "dxgiAdapterDescription"
+          ],
+          "status": "needs-probe",
+          "template": "ANGLE (Intel, {dxgiAdapterDescription} (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "windows:chromium/vendor": {
+          "format": "chromium-unmasked-vendor",
+          "status": "derived-from-source",
+          "value": "Google Inc. (Intel)"
+        }
+      },
+      "vendor": "0x8086"
+    },
+    {
+      "device": "0x4680",
+      "gpu": "intel-uhd-770-adl-s",
+      "kind": "subject-strings",
+      "pciName": "Alder Lake-S GT1 [UHD Graphics 770]",
+      "probe": "Harvest probe on a reference host with this GPU: read UNMASKED_RENDERER_WEBGL/UNMASKED_VENDOR_WEBGL, RENDERER/VENDOR and GPUAdapterInfo in each M1 browser and backend (tools/collectors/angle-strings/probe/probe.html).",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2809-2810",
+          "path": "src/libANGLE/Display.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2360-2374",
+          "path": "src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5365-5392",
+          "path": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "189-210",
+          "path": "src/libANGLE/renderer/gl/DisplayGL.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "297-376",
+          "path": "dom/canvas/SanitizeRenderer.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "kind": "dataset",
+          "name": "pci.ids (PCI ID Repository)",
+          "retrieved": "2026-12-20",
+          "url": "research/hardware/pci-ids.json"
+        }
+      ],
+      "strings": {
+        "linux:chromium/opengl": {
+          "appliesTo": [
+            "chrome-159"
+          ],
+          "format": "angle-opengl",
+          "open": [
+            "GL_VENDOR",
+            "GL_RENDERER",
+            "glVersionMajorMinor"
+          ],
+          "status": "needs-probe",
+          "template": "ANGLE ({GL_VENDOR}, {GL_RENDERER}, OpenGL {glVersionMajorMinor})"
+        },
+        "linux:chromium/vendor": {
+          "format": "chromium-unmasked-vendor",
+          "open": [
+            "GL_VENDOR"
+          ],
+          "status": "needs-probe",
+          "template": "Google Inc. ({GL_VENDOR})"
+        },
+        "linux:firefox/unmaskedRenderer": {
+          "appliesTo": [
+            "firefox-162"
+          ],
+          "format": "firefox-webgl",
+          "predicted": "Intel(R) HD Graphics 400, or similar",
+          "predictedFrom": "hypothetical raw GL_RENDERER \"Mesa Intel(R) UHD Graphics 770 (driver codename)\" built from the pci.ids marketing name; only the model-number tokens affect the bucket",
+          "status": "needs-probe"
+        }
+      },
+      "vendor": "0x8086"
+    },
+    {
+      "device": "0x2882",
+      "gpu": "nvidia-geforce-rtx-4060",
+      "kind": "subject-strings",
+      "pciName": "AD107 [GeForce RTX 4060]",
+      "probe": "Harvest probe on a reference host with this GPU: read UNMASKED_RENDERER_WEBGL/UNMASKED_VENDOR_WEBGL, RENDERER/VENDOR and GPUAdapterInfo in each M1 browser and backend (tools/collectors/angle-strings/probe/probe.html).",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2809-2810",
+          "path": "src/libANGLE/Display.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2360-2374",
+          "path": "src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5365-5392",
+          "path": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "189-210",
+          "path": "src/libANGLE/renderer/gl/DisplayGL.cpp",
+          "repo": "angle/angle",
+          "revision": "a7c669049dfa4981aa817c3132148d7e765645e2"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "297-376",
+          "path": "dom/canvas/SanitizeRenderer.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "kind": "dataset",
+          "name": "pci.ids (PCI ID Repository)",
+          "retrieved": "2026-12-20",
+          "url": "research/hardware/pci-ids.json"
+        }
+      ],
+      "strings": {
+        "linux:chromium/opengl": {
+          "appliesTo": [
+            "chrome-159"
+          ],
+          "format": "angle-opengl",
+          "open": [
+            "GL_VENDOR",
+            "GL_RENDERER",
+            "glVersionMajorMinor"
+          ],
+          "status": "needs-probe",
+          "template": "ANGLE ({GL_VENDOR}, {GL_RENDERER}, OpenGL {glVersionMajorMinor})"
+        },
+        "linux:chromium/vendor": {
+          "format": "chromium-unmasked-vendor",
+          "open": [
+            "GL_VENDOR"
+          ],
+          "status": "needs-probe",
+          "template": "Google Inc. ({GL_VENDOR})"
+        },
+        "linux:firefox/unmaskedRenderer": {
+          "appliesTo": [
+            "firefox-162"
+          ],
+          "format": "firefox-webgl",
+          "predicted": "NVIDIA GeForce GTX 980, or similar",
+          "predictedFrom": "hypothetical raw GL_RENDERER \"NVIDIA GeForce RTX 4060/PCIe/SSE2\" built from the pci.ids marketing name; only the model-number tokens affect the bucket",
+          "status": "needs-probe"
+        },
+        "windows:chromium/d3d11": {
+          "appliesTo": [
+            "chrome-159",
+            "edge-159",
+            "brave-1.101 (unverified: Brave farbling may alter, see R2 brave-diff)"
+          ],
+          "fixedParts": {
+            "deviceId": "0x00002882",
+            "shaderModel": "5_0 (assumes D3D feature level >= 11_0)",
+            "vendorShort": "NVIDIA",
+            "version": "D3D11"
+          },
+          "format": "angle-d3d11",
+          "open": [
+            "dxgiAdapterDescription"
+          ],
+          "status": "needs-probe",
+          "template": "ANGLE (NVIDIA, {dxgiAdapterDescription} (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "windows:chromium/vendor": {
+          "format": "chromium-unmasked-vendor",
+          "status": "derived-from-source",
+          "value": "Google Inc. (NVIDIA)"
+        }
+      },
+      "vendor": "0x10de"
+    }
+  ],
+  "revision": "chromium 159.0.8154.112; angle a7c669049dfa4981aa817c3132148d7e765645e2; firefox FIREFOX_162_0_1_RELEASE",
+  "vendorNames": {
+    "AMD": "AMD",
+    "APPLE": "Apple",
+    "ARM": "ARM",
+    "BROADCOM": "Broadcom",
+    "GOOGLE": "Google",
+    "INTEL": "Intel",
+    "MESA": "Mesa",
+    "MICROSOFT": "Microsoft",
+    "NVIDIA": "NVIDIA",
+    "POWERVR": "Imagination Technologies",
+    "QUALCOMM_DXGI": "Qualcomm",
+    "SAMSUNG": "Samsung Electronics Co., Ltd.",
+    "VIRTIO": "VirtIO",
+    "VIVANTE": "Vivante",
+    "VMWARE": "VMware"
+  }
+}

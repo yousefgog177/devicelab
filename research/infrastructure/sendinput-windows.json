@@ -1,0 +1,77 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "KeyboardEvent / MouseEvent / Pointer Events (isTrusted true)",
+        "basis": "OS-level input",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "same",
+        "basis": "OS-level input",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "input-injection",
+  "doctor": "agent runs in the console session of the grid user; desktop unlocked",
+  "id": "sendinput-windows",
+  "limitations": [
+    {
+      "note": "SendInput failure due to UIPI is silent (neither return value nor GetLastError indicates it).",
+      "status": "documented"
+    },
+    {
+      "note": "Low-level hooks can see the LLMHF_INJECTED/LLKHF_INJECTED flag; pages cannot.",
+      "status": "unverified"
+    }
+  ],
+  "mechanism": "sendinput",
+  "needs": [
+    {
+      "kind": "privilege",
+      "status": "documented",
+      "value": "run in the interactive user session at integrity >= the browser's (medium); UIAccess manifest + signed binary in a secure location to reach higher IL"
+    },
+    {
+      "kind": "configuration",
+      "status": "unverified",
+      "value": "unlocked interactive desktop (no lock screen / secure desktop)"
+    }
+  ],
+  "os": "windows",
+  "poc": {
+    "plan": "Inject key and mouse sequences into Chrome, Edge, Firefox; log isTrusted, event timing and movementX/Y; compare to CDP Input.dispatch* events for the R12/R14 indicator study.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "input.keyboardLayout",
+    "input.pointer"
+  ],
+  "review": "cross-checked",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-sendinput"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-securityoverview"
+    }
+  ],
+  "summary": "SendInput inserts keyboard and mouse events into the input stream of the interactive desktop; events are subject to UIPI (only into processes at equal or lower integrity).",
+  "test": "infra-tests/input-sendinput.spec.ts"
+}

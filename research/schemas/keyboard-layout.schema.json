@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/keyboard-layout.schema.json",
+  "title": "research/os/keyboard-layouts.json: DOM code -> key maps per layout and modifier level",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "type": "string"
+    },
+    "revision": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "xkbFilesUsed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "layout",
+          "os",
+          "map",
+          "sources",
+          "review"
+        ],
+        "properties": {
+          "layout": {
+            "type": "string"
+          },
+          "os": {
+            "enum": [
+              "linux",
+              "windows",
+              "macos"
+            ]
+          },
+          "engine": {
+            "type": "string"
+          },
+          "xkb": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string"
+          },
+          "status": {
+            "const": "needs-probe"
+          },
+          "map": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "xkbKey": {
+                      "type": "string"
+                    },
+                    "xkbType": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "object"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "sources": {
+            "$ref": "common.schema.json#/$defs/sources"
+          },
+          "review": {
+            "$ref": "common.schema.json#/$defs/review"
+          }
+        }
+      }
+    }
+  }
+}

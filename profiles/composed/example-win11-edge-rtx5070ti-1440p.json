@@ -1,0 +1,42 @@
+{
+  "$schema": "../../packages/schema/json-schema/profile.schema.json",
+  "id": "example-win11-edge-rtx5070ti-1440p",
+  "extends": "example-win11-chromium-base",
+  "description": "EXAMPLE profile: Windows 11, Edge stable, NVIDIA GeForce RTX 5070 Ti (non-reference pilot part), 1440p at 125%. For tests and documentation only.",
+  "tags": {
+    "$append": [
+      "desktop"
+    ]
+  },
+  "browser": {
+    "ref": "browser/edge",
+    "version": "stable",
+    "settings": {
+      "zoom": 1
+    }
+  },
+  "gpu": {
+    "ref": "gpu/nvidia-rtx-5070-ti",
+    "backend": "d3d11",
+    "powerPreference": "high-performance"
+  },
+  "display": {
+    "ref": "display/1440p-125pct"
+  },
+  "cpu": {
+    "hardwareConcurrency": 16
+  },
+  "memory": {
+    "deviceMemoryGB": 8
+  },
+  "permissions": {
+    "geolocation": "prompt",
+    "notifications": "denied"
+  },
+  "provenance": {
+    "cpu.hardwareConcurrency": {
+      "record": "example:hand-written",
+      "note": "example value; no CPU part yet"
+    }
+  }
+}

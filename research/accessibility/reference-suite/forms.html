@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>R12 forms</title></head>
+<body><form>
+<label>Text <input data-ax="input-text" type="text"></label>
+<label for="em">Email</label><input data-ax="input-email" id="em" type="email">
+<input data-ax="input-tel" type="tel" aria-label="Phone">
+<input data-ax="input-url" type="url" title="Website">
+<input data-ax="input-password" type="password" placeholder="Password">
+<input data-ax="input-search" type="search" aria-labelledby="sl"><span id="sl">Search label</span>
+<input data-ax="input-list" list="dl1" aria-label="With list"><datalist data-ax="datalist" id="dl1"><option value="a"><option value="b"></datalist>
+<input data-ax="input-number" type="number" aria-label="Number">
+<input data-ax="input-range" type="range" aria-label="Range">
+<input data-ax="input-checkbox" type="checkbox" aria-label="Check">
+<input data-ax="input-switch" type="checkbox" switch aria-label="Switch">
+<input data-ax="input-radio" type="radio" name="r" aria-label="Radio">
+<input data-ax="input-button" type="button" value="Input button">
+<input data-ax="input-submit" type="submit">
+<input data-ax="input-reset" type="reset">
+<input data-ax="input-image" type="image" alt="Image button" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<input data-ax="input-file" type="file" aria-label="Upload">
+<input data-ax="input-color" type="color" aria-label="Colour">
+<input data-ax="input-date" type="date" aria-label="Date">
+<input data-ax="input-datetime-local" type="datetime-local" aria-label="When">
+<input data-ax="input-month" type="month" aria-label="Month">
+<input data-ax="input-week" type="week" aria-label="Week">
+<input data-ax="input-time" type="time" aria-label="Time">
+<input data-ax="input-hidden" type="hidden" value="h">
+<textarea data-ax="textarea" aria-label="Notes"></textarea>
+<select data-ax="select-combobox" aria-label="Single"><optgroup data-ax="optgroup" label="G"><option data-ax="option-menulist">One</option></optgroup></select>
+<select data-ax="select-listbox" multiple aria-label="Multi"><option data-ax="option-listbox">A</option><option>B</option></select>
+<button data-ax="button">Button <span aria-hidden="true">hidden part</span></button>
+<button data-ax="button-pressed" aria-pressed="true">Toggle</button>
+<fieldset data-ax="fieldset"><legend data-ax="legend">Group legend</legend><input aria-label="in fieldset"></fieldset>
+<output data-ax="output">42</output> <meter data-ax="meter" value="0.5" aria-label="Meter"></meter> <progress data-ax="progress" value="3" max="10" aria-label="Progress"></progress>
+<button data-ax="button-disabled" disabled>Disabled</button>
+<label data-ax="label">Standalone label</label>
+</form></body></html>

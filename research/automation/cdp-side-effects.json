@@ -1,0 +1,540 @@
+{
+  "generated": "2026-12-20",
+  "probe": "cdp-side-effects",
+  "protocolVersion": "devtools-protocol 0.0.1778351 (experimental flags per research/emulation/cdp-protocol.json)",
+  "records": [
+    {
+      "command": "Runtime.enable",
+      "experimental": false,
+      "facts": [
+        {
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "1204-1237",
+              "path": "src/inspector/v8-runtime-agent-impl.cc",
+              "repo": "v8/v8",
+              "revision": "ac27cdef9f6b34eb0df0842974001cc4fcca4dbc"
+            }
+          ],
+          "statement": "V8RuntimeAgentImpl::enable() asks the embedder to ensure all contexts in the group exist (beginEnsureAllContextsInGroup), sets the maximum call-stack size to capture to the default, reports all contexts, then replays every message in the context group's console-message storage through reportMessage()."
+        },
+        {
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "1218-1221",
+              "path": "src/inspector/v8-runtime-agent-impl.cc",
+              "repo": "v8/v8",
+              "revision": "ac27cdef9f6b34eb0df0842974001cc4fcca4dbc"
+            }
+          ],
+          "statement": "A code comment in enable() states that \"The message queue can be cleared by a getter during message formatting\", i.e. formatting replayed console messages can run page-defined getters."
+        },
+        {
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "582",
+              "path": "packages/playwright-core/src/server/chromium/crPage.ts",
+              "repo": "microsoft/playwright",
+              "revision": "v1.66.1"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "70",
+              "path": "packages/playwright-core/src/server/chromium/crServiceWorker.ts",
+              "repo": "microsoft/playwright",
+              "revision": "v1.66.1"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "323",
+              "path": "packages/puppeteer-core/src/cdp/FrameManager.ts",
+              "repo": "puppeteer/puppeteer",
+              "revision": "puppeteer-v26.3.0"
+            }
+          ],
+          "statement": "Playwright 1.66.1 sends Runtime.enable on every page/frame session and service-worker session; Puppeteer 26.3.0 sends it in FrameManager session initialisation."
+        }
+      ],
+      "id": "Runtime.enable",
+      "pageVisibleEffect": "needs-probe",
+      "probe": "cdp-side-effects",
+      "protocolDescription": "Enables reporting of execution contexts creation by means of executionContextCreated event. When the reporting gets enabled the event will be sent immediately for each existing execution context.",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1204-1237",
+          "path": "src/inspector/v8-runtime-agent-impl.cc",
+          "repo": "v8/v8",
+          "revision": "ac27cdef9f6b34eb0df0842974001cc4fcca4dbc"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1218-1221",
+          "path": "src/inspector/v8-runtime-agent-impl.cc",
+          "repo": "v8/v8",
+          "revision": "ac27cdef9f6b34eb0df0842974001cc4fcca4dbc"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "582",
+          "path": "packages/playwright-core/src/server/chromium/crPage.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "70",
+          "path": "packages/playwright-core/src/server/chromium/crServiceWorker.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "323",
+          "path": "packages/puppeteer-core/src/cdp/FrameManager.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "status": "needs-probe"
+    },
+    {
+      "command": "Debugger.enable",
+      "experimental": false,
+      "facts": [
+        {
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "494-536",
+              "path": "src/inspector/v8-debugger-agent-impl.cc",
+              "repo": "v8/v8",
+              "revision": "ac27cdef9f6b34eb0df0842974001cc4fcca4dbc"
+            }
+          ],
+          "statement": "V8DebuggerAgentImpl::enableImpl() enables the V8 debugger, re-announces every already-compiled script (getCompiledScripts → didParseSource) and restores breakpoint activity; enable() fails with \"Script execution is prohibited\" if the client cannot execute scripts."
+        },
+        {
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "544-633",
+              "path": "packages/playwright-core/src/server/chromium/crPage.ts",
+              "repo": "microsoft/playwright",
+              "revision": "v1.66.1"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "318-326",
+              "path": "packages/puppeteer-core/src/cdp/FrameManager.ts",
+              "repo": "puppeteer/puppeteer",
+              "revision": "puppeteer-v26.3.0"
+            }
+          ],
+          "statement": "Neither Playwright 1.66.1 crPage.ts nor Puppeteer 26.3.0 FrameManager.ts sends Debugger.enable during default session setup (not found in the files read)."
+        }
+      ],
+      "id": "Debugger.enable",
+      "pageVisibleEffect": "needs-probe",
+      "probe": "cdp-side-effects",
+      "protocolDescription": "Enables debugger for the given page. Clients should not assume that the debugging has been enabled until the result for this command is received.",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "494-536",
+          "path": "src/inspector/v8-debugger-agent-impl.cc",
+          "repo": "v8/v8",
+          "revision": "ac27cdef9f6b34eb0df0842974001cc4fcca4dbc"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "544-633",
+          "path": "packages/playwright-core/src/server/chromium/crPage.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "318-326",
+          "path": "packages/puppeteer-core/src/cdp/FrameManager.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "status": "needs-probe"
+    },
+    {
+      "command": "Page.addScriptToEvaluateOnNewDocument",
+      "experimental": false,
+      "facts": [
+        {
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "111,583-586,1197",
+              "path": "packages/playwright-core/src/server/chromium/crPage.ts",
+              "repo": "microsoft/playwright",
+              "revision": "v1.66.1"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "731-734",
+              "path": "packages/puppeteer-core/src/cdp/FrameManager.ts",
+              "repo": "puppeteer/puppeteer",
+              "revision": "puppeteer-v26.3.0"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "330",
+              "path": "packages/puppeteer-core/src/common/util.ts",
+              "repo": "puppeteer/puppeteer",
+              "revision": "puppeteer-v26.3.0"
+            }
+          ],
+          "statement": "Playwright registers an empty script in its utility world (__playwright_utility_world_<guid>) for every frame session and evaluates user init scripts in the main world with runImmediately; Puppeteer registers //# sourceURL=pptr:internal in its utility world."
+        }
+      ],
+      "id": "Page.addScriptToEvaluateOnNewDocument",
+      "pageVisibleEffect": "needs-probe",
+      "probe": "cdp-side-effects",
+      "protocolDescription": "Evaluates given script in every frame upon creation (before loading frame's scripts). Parameters: source; worldName (experimental): if specified, creates an isolated world with the given name and evaluates the script in it; includeCommandLineAPI; runImmediately (experimental).",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "111,583-586,1197",
+          "path": "packages/playwright-core/src/server/chromium/crPage.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "731-734",
+          "path": "packages/puppeteer-core/src/cdp/FrameManager.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "330",
+          "path": "packages/puppeteer-core/src/common/util.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "status": "needs-probe"
+    },
+    {
+      "command": "Page.createIsolatedWorld",
+      "experimental": false,
+      "facts": [
+        {
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "559-563",
+              "path": "packages/playwright-core/src/server/chromium/crPage.ts",
+              "repo": "microsoft/playwright",
+              "revision": "v1.66.1"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "745-748",
+              "path": "packages/puppeteer-core/src/cdp/FrameManager.ts",
+              "repo": "puppeteer/puppeteer",
+              "revision": "puppeteer-v26.3.0"
+            }
+          ],
+          "statement": "Both frameworks create a named utility world per frame with grantUniveralAccess: true."
+        }
+      ],
+      "id": "Page.createIsolatedWorld",
+      "pageVisibleEffect": "needs-probe",
+      "probe": "cdp-side-effects",
+      "protocolDescription": "Creates an isolated world for the given frame. Parameters: frameId; worldName; grantUniveralAccess (\"a powerful option, use with caution\"); contentSecurityPolicy; sandboxWorld (experimental).",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "559-563",
+          "path": "packages/playwright-core/src/server/chromium/crPage.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "745-748",
+          "path": "packages/puppeteer-core/src/cdp/FrameManager.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "status": "needs-probe"
+    },
+    {
+      "command": "Target.setAutoAttach",
+      "experimental": false,
+      "facts": [
+        {
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "91",
+              "path": "packages/playwright-core/src/server/chromium/crBrowser.ts",
+              "repo": "microsoft/playwright",
+              "revision": "v1.66.1"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "588,633",
+              "path": "packages/playwright-core/src/server/chromium/crPage.ts",
+              "repo": "microsoft/playwright",
+              "revision": "v1.66.1"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "171-172,269,433,525",
+              "path": "packages/puppeteer-core/src/cdp/TargetManager.ts",
+              "repo": "puppeteer/puppeteer",
+              "revision": "puppeteer-v26.3.0"
+            }
+          ],
+          "statement": "Playwright sets autoAttach with waitForDebuggerOnStart: true and flatten: true at browser level and on every page/frame session, then releases each target with Runtime.runIfWaitingForDebugger after its setup commands; Puppeteer does the same through TargetManager."
+        },
+        {
+          "sources": [
+            {
+              "kind": "dataset",
+              "name": "devtools-protocol",
+              "retrieved": "2026-12-20",
+              "url": "https://www.npmjs.com/package/devtools-protocol",
+              "version": "0.0.1778351"
+            }
+          ],
+          "statement": "Each new target (OOPIF, worker, popup) therefore starts paused until the client's setup round-trips complete; the per-target time cost is not documented in source and is a probe item."
+        }
+      ],
+      "id": "Target.setAutoAttach",
+      "pageVisibleEffect": "needs-probe",
+      "probe": "cdp-side-effects",
+      "protocolDescription": "Controls whether to automatically attach to new targets which are considered to be directly related to this one (for example, iframes or workers). waitForDebuggerOnStart: whether to pause new targets when attaching to them; use Runtime.runIfWaitingForDebugger to run paused targets.",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "91",
+          "path": "packages/playwright-core/src/server/chromium/crBrowser.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "588,633",
+          "path": "packages/playwright-core/src/server/chromium/crPage.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "171-172,269,433,525",
+          "path": "packages/puppeteer-core/src/cdp/TargetManager.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "status": "needs-probe"
+    },
+    {
+      "command": "Runtime.runIfWaitingForDebugger",
+      "experimental": false,
+      "facts": [],
+      "id": "Runtime.runIfWaitingForDebugger",
+      "pageVisibleEffect": "needs-probe",
+      "probe": "cdp-side-effects",
+      "protocolDescription": "Tells inspected instance to run if it was waiting for debugger to attach.",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ],
+      "status": "needs-probe"
+    },
+    {
+      "command": "Emulation.setAutomationOverride",
+      "experimental": true,
+      "facts": [
+        {
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "334,1221-1227,1269-1271",
+              "path": "third_party/blink/renderer/core/inspector/inspector_emulation_agent.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "81-88",
+              "path": "third_party/blink/renderer/core/frame/navigator.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ],
+          "statement": "Blink ORs the override into navigator.webdriver (enabled |= automation_override_) and resets it to false when the emulation agent is disabled."
+        }
+      ],
+      "id": "Emulation.setAutomationOverride",
+      "pageVisibleEffect": "needs-probe",
+      "probe": "cdp-side-effects",
+      "protocolDescription": "Allows overriding the automation flag.",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "334,1221-1227,1269-1271",
+          "path": "third_party/blink/renderer/core/inspector/inspector_emulation_agent.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "81-88",
+          "path": "third_party/blink/renderer/core/frame/navigator.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe"
+    },
+    {
+      "command": "Emulation.setFocusEmulationEnabled",
+      "experimental": true,
+      "facts": [
+        {
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "598",
+              "path": "packages/playwright-core/src/server/chromium/crPage.ts",
+              "repo": "microsoft/playwright",
+              "revision": "v1.66.1"
+            }
+          ],
+          "statement": "Playwright 1.66.1 enables focus emulation on every main-frame session."
+        }
+      ],
+      "id": "Emulation.setFocusEmulationEnabled",
+      "pageVisibleEffect": "needs-probe",
+      "probe": "cdp-side-effects",
+      "protocolDescription": "Enables or disables simulating a focused and active page.",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "598",
+          "path": "packages/playwright-core/src/server/chromium/crPage.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "status": "needs-probe"
+    }
+  ]
+}

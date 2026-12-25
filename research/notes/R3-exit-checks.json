@@ -1,0 +1,14 @@
+[
+  {
+    "id": "R3.1",
+    "status": "partial",
+    "evidence": "research/data-sources.md; research/hardware/cpu.json; research/hardware/gpu.json; research/hardware/display.json; research/hardware/gpu-lists.json; research/hardware/pci-ids.json; research/hardware/angle-strings.json; research/hardware/webgpu-tiers.json",
+    "reason": "Every cpu, gpu and display field is mapped to a source rated 3 or higher, but several of those sources are rated provisionally and were not used in this pass: the harvest probe (S7), AMD pages (S11), device-farm benchmarks (S12) and usage-share data (S18). Many fields have no value yet: WebGL parameters, driver versions, WebGPU tier per GPU, gamut/HDR/refresh rate, multi-screen, Linux avail area, benchmarks, and desktop/Linux CPU models (needs-decision)."
+  },
+  {
+    "id": "R3.2",
+    "status": "partial",
+    "evidence": "research/hardware/angle-strings.json; research/hardware/gpu.json; research/notes/R3-probes/dev-host-edge159-angle-backends.json; tools/collectors/angle-strings/probe/",
+    "reason": "Desk-research portion done: the per-backend and per-browser string formats are derived from ANGLE, Blink and Firefox source at the pinned revisions, fixed parts (vendor, device id, shader model, version) are filled per M1 GPU, and the format is confirmed on the dev host (non-M1 RTX 5070 Ti; D3D11, D3D11on12 and Vulkan). Harvesting the actual strings needs a reference host with each M1 GPU, running Chrome, Edge and Brave on Windows D3D11 and Chrome and Firefox on Ubuntu, so the harvested values are blocked."
+  }
+]

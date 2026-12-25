@@ -1,0 +1,49 @@
+{
+  "binaryMB": null,
+  "binding": "Rust crates (neqo-transport/neqo-http3) with NSS",
+  "bindingBasis": "design (plans/01-research.md R7, plans/05-lite-engine.md); not yet validated by a spike",
+  "build": {
+    "plannedSpike": "CI build on win-x64/arm64, mac-x64/arm64, linux-x64/arm64 (glibc and musl) at each versionMap revision; record recipe, buildMinutes, binaryMB, linkMode and binding surface.",
+    "recipe": null,
+    "status": "needs-build"
+  },
+  "buildMinutes": null,
+  "component": "neqo",
+  "families": [
+    "gecko"
+  ],
+  "licence": {
+    "note": "not re-read at the vendored version in this pass",
+    "spdx": "MIT OR Apache-2.0",
+    "status": "unverified"
+  },
+  "linkMode": null,
+  "platforms": {
+    "linux-arm64": "needs-build",
+    "linux-arm64-musl": "needs-build",
+    "linux-x64": "needs-build",
+    "linux-x64-musl": "needs-build",
+    "mac-arm64": "needs-build",
+    "mac-x64": "needs-build",
+    "win-arm64": "needs-build",
+    "win-x64": "needs-build"
+  },
+  "prebuiltUpstream": null,
+  "review": "draft",
+  "role": "QUIC/HTTP3 for Firefox profiles",
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "Cargo.lock",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    }
+  ],
+  "versionMap": {
+    "firefox-162": {
+      "engineTag": "FIREFOX_162_0_1_RELEASE",
+      "version": "0.36.0"
+    }
+  }
+}

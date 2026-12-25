@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/processing-model.schema.json",
+  "title": "R1 anchored step list for a processing model lite mode implements (research/specs/processing-models/<model>.json)",
+  "type": "object",
+  "required": ["collector", "revision", "generated", "records"],
+  "properties": {
+    "collector": { "const": "processing-models" },
+    "revision": { "type": "string" },
+    "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "records": {
+      "type": "array", "minItems": 1, "maxItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["model", "title", "liteSection", "algorithms", "problems", "sources", "review"],
+        "properties": {
+          "model": { "type": "string" },
+          "title": { "type": "string" },
+          "liteSection": { "type": "string" },
+          "problems": { "type": "array", "items": { "type": "string" } },
+          "algorithms": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["name", "spec", "anchor", "anchorVerified", "steps", "source"],
+              "properties": {
+                "name": { "type": "string" },
+                "spec": { "type": "string" },
+                "anchor": { "type": "string", "pattern": "^https://[^#]+#.+" },
+                "anchorVerified": { "const": true },
+                "intro": { "type": "string" },
+                "steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/step" } },
+                "source": { "$ref": "common.schema.json#/$defs/source" },
+                "specCrawl": { "type": "object" }
+              }
+            }
+          },
+          "sources": { "$ref": "common.schema.json#/$defs/sources" },
+          "review": { "$ref": "common.schema.json#/$defs/review" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "required": ["n", "text"],
+      "properties": {
+        "n": { "type": "string", "pattern": "^\\d+(\\.\\d+)*$" },
+        "text": { "type": "string" },
+        "anchor": { "type": "string" },
+        "anchorVerified": { "type": "boolean" },
+        "links": { "type": "array", "items": { "type": "object", "required": ["text", "href"], "properties": { "text": { "type": "string" }, "href": { "type": "string" } } } },
+        "steps": { "type": "array", "items": { "$ref": "#/$defs/step" } }
+      }
+    }
+  }
+}

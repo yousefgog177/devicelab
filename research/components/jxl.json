@@ -1,0 +1,78 @@
+{
+  "binaryMB": null,
+  "binding": "Rust crate in the image decoder",
+  "bindingBasis": "design (plans/01-research.md R7, plans/05-lite-engine.md); not yet validated by a spike",
+  "build": {
+    "plannedSpike": "CI build on win-x64/arm64, mac-x64/arm64, linux-x64/arm64 (glibc and musl) at each versionMap revision; record recipe, buildMinutes, binaryMB, linkMode and binding surface.",
+    "recipe": null,
+    "status": "needs-build"
+  },
+  "buildMinutes": null,
+  "component": "jxl",
+  "families": [
+    "chromium",
+    "gecko"
+  ],
+  "licence": {
+    "note": "jxl-rs licence not re-read at the vendored version",
+    "spdx": "BSD-3-Clause",
+    "status": "unverified"
+  },
+  "linkMode": null,
+  "platforms": {
+    "linux-arm64": "needs-build",
+    "linux-arm64-musl": "needs-build",
+    "linux-x64": "needs-build",
+    "linux-x64-musl": "needs-build",
+    "mac-arm64": "needs-build",
+    "mac-x64": "needs-build",
+    "win-arm64": "needs-build",
+    "win-x64": "needs-build"
+  },
+  "prebuiltUpstream": null,
+  "review": "draft",
+  "role": "JPEG XL images (jxl-rs crate in both trees)",
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "third_party/rust/chromium_crates_io/Cargo.lock",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "package.json",
+      "repo": "brave/brave-core",
+      "revision": "v1.101.67"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "Cargo.lock",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    }
+  ],
+  "versionMap": {
+    "brave-1.101": {
+      "engineTag": "159.0.8154.113",
+      "version": "0.8.0"
+    },
+    "chrome-159": {
+      "engineTag": "159.0.8154.112",
+      "version": "0.8.0"
+    },
+    "edge-159": {
+      "engineTag": "159.0.8154.112",
+      "note": "Edge does not publish its Chromium build; assumed Chromium 159 at the Chrome pin",
+      "status": "unverified",
+      "version": "0.8.0"
+    },
+    "firefox-162": {
+      "engineTag": "FIREFOX_162_0_1_RELEASE",
+      "version": "0.8.0"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devicelab scene: form-controls-default</title>
+<!-- devicelab capture kit DOM scene (kit 0.3.0): default (unstyled) form controls drawn by the native theme: buttons,
+     text inputs, selects, checkboxes, radios, ranges, progress, meter, a textarea with a scrollbar, in normal, checked
+     and disabled states, light and dark color-scheme. Nothing has focus (no caret, no focus ring); no locale-dependent
+     controls (date, file) so the language setting only shows through the button font. -->
+<style>
+html, body { margin: 0; padding: 0; width: 800px; height: 600px; overflow: hidden; background: #fff; }
+.panel { position: absolute; top: 0; width: 400px; height: 600px; padding: 8px; box-sizing: border-box; }
+.dark { left: 400px; color-scheme: dark; background: #1e1e1e; color: #ddd; }
+.row { margin: 0 0 8px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="panel" id="light" data-fp="controls-light"></div>
+<div class="panel dark" id="dark" data-fp="controls-dark"></div>
+<template id="t">
+  <div class="row"><button>Button</button> <button disabled>Disabled</button> <input type="button" value="Input button"> <input type="submit" value="Submit"></div>
+  <div class="row"><input type="text" value="Text value" size="12"> <input type="text" placeholder="Placeholder" size="10"></div>
+  <div class="row"><input type="password" value="secret" size="8"> <input type="number" value="42" style="width:70px"> <input type="search" value="search" size="8"></div>
+  <div class="row"><input type="text" value="Disabled" size="10" disabled> <input type="text" value="Readonly" size="10" readonly></div>
+  <div class="row"><select><option>Select one</option><option>Two</option></select> <select disabled><option>Disabled</option></select> <select multiple size="3" style="vertical-align:top"><option selected>Multi A</option><option>Multi B</option><option selected>Multi C</option><option>Multi D</option></select></div>
+  <div class="row"><input type="checkbox"> <input type="checkbox" checked> <input type="checkbox" class="ind"> <input type="checkbox" disabled> <input type="checkbox" checked disabled> &nbsp; <input type="radio" name="r"> <input type="radio" name="r" checked> <input type="radio" disabled> <input type="radio" checked disabled></div>
+  <div class="row"><input type="range" value="30"> <input type="range" value="70" disabled></div>
+  <div class="row"><progress value="0.4"></progress> <progress max="1" value="1"></progress> <meter value="0.3"></meter> <meter min="0" max="100" low="30" high="70" optimum="80" value="90"></meter></div>
+  <div class="row"><input type="color" value="#3366cc"> <input type="checkbox" style="width:24px;height:24px" checked> <input type="radio" style="width:24px;height:24px" checked></div>
+  <div class="row"><textarea rows="4" cols="28">Textarea with enough lines to overflow and show a vertical scrollbar.
+Line 2
+Line 3
+Line 4
+Line 5
+Line 6</textarea></div>
+  <div class="row"><fieldset style="width:300px"><legend>Fieldset</legend><label><input type="checkbox" checked> Label</label></fieldset></div>
+</template>
+<script>
+for (const id of ['light', 'dark']) { const p = document.getElementById(id); p.append(document.getElementById('t').content.cloneNode(true)); p.querySelector('.ind').indeterminate = true; }
+window.__devicelabScene = { scene: 'form-controls-default', version: 1, ready: (async () => {
+  const b = document.querySelector('#light button'); const t = document.querySelector('#light textarea'); const r = document.querySelector('#light input[type=range]');
+  return { language: navigator.language, buttonFont: getComputedStyle(b).font, buttonRect: [b.offsetWidth, b.offsetHeight], rangeRect: [r.offsetWidth, r.offsetHeight], textareaScrollbarWidth: t.offsetWidth - t.clientWidth - parseFloat(getComputedStyle(t).borderLeftWidth) - parseFloat(getComputedStyle(t).borderRightWidth), activeElement: document.activeElement?.tagName ?? null };
+})() };
+</script>
+</body>
+</html>

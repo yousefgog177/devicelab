@@ -1,0 +1,2196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/schema/resolved-profile-value.json",
+  "$ref": "#/$defs/ResolvedProfileValue",
+  "$defs": {
+    "ResolvedProfileValue": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "schemaVersion": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "description": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "tags": {
+          "$ref": "#/$defs/__schema3"
+        },
+        "sources": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "waive": {
+          "$ref": "#/$defs/__schema5"
+        },
+        "reference": {
+          "$ref": "#/$defs/__schema6"
+        },
+        "browser": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "os": {
+          "$ref": "#/$defs/__schema12"
+        },
+        "cpu": {
+          "$ref": "#/$defs/__schema14"
+        },
+        "gpu": {
+          "$ref": "#/$defs/__schema16"
+        },
+        "display": {
+          "$ref": "#/$defs/__schema26"
+        },
+        "memory": {
+          "$ref": "#/$defs/__schema30"
+        },
+        "locale": {
+          "$ref": "#/$defs/__schema8"
+        },
+        "timezone": {
+          "$ref": "#/$defs/__schema31"
+        },
+        "regional": {
+          "$ref": "#/$defs/__schema32"
+        },
+        "input": {
+          "$ref": "#/$defs/__schema33"
+        },
+        "fonts": {
+          "$ref": "#/$defs/__schema34"
+        },
+        "theme": {
+          "$ref": "#/$defs/__schema42"
+        },
+        "network": {
+          "$ref": "#/$defs/__schema49"
+        },
+        "permissions": {
+          "$ref": "#/$defs/__schema54"
+        },
+        "devices": {
+          "$ref": "#/$defs/__schema56"
+        },
+        "performance": {
+          "$ref": "#/$defs/__schema59"
+        },
+        "automation": {
+          "$ref": "#/$defs/__schema60"
+        }
+      },
+      "required": ["id", "schemaVersion", "tags", "sources", "browser", "os", "locale", "timezone"],
+      "additionalProperties": false,
+      "title": "devicelab resolved profile value"
+    },
+    "__schema0": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{3,120}$"
+    },
+    "__schema1": {
+      "type": "number",
+      "const": 1
+    },
+    "__schema2": {
+      "type": "string"
+    },
+    "__schema3": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "__schema4": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^sources\\/.+\\.json$"
+      }
+    },
+    "__schema5": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": ["rule", "reason"],
+        "additionalProperties": false
+      }
+    },
+    "__schema6": {
+      "type": "boolean"
+    },
+    "__schema7": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "^browser\\/[a-z0-9-]{3,120}$"
+        },
+        "name": {
+          "type": "string",
+          "enum": ["chrome", "chromium", "edge", "brave", "firefox", "safari", "samsung-internet", "devicelab-chromium"]
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["stable", "stable-1", "beta", "dev", "canary", "esr"]
+            },
+            {
+              "type": "string",
+              "pattern": "^\\d+(\\.\\d+){0,3}$"
+            }
+          ]
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["stable", "beta", "dev", "canary", "esr", "tp"]
+        },
+        "settings": {
+          "type": "object",
+          "properties": {
+            "thirdPartyCookies": {
+              "type": "string",
+              "enum": ["default", "allow", "block", "block-in-incognito"]
+            },
+            "trackingPrevention": {
+              "type": "string",
+              "enum": ["off", "basic", "balanced", "strict", "standard", "custom", "itp-default"]
+            },
+            "shields": {
+              "type": "object",
+              "properties": {
+                "level": {
+                  "type": "string"
+                },
+                "fingerprinting": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "zoom": {
+              "type": "number",
+              "minimum": 0.25,
+              "maximum": 5
+            },
+            "defaultFontSize": {
+              "type": "integer",
+              "minimum": 6,
+              "maximum": 72
+            },
+            "minimumFontSize": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 72
+            },
+            "defaultEncoding": {
+              "type": "string"
+            },
+            "autoplay": {
+              "type": "string",
+              "enum": ["default", "allow", "block-audible", "block-all"]
+            },
+            "popups": {
+              "type": "string",
+              "enum": ["block", "allow"]
+            },
+            "globalPrivacyControl": {
+              "type": "boolean"
+            },
+            "doNotTrack": {
+              "type": "boolean"
+            },
+            "languages": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema8"
+              }
+            },
+            "spellcheckLanguages": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema8"
+              }
+            },
+            "energySaver": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "memorySaver": {
+              "$ref": "#/$defs/__schema9"
+            }
+          },
+          "additionalProperties": false
+        },
+        "userAgent": {
+          "type": "object",
+          "properties": {
+            "string": {
+              "type": "string"
+            },
+            "clientHints": {
+              "type": "object",
+              "properties": {
+                "brands": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema10"
+                  }
+                },
+                "fullVersionList": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema10"
+                  }
+                },
+                "platform": {
+                  "type": "string"
+                },
+                "platformVersion": {
+                  "type": "string"
+                },
+                "architecture": {
+                  "type": "string"
+                },
+                "bitness": {
+                  "type": "string"
+                },
+                "model": {
+                  "type": "string"
+                },
+                "mobile": {
+                  "type": "boolean"
+                },
+                "wow64": {
+                  "type": "boolean"
+                },
+                "formFactors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "surface": {
+          "type": "string",
+          "pattern": "^surface\\/[a-z-]+\\/[A-Za-z0-9.-]+$"
+        },
+        "engine": {
+          "type": "object",
+          "properties": {
+            "v8": {
+              "type": "string"
+            },
+            "icu": {
+              "type": "string"
+            },
+            "cldr": {
+              "type": "string"
+            },
+            "tzdata": {
+              "type": "string"
+            },
+            "rootStore": {
+              "type": "string"
+            },
+            "chromium": {
+              "type": "string",
+              "pattern": "^\\d+(\\.\\d+){0,3}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "family": {
+          "$ref": "#/$defs/__schema11"
+        },
+        "vendor": {
+          "type": "string"
+        },
+        "displayName": {
+          "type": "string"
+        }
+      },
+      "required": ["name", "version"],
+      "additionalProperties": false
+    },
+    "__schema8": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
+    },
+    "__schema9": {
+      "type": "string",
+      "enum": ["off", "on", "on-battery"]
+    },
+    "__schema10": {
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": ["brand", "version"],
+      "additionalProperties": false
+    },
+    "__schema11": {
+      "type": "string",
+      "enum": ["chromium", "gecko", "webkit"]
+    },
+    "__schema12": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "^os\\/[a-z0-9-]{3,120}$"
+        },
+        "name": {
+          "type": "string",
+          "enum": ["windows", "macos", "linux", "chromeos", "android", "ios", "ipados"]
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "build": {
+          "type": "string"
+        },
+        "arch": {
+          "$ref": "#/$defs/__schema13"
+        },
+        "distribution": {
+          "type": "string",
+          "enum": ["ubuntu", "fedora", "debian"]
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "uaPlatformVersion": {
+          "type": "string"
+        }
+      },
+      "required": ["name", "version"],
+      "additionalProperties": false
+    },
+    "__schema13": {
+      "type": "string",
+      "enum": ["x64", "arm64", "x86", "arm"]
+    },
+    "__schema14": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "^cpu\\/[a-z0-9-]{3,120}$"
+        },
+        "hardwareConcurrency": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "enforceCores": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "vendor": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "cores": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "threads": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "baseClockGHz": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "boostClockGHz": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "cacheKB": {
+          "type": "object",
+          "properties": {
+            "l1d": {
+              "type": "number"
+            },
+            "l1i": {
+              "type": "number"
+            },
+            "l2": {
+              "type": "number"
+            },
+            "l3": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        },
+        "arch": {
+          "$ref": "#/$defs/__schema13"
+        },
+        "microarchitecture": {
+          "type": "string"
+        },
+        "isaExtensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "benchmarks": {
+          "type": "object",
+          "properties": {
+            "speedometer3": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "jetstream": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "motionmark": {
+              "$ref": "#/$defs/__schema15"
+            }
+          },
+          "additionalProperties": false
+        },
+        "hybrid": {
+          "type": "object",
+          "properties": {
+            "performance": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "efficiency": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": ["performance", "efficiency"],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema15": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        },
+        "browser": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "required": ["score", "source"],
+      "additionalProperties": false
+    },
+    "__schema16": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "^gpu\\/[a-z0-9-]{3,120}$"
+        },
+        "backend": {
+          "$ref": "#/$defs/__schema17"
+        },
+        "powerPreference": {
+          "type": "string",
+          "enum": ["default", "low-power", "high-performance"]
+        },
+        "secondary": {
+          "type": "string",
+          "pattern": "^gpu\\/[a-z0-9-]{3,120}$"
+        },
+        "formFactor": {
+          "type": "string",
+          "enum": ["desktop", "laptop", "integrated", "datacenter", "soc"]
+        },
+        "pci": {
+          "type": "object",
+          "properties": {
+            "vendor": {
+              "$ref": "#/$defs/__schema18"
+            },
+            "device": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "required": ["vendor", "device"],
+          "additionalProperties": false
+        },
+        "identity": {
+          "type": "object",
+          "properties": {
+            "webgl": {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "#/$defs/__schema11"
+              },
+              "additionalProperties": {
+                "type": "object",
+                "propertyNames": {
+                  "$ref": "#/$defs/__schema17"
+                },
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "unmaskedVendor": {
+                      "type": "string"
+                    },
+                    "unmaskedRenderer": {
+                      "type": "string"
+                    },
+                    "vendor": {
+                      "type": "string"
+                    },
+                    "renderer": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "webgl": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/__schema17"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/WebglBackendData"
+          }
+        },
+        "webgl2": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/__schema17"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/WebglBackendData"
+          }
+        },
+        "webgpu": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/__schema11"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "adapterInfo": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "limits": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              "features": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "wgslLanguageFeatures": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "preferredCanvasFormat": {
+                "type": "string"
+              },
+              "compatibilityAdapter": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "powerPreferenceSameAdapter": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "decisions": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/__schema17"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "driverBugWorkarounds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+$|^disabled_(webgl_)?extension_[A-Za-z0-9_]+$"
+                }
+              },
+              "featureStatus": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "glImplementationParts": {
+                "type": "string"
+              },
+              "nonWebglRendererString": {
+                "type": "string"
+              },
+              "skiaBackend": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "video": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        },
+        "specs": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": ["number", "string", "boolean"]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema17": {
+      "type": "string",
+      "enum": ["d3d11", "d3d12", "metal", "vulkan", "opengl", "gles"]
+    },
+    "__schema18": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]{4}$"
+    },
+    "WebglBackendData": {
+      "type": "object",
+      "properties": {
+        "extensions": {
+          "$ref": "#/$defs/__schema19"
+        },
+        "precision": {
+          "$ref": "#/$defs/__schema20"
+        },
+        "contextAttributes": {
+          "$ref": "#/$defs/__schema22"
+        },
+        "version": {
+          "$ref": "#/$defs/__schema23"
+        },
+        "renderbufferSampleCounts": {
+          "$ref": "#/$defs/__schema24"
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/__schema25"
+      },
+      "propertyNames": {
+        "anyOf": [
+          {
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          {
+            "enum": ["extensions", "precision", "contextAttributes", "version", "renderbufferSampleCounts"]
+          }
+        ]
+      }
+    },
+    "__schema19": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "__schema20": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "minItems": 3,
+        "maxItems": 3,
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/__schema21"
+        }
+      }
+    },
+    "__schema21": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "__schema22": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "__schema23": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "shadingLanguageVersion": {
+          "type": "string"
+        }
+      },
+      "required": ["version", "shadingLanguageVersion"],
+      "additionalProperties": false
+    },
+    "__schema24": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "__schema25": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      ]
+    },
+    "__schema26": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "^display\\/[a-z0-9-]{3,120}$"
+        },
+        "screens": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            {
+              "minItems": 1,
+              "maxItems": 8,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema27"
+              }
+            }
+          ]
+        },
+        "viewport": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": ["width", "height"],
+          "additionalProperties": false
+        },
+        "orientation": {
+          "$ref": "#/$defs/__schema29"
+        },
+        "label": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "scaleFactor": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "avail": {
+          "$ref": "#/$defs/__schema28"
+        },
+        "availByLayout": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema28"
+          }
+        },
+        "colorDepth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "gamut": {
+          "type": "string",
+          "enum": ["srgb", "p3", "rec2020"]
+        },
+        "hdr": {
+          "type": "boolean"
+        },
+        "refreshRate": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "css": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": ["width", "height"],
+          "additionalProperties": false
+        },
+        "devicePixelRatio": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "pixelDepth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema27": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "left": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "top": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "scaleFactor": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "isPrimary": {
+          "type": "boolean"
+        },
+        "isInternal": {
+          "type": "boolean"
+        },
+        "avail": {
+          "$ref": "#/$defs/__schema28"
+        },
+        "colorDepth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "orientation": {
+          "$ref": "#/$defs/__schema29"
+        },
+        "refreshRate": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": ["left", "top", "width", "height"],
+      "additionalProperties": false
+    },
+    "__schema28": {
+      "type": "object",
+      "properties": {
+        "left": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "top": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": ["left", "top", "width", "height"],
+      "additionalProperties": false
+    },
+    "__schema29": {
+      "type": "string",
+      "enum": ["landscape-primary", "portrait-primary", "landscape-secondary", "portrait-secondary"]
+    },
+    "__schema30": {
+      "type": "object",
+      "properties": {
+        "deviceMemoryGB": {
+          "type": "number",
+          "enum": [0.25, 0.5, 1, 2, 4, 8, 16, 32]
+        },
+        "enforceGB": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 512
+        },
+        "diskGB": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 16384
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema31": {
+      "type": "string",
+      "pattern": "^(UTC|[A-Za-z_]+(\\/[A-Za-z0-9_+-]+)+|Etc\\/[A-Za-z0-9_+-]+)$"
+    },
+    "__schema32": {
+      "type": "object",
+      "properties": {
+        "hourCycle": {
+          "type": "string",
+          "enum": ["h11", "h12", "h23", "h24"]
+        },
+        "firstDayOfWeek": {
+          "type": "string",
+          "enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+        },
+        "measurementSystem": {
+          "type": "string",
+          "enum": ["metric", "ussystem", "uksystem"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema33": {
+      "type": "object",
+      "properties": {
+        "touch": {
+          "anyOf": [
+            {
+              "type": "boolean",
+              "const": false
+            },
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            }
+          ]
+        },
+        "pointer": {
+          "type": "string",
+          "enum": ["fine", "coarse", "none"]
+        },
+        "hover": {
+          "type": "boolean"
+        },
+        "pen": {
+          "type": "boolean"
+        },
+        "keyboardLayout": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]+)*$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema34": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "^fonts\\/[a-z0-9-]{3,120}$"
+        },
+        "addOns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "extra": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "os": {
+          "type": "string"
+        },
+        "families": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "family": {
+                "type": "string"
+              },
+              "file": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": ["family", "file"],
+            "additionalProperties": false
+          }
+        },
+        "generics": {
+          "type": "object",
+          "properties": {
+            "chromium": {
+              "$ref": "#/$defs/__schema35"
+            },
+            "gecko": {
+              "$ref": "#/$defs/__schema35"
+            },
+            "webkit": {
+              "$ref": "#/$defs/__schema35"
+            }
+          },
+          "additionalProperties": false
+        },
+        "defaultGeneric": {
+          "type": "object",
+          "properties": {
+            "chromium": {
+              "$ref": "#/$defs/__schema36"
+            },
+            "gecko": {
+              "$ref": "#/$defs/__schema36"
+            },
+            "webkit": {
+              "$ref": "#/$defs/__schema36"
+            }
+          },
+          "additionalProperties": false
+        },
+        "perScript": {
+          "type": "object",
+          "properties": {
+            "chromium": {
+              "$ref": "#/$defs/__schema39"
+            },
+            "gecko": {
+              "$ref": "#/$defs/__schema39"
+            },
+            "webkit": {
+              "$ref": "#/$defs/__schema39"
+            }
+          },
+          "additionalProperties": false
+        },
+        "fallback": {
+          "type": "object",
+          "properties": {
+            "chromium": {
+              "$ref": "#/$defs/__schema41"
+            },
+            "gecko": {
+              "$ref": "#/$defs/__schema41"
+            },
+            "webkit": {
+              "$ref": "#/$defs/__schema41"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema35": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/__schema36"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/__schema37"
+      }
+    },
+    "__schema36": {
+      "type": "string",
+      "pattern": "^[a-z][a-z-]*$"
+    },
+    "__schema37": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema38"
+      }
+    },
+    "__schema38": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema39": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/__schema40"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "$ref": "#/$defs/__schema36"
+        },
+        "additionalProperties": {
+          "$ref": "#/$defs/__schema37"
+        }
+      }
+    },
+    "__schema40": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+    },
+    "__schema41": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/__schema40"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/__schema37"
+      }
+    },
+    "__schema42": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "^theme\\/[a-z0-9-]{3,120}$"
+        },
+        "colorScheme": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        },
+        "contrast": {
+          "type": "string",
+          "enum": ["no-preference", "more", "less", "custom"]
+        },
+        "forcedColors": {
+          "type": "string",
+          "enum": ["none", "active"]
+        },
+        "contrastTheme": {
+          "type": "string",
+          "enum": ["aquatic", "desert", "dusk", "night-sky"]
+        },
+        "reducedMotion": {
+          "type": "boolean"
+        },
+        "reducedTransparency": {
+          "type": "boolean"
+        },
+        "invertedColors": {
+          "type": "boolean"
+        },
+        "accentColor": {
+          "type": "string"
+        },
+        "os": {
+          "type": "string"
+        },
+        "family": {
+          "$ref": "#/$defs/__schema11"
+        },
+        "systemColors": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "scrollbarWidth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "colorSchemes": {
+          "type": "object",
+          "properties": {
+            "light": {
+              "$ref": "#/$defs/__schema43"
+            },
+            "dark": {
+              "$ref": "#/$defs/__schema43"
+            }
+          },
+          "additionalProperties": false
+        },
+        "contrastThemes": {
+          "type": "object",
+          "properties": {
+            "aquatic": {
+              "$ref": "#/$defs/__schema43"
+            },
+            "desert": {
+              "$ref": "#/$defs/__schema43"
+            },
+            "dusk": {
+              "$ref": "#/$defs/__schema43"
+            },
+            "night-sky": {
+              "$ref": "#/$defs/__schema43"
+            }
+          },
+          "additionalProperties": false
+        },
+        "focusAndSelection": {
+          "type": "object",
+          "properties": {
+            "focusRing": {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "width": {
+                  "$ref": "#/$defs/__schema44"
+                },
+                "style": {
+                  "type": "string"
+                },
+                "offset": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            },
+            "selection": {
+              "$ref": "#/$defs/__schema45"
+            },
+            "inactiveSelection": {
+              "$ref": "#/$defs/__schema45"
+            },
+            "caret": {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "width": {
+                  "$ref": "#/$defs/__schema44"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "controls": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "width": {
+                  "$ref": "#/$defs/__schema44"
+                },
+                "height": {
+                  "$ref": "#/$defs/__schema44"
+                },
+                "margin": {
+                  "$ref": "#/$defs/__schema46"
+                },
+                "padding": {
+                  "$ref": "#/$defs/__schema46"
+                },
+                "border": {
+                  "$ref": "#/$defs/__schema46"
+                },
+                "paddingInline": {
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema48"
+                  }
+                },
+                "baseline": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "scrollbar": {
+          "type": "object",
+          "properties": {
+            "style": {
+              "type": "string",
+              "enum": ["classic", "overlay"]
+            },
+            "thickness": {
+              "$ref": "#/$defs/__schema44"
+            },
+            "arrows": {
+              "type": "boolean"
+            },
+            "autoHide": {
+              "type": "boolean"
+            },
+            "takesContentWidth": {
+              "type": "boolean"
+            },
+            "contentWidth": {
+              "type": "object",
+              "properties": {
+                "auto": {
+                  "$ref": "#/$defs/__schema44"
+                },
+                "thin": {
+                  "$ref": "#/$defs/__schema44"
+                },
+                "none": {
+                  "$ref": "#/$defs/__schema44"
+                },
+                "gutterStable": {
+                  "$ref": "#/$defs/__schema44"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema43": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "__schema44": {
+      "type": "number",
+      "minimum": 0
+    },
+    "__schema45": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema46": {
+      "minItems": 1,
+      "maxItems": 4,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema47"
+      }
+    },
+    "__schema47": {
+      "type": "number"
+    },
+    "__schema48": {
+      "type": "number"
+    },
+    "__schema49": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "^network\\/[a-z0-9-]{3,120}$"
+        },
+        "protocols": {
+          "type": "object",
+          "properties": {
+            "http2": {
+              "type": "boolean"
+            },
+            "http3": {
+              "type": "string",
+              "enum": ["auto", "off", "force"]
+            },
+            "forceQuicOn": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[^\\s:]+:\\d{1,5}$"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "tls": {
+          "type": "object",
+          "properties": {
+            "minVersion": {
+              "$ref": "#/$defs/__schema50"
+            },
+            "maxVersion": {
+              "$ref": "#/$defs/__schema50"
+            },
+            "postQuantumKeyAgreement": {
+              "$ref": "#/$defs/__schema51"
+            },
+            "encryptedClientHello": {
+              "$ref": "#/$defs/__schema51"
+            },
+            "cipherSuites": {
+              "type": "object",
+              "properties": {
+                "disable": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "dns": {
+          "type": "object",
+          "properties": {
+            "map": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "httpsRecords": {
+              "type": "boolean"
+            },
+            "dnsOverHttps": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": ["off", "automatic", "secure"]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "template": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": ["template"],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "proxy": {
+          "type": "object",
+          "properties": {
+            "server": {
+              "type": "string"
+            },
+            "bypass": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "pac": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "trust": {
+          "type": "object",
+          "properties": {
+            "extraRoots": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "clientCertificates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "origin": {
+                    "type": "string"
+                  },
+                  "cert": {
+                    "type": "string"
+                  },
+                  "key": {
+                    "type": "string"
+                  },
+                  "pfx": {
+                    "type": "string"
+                  },
+                  "passphrase": {
+                    "type": "string"
+                  }
+                },
+                "required": ["origin"],
+                "additionalProperties": false
+              }
+            },
+            "treatAsSecure": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "shaping": {
+          "type": "object",
+          "properties": {
+            "preset": {
+              "$ref": "#/$defs/__schema52"
+            },
+            "custom": {
+              "$ref": "#/$defs/__schema53"
+            },
+            "schedule": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "preset": {
+                    "$ref": "#/$defs/__schema52"
+                  },
+                  "custom": {
+                    "$ref": "#/$defs/__schema53"
+                  }
+                },
+                "required": ["at"],
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema50": {
+      "type": "string",
+      "enum": ["1.0", "1.1", "1.2", "1.3"]
+    },
+    "__schema51": {
+      "type": "string",
+      "enum": ["default", "on", "off"]
+    },
+    "__schema52": {
+      "type": "string",
+      "enum": ["fiber", "cable", "dsl", "4g", "3g", "slow-3g", "satellite", "offline", "custom"]
+    },
+    "__schema53": {
+      "type": "object",
+      "properties": {
+        "downKbps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "upKbps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rttMs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "jitterMs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "jitterDistribution": {
+          "type": "string",
+          "enum": ["uniform", "normal", "pareto", "paretonormal"]
+        },
+        "loss": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "object",
+              "properties": {
+                "model": {
+                  "type": "string",
+                  "const": "gilbert-elliott"
+                },
+                "p": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "r": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": ["model", "p", "r"],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "reorder": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "duplicate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "queue": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema54": {
+      "type": "object",
+      "properties": {
+        "prompts": {
+          "type": "string",
+          "enum": ["accept", "deny", "dismiss", "manual"]
+        },
+        "geolocation": {
+          "$ref": "#/$defs/__schema55"
+        },
+        "notifications": {
+          "$ref": "#/$defs/__schema55"
+        },
+        "camera": {
+          "$ref": "#/$defs/__schema55"
+        },
+        "microphone": {
+          "$ref": "#/$defs/__schema55"
+        },
+        "clipboard-read": {
+          "$ref": "#/$defs/__schema55"
+        },
+        "clipboard-write": {
+          "$ref": "#/$defs/__schema55"
+        },
+        "midi": {
+          "$ref": "#/$defs/__schema55"
+        },
+        "local-fonts": {
+          "$ref": "#/$defs/__schema55"
+        },
+        "window-management": {
+          "$ref": "#/$defs/__schema55"
+        },
+        "idle-detection": {
+          "$ref": "#/$defs/__schema55"
+        },
+        "storage-access": {
+          "$ref": "#/$defs/__schema55"
+        },
+        "screen-wake-lock": {
+          "$ref": "#/$defs/__schema55"
+        },
+        "persistent-storage": {
+          "$ref": "#/$defs/__schema55"
+        },
+        "speaker-selection": {
+          "$ref": "#/$defs/__schema55"
+        },
+        "background-sync": {
+          "$ref": "#/$defs/__schema55"
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/__schema55"
+      }
+    },
+    "__schema55": {
+      "type": "string",
+      "enum": ["granted", "denied", "prompt"]
+    },
+    "__schema56": {
+      "type": "object",
+      "properties": {
+        "cameras": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^camera\\/[a-z0-9-]{3,120}$"
+          }
+        },
+        "microphones": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^mic\\/[a-z0-9-]{3,120}$"
+          }
+        },
+        "speakers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^speaker\\/[a-z0-9-]{3,120}$"
+          }
+        },
+        "authenticators": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "type": "string",
+                "enum": ["ctap2", "u2f"]
+              },
+              "ctap2Version": {
+                "type": "string",
+                "enum": ["ctap2_0", "ctap2_1"]
+              },
+              "transport": {
+                "type": "string",
+                "enum": ["usb", "nfc", "ble", "cable", "internal", "hybrid"]
+              },
+              "hasResidentKey": {
+                "type": "boolean"
+              },
+              "hasUserVerification": {
+                "type": "boolean"
+              },
+              "hasLargeBlob": {
+                "type": "boolean"
+              },
+              "hasCredBlob": {
+                "type": "boolean"
+              },
+              "hasMinPinLength": {
+                "type": "boolean"
+              },
+              "hasPrf": {
+                "type": "boolean"
+              },
+              "automaticPresenceSimulation": {
+                "type": "boolean"
+              },
+              "isUserVerified": {
+                "type": "boolean"
+              }
+            },
+            "required": ["protocol", "transport"],
+            "additionalProperties": false
+          }
+        },
+        "sensors": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "enum": [
+              "accelerometer",
+              "linear-acceleration",
+              "gravity",
+              "gyroscope",
+              "magnetometer",
+              "uncalibrated-magnetometer",
+              "absolute-orientation",
+              "relative-orientation",
+              "ambient-light"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "available": {
+                "type": "boolean"
+              },
+              "readings": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": ["available"],
+            "additionalProperties": false
+          }
+        },
+        "gamepads": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^gamepad\\/[a-z0-9-]{3,120}$"
+          }
+        },
+        "bluetooth": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^bluetooth\\/[a-z0-9-]{3,120}$"
+          }
+        },
+        "usb": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema57"
+          }
+        },
+        "serial": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema57"
+          }
+        },
+        "hid": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema57"
+          }
+        },
+        "nfc": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema57"
+          }
+        },
+        "xr": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^xr\\/[a-z0-9-]{3,120}$"
+          }
+        },
+        "battery": {
+          "type": "object",
+          "properties": {
+            "level": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "charging": {
+              "type": "boolean"
+            },
+            "chargingTime": {
+              "$ref": "#/$defs/__schema58"
+            },
+            "dischargingTime": {
+              "$ref": "#/$defs/__schema58"
+            }
+          },
+          "additionalProperties": false
+        },
+        "geolocation": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "latitude": {
+                  "type": "number",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                "longitude": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                "accuracy": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "altitude": {
+                  "type": "number"
+                },
+                "altitudeAccuracy": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "heading": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 360
+                },
+                "speed": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": ["latitude", "longitude"],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string"
+                }
+              },
+              "required": ["route"],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema57": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "__schema58": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "string",
+          "const": "Infinity"
+        }
+      ]
+    },
+    "__schema59": {
+      "type": "object",
+      "properties": {
+        "cpuThrottle": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["none", "calibrated"]
+            },
+            {
+              "type": "number",
+              "minimum": 1
+            }
+          ]
+        },
+        "clock": {
+          "type": "string",
+          "enum": ["real", "throttled", "virtual"]
+        },
+        "refreshRate": {
+          "type": "integer",
+          "minimum": 24,
+          "maximum": 360
+        },
+        "gpuClock": {
+          "type": "string",
+          "enum": ["default", "locked"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema60": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "enum": ["auto", "cdp", "bidi", "safaridriver"]
+        },
+        "sessionBehaviour": {
+          "type": "string",
+          "enum": ["ordinary", "automation-defaults"]
+        },
+        "variations": {
+          "type": "string",
+          "enum": ["none", "seed", "population"]
+        },
+        "variationsSeed": {
+          "type": "string"
+        },
+        "agentSignature": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "keyRef": {
+              "type": "string"
+            },
+            "signatureAgent": {
+              "type": "string",
+              "pattern": "^https:\\/\\/"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "R2.1",
+    "status": "partial",
+    "evidence": "research/browsers/differences.json (77 records over 38 lite feature areas), research/browsers/bcd-diff.json, research/browsers/exception-messages.json, research/browsers/gecko-prefs.json, research/browsers/webkit-prefs.json, research/browsers/brave-diff.json",
+    "reason": "Every lite feature area has a sourced API-presence difference list for chromium, gecko and webkit from BCD 8.1.14, except extensions (no BCD data in the collected areas). 50 records are sourced; 27 need the difference probe: 14 event-order micro-tests, WebKit timer clamp value, third-party cookies, storage partitioning, mixed content, HTTPS upgrades and composed exception messages. No probe runs exist yet, so no 'no known difference' record is probe-backed, and the behaviour lists are incomplete until the probe runs on reference hosts (Safari needs macOS/iOS)."
+  },
+  {
+    "id": "R2.2",
+    "status": "partial",
+    "evidence": "tools/collectors/ua-ch/brand-list.mjs, tools/collectors/ua-ch/index.mjs, research/browsers/ua-ch.json",
+    "reason": "Done: the port reproduces all 23 brand-list assertions in user_agent_utils_unittest.cc at Chromium 159.0.8154.112 and 161.0.8219.4, its constants match the source, Brave's override is checked structurally, and it reproduces Microsoft's published Edge 120 Sec-CH-UA sample. Blocked: confirmation against real Sec-CH-UA headers from Chrome, Edge and Brave at the profile-set versions needs the difference probe on reference hosts. Edge's full-version list is unknown until probed."
+  }
+]

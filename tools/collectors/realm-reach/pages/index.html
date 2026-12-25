@@ -1,0 +1,56 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>devicelab realm-reach test</title>
+<script>
+// FIRST STATEMENT of the main window realm.
+const MAIN_SEEN = typeof self.__devicelabPreload !== 'undefined';
+</script>
+<style>
+  #paint { width: 20px; height: 20px; background-image: paint(devicelab-reach); }
+</style>
+<body>
+<div id="paint"></div>
+<script>
+// Every realm reports { realm, preloadFirst } to /report. preloadFirst is true when the
+// preload script's global (self.__devicelabPreload) existed at the realm's first statement.
+const report = window.report = (realm, preloadFirst, extra = {}) =>
+  fetch('/report', { method: 'POST', body: JSON.stringify({ realm, preloadFirst, ...extra }) });
+const CROSS = location.port ? `http://127.0.0.1:${location.port}` : '';
+report('window', MAIN_SEEN);
+
+// same-origin iframe (same process)
+const f1 = document.createElement('iframe'); f1.src = '/frame.html?realm=iframe-same-origin'; document.body.append(f1);
+// cross-site iframe (localhost vs 127.0.0.1 are different sites: out-of-process with site isolation)
+const f2 = document.createElement('iframe'); f2.src = `${CROSS}/frame.html?realm=iframe-cross-site`; document.body.append(f2);
+// srcdoc iframe
+const f3 = document.createElement('iframe');
+f3.srcdoc = '<script>parent.report("iframe-srcdoc", typeof self.__devicelabPreload !== "undefined")<\/script>';
+document.body.append(f3);
+// about:blank iframe: no script of its own; the parent checks its global synchronously
+const f4 = document.createElement('iframe'); document.body.append(f4);
+report('iframe-about-blank', typeof f4.contentWindow.__devicelabPreload !== 'undefined');
+// dedicated worker, nested worker (spawned inside worker.js), blob worker
+new Worker('/worker.js?realm=dedicated-worker&nest=1');
+const blobSrc = 'const S=typeof self.__devicelabPreload!=="undefined";fetch("' + location.origin + '/report",{method:"POST",body:JSON.stringify({realm:"blob-worker",preloadFirst:S})});';
+new Worker(URL.createObjectURL(new Blob([blobSrc], { type: 'text/javascript' })));
+// shared worker
+try { new SharedWorker('/worker.js?realm=shared-worker'); } catch (e) { report('shared-worker', null, { error: String(e) }); }
+// service worker
+if (navigator.serviceWorker) navigator.serviceWorker.register('/sw.js?realm=service-worker').catch((e) => report('service-worker', null, { error: String(e) }));
+else report('service-worker', null, { error: 'no navigator.serviceWorker' });
+// audio worklet: the processor posts its flag through its port
+(async () => {
+  try {
+    const ctx = new OfflineAudioContext(1, 128, 44100);
+    await ctx.audioWorklet.addModule('/audio-worklet.js');
+    const node = new AudioWorkletNode(ctx, 'devicelab-reach');
+    node.port.onmessage = (e) => report('audio-worklet', e.data.preloadFirst);
+  } catch (e) { report('audio-worklet', null, { error: String(e) }); }
+})();
+// paint worklet: cannot talk back; it paints green when the preload ran first, red otherwise.
+// The runner reads the pixel from a screenshot of #paint.
+try { CSS.paintWorklet.addModule('/paint-worklet.js'); } catch (e) { report('paint-worklet', null, { error: String(e) }); }
+// same-origin popup: opened by the runner with a user gesture (Runtime.evaluate userGesture: true)
+window.openPopup = () => { try { window.open('/frame.html?realm=popup', '_blank', 'width=200,height=200'); } catch (e) { report('popup', null, { error: String(e) }); } };
+</script>
+</body>

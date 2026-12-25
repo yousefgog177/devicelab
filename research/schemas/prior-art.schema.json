@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/prior-art.schema.json",
+  "title": "research/components/prior-art.json: reused projects with pinned revision, licence record and published test results",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "type": "string"
+    },
+    "revision": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "takes",
+              "revision",
+              "licence",
+              "sources",
+              "review"
+            ],
+            "not": {
+              "required": [
+                "kind"
+              ]
+            },
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "repo": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "takes": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "tag",
+                  "commit"
+                ],
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "release-tag",
+                      "branch-commit",
+                      "head-commit",
+                      "browser-pin",
+                      "sdk-package",
+                      "xcode-release"
+                    ]
+                  },
+                  "tag": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "commit": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                }
+              },
+              "licence": {
+                "type": "object",
+                "required": [
+                  "files",
+                  "detected",
+                  "status"
+                ],
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "sha256",
+                        "detected"
+                      ]
+                    }
+                  },
+                  "detected": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "declared": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "status": {
+                    "enum": [
+                      "found",
+                      "declared-only",
+                      "missing",
+                      "binary-licence",
+                      "proprietary"
+                    ]
+                  },
+                  "conflict": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                }
+              },
+              "sources": {
+                "$ref": "common.schema.json#/$defs/sources"
+              },
+              "review": {
+                "$ref": "common.schema.json#/$defs/review"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "project",
+              "suite",
+              "summary",
+              "sources",
+              "review"
+            ],
+            "properties": {
+              "kind": {
+                "const": "test-results"
+              },
+              "project": {
+                "type": "string"
+              },
+              "suite": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "object"
+              },
+              "sources": {
+                "$ref": "common.schema.json#/$defs/sources"
+              },
+              "review": {
+                "$ref": "common.schema.json#/$defs/review"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

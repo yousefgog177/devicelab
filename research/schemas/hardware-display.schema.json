@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/hardware-display.schema.json",
+  "title": "research/hardware/display.json: normalised display records and per-OS display rules feeding profiles/parts/display",
+  "type": "object",
+  "required": ["collector", "revision", "generated", "records"],
+  "properties": {
+    "collector": { "type": "string" }, "revision": { "type": "string" }, "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "records": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": ["kind", "display", "physical", "scaleFactor", "devicePixelRatio", "css", "colorDepth", "gamut", "hdr", "refreshRate", "orientation", "perOs", "sources", "review"],
+            "properties": {
+              "kind": { "const": "display" }, "display": { "type": "string" },
+              "physical": { "$ref": "#/$defs/size" }, "scaleFactor": { "type": "number", "minimum": 1 }, "devicePixelRatio": { "type": "number" },
+              "css": { "allOf": [{ "$ref": "#/$defs/size" }], "required": ["sources"] },
+              "colorDepth": { "type": "object", "required": ["value", "sources"] },
+              "gamut": { "$ref": "#/$defs/valued" }, "hdr": { "$ref": "#/$defs/valued" }, "refreshRate": { "$ref": "#/$defs/valued" },
+              "orientation": { "enum": ["landscape-primary", "portrait-primary", "landscape-secondary", "portrait-secondary"] },
+              "perOs": { "type": "object", "additionalProperties": { "type": "object", "required": ["avail", "sources"] } },
+              "sources": { "$ref": "common.schema.json#/$defs/sources" }, "review": { "$ref": "common.schema.json#/$defs/review" }
+            }
+          },
+          {
+            "type": "object", "required": ["kind", "os", "rules", "sources", "review"],
+            "properties": {
+              "kind": { "const": "rules" }, "os": { "type": "string" }, "rules": { "type": "object", "additionalProperties": { "type": "object", "required": ["sources"] } },
+              "status": { "const": "partial" }, "note": { "type": "string" },
+              "sources": { "$ref": "common.schema.json#/$defs/sources" }, "review": { "$ref": "common.schema.json#/$defs/review" }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "size": { "type": "object", "required": ["width", "height"], "properties": { "width": { "type": "integer" }, "height": { "type": "integer" } } },
+    "valued": { "type": "object", "required": ["value", "status"], "properties": { "status": { "enum": ["assumed", "needs-probe", "observed", "derived-from-source"] } } }
+  }
+}

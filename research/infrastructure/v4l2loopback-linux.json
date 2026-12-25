@@ -1,0 +1,111 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "getUserMedia / enumerateDevices (videoinput)",
+        "basis": "video_capture_device_factory_v4l2.cc enumerates /dev/video* with V4L2_CAP_VIDEO_CAPTURE and reads VID/PID from sysfs (a loopback device has none, so the model id is empty)",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "getUserMedia / enumerateDevices (videoinput)",
+        "basis": "libwebrtc device_info_v4l2.cc in the Firefox tree scans /dev/video0..63",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "virtual-device",
+  "doctor": "modinfo v4l2loopback; module signed or Secure Boot off; v4l2loopback-ctl present",
+  "id": "v4l2loopback-linux",
+  "limitations": [
+    {
+      "note": "Without exclusive_caps=1, ordinary webcam apps including Chrome may not see the device.",
+      "status": "documented"
+    },
+    {
+      "note": "Capabilities (formats, resolutions, frame rates) are whatever the producer sets (v4l2loopback-ctl set-caps / set-fps), not a real camera's enumerated mode list; MediaTrackCapabilities may differ from the camera part.",
+      "status": "documented"
+    },
+    {
+      "note": "Firefox on Linux may prefer the PipeWire camera portal when enabled; the portal path is not covered by v4l2loopback directly.",
+      "status": "unverified"
+    }
+  ],
+  "mechanism": "v4l2loopback",
+  "needs": [
+    {
+      "kind": "kernel-module",
+      "status": "documented",
+      "value": "v4l2loopback (out of tree; Ubuntu package v4l2loopback-dkms)"
+    },
+    {
+      "kind": "signing",
+      "status": "documented",
+      "value": "on Secure Boot kernels the module must be signed with an enrolled key (DKMS/MOK), or Secure Boot disabled"
+    },
+    {
+      "kind": "privilege",
+      "status": "documented",
+      "value": "root for modprobe and for v4l2loopback-ctl add/delete"
+    },
+    {
+      "kind": "configuration",
+      "status": "documented",
+      "value": "modprobe v4l2loopback exclusive_caps=1 card_label=\"<camera part label>\" so Chrome/WebRTC detects it (device reports CAPTURE only once a producer is attached)"
+    }
+  ],
+  "os": "linux",
+  "poc": {
+    "plan": "On Ubuntu 24.04 load v4l2loopback exclusive_caps=1 card_label=\"Integrated Camera\", stream a Y4M file at 1280x720@30, then in Chrome 159 and Firefox 162 check enumerateDevices labels after permission, getUserMedia constraints, getCapabilities() ranges and frame content hash.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "devices.cameras"
+  ],
+  "review": "cross-checked",
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "145-190,221-252,288-314",
+      "path": "README.md",
+      "repo": "v4l2loopback/v4l2loopback",
+      "revision": "10231486c47a264f850f148051bc23325034bcb7"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "51-56,205-212",
+      "path": "media/capture/video/linux/video_capture_device_factory_v4l2.cc",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "210-212,237-244",
+      "path": "third_party/libwebrtc/modules/video_capture/linux/device_info_v4l2.cc",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    },
+    {
+      "kind": "dataset",
+      "name": "@mdn/browser-compat-data api.MediaDevices.getUserMedia",
+      "retrieved": "2026-12-20",
+      "url": "https://github.com/mdn/browser-compat-data/blob/v8.1.14/api/MediaDevices.json",
+      "version": "8.1.14"
+    }
+  ],
+  "summary": "Out-of-tree kernel module creating /dev/videoN loopback devices; a producer (devicelab feeding frames from a media file, e.g. via GStreamer or ffmpeg) writes to the device and browsers read it as a V4L2 capture device.",
+  "test": "infra-tests/gum-v4l2loopback.spec.ts"
+}

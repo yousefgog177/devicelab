@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devicelab scene: text-latin-sizes</title>
+<!-- devicelab capture kit DOM scene (kit 0.3.0). Rendered by run-cdp.mjs --scenes at 800x600 CSS px and each manifest DPR.
+     Deterministic: no animation, no time-dependent content, platform default generic families only. -->
+<style>
+html, body { margin: 0; padding: 0; width: 800px; height: 600px; overflow: hidden; background: #fff; color: #000; }
+body { font: 16px/1.2 sans-serif; }
+.cols { display: flex; padding: 6px 8px 0; gap: 8px; }
+.col { width: 256px; white-space: nowrap; overflow: hidden; }
+.sans { font-family: sans-serif; } .serif { font-family: serif; } .mono { font-family: monospace; }
+.big { padding: 4px 8px 0; white-space: nowrap; overflow: hidden; }
+.big span { margin-right: 10px; }
+p { margin: 4px 8px 0; font-size: 13px; line-height: 16px; }
+</style>
+</head>
+<body>
+<div class="cols" id="cols"></div>
+<div class="big" id="big"></div>
+<p class="sans" data-fp="paragraph-sans">The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 ({[&amp;@#%?!]}) fi fl ff ffi AV To Wa.</p>
+<p class="serif" data-fp="paragraph-serif">Pack my box with five dozen liquor jugs. <b>Bold run</b> and <i>italic run</i> and <b><i>bold italic</i></b>; kerning AVA LT Yo.</p>
+<p class="mono" data-fp="paragraph-mono">monospace: iIl1| oO0 {} [] () =&gt; != === 0x7f 3.14159 tab	stop</p>
+<script>
+// Columns: one per generic family; each line is "size + regular/bold/italic" at 9..24 px.
+const SIZES = [9, 10, 11, 12, 13, 14, 16, 18, 20, 24];
+const FAMILIES = ['sans', 'serif', 'mono'];
+const cols = document.getElementById('cols');
+for (const fam of FAMILIES) {
+  const col = document.createElement('div'); col.className = `col ${fam}`; col.dataset.fp = `column-${fam}`;
+  for (const s of SIZES) {
+    const line = document.createElement('div'); line.style.fontSize = `${s}px`;
+    line.innerHTML = `${s} Hamburg <b>Bold</b> <i>Italic</i>`;
+    col.append(line);
+  }
+  cols.append(col);
+}
+// Large sizes: 32, 48, 72 px, regular / bold / italic per family.
+const big = document.getElementById('big');
+for (const s of [32, 48, 72]) {
+  const row = document.createElement('div'); row.style.fontSize = `${s}px`; row.style.lineHeight = '1.15';
+  for (const fam of FAMILIES) {
+    const a = document.createElement('span'); a.className = fam; a.textContent = 'Ag'; row.append(a);
+    const b = document.createElement('span'); b.className = fam; b.style.fontWeight = 'bold'; b.textContent = 'Ag'; row.append(b);
+    const i = document.createElement('span'); i.className = fam; i.style.fontStyle = 'italic'; i.textContent = 'Ag'; row.append(i);
+  }
+  big.append(row);
+}
+window.__devicelabScene = { scene: 'text-latin-sizes', version: 1, ready: (async () => { await document.fonts.ready; return { sizesPx: SIZES.concat([32, 48, 72]), families: ['sans-serif', 'serif', 'monospace'], styles: ['regular', 'bold', 'italic'] }; })() };
+</script>
+</body>
+</html>

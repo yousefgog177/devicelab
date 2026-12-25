@@ -1,0 +1,4135 @@
+{
+  "generated": "2026-12-20",
+  "realms": [
+    "window",
+    "sameOriginIframe",
+    "crossOriginIframe",
+    "dedicatedWorker",
+    "sharedWorker",
+    "serviceWorker"
+  ],
+  "records": [
+    {
+      "basis": {
+        "crossOriginIframe": "source",
+        "dedicatedWorker": "source",
+        "sameOriginIframe": "source",
+        "serviceWorker": "source",
+        "sharedWorker": "source",
+        "window": "source"
+      },
+      "browser": "chrome",
+      "id": "chrome-159:ordinary",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "AutomationControlled is off by default (runtime_enabled_features.json5 line 876) and no DevTools override is applied.",
+          "present": false,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "81-88",
+              "path": "third_party/blink/renderer/core/frame/navigator.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "343-347,388-403",
+              "path": "content/child/runtime_features.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "user (no automation switches)",
+      "mode": "ordinary",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined.",
+        "Reference row."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "81-88",
+          "path": "third_party/blink/renderer/core/frame/navigator.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343-347,388-403",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "source-derived",
+      "switches": [],
+      "version": "159",
+      "webdriverActive": {
+        "crossOriginIframe": false,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": false,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": false
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "source",
+        "dedicatedWorker": "source",
+        "sameOriginIframe": "source",
+        "serviceWorker": "source",
+        "sharedWorker": "source",
+        "window": "source"
+      },
+      "browser": "chrome",
+      "id": "chrome-159:cdp-pipe-launch-without-enable-automation",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "--remote-debugging-pipe is propagated to every renderer and mapped to AutomationControlled.",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "343-347,388-403",
+              "path": "content/child/runtime_features.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "3931-3936,3982,4024-4025",
+              "path": "content/browser/renderer_host/render_process_host_impl.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "81-88",
+              "path": "third_party/blink/renderer/core/frame/navigator.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "headed window; --enable-automation in the browser process command line; not shown when policy CommandLineFlagSecurityWarningsEnabled is managed and false",
+          "kind": "browser-ui",
+          "name": "automation infobar (IDS_CONTROLLED_BY_AUTOMATION)",
+          "note": "Playwright 1.60.0 and later do not pass --enable-automation.",
+          "present": false,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "43,57",
+              "path": "chrome/browser/ui/startup/automation_infobar_delegate.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "Chrome for Testing builds only (BUILDFLAG(CHROME_FOR_TESTING)), headed, same policy gate; Playwright passes --disable-infobars to hide it (Playwright comment)",
+          "kind": "browser-ui",
+          "name": "Chrome for Testing infobar",
+          "present": "build-dependent",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "111-113",
+              "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts",
+              "repo": "microsoft/playwright",
+              "revision": "v1.66.1"
+            }
+          ]
+        },
+        {
+          "kind": "launch-side",
+          "name": "DevTools protocol over pipes 3/4",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "329",
+              "path": "packages/playwright-core/src/server/chromium/chromium.ts",
+              "repo": "microsoft/playwright",
+              "revision": "v1.66.1"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "Playwright >= 1.60 launch() / launchPersistentContext() (headed, channel chrome/msedge or bundled chromium)",
+      "mode": "cdp-pipe-launch-without-enable-automation",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343-347,388-403",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3931-3936,3982,4024-4025",
+          "path": "content/browser/renderer_host/render_process_host_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "81-88",
+          "path": "third_party/blink/renderer/core/frame/navigator.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "75-87,96-99,182-206,226-231",
+          "path": "chrome/browser/ui/startup/infobar_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "43,57",
+          "path": "chrome/browser/ui/startup/automation_infobar_delegate.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "111-113",
+          "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "329",
+          "path": "packages/playwright-core/src/server/chromium/chromium.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "status": "source-derived",
+      "switches": [
+        "--remote-debugging-pipe"
+      ],
+      "version": "159",
+      "webdriverActive": {
+        "crossOriginIframe": true,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": true,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": true
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "source",
+        "dedicatedWorker": "source",
+        "sameOriginIframe": "source",
+        "serviceWorker": "source",
+        "sharedWorker": "source",
+        "window": "source"
+      },
+      "browser": "chrome",
+      "id": "chrome-159:cdp-pipe-launch-with-enable-automation",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "343-347,388-403",
+              "path": "content/child/runtime_features.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "3931-3936,3982,4024-4025",
+              "path": "content/browser/renderer_host/render_process_host_impl.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "81-88",
+              "path": "third_party/blink/renderer/core/frame/navigator.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "headed window; --enable-automation in the browser process command line; not shown when policy CommandLineFlagSecurityWarningsEnabled is managed and false",
+          "kind": "browser-ui",
+          "name": "automation infobar (IDS_CONTROLLED_BY_AUTOMATION)",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "43,57",
+              "path": "chrome/browser/ui/startup/automation_infobar_delegate.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "--enable-automation or --test-type",
+          "kind": "browser-ui",
+          "name": "startup infobars and session-restore bubble not shown",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "Chrome for Testing builds only (BUILDFLAG(CHROME_FOR_TESTING)), headed, same policy gate; Playwright passes --disable-infobars to hide it (Playwright comment)",
+          "kind": "browser-ui",
+          "name": "Chrome for Testing infobar",
+          "present": "build-dependent",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "111-113",
+              "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts",
+              "repo": "microsoft/playwright",
+              "revision": "v1.66.1"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "Playwright <= 1.59 launch(); Puppeteer launch({pipe: true})",
+      "mode": "cdp-pipe-launch-with-enable-automation",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343-347,388-403",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3931-3936,3982,4024-4025",
+          "path": "content/browser/renderer_host/render_process_host_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "81-88",
+          "path": "third_party/blink/renderer/core/frame/navigator.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "75-87,96-99,182-206,226-231",
+          "path": "chrome/browser/ui/startup/infobar_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "43,57",
+          "path": "chrome/browser/ui/startup/automation_infobar_delegate.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "111-113",
+          "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "status": "source-derived",
+      "switches": [
+        "--remote-debugging-pipe",
+        "--enable-automation"
+      ],
+      "version": "159",
+      "webdriverActive": {
+        "crossOriginIframe": true,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": true,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": true
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "source",
+        "dedicatedWorker": "source",
+        "sameOriginIframe": "source",
+        "serviceWorker": "source",
+        "sharedWorker": "source",
+        "window": "source"
+      },
+      "browser": "chrome",
+      "id": "chrome-159:cdp-port0-launch-with-enable-automation",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "Both --enable-automation and --remote-debugging-port=0 map to AutomationControlled.",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "343-347,388-403",
+              "path": "content/child/runtime_features.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "3931-3936,3982,4024-4025",
+              "path": "content/browser/renderer_host/render_process_host_impl.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "81-88",
+              "path": "third_party/blink/renderer/core/frame/navigator.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "headed window; --enable-automation in the browser process command line; not shown when policy CommandLineFlagSecurityWarningsEnabled is managed and false",
+          "kind": "browser-ui",
+          "name": "automation infobar (IDS_CONTROLLED_BY_AUTOMATION)",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "43,57",
+              "path": "chrome/browser/ui/startup/automation_infobar_delegate.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "--enable-automation or --test-type",
+          "kind": "browser-ui",
+          "name": "startup infobars and session-restore bubble not shown",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "kind": "launch-side",
+          "name": "DevTools HTTP/WebSocket endpoint on an ephemeral port",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "87-114,199-202",
+              "path": "chrome/test/chromedriver/chrome_launcher.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "100-102",
+              "path": "packages/puppeteer-core/src/node/ChromeLauncher.ts",
+              "repo": "puppeteer/puppeteer",
+              "revision": "puppeteer-v26.3.0"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "Puppeteer launch() default (pipe: false); ChromeDriver default",
+      "mode": "cdp-port0-launch-with-enable-automation",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343-347,388-403",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3931-3936,3982,4024-4025",
+          "path": "content/browser/renderer_host/render_process_host_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "81-88",
+          "path": "third_party/blink/renderer/core/frame/navigator.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "75-87,96-99,182-206,226-231",
+          "path": "chrome/browser/ui/startup/infobar_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "43,57",
+          "path": "chrome/browser/ui/startup/automation_infobar_delegate.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "87-114,199-202",
+          "path": "chrome/test/chromedriver/chrome_launcher.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "100-102",
+          "path": "packages/puppeteer-core/src/node/ChromeLauncher.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "status": "source-derived",
+      "switches": [
+        "--remote-debugging-port=0",
+        "--enable-automation"
+      ],
+      "version": "159",
+      "webdriverActive": {
+        "crossOriginIframe": true,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": true,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": true
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "source",
+        "dedicatedWorker": "source",
+        "sameOriginIframe": "source",
+        "serviceWorker": "source",
+        "sharedWorker": "source",
+        "window": "source"
+      },
+      "browser": "chrome",
+      "id": "chrome-159:chromedriver-classic-or-bidi",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "343-347,388-403",
+              "path": "content/child/runtime_features.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "87-114,199-202",
+              "path": "chrome/test/chromedriver/chrome_launcher.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "headed window; --enable-automation in the browser process command line; not shown when policy CommandLineFlagSecurityWarningsEnabled is managed and false",
+          "kind": "browser-ui",
+          "name": "automation infobar (IDS_CONTROLLED_BY_AUTOMATION)",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "43,57",
+              "path": "chrome/browser/ui/startup/automation_infobar_delegate.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "--enable-automation or --test-type",
+          "kind": "browser-ui",
+          "name": "startup infobars and session-restore bubble not shown",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "ChromeDriver 159 (Selenium classic WebDriver, or BiDi via chromium-bidi mapper)",
+      "mode": "chromedriver-classic-or-bidi",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343-347,388-403",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "87-114,199-202",
+          "path": "chrome/test/chromedriver/chrome_launcher.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "75-87,96-99,182-206,226-231",
+          "path": "chrome/browser/ui/startup/infobar_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "43,57",
+          "path": "chrome/browser/ui/startup/automation_infobar_delegate.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "source-derived",
+      "switches": [
+        "--enable-automation",
+        "--remote-debugging-port=0",
+        "--test-type=webdriver",
+        "--disable-popup-blocking",
+        "--allow-pre-commit-input",
+        "…see framework-defaults.json"
+      ],
+      "version": "159",
+      "webdriverActive": {
+        "crossOriginIframe": true,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": true,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": true
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "source",
+        "dedicatedWorker": "source",
+        "sameOriginIframe": "source",
+        "serviceWorker": "source",
+        "sharedWorker": "source",
+        "window": "source"
+      },
+      "browser": "chrome",
+      "id": "chrome-159:cdp-specific-port-attach",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "runtime_features.cc: a specific port \"is more likely for attaching a debugger, so we should leave EnableAutomationControlled unset\"; neither Playwright 1.66.1 nor Puppeteer 26.3.0 sends Emulation.setAutomationOverride in the session setup read for this pass.",
+          "present": false,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "343-347,388-403",
+              "path": "content/child/runtime_features.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "user starts the browser with --remote-debugging-port=<non-zero port>; a framework attaches (Playwright connectOverCDP, Puppeteer connect)",
+      "mode": "cdp-specific-port-attach",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined.",
+        "Value is false only for the browser state; a client can still turn it on per session with Emulation.setAutomationOverride."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343-347,388-403",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "source-derived",
+      "switches": [
+        "--remote-debugging-port=<port>"
+      ],
+      "version": "159",
+      "webdriverActive": {
+        "crossOriginIframe": false,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": false,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": false
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "needs-probe",
+        "dedicatedWorker": "source",
+        "sameOriginIframe": "needs-probe",
+        "serviceWorker": "source",
+        "sharedWorker": "source",
+        "window": "source"
+      },
+      "browser": "chrome",
+      "id": "chrome-159:cdp-emulation-automation-override",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "InspectorEmulationAgent::ApplyAutomationOverride does enabled |= override, so the override can turn the value on but not off; it is cleared on agent disable. Scope across OOPIFs and workers is a probe item.",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "334,1221-1227,1269-1271",
+              "path": "third_party/blink/renderer/core/inspector/inspector_emulation_agent.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "81-88",
+              "path": "third_party/blink/renderer/core/frame/navigator.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "kind": "dataset",
+              "name": "devtools-protocol",
+              "retrieved": "2026-12-20",
+              "url": "https://www.npmjs.com/package/devtools-protocol",
+              "version": "0.0.1778351"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "any CDP client sending Emulation.setAutomationOverride {enabled: true}",
+      "mode": "cdp-emulation-automation-override",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "334,1221-1227,1269-1271",
+          "path": "third_party/blink/renderer/core/inspector/inspector_emulation_agent.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "81-88",
+          "path": "third_party/blink/renderer/core/frame/navigator.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ],
+      "status": "needs-probe",
+      "switches": [],
+      "version": "159",
+      "webdriverActive": {
+        "crossOriginIframe": "needs-probe",
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": "needs-probe",
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": true
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "needs-probe",
+        "dedicatedWorker": "source",
+        "sameOriginIframe": "needs-probe",
+        "serviceWorker": "source",
+        "sharedWorker": "source",
+        "window": "needs-probe"
+      },
+      "browser": "chrome",
+      "id": "chrome-159:headless-new",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "runtime_features.cc maps --headless to AutomationControlled in the renderer, but the fetched sources do not show --headless being copied to renderer command lines in the Chrome (new headless) embedder; frameworks also pass pipe/port/--enable-automation, which set it regardless.",
+          "present": "needs-probe",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "343-347,388-403",
+              "path": "content/child/runtime_features.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "kind": "vendor-doc",
+              "retrieved": "2026-12-20",
+              "url": "https://developer.chrome.com/docs/chromium/headless"
+            }
+          ]
+        },
+        {
+          "kind": "browser-ui",
+          "name": "no browser window",
+          "note": "New headless \"creates, but doesn't display, any platform windows\" (since Chrome 112).",
+          "present": true,
+          "sources": [
+            {
+              "kind": "vendor-doc",
+              "retrieved": "2026-12-20",
+              "url": "https://developer.chrome.com/docs/chromium/headless"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "Chrome binary with --headless (new headless; Puppeteer headless: true passes --headless=new together with --enable-automation)",
+      "mode": "headless-new",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343-347,388-403",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.chrome.com/docs/chromium/headless"
+        }
+      ],
+      "status": "needs-probe",
+      "switches": [
+        "--headless"
+      ],
+      "version": "159",
+      "webdriverActive": {
+        "crossOriginIframe": "needs-probe",
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": "needs-probe",
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": "needs-probe"
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "source",
+        "dedicatedWorker": "source",
+        "sameOriginIframe": "source",
+        "serviceWorker": "source",
+        "sharedWorker": "source",
+        "window": "source"
+      },
+      "browser": "chrome",
+      "id": "chrome-159:chrome-headless-shell",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "HeadlessContentBrowserClient::AppendExtraCommandLineSwitches adds --headless=old to child processes when absent.",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "309-311",
+              "path": "headless/lib/browser/headless_content_browser_client.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "343-347,388-403",
+              "path": "content/child/runtime_features.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "kind": "launch-side",
+          "name": "separate build (old headless, //content wrapper)",
+          "present": true,
+          "sources": [
+            {
+              "kind": "vendor-doc",
+              "retrieved": "2026-12-20",
+              "url": "https://developer.chrome.com/docs/chromium/headless"
+            },
+            {
+              "kind": "vendor-doc",
+              "retrieved": "2026-12-20",
+              "url": "https://developer.chrome.com/blog/chrome-headless-shell"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "391",
+              "path": "packages/playwright-core/src/server/chromium/chromium.ts",
+              "repo": "microsoft/playwright",
+              "revision": "v1.66.1"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "chrome-headless-shell binary (Playwright headless default executable \"chromium-headless-shell\"; Puppeteer headless: \"shell\")",
+      "mode": "chrome-headless-shell",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "309-311",
+          "path": "headless/lib/browser/headless_content_browser_client.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343-347,388-403",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.chrome.com/docs/chromium/headless"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.chrome.com/blog/chrome-headless-shell"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "391",
+          "path": "packages/playwright-core/src/server/chromium/chromium.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "status": "source-derived",
+      "switches": [
+        "--headless (appended as --headless=old to every child process)"
+      ],
+      "version": "159",
+      "webdriverActive": {
+        "crossOriginIframe": true,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": true,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": true
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "inferred-from-chromium-source",
+        "dedicatedWorker": "inferred-from-chromium-source",
+        "sameOriginIframe": "inferred-from-chromium-source",
+        "serviceWorker": "inferred-from-chromium-source",
+        "sharedWorker": "inferred-from-chromium-source",
+        "window": "inferred-from-chromium-source"
+      },
+      "browser": "edge",
+      "id": "edge-159:ordinary",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "AutomationControlled is off by default (runtime_enabled_features.json5 line 876) and no DevTools override is applied.",
+          "present": false,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "81-88",
+              "path": "third_party/blink/renderer/core/frame/navigator.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "343-347,388-403",
+              "path": "content/child/runtime_features.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "user (no automation switches)",
+      "mode": "ordinary",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined.",
+        "Reference row.",
+        "edge is built from Chromium 159; values are inferred from Chromium source and need a probe on the branded build."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "81-88",
+          "path": "third_party/blink/renderer/core/frame/navigator.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343-347,388-403",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "switches": [],
+      "version": "159",
+      "webdriverActive": {
+        "crossOriginIframe": false,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": false,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": false
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "inferred-from-chromium-source",
+        "dedicatedWorker": "inferred-from-chromium-source",
+        "sameOriginIframe": "inferred-from-chromium-source",
+        "serviceWorker": "inferred-from-chromium-source",
+        "sharedWorker": "inferred-from-chromium-source",
+        "window": "inferred-from-chromium-source"
+      },
+      "browser": "edge",
+      "id": "edge-159:cdp-pipe-launch-without-enable-automation",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "--remote-debugging-pipe is propagated to every renderer and mapped to AutomationControlled.",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "343-347,388-403",
+              "path": "content/child/runtime_features.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "3931-3936,3982,4024-4025",
+              "path": "content/browser/renderer_host/render_process_host_impl.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "81-88",
+              "path": "third_party/blink/renderer/core/frame/navigator.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "headed window; --enable-automation in the browser process command line; not shown when policy CommandLineFlagSecurityWarningsEnabled is managed and false",
+          "kind": "browser-ui",
+          "name": "automation infobar (IDS_CONTROLLED_BY_AUTOMATION)",
+          "note": "Playwright 1.60.0 and later do not pass --enable-automation.",
+          "present": false,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "43,57",
+              "path": "chrome/browser/ui/startup/automation_infobar_delegate.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "Chrome for Testing builds only (BUILDFLAG(CHROME_FOR_TESTING)), headed, same policy gate; Playwright passes --disable-infobars to hide it (Playwright comment)",
+          "kind": "browser-ui",
+          "name": "Chrome for Testing infobar",
+          "present": "build-dependent",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "111-113",
+              "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts",
+              "repo": "microsoft/playwright",
+              "revision": "v1.66.1"
+            }
+          ]
+        },
+        {
+          "kind": "launch-side",
+          "name": "DevTools protocol over pipes 3/4",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "329",
+              "path": "packages/playwright-core/src/server/chromium/chromium.ts",
+              "repo": "microsoft/playwright",
+              "revision": "v1.66.1"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "Playwright >= 1.60 launch() / launchPersistentContext() (headed, channel chrome/msedge or bundled chromium)",
+      "mode": "cdp-pipe-launch-without-enable-automation",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined.",
+        "edge is built from Chromium 159; values are inferred from Chromium source and need a probe on the branded build."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343-347,388-403",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3931-3936,3982,4024-4025",
+          "path": "content/browser/renderer_host/render_process_host_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "81-88",
+          "path": "third_party/blink/renderer/core/frame/navigator.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "75-87,96-99,182-206,226-231",
+          "path": "chrome/browser/ui/startup/infobar_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "43,57",
+          "path": "chrome/browser/ui/startup/automation_infobar_delegate.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "111-113",
+          "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "329",
+          "path": "packages/playwright-core/src/server/chromium/chromium.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "status": "needs-probe",
+      "switches": [
+        "--remote-debugging-pipe"
+      ],
+      "version": "159",
+      "webdriverActive": {
+        "crossOriginIframe": true,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": true,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": true
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "inferred-from-chromium-source",
+        "dedicatedWorker": "inferred-from-chromium-source",
+        "sameOriginIframe": "inferred-from-chromium-source",
+        "serviceWorker": "inferred-from-chromium-source",
+        "sharedWorker": "inferred-from-chromium-source",
+        "window": "inferred-from-chromium-source"
+      },
+      "browser": "edge",
+      "id": "edge-159:cdp-pipe-launch-with-enable-automation",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "343-347,388-403",
+              "path": "content/child/runtime_features.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "3931-3936,3982,4024-4025",
+              "path": "content/browser/renderer_host/render_process_host_impl.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "81-88",
+              "path": "third_party/blink/renderer/core/frame/navigator.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "headed window; --enable-automation in the browser process command line; not shown when policy CommandLineFlagSecurityWarningsEnabled is managed and false",
+          "kind": "browser-ui",
+          "name": "automation infobar (IDS_CONTROLLED_BY_AUTOMATION)",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "43,57",
+              "path": "chrome/browser/ui/startup/automation_infobar_delegate.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "--enable-automation or --test-type",
+          "kind": "browser-ui",
+          "name": "startup infobars and session-restore bubble not shown",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "Chrome for Testing builds only (BUILDFLAG(CHROME_FOR_TESTING)), headed, same policy gate; Playwright passes --disable-infobars to hide it (Playwright comment)",
+          "kind": "browser-ui",
+          "name": "Chrome for Testing infobar",
+          "present": "build-dependent",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "111-113",
+              "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts",
+              "repo": "microsoft/playwright",
+              "revision": "v1.66.1"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "Playwright <= 1.59 launch(); Puppeteer launch({pipe: true})",
+      "mode": "cdp-pipe-launch-with-enable-automation",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined.",
+        "edge is built from Chromium 159; values are inferred from Chromium source and need a probe on the branded build."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343-347,388-403",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3931-3936,3982,4024-4025",
+          "path": "content/browser/renderer_host/render_process_host_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "81-88",
+          "path": "third_party/blink/renderer/core/frame/navigator.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "75-87,96-99,182-206,226-231",
+          "path": "chrome/browser/ui/startup/infobar_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "43,57",
+          "path": "chrome/browser/ui/startup/automation_infobar_delegate.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "111-113",
+          "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "status": "needs-probe",
+      "switches": [
+        "--remote-debugging-pipe",
+        "--enable-automation"
+      ],
+      "version": "159",
+      "webdriverActive": {
+        "crossOriginIframe": true,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": true,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": true
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "inferred-from-chromium-source",
+        "dedicatedWorker": "inferred-from-chromium-source",
+        "sameOriginIframe": "inferred-from-chromium-source",
+        "serviceWorker": "inferred-from-chromium-source",
+        "sharedWorker": "inferred-from-chromium-source",
+        "window": "inferred-from-chromium-source"
+      },
+      "browser": "edge",
+      "id": "edge-159:cdp-port0-launch-with-enable-automation",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "Both --enable-automation and --remote-debugging-port=0 map to AutomationControlled.",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "343-347,388-403",
+              "path": "content/child/runtime_features.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "3931-3936,3982,4024-4025",
+              "path": "content/browser/renderer_host/render_process_host_impl.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "81-88",
+              "path": "third_party/blink/renderer/core/frame/navigator.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "headed window; --enable-automation in the browser process command line; not shown when policy CommandLineFlagSecurityWarningsEnabled is managed and false",
+          "kind": "browser-ui",
+          "name": "automation infobar (IDS_CONTROLLED_BY_AUTOMATION)",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "43,57",
+              "path": "chrome/browser/ui/startup/automation_infobar_delegate.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "--enable-automation or --test-type",
+          "kind": "browser-ui",
+          "name": "startup infobars and session-restore bubble not shown",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "kind": "launch-side",
+          "name": "DevTools HTTP/WebSocket endpoint on an ephemeral port",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "87-114,199-202",
+              "path": "chrome/test/chromedriver/chrome_launcher.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "100-102",
+              "path": "packages/puppeteer-core/src/node/ChromeLauncher.ts",
+              "repo": "puppeteer/puppeteer",
+              "revision": "puppeteer-v26.3.0"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "Puppeteer launch() default (pipe: false); ChromeDriver default",
+      "mode": "cdp-port0-launch-with-enable-automation",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined.",
+        "edge is built from Chromium 159; values are inferred from Chromium source and need a probe on the branded build."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343-347,388-403",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3931-3936,3982,4024-4025",
+          "path": "content/browser/renderer_host/render_process_host_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "81-88",
+          "path": "third_party/blink/renderer/core/frame/navigator.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "75-87,96-99,182-206,226-231",
+          "path": "chrome/browser/ui/startup/infobar_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "43,57",
+          "path": "chrome/browser/ui/startup/automation_infobar_delegate.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "87-114,199-202",
+          "path": "chrome/test/chromedriver/chrome_launcher.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "100-102",
+          "path": "packages/puppeteer-core/src/node/ChromeLauncher.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "status": "needs-probe",
+      "switches": [
+        "--remote-debugging-port=0",
+        "--enable-automation"
+      ],
+      "version": "159",
+      "webdriverActive": {
+        "crossOriginIframe": true,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": true,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": true
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "inferred-from-chromium-source",
+        "dedicatedWorker": "inferred-from-chromium-source",
+        "sameOriginIframe": "inferred-from-chromium-source",
+        "serviceWorker": "inferred-from-chromium-source",
+        "sharedWorker": "inferred-from-chromium-source",
+        "window": "inferred-from-chromium-source"
+      },
+      "browser": "edge",
+      "id": "edge-159:cdp-specific-port-attach",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "runtime_features.cc: a specific port \"is more likely for attaching a debugger, so we should leave EnableAutomationControlled unset\"; neither Playwright 1.66.1 nor Puppeteer 26.3.0 sends Emulation.setAutomationOverride in the session setup read for this pass.",
+          "present": false,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "343-347,388-403",
+              "path": "content/child/runtime_features.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "user starts the browser with --remote-debugging-port=<non-zero port>; a framework attaches (Playwright connectOverCDP, Puppeteer connect)",
+      "mode": "cdp-specific-port-attach",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined.",
+        "Value is false only for the browser state; a client can still turn it on per session with Emulation.setAutomationOverride.",
+        "edge is built from Chromium 159; values are inferred from Chromium source and need a probe on the branded build."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343-347,388-403",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "switches": [
+        "--remote-debugging-port=<port>"
+      ],
+      "version": "159",
+      "webdriverActive": {
+        "crossOriginIframe": false,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": false,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": false
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "needs-probe",
+        "dedicatedWorker": "inferred-from-chromium-source",
+        "sameOriginIframe": "needs-probe",
+        "serviceWorker": "inferred-from-chromium-source",
+        "sharedWorker": "inferred-from-chromium-source",
+        "window": "inferred-from-chromium-source"
+      },
+      "browser": "edge",
+      "id": "edge-159:cdp-emulation-automation-override",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "InspectorEmulationAgent::ApplyAutomationOverride does enabled |= override, so the override can turn the value on but not off; it is cleared on agent disable. Scope across OOPIFs and workers is a probe item.",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "334,1221-1227,1269-1271",
+              "path": "third_party/blink/renderer/core/inspector/inspector_emulation_agent.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "81-88",
+              "path": "third_party/blink/renderer/core/frame/navigator.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "kind": "dataset",
+              "name": "devtools-protocol",
+              "retrieved": "2026-12-20",
+              "url": "https://www.npmjs.com/package/devtools-protocol",
+              "version": "0.0.1778351"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "any CDP client sending Emulation.setAutomationOverride {enabled: true}",
+      "mode": "cdp-emulation-automation-override",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined.",
+        "edge is built from Chromium 159; values are inferred from Chromium source and need a probe on the branded build."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "334,1221-1227,1269-1271",
+          "path": "third_party/blink/renderer/core/inspector/inspector_emulation_agent.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "81-88",
+          "path": "third_party/blink/renderer/core/frame/navigator.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ],
+      "status": "needs-probe",
+      "switches": [],
+      "version": "159",
+      "webdriverActive": {
+        "crossOriginIframe": "needs-probe",
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": "needs-probe",
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": true
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "needs-probe",
+        "dedicatedWorker": "inferred-from-chromium-source",
+        "sameOriginIframe": "needs-probe",
+        "serviceWorker": "inferred-from-chromium-source",
+        "sharedWorker": "inferred-from-chromium-source",
+        "window": "needs-probe"
+      },
+      "browser": "edge",
+      "id": "edge-159:headless-new",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "runtime_features.cc maps --headless to AutomationControlled in the renderer, but the fetched sources do not show --headless being copied to renderer command lines in the Chrome (new headless) embedder; frameworks also pass pipe/port/--enable-automation, which set it regardless.",
+          "present": "needs-probe",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "343-347,388-403",
+              "path": "content/child/runtime_features.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "kind": "vendor-doc",
+              "retrieved": "2026-12-20",
+              "url": "https://developer.chrome.com/docs/chromium/headless"
+            }
+          ]
+        },
+        {
+          "kind": "browser-ui",
+          "name": "no browser window",
+          "note": "New headless \"creates, but doesn't display, any platform windows\" (since Chrome 112).",
+          "present": true,
+          "sources": [
+            {
+              "kind": "vendor-doc",
+              "retrieved": "2026-12-20",
+              "url": "https://developer.chrome.com/docs/chromium/headless"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "Chrome binary with --headless (new headless; Puppeteer headless: true passes --headless=new together with --enable-automation)",
+      "mode": "headless-new",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined.",
+        "edge is built from Chromium 159; values are inferred from Chromium source and need a probe on the branded build."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343-347,388-403",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.chrome.com/docs/chromium/headless"
+        }
+      ],
+      "status": "needs-probe",
+      "switches": [
+        "--headless"
+      ],
+      "version": "159",
+      "webdriverActive": {
+        "crossOriginIframe": "needs-probe",
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": "needs-probe",
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": "needs-probe"
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "inferred-from-chromium-source",
+        "dedicatedWorker": "inferred-from-chromium-source",
+        "sameOriginIframe": "inferred-from-chromium-source",
+        "serviceWorker": "inferred-from-chromium-source",
+        "sharedWorker": "inferred-from-chromium-source",
+        "window": "inferred-from-chromium-source"
+      },
+      "browser": "brave",
+      "id": "brave-1.101 (Chromium 159):ordinary",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "AutomationControlled is off by default (runtime_enabled_features.json5 line 876) and no DevTools override is applied.",
+          "present": false,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "81-88",
+              "path": "third_party/blink/renderer/core/frame/navigator.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "343-347,388-403",
+              "path": "content/child/runtime_features.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "user (no automation switches)",
+      "mode": "ordinary",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined.",
+        "Reference row.",
+        "brave is built from Chromium 159; values are inferred from Chromium source and need a probe on the branded build."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "81-88",
+          "path": "third_party/blink/renderer/core/frame/navigator.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343-347,388-403",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "switches": [],
+      "version": "1.101 (Chromium 159)",
+      "webdriverActive": {
+        "crossOriginIframe": false,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": false,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": false
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "inferred-from-chromium-source",
+        "dedicatedWorker": "inferred-from-chromium-source",
+        "sameOriginIframe": "inferred-from-chromium-source",
+        "serviceWorker": "inferred-from-chromium-source",
+        "sharedWorker": "inferred-from-chromium-source",
+        "window": "inferred-from-chromium-source"
+      },
+      "browser": "brave",
+      "id": "brave-1.101 (Chromium 159):cdp-pipe-launch-without-enable-automation",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "--remote-debugging-pipe is propagated to every renderer and mapped to AutomationControlled.",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "343-347,388-403",
+              "path": "content/child/runtime_features.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "3931-3936,3982,4024-4025",
+              "path": "content/browser/renderer_host/render_process_host_impl.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "81-88",
+              "path": "third_party/blink/renderer/core/frame/navigator.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "headed window; --enable-automation in the browser process command line; not shown when policy CommandLineFlagSecurityWarningsEnabled is managed and false",
+          "kind": "browser-ui",
+          "name": "automation infobar (IDS_CONTROLLED_BY_AUTOMATION)",
+          "note": "Playwright 1.60.0 and later do not pass --enable-automation.",
+          "present": false,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "43,57",
+              "path": "chrome/browser/ui/startup/automation_infobar_delegate.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "Chrome for Testing builds only (BUILDFLAG(CHROME_FOR_TESTING)), headed, same policy gate; Playwright passes --disable-infobars to hide it (Playwright comment)",
+          "kind": "browser-ui",
+          "name": "Chrome for Testing infobar",
+          "present": "build-dependent",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "111-113",
+              "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts",
+              "repo": "microsoft/playwright",
+              "revision": "v1.66.1"
+            }
+          ]
+        },
+        {
+          "kind": "launch-side",
+          "name": "DevTools protocol over pipes 3/4",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "329",
+              "path": "packages/playwright-core/src/server/chromium/chromium.ts",
+              "repo": "microsoft/playwright",
+              "revision": "v1.66.1"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "Playwright >= 1.60 launch() / launchPersistentContext() (headed, channel chrome/msedge or bundled chromium)",
+      "mode": "cdp-pipe-launch-without-enable-automation",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined.",
+        "brave is built from Chromium 159; values are inferred from Chromium source and need a probe on the branded build."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343-347,388-403",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3931-3936,3982,4024-4025",
+          "path": "content/browser/renderer_host/render_process_host_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "81-88",
+          "path": "third_party/blink/renderer/core/frame/navigator.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "75-87,96-99,182-206,226-231",
+          "path": "chrome/browser/ui/startup/infobar_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "43,57",
+          "path": "chrome/browser/ui/startup/automation_infobar_delegate.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "111-113",
+          "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "329",
+          "path": "packages/playwright-core/src/server/chromium/chromium.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "status": "needs-probe",
+      "switches": [
+        "--remote-debugging-pipe"
+      ],
+      "version": "1.101 (Chromium 159)",
+      "webdriverActive": {
+        "crossOriginIframe": true,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": true,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": true
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "inferred-from-chromium-source",
+        "dedicatedWorker": "inferred-from-chromium-source",
+        "sameOriginIframe": "inferred-from-chromium-source",
+        "serviceWorker": "inferred-from-chromium-source",
+        "sharedWorker": "inferred-from-chromium-source",
+        "window": "inferred-from-chromium-source"
+      },
+      "browser": "brave",
+      "id": "brave-1.101 (Chromium 159):cdp-pipe-launch-with-enable-automation",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "343-347,388-403",
+              "path": "content/child/runtime_features.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "3931-3936,3982,4024-4025",
+              "path": "content/browser/renderer_host/render_process_host_impl.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "81-88",
+              "path": "third_party/blink/renderer/core/frame/navigator.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "headed window; --enable-automation in the browser process command line; not shown when policy CommandLineFlagSecurityWarningsEnabled is managed and false",
+          "kind": "browser-ui",
+          "name": "automation infobar (IDS_CONTROLLED_BY_AUTOMATION)",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "43,57",
+              "path": "chrome/browser/ui/startup/automation_infobar_delegate.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "--enable-automation or --test-type",
+          "kind": "browser-ui",
+          "name": "startup infobars and session-restore bubble not shown",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "Chrome for Testing builds only (BUILDFLAG(CHROME_FOR_TESTING)), headed, same policy gate; Playwright passes --disable-infobars to hide it (Playwright comment)",
+          "kind": "browser-ui",
+          "name": "Chrome for Testing infobar",
+          "present": "build-dependent",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "111-113",
+              "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts",
+              "repo": "microsoft/playwright",
+              "revision": "v1.66.1"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "Playwright <= 1.59 launch(); Puppeteer launch({pipe: true})",
+      "mode": "cdp-pipe-launch-with-enable-automation",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined.",
+        "brave is built from Chromium 159; values are inferred from Chromium source and need a probe on the branded build."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343-347,388-403",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3931-3936,3982,4024-4025",
+          "path": "content/browser/renderer_host/render_process_host_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "81-88",
+          "path": "third_party/blink/renderer/core/frame/navigator.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "75-87,96-99,182-206,226-231",
+          "path": "chrome/browser/ui/startup/infobar_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "43,57",
+          "path": "chrome/browser/ui/startup/automation_infobar_delegate.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "111-113",
+          "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "status": "needs-probe",
+      "switches": [
+        "--remote-debugging-pipe",
+        "--enable-automation"
+      ],
+      "version": "1.101 (Chromium 159)",
+      "webdriverActive": {
+        "crossOriginIframe": true,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": true,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": true
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "inferred-from-chromium-source",
+        "dedicatedWorker": "inferred-from-chromium-source",
+        "sameOriginIframe": "inferred-from-chromium-source",
+        "serviceWorker": "inferred-from-chromium-source",
+        "sharedWorker": "inferred-from-chromium-source",
+        "window": "inferred-from-chromium-source"
+      },
+      "browser": "brave",
+      "id": "brave-1.101 (Chromium 159):cdp-port0-launch-with-enable-automation",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "Both --enable-automation and --remote-debugging-port=0 map to AutomationControlled.",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "343-347,388-403",
+              "path": "content/child/runtime_features.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "3931-3936,3982,4024-4025",
+              "path": "content/browser/renderer_host/render_process_host_impl.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "81-88",
+              "path": "third_party/blink/renderer/core/frame/navigator.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "headed window; --enable-automation in the browser process command line; not shown when policy CommandLineFlagSecurityWarningsEnabled is managed and false",
+          "kind": "browser-ui",
+          "name": "automation infobar (IDS_CONTROLLED_BY_AUTOMATION)",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "43,57",
+              "path": "chrome/browser/ui/startup/automation_infobar_delegate.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "condition": "--enable-automation or --test-type",
+          "kind": "browser-ui",
+          "name": "startup infobars and session-restore bubble not shown",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "75-87,96-99,182-206,226-231",
+              "path": "chrome/browser/ui/startup/infobar_utils.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        {
+          "kind": "launch-side",
+          "name": "DevTools HTTP/WebSocket endpoint on an ephemeral port",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "87-114,199-202",
+              "path": "chrome/test/chromedriver/chrome_launcher.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "100-102",
+              "path": "packages/puppeteer-core/src/node/ChromeLauncher.ts",
+              "repo": "puppeteer/puppeteer",
+              "revision": "puppeteer-v26.3.0"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "Puppeteer launch() default (pipe: false); ChromeDriver default",
+      "mode": "cdp-port0-launch-with-enable-automation",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined.",
+        "brave is built from Chromium 159; values are inferred from Chromium source and need a probe on the branded build."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343-347,388-403",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3931-3936,3982,4024-4025",
+          "path": "content/browser/renderer_host/render_process_host_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "81-88",
+          "path": "third_party/blink/renderer/core/frame/navigator.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "75-87,96-99,182-206,226-231",
+          "path": "chrome/browser/ui/startup/infobar_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "43,57",
+          "path": "chrome/browser/ui/startup/automation_infobar_delegate.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "87-114,199-202",
+          "path": "chrome/test/chromedriver/chrome_launcher.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "100-102",
+          "path": "packages/puppeteer-core/src/node/ChromeLauncher.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "status": "needs-probe",
+      "switches": [
+        "--remote-debugging-port=0",
+        "--enable-automation"
+      ],
+      "version": "1.101 (Chromium 159)",
+      "webdriverActive": {
+        "crossOriginIframe": true,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": true,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": true
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "inferred-from-chromium-source",
+        "dedicatedWorker": "inferred-from-chromium-source",
+        "sameOriginIframe": "inferred-from-chromium-source",
+        "serviceWorker": "inferred-from-chromium-source",
+        "sharedWorker": "inferred-from-chromium-source",
+        "window": "inferred-from-chromium-source"
+      },
+      "browser": "brave",
+      "id": "brave-1.101 (Chromium 159):cdp-specific-port-attach",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "runtime_features.cc: a specific port \"is more likely for attaching a debugger, so we should leave EnableAutomationControlled unset\"; neither Playwright 1.66.1 nor Puppeteer 26.3.0 sends Emulation.setAutomationOverride in the session setup read for this pass.",
+          "present": false,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "343-347,388-403",
+              "path": "content/child/runtime_features.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "user starts the browser with --remote-debugging-port=<non-zero port>; a framework attaches (Playwright connectOverCDP, Puppeteer connect)",
+      "mode": "cdp-specific-port-attach",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined.",
+        "Value is false only for the browser state; a client can still turn it on per session with Emulation.setAutomationOverride.",
+        "brave is built from Chromium 159; values are inferred from Chromium source and need a probe on the branded build."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343-347,388-403",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "switches": [
+        "--remote-debugging-port=<port>"
+      ],
+      "version": "1.101 (Chromium 159)",
+      "webdriverActive": {
+        "crossOriginIframe": false,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": false,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": false
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "needs-probe",
+        "dedicatedWorker": "inferred-from-chromium-source",
+        "sameOriginIframe": "needs-probe",
+        "serviceWorker": "inferred-from-chromium-source",
+        "sharedWorker": "inferred-from-chromium-source",
+        "window": "inferred-from-chromium-source"
+      },
+      "browser": "brave",
+      "id": "brave-1.101 (Chromium 159):cdp-emulation-automation-override",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "InspectorEmulationAgent::ApplyAutomationOverride does enabled |= override, so the override can turn the value on but not off; it is cleared on agent disable. Scope across OOPIFs and workers is a probe item.",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "334,1221-1227,1269-1271",
+              "path": "third_party/blink/renderer/core/inspector/inspector_emulation_agent.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "81-88",
+              "path": "third_party/blink/renderer/core/frame/navigator.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "kind": "dataset",
+              "name": "devtools-protocol",
+              "retrieved": "2026-12-20",
+              "url": "https://www.npmjs.com/package/devtools-protocol",
+              "version": "0.0.1778351"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "any CDP client sending Emulation.setAutomationOverride {enabled: true}",
+      "mode": "cdp-emulation-automation-override",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined.",
+        "brave is built from Chromium 159; values are inferred from Chromium source and need a probe on the branded build."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "334,1221-1227,1269-1271",
+          "path": "third_party/blink/renderer/core/inspector/inspector_emulation_agent.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "81-88",
+          "path": "third_party/blink/renderer/core/frame/navigator.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ],
+      "status": "needs-probe",
+      "switches": [],
+      "version": "1.101 (Chromium 159)",
+      "webdriverActive": {
+        "crossOriginIframe": "needs-probe",
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": "needs-probe",
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": true
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "needs-probe",
+        "dedicatedWorker": "inferred-from-chromium-source",
+        "sameOriginIframe": "needs-probe",
+        "serviceWorker": "inferred-from-chromium-source",
+        "sharedWorker": "inferred-from-chromium-source",
+        "window": "needs-probe"
+      },
+      "browser": "brave",
+      "id": "brave-1.101 (Chromium 159):headless-new",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "runtime_features.cc maps --headless to AutomationControlled in the renderer, but the fetched sources do not show --headless being copied to renderer command lines in the Chrome (new headless) embedder; frameworks also pass pipe/port/--enable-automation, which set it regardless.",
+          "present": "needs-probe",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "343-347,388-403",
+              "path": "content/child/runtime_features.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "kind": "vendor-doc",
+              "retrieved": "2026-12-20",
+              "url": "https://developer.chrome.com/docs/chromium/headless"
+            }
+          ]
+        },
+        {
+          "kind": "browser-ui",
+          "name": "no browser window",
+          "note": "New headless \"creates, but doesn't display, any platform windows\" (since Chrome 112).",
+          "present": true,
+          "sources": [
+            {
+              "kind": "vendor-doc",
+              "retrieved": "2026-12-20",
+              "url": "https://developer.chrome.com/docs/chromium/headless"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "Chrome binary with --headless (new headless; Puppeteer headless: true passes --headless=new together with --enable-automation)",
+      "mode": "headless-new",
+      "notes": [
+        "navigator.webdriver is defined only on Navigator (NavigatorAutomationInformation mixin); WorkerNavigator does not include it, so workers see undefined.",
+        "brave is built from Chromium 159; values are inferred from Chromium source and need a probe on the branded build."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "third_party/blink/renderer/core/frame/navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-41",
+          "path": "third_party/blink/renderer/core/workers/worker_navigator.idl",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343-347,388-403",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.chrome.com/docs/chromium/headless"
+        }
+      ],
+      "status": "needs-probe",
+      "switches": [
+        "--headless"
+      ],
+      "version": "1.101 (Chromium 159)",
+      "webdriverActive": {
+        "crossOriginIframe": "needs-probe",
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": "needs-probe",
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": "needs-probe"
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "source",
+        "dedicatedWorker": "source",
+        "sameOriginIframe": "source",
+        "serviceWorker": "source",
+        "sharedWorker": "source",
+        "window": "source"
+      },
+      "browser": "firefox",
+      "id": "firefox-162:ordinary",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "present": false,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "2376-2398",
+              "path": "dom/base/Navigator.cpp",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "user",
+      "mode": "ordinary",
+      "notes": [
+        "NavigatorAutomationInformation is included by Navigator only; dom/webidl/WorkerNavigator.webidl does not include it.",
+        "The attribute is [Constant, Cached] (dom/webidl/Navigator.webidl), so a Navigator object caches the value after the first read; behaviour when automation starts after a document has read it is a probe item.",
+        "Iframes: the flag lives in process-wide shared data read by every content process, so same- and cross-origin frames see the same value (source reading)."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2376-2398",
+          "path": "dom/base/Navigator.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "41,313-317",
+          "path": "dom/webidl/Navigator.webidl",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "10-15,32,35",
+          "path": "dom/webidl/WorkerNavigator.webidl",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "status": "source-derived",
+      "switches": [],
+      "version": "162",
+      "webdriverActive": {
+        "crossOriginIframe": false,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": false,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": false
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "source",
+        "dedicatedWorker": "source",
+        "sameOriginIframe": "source",
+        "serviceWorker": "source",
+        "sharedWorker": "source",
+        "window": "source"
+      },
+      "browser": "firefox",
+      "id": "firefox-162:marionette",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "Set when the Marionette server starts listening (updateWebdriverActiveFlag(true)), not per WebDriver session as the spec's New Session step describes.",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "2376-2398",
+              "path": "dom/base/Navigator.cpp",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "103,115-117,310,486",
+              "path": "remote/components/Marionette.sys.mjs",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            }
+          ]
+        },
+        {
+          "condition": "headed; set while Marionette, the Remote Agent or a non-Browser-Toolbox DevTools socket is running (root attribute remotecontrol)",
+          "kind": "browser-ui",
+          "name": "remote-control cue: robot icon (static-robot.png) in the address bar and red diagonal-striped address-bar background",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "4164-4214",
+              "path": "browser/base/content/browser.js",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "511-513",
+              "path": "browser/base/content/browser-init.js",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "1056-1073",
+              "path": "browser/themes/shared/urlbar.css",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "geckodriver / Selenium classic WebDriver (--marionette)",
+      "mode": "marionette",
+      "notes": [
+        "NavigatorAutomationInformation is included by Navigator only; dom/webidl/WorkerNavigator.webidl does not include it.",
+        "The attribute is [Constant, Cached] (dom/webidl/Navigator.webidl), so a Navigator object caches the value after the first read; behaviour when automation starts after a document has read it is a probe item.",
+        "Iframes: the flag lives in process-wide shared data read by every content process, so same- and cross-origin frames see the same value (source reading)."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2376-2398",
+          "path": "dom/base/Navigator.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "41,313-317",
+          "path": "dom/webidl/Navigator.webidl",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "10-15,32,35",
+          "path": "dom/webidl/WorkerNavigator.webidl",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "103,115-117,310,486",
+          "path": "remote/components/Marionette.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4164-4214",
+          "path": "browser/base/content/browser.js",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "511-513",
+          "path": "browser/base/content/browser-init.js",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1056-1073",
+          "path": "browser/themes/shared/urlbar.css",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "status": "source-derived",
+      "switches": [],
+      "version": "162",
+      "webdriverActive": {
+        "crossOriginIframe": true,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": true,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": true
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "source",
+        "dedicatedWorker": "source",
+        "sameOriginIframe": "source",
+        "serviceWorker": "source",
+        "sharedWorker": "source",
+        "window": "source"
+      },
+      "browser": "firefox",
+      "id": "firefox-162:remote-agent-bidi",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "RemoteAgent sets the shared WebDriver-active flag when its HTTP server listens; content processes read it through Services.cpmm.sharedData.",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "2376-2398",
+              "path": "dom/base/Navigator.cpp",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "34,140-142,160-167,336,424,566-578,625,653",
+              "path": "remote/components/RemoteAgent.sys.mjs",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            }
+          ]
+        },
+        {
+          "condition": "headed; set while Marionette, the Remote Agent or a non-Browser-Toolbox DevTools socket is running (root attribute remotecontrol)",
+          "kind": "browser-ui",
+          "name": "remote-control cue: robot icon (static-robot.png) in the address bar and red diagonal-striped address-bar background",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "4164-4214",
+              "path": "browser/base/content/browser.js",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "511-513",
+              "path": "browser/base/content/browser-init.js",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "1056-1073",
+              "path": "browser/themes/shared/urlbar.css",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "Puppeteer Firefox (--remote-debugging-port), Selenium/geckodriver with webSocketUrl, other BiDi clients",
+      "mode": "remote-agent-bidi",
+      "notes": [
+        "NavigatorAutomationInformation is included by Navigator only; dom/webidl/WorkerNavigator.webidl does not include it.",
+        "The attribute is [Constant, Cached] (dom/webidl/Navigator.webidl), so a Navigator object caches the value after the first read; behaviour when automation starts after a document has read it is a probe item.",
+        "Iframes: the flag lives in process-wide shared data read by every content process, so same- and cross-origin frames see the same value (source reading)."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2376-2398",
+          "path": "dom/base/Navigator.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "41,313-317",
+          "path": "dom/webidl/Navigator.webidl",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "10-15,32,35",
+          "path": "dom/webidl/WorkerNavigator.webidl",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "34,140-142,160-167,336,424,566-578,625,653",
+          "path": "remote/components/RemoteAgent.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4164-4214",
+          "path": "browser/base/content/browser.js",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "511-513",
+          "path": "browser/base/content/browser-init.js",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1056-1073",
+          "path": "browser/themes/shared/urlbar.css",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "status": "source-derived",
+      "switches": [],
+      "version": "162",
+      "webdriverActive": {
+        "crossOriginIframe": true,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": true,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": true
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "source",
+        "dedicatedWorker": "source",
+        "sameOriginIframe": "source",
+        "serviceWorker": "source",
+        "sharedWorker": "source",
+        "window": "source"
+      },
+      "browser": "firefox",
+      "id": "firefox-162:remote-agent-dynamic-start-non-automation",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "isBrowserAutomationRunning = running && isBrowserAutomation; the JSDoc describes false as \"tooling, agentic assisted browsing etc.\".",
+          "present": false,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "34,140-142,160-167,336,424,566-578,625,653",
+              "path": "remote/components/RemoteAgent.sys.mjs",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            }
+          ]
+        },
+        {
+          "condition": "headed; set while Marionette, the Remote Agent or a non-Browser-Toolbox DevTools socket is running (root attribute remotecontrol)",
+          "kind": "browser-ui",
+          "name": "remote-control cue: robot icon (static-robot.png) in the address bar and red diagonal-striped address-bar background",
+          "note": "getRemoteControlComponent() returns \"RemoteAgent\" whenever RemoteAgent.running, so the cue does not depend on isBrowserAutomation (source reading; needs-probe).",
+          "present": true,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "4164-4214",
+              "path": "browser/base/content/browser.js",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "511-513",
+              "path": "browser/base/content/browser-init.js",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "1056-1073",
+              "path": "browser/themes/shared/urlbar.css",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "RemoteAgent.startAtRuntime({isBrowserAutomation: false}); requires pref remote.experimental.dynamicstart.enabled",
+      "mode": "remote-agent-dynamic-start-non-automation",
+      "notes": [
+        "NavigatorAutomationInformation is included by Navigator only; dom/webidl/WorkerNavigator.webidl does not include it.",
+        "The attribute is [Constant, Cached] (dom/webidl/Navigator.webidl), so a Navigator object caches the value after the first read; behaviour when automation starts after a document has read it is a probe item.",
+        "Iframes: the flag lives in process-wide shared data read by every content process, so same- and cross-origin frames see the same value (source reading)."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2376-2398",
+          "path": "dom/base/Navigator.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "41,313-317",
+          "path": "dom/webidl/Navigator.webidl",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "10-15,32,35",
+          "path": "dom/webidl/WorkerNavigator.webidl",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "34,140-142,160-167,336,424,566-578,625,653",
+          "path": "remote/components/RemoteAgent.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4164-4214",
+          "path": "browser/base/content/browser.js",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "511-513",
+          "path": "browser/base/content/browser-init.js",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1056-1073",
+          "path": "browser/themes/shared/urlbar.css",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "status": "source-derived",
+      "switches": [],
+      "version": "162",
+      "webdriverActive": {
+        "crossOriginIframe": false,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": false,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": false
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "needs-probe",
+        "dedicatedWorker": "source",
+        "sameOriginIframe": "needs-probe",
+        "serviceWorker": "source",
+        "sharedWorker": "source",
+        "window": "needs-probe"
+      },
+      "browser": "firefox",
+      "id": "firefox-162:playwright-juggler",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "Juggler is neither Marionette nor the Remote Agent; behaviour depends on Playwright's patches, not read in this pass.",
+          "present": "needs-probe",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "110",
+              "path": "packages/playwright-core/src/server/firefox/firefox.ts",
+              "repo": "microsoft/playwright",
+              "revision": "v1.66.1"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "Playwright launch() with its patched Firefox build (-juggler-pipe); not stock Firefox 162",
+      "mode": "playwright-juggler",
+      "notes": [
+        "NavigatorAutomationInformation is included by Navigator only; dom/webidl/WorkerNavigator.webidl does not include it.",
+        "The attribute is [Constant, Cached] (dom/webidl/Navigator.webidl), so a Navigator object caches the value after the first read; behaviour when automation starts after a document has read it is a probe item.",
+        "Iframes: the flag lives in process-wide shared data read by every content process, so same- and cross-origin frames see the same value (source reading)."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2376-2398",
+          "path": "dom/base/Navigator.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "41,313-317",
+          "path": "dom/webidl/Navigator.webidl",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "10-15,32,35",
+          "path": "dom/webidl/WorkerNavigator.webidl",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "110",
+          "path": "packages/playwright-core/src/server/firefox/firefox.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "status": "needs-probe",
+      "switches": [],
+      "version": "162",
+      "webdriverActive": {
+        "crossOriginIframe": "needs-probe",
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": "needs-probe",
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": "needs-probe"
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "source",
+        "dedicatedWorker": "source",
+        "sameOriginIframe": "source",
+        "serviceWorker": "source",
+        "sharedWorker": "source",
+        "window": "source"
+      },
+      "browser": "safari",
+      "id": "safari-27.3:ordinary",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "NavigatorWebDriverActivePolicy defaults to Auto, which returns Page::isControlledByAutomation().",
+          "present": false,
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "46-61,74-77",
+              "path": "Source/WebCore/Modules/webdriver/NavigatorWebDriver.cpp",
+              "repo": "WebKit/WebKit",
+              "revision": "WebKit-7625.2.8.18.3"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "5912-5922",
+              "path": "Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+              "repo": "WebKit/WebKit",
+              "revision": "WebKit-7625.2.8.18.3"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "user",
+      "mode": "ordinary",
+      "notes": [
+        "navigator.webdriver is a partial interface on Navigator only (Navigator+WebDriver.idl); WorkerNavigator.idl does not include it.",
+        "Source is the 27.2-branch tag WebKit-7625.2.8.18.3 (see research/pins.json); unverified for 27.3."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "27-31",
+          "path": "Source/WebCore/Modules/webdriver/Navigator+WebDriver.idl",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "37-46",
+          "path": "Source/WebCore/page/WorkerNavigator.idl",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "46-61,74-77",
+          "path": "Source/WebCore/Modules/webdriver/NavigatorWebDriver.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5912-5922",
+          "path": "Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "source-derived",
+      "switches": [],
+      "version": "27.3",
+      "webdriverActive": {
+        "crossOriginIframe": false,
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": false,
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": false
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "needs-probe",
+        "dedicatedWorker": "source",
+        "sameOriginIframe": "needs-probe",
+        "serviceWorker": "source",
+        "sharedWorker": "source",
+        "window": "needs-probe"
+      },
+      "browser": "safari",
+      "id": "safari-27.3:safaridriver",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "note": "Expected true: WebKit returns Page::isControlledByAutomation() under the default Auto policy and Apple confines tests to automation windows; that automation-window pages report isControlledByAutomation is not confirmed from fetched source.",
+          "present": "needs-probe",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "46-61,74-77",
+              "path": "Source/WebCore/Modules/webdriver/NavigatorWebDriver.cpp",
+              "repo": "WebKit/WebKit",
+              "revision": "WebKit-7625.2.8.18.3"
+            },
+            {
+              "kind": "vendor-doc",
+              "retrieved": "2026-12-20",
+              "url": "https://developer.apple.com/documentation/webkit/about-webdriver-for-safari"
+            }
+          ]
+        },
+        {
+          "kind": "browser-ui",
+          "name": "automation window with orange Smart Search field",
+          "present": true,
+          "sources": [
+            {
+              "kind": "vendor-doc",
+              "retrieved": "2026-12-20",
+              "url": "https://developer.apple.com/documentation/webkit/about-webdriver-for-safari"
+            }
+          ]
+        },
+        {
+          "kind": "browser-ui",
+          "name": "glass pane over automation windows (blocks stray mouse/keyboard/resize; breaking it ends the session)",
+          "present": true,
+          "sources": [
+            {
+              "kind": "vendor-doc",
+              "retrieved": "2026-12-20",
+              "url": "https://developer.apple.com/documentation/webkit/about-webdriver-for-safari"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "safaridriver (W3C WebDriver; one session at a time)",
+      "mode": "safaridriver",
+      "notes": [
+        "navigator.webdriver is a partial interface on Navigator only (Navigator+WebDriver.idl); WorkerNavigator.idl does not include it.",
+        "Source is the 27.2-branch tag WebKit-7625.2.8.18.3 (see research/pins.json); unverified for 27.3."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "27-31",
+          "path": "Source/WebCore/Modules/webdriver/Navigator+WebDriver.idl",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "37-46",
+          "path": "Source/WebCore/page/WorkerNavigator.idl",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "46-61,74-77",
+          "path": "Source/WebCore/Modules/webdriver/NavigatorWebDriver.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/webkit/about-webdriver-for-safari"
+        }
+      ],
+      "status": "needs-probe",
+      "switches": [],
+      "version": "27.3",
+      "webdriverActive": {
+        "crossOriginIframe": "needs-probe",
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": "needs-probe",
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": "needs-probe"
+      }
+    },
+    {
+      "basis": {
+        "crossOriginIframe": "needs-probe",
+        "dedicatedWorker": "source",
+        "sameOriginIframe": "needs-probe",
+        "serviceWorker": "source",
+        "sharedWorker": "source",
+        "window": "needs-probe"
+      },
+      "browser": "safari",
+      "id": "safari-27.3:playwright-webkit",
+      "indicators": [
+        {
+          "kind": "page-visible",
+          "name": "navigator.webdriver",
+          "present": "needs-probe",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "46-61,74-77",
+              "path": "Source/WebCore/Modules/webdriver/NavigatorWebDriver.cpp",
+              "repo": "WebKit/WebKit",
+              "revision": "WebKit-7625.2.8.18.3"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "109",
+              "path": "packages/playwright-core/src/server/webkit/webkit.ts",
+              "repo": "microsoft/playwright",
+              "revision": "v1.66.1"
+            }
+          ]
+        }
+      ],
+      "launchedBy": "Playwright launch() with its WebKit build (--inspector-pipe); not Safari",
+      "mode": "playwright-webkit",
+      "notes": [
+        "navigator.webdriver is a partial interface on Navigator only (Navigator+WebDriver.idl); WorkerNavigator.idl does not include it.",
+        "Source is the 27.2-branch tag WebKit-7625.2.8.18.3 (see research/pins.json); unverified for 27.3."
+      ],
+      "probe": "webdriver-active",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "27-31",
+          "path": "Source/WebCore/Modules/webdriver/Navigator+WebDriver.idl",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "37-46",
+          "path": "Source/WebCore/page/WorkerNavigator.idl",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "46-61,74-77",
+          "path": "Source/WebCore/Modules/webdriver/NavigatorWebDriver.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "109",
+          "path": "packages/playwright-core/src/server/webkit/webkit.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "status": "needs-probe",
+      "switches": [],
+      "version": "27.3",
+      "webdriverActive": {
+        "crossOriginIframe": "needs-probe",
+        "dedicatedWorker": "not-exposed",
+        "sameOriginIframe": "needs-probe",
+        "serviceWorker": "not-exposed",
+        "sharedWorker": "not-exposed",
+        "window": "needs-probe"
+      }
+    }
+  ],
+  "spec": "WebDriver: \"The webdriver-active flag is set to true when the user agent is under remote control. It is initially false.\" Navigator includes NavigatorAutomationInformation; \"should not be exposed on WorkerNavigator\".",
+  "specSources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "spec",
+      "section": "4. Interface; 8.1 New Session step 14; Editor's Draft 26 November 2026",
+      "url": "https://w3c.github.io/webdriver/#interface"
+    }
+  ],
+  "values": "true | false | \"not-exposed\" (attribute absent in that realm, reads undefined) | \"needs-probe\""
+}

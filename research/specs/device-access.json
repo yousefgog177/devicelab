@@ -1,0 +1,3586 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "device-access",
+  "profileFields": [
+    "devices.usb",
+    "devices.serial",
+    "devices.hid",
+    "devices.bluetooth"
+  ],
+  "records": [
+    {
+      "api": "Bluetooth.getAvailability()",
+      "bcd": {
+        "key": "api.Bluetooth.getAvailability",
+        "support": {
+          "chrome": {
+            "versionAdded": "78"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "Bluetooth",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "Bluetooth"
+      ],
+      "interface": "Bluetooth",
+      "kind": "idl-operation",
+      "member": "getAvailability",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "getAvailability()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://bluetooth.spec.whatwg.org/#dom-bluetooth-getavailability"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Bluetooth.getAvailability)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://bluetooth.spec.whatwg.org/#dom-bluetooth-getavailability",
+        "anchorVerified": "verified",
+        "crawled": "3 June 2026",
+        "shortname": "bluetooth",
+        "specRevision": "2e451c162f6a3f2277f86104223de4630710506e",
+        "status": "Living Standard",
+        "title": "Web Bluetooth",
+        "url": "https://bluetooth.spec.whatwg.org/"
+      },
+      "type": "Promise<boolean>",
+      "valueRules": {
+        "promise": true,
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "wpt": [
+        "bluetooth/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "bluetooth/bidi/adapter/adapter-absent-getAvailability.https.window.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "bluetooth/bidi/adapter/adapter-powered-off-getAvailability.https.window.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "bluetooth/bidi/adapter/adapter-powered-on-getAvailability.https.window.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "bluetooth/bidi/adapter/cross-origin-iframe-getAvailability.sub.https.window.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "bluetooth/bidi/idl/idlharness.tentative.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "Bluetooth.getDevices()",
+      "bcd": {
+        "key": "api.Bluetooth.getDevices",
+        "support": {
+          "chrome": {
+            "flagged": true,
+            "versionAdded": "85"
+          },
+          "edge": {
+            "flagged": true,
+            "versionAdded": "85"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "Bluetooth",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "Bluetooth"
+      ],
+      "interface": "Bluetooth",
+      "kind": "idl-operation",
+      "member": "getDevices",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "getDevices()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://bluetooth.spec.whatwg.org/#dom-bluetooth-getdevices"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Bluetooth.getDevices)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://bluetooth.spec.whatwg.org/#dom-bluetooth-getdevices",
+        "anchorVerified": "verified",
+        "crawled": "3 June 2026",
+        "shortname": "bluetooth",
+        "specRevision": "2e451c162f6a3f2277f86104223de4630710506e",
+        "status": "Living Standard",
+        "title": "Web Bluetooth",
+        "url": "https://bluetooth.spec.whatwg.org/"
+      },
+      "type": "Promise<sequence<BluetoothDevice>>",
+      "valueRules": {
+        "items": "BluetoothDevice",
+        "promise": true,
+        "status": "idl-only",
+        "type": "array"
+      },
+      "wpt": [
+        "bluetooth/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "bluetooth/bidi/device/forget/getDevices.https.window.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "bluetooth/bidi/idl/idlharness.tentative.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "HID.getDevices()",
+      "bcd": {
+        "key": "api.HID.getDevices",
+        "support": {
+          "chrome": {
+            "versionAdded": "89"
+          },
+          "edge": {
+            "versionAdded": "89"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "HID",
+      "exposure": [
+        "Window",
+        "DedicatedWorker",
+        "ServiceWorker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "HID"
+      ],
+      "interface": "HID",
+      "kind": "idl-operation",
+      "member": "getDevices",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "getDevices()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://hid.spec.whatwg.org/#dom-hid-getdevices"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.HID.getDevices)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://hid.spec.whatwg.org/#dom-hid-getdevices",
+        "anchorVerified": "verified",
+        "crawled": "14 November 2026",
+        "shortname": "hid",
+        "specRevision": "3c85c594f30f89b3d4a35042926b3326ae4ddfab",
+        "status": "Living Standard",
+        "title": "WebHID Standard",
+        "url": "https://hid.spec.whatwg.org/"
+      },
+      "type": "Promise<sequence<HIDDevice>>",
+      "valueRules": {
+        "items": "HIDDevice",
+        "promise": true,
+        "status": "idl-only",
+        "type": "array"
+      },
+      "wpt": [
+        "webhid/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webhid/hid-allowed-by-permissions-policy-attribute-redirect-on-load.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webhid/hid-allowed-by-permissions-policy-attribute.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webhid/hid-allowed-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webhid/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webhid/unload-iframe.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "HIDDevice.collections",
+      "bcd": {
+        "key": "api.HIDDevice.collections",
+        "support": {
+          "chrome": {
+            "versionAdded": "89"
+          },
+          "edge": {
+            "versionAdded": "89"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "HIDDevice",
+      "exposure": [
+        "Window",
+        "DedicatedWorker",
+        "ServiceWorker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "HIDDevice"
+      ],
+      "interface": "HIDDevice",
+      "kind": "idl-attribute",
+      "member": "collections",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://hid.spec.whatwg.org/#dom-hiddevice-collections"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.HIDDevice.collections)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://hid.spec.whatwg.org/#dom-hiddevice-collections",
+        "anchorVerified": "verified",
+        "crawled": "14 November 2026",
+        "shortname": "hid",
+        "specRevision": "3c85c594f30f89b3d4a35042926b3326ae4ddfab",
+        "status": "Living Standard",
+        "title": "WebHID Standard",
+        "url": "https://hid.spec.whatwg.org/"
+      },
+      "type": "FrozenArray<HIDCollectionInfo>",
+      "valueRules": {
+        "items": "HIDCollectionInfo",
+        "status": "idl-only",
+        "type": "array"
+      },
+      "via": "HID.getDevices()",
+      "wpt": [
+        "webhid/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webhid/idlharness.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "HIDDevice.productId",
+      "bcd": {
+        "key": "api.HIDDevice.productId",
+        "support": {
+          "chrome": {
+            "versionAdded": "89"
+          },
+          "edge": {
+            "versionAdded": "89"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "HIDDevice",
+      "exposure": [
+        "Window",
+        "DedicatedWorker",
+        "ServiceWorker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "HIDDevice"
+      ],
+      "interface": "HIDDevice",
+      "kind": "idl-attribute",
+      "member": "productId",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://hid.spec.whatwg.org/#dom-hiddevice-productid"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.HIDDevice.productId)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://hid.spec.whatwg.org/#dom-hiddevice-productid",
+        "anchorVerified": "verified",
+        "crawled": "14 November 2026",
+        "shortname": "hid",
+        "specRevision": "3c85c594f30f89b3d4a35042926b3326ae4ddfab",
+        "status": "Living Standard",
+        "title": "WebHID Standard",
+        "url": "https://hid.spec.whatwg.org/"
+      },
+      "type": "unsigned short",
+      "valueRules": {
+        "range": {
+          "max": 65535,
+          "min": 0
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "via": "HID.getDevices()",
+      "wpt": [
+        "webhid/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webhid/idlharness.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "HIDDevice.productName",
+      "bcd": {
+        "key": "api.HIDDevice.productName",
+        "support": {
+          "chrome": {
+            "versionAdded": "89"
+          },
+          "edge": {
+            "versionAdded": "89"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "HIDDevice",
+      "exposure": [
+        "Window",
+        "DedicatedWorker",
+        "ServiceWorker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "HIDDevice"
+      ],
+      "interface": "HIDDevice",
+      "kind": "idl-attribute",
+      "member": "productName",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://hid.spec.whatwg.org/#dom-hiddevice-productname"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.HIDDevice.productName)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://hid.spec.whatwg.org/#dom-hiddevice-productname",
+        "anchorVerified": "verified",
+        "crawled": "14 November 2026",
+        "shortname": "hid",
+        "specRevision": "3c85c594f30f89b3d4a35042926b3326ae4ddfab",
+        "status": "Living Standard",
+        "title": "WebHID Standard",
+        "url": "https://hid.spec.whatwg.org/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "string"
+      },
+      "via": "HID.getDevices()",
+      "wpt": [
+        "webhid/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webhid/idlharness.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "HIDDevice.vendorId",
+      "bcd": {
+        "key": "api.HIDDevice.vendorId",
+        "support": {
+          "chrome": {
+            "versionAdded": "89"
+          },
+          "edge": {
+            "versionAdded": "89"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "HIDDevice",
+      "exposure": [
+        "Window",
+        "DedicatedWorker",
+        "ServiceWorker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "HIDDevice"
+      ],
+      "interface": "HIDDevice",
+      "kind": "idl-attribute",
+      "member": "vendorId",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://hid.spec.whatwg.org/#dom-hiddevice-vendorid"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.HIDDevice.vendorId)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://hid.spec.whatwg.org/#dom-hiddevice-vendorid",
+        "anchorVerified": "verified",
+        "crawled": "14 November 2026",
+        "shortname": "hid",
+        "specRevision": "3c85c594f30f89b3d4a35042926b3326ae4ddfab",
+        "status": "Living Standard",
+        "title": "WebHID Standard",
+        "url": "https://hid.spec.whatwg.org/"
+      },
+      "type": "unsigned short",
+      "valueRules": {
+        "range": {
+          "max": 65535,
+          "min": 0
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "via": "HID.getDevices()",
+      "wpt": [
+        "webhid/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webhid/idlharness.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "navigator.bluetooth",
+      "bcd": {
+        "key": "api.Navigator.bluetooth",
+        "support": {
+          "chrome": {
+            "notes": [
+              "Linux support is not enabled by default."
+            ],
+            "versionAdded": "70"
+          },
+          "edge": {
+            "notes": [
+              "Linux support is not enabled by default."
+            ],
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "Navigator (partial)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "SameObject"
+      ],
+      "group": "device-access",
+      "hosts": [
+        "Navigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "bluetooth",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": true,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://bluetooth.spec.whatwg.org/#dom-navigator-bluetooth"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.bluetooth)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://bluetooth.spec.whatwg.org/#dom-navigator-bluetooth",
+        "anchorVerified": "verified",
+        "crawled": "3 June 2026",
+        "shortname": "bluetooth",
+        "specRevision": "2e451c162f6a3f2277f86104223de4630710506e",
+        "status": "Living Standard",
+        "title": "Web Bluetooth",
+        "url": "https://bluetooth.spec.whatwg.org/"
+      },
+      "type": "Bluetooth",
+      "valueRules": {
+        "interface": "Bluetooth",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "bluetooth/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "bluetooth/bidi/getDevices/returns-same-bluetooth-device-object.https.window.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "bluetooth/bidi/idl/idl-Bluetooth.https.window.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "bluetooth/bidi/idl/idl-BluetoothDevice.https.window.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "bluetooth/bidi/idl/idl-BluetoothUUID.window.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "bluetooth/bidi/idl/idl-NavigatorBluetooth.https.window.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "bluetooth/bidi/idl/idl-NavigatorBluetooth.window.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "bluetooth/bidi/idl/idlharness.tentative.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "navigator.hid",
+      "bcd": {
+        "key": "api.Navigator.hid",
+        "support": {
+          "chrome": {
+            "versionAdded": "89"
+          },
+          "edge": {
+            "versionAdded": "89"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "Navigator (partial)",
+      "exposure": [
+        "Window",
+        "DedicatedWorker",
+        "ServiceWorker"
+      ],
+      "extAttrs": [
+        "SameObject"
+      ],
+      "group": "device-access",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "hid",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": true,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://hid.spec.whatwg.org/#dom-navigator-hid"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.hid)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://hid.spec.whatwg.org/#dom-navigator-hid",
+        "anchorVerified": "verified",
+        "crawled": "14 November 2026",
+        "shortname": "hid",
+        "specRevision": "3c85c594f30f89b3d4a35042926b3326ae4ddfab",
+        "status": "Living Standard",
+        "title": "WebHID Standard",
+        "url": "https://hid.spec.whatwg.org/"
+      },
+      "type": "HID",
+      "valueRules": {
+        "interface": "HID",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "webhid/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webhid/hid-allowed-by-permissions-policy-attribute-redirect-on-load.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webhid/hid-allowed-by-permissions-policy-attribute.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webhid/hid-allowed-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "webhid/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webhid/unload-iframe.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "navigator.serial",
+      "bcd": {
+        "key": "api.Navigator.serial",
+        "support": {
+          "chrome": {
+            "versionAdded": "89"
+          },
+          "edge": {
+            "versionAdded": "89"
+          },
+          "firefox": {
+            "versionAdded": "151"
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "Navigator (partial)",
+      "exposure": [
+        "Window",
+        "DedicatedWorker"
+      ],
+      "extAttrs": [
+        "SameObject"
+      ],
+      "group": "device-access",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "serial",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": true,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://serial.spec.whatwg.org/#dom-navigator-serial"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.serial)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://serial.spec.whatwg.org/#dom-navigator-serial",
+        "anchorVerified": "verified",
+        "crawled": "17 November 2026",
+        "shortname": "serial",
+        "specRevision": "76f68ad4bee034cc91ccd9d2dfc88e49c330885b",
+        "status": "Living Standard",
+        "title": "WebSerial Standard",
+        "url": "https://serial.spec.whatwg.org/"
+      },
+      "type": "Serial",
+      "valueRules": {
+        "interface": "Serial",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "serial/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/getPorts/sandboxed_iframe.https.window.js"
+        },
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "serial/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/requestPort/sandboxed_iframe.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/serial-allowed-by-permissions-policy-attribute-redirect-on-load.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/serial-allowed-by-permissions-policy-attribute.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/serial-allowed-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/serial-default-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/serial-disabled-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/serialPort_disconnect-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/serialPort_loopback_BreakError-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/serialPort_loopback_BufferOverrunError-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/serialPort_loopback_flowControl-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/serialPort_loopback-manual.https.html"
+        }
+      ]
+    },
+    {
+      "api": "navigator.usb",
+      "bcd": {
+        "key": "api.Navigator.usb",
+        "support": {
+          "chrome": {
+            "versionAdded": "61"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "Navigator (partial)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [
+        "SameObject"
+      ],
+      "group": "device-access",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "usb",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": true,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://usb.spec.whatwg.org/#dom-navigator-usb"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.usb)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://usb.spec.whatwg.org/#dom-navigator-usb",
+        "anchorVerified": "verified",
+        "crawled": "5 June 2026",
+        "shortname": "usb",
+        "specRevision": "3dcc3c2d53ac8c8f807c448066d6cb58583a86db",
+        "status": "Living Standard",
+        "title": "WebUSB API",
+        "url": "https://usb.spec.whatwg.org/"
+      },
+      "type": "USB",
+      "valueRules": {
+        "interface": "USB",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "webusb/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/getDevices/reject_opaque_origin.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/getDevices/sandboxed_iframe.https.window.js"
+        },
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "webusb/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/insecure-context.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/protected-interface-classes.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/requestDevice/reject_opaque_origin.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/requestDevice/sandboxed_iframe.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usb-allowed-by-permissions-policy-attribute-redirect-on-load.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usb-allowed-by-permissions-policy-attribute.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usb-allowed-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usb-default-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usb-disabled-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usb-garbage-collection.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usb-supported-by-permissions-policy.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usb.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usb.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usb.serviceworker.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbAlternateInterface.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbConfiguration.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbConnectionEvent.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbDevice_forget-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbDevice-iframe.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbDevice-same-objecct.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbDevice-worker.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbDevice.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbEndpoint.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbInterface.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbInTransferResult.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "Serial.getPorts()",
+      "bcd": {
+        "key": "api.Serial.getPorts",
+        "support": {
+          "chrome": {
+            "versionAdded": "89"
+          },
+          "edge": {
+            "versionAdded": "89"
+          },
+          "firefox": {
+            "versionAdded": "151"
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "Serial",
+      "exposure": [
+        "Window",
+        "DedicatedWorker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "Serial"
+      ],
+      "interface": "Serial",
+      "kind": "idl-operation",
+      "member": "getPorts",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "getPorts()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://serial.spec.whatwg.org/#dom-serial-getports"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Serial.getPorts)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://serial.spec.whatwg.org/#dom-serial-getports",
+        "anchorVerified": "verified",
+        "crawled": "17 November 2026",
+        "shortname": "serial",
+        "specRevision": "76f68ad4bee034cc91ccd9d2dfc88e49c330885b",
+        "status": "Living Standard",
+        "title": "WebSerial Standard",
+        "url": "https://serial.spec.whatwg.org/"
+      },
+      "type": "Promise<sequence<SerialPort>>",
+      "valueRules": {
+        "items": "SerialPort",
+        "promise": true,
+        "status": "idl-only",
+        "type": "array"
+      },
+      "wpt": [
+        "serial/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "serial/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/serial-allowed-by-permissions-policy-attribute-redirect-on-load.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/serial-allowed-by-permissions-policy-attribute.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/serial-allowed-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/serial-default-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/serial-disabled-by-permissions-policy.https.sub.html"
+        }
+      ]
+    },
+    {
+      "api": "SerialPort.connected",
+      "bcd": {
+        "key": "api.SerialPort.connected",
+        "support": {
+          "chrome": {
+            "versionAdded": "130"
+          },
+          "edge": {
+            "versionAdded": "130"
+          },
+          "firefox": {
+            "versionAdded": "151"
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "SerialPort",
+      "exposure": [
+        "Window",
+        "DedicatedWorker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "SerialPort"
+      ],
+      "interface": "SerialPort",
+      "kind": "idl-attribute",
+      "member": "connected",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://serial.spec.whatwg.org/#dom-serialport-connected"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.SerialPort.connected)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://serial.spec.whatwg.org/#dom-serialport-connected",
+        "anchorVerified": "verified",
+        "crawled": "17 November 2026",
+        "shortname": "serial",
+        "specRevision": "76f68ad4bee034cc91ccd9d2dfc88e49c330885b",
+        "status": "Living Standard",
+        "title": "WebSerial Standard",
+        "url": "https://serial.spec.whatwg.org/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "via": "Serial.getPorts()",
+      "wpt": [
+        "serial/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "serial/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/serialPort_disconnect-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/serialPort_loopback_BreakError-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/serialPort_loopback_BufferOverrunError-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/serialPort_loopback_flowControl-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "serial/serialPort_loopback-manual.https.html"
+        }
+      ]
+    },
+    {
+      "api": "SerialPort.getInfo()",
+      "bcd": {
+        "key": "api.SerialPort.getInfo",
+        "support": {
+          "chrome": {
+            "versionAdded": "89"
+          },
+          "edge": {
+            "versionAdded": "89"
+          },
+          "firefox": {
+            "versionAdded": "151"
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "SerialPort",
+      "exposure": [
+        "Window",
+        "DedicatedWorker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "SerialPort"
+      ],
+      "interface": "SerialPort",
+      "kind": "idl-operation",
+      "member": "getInfo",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "getInfo()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://serial.spec.whatwg.org/#dom-serialport-getinfo"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.SerialPort.getInfo)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://serial.spec.whatwg.org/#dom-serialport-getinfo",
+        "anchorVerified": "verified",
+        "crawled": "17 November 2026",
+        "shortname": "serial",
+        "specRevision": "76f68ad4bee034cc91ccd9d2dfc88e49c330885b",
+        "status": "Living Standard",
+        "title": "WebSerial Standard",
+        "url": "https://serial.spec.whatwg.org/"
+      },
+      "type": "SerialPortInfo",
+      "valueRules": {
+        "interface": "SerialPortInfo",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "via": "Serial.getPorts()",
+      "wpt": [
+        "serial/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "serial/idlharness.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "SerialPortInfo.bluetoothServiceClassId",
+      "definedOn": "SerialPortInfo",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "SerialPortInfo"
+      ],
+      "interface": "SerialPortInfo",
+      "kind": "idl-dict-member",
+      "member": "bluetoothServiceClassId",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://serial.spec.whatwg.org/#dom-serialportinfo-bluetoothserviceclassid"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://serial.spec.whatwg.org/#dom-serialportinfo-bluetoothserviceclassid",
+        "anchorVerified": "verified",
+        "crawled": "17 November 2026",
+        "shortname": "serial",
+        "specRevision": "76f68ad4bee034cc91ccd9d2dfc88e49c330885b",
+        "status": "Living Standard",
+        "title": "WebSerial Standard",
+        "url": "https://serial.spec.whatwg.org/"
+      },
+      "type": "BluetoothServiceUUID",
+      "valueRules": {
+        "interface": "BluetoothServiceUUID",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "via": "SerialPort.getInfo()",
+      "wpt": [
+        "serial/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "serial/idlharness.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "SerialPortInfo.usbProductId",
+      "definedOn": "SerialPortInfo",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "SerialPortInfo"
+      ],
+      "interface": "SerialPortInfo",
+      "kind": "idl-dict-member",
+      "member": "usbProductId",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://serial.spec.whatwg.org/#dom-serialportinfo-usbproductid"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://serial.spec.whatwg.org/#dom-serialportinfo-usbproductid",
+        "anchorVerified": "verified",
+        "crawled": "17 November 2026",
+        "shortname": "serial",
+        "specRevision": "76f68ad4bee034cc91ccd9d2dfc88e49c330885b",
+        "status": "Living Standard",
+        "title": "WebSerial Standard",
+        "url": "https://serial.spec.whatwg.org/"
+      },
+      "type": "unsigned short",
+      "valueRules": {
+        "range": {
+          "max": 65535,
+          "min": 0
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "via": "SerialPort.getInfo()",
+      "wpt": [
+        "serial/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "serial/idlharness.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "SerialPortInfo.usbVendorId",
+      "definedOn": "SerialPortInfo",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "SerialPortInfo"
+      ],
+      "interface": "SerialPortInfo",
+      "kind": "idl-dict-member",
+      "member": "usbVendorId",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://serial.spec.whatwg.org/#dom-serialportinfo-usbvendorid"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://serial.spec.whatwg.org/#dom-serialportinfo-usbvendorid",
+        "anchorVerified": "verified",
+        "crawled": "17 November 2026",
+        "shortname": "serial",
+        "specRevision": "76f68ad4bee034cc91ccd9d2dfc88e49c330885b",
+        "status": "Living Standard",
+        "title": "WebSerial Standard",
+        "url": "https://serial.spec.whatwg.org/"
+      },
+      "type": "unsigned short",
+      "valueRules": {
+        "range": {
+          "max": 65535,
+          "min": 0
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "via": "SerialPort.getInfo()",
+      "wpt": [
+        "serial/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "serial/idlharness.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "USB.getDevices()",
+      "bcd": {
+        "key": "api.USB.getDevices",
+        "support": {
+          "chrome": {
+            "versionAdded": "61"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "USB",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "USB"
+      ],
+      "interface": "USB",
+      "kind": "idl-operation",
+      "member": "getDevices",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "getDevices()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://usb.spec.whatwg.org/#dom-usb-getdevices"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.USB.getDevices)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://usb.spec.whatwg.org/#dom-usb-getdevices",
+        "anchorVerified": "verified",
+        "crawled": "5 June 2026",
+        "shortname": "usb",
+        "specRevision": "3dcc3c2d53ac8c8f807c448066d6cb58583a86db",
+        "status": "Living Standard",
+        "title": "WebUSB API",
+        "url": "https://usb.spec.whatwg.org/"
+      },
+      "type": "Promise<sequence<USBDevice>>",
+      "valueRules": {
+        "items": "USBDevice",
+        "promise": true,
+        "status": "idl-only",
+        "type": "array"
+      },
+      "wpt": [
+        "webusb/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/getDevices/reject_opaque_origin.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webusb/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usb-allowed-by-permissions-policy-attribute-redirect-on-load.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usb-allowed-by-permissions-policy-attribute.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usb-allowed-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usb-default-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usb-disabled-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usb.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usb.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbDevice_forget-manual.https.html"
+        }
+      ]
+    },
+    {
+      "api": "USBDevice.deviceClass",
+      "bcd": {
+        "key": "api.USBDevice.deviceClass",
+        "support": {
+          "chrome": {
+            "versionAdded": "61"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "USBDevice",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "USBDevice"
+      ],
+      "interface": "USBDevice",
+      "kind": "idl-attribute",
+      "member": "deviceClass",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://usb.spec.whatwg.org/#dom-usbdevice-deviceclass"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.USBDevice.deviceClass)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://usb.spec.whatwg.org/#dom-usbdevice-deviceclass",
+        "anchorVerified": "verified",
+        "crawled": "5 June 2026",
+        "shortname": "usb",
+        "specRevision": "3dcc3c2d53ac8c8f807c448066d6cb58583a86db",
+        "status": "Living Standard",
+        "title": "WebUSB API",
+        "url": "https://usb.spec.whatwg.org/"
+      },
+      "type": "octet",
+      "valueRules": {
+        "range": {
+          "max": 255,
+          "min": 0
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "via": "USB.getDevices()",
+      "wpt": [
+        "webusb/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webusb/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/protected-interface-classes.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbDevice_controlTransferIn-manual.https.html"
+        }
+      ]
+    },
+    {
+      "api": "USBDevice.deviceProtocol",
+      "bcd": {
+        "key": "api.USBDevice.deviceProtocol",
+        "support": {
+          "chrome": {
+            "versionAdded": "61"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "USBDevice",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "USBDevice"
+      ],
+      "interface": "USBDevice",
+      "kind": "idl-attribute",
+      "member": "deviceProtocol",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://usb.spec.whatwg.org/#dom-usbdevice-deviceprotocol"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.USBDevice.deviceProtocol)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://usb.spec.whatwg.org/#dom-usbdevice-deviceprotocol",
+        "anchorVerified": "verified",
+        "crawled": "5 June 2026",
+        "shortname": "usb",
+        "specRevision": "3dcc3c2d53ac8c8f807c448066d6cb58583a86db",
+        "status": "Living Standard",
+        "title": "WebUSB API",
+        "url": "https://usb.spec.whatwg.org/"
+      },
+      "type": "octet",
+      "valueRules": {
+        "range": {
+          "max": 255,
+          "min": 0
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "via": "USB.getDevices()",
+      "wpt": [
+        "webusb/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webusb/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/protected-interface-classes.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbDevice_controlTransferIn-manual.https.html"
+        }
+      ]
+    },
+    {
+      "api": "USBDevice.deviceSubclass",
+      "bcd": {
+        "key": "api.USBDevice.deviceSubclass",
+        "support": {
+          "chrome": {
+            "versionAdded": "61"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "USBDevice",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "USBDevice"
+      ],
+      "interface": "USBDevice",
+      "kind": "idl-attribute",
+      "member": "deviceSubclass",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://usb.spec.whatwg.org/#dom-usbdevice-devicesubclass"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.USBDevice.deviceSubclass)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://usb.spec.whatwg.org/#dom-usbdevice-devicesubclass",
+        "anchorVerified": "verified",
+        "crawled": "5 June 2026",
+        "shortname": "usb",
+        "specRevision": "3dcc3c2d53ac8c8f807c448066d6cb58583a86db",
+        "status": "Living Standard",
+        "title": "WebUSB API",
+        "url": "https://usb.spec.whatwg.org/"
+      },
+      "type": "octet",
+      "valueRules": {
+        "range": {
+          "max": 255,
+          "min": 0
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "via": "USB.getDevices()",
+      "wpt": [
+        "webusb/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webusb/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/protected-interface-classes.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbDevice_controlTransferIn-manual.https.html"
+        }
+      ]
+    },
+    {
+      "api": "USBDevice.deviceVersionMajor",
+      "bcd": {
+        "key": "api.USBDevice.deviceVersionMajor",
+        "support": {
+          "chrome": {
+            "versionAdded": "61"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "USBDevice",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "USBDevice"
+      ],
+      "interface": "USBDevice",
+      "kind": "idl-attribute",
+      "member": "deviceVersionMajor",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://usb.spec.whatwg.org/#dom-usbdevice-deviceversionmajor"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.USBDevice.deviceVersionMajor)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://usb.spec.whatwg.org/#dom-usbdevice-deviceversionmajor",
+        "anchorVerified": "verified",
+        "crawled": "5 June 2026",
+        "shortname": "usb",
+        "specRevision": "3dcc3c2d53ac8c8f807c448066d6cb58583a86db",
+        "status": "Living Standard",
+        "title": "WebUSB API",
+        "url": "https://usb.spec.whatwg.org/"
+      },
+      "type": "octet",
+      "valueRules": {
+        "range": {
+          "max": 255,
+          "min": 0
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "via": "USB.getDevices()",
+      "wpt": [
+        "webusb/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webusb/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/protected-interface-classes.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbDevice_controlTransferIn-manual.https.html"
+        }
+      ]
+    },
+    {
+      "api": "USBDevice.deviceVersionMinor",
+      "bcd": {
+        "key": "api.USBDevice.deviceVersionMinor",
+        "support": {
+          "chrome": {
+            "versionAdded": "61"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "USBDevice",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "USBDevice"
+      ],
+      "interface": "USBDevice",
+      "kind": "idl-attribute",
+      "member": "deviceVersionMinor",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://usb.spec.whatwg.org/#dom-usbdevice-deviceversionminor"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.USBDevice.deviceVersionMinor)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://usb.spec.whatwg.org/#dom-usbdevice-deviceversionminor",
+        "anchorVerified": "verified",
+        "crawled": "5 June 2026",
+        "shortname": "usb",
+        "specRevision": "3dcc3c2d53ac8c8f807c448066d6cb58583a86db",
+        "status": "Living Standard",
+        "title": "WebUSB API",
+        "url": "https://usb.spec.whatwg.org/"
+      },
+      "type": "octet",
+      "valueRules": {
+        "range": {
+          "max": 255,
+          "min": 0
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "via": "USB.getDevices()",
+      "wpt": [
+        "webusb/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webusb/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/protected-interface-classes.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbDevice_controlTransferIn-manual.https.html"
+        }
+      ]
+    },
+    {
+      "api": "USBDevice.deviceVersionSubminor",
+      "bcd": {
+        "key": "api.USBDevice.deviceVersionSubminor",
+        "support": {
+          "chrome": {
+            "versionAdded": "61"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "USBDevice",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "USBDevice"
+      ],
+      "interface": "USBDevice",
+      "kind": "idl-attribute",
+      "member": "deviceVersionSubminor",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://usb.spec.whatwg.org/#dom-usbdevice-deviceversionsubminor"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.USBDevice.deviceVersionSubminor)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://usb.spec.whatwg.org/#dom-usbdevice-deviceversionsubminor",
+        "anchorVerified": "verified",
+        "crawled": "5 June 2026",
+        "shortname": "usb",
+        "specRevision": "3dcc3c2d53ac8c8f807c448066d6cb58583a86db",
+        "status": "Living Standard",
+        "title": "WebUSB API",
+        "url": "https://usb.spec.whatwg.org/"
+      },
+      "type": "octet",
+      "valueRules": {
+        "range": {
+          "max": 255,
+          "min": 0
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "via": "USB.getDevices()",
+      "wpt": [
+        "webusb/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webusb/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/protected-interface-classes.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbDevice_controlTransferIn-manual.https.html"
+        }
+      ]
+    },
+    {
+      "api": "USBDevice.manufacturerName",
+      "bcd": {
+        "key": "api.USBDevice.manufacturerName",
+        "support": {
+          "chrome": {
+            "versionAdded": "61"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "USBDevice",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "USBDevice"
+      ],
+      "interface": "USBDevice",
+      "kind": "idl-attribute",
+      "member": "manufacturerName",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://usb.spec.whatwg.org/#dom-usbdevice-manufacturername"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.USBDevice.manufacturerName)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://usb.spec.whatwg.org/#dom-usbdevice-manufacturername",
+        "anchorVerified": "verified",
+        "crawled": "5 June 2026",
+        "shortname": "usb",
+        "specRevision": "3dcc3c2d53ac8c8f807c448066d6cb58583a86db",
+        "status": "Living Standard",
+        "title": "WebUSB API",
+        "url": "https://usb.spec.whatwg.org/"
+      },
+      "type": "DOMString?",
+      "valueRules": {
+        "nullable": true,
+        "status": "idl-only",
+        "type": "string"
+      },
+      "via": "USB.getDevices()",
+      "wpt": [
+        "webusb/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webusb/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/protected-interface-classes.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbDevice_controlTransferIn-manual.https.html"
+        }
+      ]
+    },
+    {
+      "api": "USBDevice.productId",
+      "bcd": {
+        "key": "api.USBDevice.productId",
+        "support": {
+          "chrome": {
+            "versionAdded": "61"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "USBDevice",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "USBDevice"
+      ],
+      "interface": "USBDevice",
+      "kind": "idl-attribute",
+      "member": "productId",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://usb.spec.whatwg.org/#dom-usbdevice-productid"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.USBDevice.productId)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://usb.spec.whatwg.org/#dom-usbdevice-productid",
+        "anchorVerified": "verified",
+        "crawled": "5 June 2026",
+        "shortname": "usb",
+        "specRevision": "3dcc3c2d53ac8c8f807c448066d6cb58583a86db",
+        "status": "Living Standard",
+        "title": "WebUSB API",
+        "url": "https://usb.spec.whatwg.org/"
+      },
+      "type": "unsigned short",
+      "valueRules": {
+        "range": {
+          "max": 65535,
+          "min": 0
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "via": "USB.getDevices()",
+      "wpt": [
+        "webusb/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webusb/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/protected-interface-classes.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usb.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbDevice_controlTransferIn-manual.https.html"
+        }
+      ]
+    },
+    {
+      "api": "USBDevice.productName",
+      "bcd": {
+        "key": "api.USBDevice.productName",
+        "support": {
+          "chrome": {
+            "versionAdded": "61"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "USBDevice",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "USBDevice"
+      ],
+      "interface": "USBDevice",
+      "kind": "idl-attribute",
+      "member": "productName",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://usb.spec.whatwg.org/#dom-usbdevice-productname"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.USBDevice.productName)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://usb.spec.whatwg.org/#dom-usbdevice-productname",
+        "anchorVerified": "verified",
+        "crawled": "5 June 2026",
+        "shortname": "usb",
+        "specRevision": "3dcc3c2d53ac8c8f807c448066d6cb58583a86db",
+        "status": "Living Standard",
+        "title": "WebUSB API",
+        "url": "https://usb.spec.whatwg.org/"
+      },
+      "type": "DOMString?",
+      "valueRules": {
+        "nullable": true,
+        "status": "idl-only",
+        "type": "string"
+      },
+      "via": "USB.getDevices()",
+      "wpt": [
+        "webusb/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webusb/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/protected-interface-classes.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbDevice_controlTransferIn-manual.https.html"
+        }
+      ]
+    },
+    {
+      "api": "USBDevice.serialNumber",
+      "bcd": {
+        "key": "api.USBDevice.serialNumber",
+        "support": {
+          "chrome": {
+            "versionAdded": "61"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "USBDevice",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "USBDevice"
+      ],
+      "interface": "USBDevice",
+      "kind": "idl-attribute",
+      "member": "serialNumber",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://usb.spec.whatwg.org/#dom-usbdevice-serialnumber"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.USBDevice.serialNumber)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://usb.spec.whatwg.org/#dom-usbdevice-serialnumber",
+        "anchorVerified": "verified",
+        "crawled": "5 June 2026",
+        "shortname": "usb",
+        "specRevision": "3dcc3c2d53ac8c8f807c448066d6cb58583a86db",
+        "status": "Living Standard",
+        "title": "WebUSB API",
+        "url": "https://usb.spec.whatwg.org/"
+      },
+      "type": "DOMString?",
+      "valueRules": {
+        "nullable": true,
+        "status": "idl-only",
+        "type": "string"
+      },
+      "via": "USB.getDevices()",
+      "wpt": [
+        "webusb/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webusb/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/protected-interface-classes.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usb.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbDevice_controlTransferIn-manual.https.html"
+        }
+      ]
+    },
+    {
+      "api": "USBDevice.usbVersionMajor",
+      "bcd": {
+        "key": "api.USBDevice.usbVersionMajor",
+        "support": {
+          "chrome": {
+            "versionAdded": "61"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "USBDevice",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "USBDevice"
+      ],
+      "interface": "USBDevice",
+      "kind": "idl-attribute",
+      "member": "usbVersionMajor",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://usb.spec.whatwg.org/#dom-usbdevice-usbversionmajor"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.USBDevice.usbVersionMajor)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://usb.spec.whatwg.org/#dom-usbdevice-usbversionmajor",
+        "anchorVerified": "verified",
+        "crawled": "5 June 2026",
+        "shortname": "usb",
+        "specRevision": "3dcc3c2d53ac8c8f807c448066d6cb58583a86db",
+        "status": "Living Standard",
+        "title": "WebUSB API",
+        "url": "https://usb.spec.whatwg.org/"
+      },
+      "type": "octet",
+      "valueRules": {
+        "range": {
+          "max": 255,
+          "min": 0
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "via": "USB.getDevices()",
+      "wpt": [
+        "webusb/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webusb/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/protected-interface-classes.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbDevice_controlTransferIn-manual.https.html"
+        }
+      ]
+    },
+    {
+      "api": "USBDevice.usbVersionMinor",
+      "bcd": {
+        "key": "api.USBDevice.usbVersionMinor",
+        "support": {
+          "chrome": {
+            "versionAdded": "61"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "USBDevice",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "USBDevice"
+      ],
+      "interface": "USBDevice",
+      "kind": "idl-attribute",
+      "member": "usbVersionMinor",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://usb.spec.whatwg.org/#dom-usbdevice-usbversionminor"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.USBDevice.usbVersionMinor)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://usb.spec.whatwg.org/#dom-usbdevice-usbversionminor",
+        "anchorVerified": "verified",
+        "crawled": "5 June 2026",
+        "shortname": "usb",
+        "specRevision": "3dcc3c2d53ac8c8f807c448066d6cb58583a86db",
+        "status": "Living Standard",
+        "title": "WebUSB API",
+        "url": "https://usb.spec.whatwg.org/"
+      },
+      "type": "octet",
+      "valueRules": {
+        "range": {
+          "max": 255,
+          "min": 0
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "via": "USB.getDevices()",
+      "wpt": [
+        "webusb/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webusb/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/protected-interface-classes.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbDevice_controlTransferIn-manual.https.html"
+        }
+      ]
+    },
+    {
+      "api": "USBDevice.usbVersionSubminor",
+      "bcd": {
+        "key": "api.USBDevice.usbVersionSubminor",
+        "support": {
+          "chrome": {
+            "versionAdded": "61"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "USBDevice",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "USBDevice"
+      ],
+      "interface": "USBDevice",
+      "kind": "idl-attribute",
+      "member": "usbVersionSubminor",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://usb.spec.whatwg.org/#dom-usbdevice-usbversionsubminor"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.USBDevice.usbVersionSubminor)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://usb.spec.whatwg.org/#dom-usbdevice-usbversionsubminor",
+        "anchorVerified": "verified",
+        "crawled": "5 June 2026",
+        "shortname": "usb",
+        "specRevision": "3dcc3c2d53ac8c8f807c448066d6cb58583a86db",
+        "status": "Living Standard",
+        "title": "WebUSB API",
+        "url": "https://usb.spec.whatwg.org/"
+      },
+      "type": "octet",
+      "valueRules": {
+        "range": {
+          "max": 255,
+          "min": 0
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "via": "USB.getDevices()",
+      "wpt": [
+        "webusb/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webusb/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/protected-interface-classes.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbDevice_controlTransferIn-manual.https.html"
+        }
+      ]
+    },
+    {
+      "api": "USBDevice.vendorId",
+      "bcd": {
+        "key": "api.USBDevice.vendorId",
+        "support": {
+          "chrome": {
+            "versionAdded": "61"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "USBDevice",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "device-access",
+      "hosts": [
+        "USBDevice"
+      ],
+      "interface": "USBDevice",
+      "kind": "idl-attribute",
+      "member": "vendorId",
+      "profileFields": [
+        "devices.usb",
+        "devices.serial",
+        "devices.hid",
+        "devices.bluetooth"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://usb.spec.whatwg.org/#dom-usbdevice-vendorid"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.USBDevice.vendorId)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://usb.spec.whatwg.org/#dom-usbdevice-vendorid",
+        "anchorVerified": "verified",
+        "crawled": "5 June 2026",
+        "shortname": "usb",
+        "specRevision": "3dcc3c2d53ac8c8f807c448066d6cb58583a86db",
+        "status": "Living Standard",
+        "title": "WebUSB API",
+        "url": "https://usb.spec.whatwg.org/"
+      },
+      "type": "unsigned short",
+      "valueRules": {
+        "range": {
+          "max": 65535,
+          "min": 0
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "via": "USB.getDevices()",
+      "wpt": [
+        "webusb/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webusb/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/protected-interface-classes.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usb.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "webusb/usbDevice_controlTransferIn-manual.https.html"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "title": "WebUSB, WebHID, Web Serial and Web Bluetooth device lists"
+}

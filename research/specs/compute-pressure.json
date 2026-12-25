@@ -1,0 +1,364 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "compute-pressure",
+  "profileFields": [
+    "cpu.ref",
+    "performance.cpuThrottle"
+  ],
+  "records": [
+    {
+      "api": "PressureObserver.knownSources",
+      "definedOn": "PressureObserver",
+      "exposure": [
+        "Window",
+        "DedicatedWorker",
+        "SharedWorker"
+      ],
+      "extAttrs": [
+        "SameObject"
+      ],
+      "group": "compute-pressure",
+      "hosts": [
+        "PressureObserver"
+      ],
+      "interface": "PressureObserver",
+      "kind": "idl-attribute",
+      "member": "knownSources",
+      "profileFields": [
+        "cpu.ref",
+        "performance.cpuThrottle"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": true,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/compute-pressure/#dom-pressureobserver-knownsources"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/compute-pressure/#dom-pressureobserver-knownsources",
+        "anchorVerified": "verified",
+        "crawled": "21 November 2026",
+        "shortname": "compute-pressure",
+        "status": "Candidate Recommendation Draft",
+        "title": "Compute Pressure Level 1",
+        "trUrl": "https://www.w3.org/TR/compute-pressure/",
+        "url": "https://w3c.github.io/compute-pressure/"
+      },
+      "static": true,
+      "type": "FrozenArray<PressureSource>",
+      "valueRules": {
+        "enum": [
+          "cpu"
+        ],
+        "enumName": "PressureSource",
+        "status": "idl-enum",
+        "type": "enum"
+      },
+      "wpt": [
+        "compute-pressure/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "compute-pressure/compute_pressure_known_sources.https.any.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "compute-pressure/idlharness.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "PressureRecord.source",
+      "bcd": {
+        "key": "api.PressureRecord.source",
+        "support": {
+          "chrome": {
+            "versionAdded": "125"
+          },
+          "edge": {
+            "versionAdded": "125"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "PressureRecord",
+      "exposure": [
+        "Window",
+        "DedicatedWorker",
+        "SharedWorker"
+      ],
+      "extAttrs": [],
+      "group": "compute-pressure",
+      "hosts": [
+        "PressureRecord"
+      ],
+      "interface": "PressureRecord",
+      "kind": "idl-attribute",
+      "member": "source",
+      "profileFields": [
+        "cpu.ref",
+        "performance.cpuThrottle"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/compute-pressure/#dom-pressurerecord-source"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.PressureRecord.source)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/compute-pressure/#dom-pressurerecord-source",
+        "anchorVerified": "verified",
+        "crawled": "21 November 2026",
+        "shortname": "compute-pressure",
+        "status": "Candidate Recommendation Draft",
+        "title": "Compute Pressure Level 1",
+        "trUrl": "https://www.w3.org/TR/compute-pressure/",
+        "url": "https://w3c.github.io/compute-pressure/"
+      },
+      "type": "PressureSource",
+      "valueRules": {
+        "enum": [
+          "cpu"
+        ],
+        "enumName": "PressureSource",
+        "status": "idl-enum",
+        "type": "enum"
+      },
+      "wpt": [
+        "compute-pressure/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "compute-pressure/compute_pressure_basic.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "compute-pressure/compute_pressure_observe_unobserve_failure.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "compute-pressure/compute_pressure_update_toJSON.https.window.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "compute-pressure/idlharness.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "PressureRecord.state",
+      "bcd": {
+        "key": "api.PressureRecord.state",
+        "support": {
+          "chrome": {
+            "versionAdded": "125"
+          },
+          "edge": {
+            "versionAdded": "125"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "PressureRecord",
+      "exposure": [
+        "Window",
+        "DedicatedWorker",
+        "SharedWorker"
+      ],
+      "extAttrs": [],
+      "group": "compute-pressure",
+      "hosts": [
+        "PressureRecord"
+      ],
+      "interface": "PressureRecord",
+      "kind": "idl-attribute",
+      "member": "state",
+      "profileFields": [
+        "cpu.ref",
+        "performance.cpuThrottle"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/compute-pressure/#dom-pressurerecord-state"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.PressureRecord.state)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/compute-pressure/#dom-pressurerecord-state",
+        "anchorVerified": "verified",
+        "crawled": "21 November 2026",
+        "shortname": "compute-pressure",
+        "status": "Candidate Recommendation Draft",
+        "title": "Compute Pressure Level 1",
+        "trUrl": "https://www.w3.org/TR/compute-pressure/",
+        "url": "https://w3c.github.io/compute-pressure/"
+      },
+      "type": "PressureState",
+      "valueRules": {
+        "enum": [
+          "nominal",
+          "fair",
+          "serious",
+          "critical"
+        ],
+        "enumName": "PressureState",
+        "status": "idl-enum",
+        "type": "enum"
+      },
+      "wpt": [
+        "compute-pressure/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "compute-pressure/compute_pressure_basic.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "compute-pressure/compute_pressure_detached_iframe.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "compute-pressure/compute_pressure_disconnect_idempotent.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "compute-pressure/compute_pressure_disconnect_immediately.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "compute-pressure/compute_pressure_disconnect.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "compute-pressure/compute_pressure_duplicate_updates.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "compute-pressure/compute_pressure_multiple.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "compute-pressure/compute_pressure_observe_idempotent.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "compute-pressure/compute_pressure_take_records.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "compute-pressure/compute_pressure_timestamp.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "compute-pressure/compute_pressure_update_toJSON.https.window.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "compute-pressure/idlharness.https.any.js"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "title": "Compute Pressure"
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/source-excerpt.schema.json",
+  "title": "Line-anchored excerpt of a source statement cited by R14 (collector automation-sources)",
+  "type": "object",
+  "required": [
+    "records"
+  ],
+  "properties": {
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "collector": {
+      "const": "automation-sources"
+    },
+    "revision": {
+      "type": "object"
+    },
+    "missing": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "repo",
+        "path",
+        "revision",
+        "pattern",
+        "found",
+        "lines",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "topic": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "found": {
+          "const": true
+        },
+        "lines": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      }
+    }
+  }
+}

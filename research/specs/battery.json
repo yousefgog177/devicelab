@@ -1,0 +1,775 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "battery",
+  "profileFields": [
+    "devices.battery"
+  ],
+  "records": [
+    {
+      "api": "BatteryManager.charging",
+      "bcd": {
+        "key": "api.BatteryManager.charging",
+        "support": {
+          "chrome": {
+            "versionAdded": "38"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "43",
+            "versionRemoved": "52"
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "BatteryManager",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "battery",
+      "hosts": [
+        "BatteryManager"
+      ],
+      "interface": "BatteryManager",
+      "kind": "idl-attribute",
+      "member": "charging",
+      "profileFields": [
+        "devices.battery"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/battery/#dom-batterymanager-charging"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/battery/#internal-slots"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.BatteryManager.charging)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/battery/#dom-batterymanager-charging",
+        "anchorVerified": "verified",
+        "crawled": "02 February 2026",
+        "shortname": "battery-status",
+        "status": "Working Draft",
+        "title": "Battery Status API",
+        "trUrl": "https://www.w3.org/TR/battery-status/",
+        "url": "https://w3c.github.io/battery/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "derivedFrom": "devices.battery.charging",
+        "falseOnlyWhen": "discharging",
+        "initial": true,
+        "status": "spec-rule",
+        "type": "boolean"
+      },
+      "via": "navigator.getBattery()",
+      "wpt": [
+        "battery-status/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/api-defined.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "battery-status/battery-charging-manual.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "battery-status/battery-discharging-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-full-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-plugging-in-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-unplugging-manual.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "battery-status/idlharness.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "BatteryManager.chargingTime",
+      "bcd": {
+        "key": "api.BatteryManager.chargingTime",
+        "support": {
+          "chrome": {
+            "versionAdded": "38"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "43",
+            "versionRemoved": "52"
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "BatteryManager",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "battery",
+      "hosts": [
+        "BatteryManager"
+      ],
+      "interface": "BatteryManager",
+      "kind": "idl-attribute",
+      "member": "chargingTime",
+      "profileFields": [
+        "devices.battery"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/battery/#dom-batterymanager-chargingtime"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/battery/#internal-slots"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.BatteryManager.chargingTime)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/battery/#dom-batterymanager-chargingtime",
+        "anchorVerified": "verified",
+        "crawled": "02 February 2026",
+        "shortname": "battery-status",
+        "status": "Working Draft",
+        "title": "Battery Status API",
+        "trUrl": "https://www.w3.org/TR/battery-status/",
+        "url": "https://w3c.github.io/battery/"
+      },
+      "type": "unrestricted double",
+      "valueRules": {
+        "derivedFrom": "devices.battery.chargingTime",
+        "finite": false,
+        "infinityWhen": "discharging or unknown",
+        "initial": 0,
+        "status": "spec-rule",
+        "type": "number",
+        "unit": "s",
+        "zeroWhen": "full or no battery"
+      },
+      "via": "navigator.getBattery()",
+      "wpt": [
+        "battery-status/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/api-defined.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-discharging-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-full-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-plugging-in-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-unplugging-manual.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "battery-status/idlharness.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "BatteryManager.dischargingTime",
+      "bcd": {
+        "key": "api.BatteryManager.dischargingTime",
+        "support": {
+          "chrome": {
+            "versionAdded": "38"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "43",
+            "versionRemoved": "52"
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "BatteryManager",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "battery",
+      "hosts": [
+        "BatteryManager"
+      ],
+      "interface": "BatteryManager",
+      "kind": "idl-attribute",
+      "member": "dischargingTime",
+      "profileFields": [
+        "devices.battery"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/battery/#dom-batterymanager-dischargingtime"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/battery/#internal-slots"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.BatteryManager.dischargingTime)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/battery/#dom-batterymanager-dischargingtime",
+        "anchorVerified": "verified",
+        "crawled": "02 February 2026",
+        "shortname": "battery-status",
+        "status": "Working Draft",
+        "title": "Battery Status API",
+        "trUrl": "https://www.w3.org/TR/battery-status/",
+        "url": "https://w3c.github.io/battery/"
+      },
+      "type": "unrestricted double",
+      "valueRules": {
+        "derivedFrom": "devices.battery.dischargingTime",
+        "finite": false,
+        "infinityWhen": "charging, unknown or no battery",
+        "initial": "Infinity",
+        "status": "spec-rule",
+        "type": "number",
+        "unit": "s"
+      },
+      "via": "navigator.getBattery()",
+      "wpt": [
+        "battery-status/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/api-defined.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-charging-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-full-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-plugging-in-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-unplugging-manual.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "battery-status/idlharness.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "BatteryManager.level",
+      "bcd": {
+        "key": "api.BatteryManager.level",
+        "support": {
+          "chrome": {
+            "versionAdded": "38"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "43",
+            "versionRemoved": "52"
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "BatteryManager",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "battery",
+      "hosts": [
+        "BatteryManager"
+      ],
+      "interface": "BatteryManager",
+      "kind": "idl-attribute",
+      "member": "level",
+      "profileFields": [
+        "devices.battery"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/battery/#dom-batterymanager-level"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/battery/#internal-slots"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.BatteryManager.level)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/battery/#dom-batterymanager-level",
+        "anchorVerified": "verified",
+        "crawled": "02 February 2026",
+        "shortname": "battery-status",
+        "status": "Working Draft",
+        "title": "Battery Status API",
+        "trUrl": "https://www.w3.org/TR/battery-status/",
+        "url": "https://w3c.github.io/battery/"
+      },
+      "type": "double",
+      "valueRules": {
+        "derivedFrom": "devices.battery.level",
+        "finite": true,
+        "initial": 1,
+        "noBatteryOrUnknown": 1,
+        "range": {
+          "max": 1,
+          "min": 0
+        },
+        "status": "spec-rule",
+        "type": "number"
+      },
+      "via": "navigator.getBattery()",
+      "wpt": [
+        "battery-status/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/api-defined.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-allowed-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-charging-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-default-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-disabled-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-discharging-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-full-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-plugging-in-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-unplugging-manual.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "battery-status/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/restricted-level-precision.https.html"
+        }
+      ]
+    },
+    {
+      "api": "navigator.getBattery()",
+      "bcd": {
+        "key": "api.Navigator.getBattery",
+        "support": {
+          "chrome": {
+            "versionAdded": "38"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "43",
+            "versionRemoved": "52"
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "Navigator (partial)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "battery",
+      "hosts": [
+        "Navigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-operation",
+      "member": "getBattery",
+      "profileFields": [
+        "devices.battery"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "getBattery()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/battery/#dom-navigator-getbattery"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.getBattery)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/battery/#dom-navigator-getbattery",
+        "anchorVerified": "verified",
+        "crawled": "02 February 2026",
+        "shortname": "battery-status",
+        "status": "Working Draft",
+        "title": "Battery Status API",
+        "trUrl": "https://www.w3.org/TR/battery-status/",
+        "url": "https://w3c.github.io/battery/"
+      },
+      "type": "Promise<BatteryManager>",
+      "valueRules": {
+        "interface": "BatteryManager",
+        "promise": true,
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "battery-status/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/api-defined.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-allowed-by-permissions-policy-attribute-redirect-on-load.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-allowed-by-permissions-policy-attribute.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-allowed-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-allowed-in-same-origin-iframe.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-charging-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-default-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-disabled-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-disallowed-in-cross-origin-iframe.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-discharging-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-full-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-plugging-in-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-promise.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/battery-unplugging-manual.https.html"
+        },
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "battery-status/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/multiple-promises-after-resolve.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/multiple-promises.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/no-leak-on-detached-use.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/page-visibility.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/promise-with-eventlisteners.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "battery-status/restricted-level-precision.https.html"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "summary": "BatteryManager starts as charging=true, chargingTime=0, dischargingTime=+Infinity, level=1.0. level is 0..1 (1.0 when full, unknown or no battery); chargingTime is 0 when full or no battery and +Infinity when discharging or unknown; dischargingTime is +Infinity when charging, unknown or no battery; charging is false only while discharging. navigator.getBattery() is [SecureContext].",
+  "title": "Battery Status API"
+}

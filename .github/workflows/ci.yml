@@ -1,0 +1,94 @@
+# Continuous integration for the devicelab monorepo (plans/02-architecture.md: GitHub Actions for CI;
+# tooling per docs/adr/0001-monorepo-layout-and-tooling.md: pnpm via corepack and the packageManager field,
+# Turborepo, TypeScript 5.9, Vitest, Biome, Node >= 24).
+#
+# Not part of CI: browser-based captures (the GPU dataset pilot captures, harvest runs) and the devicelab
+# Chromium build. Both need a real GPU host / large build machine and run on self-hosted hardware, not on
+# GitHub-hosted runners. CI only validates the captures and records already committed under research/.
+# See docs/adr/notes/ci.md.
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
+  TURBO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  ci:
+    name: ${{ matrix.os }} / Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: ['24']
+    defaults:
+      run:
+        # Git Bash on Windows, so every step uses the same syntax on both runners.
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+          # npm cache for the research collectors (tools/collectors has its own package-lock.json).
+          cache: npm
+          cache-dependency-path: tools/collectors/package-lock.json
+
+      - name: Enable corepack (pnpm from the packageManager field)
+        run: |
+          corepack enable
+          pnpm --version
+
+      - name: Locate pnpm store
+        id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pnpm store
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: pnpm-store-${{ runner.os }}-node${{ matrix.node }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            pnpm-store-${{ runner.os }}-node${{ matrix.node }}-
+
+      - name: Cache Turborepo
+        uses: actions/cache@v4
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-node${{ matrix.node }}-${{ github.sha }}
+          restore-keys: |
+            turbo-${{ runner.os }}-node${{ matrix.node }}-
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Before the Turborepo run: @devicelab/submissions loads tools/collectors/gpu-dataset/check-capture.mjs,
+      # which resolves ajv from tools/collectors/node_modules.
+      - name: Install research collector dependencies
+        working-directory: tools/collectors
+        run: npm ci --ignore-scripts
+
+      - name: Build, test, typecheck
+        run: pnpm turbo run build test typecheck
+
+      - name: Lint and format check (Biome)
+        run: pnpm exec biome check .
+
+      - name: Research data checks (GPU dataset schemas)
+        run: node tools/collectors/gpu-dataset/validate.mjs

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "R11.1",
+    "status": "partial",
+    "evidence": "research/timing/timer-constants.json; research/timing/chrome.json; research/timing/edge.json; research/timing/brave.json; research/timing/firefox.json; research/timing/safari.json; research/performance.md; research/notes/R11-notes.md",
+    "reason": "Desk portion done: source-derived timer behaviour for every profile-set browser (Chrome, Edge and Brave 159, Firefox 162, Safari via a WebKit proxy tag), covering ordinary and automation-default sessions. The constants are collector-extracted at pinned tags. Measured values (clamp index, background tiers, intensive grace period, clock step, rAF pacing at 60/90/120/144 Hz, saver modes, the automation diff) are needs-probe. Probes T1-T11 must run on the M1 reference hosts (Windows 11 26100/26200, Ubuntu 24.04) and a macOS host for Safari. Safari's pinned version is unresolved."
+  }
+]

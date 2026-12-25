@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/protocol-surface.schema.json",
+  "title": "R12 automation protocol surface record file (collector a11y-roles)",
+  "description": "Files research/accessibility/{cdp-accessibility-domain,automation-input-surface}.json: CDP commands, events and types, WebDriver BiDi commands and events, WebDriver classic endpoints, and the protocol calls Playwright makes per engine for input, dialogs, files and downloads.",
+  "type": "object",
+  "required": ["collector", "revision", "generated", "records"],
+  "properties": {
+    "collector": { "const": "a11y-roles" },
+    "revision": { "type": "string" },
+    "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "records": { "type": "array", "items": { "$ref": "#/$defs/record" } }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "kind", "protocol", "domain", "name", "sources", "review"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "enum": ["command", "event", "type", "endpoint", "framework-call"] },
+        "protocol": { "enum": ["cdp", "webdriver-bidi", "webdriver", "playwright-firefox", "playwright-webkit"] },
+        "domain": { "type": "string" },
+        "name": { "type": "string" },
+        "experimental": { "type": "boolean" },
+        "deprecated": { "type": "boolean" },
+        "description": { "type": "string" },
+        "parameters": { "type": "array", "items": { "type": "string" } },
+        "returns": { "type": "array", "items": { "type": "string" } },
+        "enum": { "type": "array", "items": { "type": "string" } },
+        "properties": { "type": "array", "items": { "type": "string" } },
+        "method": { "enum": ["GET", "POST", "DELETE"] },
+        "uri": { "type": "string" },
+        "usedBy": { "type": "string" },
+        "sources": { "$ref": "common.schema.json#/$defs/sources" },
+        "review": { "$ref": "common.schema.json#/$defs/review" }
+      }
+    }
+  }
+}

@@ -1,0 +1,1123 @@
+{
+  "collector": "manual-R8-tls-libraries",
+  "revision": "chromium 159.0.8154.112; boringssl 7968531b8f882e3ab4c38fac8d8674231f40442e; FIREFOX_162_0_1_RELEASE; openssl-3.6.5; rustls v/0.23.49; Apple docs 2026-12-20",
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "library": "BoringSSL",
+      "version": "commit 7968531b8f882e3ab4c38fac8d8674231f40442e (Chromium 159.0.8154.112 DEPS)",
+      "cells": {
+        "linkedBy": {
+          "value": "Chrome, Edge, Brave and Cronet (Chromium //net and QUICHE); revision pinned by Chromium DEPS boringssl_revision. Planned for crates/netlab-tls (needs-build).",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "chromium/src",
+              "path": "DEPS",
+              "revision": "159.0.8154.112",
+              "lines": "345",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "apiModel": {
+          "value": "OpenSSL-derived C API (include/openssl/ssl.h) with no API or ABI stability guarantee; consumers update in lockstep with the pinned commit.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "boringssl",
+              "path": "README.md",
+              "revision": "7968531b8f882e3ab4c38fac8d8674231f40442e",
+              "lines": "7-8",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "boringssl",
+              "path": "PORTING.md",
+              "revision": "7968531b8f882e3ab4c38fac8d8674231f40442e",
+              "lines": "31",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "quicIntegration": {
+          "value": "SSL_QUIC_METHOD callbacks (set_read_secret/set_write_secret/add_handshake_data/flush_flight/send_alert) set with SSL_set_quic_method; QUICHE TlsConnection installs kSslQuicMethod on its SSL_CTX.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "boringssl",
+              "path": "include/openssl/ssl.h",
+              "revision": "7968531b8f882e3ab4c38fac8d8674231f40442e",
+              "lines": "4394-4508",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "quiche",
+              "path": "quiche/quic/core/crypto/tls_connection.cc",
+              "revision": "ac027f3065b8dcdf268386040785a5dc759f79a9",
+              "lines": "135-164",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "keyExchange": {
+          "value": "Groups: P-256, P-384, P-521, X25519, X25519MLKEM768 (0x11ec), MLKEM1024 (0x0202). Library default list: X25519MLKEM768, X25519, P-256, P-384. Chrome 159 default: X25519MLKEM768 and X25519 with key shares, P-256 and P-384 without; an ECC-prefer-P384 compliance list exists.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "boringssl",
+              "path": "include/openssl/ssl.h",
+              "revision": "7968531b8f882e3ab4c38fac8d8674231f40442e",
+              "lines": "2728-2733",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "boringssl",
+              "path": "ssl/ssl_key_share.cc",
+              "revision": "7968531b8f882e3ab4c38fac8d8674231f40442e",
+              "lines": "365-371",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "chromium/src",
+              "path": "net/ssl/ssl_config_service.cc",
+              "revision": "159.0.8154.112",
+              "lines": "19-38",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "ech": {
+          "value": "Client: SSL_set1_ech_config_list (ECHConfigList from the HTTPS DNS record), SSL_set_enable_ech_grease, retry configs from SSL_get0_ech_retry_configs. Server: SSL_CTX_set1_ech_keys. Chrome enables GREASE and sets the config list from DNS, and retries with the server-provided retry configs.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "boringssl",
+              "path": "include/openssl/ssl.h",
+              "revision": "7968531b8f882e3ab4c38fac8d8674231f40442e",
+              "lines": "4721-4889",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "chromium/src",
+              "path": "net/socket/ssl_client_socket_impl.cc",
+              "revision": "159.0.8154.112",
+              "lines": "318-320",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "chromium/src",
+              "path": "net/socket/ssl_client_socket_impl.cc",
+              "revision": "159.0.8154.112",
+              "lines": "1836-1842",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "certCompression": {
+          "value": "API SSL_CTX_add_cert_compression_alg; codepoints defined: zlib (1), brotli (2); no zstd codepoint in tls1.h. Chrome registers brotli decompression only.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "boringssl",
+              "path": "include/openssl/tls1.h",
+              "revision": "7968531b8f882e3ab4c38fac8d8674231f40442e",
+              "lines": "173-176",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "boringssl",
+              "path": "include/openssl/ssl.h",
+              "revision": "7968531b8f882e3ab4c38fac8d8674231f40442e",
+              "lines": "3715",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "chromium/src",
+              "path": "net/ssl/cert_compression.cc",
+              "revision": "159.0.8154.112",
+              "lines": "44-50",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "configSurface": {
+          "value": "Programmatic only: SSL_CTX_set_min/max_proto_version, SSL_set1_group_ids, SSL_CTX_set_strict_cipher_list, SSL_CTX_set_verify_algorithm_prefs, SSL_CTX_set_custom_verify, SSL_set_renegotiate_mode, SSL_set_permute_extensions. Chrome exposes no TLS version, cipher or group knob in 159 (SSLVersionMin policy supported 66-97, SSLVersionMax 58-74, PostQuantumKeyAgreementEnabled 116-146; see net-knobs.json).",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "boringssl",
+              "path": "include/openssl/ssl.h",
+              "revision": "7968531b8f882e3ab4c38fac8d8674231f40442e",
+              "lines": "583-5385",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "chromium/src",
+              "path": "net/socket/ssl_client_socket_impl.cc",
+              "revision": "159.0.8154.112",
+              "lines": "703-864",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "chromium/src",
+              "path": "components/policy/resources/templates/policy_definitions/Miscellaneous/SSLVersionMin.yaml",
+              "revision": "159.0.8154.112",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "verification": {
+          "value": "Chrome uses the Chrome Certificate Verifier (CertVerifyProcBuiltin over BoringSSL's bssl:: path builder) with the Chrome Root Store; path-builder iteration limit 20 and a deadline; created in the cert-verifier service.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "chromium/src",
+              "path": "net/cert/cert_verify_proc_builtin.cc",
+              "revision": "159.0.8154.112",
+              "lines": "71-123",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "chromium/src",
+              "path": "net/cert/cert_verify_proc_builtin.h",
+              "revision": "159.0.8154.112",
+              "lines": "64",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "chromium/src",
+              "path": "services/cert_verifier/cert_verifier_creation.cc",
+              "revision": "159.0.8154.112",
+              "lines": "211",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "legacyRange": {
+          "value": "Library still implements TLS 1.0/1.1 (version table), but Chrome refuses version_min/max below TLS 1.2 (defaults TLS 1.2-1.3). Renegotiation: Chrome sets ssl_renegotiate_explicit and ssl_renegotiate_never after the handshake on some paths. A lab serving TLS 1.0/1.1 must use OpenSSL 3.x at a low SECLEVEL, not Chrome-side settings.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "boringssl",
+              "path": "ssl/ssl_versions.cc",
+              "revision": "7968531b8f882e3ab4c38fac8d8674231f40442e",
+              "lines": "32-64",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "chromium/src",
+              "path": "net/ssl/ssl_config.cc",
+              "revision": "159.0.8154.112",
+              "lines": "13-14",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "chromium/src",
+              "path": "net/socket/ssl_client_socket_impl.cc",
+              "revision": "159.0.8154.112",
+              "lines": "747-757",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "chromium/src",
+              "path": "net/socket/ssl_client_socket_impl.cc",
+              "revision": "159.0.8154.112",
+              "lines": "845-847",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "chromium/src",
+              "path": "net/socket/ssl_client_socket_impl.cc",
+              "revision": "159.0.8154.112",
+              "lines": "985",
+              "checked": "2026-12-20"
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "DEPS",
+          "revision": "159.0.8154.112",
+          "lines": "345",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "boringssl",
+          "path": "README.md",
+          "revision": "7968531b8f882e3ab4c38fac8d8674231f40442e",
+          "lines": "7-8",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "boringssl",
+          "path": "PORTING.md",
+          "revision": "7968531b8f882e3ab4c38fac8d8674231f40442e",
+          "lines": "31",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "cross-checked"
+    },
+    {
+      "library": "NSS",
+      "version": "NSS_3_134_RTM (Firefox FIREFOX_162_0_1_RELEASE)",
+      "cells": {
+        "linkedBy": {
+          "value": "Firefox (Necko TLS through PSM nsNSSIOLayer) and HTTP/3 through neqo via the nss-rs crate (0.16.2 at this tag); security/nss/TAG-INFO = NSS_3_134_RTM. Planned for gecko-components (needs-build).",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "security/nss/TAG-INFO",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "third_party/rust/nss-rs/Cargo.toml",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "16",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "third_party/rust/neqo-transport/Cargo.toml",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "240-241",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "apiModel": {
+          "value": "Stable C API (ssl.h, SSL_OptionSet) plus experimental functions called through SSL_EXPERIMENTAL_API in sslexp.h (ECH, certificate compression, key-share control).",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "security/nss/lib/ssl/sslexp.h",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "553-639",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "security/nss/lib/ssl/sslexp.h",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "1116-1122",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "quicIntegration": {
+          "value": "neqo drives NSS through nss-rs: SSL_SecretCallback for traffic secrets and SSL_RecordLayerData / SSL_RecordLayerWriteCallback to move handshake records into QUIC CRYPTO frames.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "third_party/rust/nss-rs/src/secrets.rs",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "21-27",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "third_party/rust/nss-rs/src/agentio.rs",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "67-128",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "keyExchange": {
+          "value": "Groups incl. ssl_grp_kem_mlkem768x25519 (4588), secp256r1mlkem768 (4587), mlkem1024 (514). Firefox 162 offers mlkem768x25519 first when security.tls.enable_kyber=true (default true) on TLS 1.3, then x25519, P-256, P-384, P-521 (+ffdhe 2048/3072 conditionally); mlkem1024 behind security.tls.enable_mlkem1024 (default false). SSL_SendAdditionalKeyShares: 2 => mlkem768x25519, x25519, P-256; 1 => x25519, P-256.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "security/nss/lib/ssl/sslt.h",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "266-276",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "security/manager/ssl/nsNSSIOLayer.cpp",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "1595-1624",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "modules/libpref/init/StaticPrefList.yaml",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "19846-19857",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "ech": {
+          "value": "Client: SSL_SetClientEchConfigs with configs from DNS HTTPS records, SSL_EnableTls13GreaseEch, SSL_GetEchRetryConfigs for retry; server: SSL_SetServerEchConfigs. Firefox pref network.dns.echconfig.enabled (default true); neqo uses the same functions through nss-rs ech.rs.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "security/nss/lib/ssl/sslexp.h",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "553-639",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "security/manager/ssl/nsNSSIOLayer.cpp",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "1574",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "security/manager/ssl/NSSSocketControl.cpp",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "633-654",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "third_party/rust/nss-rs/src/ech.rs",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "32-45",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "certCompression": {
+          "value": "SSL_SetCertificateCompressionAlgorithm; Firefox registers zlib, brotli and zstd decoders (prefs security.tls.enable_certificate_compression_{zlib,brotli,zstd} default true; _abridged default false), TLS 1.3 only and not on conservative/retry connections.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "security/nss/lib/ssl/sslexp.h",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "1116-1122",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "security/manager/ssl/nsNSSIOLayer.cpp",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "1626-1660",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "modules/libpref/init/StaticPrefList.yaml",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "19865-19885",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "configSurface": {
+          "value": "SSL_OptionSet / SSL_OptionSetDefault, SSL_VersionRangeSet, SSL_NamedGroupConfig, SSL_CipherPrefSet; Firefox drives them from prefs security.tls.version.min/max (3/4 = TLS 1.2/1.3), security.ssl3.<suite>, security.tls.enable_kyber, security.tls.enable_0rtt_data, security.ssl.require_safe_negotiation (see net-knobs.json).",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "security/manager/ssl/nsNSSIOLayer.cpp",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "1479-1730",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "modules/libpref/init/StaticPrefList.yaml",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "19771-19783",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "verification": {
+          "value": "mozilla::pkix BuildCertChain via NSSCertDBTrustDomain (built-in roots from certdata.txt plus CRLite/OCSP, CT policy, distrust-after dates).",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "security/certverifier/CertVerifier.cpp",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "36-184",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "security/certverifier/NSSCertDBTrustDomain.cpp",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "legacyRange": {
+          "value": "TLS 1.0/1.1 disabled by default (security.tls.version.min=3, security.tls.version.enable-deprecated=false); renegotiation allowed only with the renegotiation_info extension (SSL_RENEGOTIATE_REQUIRES_XTN); SHA-1 signature schemes ecdsa_sha1 and rsa_pkcs1_sha1 are listed in EnabledSignatureSchemes.h (whether offered by default needs-probe).",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "modules/libpref/init/StaticPrefList.yaml",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "19771-19783",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "security/manager/ssl/nsNSSComponent.cpp",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "839-841",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "mozilla-firefox/firefox",
+              "path": "security/manager/ssl/EnabledSignatureSchemes.h",
+              "revision": "FIREFOX_162_0_1_RELEASE",
+              "lines": "28-29",
+              "checked": "2026-12-20"
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "mozilla-firefox/firefox",
+          "path": "security/nss/TAG-INFO",
+          "revision": "FIREFOX_162_0_1_RELEASE",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "mozilla-firefox/firefox",
+          "path": "third_party/rust/nss-rs/Cargo.toml",
+          "revision": "FIREFOX_162_0_1_RELEASE",
+          "lines": "16",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "mozilla-firefox/firefox",
+          "path": "third_party/rust/neqo-transport/Cargo.toml",
+          "revision": "FIREFOX_162_0_1_RELEASE",
+          "lines": "240-241",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "cross-checked"
+    },
+    {
+      "library": "Apple TLS (Security.framework / Network.framework)",
+      "version": "macOS 26-27 SDK docs as published 2026-12-20 (no SDK on this host)",
+      "cells": {
+        "linkedBy": {
+          "value": "Safari/WebKit NetworkProcess (CFNetwork/URLSession) and the planned macOS helper (URLSession / Network.framework). Version is tied to the OS release; no separate revision.",
+          "status": "unverified",
+          "sources": [
+            {
+              "kind": "vendor-doc",
+              "url": "https://developer.apple.com/documentation/foundation/urlsession",
+              "retrieved": "2026-12-20"
+            },
+            {
+              "kind": "vendor-doc",
+              "url": "https://developer.apple.com/documentation/network/nwprotocoltls",
+              "retrieved": "2026-12-20"
+            }
+          ]
+        },
+        "apiModel": {
+          "value": "sec_protocol_options_* C API on NWProtocolTLS.Options (Network.framework) and URLSessionConfiguration TLS properties; system-managed defaults.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "vendor-doc",
+              "url": "https://developer.apple.com/documentation/security/sec_protocol_options_t",
+              "retrieved": "2026-12-20"
+            },
+            {
+              "kind": "vendor-doc",
+              "url": "https://developer.apple.com/documentation/network/nwprotocoltls/options",
+              "retrieved": "2026-12-20"
+            }
+          ]
+        },
+        "quicIntegration": {
+          "value": "Built into Network.framework: NWProtocolQUIC (macOS 12+) carries its own TLS options; URLSession races QUIC when assumesHTTP3Capable is set or after Alt-Svc/HTTPS-record discovery (macOS 11.3+).",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "vendor-doc",
+              "url": "https://developer.apple.com/documentation/network/nwprotocolquic",
+              "retrieved": "2026-12-20"
+            },
+            {
+              "kind": "vendor-doc",
+              "url": "https://developer.apple.com/documentation/foundation/urlrequest/assumeshttp3capable",
+              "retrieved": "2026-12-20"
+            }
+          ]
+        },
+        "keyExchange": {
+          "value": "Quantum-secure (hybrid) TLS 1.3 key exchange enabled by default for URLSession and Network.framework from iOS/macOS 26; group name X25519MLKEM768 per Apple's security guide (exact default key-share list needs-probe). Groups otherwise selectable via sec_protocol_options_append_tls_ciphersuite_group.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "vendor-doc",
+              "url": "https://support.apple.com/guide/security/secc7c82e533/web",
+              "retrieved": "2026-12-20"
+            },
+            {
+              "kind": "vendor-doc",
+              "url": "https://developer.apple.com/documentation/security/sec_protocol_options_append_tls_ciphersuite_group(_:_:)",
+              "retrieved": "2026-12-20"
+            }
+          ]
+        },
+        "ech": {
+          "value": "No public ECH API found in the fetched Security/Network docs; Safari ECH behaviour unknown.",
+          "status": "needs-probe",
+          "probe": "Connect Safari and the macOS helper to the lab ECH server with an HTTPS record carrying ech=; record whether ECH is accepted, GREASEd or ignored.",
+          "sources": [
+            {
+              "kind": "vendor-doc",
+              "url": "https://developer.apple.com/documentation/security/sec_protocol_options_t",
+              "retrieved": "2026-12-20"
+            }
+          ]
+        },
+        "certCompression": {
+          "value": "Not documented in the fetched API references.",
+          "status": "needs-probe",
+          "probe": "Lab server advertising brotli/zlib/zstd compress_certificate; record which algorithm Safari/URLSession requests.",
+          "sources": [
+            {
+              "kind": "vendor-doc",
+              "url": "https://developer.apple.com/documentation/security/sec_protocol_options_t",
+              "retrieved": "2026-12-20"
+            }
+          ]
+        },
+        "configSurface": {
+          "value": "Per-request/session options: tlsMinimumSupportedProtocolVersion / tlsMaximumSupportedProtocolVersion (URLSessionConfiguration), sec_protocol_options_set_min/max_tls_protocol_version, append_tls_ciphersuite(_group), set_tls_ocsp_enabled, set_tls_sct_enabled, set_tls_renegotiation_enabled, set_tls_resumption/tickets_enabled, set_tls_false_start_enabled, set_verify_block, set_challenge_block (client certs), set_local_identity.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "vendor-doc",
+              "url": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/tlsminimumsupportedprotocolversion",
+              "retrieved": "2026-12-20"
+            },
+            {
+              "kind": "vendor-doc",
+              "url": "https://developer.apple.com/documentation/security/sec_protocol_options_set_min_tls_protocol_version(_:_:)",
+              "retrieved": "2026-12-20"
+            },
+            {
+              "kind": "vendor-doc",
+              "url": "https://developer.apple.com/documentation/security/sec_protocol_options_set_tls_renegotiation_enabled(_:_:)",
+              "retrieved": "2026-12-20"
+            },
+            {
+              "kind": "vendor-doc",
+              "url": "https://developer.apple.com/documentation/security/sec_protocol_options_set_verify_block(_:_:_:)",
+              "retrieved": "2026-12-20"
+            }
+          ]
+        },
+        "verification": {
+          "value": "SecTrustEvaluateWithError (macOS 10.14+) against the system trust store (trust store 2026111800 lists 137 roots, see root-stores-summary.json); path-building rules are not published (needs-probe for AIA fetching).",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "vendor-doc",
+              "url": "https://developer.apple.com/documentation/security/sectrustevaluatewitherror(_:_:)",
+              "retrieved": "2026-12-20"
+            },
+            {
+              "kind": "vendor-doc",
+              "url": "https://support.apple.com/en-us/149945",
+              "retrieved": "2026-12-20"
+            }
+          ]
+        },
+        "legacyRange": {
+          "value": "tls_protocol_version_t.TLSv10 / TLSv11 are deprecated (macOS 12, iOS 15) but still defined; renegotiation toggle exists (set_tls_renegotiation_enabled). Whether Safari still negotiates TLS 1.0/1.1 needs-probe.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "vendor-doc",
+              "url": "https://developer.apple.com/documentation/security/tls_protocol_version_t/tlsv10",
+              "retrieved": "2026-12-20"
+            },
+            {
+              "kind": "vendor-doc",
+              "url": "https://developer.apple.com/documentation/security/tls_protocol_version_t/tlsv11",
+              "retrieved": "2026-12-20"
+            },
+            {
+              "kind": "vendor-doc",
+              "url": "https://developer.apple.com/documentation/security/sec_protocol_options_set_tls_renegotiation_enabled(_:_:)",
+              "retrieved": "2026-12-20"
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "url": "https://developer.apple.com/documentation/foundation/urlsession",
+          "retrieved": "2026-12-20"
+        },
+        {
+          "kind": "vendor-doc",
+          "url": "https://developer.apple.com/documentation/network/nwprotocoltls",
+          "retrieved": "2026-12-20"
+        },
+        {
+          "kind": "vendor-doc",
+          "url": "https://developer.apple.com/documentation/security/sec_protocol_options_t",
+          "retrieved": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "library": "OpenSSL 3.x",
+      "version": "openssl-3.6.5 (29 Sep 2026)",
+      "cells": {
+        "linkedBy": {
+          "value": "Planned for crates/netlab-tls to serve the full protocol range including legacy configurations; not linked by any target browser.",
+          "status": "unverified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "openssl/openssl",
+              "path": "VERSION.dat",
+              "revision": "openssl-3.6.5",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "apiModel": {
+          "value": "Stable public C API within a major version (3.x); providers (default, legacy, fips) supply algorithms; configuration also via openssl.cnf and SSL_CONF.",
+          "status": "unverified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "openssl/openssl",
+              "path": "doc/man3/SSL_CTX_set_security_level.pod",
+              "revision": "openssl-3.6.5",
+              "lines": "43-115",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "quicIntegration": {
+          "value": "Native QUIC stack in libssl: client and server (server method OSSL_QUIC_server_method); third-party-QUIC TLS callback API not confirmed in the fetched files.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "openssl/openssl",
+              "path": "doc/man7/openssl-quic.pod",
+              "revision": "openssl-3.6.5",
+              "lines": "10-20",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "keyExchange": {
+          "value": "Since 3.5 the default group list is ?*X25519MLKEM768 / ?*X25519:?secp256r1 / ?X448:?secp384r1:?secp521r1 / ?ffdhe2048:?ffdhe3072, so clients send X25519MLKEM768 and X25519 key shares by default; ML-KEM hybrids X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024 available.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "openssl/openssl",
+              "path": "CHANGES.md",
+              "revision": "openssl-3.6.5",
+              "lines": "1773-1811",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "openssl/openssl",
+              "path": "doc/man3/SSL_CTX_set1_curves.pod",
+              "revision": "openssl-3.6.5",
+              "lines": "112-172",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "ech": {
+          "value": "No TLS ECH support listed in 3.6.5 CHANGES.md (HPKE only, added in 3.2 as an ECH prerequisite). ECH for the lab may need rustls (client only) or BoringSSL (server).",
+          "status": "needs-probe",
+          "probe": "Re-check at each OpenSSL release; build the lab ECH server on BoringSSL SSL_CTX_set1_ech_keys if OpenSSL still lacks it.",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "openssl/openssl",
+              "path": "CHANGES.md",
+              "revision": "openssl-3.6.5",
+              "lines": "2818",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "certCompression": {
+          "value": "RFC 8879 certificate compression (since 3.2) with TLSEXT_comp_cert_brotli, _zlib, _zstd, selected by SSL_CTX_set1_cert_comp_preference.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "openssl/openssl",
+              "path": "CHANGES.md",
+              "revision": "openssl-3.6.5",
+              "lines": "2831",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "openssl/openssl",
+              "path": "doc/man3/SSL_CTX_set1_cert_comp_preference.pod",
+              "revision": "openssl-3.6.5",
+              "lines": "52-56",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "configSurface": {
+          "value": "cipher_list (TLS<=1.2), ciphersuites (TLS 1.3), groups (SSL_CTX_set1_groups_list, DEFAULT pseudo-group), sigalgs, providers, SECLEVEL 0-5, min/max protocol, options (e.g. legacy renegotiation).",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "openssl/openssl",
+              "path": "doc/man3/SSL_CTX_set1_curves.pod",
+              "revision": "openssl-3.6.5",
+              "lines": "154-172",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "openssl/openssl",
+              "path": "doc/man3/SSL_CTX_set_security_level.pod",
+              "revision": "openssl-3.6.5",
+              "lines": "72-105",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "verification": {
+          "value": "Built-in X509 verifier (X509_verify_cert) with a configured CA store; not used by any target browser.",
+          "status": "unverified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "openssl/openssl",
+              "path": "doc/man3/SSL_CTX_set_security_level.pod",
+              "revision": "openssl-3.6.5",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "legacyRange": {
+          "value": "SECLEVEL 1 already disables SSLv3, TLS 1.0, TLS 1.1, DTLS 1.0 and SHA-1/MD5 signatures; SECLEVEL 0 re-enables them (plus the legacy provider for old ciphers). The lab serves legacy configs with @SECLEVEL=0.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "openssl/openssl",
+              "path": "doc/man3/SSL_CTX_set_security_level.pod",
+              "revision": "openssl-3.6.5",
+              "lines": "72-92",
+              "checked": "2026-12-20"
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "openssl/openssl",
+          "path": "VERSION.dat",
+          "revision": "openssl-3.6.5",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "openssl/openssl",
+          "path": "doc/man3/SSL_CTX_set_security_level.pod",
+          "revision": "openssl-3.6.5",
+          "lines": "43-115",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "openssl/openssl",
+          "path": "doc/man7/openssl-quic.pod",
+          "revision": "openssl-3.6.5",
+          "lines": "10-20",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "library": "rustls",
+      "version": "0.23.49 (tag v/0.23.49, crates.io 2026-12-18); verifier rustls-webpki 0.103.17",
+      "cells": {
+        "linkedBy": {
+          "value": "Planned for crates/netlab-tls (modern-range server and ECH client tests); not linked by any target browser.",
+          "status": "unverified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "rustls/rustls",
+              "path": "rustls/Cargo.toml",
+              "revision": "v/0.23.49",
+              "lines": "18-49",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "apiModel": {
+          "value": "Rust API: ClientConfig / ServerConfig builders with a pluggable CryptoProvider (default aws-lc-rs); default features aws_lc_rs, logging, prefer-post-quantum (no-op), std, tls12.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "rustls/rustls",
+              "path": "rustls/Cargo.toml",
+              "revision": "v/0.23.49",
+              "lines": "18-26",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "rustls/rustls",
+              "path": "rustls/src/manual/features.rs",
+              "revision": "v/0.23.49",
+              "lines": "1-7",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "quicIntegration": {
+          "value": "rustls::quic module: quic::ClientConnection / ServerConnection exchange handshake bytes and keys with the QUIC stack; supports QUIC Version::V1 and V2.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "rustls/rustls",
+              "path": "rustls/src/quic.rs",
+              "revision": "v/0.23.49",
+              "lines": "169-281",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "rustls/rustls",
+              "path": "rustls/src/quic.rs",
+              "revision": "v/0.23.49",
+              "lines": "1003-1010",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "keyExchange": {
+          "value": "aws-lc-rs DEFAULT_KX_GROUPS: X25519MLKEM768, SECP384R1, X25519, SECP256R1 (pure MLKEM768 not in defaults); ALL_KX_GROUPS adds SECP256R1MLKEM768, SECP384R1MLKEM1024.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "rustls/rustls",
+              "path": "rustls/src/crypto/aws_lc_rs/mod.rs",
+              "revision": "v/0.23.49",
+              "lines": "250-270",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "rustls/rustls",
+              "path": "rustls/src/manual/features.rs",
+              "revision": "v/0.23.49",
+              "lines": "15",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "ech": {
+          "value": "Client-side ECH only (draft-ietf-tls-esni); no server ECH.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "rustls/rustls",
+              "path": "rustls/src/manual/features.rs",
+              "revision": "v/0.23.49",
+              "lines": "33-34",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "rustls/rustls",
+              "path": "rustls/src/client/ech.rs",
+              "revision": "v/0.23.49",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "certCompression": {
+          "value": "RFC 8879 for clients and servers; brotli and zlib via optional crate features (no zstd feature in Cargo.toml).",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "rustls/rustls",
+              "path": "rustls/src/manual/features.rs",
+              "revision": "v/0.23.49",
+              "lines": "31-32",
+              "checked": "2026-12-20"
+            },
+            {
+              "kind": "source",
+              "repo": "rustls/rustls",
+              "path": "rustls/Cargo.toml",
+              "revision": "v/0.23.49",
+              "lines": "22-49",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "configSurface": {
+          "value": "Builder API: protocol versions (TLS1.2/1.3), CryptoProvider (cipher suites, kx groups), ALPN, certificate resolvers/verifiers, resumption, 0-RTT, max fragment size, key log.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "rustls/rustls",
+              "path": "rustls/src/manual/features.rs",
+              "revision": "v/0.23.49",
+              "lines": "9-34",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "verification": {
+          "value": "rustls-webpki (WebPkiServerVerifier); a trust anchor cannot also be the end-entity certificate (no self-signed leaf as anchor).",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "rustls/rustls",
+              "path": "rustls/src/manual/features.rs",
+              "revision": "v/0.23.49",
+              "lines": "58-62",
+              "checked": "2026-12-20"
+            }
+          ]
+        },
+        "legacyRange": {
+          "value": "No SSL3/TLS 1.0/1.1, RC4, 3DES, non-forward-secret suites, renegotiation or TLS 1.2 compression, by design; legacy lab configurations must use OpenSSL.",
+          "status": "verified",
+          "sources": [
+            {
+              "kind": "source",
+              "repo": "rustls/rustls",
+              "path": "rustls/src/manual/features.rs",
+              "revision": "v/0.23.49",
+              "lines": "42-56",
+              "checked": "2026-12-20"
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "rustls/rustls",
+          "path": "rustls/Cargo.toml",
+          "revision": "v/0.23.49",
+          "lines": "18-49",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "rustls/rustls",
+          "path": "rustls/Cargo.toml",
+          "revision": "v/0.23.49",
+          "lines": "18-26",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "rustls/rustls",
+          "path": "rustls/src/manual/features.rs",
+          "revision": "v/0.23.49",
+          "lines": "1-7",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    }
+  ]
+}

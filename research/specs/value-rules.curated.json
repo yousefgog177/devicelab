@@ -1,0 +1,1740 @@
+{
+  "$comment": "Hand-curated value rules for track R1, merged by tools/collectors/spec-values/build.mjs into research/specs/<group>.json. Every rule carries the sources it was read from (fetched 2026-12-20). Records not listed here get IDL-derived rules only (status idl-only). 'specAnchor' overrides the anchor where webref has no dfn for the member.",
+  "checked": "2026-12-20",
+  "groups": {
+    "hardware-concurrency": {
+      "summary": "HTML defines navigator.hardwareConcurrency on Navigator and WorkerNavigator (NavigatorConcurrentHardware mixin), not gated on secure contexts. The getter returns a number between 1 and the number of logical processors potentially available to the user agent, 1 if unknown; UAs may report fewer to reflect UA limits or to reduce fingerprinting. The profile field cpu.hardwareConcurrency (1-256) therefore must satisfy 1 <= value <= cpu threads.",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/workers.html#navigator.hardwareconcurrency",
+          "section": "10.2.7",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "device-memory": {
+      "summary": "The Device Memory API (WICG Draft CG Report) exposes navigator.deviceMemory on Navigator and WorkerNavigator, [SecureContext]. The spec computes the value by rounding physical memory to the nearest power of two (ties go to the lower bound) and clamping to implementation-defined lower and upper bounds. Chromium 159 (tag 159.0.8154.112) clamps to [2, 32] GiB on desktop and [1, 8] GiB on Android. This contradicts plans/03-profiles-and-data.md section 1.7 ('0.25-8, Chromium caps at 8'): for Chromium 159 desktop profiles the reachable values are 2, 4, 8, 16 and 32.",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://wicg.github.io/device-memory/#computing-device-memory",
+          "section": "2",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "third_party/blink/common/device_memory/approximated_device_memory.cc",
+          "revision": "159.0.8154.112",
+          "lines": "34-79",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator-id": {
+      "summary": "HTML's NavigatorID mixin is constrained by a 'navigator compatibility mode' (Chrome, Gecko or WebKit) that fixes the legacy constants: appCodeName 'Mozilla', appName 'Netscape', product 'Gecko', productSub '20030107' (Chrome/WebKit) or '20100101' (Gecko), vendor 'Google Inc.' (Chrome), '' (Gecko) or 'Apple Computer, Inc.' (WebKit), vendorSub ''. userAgent is the environment default User-Agent value; appVersion is derived from it. taintEnabled() and oscpu exist only in Gecko mode. productSub, vendor and vendorSub are [Exposed=Window] (absent on WorkerNavigator).",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#client-identification",
+          "section": "8.10.1.1",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "ua-client-hints": {
+      "summary": "navigator.userAgentData is [SecureContext] on Navigator and WorkerNavigator. brands is created with the significant version and should include one GREASE brand (arbitrary brand of ASCII alpha, spaces and GREASE characters, at most 20 bytes) in randomized order; mobile is the user agent's mobileness; platform is the platform brand. getHighEntropyValues() always returns brands, mobile and platform and adds the requested hints (architecture, bitness, formFactors, fullVersionList, model, platformVersion, uaFullVersion, wow64) only when the document may use ch-ua-high-entropy-values. Architecture must be bucketed to 'x86' or 'arm'; platformVersion is '' for Linux; on Windows it comes from Windows.Foundation.UniversalApiContract. A WebDriver BiDi emulated client hints value overrides each property.",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#create-brands",
+          "section": "4.1.2",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#user-agent-model",
+          "section": "2",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#getters",
+          "section": "4.1.5-4.1.6",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator-language": {
+      "summary": "navigator.language returns a valid BCP 47 tag for a plausible language or the user's most preferred language; navigator.languages returns a frozen array of tags with the most preferred first, whose first entry equals navigator.language. Both return the WebDriver BiDi emulated language when one is set. A languagechange event fires when preferences change.",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#language-preferences",
+          "section": "8.10.1.2",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator-settings": {
+      "summary": "cookieEnabled reflects whether the UA handles cookies at all (not third-party cookie blocking). pdfViewerEnabled reflects the UA's implementation-defined 'PDF viewer supported' boolean, which also fixes navigator.plugins (5 fixed PDF plugin names or empty) and navigator.mimeTypes ('application/pdf', 'text/pdf' or empty); javaEnabled() always returns false. onLine is false when the relevant settings object is offline. getAutoplayPolicy() returns one of 'allowed', 'allowed-muted', 'disallowed'. globalPrivacyControl is a boolean from the GPC spec.",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#pdf-viewing-support",
+          "section": "8.10.1.6",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "webdriver": {
+      "summary": "navigator.webdriver returns the webdriver-active flag (true when the UA is under remote control). The mixin is included only in Navigator, and the spec notes it should not be exposed on WorkerNavigator. devicelab profiles keep it false in every realm (plans/03 section 1.15).",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/webdriver/#interface",
+          "section": "4",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "screen": {
+      "summary": "Screen width/height return the Web-exposed screen area and availWidth/availHeight the Web-exposed available screen area, in CSS pixels; both use the WebDriver BiDi emulated screen area when set, otherwise the output device (or viewport) area. colorDepth and pixelDepth are equal, at least 3 x the 'color' media feature, and 24 when the UA does not know or will not tell (some implementations return 32). Screen orientation angles are standardized per natural orientation (landscape-natural: landscape-primary 0, portrait-primary 90, landscape-secondary 180, portrait-secondary 270).",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#the-screen-interface",
+          "section": "4.3",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/screen-orientation/#dfn-screen-orientation-values-lists",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "window-geometry": {
+      "summary": "devicePixelRatio is the CSS pixel size at the current page zoom divided by the device pixel size (1 with no output device), so it combines display scale and browser zoom. innerWidth/innerHeight are the viewport size including rendered scroll bars; outerWidth/outerHeight the client window size; screenX/screenLeft and screenY/screenTop the window position relative to the Web-exposed screen area, all in CSS pixels.",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#extensions-to-the-window-interface",
+          "section": "4",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "media-queries": {
+      "summary": "Each media feature's value syntax and type (range or discrete) comes from @webref/css (CSS Media Queries 4/5, Window Management, Compat). Discrete features only match their listed keywords; range features take the listed value type. The profile fixes width/height (viewport), device-width/height (screen), resolution and -webkit-device-pixel-ratio (devicePixelRatio), color/color-gamut/dynamic-range (display part), pointer/hover/any-* (input), prefers-* and forced-colors/inverted-colors (theme), update (refresh).",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@webref/css",
+          "version": "8.8.4",
+          "url": "https://www.npmjs.com/package/@webref/css",
+          "retrieved": "2026-12-20"
+        }
+      ]
+    },
+    "intl-locale-timezone": {
+      "summary": "Intl.DateTimeFormat's timeZone option defaults to SystemTimeZoneIdentifier(), the host environment's current time zone (an IANA primary identifier or an offset string), which resolvedOptions().timeZone then reports; Date.prototype.getTimezoneOffset() returns (t - LocalTime(t)) / msPerMinute, i.e. minutes west of UTC for the same host zone. The profile's timezone must therefore be a primary identifier in the browser's tzdata. Tests live in test262, not WPT.",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-systemtimezoneidentifier",
+          "section": "21.4.1.24",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "spec",
+          "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.prototype.gettimezoneoffset",
+          "section": "21.4.4.11",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "spec",
+          "url": "https://tc39.es/ecma402/#sec-createdatetimeformat",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "webgl": {
+      "summary": "WebGL getParameter(VERSION) has the form 'WebGL 1.0 <vendor-specific>' and SHADING_LANGUAGE_VERSION 'WebGL GLSL ES 1.0 <vendor-specific>'; VENDOR is the company responsible for the WebGL implementation and RENDERER a renderer name, both stable across releases (browsers report masked values). The WEBGL_debug_renderer_info extension adds UNMASKED_VENDOR_WEBGL (0x9245) and UNMASKED_RENDERER_WEBGL (0x9246), which return the underlying driver's VENDOR and RENDERER strings. getShaderPrecisionFormat() returns rangeMin/rangeMax (log2 of the representable range) and precision (bits). All other getParameter values are implementation-dependent GPU and driver limits, harvested per GPU part (R3), not spec-derived.",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#GETPARAMETER",
+          "section": "5.14.3",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/extensions/WEBGL_debug_renderer_info/",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "webgpu": {
+      "summary": "Every GPUSupportedLimits member has a limit class (maximum: higher is better and adapters report at least the default; alignment: lower is better, powers of two at most the default) and a Default and Compatibility Mode Default, extracted by spec-values from the WebGPU Bikeshed source at gpuweb@e4de6b2. Adapters are always guaranteed to support the defaults or better, which yields the rule 'adapter limit >= default' (maximum) or 'adapter limit <= default and a power of two' (alignment). GPUAdapterInfo strings (vendor, architecture, device, description) are implementation-defined; the conformance tests are in gpuweb/cts, not WPT.",
+      "sources": [
+        {
+          "kind": "source",
+          "repo": "gpuweb/gpuweb",
+          "path": "spec/index.bs",
+          "revision": "e4de6b203dafca1b18f0b5687481ba362d4cc4d8",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "spec",
+          "url": "https://gpuweb.github.io/gpuweb/#limits",
+          "section": "3.6.2",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "permissions": {
+      "summary": "PermissionStatus.state is one of 'granted', 'denied', 'prompt' (PermissionState). Notification.permission and requestPermission() use NotificationPermission ('default', 'denied', 'granted'), so 'prompt' in a profile maps to 'default' there.",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/permissions/#dom-permissionstate",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "battery": {
+      "summary": "BatteryManager starts as charging=true, chargingTime=0, dischargingTime=+Infinity, level=1.0. level is 0..1 (1.0 when full, unknown or no battery); chargingTime is 0 when full or no battery and +Infinity when discharging or unknown; dischargingTime is +Infinity when charging, unknown or no battery; charging is false only while discharging. navigator.getBattery() is [SecureContext].",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/battery/#internal-slots",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "network-information": {
+      "summary": "NetworkInformation.downlink is in Mbit/s rounded to the nearest multiple of 25 kbit/s; rtt is in ms rounded to the nearest multiple of 25 ms; both only update when the rounded value changes by more than 10%. effectiveType is derived from rtt and downlink using the ECT table (slow-2g: min RTT 2000 ms / max downlink 50 kbit/s; 2g: 1400 / 70; 3g: 270 / 700; 4g: 0 / unbounded). type uses ConnectionType. Shaping presets in a profile must produce rounded values consistent with these rules.",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://wicg.github.io/netinfo/#effective-connection-types",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "media-devices": {
+      "summary": "enumerateDevices() lists microphones, then cameras (system default first), then other devices (audio outputs, with an extra 'default' audiooutput entry for the system default). Until camera or microphone information can be exposed (capture permission or active capture), each of those lists is truncated to its first entry and that entry carries only kind (deviceId, label and groupId empty). deviceId and groupId are per-origin unique identifiers, persistent for stored ids.",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/mediacapture-main/#dom-mediadevices-enumeratedevices",
+          "section": "9.2",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "audio-output": {
+      "summary": "BaseAudioContext.sampleRate is the rate the context runs at (by default the output device's preferred rate); baseLatency is the processing latency between the destination node and the audio subsystem; outputLatency estimates the time from requesting playback to the device producing the first sample and depends on the platform and connected output device.",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://webaudio.github.io/web-audio-api/#AudioContext-attributes",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "storage": {
+      "summary": "StorageManager.estimate() resolves {usage, quota} for the local storage shelf. Quota is an implementation-defined conservative estimate that should be less than total device storage and must not be a function of available storage space; usage need not be exact. A profile's memory.diskGB therefore bounds quota only through the UA's quota policy (needs per-browser research, R2).",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://storage.spec.whatwg.org/#usage-and-quota",
+          "section": "6",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "touch-pointer": {
+      "summary": "navigator.maxTouchPoints returns the WebDriver BiDi emulated max touch points when set, otherwise the maximum number of simultaneous touch contacts supported by the device (the maximum across digitizers; 0 without touch). Touch event handler attributes (ontouchstart etc.) and TouchEvent are defined by Touch Events; whether a UA exposes them without a touch screen is a browser difference (R2).",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/pointerevents/#extensions-to-the-navigator-interface",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "hr-time": {
+      "summary": "performance.now() and timeOrigin are coarsened: resolution at most 100 microseconds by default and 5 microseconds when the settings object has cross-origin isolated capability (implementations may choose coarser values and may jitter). requestAnimationFrame callbacks receive the frame timestamp of 'update the rendering', so their cadence follows the profile's refresh rate.",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/hr-time/#dfn-coarsen-time",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering",
+          "checked": "2026-12-20"
+        }
+      ]
+    }
+  },
+  "records": {
+    "navigator.hardwareConcurrency": {
+      "valueRules": {
+        "type": "integer",
+        "range": {
+          "min": 1,
+          "max": "logical processors available to the UA"
+        },
+        "fallback": 1,
+        "derivedFrom": "cpu.hardwareConcurrency",
+        "uaMayLower": true
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/workers.html#navigator.hardwareconcurrency",
+          "section": "10.2.7",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.deviceMemory": {
+      "valueRules": {
+        "type": "number",
+        "rounding": "nearest-power-of-two-ties-lower",
+        "range": {
+          "min": "implementation-defined",
+          "max": "implementation-defined"
+        },
+        "perBrowser": {
+          "chromium-159-desktop": {
+            "min": 2,
+            "max": 32,
+            "values": [
+              2,
+              4,
+              8,
+              16,
+              32
+            ]
+          },
+          "chromium-159-android": {
+            "min": 1,
+            "max": 8,
+            "values": [
+              1,
+              2,
+              4,
+              8
+            ]
+          }
+        },
+        "derivedFrom": "memory.deviceMemoryGB",
+        "note": "Chromium 159 desktop range [2, 32] differs from the plan's 0.25-8 assumption; Firefox and Safari do not implement the API (check R2)."
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://wicg.github.io/device-memory/#computing-device-memory",
+          "section": "2",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "source",
+          "repo": "chromium/src",
+          "path": "third_party/blink/common/device_memory/approximated_device_memory.cc",
+          "revision": "159.0.8154.112",
+          "lines": "53-79",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.userAgent": {
+      "valueRules": {
+        "type": "string",
+        "equals": "environment default User-Agent value (the User-Agent request header)",
+        "derivedFrom": "browser.userAgent.string"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-useragent",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.appVersion": {
+      "valueRules": {
+        "type": "string",
+        "algorithm": "if userAgent does not start with 'Mozilla/5.0 (' return ''; trail = userAgent after 'Mozilla/'; Chrome/WebKit mode: trail; Gecko mode: '5.0 (Windows)' if trail starts with '5.0 (Windows', else trail up to the first ';' plus ')'",
+        "derivedFrom": "browser.userAgent.string"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-appversion",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.platform": {
+      "valueRules": {
+        "type": "string",
+        "examples": [
+          "MacIntel",
+          "Win32",
+          "Linux x86_64",
+          "Linux armv81"
+        ],
+        "note": "a string for the platform the browser runs on, or for privacy a string commonly returned on another platform",
+        "derivedFrom": "os.name, os.arch"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-platform",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.appCodeName": {
+      "valueRules": {
+        "type": "string",
+        "constant": "Mozilla"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-appcodename",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.appName": {
+      "valueRules": {
+        "type": "string",
+        "constant": "Netscape"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-appname",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.product": {
+      "valueRules": {
+        "type": "string",
+        "constant": "Gecko"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-product",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.productSub": {
+      "valueRules": {
+        "type": "string",
+        "byCompatibilityMode": {
+          "chrome": "20030107",
+          "webkit": "20030107",
+          "gecko": "20100101"
+        }
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-productsub",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.vendor": {
+      "valueRules": {
+        "type": "string",
+        "byCompatibilityMode": {
+          "chrome": "Google Inc.",
+          "gecko": "",
+          "webkit": "Apple Computer, Inc."
+        }
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-vendor",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.vendorSub": {
+      "valueRules": {
+        "type": "string",
+        "constant": ""
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-vendorsub",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.oscpu": {
+      "valueRules": {
+        "type": "string",
+        "presentOnlyInCompatibilityMode": "gecko",
+        "examples": [
+          "Windows NT 10.0; Win64; x64",
+          "Linux x86_64"
+        ],
+        "note": "empty string or the platform string"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-oscpu",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.taintEnabled()": {
+      "valueRules": {
+        "type": "boolean",
+        "constant": false,
+        "presentOnlyInCompatibilityMode": "gecko"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-taintenabled",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "NavigatorUAData.brands": {
+      "valueRules": {
+        "type": "array",
+        "items": "NavigatorUABrandVersion {brand, version}",
+        "versionType": "significant version",
+        "grease": {
+          "count": 1,
+          "brandMaxBytes": 20,
+          "brandChars": "ASCII alpha and SP, with GREASE characters ' ()-./:;=?_' interleaved",
+          "orderRandomized": true
+        },
+        "sameArrayPerGlobal": true,
+        "derivedFrom": "browser.name, browser.version"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#create-brands",
+          "section": "4.1.2-4.1.3",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "NavigatorUAData.mobile": {
+      "valueRules": {
+        "type": "boolean",
+        "equals": "user agent mobileness"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#getters",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "NavigatorUAData.platform": {
+      "valueRules": {
+        "type": "string",
+        "equals": "platform brand (OS commercial name)",
+        "examples": [
+          "Windows",
+          "macOS",
+          "Linux",
+          "Android",
+          "iOS",
+          "Chrome OS"
+        ],
+        "derivedFrom": "os.name"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#user-agent-model",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "NavigatorUAData.getHighEntropyValues()": {
+      "valueRules": {
+        "type": "promise",
+        "alwaysIncludes": [
+          "brands",
+          "mobile",
+          "platform"
+        ],
+        "hints": [
+          "architecture",
+          "bitness",
+          "formFactors",
+          "fullVersionList",
+          "model",
+          "platformVersion",
+          "uaFullVersion",
+          "wow64"
+        ],
+        "gatedBy": "permissions policy ch-ua-high-entropy-values",
+        "mayReturnFictitious": [
+          "uaFullVersion",
+          "architecture",
+          "bitness",
+          "wow64",
+          "model"
+        ]
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#getters",
+          "section": "4.1.6",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "UADataValues.architecture": {
+      "valueRules": {
+        "type": "string",
+        "enum": [
+          "x86",
+          "arm",
+          ""
+        ],
+        "note": "must be bucketed; UAs should return '' or a fictitious value unless binary downloads per architecture are likely",
+        "derivedFrom": "os.arch"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#user-agent-model",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "UADataValues.bitness": {
+      "valueRules": {
+        "type": "string",
+        "examples": [
+          "32",
+          "64",
+          ""
+        ],
+        "derivedFrom": "os.arch"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#user-agent-model",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "UADataValues.model": {
+      "valueRules": {
+        "type": "string",
+        "rule": "should be '' when mobileness is false"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#user-agent-model",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "UADataValues.platformVersion": {
+      "valueRules": {
+        "type": "string",
+        "algorithm": "get the platform version: '' for Linux/Fuchsia; Windows 10+: Windows.Foundation.UniversalApiContract version as a unified platform version string; macOS: major.minor.patch; Android: Build.VERSION.RELEASE; iOS: UIDevice systemVersion",
+        "derivedFrom": "os.name, os.version, os.build"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#get-the-platform-version",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "UADataValues.wow64": {
+      "valueRules": {
+        "type": "boolean",
+        "equals": "32-bit binary on 64-bit Windows"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#user-agent-model",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "UADataValues.fullVersionList": {
+      "valueRules": {
+        "type": "array",
+        "versionType": "full version",
+        "note": "same brands (including GREASE) with full versions"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#create-brands",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.language": {
+      "valueRules": {
+        "type": "string",
+        "format": "valid BCP 47 language tag",
+        "equals": "WebDriver BiDi emulated language if set, else the user's most preferred (or a plausible) language",
+        "derivedFrom": "browser.settings.languages[0], locale"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-language",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.languages": {
+      "valueRules": {
+        "type": "array",
+        "items": "valid BCP 47 language tag",
+        "invariant": "languages[0] === language",
+        "frozen": true,
+        "derivedFrom": "browser.settings.languages"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-languages",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.cookieEnabled": {
+      "valueRules": {
+        "type": "boolean",
+        "equals": "true unless the UA ignores cookie change requests"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-cookieenabled",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.onLine": {
+      "valueRules": {
+        "type": "boolean",
+        "equals": "not (relevant settings object is offline)",
+        "derivedFrom": "network.shaping.preset == offline"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-online",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.pdfViewerEnabled": {
+      "valueRules": {
+        "type": "boolean",
+        "equals": "PDF viewer supported (implementation-defined, may vary with user preferences)"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#pdf-viewing-support",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.plugins": {
+      "valueRules": {
+        "type": "PluginArray",
+        "ifPdfViewerSupported": [
+          "PDF Viewer",
+          "Chrome PDF Viewer",
+          "Chromium PDF Viewer",
+          "Microsoft Edge PDF Viewer",
+          "WebKit built-in PDF"
+        ],
+        "otherwise": []
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#pdf-viewing-support",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.mimeTypes": {
+      "valueRules": {
+        "type": "MimeTypeArray",
+        "ifPdfViewerSupported": [
+          "application/pdf",
+          "text/pdf"
+        ],
+        "otherwise": []
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#pdf-viewing-support",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.javaEnabled()": {
+      "valueRules": {
+        "type": "boolean",
+        "constant": false
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-javaenabled",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.webdriver": {
+      "valueRules": {
+        "type": "boolean",
+        "equals": "webdriver-active flag",
+        "devicelabTarget": false,
+        "notOnWorkerNavigator": true
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/webdriver/#interface",
+          "section": "4",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "screen.width": {
+      "valueRules": {
+        "type": "integer",
+        "unit": "CSS px",
+        "equals": "width of the Web-exposed screen area (BiDi emulated total screen area, else output device or viewport area)",
+        "derivedFrom": "display.ref (resolution / scale factor)"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#web-exposed-screen-area",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "screen.height": {
+      "valueRules": {
+        "type": "integer",
+        "unit": "CSS px",
+        "equals": "height of the Web-exposed screen area",
+        "derivedFrom": "display.ref"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#web-exposed-screen-area",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "screen.availWidth": {
+      "valueRules": {
+        "type": "integer",
+        "unit": "CSS px",
+        "equals": "width of the Web-exposed available screen area",
+        "invariant": "availWidth <= width",
+        "derivedFrom": "display.ref (taskbar layout)"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#web-exposed-available-screen-area",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "screen.availHeight": {
+      "valueRules": {
+        "type": "integer",
+        "unit": "CSS px",
+        "equals": "height of the Web-exposed available screen area",
+        "invariant": "availHeight <= height",
+        "derivedFrom": "display.ref (taskbar layout)"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#web-exposed-available-screen-area",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "screen.colorDepth": {
+      "valueRules": {
+        "type": "integer",
+        "default": 24,
+        "invariant": "colorDepth === pixelDepth; colorDepth >= 3 * (color media feature)",
+        "note": "some non-conforming implementations return 32",
+        "derivedFrom": "display.ref (colour depth)"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#dom-screen-colordepth",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "screen.pixelDepth": {
+      "valueRules": {
+        "type": "integer",
+        "default": 24,
+        "invariant": "pixelDepth === colorDepth"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#dom-screen-pixeldepth",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "ScreenOrientation.angle": {
+      "valueRules": {
+        "type": "integer",
+        "enum": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "byNaturalOrientation": {
+          "landscape": {
+            "landscape-primary": 0,
+            "portrait-primary": 90,
+            "landscape-secondary": 180,
+            "portrait-secondary": 270
+          },
+          "portrait": {
+            "portrait-primary": 0,
+            "landscape-primary": 90,
+            "portrait-secondary": 180,
+            "landscape-secondary": 270
+          }
+        },
+        "derivedFrom": "display.orientation"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/screen-orientation/#dfn-screen-orientation-values-lists",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "ScreenOrientation.type": {
+      "valueRules": {
+        "type": "enum",
+        "derivedFrom": "display.orientation"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/screen-orientation/#dom-screenorientation-type",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "window.devicePixelRatio": {
+      "valueRules": {
+        "type": "number",
+        "algorithm": "CSS pixel size at current page zoom / device pixel size; 1 if no output device",
+        "equals": "display scale factor x browser zoom",
+        "derivedFrom": "display.ref (scale), browser.settings.zoom"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#dom-window-devicepixelratio",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "window.innerWidth": {
+      "valueRules": {
+        "type": "integer",
+        "unit": "CSS px",
+        "equals": "viewport width including rendered scroll bar, 0 if no viewport",
+        "derivedFrom": "display.viewport.width"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#dom-window-innerwidth",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "window.innerHeight": {
+      "valueRules": {
+        "type": "integer",
+        "unit": "CSS px",
+        "equals": "viewport height including rendered scroll bar, 0 if no viewport",
+        "derivedFrom": "display.viewport.height"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#dom-window-innerheight",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "window.outerWidth": {
+      "valueRules": {
+        "type": "integer",
+        "unit": "CSS px",
+        "equals": "client window width, 0 if none",
+        "invariant": "outerWidth >= innerWidth for a normal window"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#dom-window-outerwidth",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "window.outerHeight": {
+      "valueRules": {
+        "type": "integer",
+        "unit": "CSS px",
+        "equals": "client window height, 0 if none"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#dom-window-outerheight",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "window.screenX": {
+      "valueRules": {
+        "type": "integer",
+        "unit": "CSS px",
+        "equals": "x of the client window's left edge relative to the Web-exposed screen area origin",
+        "alias": "window.screenLeft"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#dom-window-screenx",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "window.screenY": {
+      "valueRules": {
+        "type": "integer",
+        "unit": "CSS px",
+        "equals": "y of the client window's top edge relative to the Web-exposed screen area origin",
+        "alias": "window.screenTop"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#dom-window-screenx",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "window.screenLeft": {
+      "valueRules": {
+        "type": "integer",
+        "invariant": "screenLeft === screenX"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#dom-window-screenx",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "window.screenTop": {
+      "valueRules": {
+        "type": "integer",
+        "invariant": "screenTop === screenY"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#dom-window-screenx",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "Intl.DateTimeFormat.prototype.resolvedOptions()": {
+      "valueRules": {
+        "type": "object",
+        "fields": {
+          "timeZone": "SystemTimeZoneIdentifier() when no timeZone option is given",
+          "locale": "best available locale for the requested/default locale"
+        },
+        "derivedFrom": "timezone, locale, locale.regional"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://tc39.es/ecma402/#sec-createdatetimeformat",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "spec",
+          "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-systemtimezoneidentifier",
+          "section": "21.4.1.24",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "Date.prototype.getTimezoneOffset()": {
+      "valueRules": {
+        "type": "number",
+        "algorithm": "(tv - LocalTime(tv)) / msPerMinute; NaN for an invalid date",
+        "unit": "minutes, positive west of UTC",
+        "derivedFrom": "timezone"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.prototype.gettimezoneoffset",
+          "section": "21.4.4.11",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "WebGLRenderingContext.getParameter()": {
+      "specAnchor": "https://registry.khronos.org/webgl/specs/latest/1.0/#GETPARAMETER",
+      "valueRules": {
+        "type": "any",
+        "strings": {
+          "VERSION": "WebGL 1.0[ <vendor-specific>] (WebGL 2: WebGL 2.0...)",
+          "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 1.0[ <vendor-specific>] (WebGL 2: WebGL GLSL ES 3.00...)",
+          "VENDOR": "company responsible for the WebGL implementation, stable across releases",
+          "RENDERER": "renderer name, stable across releases"
+        },
+        "numericParameters": "implementation-dependent GPU/driver limits: harvested per GPU part and backend (R3)",
+        "derivedFrom": "gpu.ref, gpu.backend"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#GETPARAMETER",
+          "section": "5.14.3",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "WebGLRenderingContext.getSupportedExtensions()": {
+      "specAnchor": "https://registry.khronos.org/webgl/specs/latest/1.0/#EXTENSION_QUERIES",
+      "valueRules": {
+        "type": "array",
+        "items": "extension name strings",
+        "derivedFrom": "gpu.ref, gpu.backend, browser.version"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#EXTENSION_QUERIES",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "WebGLRenderingContext.getExtension()": {
+      "specAnchor": "https://registry.khronos.org/webgl/specs/latest/1.0/#EXTENSION_QUERIES",
+      "valueRules": {
+        "type": "object or null"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#EXTENSION_QUERIES",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "WebGLRenderingContext.getShaderPrecisionFormat()": {
+      "specAnchor": "https://registry.khronos.org/webgl/specs/latest/1.0/#WebGLShaderPrecisionFormat",
+      "valueRules": {
+        "type": "WebGLShaderPrecisionFormat or null",
+        "shaderTypes": [
+          "FRAGMENT_SHADER",
+          "VERTEX_SHADER"
+        ],
+        "precisionTypes": [
+          "LOW_FLOAT",
+          "MEDIUM_FLOAT",
+          "HIGH_FLOAT",
+          "LOW_INT",
+          "MEDIUM_INT",
+          "HIGH_INT"
+        ],
+        "derivedFrom": "gpu.ref, gpu.backend"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#WebGLShaderPrecisionFormat",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "WebGLShaderPrecisionFormat.rangeMin": {
+      "valueRules": {
+        "type": "integer",
+        "meaning": "log2 of |minimum representable value|"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#WebGLShaderPrecisionFormat",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "WebGLShaderPrecisionFormat.rangeMax": {
+      "valueRules": {
+        "type": "integer",
+        "meaning": "log2 of |maximum representable value|"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#WebGLShaderPrecisionFormat",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "WebGLShaderPrecisionFormat.precision": {
+      "valueRules": {
+        "type": "integer",
+        "meaning": "bits of precision"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#WebGLShaderPrecisionFormat",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "WEBGL_debug_renderer_info.UNMASKED_VENDOR_WEBGL": {
+      "specAnchor": "https://registry.khronos.org/webgl/extensions/WEBGL_debug_renderer_info/",
+      "valueRules": {
+        "type": "GLenum",
+        "constant": 37445,
+        "getParameterReturns": "VENDOR string of the underlying graphics driver (DOMString)",
+        "derivedFrom": "gpu.ref (unmasked vendor per browser and backend)"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/extensions/WEBGL_debug_renderer_info/",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "WEBGL_debug_renderer_info.UNMASKED_RENDERER_WEBGL": {
+      "specAnchor": "https://registry.khronos.org/webgl/extensions/WEBGL_debug_renderer_info/",
+      "valueRules": {
+        "type": "GLenum",
+        "constant": 37446,
+        "getParameterReturns": "RENDERER string of the underlying graphics driver (DOMString)",
+        "derivedFrom": "gpu.ref (unmasked renderer per browser and backend)"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/extensions/WEBGL_debug_renderer_info/",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "WebGLRenderingContext.getContextAttributes()": {
+      "specAnchor": "https://registry.khronos.org/webgl/specs/latest/1.0/#WebGLContextAttributes",
+      "valueRules": {
+        "type": "WebGLContextAttributes or null"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://registry.khronos.org/webgl/specs/latest/1.0/#WebGLContextAttributes",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "PermissionStatus.state": {
+      "valueRules": {
+        "type": "enum",
+        "derivedFrom": "permissions.<name>"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/permissions/#dom-permissionstate",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "Notification.permission": {
+      "valueRules": {
+        "type": "enum",
+        "mapFromProfile": {
+          "granted": "granted",
+          "denied": "denied",
+          "prompt": "default"
+        },
+        "derivedFrom": "permissions.notifications"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/permissions/#dom-permissionstate",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "BatteryManager.level": {
+      "valueRules": {
+        "type": "number",
+        "range": {
+          "min": 0,
+          "max": 1
+        },
+        "initial": 1,
+        "noBatteryOrUnknown": 1,
+        "derivedFrom": "devices.battery.level"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/battery/#internal-slots",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "BatteryManager.charging": {
+      "valueRules": {
+        "type": "boolean",
+        "initial": true,
+        "falseOnlyWhen": "discharging",
+        "derivedFrom": "devices.battery.charging"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/battery/#internal-slots",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "BatteryManager.chargingTime": {
+      "valueRules": {
+        "type": "number",
+        "unit": "s",
+        "initial": 0,
+        "zeroWhen": "full or no battery",
+        "infinityWhen": "discharging or unknown",
+        "derivedFrom": "devices.battery.chargingTime"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/battery/#internal-slots",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "BatteryManager.dischargingTime": {
+      "valueRules": {
+        "type": "number",
+        "unit": "s",
+        "initial": "Infinity",
+        "infinityWhen": "charging, unknown or no battery",
+        "derivedFrom": "devices.battery.dischargingTime"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/battery/#internal-slots",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "NetworkInformation.downlink": {
+      "valueRules": {
+        "type": "number",
+        "unit": "Mbit/s",
+        "rounding": "nearest multiple of 25 kbit/s",
+        "hysteresis": "updates only when the rounded value differs by more than 10%",
+        "derivedFrom": "network.shaping (downKbps)"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://wicg.github.io/netinfo/#downlink-attribute",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "NetworkInformation.rtt": {
+      "valueRules": {
+        "type": "integer",
+        "unit": "ms",
+        "rounding": "nearest multiple of 25 ms",
+        "hysteresis": "updates only when the rounded value differs by more than 10%",
+        "derivedFrom": "network.shaping (rttMs)"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://wicg.github.io/netinfo/#rtt-attribute",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "NetworkInformation.effectiveType": {
+      "valueRules": {
+        "type": "enum",
+        "table": {
+          "slow-2g": {
+            "minRttMs": 2000,
+            "maxDownlinkKbps": 50
+          },
+          "2g": {
+            "minRttMs": 1400,
+            "maxDownlinkKbps": 70
+          },
+          "3g": {
+            "minRttMs": 270,
+            "maxDownlinkKbps": 700
+          },
+          "4g": {
+            "minRttMs": 0,
+            "maxDownlinkKbps": null
+          }
+        },
+        "derivedFrom": "network.shaping"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://wicg.github.io/netinfo/#effective-connection-types",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "MediaDevices.enumerateDevices()": {
+      "valueRules": {
+        "type": "promise<array>",
+        "order": [
+          "audioinput (system default first)",
+          "videoinput (system default first)",
+          "other devices: audiooutput, with a prepended 'default' entry for the system default output"
+        ],
+        "beforeExposure": "audioinput and videoinput lists truncated to their first entry, each with only kind set",
+        "derivedFrom": "devices.cameras, devices.microphones, devices.speakers, permissions.camera, permissions.microphone"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/mediacapture-main/#dom-mediadevices-enumeratedevices",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "MediaDeviceInfo.deviceId": {
+      "valueRules": {
+        "type": "string",
+        "emptyUntilExposed": true,
+        "defaultOutputId": "default",
+        "note": "newly generated unique identifier unless a stored id exists"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/mediacapture-main/#dom-mediadevices-enumeratedevices",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "MediaDeviceInfo.label": {
+      "valueRules": {
+        "type": "string",
+        "emptyUntilExposed": true
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/mediacapture-main/#dom-mediadevices-enumeratedevices",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "MediaDeviceInfo.groupId": {
+      "valueRules": {
+        "type": "string",
+        "emptyUntilExposed": true,
+        "rule": "devices on the same physical device share a groupId"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/mediacapture-main/#dom-mediadevices-enumeratedevices",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "StorageManager.estimate()": {
+      "valueRules": {
+        "type": "promise<StorageEstimate>",
+        "quota": "implementation-defined conservative estimate; should be < total storage; must not depend on available space",
+        "usage": "may be approximate",
+        "derivedFrom": "memory.diskGB (via the UA's quota policy)"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://storage.spec.whatwg.org/#dom-storagemanager-estimate",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "spec",
+          "url": "https://storage.spec.whatwg.org/#storage-quota",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "navigator.maxTouchPoints": {
+      "valueRules": {
+        "type": "integer",
+        "range": {
+          "min": 0,
+          "max": 2147483647
+        },
+        "equals": "BiDi emulated max touch points if set, else max simultaneous touch contacts (max over digitizers)",
+        "derivedFrom": "input.touch"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/pointerevents/#extensions-to-the-navigator-interface",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "performance.now()": {
+      "valueRules": {
+        "type": "number",
+        "unit": "ms",
+        "resolution": {
+          "default": "<= 100 microseconds granularity (coarser allowed)",
+          "crossOriginIsolated": "<= 5 microseconds granularity (coarser allowed)"
+        },
+        "jitterAllowed": true,
+        "derivedFrom": "performance.clock"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/hr-time/#dfn-coarsen-time",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "performance.timeOrigin": {
+      "valueRules": {
+        "type": "number",
+        "unit": "ms since Unix epoch",
+        "coarsened": true
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/hr-time/#dom-performance-timeorigin",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "BaseAudioContext.sampleRate": {
+      "valueRules": {
+        "type": "number",
+        "unit": "Hz",
+        "equals": "context rate; by default the output device's preferred sample rate",
+        "derivedFrom": "devices.speakers"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://webaudio.github.io/web-audio-api/#dom-baseaudiocontext-samplerate",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "AudioContext.baseLatency": {
+      "valueRules": {
+        "type": "number",
+        "unit": "s",
+        "equals": "processing latency from AudioDestinationNode to the audio subsystem"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://webaudio.github.io/web-audio-api/#dom-audiocontext-baselatency",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "AudioContext.outputLatency": {
+      "valueRules": {
+        "type": "number",
+        "unit": "s",
+        "equals": "estimated output latency; depends on platform and output device, may change while running",
+        "status": "needs-probe"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://webaudio.github.io/web-audio-api/#dom-audiocontext-outputlatency",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "Date.prototype.toString()": {
+      "valueRules": {
+        "type": "string",
+        "algorithm": "DateString + ' ' + TimeString + TimeZoneString; TimeZoneString = UTC offset of SystemTimeZoneIdentifier() at tv ('+hhmm' or '-hhmm') followed by an optional implementation-defined zone name in parentheses",
+        "derivedFrom": "timezone, locale (zone name)"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.prototype.tostring",
+          "checked": "2026-12-20",
+          "section": "21.4.4.41"
+        },
+        {
+          "kind": "spec",
+          "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-timezoneestring",
+          "checked": "2026-12-20",
+          "section": "21.4.4.41.3"
+        }
+      ]
+    },
+    "Intl.DateTimeFormat()": {
+      "valueRules": {
+        "type": "object",
+        "defaults": {
+          "timeZone": "SystemTimeZoneIdentifier()",
+          "locale": "default locale negotiated from the host"
+        },
+        "derivedFrom": "timezone, locale"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://tc39.es/ecma402/#sec-createdatetimeformat",
+          "checked": "2026-12-20"
+        }
+      ]
+    },
+    "Intl.Locale.prototype.getWeekInfo()": {
+      "valueRules": {
+        "type": "object",
+        "fields": [
+          "firstDay",
+          "weekend",
+          "minimalDays"
+        ],
+        "status": "spec-rule",
+        "note": "Stage 3 proposal (Intl Locale Info); values come from CLDR week data for the locale or its -u-fw- extension",
+        "derivedFrom": "locale, locale.regional.firstDayOfWeek"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://tc39.es/proposal-intl-locale-info/#sec-Intl.Locale.prototype.getWeekInfo",
+          "checked": "2026-12-20",
+          "section": "1.4.8"
+        }
+      ]
+    },
+    "Intl.Locale.prototype.getHourCycles()": {
+      "valueRules": {
+        "type": "array",
+        "items": "hour cycle strings (h11, h12, h23, h24)",
+        "algorithm": "HourCyclesOfLocale(loc)",
+        "derivedFrom": "locale, locale.regional.hourCycle"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://tc39.es/proposal-intl-locale-info/#sec-Intl.Locale.prototype.getHourCycles",
+          "checked": "2026-12-20",
+          "section": "1.4.4"
+        }
+      ]
+    },
+    "Intl.supportedValuesOf()": {
+      "valueRules": {
+        "type": "array",
+        "note": "for key 'timeZone' lists the available primary time zone identifiers of the implementation's tzdata; the profile timezone must be one of them",
+        "derivedFrom": "browser.engine.tzdata"
+      },
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://tc39.es/ecma402/#sec-intl.supportedvaluesof",
+          "checked": "2026-12-20",
+          "section": "8.3.2"
+        }
+      ]
+    }
+  }
+}

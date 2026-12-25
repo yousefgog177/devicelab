@@ -1,0 +1,72 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "WebGL/WebGPU frame times, MotionMark scores",
+        "basis": "throughput only",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "same",
+        "basis": "same",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "perf-shaping",
+  "doctor": "nvidia-smi -q -d CLOCK; -lgc permitted (root) on the host GPU",
+  "id": "nvidia-smi-clock-lock-linux",
+  "limitations": [
+    {
+      "note": "Whether -lgc is permitted on GeForce consumer boards (vs. data-centre parts) is not stated in the man page.",
+      "status": "needs-probe"
+    }
+  ],
+  "mechanism": "nvidia-smi-clock-lock",
+  "needs": [
+    {
+      "kind": "driver",
+      "status": "documented",
+      "value": "NVIDIA proprietary driver with nvidia-smi"
+    },
+    {
+      "kind": "hardware",
+      "status": "documented",
+      "value": "Volta or newer GPU"
+    },
+    {
+      "kind": "privilege",
+      "status": "documented",
+      "value": "root"
+    }
+  ],
+  "os": "linux",
+  "poc": {
+    "plan": "On an RTX 4060 host lock to base clock, run MotionMark 1.3 five times locked and unlocked, compare variance.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "performance.gpuClock"
+  ],
+  "review": "draft",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://docs.nvidia.com/deploy/nvidia-smi/index.html"
+    }
+  ],
+  "summary": "nvidia-smi -lgc/--lock-gpu-clocks=MIN,MAX locks GPU core clocks (Volta+), -lmc/--lock-memory-clocks locks memory clocks, -rgc/-rmc reset them, for repeatable rendering performance on grid and render-farm GPUs.",
+  "test": "infra-tests/perf-gpu-lock-nvidia.spec.ts"
+}

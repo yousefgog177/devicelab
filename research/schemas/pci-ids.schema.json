@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/pci-ids.schema.json",
+  "title": "research/hardware/pci-ids.json: PCI vendor and device names from pci.ids (collector pci-ids)",
+  "type": "object",
+  "required": ["collector", "revision", "pciIdsVersion", "generated", "records"],
+  "properties": {
+    "collector": { "const": "pci-ids" },
+    "revision": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "pciIdsVersion": { "type": "string" }, "pciIdsDate": { "type": "string" }, "licence": { "type": "string" },
+    "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "vendor", "sources", "review"],
+        "properties": {
+          "kind": { "enum": ["vendor", "device"] },
+          "vendor": { "type": "string", "pattern": "^0x[0-9a-f]{4}$" },
+          "device": { "type": "string", "pattern": "^0x[0-9a-f]{4}$" },
+          "subject": { "type": "string" },
+          "name": { "type": ["string", "null"] }, "vendorName": { "type": "string" }, "deviceCount": { "type": "integer" },
+          "referencedBy": { "type": "array", "items": { "type": "string" } },
+          "status": { "const": "not-in-pci-ids" },
+          "sources": { "$ref": "common.schema.json#/$defs/sources" },
+          "review": { "$ref": "common.schema.json#/$defs/review" }
+        }
+      }
+    }
+  }
+}

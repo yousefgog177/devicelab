@@ -1,0 +1,987 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "storage",
+  "profileFields": [
+    "memory.diskGB",
+    "permissions"
+  ],
+  "records": [
+    {
+      "api": "navigator.storage",
+      "bcd": {
+        "key": "api.Navigator.storage",
+        "support": {
+          "chrome": {
+            "versionAdded": "55"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "57"
+          },
+          "safari": {
+            "versionAdded": "15.2"
+          }
+        }
+      },
+      "definedOn": "NavigatorStorage (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [
+        "SameObject"
+      ],
+      "group": "storage",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "storage",
+      "profileFields": [
+        "memory.diskGB",
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": true,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://storage.spec.whatwg.org/#dom-navigatorstorage-storage"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.storage)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://storage.spec.whatwg.org/#dom-navigatorstorage-storage",
+        "anchorVerified": "verified",
+        "crawled": "19 October 2026",
+        "shortname": "storage",
+        "specRevision": "115691c5158395b89063dee09278703f10494171",
+        "status": "Living Standard",
+        "title": "Storage Standard",
+        "url": "https://storage.spec.whatwg.org/"
+      },
+      "type": "StorageManager",
+      "valueRules": {
+        "interface": "StorageManager",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "storage/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/buckets/bucket-quota-indexeddb.tentative.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/buckets/bucket-storage-policy.tentative.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/buckets/buckets_storage_policy.tentative.https.any.js"
+        },
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "storage/buckets/idlharness-worker.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/estimate-indexeddb.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/estimate-parallel.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/estimate-usage-details-caches.https.tentative.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/estimate-usage-details-indexeddb.https.tentative.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/estimate-usage-details-service-workers.https.tentative.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/estimate-usage-details.https.tentative.any.js"
+        },
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "storage/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/inherited-origin.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/opaque-origin.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/partitioned-estimate-usage-details-caches.tentative.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/partitioned-estimate-usage-details-indexeddb.tentative.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/partitioned-estimate-usage-details-service-workers.tentative.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/permission-query.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/persist-permission-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/persisted.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/storagemanager-estimate.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/storagemanager-persist-persisted-match.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/storagemanager-persist.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/storagemanager-persist.https.worker.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/storagemanager-persisted.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "StorageEstimate.quota",
+      "definedOn": "StorageEstimate",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "storage",
+      "hosts": [
+        "StorageEstimate"
+      ],
+      "interface": "StorageEstimate",
+      "kind": "idl-dict-member",
+      "member": "quota",
+      "profileFields": [
+        "memory.diskGB",
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://storage.spec.whatwg.org/#dom-storageestimate-quota"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://storage.spec.whatwg.org/#dom-storageestimate-quota",
+        "anchorVerified": "verified",
+        "crawled": "19 October 2026",
+        "shortname": "storage",
+        "specRevision": "115691c5158395b89063dee09278703f10494171",
+        "status": "Living Standard",
+        "title": "Storage Standard",
+        "url": "https://storage.spec.whatwg.org/"
+      },
+      "type": "unsigned long long",
+      "valueRules": {
+        "range": {
+          "max": 9007199254740991,
+          "min": 0
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "via": "StorageManager.estimate()",
+      "wpt": [
+        "storage/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/buckets/bucket-quota-indexeddb.tentative.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/buckets/bucket-storage-policy.tentative.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/buckets/buckets_storage_policy.tentative.https.any.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "storage/buckets/idlharness-worker.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/buckets/storage_bucket_object.tentative.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/estimate-parallel.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/estimate-usage-details.https.tentative.any.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "storage/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/inherited-origin.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/storagemanager-estimate.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "StorageEstimate.usage",
+      "definedOn": "StorageEstimate",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "storage",
+      "hosts": [
+        "StorageEstimate"
+      ],
+      "interface": "StorageEstimate",
+      "kind": "idl-dict-member",
+      "member": "usage",
+      "profileFields": [
+        "memory.diskGB",
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://storage.spec.whatwg.org/#dom-storageestimate-usage"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://storage.spec.whatwg.org/#dom-storageestimate-usage",
+        "anchorVerified": "verified",
+        "crawled": "19 October 2026",
+        "shortname": "storage",
+        "specRevision": "115691c5158395b89063dee09278703f10494171",
+        "status": "Living Standard",
+        "title": "Storage Standard",
+        "url": "https://storage.spec.whatwg.org/"
+      },
+      "type": "unsigned long long",
+      "valueRules": {
+        "range": {
+          "max": 9007199254740991,
+          "min": 0
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "via": "StorageManager.estimate()",
+      "wpt": [
+        "storage/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "storage/buckets/idlharness-worker.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/buckets/storage_bucket_object.tentative.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/estimate-indexeddb.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/estimate-parallel.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/estimate-usage-details-caches.https.tentative.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/estimate-usage-details-indexeddb.https.tentative.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/estimate-usage-details-service-workers.https.tentative.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/estimate-usage-details.https.tentative.any.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "storage/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/inherited-origin.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/partitioned-estimate-usage-details-caches.tentative.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/partitioned-estimate-usage-details-indexeddb.tentative.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/partitioned-estimate-usage-details-service-workers.tentative.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/storagemanager-estimate.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "StorageManager.estimate()",
+      "bcd": {
+        "key": "api.StorageManager.estimate",
+        "support": {
+          "chrome": {
+            "versionAdded": "61"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "57"
+          },
+          "safari": {
+            "versionAdded": "17"
+          }
+        }
+      },
+      "definedOn": "StorageManager",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "storage",
+      "hosts": [
+        "StorageManager"
+      ],
+      "interface": "StorageManager",
+      "kind": "idl-operation",
+      "member": "estimate",
+      "profileFields": [
+        "memory.diskGB",
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "estimate()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://storage.spec.whatwg.org/#dom-storagemanager-estimate"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://storage.spec.whatwg.org/#storage-quota"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.StorageManager.estimate)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://storage.spec.whatwg.org/#dom-storagemanager-estimate",
+        "anchorVerified": "verified",
+        "crawled": "19 October 2026",
+        "shortname": "storage",
+        "specRevision": "115691c5158395b89063dee09278703f10494171",
+        "status": "Living Standard",
+        "title": "Storage Standard",
+        "url": "https://storage.spec.whatwg.org/"
+      },
+      "type": "Promise<StorageEstimate>",
+      "valueRules": {
+        "derivedFrom": "memory.diskGB (via the UA's quota policy)",
+        "interface": "StorageEstimate",
+        "promise": true,
+        "quota": "implementation-defined conservative estimate; should be < total storage; must not depend on available space",
+        "status": "spec-rule",
+        "type": "promise<StorageEstimate>",
+        "usage": "may be approximate"
+      },
+      "wpt": [
+        "storage/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/buckets/bucket-quota-indexeddb.tentative.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/buckets/buckets_storage_policy.tentative.https.any.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "storage/buckets/idlharness-worker.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/buckets/storage_bucket_object.tentative.https.any.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "storage/estimate-indexeddb.https.any.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "storage/estimate-parallel.https.any.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "storage/estimate-usage-details-caches.https.tentative.any.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "storage/estimate-usage-details-indexeddb.https.tentative.any.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "storage/estimate-usage-details-service-workers.https.tentative.window.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "storage/estimate-usage-details.https.tentative.any.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "storage/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/inherited-origin.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/opaque-origin.https.window.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "storage/partitioned-estimate-usage-details-caches.tentative.https.sub.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "storage/partitioned-estimate-usage-details-indexeddb.tentative.https.sub.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "storage/partitioned-estimate-usage-details-service-workers.tentative.https.sub.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "storage/storagemanager-estimate.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "StorageManager.persist()",
+      "bcd": {
+        "key": "api.StorageManager.persist",
+        "support": {
+          "chrome": {
+            "versionAdded": "55"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "57"
+          },
+          "safari": {
+            "versionAdded": "15.2"
+          }
+        }
+      },
+      "definedOn": "StorageManager",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "Exposed=Window"
+      ],
+      "group": "storage",
+      "hosts": [
+        "StorageManager"
+      ],
+      "interface": "StorageManager",
+      "kind": "idl-operation",
+      "member": "persist",
+      "profileFields": [
+        "memory.diskGB",
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "persist()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://storage.spec.whatwg.org/#dom-storagemanager-persist"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.StorageManager.persist)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://storage.spec.whatwg.org/#dom-storagemanager-persist",
+        "anchorVerified": "verified",
+        "crawled": "19 October 2026",
+        "shortname": "storage",
+        "specRevision": "115691c5158395b89063dee09278703f10494171",
+        "status": "Living Standard",
+        "title": "Storage Standard",
+        "url": "https://storage.spec.whatwg.org/"
+      },
+      "type": "Promise<boolean>",
+      "valueRules": {
+        "promise": true,
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "wpt": [
+        "storage/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "storage/buckets/idlharness-worker.https.any.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "storage/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/opaque-origin.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/persist-permission-manual.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "storage/storagemanager-persist-persisted-match.https.window.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "storage/storagemanager-persist.https.window.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "storage/storagemanager-persist.https.worker.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "storage/storagemanager-persisted.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "StorageManager.persisted()",
+      "bcd": {
+        "key": "api.StorageManager.persisted",
+        "support": {
+          "chrome": {
+            "versionAdded": "55"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "57"
+          },
+          "safari": {
+            "versionAdded": "15.2"
+          }
+        }
+      },
+      "definedOn": "StorageManager",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "storage",
+      "hosts": [
+        "StorageManager"
+      ],
+      "interface": "StorageManager",
+      "kind": "idl-operation",
+      "member": "persisted",
+      "profileFields": [
+        "memory.diskGB",
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "persisted()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://storage.spec.whatwg.org/#dom-storagemanager-persisted"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.StorageManager.persisted)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://storage.spec.whatwg.org/#dom-storagemanager-persisted",
+        "anchorVerified": "verified",
+        "crawled": "19 October 2026",
+        "shortname": "storage",
+        "specRevision": "115691c5158395b89063dee09278703f10494171",
+        "status": "Living Standard",
+        "title": "Storage Standard",
+        "url": "https://storage.spec.whatwg.org/"
+      },
+      "type": "Promise<boolean>",
+      "valueRules": {
+        "promise": true,
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "wpt": [
+        "storage/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "storage/buckets/idlharness-worker.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/buckets/storage_bucket_object.tentative.https.any.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "storage/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/inherited-origin.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/opaque-origin.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "storage/persist-permission-manual.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "storage/persisted.https.any.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "storage/storagemanager-persist-persisted-match.https.window.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "storage/storagemanager-persisted.https.any.js"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "summary": "StorageManager.estimate() resolves {usage, quota} for the local storage shelf. Quota is an implementation-defined conservative estimate that should be less than total device storage and must not be a function of available storage space; usage need not be exact. A profile's memory.diskGB therefore bounds quota only through the UA's quota policy (needs per-browser research, R2).",
+  "title": "Storage quota estimate and persistence"
+}

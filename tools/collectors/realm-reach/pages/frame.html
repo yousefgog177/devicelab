@@ -1,0 +1,7 @@
+<!doctype html>
+<meta charset="utf-8">
+<script>
+// FIRST STATEMENT of this frame's realm.
+const SEEN = typeof self.__devicelabPreload !== 'undefined';
+fetch('/report', { method: 'POST', body: JSON.stringify({ realm: new URLSearchParams(location.search).get('realm'), preloadFirst: SEEN }) });
+</script>

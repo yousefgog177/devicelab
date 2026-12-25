@@ -1,0 +1,83 @@
+{
+  "id": "X8.7-knob",
+  "track": "R8",
+  "status": "open-conflict",
+  "fileEdited": false,
+  "fileNote": "net-knobs.json is collector output (tools/collectors/net-knobs); its review field was not changed.",
+  "records": [
+    {
+      "ref": "research/network/net-knobs.json#/records/485",
+      "record": {
+        "family": "firefox",
+        "knob": "firefox.pref.network.http.max-connections",
+        "mapped": false,
+        "mechanism": {
+          "default": "128",
+          "kind": "pref",
+          "live": "depends on reader (not a static pref)",
+          "name": "network.http.max-connections",
+          "scope": [
+            "profile (prefs.js / user.js)",
+            "policy: Preferences"
+          ],
+          "since": null,
+          "type": null,
+          "until": null
+        },
+        "review": "draft",
+        "sinceStatus": "needs-history (first version not derivable from a single pinned tag; see notes)",
+        "sources": [
+          {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "lines": "1128",
+            "path": "modules/libpref/init/all.js",
+            "repo": "mozilla-firefox/firefox",
+            "revision": "FIREFOX_162_0_1_RELEASE"
+          }
+        ]
+      }
+    }
+  ],
+  "firstPass": {
+    "value": "default 128",
+    "source": {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "1128",
+      "path": "modules/libpref/init/all.js",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    }
+  },
+  "crossCheck": {
+    "value": {
+      "desktop": 900,
+      "android": 128
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "modules/libpref/init/all.js",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "1124-1131",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  "corroboration": [
+    {
+      "ref": "research/browsers/gecko-prefs.json#/records/4399",
+      "effective": "900 on release-linux-x64, release-windows-x64, release-macos-arm64"
+    },
+    {
+      "ref": "research/network/stack-internals.json#necko-neqo.max-connections",
+      "value": {
+        "desktop": 900,
+        "android": 128
+      }
+    }
+  ],
+  "note": "all.js sets 128 under #ifdef ANDROID (line 1128) and 900 otherwise (line 1130). net-knobs took the first definition (the Android branch) instead of the effective desktop value that gecko-prefs computes. Every M1 Firefox profile is desktop, so 900 is the value devicelab applies. Likely a collector bug: check other net-knobs records built from prefs with conditional definitions."
+}

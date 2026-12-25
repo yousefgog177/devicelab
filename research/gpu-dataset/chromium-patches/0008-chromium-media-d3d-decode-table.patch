@@ -1,0 +1,116 @@
+DRAFT - not applied, not compiled. devicelab native-tier GPU hooks for Chromium 159.0.8154.112
+(src 320e043c27115e490236803d38a3bac84239eff5, ANGLE a7c669049dfa4981aa817c3132148d7e765645e2,
+Dawn 0538bada48babf48af3401c0a34706536fd46a3d). See PLAN.md in this folder.
+Repo: chromium/src (apply from src/). Requires 0001.
+0008 (layer E): D3DVideoDecoder::GetSupportedVideoDecoderConfigs intersected with the
+profile's media.hwDecode table (proposed dataset field). Codecs removed fall back to
+software decode.
+diff --git a/media/gpu/windows/d3d_video_decoder.cc b/media/gpu/windows/d3d_video_decoder.cc
+index 24921cb..d64d308 100644
+--- a/media/gpu/windows/d3d_video_decoder.cc
++++ b/media/gpu/windows/d3d_video_decoder.cc
+@@ -22,6 +22,8 @@
+ #include "base/task/sequenced_task_runner.h"
+ #include "base/task/single_thread_task_runner.h"
+ #include "base/trace_event/trace_event.h"
++#include "base/values.h"
++#include "gpu/config/devicelab_gpu_profile.h"
+ #include "media/base/decoder_buffer.h"
+ #include "media/base/media_log.h"
+ #include "media/base/media_switches.h"
+@@ -1010,13 +1012,93 @@ void D3DVideoDecoder::LogPictureBufferUsage() {
+   min_unused_buffers_.reset();
+ }
+ 
++namespace {
++
++// devicelab (layer E): restricts the host's hardware decode configs to the
++// profile GPU's decode table. Lower only: a codec profile the host cannot
++// decode in hardware is never added, and resolutions are only reduced.
++// Codecs removed here fall back to Chromium's software decoders, so playback
++// still works and MediaCapabilities reports powerEfficient=false, as on a
++// card without that decoder.
++//
++// Profile key "media.hwDecode" (proposed dataset field, derived from the
++// vendor decode matrix plus media.decodingInfo / media.videoDecoderConfig):
++//   [{"codec": "h264", "maxWidth": 4096, "maxHeight": 4096}, ...]
++// codec is one of h264, hevc-main, hevc-main10, vp9-p0, vp9-p2, av1-main.
++// TODO(devicelab): add the field to the dataset schema and the record builder;
++// the capture kit only probes 1080p30 and 2160p60, so maximum sizes come from
++// vendor matrices (provenance "public").
++bool DeviceLabCodecMatches(const std::string& codec, VideoCodecProfile p) {
++  if (codec == "h264") {
++    return p >= H264PROFILE_MIN && p <= H264PROFILE_MAX;
++  }
++  if (codec == "hevc-main") {
++    return p == HEVCPROFILE_MAIN;
++  }
++  if (codec == "hevc-main10") {
++    return p == HEVCPROFILE_MAIN10;
++  }
++  if (codec == "vp9-p0") {
++    return p == VP9PROFILE_PROFILE0;
++  }
++  if (codec == "vp9-p2") {
++    return p == VP9PROFILE_PROFILE2;
++  }
++  if (codec == "av1-main") {
++    return p == AV1PROFILE_PROFILE_MAIN;
++  }
++  // TODO(devicelab): HEVC range extensions, VP9 profile 1/3, AV1 high/pro.
++  return false;
++}
++
++std::vector<SupportedVideoDecoderConfig> ApplyDeviceLabDecodeTable(
++    std::vector<SupportedVideoDecoderConfig> host_configs) {
++  const gpu::DeviceLabGpuProfile* profile =
++      gpu::DeviceLabGpuProfile::GetForCurrentProcess();
++  const base::ListValue* table =
++      profile ? profile->FindList("media.hwDecode") : nullptr;
++  if (!table) {
++    return host_configs;
++  }
++  std::vector<SupportedVideoDecoderConfig> result;
++  for (const SupportedVideoDecoderConfig& host : host_configs) {
++    // Host configs from D3D11VideoDecoderBackend have profile_min ==
++    // profile_max (one entry per profile, see d3d11_video_decoder_backend.cc).
++    for (const base::Value& entry : *table) {
++      const base::DictValue* dict = entry.GetIfDict();
++      const std::string* codec = dict ? dict->FindString("codec") : nullptr;
++      if (!codec || !DeviceLabCodecMatches(*codec, host.profile_min)) {
++        continue;
++      }
++      SupportedVideoDecoderConfig config = host;
++      const int max_width =
++          dict->FindInt("maxWidth").value_or(config.coded_size_max.width());
++      const int max_height =
++          dict->FindInt("maxHeight").value_or(config.coded_size_max.height());
++      config.coded_size_max.SetToMin(gfx::Size(max_width, max_height));
++      if (config.coded_size_max.width() >= config.coded_size_min.width() &&
++          config.coded_size_max.height() >= config.coded_size_min.height()) {
++        result.push_back(config);
++      }
++      break;
++    }
++  }
++  return result;
++}
++
++}  // namespace
++
+ // static
+ std::vector<SupportedVideoDecoderConfig>
+ D3DVideoDecoder::GetSupportedVideoDecoderConfigs(
+     const gpu::GpuDriverBugWorkarounds& gpu_workarounds,
+     GetD3DDeviceCB get_d3d_device_cb) {
+-  return CreateVideoDecoderBackend()->GetSupportedVideoDecoderConfigs(
+-      gpu_workarounds, std::move(get_d3d_device_cb));
++  // devicelab: see ApplyDeviceLabDecodeTable().
++  // TODO(devicelab): D3DVideoDecoder::Initialize() should reject configs
++  // outside this list too, in case a client skips the supported-config check.
++  return ApplyDeviceLabDecodeTable(
++      CreateVideoDecoderBackend()->GetSupportedVideoDecoderConfigs(
++          gpu_workarounds, std::move(get_d3d_device_cb)));
+ }
+ 
+ }  // namespace media

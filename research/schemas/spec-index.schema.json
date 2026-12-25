@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/spec-index.schema.json",
+  "title": "R1 index of every spec record and processing model (research/specs/index.json)",
+  "type": "object",
+  "required": ["collector", "revision", "generated", "counts", "processingModels", "records"],
+  "properties": {
+    "collector": { "type": "string" },
+    "revision": { "type": "string" },
+    "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "counts": { "type": "object" },
+    "anchorProblems": { "type": "array", "items": { "type": "string" } },
+    "processingModels": {
+      "type": "array",
+      "items": { "type": "object", "required": ["model", "file", "summary"], "properties": { "model": { "type": "string" }, "file": { "type": "string" }, "summary": { "type": "string" } } }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["api", "group", "kind", "file", "summary", "valueRulesStatus", "wpt", "otherTests"],
+        "properties": {
+          "api": { "type": "string" },
+          "group": { "type": "string" },
+          "kind": { "type": "string" },
+          "file": { "type": "string" },
+          "summary": { "type": "string" },
+          "valueRulesStatus": { "type": "string" },
+          "wpt": { "type": "boolean" },
+          "otherTests": { "type": "boolean" },
+          "secureContext": { "type": ["boolean", "null"] },
+          "exposure": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

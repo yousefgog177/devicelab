@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<!-- Submission endpoint; ?endpoint=<url> overrides it. Default: the local submissions server (cli serve, port 8788). -->
+<meta name="devicelab-endpoint" content="http://127.0.0.1:8788/v1/submissions">
+<title>devicelab GPU capture kit: measure and submit</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; color: #1b1b1b; background: #fff; }
+  h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; margin-top: 2rem; }
+  table { border-collapse: collapse; } th, td { text-align: left; padding: .2rem .8rem .2rem 0; vertical-align: top; } th { font-weight: 600; }
+  pre { background: #f4f4f4; padding: .8rem; overflow: auto; max-height: 28rem; font-size: 12px; }
+  #consent-text { white-space: pre-wrap; font: 14px/1.5 system-ui, sans-serif; max-height: none; }
+  #scenes { display: flex; flex-wrap: wrap; gap: 1rem; } figure { margin: 0; } figcaption { font-size: 12px; max-width: 256px; }
+  img { image-rendering: pixelated; border: 1px solid #ccc; }
+  button { font: inherit; padding: .4rem 1rem; } input[type=text] { font: 13px monospace; width: 32rem; max-width: 100%; }
+  .draft { color: #8a4b00; font-weight: 600; }
+  label.agree { display: block; margin: 1rem 0; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>devicelab GPU capture kit: measure and submit</h1>
+
+<section id="intro">
+  <p>This page measures what your browser reports about its graphics processor (GPU) and how the GPU computes and
+  draws a fixed set of synthetic test images made by the kit. It reads no personal data: no cookies, storage,
+  history, files or screen contents. It stores nothing in your browser unless you opt in to the contributor key
+  below.</p>
+  <p><strong>Nothing runs until you press Start, and nothing is sent until you tick the consent box and press
+  Submit.</strong> After the run you see the full result (a summary, the raw JSON that would be uploaded and the
+  scene images) and can discard it.</p>
+  <p>If you submit, the measurement is published as part of an open dataset of per-card values under the
+  <a href="https://cdla.dev/permissive-2-0/" rel="noreferrer">CDLA-Permissive-2.0</a> data licence. Individual raw
+  submissions are not published; they are kept 12 months for audit and then reduced to aggregates. You get a
+  deletion token to withdraw the submission.</p>
+  <p class="draft">The consent text is a draft pending legal review.</p>
+  <p><label>Submission endpoint <input type="text" id="endpoint" spellcheck="false" autocomplete="off"></label></p>
+  <p><button id="start" type="button">Start</button> <span id="run-status" role="status"></span></p>
+</section>
+
+<section id="contributor" hidden>
+  <h2>Optional: pseudonymous contributor key</h2>
+  <p>If you opt in, this page makes a random key pair in your browser and signs each submission with it. The key
+  links your own submissions to each other, so the dataset can give consistent contributors more weight
+  (reputation). It holds no name, email or other detail about you. The private key never leaves this browser and
+  cannot be read out by the page; only the public key is sent with each submission, and the server keeps only a
+  hash of it. The key is kept for this site only, and you can delete it at any time with "Forget my key": later
+  submissions then cannot be linked to earlier ones. Without it, submissions are anonymous.</p>
+  <label class="agree"><input type="checkbox" id="contributor-opt"> Sign my submissions with a pseudonymous
+  contributor key kept in this browser</label>
+  <p><button id="forget-key" type="button" disabled>Forget my key</button>
+  <span id="contributor-status" role="status"></span></p>
+</section>
+
+<section id="result" hidden>
+  <h2>1. Result (not sent yet)</h2>
+  <table><tbody id="summary"></tbody></table>
+  <p>Kit build: <code id="kit-build"></code></p>
+  <h3>Scene images</h3>
+  <div id="scenes"></div>
+  <h3>Raw JSON that would be uploaded (<span id="raw-size"></span>)</h3>
+  <pre id="raw"></pre>
+</section>
+
+<section id="consent-step" hidden>
+  <h2>2. Consent and Submit</h2>
+  <p>Consent text version: <code id="consent-version"></code></p>
+  <pre id="consent-text"></pre>
+  <label class="agree"><input type="checkbox" id="agree"> I agree to publish this measurement under
+  CDLA-Permissive-2.0 and confirm it comes from a device I may test.</label>
+  <p><button id="submit" type="button" disabled>Submit</button>
+  <button id="discard" type="button">Discard (send nothing)</button>
+  <span id="submit-status" role="status"></span></p>
+</section>
+
+<section id="receipt" hidden>
+  <h2>3. Your receipt</h2>
+  <p>Keep the submission id and the deletion token. They are the only way to withdraw this submission: nothing
+  else links it to you (a contributor key, if you opted in, links your submissions to each other, not to you), and
+  the token is not shown again.</p>
+  <p><label>Submission id <input type="text" id="submission-id" readonly></label> <button id="copy-id" type="button">Copy</button></p>
+  <p><label>Deletion token <input type="text" id="deletion-token" readonly></label> <button id="copy-token" type="button">Copy</button></p>
+  <p><button id="withdraw" type="button">Withdraw this submission now</button> <span id="withdraw-status" role="status"></span></p>
+</section>
+
+<script src="submit.js"></script>
+</body>
+</html>

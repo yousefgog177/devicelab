@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/media-source-table.schema.json",
+  "title": "R10 tables extracted from browser media source (research/media/source-tables.json)",
+  "type": "object",
+  "required": ["collector", "revision", "generated", "records"],
+  "properties": {
+    "collector": { "const": "media-types" },
+    "revision": { "type": "string" },
+    "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "engine", "table", "value", "sources", "review"],
+        "properties": {
+          "id": { "type": "string" },
+          "engine": { "enum": ["chromium", "gecko", "webkit"] },
+          "table": { "type": "string" },
+          "os": { "enum": ["windows", "linux", "macos"] },
+          "buildFlags": { "type": "object", "additionalProperties": { "type": "boolean" } },
+          "value": {},
+          "note": { "type": "string" },
+          "sources": { "$ref": "common.schema.json#/$defs/sources" },
+          "review": { "$ref": "common.schema.json#/$defs/review" }
+        }
+      }
+    }
+  }
+}

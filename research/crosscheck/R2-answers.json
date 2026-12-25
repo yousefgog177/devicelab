@@ -1,0 +1,104 @@
+[
+  {
+    "id": "X2.1",
+    "question": "Chrome 159 Sec-CH-UA brand list and GREASE brand (low-entropy, major versions), and the GREASE constants it is built from",
+    "answer": {
+      "secChUa": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "greaseBrand": "Not/A)Brand",
+      "greaseVersion": "8",
+      "constants": { "greaseyChars": [" ", "(", ":", "-", ".", "/", ")", ";", "=", "?", "_"], "greasedVersions": ["8", "99", "24"], "brandFormat": "Not{chars[seed%11]}A{chars[(seed+1)%11]}Brand", "seed": "major version", "order": "3 brands: orders[seed % 6] over the 6 permutations; list[i] goes to position order[i]; initial list [grease, Chromium, product]" },
+      "method": "Algorithm ported by hand from the source and evaluated for seed 159"
+    },
+    "sources": [{ "kind": "source", "repo": "chromium/src", "path": "components/embedder_support/user_agent_utils.cc", "revision": "159.0.8154.112", "lines": "210-252, 504-552", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X2.2",
+    "question": "Chrome 161 (beta) Sec-CH-UA brand list",
+    "answer": { "secChUa": "\"Google Chrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"", "greaseBrand": "Not;A=Brand", "greaseVersion": "24", "note": "algorithm unchanged between 159 and 161 (diff of user_agent_utils.cc touches only Android includes)" },
+    "sources": [{ "kind": "source", "repo": "chromium/src", "path": "components/embedder_support/user_agent_utils.cc", "revision": "161.0.8219.4", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X2.3",
+    "question": "Edge 159 Sec-CH-UA brand list",
+    "answer": { "secChUa": "\"Microsoft Edge\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"", "confidence": "derived: assumes Edge runs Chromium's algorithm unchanged with product name 'Microsoft Edge' (Edge source is closed); needs probe" },
+    "sources": [{ "kind": "source", "repo": "chromium/src", "path": "components/embedder_support/user_agent_utils.cc", "revision": "159.0.8154.112", "lines": "152-174, 504-552", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X2.4",
+    "question": "Brave 1.101.67 (Chromium 159) UA-CH brand and full-version behaviour",
+    "answer": { "brand": "Brave (hard-coded, channel-independent)", "secChUa": "\"Brave\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"", "fullVersionListBrandVersion": "<major>.0.0.0 (BRAVE_BRAND_VERSION_OVERRIDE_FOR_FULL_BRAND_VERSION_TYPE)", "modelInfo": "empty string" },
+    "sources": [{ "kind": "source", "repo": "brave/brave-core", "path": "chromium_src/components/embedder_support/user_agent_utils.cc", "revision": "v1.101.67", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X2.5",
+    "question": "Brave farbling of navigator.hardwareConcurrency",
+    "answer": { "trueBelow4": "true value returned unchanged", "off": "true value", "balanced": "4 + prng() % (true - 4 + 1), i.e. uniform in [4, true]", "maximum": "true value replaced by 8, then as balanced: [4, 8]", "constants": { "kFakeMinProcessors": 4, "kFakeMaxProcessors": 8 }, "prng": "BraveSessionCache pseudo-random generator (per session and site)" },
+    "sources": [{ "kind": "source", "repo": "brave/brave-core", "path": "chromium_src/third_party/blink/renderer/core/execution_context/navigator_base.cc", "revision": "v1.101.67", "lines": "23-54", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X2.6",
+    "question": "Brave farbling of navigator.deviceMemory",
+    "answer": { "validValues": [2, 4, 8, 16, 32], "off": "true value", "default": "pseudo-random value from validValues[1..trueIndex], i.e. between 4 and the true value; returns 4 when the true value is 2 or 4 (the code comment says 'return that' for 2, but the code returns validValues[1] = 4)", "maximum": "any of the 5 valid values" },
+    "sources": [{ "kind": "source", "repo": "brave/brave-core", "path": "chromium_src/third_party/blink/renderer/core/frame/navigator_device_memory.cc", "revision": "v1.101.67", "lines": "19-66", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X2.7",
+    "question": "Blink runtime feature GlobalPrivacyControlApi: status at stable 159 and beta 161",
+    "answer": { "159.0.8154.112": "experimental", "161.0.8219.4": "stable", "betaChange": true },
+    "sources": [
+      { "kind": "source", "repo": "chromium/src", "path": "third_party/blink/renderer/platform/runtime_enabled_features.json5", "revision": "159.0.8154.112", "lines": "3702-3703", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "chromium/src", "path": "third_party/blink/renderer/platform/runtime_enabled_features.json5", "revision": "161.0.8219.4", "lines": "3940-3941", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X2.8",
+    "question": "Chromium base::Feature blink::features::kFencedFrames default at 159",
+    "answer": { "default": "FEATURE_ENABLED_BY_DEFAULT", "file": "third_party/blink/common/features.cc" },
+    "sources": [{ "kind": "source", "repo": "chromium/src", "path": "third_party/blink/common/features.cc", "revision": "159.0.8154.112", "lines": "682", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X2.9",
+    "question": "Firefox 162 prefs privacy.resistFingerprinting and dom.min_timeout_value: type, default, mirror",
+    "answer": { "privacy.resistFingerprinting": { "type": "RelaxedAtomicBool", "default": false, "mirror": "always" }, "dom.min_timeout_value": { "type": "RelaxedAtomicInt32", "default": 4, "mirror": "always" } },
+    "sources": [{ "kind": "source", "repo": "mozilla-firefox/firefox", "path": "modules/libpref/init/StaticPrefList.yaml", "revision": "FIREFOX_162_0_1_RELEASE", "lines": "4102-4105, 18781-18785", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X2.10",
+    "question": "Firefox 162 pref dom.webgpu.enabled: default and build condition",
+    "answer": { "type": "RelaxedAtomicBool", "default": { "XP_WIN || (XP_MACOSX && MOZ_AARCH64)": true, "otherwise": "@IS_NIGHTLY_BUILD@ (false on release, so false on Linux 162)" } },
+    "sources": [{ "kind": "source", "repo": "mozilla-firefox/firefox", "path": "modules/libpref/init/StaticPrefList.yaml", "revision": "FIREFOX_162_0_1_RELEASE", "lines": "6289-6295", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X2.11",
+    "question": "WebKit preference WebGPUEnabled at WebKit-7625.2.8.18.3: status and default",
+    "answer": { "type": "bool", "status": "Webgpu_feature_status (build-time macro)", "default": "true if ENABLE(WEBGPU_BY_DEFAULT), else false (same for WebKitLegacy, WebKit, WebCore)" },
+    "sources": [{ "kind": "source", "repo": "WebKit/WebKit", "path": "Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml", "revision": "WebKit-7625.2.8.18.3", "lines": "9723-9738", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X2.12",
+    "question": "Edge policy TrackingPrevention: Edge-only?, supported versions, values",
+    "answer": { "edgeOnly": true, "supportedOn": { "windows": ">=78", "macos": ">=78" }, "dataType": "integer", "values": { "0": "Off", "1": "Basic", "2": "Balanced", "3": "Strict" }, "perProfile": true },
+    "sources": [{ "kind": "vendor-doc", "url": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/trackingprevention", "retrieved": "2026-12-20" }]
+  },
+  {
+    "id": "X2.13",
+    "question": "Exception message templates: Blink 'failed to execute' and Gecko NotSupportedError",
+    "answer": { "blink.FailedToExecute": "Failed to execute '<method>' on '<type>': <detail> (no ': <detail>' when detail is empty)", "gecko.NotSupportedError": "Operation is not supported", "gecko.QuotaExceededError": "The quota has been exceeded." },
+    "sources": [
+      { "kind": "source", "repo": "chromium/src", "path": "third_party/blink/renderer/platform/bindings/exception_messages.cc", "revision": "159.0.8154.112", "lines": "131-138", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "mozilla-firefox/firefox", "path": "dom/base/domerr.msg", "revision": "FIREFOX_162_0_1_RELEASE", "lines": "16, 29", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X2.14",
+    "question": "BCD 8.1.14 presence: api.GPU and api.Navigator.deviceMemory in Chrome, Firefox, Safari",
+    "answer": { "api.GPU": { "chrome": "144 (113-143 partial)", "firefox": "141 partial (Windows; no Linux)", "safari": "26" }, "api.Navigator.deviceMemory": { "chrome": "63 (values 2-32 from 147)", "firefox": false, "safari": false } },
+    "sources": [{ "kind": "dataset", "name": "@mdn/browser-compat-data", "url": "https://unpkg.com/@mdn/browser-compat-data@8.1.14/data.json", "version": "8.1.14", "retrieved": "2026-12-20" }]
+  },
+  {
+    "id": "X2.15",
+    "question": "User-agent reduction version history (Chrome)",
+    "answer": { "phase4_minorVersionZeroed": "101", "phase5_desktopReduced": "107", "phase6_androidReduced": "110", "phase7_reverseOTEnds": "113" },
+    "sources": [{ "kind": "vendor-doc", "url": "https://www.chromium.org/updates/ua-reduction/", "retrieved": "2026-12-20" }]
+  }
+]

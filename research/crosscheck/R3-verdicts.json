@@ -1,0 +1,272 @@
+[
+  {
+    "id": "X3.1",
+    "recordRef": "research/hardware/gpu-lists.json#/counts/software-rendering-list",
+    "firstPass": {
+      "entries": 82,
+      "maxId": 189
+    },
+    "crossCheck": {
+      "entries": 82,
+      "minId": 3,
+      "maxId": 189
+    },
+    "verdict": "agree",
+    "note": "Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X3.2",
+    "recordRef": "research/hardware/gpu-lists.json#/counts/gpu-driver-bug-list",
+    "firstPass": {
+      "entries": 236,
+      "maxId": 515
+    },
+    "crossCheck": {
+      "entries": 236,
+      "minId": 17,
+      "maxId": 515
+    },
+    "verdict": "agree",
+    "note": "Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X3.3",
+    "recordRef": "research/hardware/gpu-lists.json#/records/0/matches (id 465, subjects intel-iris-xe-tgl-gt2 on windows-11-26100 and -26200)",
+    "firstPass": {
+      "id": 465,
+      "match": "conditional",
+      "openConditions": [
+        "driver_version = 27.20.100.8439"
+      ],
+      "features": [
+        "disable_d3d11_video_decoder"
+      ],
+      "subjects": "0x9a49 only"
+    },
+    "crossCheck": {
+      "software_rendering_list": [],
+      "gpu_driver_bug_list": [
+        {
+          "id": 465,
+          "device": "0x9a49",
+          "os": "win",
+          "vendor_id": "0x8086",
+          "condition": "driver_version = 27.20.100.8439",
+          "features": [
+            "disable_d3d11_video_decoder"
+          ],
+          "classification": "conditional (driver version)"
+        }
+      ],
+      "note": "No entry names 0x2882, 0x7480, 0x4680 or 0x7d55. Vendor-wide and generic entries not counted here."
+    },
+    "verdict": "agree",
+    "note": "Same entry, same open condition. First pass also lists many vendor-wide matches that the cross-check did not re-derive. Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X3.4",
+    "recordRef": "research/hardware/pci-ids.json#/records/5",
+    "firstPass": "AD107 [GeForce RTX 4060]",
+    "crossCheck": "AD107 [GeForce RTX 4060]",
+    "verdict": "agree",
+    "note": "Same pciids commit 7ee17872 (fetched independently at master on 2026-12-20). Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X3.5",
+    "recordRef": "research/hardware/pci-ids.json#/records/6",
+    "firstPass": "Navi 33 [Radeon RX 7600/7600 XT/7600M XT/7600S/7700S / PRO W7600]",
+    "crossCheck": "Navi 33 [Radeon RX 7600/7600 XT/7600M XT/7600S/7700S / PRO W7600]",
+    "verdict": "agree",
+    "note": "Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X3.6",
+    "recordRef": "research/hardware/pci-ids.json#/records/7, /records/3, /records/4",
+    "firstPass": {
+      "0x4680": "Alder Lake-S GT1 [UHD Graphics 770]",
+      "0x9a49": "11th Gen Core Processor GT2 [Iris Xe Graphics]",
+      "0x7d55": "Meteor Lake-P [Intel Arc Graphics]"
+    },
+    "crossCheck": {
+      "0x4680": "Alder Lake-S GT1 [UHD Graphics 770]",
+      "0x9a49": "11th Gen Core Processor GT2 [Iris Xe Graphics]",
+      "0x7d55": "Meteor Lake-P [Intel Arc Graphics]"
+    },
+    "verdict": "agree",
+    "note": "Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X3.7",
+    "recordRef": "research/hardware/angle-strings.json#/records/0 (angle-d3d11), /records/4 (chromium-angle-frontend)",
+    "firstPass": "ANGLE ({vendorShort}, {dxgiAdapterDescription} ({deviceId:0x%08X}) Direct3D11 vs_{sm} ps_{sm}, D3D11)",
+    "crossCheck": "ANGLE (<vendor>, <DXGI adapter description> (0x<DeviceId as 8 uppercase hex digits>) Direct3D11 vs_<maj>_<min> ps_<maj>_<min>, D3D11)",
+    "verdict": "agree",
+    "note": "Same template, 8-digit upper-case FmtHex, on12 rule, comma stripping and WebGL omission of the driver version. Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X3.8",
+    "recordRef": "research/hardware/angle-strings.json#/records/3",
+    "firstPass": "ANGLE ({vendorShort}, Vulkan {apiMajor}.{apiMinor}.{apiPatch} ({\"NVIDIA \" if NVIDIA}{VkPhysicalDeviceProperties.deviceName} ({deviceID:0x%08X})), {VkPhysicalDeviceDriverProperties.driverName or vendorShort})",
+    "crossCheck": "Vulkan <apiMajor>.<apiMinor>.<apiPatch> ([NVIDIA ]<VkPhysicalDeviceProperties.deviceName> (0x<deviceID 8 uppercase hex>))",
+    "verdict": "agree",
+    "note": "Renderer-description part agrees; cross-check did not re-derive the version element (driver name). Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X3.9",
+    "recordRef": "research/hardware/angle-strings.json#/records/5 (chromium-masked), /records/4",
+    "firstPass": {
+      "RENDERER": "WebKit WebGL",
+      "VENDOR": "WebKit",
+      "UNMASKED_RENDERER_WEBGL": "ANGLE GL_RENDERER unchanged"
+    },
+    "crossCheck": {
+      "RENDERER": "WebKit WebGL",
+      "VENDOR": "WebKit",
+      "UNMASKED_RENDERER_WEBGL": "GL_RENDERER of the underlying (ANGLE) context",
+      "UNMASKED_VENDOR_WEBGL": "GL_VENDOR of the underlying context"
+    },
+    "verdict": "agree",
+    "note": "Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X3.10",
+    "recordRef": "research/hardware/angle-strings.json#/records/8",
+    "firstPass": "UNMASKED_RENDERER_WEBGL = SanitizeRenderer(raw GL_RENDERER) when webgl.sanitize-unmasked-renderer (default true); RENDERER = the same sanitised string when webgl.enable-renderer-query (default true), else \"Mozilla\"; VENDOR = \"Mozilla\"; UNMASKED_VENDOR_WEBGL = raw GL vendor unless a fingerprinting-protection target applies",
+    "crossCheck": {
+      "VENDOR": "Mozilla",
+      "RENDERER": "SanitizeRenderer(unmasked renderer) when webgl.enable-renderer-query (default true), else \"Mozilla\"",
+      "UNMASKED_RENDERER_WEBGL": "webgl.override-unmasked-renderer or GL_RENDERER, passed through SanitizeRenderer when webgl.sanitize-unmasked-renderer (default true)",
+      "UNMASKED_VENDOR_WEBGL": "webgl.override-unmasked-vendor or GL_VENDOR (unsanitized unless RFP WebGLVendorSanitize)",
+      "RFP": "\"Mozilla\" (renderer); vendor \"Mozilla\" or \"Mozilla <base64>\" depending on RFP target"
+    },
+    "verdict": "agree",
+    "note": "Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X3.11",
+    "recordRef": "research/hardware/angle-strings.json#/records/2/rules/3; research/data-sources.md#S3",
+    "firstPass": "Chromium: Windows D3D11 (subject strings windows:chromium/d3d11); Linux ANGLE_OPENGL then ANGLE_OPENGLES, Vulkan only with kDefaultANGLEVulkan (disabled) and Skia Vulkan; field trial may change it",
+    "crossCheck": {
+      "windows": "d3d11 (ANGLE_D3D11 unless disable_d3d11 workaround)",
+      "linux": "opengl (ANGLE_OPENGL, then ANGLE_OPENGLES); vulkan only if DefaultANGLEVulkan (disabled by default) and Skia uses Vulkan"
+    },
+    "verdict": "agree",
+    "note": "Chromium half. Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X3.11",
+    "recordRef": "(none) research/hardware/angle-strings.json firefox-webgl, gpu.json linux:firefox/unmaskedRenderer",
+    "firstPass": null,
+    "crossCheck": {
+      "windows": "ANGLE d3d11 (webgl.angle.try-d3d11 = true on XP_WIN)",
+      "linux": "no ANGLE: native GL (webgl.disable-angle = true on non-Windows/macOS)"
+    },
+    "verdict": "not-covered",
+    "note": "Firefox half: no record states the Firefox WebGL backend per OS (webgl.disable-angle = true on Linux, so native GL; webgl.angle.try-d3d11 = true on Windows). The Linux prediction assumes a native GL string (\"/PCIe/SSE2\") without citing the pref. Brief question 4 asks per browser."
+  },
+  {
+    "id": "X3.12",
+    "recordRef": "research/hardware/webgpu-tiers.json#/records (kind adapter-info, 5 records); research/hardware/gpu.json#/records/*/webgpu/adapterInfo",
+    "firstPass": {
+      "0x8086:0x9a49": "intel/gen-12lp",
+      "0x8086:0x7d55": "intel/xe-lpg",
+      "0x10de:0x2882": "nvidia/lovelace",
+      "0x1002:0x7480": "amd/rdna-3",
+      "0x8086:0x4680": "intel/gen-12lp"
+    },
+    "crossCheck": {
+      "10de:2882": {
+        "vendor": "nvidia",
+        "architecture": "lovelace"
+      },
+      "1002:7480": {
+        "vendor": "amd",
+        "architecture": "rdna-3"
+      },
+      "8086:4680": {
+        "vendor": "intel",
+        "architecture": "gen-12lp"
+      },
+      "8086:9a49": {
+        "vendor": "intel",
+        "architecture": "gen-12lp"
+      },
+      "8086:7d55": {
+        "vendor": "intel",
+        "architecture": "xe-lpg"
+      }
+    },
+    "verdict": "agree",
+    "note": "Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X3.13",
+    "recordRef": "research/hardware/webgpu-tiers.json#/records/11 (tiering-rule), limit groups LIMITS_MAX_BUFFER_SIZE and LIMITS_STORAGE_BUFFER_BINDING_SIZE",
+    "firstPass": "For each limit group, Dawn walks tiers from the highest down and picks the highest tier whose every value the adapter meets or beats (Maximum: >=, Alignment: <=); every limit in the group is then clamped to that tier value. NormalizeLimits runs afterwards (for example keeping maxStorageBufferBindingSize <= maxBufferSize). Chromium enables tiering for every adapter unless the \"tiered_adapter_limits\" toggle is explicitly disabled (enable-dawn-features / disable-dawn-features switches).",
+    "crossCheck": {
+      "chromiumDefault": "tiered (tiered_adapter_limits_ true unless the \"tiered_adapter_limits\" toggle is in require_disabled_toggles)",
+      "rule": "Per limit group, walk tiers from best to worst; take the best tier whose every value the adapter meets and clamp each limit in the group down to it; afterwards NormalizeLimits clamps maxStorageBufferBindingSize to maxBufferSize",
+      "maxBufferSizeTiers": [
+        "256 MiB (compat)",
+        "256 MiB",
+        "1 GiB",
+        "2 GiB",
+        "4 GiB - 4"
+      ],
+      "maxStorageBufferBindingSizeTiers": [
+        "128 MiB (compat)",
+        "128 MiB",
+        "256 MiB",
+        "512 MiB",
+        "1 GiB",
+        "2 GiB - 4",
+        "4 GiB - 4"
+      ]
+    },
+    "verdict": "agree",
+    "note": "Rule, Chromium default and both tier tables match (maxBufferSize 256Mi/256Mi/1Gi/2Gi/4Gi-4; maxStorageBufferBindingSize 128Mi/128Mi/256Mi/512Mi/1Gi/2Gi-4/4Gi-4). Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X3.14",
+    "recordRef": "research/hardware/display.json#/records/0/css, /records/1/css, /records/2/css",
+    "firstPass": {
+      "1080p-100pct": "1920x1080",
+      "1440p-125pct": "2048x1152",
+      "4k-150pct": "2560x1440"
+    },
+    "crossCheck": {
+      "1080p-100pct": "1920x1080",
+      "1440p-125pct": "2048x1152",
+      "4k-150pct": "2560x1440"
+    },
+    "verdict": "agree",
+    "note": "CSS screen sizes. Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X3.14",
+    "recordRef": "research/hardware/display.json#/records/3/rules/allowedScaleFactorsByVerticalLines",
+    "firstPass": {
+      "1080-1439": [
+        1,
+        1.25,
+        1.5
+      ],
+      "900-1079": [
+        1,
+        1.25
+      ],
+      "<900": [
+        1
+      ],
+      ">=1440": [
+        1,
+        1.25,
+        1.5,
+        2
+      ]
+    },
+    "crossCheck": "100%-500% (LogPixels; presets 100/125/150/200 listed in doc)",
+    "verdict": "not-covered",
+    "note": "Same Microsoft Learn page; the first pass records the default/preset table but not the custom-scaling range (100%-500% via HKCU\\Control Panel\\Desktop\\LogPixels) that the page states. Brief question 7 asks which factors each OS allows. Record is marked partial."
+  }
+]

@@ -1,0 +1,136 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "WebHID",
+        "basis": "Chromium enumerates udev devices in the hidraw subsystem whose ancestor is in the hid subsystem (hid_service_linux.cc), which is what uhid creates; top-level collections on the FIDO usage page are always blocked (hid_blocklist.cc)",
+        "expected": true,
+        "value": "needs-probe"
+      },
+      {
+        "api": "Gamepad",
+        "basis": "udev_gamepad_linux.cc watches the input subsystem (/dev/input/event*, /dev/input/js*) and hidraw for gamepads",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "WebHID",
+        "basis": "@mdn/browser-compat-data 8.1.14 api.HID: firefox version_added false",
+        "value": false
+      },
+      {
+        "api": "Gamepad",
+        "basis": "LinuxGamepad.cpp enumerates the udev input subsystem and accepts devices with ID_INPUT_JOYSTICK, reading /dev/input/event*",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "virtual-device",
+  "doctor": "stat /dev/uhid and check it is writable by the vdev service user; check the hidraw udev rule is installed",
+  "id": "uhid-linux",
+  "limitations": [
+    {
+      "note": "uhid_create2_req carries name, phys, uniq (serial), bus, vendor, product, version, country and the report descriptor, all supplied by user space, so the browser-visible identity can match the real controller.",
+      "status": "documented"
+    },
+    {
+      "note": "Which kernel HID driver binds (hid-generic vs. hid-playstation, hid-nintendo, xpad) depends on the VID/PID and changes the evdev mapping the Gamepad API sees.",
+      "status": "needs-probe"
+    }
+  ],
+  "mechanism": "uhid",
+  "needs": [
+    {
+      "kind": "kernel-config",
+      "note": "misc character device; udev creates /dev/uhid",
+      "status": "documented",
+      "value": "CONFIG_UHID"
+    },
+    {
+      "kind": "privilege",
+      "status": "unverified",
+      "value": "write access to /dev/uhid (root by default; a udev rule or group can grant it to the devicelab vdev service user)"
+    },
+    {
+      "kind": "privilege",
+      "status": "unverified",
+      "value": "browser user needs read/write on the resulting /dev/hidraw* node for WebHID (udev rule, e.g. TAG+=\"uaccess\" or a group mode)"
+    }
+  ],
+  "os": "linux",
+  "poc": {
+    "plan": "On an Ubuntu 24.04 grid host, create a uhid device with a DualSense report descriptor (VID 054c PID 0ce6) and one with a vendor-defined usage page; in Chrome 159 call navigator.hid.requestDevice with a filter and check getDevices(); in Chrome and Firefox 162 check navigator.getGamepads() mapping and id string; confirm a FIDO-usage-page device is hidden from WebHID.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "devices.hid",
+    "devices.gamepads"
+  ],
+  "review": "cross-checked",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://docs.kernel.org/hid/uhid.html"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "45-56",
+      "path": "include/uapi/linux/uhid.h",
+      "repo": "torvalds/linux",
+      "revision": "v6.12"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "50-53,150",
+      "path": "services/device/hid/hid_service_linux.cc",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "39-41",
+      "path": "services/device/public/cpp/hid/hid_blocklist.cc",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "38-52",
+      "path": "device/gamepad/udev_gamepad_linux.cc",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "43,353,423",
+      "path": "dom/gamepad/linux/LinuxGamepad.cpp",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    },
+    {
+      "kind": "dataset",
+      "name": "@mdn/browser-compat-data api.HID",
+      "retrieved": "2026-12-20",
+      "url": "https://github.com/mdn/browser-compat-data/blob/v8.1.14/api/HID.json",
+      "version": "8.1.14"
+    }
+  ],
+  "summary": "User-space HID transport: a process opens /dev/uhid once per device, writes UHID_CREATE2 with the real device's report descriptor, vendor/product IDs and bus type, then exchanges uhid_event structs; the kernel creates a genuine hid device that hid-generic or a vendor HID driver binds, producing hidraw and evdev (input) nodes.",
+  "test": "infra-tests/webhid-uhid.spec.ts"
+}

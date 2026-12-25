@@ -1,0 +1,509 @@
+{
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "id": "headless:new-headless-unified",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.chrome.com/docs/chromium/headless"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.chrome.com/blog/chrome-headless-shell"
+        }
+      ],
+      "statement": "Chrome has unified headless and headful modes; --headless runs the new headless mode, which is \"the real Chrome browser\"; it creates but does not display platform windows (since Chrome 112).",
+      "status": "sourced",
+      "topic": "headless"
+    },
+    {
+      "id": "headless:old-headless-is-chrome-headless-shell",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.chrome.com/docs/chromium/headless"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.chrome.com/blog/chrome-headless-shell"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/GoogleChromeLabs/chrome-for-testing"
+        }
+      ],
+      "statement": "Since Chrome 132.0.6793.0 the old headless mode is only available as the standalone chrome-headless-shell binary, a lightweight wrapper around //content that does not share //chrome browser code; Chrome for Testing publishes it since v120.0.6098.0.",
+      "status": "sourced",
+      "topic": "headless"
+    },
+    {
+      "id": "headless:headless-new-flag-removed",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/GoogleChrome/chrome-launcher/blob/main/docs/chrome-flags-for-tools.md"
+        }
+      ],
+      "statement": "--headless=new is unnecessary from Chrome 132 because plain --headless runs the new headless mode (chrome-flags-for-tools.md \"Removed flags\").",
+      "status": "sourced",
+      "topic": "headless"
+    },
+    {
+      "id": "headless:framework-headless-binaries",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "348-355,391",
+          "path": "packages/playwright-core/src/server/chromium/chromium.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "273-278",
+          "path": "packages/puppeteer-core/src/node/ChromeLauncher.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "statement": "Playwright 1.66.1 launches the chromium-headless-shell executable when headless and no channel is given (passing --headless); Puppeteer 26.3.0 passes --headless=new for headless: true and --headless for headless: \"shell\".",
+      "status": "sourced",
+      "topic": "headless"
+    },
+    {
+      "id": "chrome-for-testing:cft-purpose",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.chrome.com/blog/chrome-for-testing"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/GoogleChromeLabs/chrome-for-testing"
+        }
+      ],
+      "statement": "Chrome for Testing is a Chrome flavour for testing and automation, without auto-update, published for every Chrome release; \"It should only be used to consume trustworthy content.\"",
+      "status": "sourced",
+      "topic": "chrome-for-testing"
+    },
+    {
+      "id": "chrome-for-testing:cft-infobar",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "75-87,96-99,182-206,226-231",
+          "path": "chrome/browser/ui/startup/infobar_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "statement": "CfT builds show a Chrome for Testing infobar at startup (BUILDFLAG(CHROME_FOR_TESTING)) unless the test type is gpu or the CommandLineFlagSecurityWarningsEnabled policy is managed false.",
+      "status": "sourced",
+      "topic": "chrome-for-testing"
+    },
+    {
+      "id": "chrome-for-testing:cft-variations",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "14-17",
+          "path": "testing/variations/README.md",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "290-309",
+          "path": "components/variations/service/variations_service.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "statement": "CfT applies the field-trial testing config by default and, lacking GOOGLE_CHROME_BRANDING, does not fetch the variations seed; branded Chrome does the opposite.",
+      "status": "sourced",
+      "topic": "chrome-for-testing"
+    },
+    {
+      "id": "chrome-for-testing:cft-docs-gaps",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.chrome.com/blog/chrome-for-testing"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/GoogleChromeLabs/chrome-for-testing"
+        }
+      ],
+      "statement": "The Chrome for Testing blog and README fetched on 2026-12-20 do not document field-trial, component-updater or API-key differences; those come from source only or remain needs-probe.",
+      "status": "partial",
+      "topic": "chrome-for-testing"
+    },
+    {
+      "id": "webdriver-spec:webdriver-active-flag",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "4. Interface; 8.1 New Session step 14; Editor's Draft 26 November 2026",
+          "url": "https://w3c.github.io/webdriver/#interface"
+        }
+      ],
+      "statement": "\"The webdriver-active flag is set to true when the user agent is under remote control. It is initially false.\" New Session sets it to true; closing the last session sets it to false. navigator.webdriver returns the flag; the mixin \"should not be exposed on WorkerNavigator\".",
+      "status": "sourced",
+      "topic": "webdriver-spec"
+    },
+    {
+      "id": "firefox-remote:recommended-prefs",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "16,32,40-43,67",
+          "path": "remote/shared/RecommendedPreferences.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "statement": "The Remote Agent applies a set of recommended preferences unless remote.prefs.recommended is false; the file notes that automation prefs are also set by Puppeteer's @puppeteer/browsers firefox.ts.",
+      "status": "sourced",
+      "topic": "firefox-remote"
+    },
+    {
+      "id": "firefox-remote:policy-disable",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "103,115-117,310,486",
+          "path": "remote/components/Marionette.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "37",
+          "path": "remote/components/RemoteAgent.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "statement": "Marionette and the Remote Agent refuse to start when the remote.policy.disabled pref is set by enterprise policy.",
+      "status": "sourced",
+      "topic": "firefox-remote"
+    },
+    {
+      "id": "safaridriver:enable",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/webkit/testing-with-webdriver-in-safari"
+        }
+      ],
+      "statement": "safaridriver is off by default; on macOS High Sierra and later run \"safaridriver --enable\" once (older: Develop > Allow Remote Automation). /usr/bin/safaridriver drives Safari; Safari Technology Preview ships its own driver; each launches only its own Safari.",
+      "status": "sourced",
+      "topic": "safaridriver"
+    },
+    {
+      "id": "safaridriver:isolation",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/webkit/about-webdriver-for-safari"
+        }
+      ],
+      "statement": "Tests run in automation windows isolated from normal windows, settings and preferences, starting from a clean slate like private browsing, without access to history, AutoFill or other browsing data.",
+      "status": "sourced",
+      "topic": "safaridriver"
+    },
+    {
+      "id": "safaridriver:one-session",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/webkit/about-webdriver-for-safari"
+        }
+      ],
+      "statement": "Only one Safari instance can be active and only one WebDriver session can attach to it at a time.",
+      "status": "sourced",
+      "topic": "safaridriver"
+    },
+    {
+      "id": "safaridriver:glass-pane",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/webkit/about-webdriver-for-safari"
+        }
+      ],
+      "statement": "A transparent glass pane over automation windows catches stray mouse, keyboard and resize interactions; breaking it interrupts the session permanently and leaves the window open for inspection.",
+      "status": "sourced",
+      "topic": "safaridriver"
+    },
+    {
+      "id": "safaridriver:capabilities",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/webkit/about-webdriver-for-safari"
+        }
+      ],
+      "statement": "safari:automaticInspection preloads Web Inspector and the debugger; safari:automaticProfiling starts a timeline recording.",
+      "status": "sourced",
+      "topic": "safaridriver"
+    },
+    {
+      "id": "safaridriver:commands",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/webkit/macos-webdriver-commands-for-safari-12-and-later"
+        }
+      ],
+      "statement": "Apple lists 53 W3C endpoints supported since Safari 12 / STP 60 (sessions, timeouts, navigation, windows/frames, element find/state/interaction, execute sync/async, cookies, actions, alerts, screenshots). iOS/iPadOS automation rules were not in the pages fetched (needs a further source).",
+      "status": "partial",
+      "topic": "safaridriver"
+    },
+    {
+      "id": "agent-signing:rfc9421-components",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "2.2, 2.3, 3.3.6, 4",
+          "url": "https://www.rfc-editor.org/rfc/rfc9421"
+        }
+      ],
+      "statement": "RFC 9421 defines Signature-Input and Signature fields, parameters created, expires, nonce, alg, keyid, tag, derived components (@method, @target-uri, @authority, @scheme, @request-target, @path, @query, @query-param, @status) and the ed25519 algorithm (Section 3.3.6).",
+      "status": "sourced",
+      "topic": "agent-signing"
+    },
+    {
+      "id": "agent-signing:rfc9421-caching",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "5",
+          "url": "https://www.rfc-editor.org/rfc/rfc9421"
+        }
+      ],
+      "statement": "RFC 9421 Section 5: responses from resources that support Accept-Signature negotiation SHOULD be uncacheable or carry Vary: Accept-Signature so a cache does not return a signature meant for a different request.",
+      "status": "sourced",
+      "topic": "agent-signing"
+    },
+    {
+      "id": "agent-signing:wba-request",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "5.2",
+          "url": "https://www.ietf.org/archive/id/draft-ietf-webbotauth-httpsig-protocol-01.txt"
+        }
+      ],
+      "statement": "draft-ietf-webbotauth-httpsig-protocol-01 (29 Oct 2026): agents MUST cover @authority or @target-uri and the Signature-Agent member; MUST include created, expires (RECOMMENDED ≤ 24 h after created), keyid = base64url JWK SHA-256 thumbprint, tag = \"web-bot-auth\".",
+      "status": "sourced",
+      "topic": "agent-signing"
+    },
+    {
+      "id": "agent-signing:wba-signature-agent",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "5.2.1",
+          "url": "https://www.ietf.org/archive/id/draft-ietf-webbotauth-httpsig-protocol-01.txt"
+        }
+      ],
+      "statement": "Signature-Agent is a Dictionary Structured Header whose members are https URI strings; signers MUST send the dictionary form; verifiers MAY accept the legacy bare-string form.",
+      "status": "sourced",
+      "topic": "agent-signing"
+    },
+    {
+      "id": "agent-signing:wba-directory",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "5.5.1, 8.1, 8.2.1, B.1",
+          "url": "https://www.ietf.org/archive/id/draft-ietf-webbotauth-httpsig-protocol-01.txt"
+        }
+      ],
+      "statement": "The key directory is a JWKS served over HTTPS; at /.well-known/http-message-signatures-directory it MUST use media type application/http-message-signatures-directory+json; example key {kty: OKP, crv: Ed25519}; signing the directory response is RECOMMENDED, not required.",
+      "status": "sourced",
+      "topic": "agent-signing"
+    },
+    {
+      "id": "agent-signing:wba-caching",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "6.6, C.4, C.5",
+          "url": "https://www.ietf.org/archive/id/draft-ietf-webbotauth-httpsig-protocol-01.txt"
+        }
+      ],
+      "statement": "Verifiers should cache key directories with normal HTTP caching semantics, cache failed discovery for no more than five minutes, and proxies SHOULD NOT strip Signature or Signature-Agent.",
+      "status": "sourced",
+      "topic": "agent-signing"
+    },
+    {
+      "id": "agent-signing:verifier-cloudflare",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/"
+        }
+      ],
+      "statement": "Cloudflare verifies Web Bot Auth signatures; it implements the Signature-Agent structured-string form of draft-meunier-http-message-signatures-directory-03 and rejects the later dictionary form; it requires the directory response to be signed per key.",
+      "status": "sourced",
+      "topic": "agent-signing"
+    },
+    {
+      "id": "agent-signing:verifier-aws",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2025/11/aws-waf-web-bot-auth-support"
+        }
+      ],
+      "statement": "AWS WAF (Bot Control, CloudFront distributions only) supports Web Bot Auth; verified WBA bots are allowed by default (announced 21 Nov 2025).",
+      "status": "sourced",
+      "topic": "agent-signing"
+    },
+    {
+      "id": "agent-signing:verifier-akamai",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://www.akamai.com/blog/security/2025/nov/redefine-trust-web-bot-authentication"
+        }
+      ],
+      "statement": "Akamai's edge retrieves the bot's signature directory and validates the signature using RFC 9421 rules (blog, 10 Nov 2025).",
+      "status": "sourced",
+      "topic": "agent-signing"
+    },
+    {
+      "id": "agent-signing:verifier-vercel",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://vercel.com/changelog/vercels-bot-verification-now-supports-web-bot-auth"
+        }
+      ],
+      "statement": "Vercel Bot Protection can use HTTP Message Signatures to verify automated traffic (changelog, 12 Aug 2025).",
+      "status": "sourced",
+      "topic": "agent-signing"
+    },
+    {
+      "id": "agent-signing:signer-google",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/web-bot-auth"
+        }
+      ],
+      "statement": "Google signs some agent requests (experimental) with Signature-Agent: g=\"https://agent.bot.goog\" and publishes keys at https://agent.bot.goog/.well-known/http-message-signatures-directory.",
+      "status": "sourced",
+      "topic": "agent-signing"
+    },
+    {
+      "id": "agent-signing:verifier-libraries",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/cloudflare/web-bot-auth"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://pypi.org/project/http-message-signatures/"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://pkg.go.dev/github.com/yaronf/httpsign"
+        }
+      ],
+      "statement": "Independent RFC 9421 implementations usable for interop: cloudflare/web-bot-auth (npm web-bot-auth 0.3.0, http-message-sig 0.4.0; Rust crates), pyauth http-message-signatures 3.1.0 (PyPI), yaronf/httpsign (Go, RFC 9421).",
+      "status": "sourced",
+      "topic": "agent-signing"
+    },
+    {
+      "id": "bidi:support-matrix",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "173",
+          "path": "third_party/chromium-bidi/src/bidiMapper/CommandProcessor.ts",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "statement": "The WebDriver BiDi module/command support matrix (Chromium via chromium-bidi 17.0.2 vendored in Chromium 159, Firefox, WebKit) is maintained by R5 in research/emulation/bidi-support.json and is not duplicated here.",
+      "status": "sourced",
+      "topic": "bidi"
+    }
+  ]
+}

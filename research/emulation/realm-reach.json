@@ -1,0 +1,2353 @@
+{
+  "collector": "realm-reach",
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "browser": "chrome-159",
+      "family": "chromium",
+      "id": "chrome-159:window",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "window",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "chrome-159",
+      "family": "chromium",
+      "id": "chrome-159:iframe-same-origin",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "iframe-same-origin",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "chrome-159",
+      "family": "chromium",
+      "id": "chrome-159:iframe-cross-site",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "iframe-cross-site",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "chrome-159",
+      "family": "chromium",
+      "id": "chrome-159:iframe-srcdoc",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "iframe-srcdoc",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "chrome-159",
+      "family": "chromium",
+      "id": "chrome-159:iframe-about-blank",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "iframe-about-blank",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "chrome-159",
+      "family": "chromium",
+      "id": "chrome-159:popup",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "popup",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "chrome-159",
+      "family": "chromium",
+      "id": "chrome-159:dedicated-worker",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "dedicated-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "chrome-159",
+      "family": "chromium",
+      "id": "chrome-159:nested-dedicated-worker",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "nested-dedicated-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "chrome-159",
+      "family": "chromium",
+      "id": "chrome-159:blob-worker",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "blob-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "chrome-159",
+      "family": "chromium",
+      "id": "chrome-159:shared-worker",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "shared-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "chrome-159",
+      "family": "chromium",
+      "id": "chrome-159:service-worker",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "service-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "chrome-159",
+      "family": "chromium",
+      "id": "chrome-159:audio-worklet",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "audio-worklet",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "chrome-159",
+      "family": "chromium",
+      "id": "chrome-159:paint-worklet",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "paint-worklet",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "baselineValid": true,
+      "browser": "edge-159",
+      "conditions": {
+        "browserVersion": "Edg/159.0.4402.55",
+        "date": "2026-12-19",
+        "headless": "new",
+        "host": "dev-win11-local",
+        "runs": 1
+      },
+      "family": "chromium",
+      "id": "edge-159:window",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "preloadBeforeFirstStatement": true,
+      "realm": "window",
+      "review": "draft",
+      "sources": [
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/emulation/probes/realm-reach-edge-159-win11.json"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "reached"
+    },
+    {
+      "baselineValid": true,
+      "browser": "edge-159",
+      "conditions": {
+        "browserVersion": "Edg/159.0.4402.55",
+        "date": "2026-12-19",
+        "headless": "new",
+        "host": "dev-win11-local",
+        "runs": 1
+      },
+      "family": "chromium",
+      "id": "edge-159:iframe-same-origin",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "preloadBeforeFirstStatement": true,
+      "realm": "iframe-same-origin",
+      "review": "draft",
+      "sources": [
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/emulation/probes/realm-reach-edge-159-win11.json"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "reached"
+    },
+    {
+      "baselineValid": true,
+      "browser": "edge-159",
+      "conditions": {
+        "browserVersion": "Edg/159.0.4402.55",
+        "date": "2026-12-19",
+        "headless": "new",
+        "host": "dev-win11-local",
+        "runs": 1
+      },
+      "family": "chromium",
+      "id": "edge-159:iframe-cross-site",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "preloadBeforeFirstStatement": true,
+      "realm": "iframe-cross-site",
+      "review": "draft",
+      "sources": [
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/emulation/probes/realm-reach-edge-159-win11.json"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "reached"
+    },
+    {
+      "baselineValid": true,
+      "browser": "edge-159",
+      "conditions": {
+        "browserVersion": "Edg/159.0.4402.55",
+        "date": "2026-12-19",
+        "headless": "new",
+        "host": "dev-win11-local",
+        "runs": 1
+      },
+      "family": "chromium",
+      "id": "edge-159:iframe-srcdoc",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "preloadBeforeFirstStatement": true,
+      "realm": "iframe-srcdoc",
+      "review": "draft",
+      "sources": [
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/emulation/probes/realm-reach-edge-159-win11.json"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "reached"
+    },
+    {
+      "baselineValid": true,
+      "browser": "edge-159",
+      "conditions": {
+        "browserVersion": "Edg/159.0.4402.55",
+        "date": "2026-12-19",
+        "headless": "new",
+        "host": "dev-win11-local",
+        "runs": 1
+      },
+      "family": "chromium",
+      "id": "edge-159:iframe-about-blank",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "preloadBeforeFirstStatement": true,
+      "realm": "iframe-about-blank",
+      "review": "draft",
+      "sources": [
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/emulation/probes/realm-reach-edge-159-win11.json"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "reached"
+    },
+    {
+      "baselineValid": true,
+      "browser": "edge-159",
+      "conditions": {
+        "browserVersion": "Edg/159.0.4402.55",
+        "date": "2026-12-19",
+        "headless": "new",
+        "host": "dev-win11-local",
+        "runs": 1
+      },
+      "family": "chromium",
+      "id": "edge-159:popup",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "preloadBeforeFirstStatement": true,
+      "realm": "popup",
+      "review": "draft",
+      "sources": [
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/emulation/probes/realm-reach-edge-159-win11.json"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "reached"
+    },
+    {
+      "baselineValid": true,
+      "browser": "edge-159",
+      "conditions": {
+        "browserVersion": "Edg/159.0.4402.55",
+        "date": "2026-12-19",
+        "headless": "new",
+        "host": "dev-win11-local",
+        "runs": 1
+      },
+      "family": "chromium",
+      "id": "edge-159:dedicated-worker",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "preloadBeforeFirstStatement": true,
+      "realm": "dedicated-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/emulation/probes/realm-reach-edge-159-win11.json"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "reached"
+    },
+    {
+      "baselineValid": true,
+      "browser": "edge-159",
+      "conditions": {
+        "browserVersion": "Edg/159.0.4402.55",
+        "date": "2026-12-19",
+        "headless": "new",
+        "host": "dev-win11-local",
+        "runs": 1
+      },
+      "family": "chromium",
+      "id": "edge-159:nested-dedicated-worker",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "preloadBeforeFirstStatement": true,
+      "realm": "nested-dedicated-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/emulation/probes/realm-reach-edge-159-win11.json"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "reached"
+    },
+    {
+      "baselineValid": true,
+      "browser": "edge-159",
+      "conditions": {
+        "browserVersion": "Edg/159.0.4402.55",
+        "date": "2026-12-19",
+        "headless": "new",
+        "host": "dev-win11-local",
+        "runs": 1
+      },
+      "family": "chromium",
+      "id": "edge-159:blob-worker",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "preloadBeforeFirstStatement": true,
+      "realm": "blob-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/emulation/probes/realm-reach-edge-159-win11.json"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "reached"
+    },
+    {
+      "baselineValid": true,
+      "browser": "edge-159",
+      "conditions": {
+        "browserVersion": "Edg/159.0.4402.55",
+        "date": "2026-12-19",
+        "headless": "new",
+        "host": "dev-win11-local",
+        "runs": 1
+      },
+      "family": "chromium",
+      "id": "edge-159:shared-worker",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "preloadBeforeFirstStatement": true,
+      "realm": "shared-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/emulation/probes/realm-reach-edge-159-win11.json"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "reached"
+    },
+    {
+      "baselineValid": true,
+      "browser": "edge-159",
+      "conditions": {
+        "browserVersion": "Edg/159.0.4402.55",
+        "date": "2026-12-19",
+        "headless": "new",
+        "host": "dev-win11-local",
+        "runs": 1
+      },
+      "family": "chromium",
+      "id": "edge-159:service-worker",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "preloadBeforeFirstStatement": true,
+      "realm": "service-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/emulation/probes/realm-reach-edge-159-win11.json"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "reached"
+    },
+    {
+      "baselineValid": true,
+      "browser": "edge-159",
+      "conditions": {
+        "browserVersion": "Edg/159.0.4402.55",
+        "date": "2026-12-19",
+        "headless": "new",
+        "host": "dev-win11-local",
+        "runs": 1
+      },
+      "family": "chromium",
+      "id": "edge-159:audio-worklet",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "preloadBeforeFirstStatement": true,
+      "realm": "audio-worklet",
+      "review": "draft",
+      "sources": [
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/emulation/probes/realm-reach-edge-159-win11.json"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "reached"
+    },
+    {
+      "baselineValid": true,
+      "browser": "edge-159",
+      "conditions": {
+        "browserVersion": "Edg/159.0.4402.55",
+        "date": "2026-12-19",
+        "headless": "new",
+        "host": "dev-win11-local",
+        "runs": 1
+      },
+      "family": "chromium",
+      "id": "edge-159:paint-worklet",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "preloadBeforeFirstStatement": true,
+      "realm": "paint-worklet",
+      "review": "draft",
+      "sources": [
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/emulation/probes/realm-reach-edge-159-win11.json"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "reached"
+    },
+    {
+      "browser": "brave-1.101",
+      "family": "chromium",
+      "id": "brave-1.101:window",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "window",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "brave-1.101",
+      "family": "chromium",
+      "id": "brave-1.101:iframe-same-origin",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "iframe-same-origin",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "brave-1.101",
+      "family": "chromium",
+      "id": "brave-1.101:iframe-cross-site",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "iframe-cross-site",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "brave-1.101",
+      "family": "chromium",
+      "id": "brave-1.101:iframe-srcdoc",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "iframe-srcdoc",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "brave-1.101",
+      "family": "chromium",
+      "id": "brave-1.101:iframe-about-blank",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "iframe-about-blank",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "brave-1.101",
+      "family": "chromium",
+      "id": "brave-1.101:popup",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "popup",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "brave-1.101",
+      "family": "chromium",
+      "id": "brave-1.101:dedicated-worker",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "dedicated-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "brave-1.101",
+      "family": "chromium",
+      "id": "brave-1.101:nested-dedicated-worker",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "nested-dedicated-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "brave-1.101",
+      "family": "chromium",
+      "id": "brave-1.101:blob-worker",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "blob-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "brave-1.101",
+      "family": "chromium",
+      "id": "brave-1.101:shared-worker",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "shared-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "brave-1.101",
+      "family": "chromium",
+      "id": "brave-1.101:service-worker",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "service-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "brave-1.101",
+      "family": "chromium",
+      "id": "brave-1.101:audio-worklet",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "audio-worklet",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "brave-1.101",
+      "family": "chromium",
+      "id": "brave-1.101:paint-worklet",
+      "inProfileSet": true,
+      "mechanism": "cdp-autoattach",
+      "mechanismDescription": "Browser-level Target.setAutoAttach {autoAttach, waitForDebuggerOnStart, flatten}; on each attachedToTarget: page/iframe -> Page.enable + Page.addScriptToEvaluateOnNewDocument {runImmediately}; worker/shared_worker/worklet -> Runtime.evaluate (awaited); service_worker -> Runtime.evaluate queued without awaiting; then Target.setAutoAttach on the session and Runtime.runIfWaitingForDebugger. Navigation starts from about:blank after the page session is prepared.",
+      "plannedProbe": "node tools/collectors/realm-reach/index.mjs <browser exe> <label> on a reference host of each OS (headless=new and headful)",
+      "preloadBeforeFirstStatement": null,
+      "realm": "paint-worklet",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "563",
+          "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl",
+          "repo": "chromium/src",
+          "revision": "161.0.8219.4"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "firefox-162",
+      "family": "gecko",
+      "id": "firefox-162:window",
+      "inProfileSet": true,
+      "mechanism": "bidi-addPreloadScript",
+      "mechanismDescription": "WebDriver BiDi script.addPreloadScript (optionally with contexts/userContexts) before navigation; worker and worklet reach is what the probe must establish (the spec scopes preload scripts to window realms).",
+      "plannedProbe": "A BiDi runner (not written in this pass) serving tools/collectors/realm-reach/pages/ and calling script.addPreloadScript, then reading the same /report sink and paint-worklet pixel, against Firefox 162 on Windows 11 and Ubuntu 24.04",
+      "preloadBeforeFirstStatement": null,
+      "realm": "window",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13452",
+          "path": "index.bs",
+          "repo": "w3c/webdriver-bidi",
+          "revision": "c05410b768e23c54fd893a3d37b45817069201f6"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "167",
+          "path": "remote/webdriver-bidi/modules/root/script.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "503",
+          "path": "third_party/chromium-bidi/src/bidiMapper/CommandProcessor.ts",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "firefox-162",
+      "family": "gecko",
+      "id": "firefox-162:iframe-same-origin",
+      "inProfileSet": true,
+      "mechanism": "bidi-addPreloadScript",
+      "mechanismDescription": "WebDriver BiDi script.addPreloadScript (optionally with contexts/userContexts) before navigation; worker and worklet reach is what the probe must establish (the spec scopes preload scripts to window realms).",
+      "plannedProbe": "A BiDi runner (not written in this pass) serving tools/collectors/realm-reach/pages/ and calling script.addPreloadScript, then reading the same /report sink and paint-worklet pixel, against Firefox 162 on Windows 11 and Ubuntu 24.04",
+      "preloadBeforeFirstStatement": null,
+      "realm": "iframe-same-origin",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13452",
+          "path": "index.bs",
+          "repo": "w3c/webdriver-bidi",
+          "revision": "c05410b768e23c54fd893a3d37b45817069201f6"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "167",
+          "path": "remote/webdriver-bidi/modules/root/script.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "503",
+          "path": "third_party/chromium-bidi/src/bidiMapper/CommandProcessor.ts",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "firefox-162",
+      "family": "gecko",
+      "id": "firefox-162:iframe-cross-site",
+      "inProfileSet": true,
+      "mechanism": "bidi-addPreloadScript",
+      "mechanismDescription": "WebDriver BiDi script.addPreloadScript (optionally with contexts/userContexts) before navigation; worker and worklet reach is what the probe must establish (the spec scopes preload scripts to window realms).",
+      "plannedProbe": "A BiDi runner (not written in this pass) serving tools/collectors/realm-reach/pages/ and calling script.addPreloadScript, then reading the same /report sink and paint-worklet pixel, against Firefox 162 on Windows 11 and Ubuntu 24.04",
+      "preloadBeforeFirstStatement": null,
+      "realm": "iframe-cross-site",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13452",
+          "path": "index.bs",
+          "repo": "w3c/webdriver-bidi",
+          "revision": "c05410b768e23c54fd893a3d37b45817069201f6"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "167",
+          "path": "remote/webdriver-bidi/modules/root/script.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "503",
+          "path": "third_party/chromium-bidi/src/bidiMapper/CommandProcessor.ts",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "firefox-162",
+      "family": "gecko",
+      "id": "firefox-162:iframe-srcdoc",
+      "inProfileSet": true,
+      "mechanism": "bidi-addPreloadScript",
+      "mechanismDescription": "WebDriver BiDi script.addPreloadScript (optionally with contexts/userContexts) before navigation; worker and worklet reach is what the probe must establish (the spec scopes preload scripts to window realms).",
+      "plannedProbe": "A BiDi runner (not written in this pass) serving tools/collectors/realm-reach/pages/ and calling script.addPreloadScript, then reading the same /report sink and paint-worklet pixel, against Firefox 162 on Windows 11 and Ubuntu 24.04",
+      "preloadBeforeFirstStatement": null,
+      "realm": "iframe-srcdoc",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13452",
+          "path": "index.bs",
+          "repo": "w3c/webdriver-bidi",
+          "revision": "c05410b768e23c54fd893a3d37b45817069201f6"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "167",
+          "path": "remote/webdriver-bidi/modules/root/script.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "503",
+          "path": "third_party/chromium-bidi/src/bidiMapper/CommandProcessor.ts",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "firefox-162",
+      "family": "gecko",
+      "id": "firefox-162:iframe-about-blank",
+      "inProfileSet": true,
+      "mechanism": "bidi-addPreloadScript",
+      "mechanismDescription": "WebDriver BiDi script.addPreloadScript (optionally with contexts/userContexts) before navigation; worker and worklet reach is what the probe must establish (the spec scopes preload scripts to window realms).",
+      "plannedProbe": "A BiDi runner (not written in this pass) serving tools/collectors/realm-reach/pages/ and calling script.addPreloadScript, then reading the same /report sink and paint-worklet pixel, against Firefox 162 on Windows 11 and Ubuntu 24.04",
+      "preloadBeforeFirstStatement": null,
+      "realm": "iframe-about-blank",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13452",
+          "path": "index.bs",
+          "repo": "w3c/webdriver-bidi",
+          "revision": "c05410b768e23c54fd893a3d37b45817069201f6"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "167",
+          "path": "remote/webdriver-bidi/modules/root/script.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "503",
+          "path": "third_party/chromium-bidi/src/bidiMapper/CommandProcessor.ts",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "firefox-162",
+      "family": "gecko",
+      "id": "firefox-162:popup",
+      "inProfileSet": true,
+      "mechanism": "bidi-addPreloadScript",
+      "mechanismDescription": "WebDriver BiDi script.addPreloadScript (optionally with contexts/userContexts) before navigation; worker and worklet reach is what the probe must establish (the spec scopes preload scripts to window realms).",
+      "plannedProbe": "A BiDi runner (not written in this pass) serving tools/collectors/realm-reach/pages/ and calling script.addPreloadScript, then reading the same /report sink and paint-worklet pixel, against Firefox 162 on Windows 11 and Ubuntu 24.04",
+      "preloadBeforeFirstStatement": null,
+      "realm": "popup",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13452",
+          "path": "index.bs",
+          "repo": "w3c/webdriver-bidi",
+          "revision": "c05410b768e23c54fd893a3d37b45817069201f6"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "167",
+          "path": "remote/webdriver-bidi/modules/root/script.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "503",
+          "path": "third_party/chromium-bidi/src/bidiMapper/CommandProcessor.ts",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "firefox-162",
+      "family": "gecko",
+      "id": "firefox-162:dedicated-worker",
+      "inProfileSet": true,
+      "mechanism": "bidi-addPreloadScript",
+      "mechanismDescription": "WebDriver BiDi script.addPreloadScript (optionally with contexts/userContexts) before navigation; worker and worklet reach is what the probe must establish (the spec scopes preload scripts to window realms).",
+      "plannedProbe": "A BiDi runner (not written in this pass) serving tools/collectors/realm-reach/pages/ and calling script.addPreloadScript, then reading the same /report sink and paint-worklet pixel, against Firefox 162 on Windows 11 and Ubuntu 24.04",
+      "preloadBeforeFirstStatement": null,
+      "realm": "dedicated-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13452",
+          "path": "index.bs",
+          "repo": "w3c/webdriver-bidi",
+          "revision": "c05410b768e23c54fd893a3d37b45817069201f6"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "167",
+          "path": "remote/webdriver-bidi/modules/root/script.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "503",
+          "path": "third_party/chromium-bidi/src/bidiMapper/CommandProcessor.ts",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "firefox-162",
+      "family": "gecko",
+      "id": "firefox-162:nested-dedicated-worker",
+      "inProfileSet": true,
+      "mechanism": "bidi-addPreloadScript",
+      "mechanismDescription": "WebDriver BiDi script.addPreloadScript (optionally with contexts/userContexts) before navigation; worker and worklet reach is what the probe must establish (the spec scopes preload scripts to window realms).",
+      "plannedProbe": "A BiDi runner (not written in this pass) serving tools/collectors/realm-reach/pages/ and calling script.addPreloadScript, then reading the same /report sink and paint-worklet pixel, against Firefox 162 on Windows 11 and Ubuntu 24.04",
+      "preloadBeforeFirstStatement": null,
+      "realm": "nested-dedicated-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13452",
+          "path": "index.bs",
+          "repo": "w3c/webdriver-bidi",
+          "revision": "c05410b768e23c54fd893a3d37b45817069201f6"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "167",
+          "path": "remote/webdriver-bidi/modules/root/script.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "503",
+          "path": "third_party/chromium-bidi/src/bidiMapper/CommandProcessor.ts",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "firefox-162",
+      "family": "gecko",
+      "id": "firefox-162:blob-worker",
+      "inProfileSet": true,
+      "mechanism": "bidi-addPreloadScript",
+      "mechanismDescription": "WebDriver BiDi script.addPreloadScript (optionally with contexts/userContexts) before navigation; worker and worklet reach is what the probe must establish (the spec scopes preload scripts to window realms).",
+      "plannedProbe": "A BiDi runner (not written in this pass) serving tools/collectors/realm-reach/pages/ and calling script.addPreloadScript, then reading the same /report sink and paint-worklet pixel, against Firefox 162 on Windows 11 and Ubuntu 24.04",
+      "preloadBeforeFirstStatement": null,
+      "realm": "blob-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13452",
+          "path": "index.bs",
+          "repo": "w3c/webdriver-bidi",
+          "revision": "c05410b768e23c54fd893a3d37b45817069201f6"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "167",
+          "path": "remote/webdriver-bidi/modules/root/script.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "503",
+          "path": "third_party/chromium-bidi/src/bidiMapper/CommandProcessor.ts",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "firefox-162",
+      "family": "gecko",
+      "id": "firefox-162:shared-worker",
+      "inProfileSet": true,
+      "mechanism": "bidi-addPreloadScript",
+      "mechanismDescription": "WebDriver BiDi script.addPreloadScript (optionally with contexts/userContexts) before navigation; worker and worklet reach is what the probe must establish (the spec scopes preload scripts to window realms).",
+      "plannedProbe": "A BiDi runner (not written in this pass) serving tools/collectors/realm-reach/pages/ and calling script.addPreloadScript, then reading the same /report sink and paint-worklet pixel, against Firefox 162 on Windows 11 and Ubuntu 24.04",
+      "preloadBeforeFirstStatement": null,
+      "realm": "shared-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13452",
+          "path": "index.bs",
+          "repo": "w3c/webdriver-bidi",
+          "revision": "c05410b768e23c54fd893a3d37b45817069201f6"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "167",
+          "path": "remote/webdriver-bidi/modules/root/script.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "503",
+          "path": "third_party/chromium-bidi/src/bidiMapper/CommandProcessor.ts",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "firefox-162",
+      "family": "gecko",
+      "id": "firefox-162:service-worker",
+      "inProfileSet": true,
+      "mechanism": "bidi-addPreloadScript",
+      "mechanismDescription": "WebDriver BiDi script.addPreloadScript (optionally with contexts/userContexts) before navigation; worker and worklet reach is what the probe must establish (the spec scopes preload scripts to window realms).",
+      "plannedProbe": "A BiDi runner (not written in this pass) serving tools/collectors/realm-reach/pages/ and calling script.addPreloadScript, then reading the same /report sink and paint-worklet pixel, against Firefox 162 on Windows 11 and Ubuntu 24.04",
+      "preloadBeforeFirstStatement": null,
+      "realm": "service-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13452",
+          "path": "index.bs",
+          "repo": "w3c/webdriver-bidi",
+          "revision": "c05410b768e23c54fd893a3d37b45817069201f6"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "167",
+          "path": "remote/webdriver-bidi/modules/root/script.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "503",
+          "path": "third_party/chromium-bidi/src/bidiMapper/CommandProcessor.ts",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "firefox-162",
+      "family": "gecko",
+      "id": "firefox-162:audio-worklet",
+      "inProfileSet": true,
+      "mechanism": "bidi-addPreloadScript",
+      "mechanismDescription": "WebDriver BiDi script.addPreloadScript (optionally with contexts/userContexts) before navigation; worker and worklet reach is what the probe must establish (the spec scopes preload scripts to window realms).",
+      "plannedProbe": "A BiDi runner (not written in this pass) serving tools/collectors/realm-reach/pages/ and calling script.addPreloadScript, then reading the same /report sink and paint-worklet pixel, against Firefox 162 on Windows 11 and Ubuntu 24.04",
+      "preloadBeforeFirstStatement": null,
+      "realm": "audio-worklet",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13452",
+          "path": "index.bs",
+          "repo": "w3c/webdriver-bidi",
+          "revision": "c05410b768e23c54fd893a3d37b45817069201f6"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "167",
+          "path": "remote/webdriver-bidi/modules/root/script.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "503",
+          "path": "third_party/chromium-bidi/src/bidiMapper/CommandProcessor.ts",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "firefox-162",
+      "family": "gecko",
+      "id": "firefox-162:paint-worklet",
+      "inProfileSet": true,
+      "mechanism": "bidi-addPreloadScript",
+      "mechanismDescription": "WebDriver BiDi script.addPreloadScript (optionally with contexts/userContexts) before navigation; worker and worklet reach is what the probe must establish (the spec scopes preload scripts to window realms).",
+      "plannedProbe": "A BiDi runner (not written in this pass) serving tools/collectors/realm-reach/pages/ and calling script.addPreloadScript, then reading the same /report sink and paint-worklet pixel, against Firefox 162 on Windows 11 and Ubuntu 24.04",
+      "preloadBeforeFirstStatement": null,
+      "realm": "paint-worklet",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13452",
+          "path": "index.bs",
+          "repo": "w3c/webdriver-bidi",
+          "revision": "c05410b768e23c54fd893a3d37b45817069201f6"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "167",
+          "path": "remote/webdriver-bidi/modules/root/script.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "503",
+          "path": "third_party/chromium-bidi/src/bidiMapper/CommandProcessor.ts",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "safari-27.3",
+      "family": "webkit",
+      "id": "safari-27.3:window",
+      "inProfileSet": false,
+      "mechanism": "safaridriver",
+      "mechanismDescription": "safaridriver (WebDriver classic) has no preload-script command; the pinned WebKit tag (WebKit-7625.2.8.18.3) declares BiDi script.addPreloadScript behind ENABLE(WEBDRIVER_BIDI), whether shipping Safari enables it is unknown.",
+      "plannedProbe": "On macOS with Safari 27.3: check safaridriver BiDi availability (webSocketUrl capability); if present, run the BiDi runner; otherwise record \"no preload mechanism\"",
+      "preloadBeforeFirstStatement": null,
+      "realm": "window",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "safari-27.3",
+      "family": "webkit",
+      "id": "safari-27.3:iframe-same-origin",
+      "inProfileSet": false,
+      "mechanism": "safaridriver",
+      "mechanismDescription": "safaridriver (WebDriver classic) has no preload-script command; the pinned WebKit tag (WebKit-7625.2.8.18.3) declares BiDi script.addPreloadScript behind ENABLE(WEBDRIVER_BIDI), whether shipping Safari enables it is unknown.",
+      "plannedProbe": "On macOS with Safari 27.3: check safaridriver BiDi availability (webSocketUrl capability); if present, run the BiDi runner; otherwise record \"no preload mechanism\"",
+      "preloadBeforeFirstStatement": null,
+      "realm": "iframe-same-origin",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "safari-27.3",
+      "family": "webkit",
+      "id": "safari-27.3:iframe-cross-site",
+      "inProfileSet": false,
+      "mechanism": "safaridriver",
+      "mechanismDescription": "safaridriver (WebDriver classic) has no preload-script command; the pinned WebKit tag (WebKit-7625.2.8.18.3) declares BiDi script.addPreloadScript behind ENABLE(WEBDRIVER_BIDI), whether shipping Safari enables it is unknown.",
+      "plannedProbe": "On macOS with Safari 27.3: check safaridriver BiDi availability (webSocketUrl capability); if present, run the BiDi runner; otherwise record \"no preload mechanism\"",
+      "preloadBeforeFirstStatement": null,
+      "realm": "iframe-cross-site",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "safari-27.3",
+      "family": "webkit",
+      "id": "safari-27.3:iframe-srcdoc",
+      "inProfileSet": false,
+      "mechanism": "safaridriver",
+      "mechanismDescription": "safaridriver (WebDriver classic) has no preload-script command; the pinned WebKit tag (WebKit-7625.2.8.18.3) declares BiDi script.addPreloadScript behind ENABLE(WEBDRIVER_BIDI), whether shipping Safari enables it is unknown.",
+      "plannedProbe": "On macOS with Safari 27.3: check safaridriver BiDi availability (webSocketUrl capability); if present, run the BiDi runner; otherwise record \"no preload mechanism\"",
+      "preloadBeforeFirstStatement": null,
+      "realm": "iframe-srcdoc",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "safari-27.3",
+      "family": "webkit",
+      "id": "safari-27.3:iframe-about-blank",
+      "inProfileSet": false,
+      "mechanism": "safaridriver",
+      "mechanismDescription": "safaridriver (WebDriver classic) has no preload-script command; the pinned WebKit tag (WebKit-7625.2.8.18.3) declares BiDi script.addPreloadScript behind ENABLE(WEBDRIVER_BIDI), whether shipping Safari enables it is unknown.",
+      "plannedProbe": "On macOS with Safari 27.3: check safaridriver BiDi availability (webSocketUrl capability); if present, run the BiDi runner; otherwise record \"no preload mechanism\"",
+      "preloadBeforeFirstStatement": null,
+      "realm": "iframe-about-blank",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "safari-27.3",
+      "family": "webkit",
+      "id": "safari-27.3:popup",
+      "inProfileSet": false,
+      "mechanism": "safaridriver",
+      "mechanismDescription": "safaridriver (WebDriver classic) has no preload-script command; the pinned WebKit tag (WebKit-7625.2.8.18.3) declares BiDi script.addPreloadScript behind ENABLE(WEBDRIVER_BIDI), whether shipping Safari enables it is unknown.",
+      "plannedProbe": "On macOS with Safari 27.3: check safaridriver BiDi availability (webSocketUrl capability); if present, run the BiDi runner; otherwise record \"no preload mechanism\"",
+      "preloadBeforeFirstStatement": null,
+      "realm": "popup",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "safari-27.3",
+      "family": "webkit",
+      "id": "safari-27.3:dedicated-worker",
+      "inProfileSet": false,
+      "mechanism": "safaridriver",
+      "mechanismDescription": "safaridriver (WebDriver classic) has no preload-script command; the pinned WebKit tag (WebKit-7625.2.8.18.3) declares BiDi script.addPreloadScript behind ENABLE(WEBDRIVER_BIDI), whether shipping Safari enables it is unknown.",
+      "plannedProbe": "On macOS with Safari 27.3: check safaridriver BiDi availability (webSocketUrl capability); if present, run the BiDi runner; otherwise record \"no preload mechanism\"",
+      "preloadBeforeFirstStatement": null,
+      "realm": "dedicated-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "safari-27.3",
+      "family": "webkit",
+      "id": "safari-27.3:nested-dedicated-worker",
+      "inProfileSet": false,
+      "mechanism": "safaridriver",
+      "mechanismDescription": "safaridriver (WebDriver classic) has no preload-script command; the pinned WebKit tag (WebKit-7625.2.8.18.3) declares BiDi script.addPreloadScript behind ENABLE(WEBDRIVER_BIDI), whether shipping Safari enables it is unknown.",
+      "plannedProbe": "On macOS with Safari 27.3: check safaridriver BiDi availability (webSocketUrl capability); if present, run the BiDi runner; otherwise record \"no preload mechanism\"",
+      "preloadBeforeFirstStatement": null,
+      "realm": "nested-dedicated-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "safari-27.3",
+      "family": "webkit",
+      "id": "safari-27.3:blob-worker",
+      "inProfileSet": false,
+      "mechanism": "safaridriver",
+      "mechanismDescription": "safaridriver (WebDriver classic) has no preload-script command; the pinned WebKit tag (WebKit-7625.2.8.18.3) declares BiDi script.addPreloadScript behind ENABLE(WEBDRIVER_BIDI), whether shipping Safari enables it is unknown.",
+      "plannedProbe": "On macOS with Safari 27.3: check safaridriver BiDi availability (webSocketUrl capability); if present, run the BiDi runner; otherwise record \"no preload mechanism\"",
+      "preloadBeforeFirstStatement": null,
+      "realm": "blob-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "safari-27.3",
+      "family": "webkit",
+      "id": "safari-27.3:shared-worker",
+      "inProfileSet": false,
+      "mechanism": "safaridriver",
+      "mechanismDescription": "safaridriver (WebDriver classic) has no preload-script command; the pinned WebKit tag (WebKit-7625.2.8.18.3) declares BiDi script.addPreloadScript behind ENABLE(WEBDRIVER_BIDI), whether shipping Safari enables it is unknown.",
+      "plannedProbe": "On macOS with Safari 27.3: check safaridriver BiDi availability (webSocketUrl capability); if present, run the BiDi runner; otherwise record \"no preload mechanism\"",
+      "preloadBeforeFirstStatement": null,
+      "realm": "shared-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "safari-27.3",
+      "family": "webkit",
+      "id": "safari-27.3:service-worker",
+      "inProfileSet": false,
+      "mechanism": "safaridriver",
+      "mechanismDescription": "safaridriver (WebDriver classic) has no preload-script command; the pinned WebKit tag (WebKit-7625.2.8.18.3) declares BiDi script.addPreloadScript behind ENABLE(WEBDRIVER_BIDI), whether shipping Safari enables it is unknown.",
+      "plannedProbe": "On macOS with Safari 27.3: check safaridriver BiDi availability (webSocketUrl capability); if present, run the BiDi runner; otherwise record \"no preload mechanism\"",
+      "preloadBeforeFirstStatement": null,
+      "realm": "service-worker",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "safari-27.3",
+      "family": "webkit",
+      "id": "safari-27.3:audio-worklet",
+      "inProfileSet": false,
+      "mechanism": "safaridriver",
+      "mechanismDescription": "safaridriver (WebDriver classic) has no preload-script command; the pinned WebKit tag (WebKit-7625.2.8.18.3) declares BiDi script.addPreloadScript behind ENABLE(WEBDRIVER_BIDI), whether shipping Safari enables it is unknown.",
+      "plannedProbe": "On macOS with Safari 27.3: check safaridriver BiDi availability (webSocketUrl capability); if present, run the BiDi runner; otherwise record \"no preload mechanism\"",
+      "preloadBeforeFirstStatement": null,
+      "realm": "audio-worklet",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    },
+    {
+      "browser": "safari-27.3",
+      "family": "webkit",
+      "id": "safari-27.3:paint-worklet",
+      "inProfileSet": false,
+      "mechanism": "safaridriver",
+      "mechanismDescription": "safaridriver (WebDriver classic) has no preload-script command; the pinned WebKit tag (WebKit-7625.2.8.18.3) declares BiDi script.addPreloadScript behind ENABLE(WEBDRIVER_BIDI), whether shipping Safari enables it is unknown.",
+      "plannedProbe": "On macOS with Safari 27.3: check safaridriver BiDi availability (webSocketUrl capability); if present, run the BiDi runner; otherwise record \"no preload mechanism\"",
+      "preloadBeforeFirstStatement": null,
+      "realm": "paint-worklet",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "Source/WebKit/UIProcess/Automation/protocol/BidiScript.json",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "testPage": "tools/collectors/realm-reach/pages/index.html"
+    }
+  ],
+  "revision": "probe pages tools/collectors/realm-reach/pages/",
+  "testPages": {
+    "criterion": "Each realm evaluates `typeof self.__devicelabPreload !== \"undefined\"` as its first statement and reports it (fetch to /report; the audio worklet reports through its AudioWorkletNode port; the paint worklet paints green/red and the runner reads the pixel from a screenshot). A baseline run with no preload must report false everywhere for the result to count.",
+    "index": "tools/collectors/realm-reach/pages/index.html",
+    "realms": [
+      "window",
+      "iframe-same-origin",
+      "iframe-cross-site",
+      "iframe-srcdoc",
+      "iframe-about-blank",
+      "popup",
+      "dedicated-worker",
+      "nested-dedicated-worker",
+      "blob-worker",
+      "shared-worker",
+      "service-worker",
+      "audio-worklet",
+      "paint-worklet"
+    ]
+  }
+}

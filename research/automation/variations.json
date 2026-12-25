@@ -1,0 +1,525 @@
+{
+  "captures": "none yet (needs-probe on reference hosts)",
+  "generated": "2026-12-20",
+  "probe": "variations-capture",
+  "records": [
+    {
+      "definedIn": "components/variations/variations_switches.cc:121",
+      "description": "Accept an empty signature when loading a variations seed. This is for testing purposes.",
+      "id": "--accept-empty-variations-seed-signature",
+      "review": "draft",
+      "role": "seed-source",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "121",
+          "path": "components/variations/variations_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--accept-empty-variations-seed-signature"
+    },
+    {
+      "definedIn": "base/base_switches.h:36",
+      "description": "Configure the background threadpool field trial.",
+      "id": "--background-thread-pool-field-trial",
+      "review": "draft",
+      "role": "internal",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36",
+          "path": "base/base_switches.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--background-thread-pool-field-trial"
+    },
+    {
+      "definedIn": "base/base_switches.h:18",
+      "description": "Comma-separated list of feature names to disable. See also kEnableFeatures.",
+      "id": "--disable-features",
+      "review": "draft",
+      "role": "pin-feature-state",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "18",
+          "path": "base/base_switches.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--disable-features"
+    },
+    {
+      "definedIn": "components/variations/variations_switches.cc:11",
+      "description": "Disable field trial tests configured in fieldtrial_testing_config.json.",
+      "id": "--disable-field-trial-config",
+      "review": "draft",
+      "role": "testing-config",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "11",
+          "path": "components/variations/variations_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--disable-field-trial-config"
+    },
+    {
+      "definedIn": "components/variations/variations_switches.cc:14",
+      "description": "Disable variations safe mode.",
+      "id": "--disable-variations-safe-mode",
+      "review": "draft",
+      "role": "safe-mode",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "14",
+          "path": "components/variations/variations_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--disable-variations-safe-mode"
+    },
+    {
+      "definedIn": "components/variations/variations_switches.cc:133",
+      "description": "Disable fetching of variations seed from the server for testing.",
+      "id": "--disable-variations-seed-fetch",
+      "review": "draft",
+      "role": "seed-source",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "133",
+          "path": "components/variations/variations_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--disable-variations-seed-fetch"
+    },
+    {
+      "definedIn": "components/variations/variations_switches.cc:20",
+      "description": "Disables throttling for fetching the variations seed on mobile platforms. The seed will be fetched on startup and every time the app enters the foreground, regardless of the time passed in between the fetches. On Desktop, this switch has no effect (the seed is fetched periodically instead).",
+      "id": "--disable-variations-seed-fetch-throttling",
+      "review": "draft",
+      "role": "seed-source",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "20",
+          "path": "components/variations/variations_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--disable-variations-seed-fetch-throttling"
+    },
+    {
+      "definedIn": "base/base_switches.h:30",
+      "description": "Comma-separated list of feature names to enable. See also kDisableFeatures.",
+      "id": "--enable-features",
+      "review": "draft",
+      "role": "pin-feature-state",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "30",
+          "path": "base/base_switches.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--enable-features"
+    },
+    {
+      "definedIn": "components/variations/variations_switches.cc:37",
+      "description": "Enable field trial tests configured in fieldtrial_testing_config.json. If the \"disable_fieldtrial_testing_config\" GN flag is set to true, then this switch is a no-op. Otherwise, for non-Chrome branded builds, the testing config is already applied by default, unless the \"--disable-field-trial-config\", \"--force-fieldtrials\", and/or \"--variations-server-url\" switches are passed. It is however possible to apply the testing config as well as specify additional field trials (using \"--force-fieldtrials\") by using this switch. For Chrome-branded builds, the testing config is not enabled by default, so this switch is required to enable it. If this switch is set to \"benchmarking\", it enables variations benchmarking mode, which skips experiments that are disabled for benchmarking.",
+      "id": "--enable-field-trial-config",
+      "review": "draft",
+      "role": "testing-config",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "37",
+          "path": "components/variations/variations_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--enable-field-trial-config"
+    },
+    {
+      "definedIn": "components/variations/variations_switches.cc:116",
+      "description": "Enables delta-compression when fetching a new seed via the \"first run\" code path on Android.",
+      "id": "--enable-finch-seed-delta-compression",
+      "review": "draft",
+      "role": "seed-source",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "116",
+          "path": "components/variations/variations_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--enable-finch-seed-delta-compression"
+    },
+    {
+      "definedIn": "components/variations/variations_switches.cc:42",
+      "description": "Fakes the channel of the browser for purposes of Variations filtering. This is to be used for testing only. Possible values are \"stable\", \"beta\", \"dev\" and \"canary\". This works for official builds as well.",
+      "id": "--fake-variations-channel",
+      "review": "draft",
+      "role": "filter-override",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "42",
+          "path": "components/variations/variations_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--fake-variations-channel"
+    },
+    {
+      "definedIn": "components/variations/variations_switches.cc:50",
+      "description": "Fakes the platform of the browser for variations seed fetching and field trial filtering. Possible values are as follows: \"android\", \"android_desktop\", \"android_webview\", \"chromeos\", \"fuchsia\", \"ios\", \"linux\", \"mac\", and \"win\".  Intended only for testing.",
+      "id": "--fake-variations-platform",
+      "review": "draft",
+      "role": "filter-override",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "50",
+          "path": "components/variations/variations_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--fake-variations-platform"
+    },
+    {
+      "definedIn": "base/base_switches.h:47",
+      "description": "Handle to the shared memory segment containing field trial state that is to be shared between processes. The argument to this switch is made of segments separated by commas: - The platform-specific handle id for the shared memory as a string. - (Windows only) i=inherited by duplication or p=child must open parent. - The high 64 bits of the shared memory block GUID. - The low 64 bits of the shared memory block GUID. - The size of the shared memory segment as a string.",
+      "id": "--field-trial-handle",
+      "review": "draft",
+      "role": "internal",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "47",
+          "path": "base/base_switches.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--field-trial-handle"
+    },
+    {
+      "definedIn": "components/variations/variations_switches.cc:60",
+      "description": "This option can be used to force parameters of field trials when testing changes locally. The argument is a param list of (key, value) pairs prefixed by an associated (trial, group) pair. You specify the param list for multiple (trial, group) pairs with a comma separator. Example:   \"Trial1.Group1:k1/v1/k2/v2,Trial2.Group2:k3/v3/k4/v4\" Trial names, groups names, parameter names, and value should all be URL escaped for all non-alphanumeric characters.",
+      "id": "--force-fieldtrial-params",
+      "review": "draft",
+      "role": "pin-feature-state",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "60",
+          "path": "components/variations/variations_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--force-fieldtrial-params"
+    },
+    {
+      "definedIn": "base/base_switches.h:57",
+      "description": "This option can be used to force field trials when testing changes locally. The argument is a list of name and value pairs, separated by slashes. If a trial name is prefixed with an asterisk, that trial will start activated. For example, the following argument defines two trials, with the second one activated: \"GoogleNow/Enable/*MaterialDesignNTP/Default/\" This option can also be used by the browser process to send the list of trials to a non-browser process, using the same format. See FieldTrialList::CreateTrialsFromString() in field_trial.h for details.",
+      "id": "--force-fieldtrials",
+      "review": "draft",
+      "role": "pin-feature-state",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "57",
+          "path": "base/base_switches.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--force-fieldtrials"
+    },
+    {
+      "definedIn": "components/variations/variations_switches.cc:108",
+      "description": "Specifies a custom URL for the server to use as an insecure fallback when requests to |kVariationsServerURL| fail. Requests to this URL will be encrypted.",
+      "id": "--variations-insecure-server-url",
+      "review": "draft",
+      "role": "seed-source",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "108",
+          "path": "components/variations/variations_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--variations-insecure-server-url"
+    },
+    {
+      "definedIn": "components/variations/variations_switches.cc:85",
+      "description": "Allows overriding the country used for evaluating variations. This is similar to the \"Override Variations Country\" entry on chrome://translate-internals, but is exposed as a command-line flag to allow testing First Run scenarios. Additionally, unlike chrome://translate-internals, the value isn't persisted across sessions.",
+      "id": "--variations-override-country",
+      "review": "draft",
+      "role": "filter-override",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "85",
+          "path": "components/variations/variations_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--variations-override-country"
+    },
+    {
+      "definedIn": "components/variations/variations_switches.cc:89",
+      "description": "Allows overriding the administrative area code used for evaluating variations and regional eligibility features.",
+      "id": "--variations-override-geo-level-1",
+      "review": "draft",
+      "role": "filter-override",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "89",
+          "path": "components/variations/variations_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--variations-override-geo-level-1"
+    },
+    {
+      "definedIn": "components/variations/variations_switches.cc:98",
+      "description": "Specifies the value of the variations seed corpus to use. When unspecified or unrecognized, the default corpus will be used.",
+      "id": "--variations-seed-corpus",
+      "review": "draft",
+      "role": "filter-override",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "98",
+          "path": "components/variations/variations_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--variations-seed-corpus"
+    },
+    {
+      "definedIn": "components/variations/variations_switches.cc:112",
+      "description": "Override the time interval between each variation seed fetches. Unit is in minutes. The minimum is 1 minute. The default is 30 minutes.",
+      "id": "--variations-seed-fetch-interval",
+      "review": "draft",
+      "role": "seed-source",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "112",
+          "path": "components/variations/variations_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--variations-seed-fetch-interval"
+    },
+    {
+      "definedIn": "components/variations/variations_switches.cc:78",
+      "description": "Used to share variations seed version with child processes.",
+      "id": "--variations-seed-version",
+      "review": "draft",
+      "role": "internal",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "78",
+          "path": "components/variations/variations_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--variations-seed-version"
+    },
+    {
+      "definedIn": "components/variations/variations_switches.cc:103",
+      "description": "Specifies a custom URL for the server which reports variation data to the client. Specifying this switch enables the Variations service on unofficial builds. See variations_service.cc.",
+      "id": "--variations-server-url",
+      "review": "draft",
+      "role": "seed-source",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "103",
+          "path": "components/variations/variations_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--variations-server-url"
+    },
+    {
+      "definedIn": "components/variations/variations_switches.cc:130",
+      "description": "Use features defined in the value. Use this flag to reproduce experiments related issues. Copy 'Command-line Variations' value from chrome://version page. Save it to a file and pass it via this flag. The value is a base64 encoded JSON format produced by `variations::VariationsCommandLine::WriteToString`.",
+      "id": "--variations-state-file",
+      "review": "draft",
+      "role": "pin-feature-state",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "130",
+          "path": "components/variations/variations_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--variations-state-file"
+    },
+    {
+      "definedIn": "components/variations/variations_switches.cc:94",
+      "description": "Specifies the location of a seed file for Local State's seed to be populated from. The seed file must be in json format with the keys |kVariationsCompressedSeed| and |kVariationsSeedSignature|.",
+      "id": "--variations-test-seed-path",
+      "review": "draft",
+      "role": "seed-source",
+      "seeAlso": "research/emulation/chromium-switches.json",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "94",
+          "path": "components/variations/variations_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": "--variations-test-seed-path"
+    },
+    {
+      "definedIn": "components/variations/variations_switches.cc:130",
+      "description": "The --variations-state-file description says to copy the \"Command-line Variations\" value from chrome://version to reproduce an experiment state; reading active variations from chrome://version and from Local State on an ordinary install is the variations-capture probe.",
+      "id": "fact:chrome-version-variations",
+      "review": "draft",
+      "role": "fact",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "124-130",
+          "path": "components/variations/variations_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": null
+    },
+    {
+      "definedIn": "components/variations/service/variations_service.cc",
+      "description": "Seed fetching is enabled only in GOOGLE_CHROME_BRANDING builds (unless --disable-variations-seed-fetch); unofficial builds fetch only with --variations-server-url. Chrome for Testing is a separate flavour (is_chrome_for_testing) \"not compatible with is_chrome_branded\", so it does not fetch a seed by default.",
+      "id": "fact:seed-fetch-branding",
+      "review": "draft",
+      "role": "fact",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "290-309",
+          "path": "components/variations/service/variations_service.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "8-29",
+          "path": "build/config/chrome_build.gni",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": null
+    },
+    {
+      "definedIn": "testing/variations/README.md",
+      "description": "fieldtrial_testing_config.json is the default for Chromium developer builds and Chrome for Testing builds; Chrome branded builds do not use it by default but can with --enable-field-trial-config. An experiment that touches a feature explicitly overridden with --enable-features/--disable-features is skipped.",
+      "id": "fact:testing-config-scope",
+      "review": "draft",
+      "role": "fact",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "6-29",
+          "path": "testing/variations/README.md",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "switch": null
+    }
+  ]
+}

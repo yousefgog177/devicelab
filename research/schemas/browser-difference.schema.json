@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/browser-difference.schema.json",
+  "title": "Browser difference records (research/browsers/differences.json)",
+  "type": "object",
+  "required": [
+    "generated",
+    "featureAreas",
+    "records"
+  ],
+  "properties": {
+    "generated": {
+      "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/date"
+    },
+    "featureAreas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "area",
+        "kind",
+        "description",
+        "values",
+        "status",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^diff-[a-z0-9-]+$"
+        },
+        "area": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "difference",
+            "version-history",
+            "no-known-difference",
+            "pending-probe"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "values": {
+          "type": "object",
+          "properties": {
+            "chromium": {},
+            "chrome": {},
+            "edge": {},
+            "brave": {},
+            "gecko": {},
+            "webkit": {}
+          },
+          "additionalProperties": false
+        },
+        "since": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "family",
+              "version",
+              "change"
+            ],
+            "properties": {
+              "family": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "change": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "status": {
+          "enum": [
+            "sourced",
+            "needs-probe",
+            "probed",
+            "unverified"
+          ]
+        },
+        "probe": {
+          "type": "object",
+          "required": [
+            "test",
+            "expect"
+          ],
+          "properties": {
+            "test": {
+              "type": "string"
+            },
+            "expect": {
+              "type": "string"
+            },
+            "families": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "sources": {
+          "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/review"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "needs-probe"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "probe"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

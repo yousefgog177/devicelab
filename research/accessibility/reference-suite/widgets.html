@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>R12 widgets</title></head>
+<body>
+<details data-ax="details"><summary data-ax="summary">More</summary>Body</details>
+<details name="g" data-ax="details-grouped"><summary data-ax="summary-grouped">Grouped</summary>x</details>
+<dialog data-ax="dialog-open" open aria-label="Open dialog"><button>OK</button></dialog>
+<div role="tablist" data-ax="tablist"><button role="tab" aria-selected="true" data-ax="tab">Tab 1</button><button role="tab" aria-selected="false">Tab 2</button></div>
+<div role="tabpanel" data-ax="tabpanel" aria-label="Panel">Panel</div>
+<ul role="tree" data-ax="tree" aria-label="Tree"><li role="treeitem" aria-expanded="true" data-ax="treeitem" aria-level="1">Node</li></ul>
+<div role="menubar" data-ax="menubar"><div role="menuitem" data-ax="menuitem">File</div><div role="menuitemcheckbox" aria-checked="true" data-ax="menuitemcheckbox">Opt</div></div>
+<div role="combobox" aria-expanded="false" aria-controls="lb" data-ax="aria-combobox" tabindex="0">Pick</div><ul role="listbox" id="lb" data-ax="aria-listbox"><li role="option" data-ax="aria-option">x</li></ul>
+<div role="alert" data-ax="alert">Alert!</div><div role="status" data-ax="status">Status</div><div aria-live="polite" data-ax="live-polite">Live</div>
+<div role="slider" aria-valuenow="5" aria-valuemin="0" aria-valuemax="10" tabindex="0" data-ax="aria-slider" aria-label="Volume"></div>
+<div role="switch" aria-checked="true" tabindex="0" data-ax="aria-switch">Wifi</div>
+<button popovertarget="pop" data-ax="popover-invoker">Show</button><div popover id="pop" data-ax="popover">Popover</div>
+<div contenteditable="true" data-ax="contenteditable">Editable</div>
+<canvas data-ax="canvas" width="10" height="10">fallback</canvas>
+<video data-ax="video" controls></video><audio data-ax="audio" controls></audio>
+<iframe data-ax="iframe" title="Frame" srcdoc="<button>In frame</button>"></iframe>
+</body></html>

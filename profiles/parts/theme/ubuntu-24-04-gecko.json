@@ -1,0 +1,127 @@
+{
+  "$schema": "../../../packages/schema/json-schema/part.schema.json",
+  "kind": "theme",
+  "id": "ubuntu-24-04-gecko",
+  "version": 2,
+  "data": {
+    "family": "gecko",
+    "os": "ubuntu-24.04"
+  },
+  "provenance": {
+    "data.family": {
+      "field": "browser",
+      "note": "subject definition: engine family of firefox-162",
+      "record": "research/os/harvest-status.json#ubuntu-24.04/firefox-162"
+    },
+    "data.os": {
+      "field": "os",
+      "note": "subject definition: the OS of the planned harvest",
+      "record": "research/os/harvest-status.json#ubuntu-24.04/firefox-162"
+    }
+  },
+  "meta": {
+    "contentSha256": "cad7dfd17f590fba05c31230438e205705de60f9e2a8a286b0ff4271395c5e5e",
+    "counts": {
+      "inferred": 0,
+      "measured": 0,
+      "missing": 8,
+      "public": 0,
+      "unlabelled": 2
+    },
+    "crossChecks": {
+      "single-source": 2
+    },
+    "generated": "2026-12-20",
+    "generator": "packages/data-pipeline (generateParts)",
+    "harvest": {
+      "browsers": [
+        "firefox-162"
+      ],
+      "captures": [
+        "default and per-script fallback font choices",
+        "emoji font",
+        "focus ring and selection colours",
+        "keyboard layout maps and IME behaviour",
+        "native theme: form-control and scrollbar renderings and metrics",
+        "speech-synthesis voices",
+        "system colours (light, dark) and forced-colours contrast themes",
+        "theme engine per control (browser-drawn vs OS)",
+        "wheel and scrolling behaviour"
+      ],
+      "file": "research/os/harvest-status.json",
+      "status": "needs-probe"
+    },
+    "label": "Theme for ubuntu-24.04 with the gecko engine family (generated from research)",
+    "missing": {
+      "data.accentColor": {
+        "field": "captures",
+        "probe": "Harvest probe in full mode on a ubuntu-24.04 reference host with firefox-162: render the control/scrollbar/colour test pages, read getComputedStyle for system colours under each colour scheme and contrast theme, enumerate speechSynthesis.getVoices(), and record fallback fonts via the DevTools CSS.getPlatformFontsForNode (Chromium) or document.fonts/inspector equivalents (Firefox).",
+        "reason": "OS default accent colour (AccentColor): every harvest of ubuntu-24.04 with firefox-162 is needs-probe in research/os/harvest-status.json; no harvest has run",
+        "record": "research/os/harvest-status.json#ubuntu-24.04/firefox-162",
+        "status": "needs-probe"
+      },
+      "data.colorSchemes": {
+        "field": "captures",
+        "probe": "Harvest probe in full mode on a ubuntu-24.04 reference host with firefox-162: render the control/scrollbar/colour test pages, read getComputedStyle for system colours under each colour scheme and contrast theme, enumerate speechSynthesis.getVoices(), and record fallback fonts via the DevTools CSS.getPlatformFontsForNode (Chromium) or document.fonts/inspector equivalents (Firefox).",
+        "reason": "system colours per colour scheme (light, dark): every harvest of ubuntu-24.04 with firefox-162 is needs-probe in research/os/harvest-status.json; no harvest has run",
+        "record": "research/os/harvest-status.json#ubuntu-24.04/firefox-162",
+        "status": "needs-probe"
+      },
+      "data.contrastThemes": {
+        "field": "captures",
+        "probe": "Harvest probe in full mode on a ubuntu-24.04 reference host with firefox-162: render the control/scrollbar/colour test pages, read getComputedStyle for system colours under each colour scheme and contrast theme, enumerate speechSynthesis.getVoices(), and record fallback fonts via the DevTools CSS.getPlatformFontsForNode (Chromium) or document.fonts/inspector equivalents (Firefox).",
+        "reason": "forced-colours contrast theme colour sets: every harvest of ubuntu-24.04 with firefox-162 is needs-probe in research/os/harvest-status.json; no harvest has run",
+        "record": "research/os/harvest-status.json#ubuntu-24.04/firefox-162",
+        "status": "needs-probe"
+      },
+      "data.controls": {
+        "field": "captures",
+        "probe": "Harvest probe in full mode on a ubuntu-24.04 reference host with firefox-162: render the control/scrollbar/colour test pages, read getComputedStyle for system colours under each colour scheme and contrast theme, enumerate speechSynthesis.getVoices(), and record fallback fonts via the DevTools CSS.getPlatformFontsForNode (Chromium) or document.fonts/inspector equivalents (Firefox).",
+        "reason": "form-control intrinsic sizes, padding, borders and baselines per state: every harvest of ubuntu-24.04 with firefox-162 is needs-probe in research/os/harvest-status.json; no harvest has run",
+        "record": "research/os/harvest-status.json#ubuntu-24.04/firefox-162",
+        "status": "needs-probe"
+      },
+      "data.focusAndSelection": {
+        "field": "captures",
+        "probe": "Harvest probe in full mode on a ubuntu-24.04 reference host with firefox-162: render the control/scrollbar/colour test pages, read getComputedStyle for system colours under each colour scheme and contrast theme, enumerate speechSynthesis.getVoices(), and record fallback fonts via the DevTools CSS.getPlatformFontsForNode (Chromium) or document.fonts/inspector equivalents (Firefox).",
+        "reason": "focus ring and selection colours: every harvest of ubuntu-24.04 with firefox-162 is needs-probe in research/os/harvest-status.json; no harvest has run",
+        "record": "research/os/harvest-status.json#ubuntu-24.04/firefox-162",
+        "status": "needs-probe"
+      },
+      "data.scrollbar": {
+        "field": "captures",
+        "probe": "Harvest probe in full mode on a ubuntu-24.04 reference host with firefox-162: render the control/scrollbar/colour test pages, read getComputedStyle for system colours under each colour scheme and contrast theme, enumerate speechSynthesis.getVoices(), and record fallback fonts via the DevTools CSS.getPlatformFontsForNode (Chromium) or document.fonts/inspector equivalents (Firefox).",
+        "reason": "scrollbar style (classic or overlay), arrows, auto-hide and the width it takes: every harvest of ubuntu-24.04 with firefox-162 is needs-probe in research/os/harvest-status.json; no harvest has run",
+        "record": "research/os/harvest-status.json#ubuntu-24.04/firefox-162",
+        "status": "needs-probe"
+      },
+      "data.scrollbarWidth": {
+        "field": "captures",
+        "probe": "Harvest probe in full mode on a ubuntu-24.04 reference host with firefox-162: render the control/scrollbar/colour test pages, read getComputedStyle for system colours under each colour scheme and contrast theme, enumerate speechSynthesis.getVoices(), and record fallback fonts via the DevTools CSS.getPlatformFontsForNode (Chromium) or document.fonts/inspector equivalents (Firefox).",
+        "reason": "classic scrollbar thickness in CSS px: every harvest of ubuntu-24.04 with firefox-162 is needs-probe in research/os/harvest-status.json; no harvest has run",
+        "record": "research/os/harvest-status.json#ubuntu-24.04/firefox-162",
+        "status": "needs-probe"
+      },
+      "data.systemColors": {
+        "field": "captures",
+        "probe": "Harvest probe in full mode on a ubuntu-24.04 reference host with firefox-162: render the control/scrollbar/colour test pages, read getComputedStyle for system colours under each colour scheme and contrast theme, enumerate speechSynthesis.getVoices(), and record fallback fonts via the DevTools CSS.getPlatformFontsForNode (Chromium) or document.fonts/inspector equivalents (Firefox).",
+        "reason": "computed value of every CSS system colour: every harvest of ubuntu-24.04 with firefox-162 is needs-probe in research/os/harvest-status.json; no harvest has run",
+        "record": "research/os/harvest-status.json#ubuntu-24.04/firefox-162",
+        "status": "needs-probe"
+      }
+    },
+    "note": "Generated from research by @devicelab/data-pipeline. Only the subject (OS and engine family) is defined: research has no harvested appearance values yet, so every appearance value is listed missing with its probe.",
+    "reference": false,
+    "review": {
+      "draft": 2
+    },
+    "sources": [
+      "devicelab-harvest-plan"
+    ],
+    "status": "preview",
+    "subject": {
+      "file": "research/os/harvest-status.json",
+      "id": "ubuntu-24.04/firefox-162"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devicelab scene: text-cjk</title>
+<!-- devicelab capture kit DOM scene (kit 0.3.0): Chinese (Simplified and Traditional), Japanese and Korean with system
+     fallback. The lang attribute selects the per-locale fallback font, so it is set on every block. -->
+<style>
+html, body { margin: 0; padding: 0; width: 800px; height: 600px; overflow: hidden; background: #fff; color: #000; }
+body { font: 16px/1.5 sans-serif; padding: 6px 10px; box-sizing: border-box; }
+p { margin: 0 0 6px; }
+.serif { font-family: serif; }
+.s12 { font-size: 12px; } .s20 { font-size: 20px; } .s32 { font-size: 32px; line-height: 1.25; }
+.v { writing-mode: vertical-rl; height: 150px; float: right; margin-left: 12px; font-size: 18px; }
+</style>
+</head>
+<body>
+<p class="v" lang="ja" data-fp="ja-vertical">縦書きの日本語。句読点、「括弧」とー長音。</p>
+<p lang="zh-Hans" data-fp="zh-Hans">我能吞下玻璃而不伤身体。简体中文：汉字、标点符号，以及数字 2026 年。</p>
+<p lang="zh-Hant" data-fp="zh-Hant">我能吞下玻璃而不傷身體。繁體中文：漢字、標點符號。</p>
+<p lang="ja" data-fp="ja">私はガラスを食べられます。それは私を傷つけません。ひらがな、カタカナ、漢字。</p>
+<p lang="ko" data-fp="ko">나는 유리를 먹을 수 있어요. 그래도 아프지 않아요. 한글 자모 ㄱㄴㄷ.</p>
+<p lang="zh-Hans" class="serif" data-fp="zh-Hans-serif">衬线体：我能吞下玻璃而不伤身体。</p>
+<p lang="ja" class="serif" data-fp="ja-serif">明朝体：私はガラスを食べられます。</p>
+<p lang="ko" class="serif" data-fp="ko-serif">명조체: 나는 유리를 먹을 수 있어요.</p>
+<p lang="ja" class="s12" data-fp="ja-12px">12px 小さい文字：東京都千代田区、漢字かな交じり文。</p>
+<p lang="zh-Hans" class="s20" data-fp="zh-Hans-20px">20px 汉字测试：永字八法</p>
+<p lang="ja" class="s32" data-fp="ja-32px">32px 永 あ ア</p>
+<p lang="ko" class="s32" data-fp="ko-32px">32px 한 글 똠</p>
+<p lang="en" data-fp="mixed-latin-cjk">Mixed: Latin text 漢字 かな 한글 Latin again, 全角ＡＢＣ１２３ and half-width ｱｲｳ.</p>
+<script>
+window.__devicelabScene = { scene: 'text-cjk', version: 1, ready: (async () => { await document.fonts.ready; return { langs: ['zh-Hans', 'zh-Hant', 'ja', 'ko'], writingModes: ['horizontal-tb', 'vertical-rl'] }; })() };
+</script>
+</body>
+</html>

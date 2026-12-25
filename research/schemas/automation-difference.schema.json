@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/automation-difference.schema.json",
+  "title": "One difference between an automated session and an ordinary install, with its page-visible effect",
+  "type": "object",
+  "required": [
+    "records"
+  ],
+  "properties": {
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "derivedFrom": {
+      "type": "array"
+    },
+    "note": {
+      "type": "string"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "browser",
+        "version",
+        "framework",
+        "item",
+        "class",
+        "pageVisibleEffect",
+        "observed",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "browser": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "framework": {
+          "type": "string"
+        },
+        "frameworkVersion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "category": {
+          "type": "string"
+        },
+        "item": {
+          "type": "string"
+        },
+        "condition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "class": {
+          "enum": [
+            "page-behaviour",
+            "automation-indicator",
+            "profile-hygiene",
+            "diagnostics"
+          ]
+        },
+        "pageVisibleEffect": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "effectSource": {
+          "type": "string"
+        },
+        "observed": {
+          "enum": [
+            "needs-probe",
+            "confirmed",
+            "not-observed"
+          ]
+        },
+        "probe": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      }
+    }
+  }
+}

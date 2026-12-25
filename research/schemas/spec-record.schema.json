@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/spec-record.schema.json",
+  "title": "R1 web platform spec records: one file per API group (research/specs/<group>.json)",
+  "description": "Written by tools/collectors/spec-values/build.mjs. Each record describes one IDL member, media feature or ECMAScript built-in whose value a profile field influences (plans/01-research.md R1 Output).",
+  "type": "object",
+  "required": ["collector", "revision", "generated", "group", "title", "profileFields", "records"],
+  "properties": {
+    "collector": { "type": "string" },
+    "revision": { "type": "string" },
+    "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "group": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "title": { "type": "string" },
+    "profileFields": { "type": "array", "items": { "type": "string" } },
+    "summary": { "type": "string" },
+    "records": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/record" } }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["api", "kind", "group", "spec", "exposure", "secureContext", "valueRules", "wpt", "sources", "review"],
+      "properties": {
+        "api": { "type": "string", "description": "Script-visible path (navigator.deviceMemory), Interface.member, '@media (feature)' or an ECMAScript built-in path" },
+        "kind": { "enum": ["idl-attribute", "idl-operation", "idl-const", "idl-dict-member", "idl-interface", "media-feature", "ecmascript"] },
+        "group": { "type": "string" },
+        "interface": { "type": "string" },
+        "member": { "type": ["string", "null"] },
+        "definedOn": { "type": "string", "description": "IDL container that defines the member (interface, partial interface or mixin)" },
+        "hosts": { "type": "array", "items": { "type": "string" } },
+        "via": { "type": "string", "description": "For dictionary members and non-global interfaces: the API that returns them" },
+        "spec": {
+          "type": "object",
+          "required": ["url", "anchor"],
+          "properties": {
+            "url": { "type": ["string", "null"] },
+            "shortname": { "type": "string" },
+            "title": { "type": "string" },
+            "status": { "type": ["string", "null"] },
+            "anchor": { "type": "string" },
+            "anchorVerified": { "enum": ["verified", "not-found", "no-webref-ids", "no-fragment"] },
+            "trUrl": { "type": "string" },
+            "specRevision": { "type": "string" },
+            "crawled": { "type": "string" }
+          }
+        },
+        "type": { "type": ["string", "null"], "description": "IDL type (or CSS value syntax for media features)" },
+        "signature": { "type": "string" },
+        "readonly": { "type": "boolean" },
+        "static": { "type": "boolean" },
+        "extAttrs": { "type": "array", "items": { "type": "string" } },
+        "exposure": { "type": "array", "items": { "type": "string" }, "description": "Global scopes ([Exposed] resolved through partials and mixins): Window, Worker (all worker globals), DedicatedWorker, SharedWorker, ServiceWorker, Worklet..., '*' for ECMAScript built-ins; empty for dictionary members" },
+        "secureContext": { "type": ["boolean", "null"] },
+        "sameObject": { "type": "boolean" },
+        "overloads": { "type": "integer" },
+        "profileFields": { "type": "array", "items": { "type": "string" } },
+        "valueRules": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "status": { "enum": ["spec-rule", "idl-enum", "idl-only", "needs-probe", "unverified"], "description": "spec-rule: rules read from spec prose or a spec table; idl-enum: enum or constant from IDL; idl-only: only the IDL type's range is known; needs-probe: depends on observation" },
+            "type": { "type": "string" },
+            "range": { "type": "object", "properties": { "min": {}, "max": {} } },
+            "enum": { "type": "array" },
+            "rounding": { "type": "string" },
+            "constant": {},
+            "derivedFrom": { "type": "string", "description": "Profile field(s) the value derives from" },
+            "note": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "wpt": { "type": "array", "items": { "type": "string", "pattern": "/$" }, "description": "WPT directories at the pinned WPT commit" },
+        "wptFiles": {
+          "type": "array",
+          "items": { "type": "object", "required": ["path", "match"], "properties": { "path": { "type": "string" }, "match": { "type": "array", "items": { "enum": ["idlharness", "filename", "text"] } } } }
+        },
+        "wptNone": { "type": "object", "required": ["reason"], "properties": { "reason": { "type": "string" } } },
+        "otherTests": {
+          "type": "array",
+          "items": { "type": "object", "required": ["repo", "revision", "path", "exists"], "properties": { "repo": { "type": "string" }, "revision": { "type": "string" }, "path": { "type": "string" }, "exists": { "type": "boolean" } } }
+        },
+        "bcd": { "type": "object", "required": ["key", "support"], "properties": { "key": { "type": "string" }, "support": { "type": "object" } } },
+        "sources": { "$ref": "common.schema.json#/$defs/sources" },
+        "review": { "$ref": "common.schema.json#/$defs/review" }
+      },
+      "allOf": [
+        {
+          "$comment": "Exit check R1.2: a record lists at least one WPT path or records that none exists.",
+          "if": { "properties": { "wpt": { "maxItems": 0 } } },
+          "then": { "required": ["wptNone"] }
+        }
+      ]
+    }
+  }
+}

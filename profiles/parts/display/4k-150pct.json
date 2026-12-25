@@ -1,0 +1,146 @@
+{
+  "$schema": "../../../packages/schema/json-schema/part.schema.json",
+  "kind": "display",
+  "id": "4k-150pct",
+  "version": 1,
+  "data": {
+    "colorDepth": 24,
+    "height": 2160,
+    "orientation": "landscape-primary",
+    "scaleFactor": 1.5,
+    "width": 3840
+  },
+  "provenance": {
+    "data.colorDepth": {
+      "confidence": {
+        "band": "medium",
+        "basis": "S15: Chromium reports 24 unless the display is HDR",
+        "score": 0.7
+      },
+      "field": "colorDepth",
+      "note": "Chromium source rule: 24 bits for SDR displays, 30 with HDR; the HDR state of the device-farm monitor needs a probe",
+      "provenance": "public",
+      "record": "research/hardware/display.json#4k-150pct"
+    },
+    "data.height": {
+      "confidence": {
+        "band": "high",
+        "basis": "S14, S15, S16: display mode with the Windows scaling table and the Chromium/mutter scale code",
+        "score": 0.9
+      },
+      "field": "physical.height",
+      "note": "device pixels",
+      "provenance": "public",
+      "record": "research/hardware/display.json#4k-150pct"
+    },
+    "data.orientation": {
+      "confidence": {
+        "band": "high",
+        "basis": "S14, S15, S16: landscape mode",
+        "score": 0.9
+      },
+      "field": "orientation",
+      "provenance": "public",
+      "record": "research/hardware/display.json#4k-150pct"
+    },
+    "data.scaleFactor": {
+      "confidence": {
+        "band": "high",
+        "basis": "S14, S15, S16: display mode with the Windows scaling table and the Chromium/mutter scale code",
+        "score": 0.9
+      },
+      "field": "scaleFactor",
+      "provenance": "public",
+      "record": "research/hardware/display.json#4k-150pct"
+    },
+    "data.width": {
+      "confidence": {
+        "band": "high",
+        "basis": "S14, S15, S16: display mode with the Windows scaling table and the Chromium/mutter scale code",
+        "score": 0.9
+      },
+      "field": "physical.width",
+      "note": "device pixels",
+      "provenance": "public",
+      "record": "research/hardware/display.json#4k-150pct"
+    }
+  },
+  "meta": {
+    "contentSha256": "40b1fe441bcf17e1b1493188dafd388a7820632e42f1de8edefe54e1f7a51d1d",
+    "counts": {
+      "inferred": 0,
+      "measured": 0,
+      "missing": 6,
+      "public": 5,
+      "unlabelled": 0
+    },
+    "crossChecks": {
+      "agree": 3,
+      "single-source": 2
+    },
+    "cssSize": {
+      "height": 1440,
+      "note": "research css size (ScaleToEnclosingRect); not a part field",
+      "width": 2560
+    },
+    "generated": "2026-12-20",
+    "generator": "packages/data-pipeline (generateParts)",
+    "label": "3840x2160 at 150% (generated from research)",
+    "missing": {
+      "data.avail": {
+        "field": "perOs",
+        "reason": "the part has no OS-independent default layout; per-OS layouts are under availByLayout",
+        "record": "research/hardware/display.json#4k-150pct",
+        "status": "needs-probe"
+      },
+      "data.availByLayout.ubuntu-24-04-default": {
+        "field": "perOs.ubuntu-24.04.avail",
+        "probe": "read screen.availLeft/availTop/availWidth/availHeight on a ubuntu-24.04 reference host with the default layout",
+        "reason": "Depends on the GNOME Shell top bar and Ubuntu dock and on how each browser reads the work area under Wayland or X11.",
+        "record": "research/hardware/display.json#4k-150pct",
+        "status": "needs-probe"
+      },
+      "data.availByLayout.windows-11-default": {
+        "field": "perOs.windows-11.avail",
+        "probe": "read screen.availLeft/availTop/availWidth/availHeight on a windows-11 reference host with the default layout",
+        "reason": "available area for the default windows-11 layout is not confirmed. Research derives 2560x1392 (enclosing((physical height - 48 DIP taskbar x scale) / scale); taskbar at the bottom, default size, not auto-hidden) but marks it needs-probe; not carried as a value.",
+        "record": "research/hardware/display.json#4k-150pct",
+        "status": "needs-probe"
+      },
+      "data.gamut": {
+        "field": "gamut",
+        "reason": "research status assumed: Generic SDR desktop monitor assumed for M1; confirm the device-farm monitor with matchMedia(\"(color-gamut: p3)\") by probe. Research assumes \"srgb\" for planning only.",
+        "record": "research/hardware/display.json#4k-150pct",
+        "status": "needs-probe"
+      },
+      "data.hdr": {
+        "field": "hdr",
+        "reason": "research status assumed: HDR off assumed; with HDR on Chromium reports colorDepth 30. Research assumes false for planning only.",
+        "record": "research/hardware/display.json#4k-150pct",
+        "status": "needs-probe"
+      },
+      "data.refreshRate": {
+        "field": "refreshRate",
+        "reason": "research status assumed: Not fixed by the M1 profile set; record the device-farm monitor rate by probe. Research assumes 60 for planning only.",
+        "record": "research/hardware/display.json#4k-150pct",
+        "status": "needs-probe"
+      }
+    },
+    "note": "Generated from research by @devicelab/data-pipeline. Not a reference part: no value comes from a reference host.",
+    "reference": false,
+    "review": {
+      "cross-checked": 3,
+      "draft": 2
+    },
+    "sources": [
+      "S14",
+      "S15",
+      "S16"
+    ],
+    "status": "preview",
+    "subject": {
+      "file": "research/hardware/display.json",
+      "id": "4k-150pct"
+    }
+  }
+}

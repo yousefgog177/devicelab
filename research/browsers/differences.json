@@ -1,0 +1,4998 @@
+{
+  "featureAreas": [
+    "platform-surface",
+    "dom",
+    "html-parser",
+    "forms",
+    "editing",
+    "event-loop",
+    "css",
+    "animation",
+    "layout",
+    "scrolling",
+    "fragmentation-print",
+    "geometry",
+    "text-fonts",
+    "paint-compositing",
+    "color-management",
+    "images",
+    "screenshots",
+    "canvas2d",
+    "webgl",
+    "webgpu",
+    "webnn",
+    "fetch",
+    "cookies",
+    "storage",
+    "navigation",
+    "workers",
+    "input",
+    "dialogs",
+    "accessibility",
+    "media",
+    "web-audio",
+    "eme",
+    "webxr-speech",
+    "permissions",
+    "browser-ui",
+    "extensions",
+    "profile-values",
+    "performance"
+  ],
+  "generated": "2026-12-20",
+  "note": "Each record lists values per family (chromium/gecko/webkit) and, where the Chromium-based browsers differ, per product (chrome/edge/brave). status \"sourced\" = backed by source or BCD; \"needs-probe\" = the difference probe must confirm or fill it. Record citations are in \"sources\" (the plan sample calls this field \"evidence\").",
+  "records": [
+    {
+      "area": "accessibility",
+      "description": "API presence differences in the accessibility area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 9). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-accessibility",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.Element.ariaOwnsElements (no)",
+            "api.ElementInternals.ariaOwnsElements (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.Element.ariaActionsElements",
+            "css.at-rules.media.prefers-reduced-transparency"
+          ],
+          "notFullySupported": 2,
+          "onlyThisFamily": 2
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.Element.ariaActionsElements (no)",
+            "css.at-rules.media.prefers-reduced-transparency (flag)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 2,
+          "onlyThisFamily": 0
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.Element.ariaActionsElements (no)",
+            "api.ElementInternals.ariaColIndexText (no)",
+            "api.ElementInternals.ariaDescription (no)",
+            "api.ElementInternals.ariaRowIndexText (no)",
+            "css.at-rules.media.prefers-reduced-transparency (no)",
+            "html.global_attributes.hidden.until-found (partial)",
+            "html.global_attributes.inert.ignores_find_in_page (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 7,
+          "onlyThisFamily": 0
+        }
+      }
+    },
+    {
+      "area": "animation",
+      "description": "API presence differences in the animation area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 27). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-animation",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.Element.animate.options_iterationComposite_parameter (no)",
+            "api.KeyframeEffect.iterationComposite (no)",
+            "css.properties.animation.animation-timeline_included (partial)",
+            "css.properties.offset-anchor.x-end (no)",
+            "css.properties.offset-anchor.x-start (no)",
+            "css.properties.offset-anchor.y-end (no)",
+            "css.properties.offset-anchor.y-start (no)",
+            "css.properties.offset-path.margin-box (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.AnimationTrigger",
+            "api.ViewTransition.transitionRoot",
+            "api.ViewTransition.waitUntil",
+            "css.properties.animation-trigger",
+            "css.properties.animation-trigger.none"
+          ],
+          "notFullySupported": 17,
+          "onlyThisFamily": 5
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.AnimationTrigger (no)",
+            "api.ViewTransition.transitionRoot (no)",
+            "api.ViewTransition.waitUntil (no)",
+            "css.at-rules.keyframes.named_range_keyframes (no)",
+            "css.properties.animation-trigger (no)",
+            "css.properties.animation-trigger.none (no)",
+            "css.properties.animation.animation-timeline_included (no)",
+            "css.properties.offset-anchor.x-end (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 24,
+          "onlyThisFamily": 0
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.AnimationTrigger (no)",
+            "api.Element.animate.implicit_tofrom (partial)",
+            "api.ViewTransition.transitionRoot (no)",
+            "api.ViewTransition.waitUntil (no)",
+            "css.properties.animation-trigger (no)",
+            "css.properties.animation-trigger.none (no)",
+            "css.properties.animation.animation-timeline_included (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "css.properties.offset-anchor.x-end",
+            "css.properties.offset-anchor.x-start",
+            "css.properties.offset-anchor.y-end",
+            "css.properties.offset-anchor.y-start",
+            "css.properties.offset-path.margin-box",
+            "css.properties.offset-position.x-end",
+            "css.properties.offset-position.x-start",
+            "css.properties.offset-position.y-end"
+          ],
+          "notFullySupported": 7,
+          "onlyThisFamily": 14
+        }
+      }
+    },
+    {
+      "area": "browser-ui",
+      "description": "API presence differences in the browser-ui area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 94). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-browser-ui",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.Element.requestFullscreen.options_parameter.keyboardLock_option (no)",
+            "api.Screen.left (no)",
+            "api.Screen.left.relative-multi-screen (no)",
+            "api.Screen.lockOrientation (no)",
+            "api.Screen.top (no)",
+            "api.Screen.top.relative-multi-screen (no)",
+            "api.Screen.unlockOrientation (no)",
+            "api.ScreenOrientation.lock (partial)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.Element.requestFullscreen.options_parameter.screen_option",
+            "api.Navigator.windowControlsOverlay",
+            "api.Screen.change_event",
+            "api.Screen.isExtended",
+            "api.ScreenDetailed",
+            "api.ScreenDetailed.availLeft",
+            "api.ScreenDetailed.availTop",
+            "api.ScreenDetailed.devicePixelRatio"
+          ],
+          "notFullySupported": 11,
+          "onlyThisFamily": 52
+        },
+        "edge": {
+          "count": 2,
+          "differsFromChrome": [
+            "manifests.webapp.prefer_related_applications",
+            "manifests.webapp.related_applications"
+          ]
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.Element.requestFullscreen.options_parameter.navigationUI_option (no)",
+            "api.Element.requestFullscreen.options_parameter.screen_option (no)",
+            "api.Navigator.clearAppBadge (no)",
+            "api.Navigator.setAppBadge (no)",
+            "api.Navigator.windowControlsOverlay (no)",
+            "api.Screen.change_event (no)",
+            "api.Screen.isExtended (no)",
+            "api.Screen.lockOrientation (prefixed)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.Screen.left",
+            "api.Screen.left.relative-multi-screen",
+            "api.Screen.top",
+            "api.Screen.top.relative-multi-screen",
+            "api.ScreenOrientation.lock",
+            "api.ScreenOrientation.unlock"
+          ],
+          "notFullySupported": 70,
+          "onlyThisFamily": 6
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.BarProp.visible.returns_popup (no)",
+            "api.DocumentPictureInPicture (no)",
+            "api.DocumentPictureInPicture.enter_event (no)",
+            "api.DocumentPictureInPicture.requestWindow (no)",
+            "api.DocumentPictureInPicture.requestWindow.option_disallowReturnToOpener (no)",
+            "api.DocumentPictureInPicture.requestWindow.option_preferInitialWindowPlacement (no)",
+            "api.DocumentPictureInPicture.window (no)",
+            "api.DocumentPictureInPictureEvent (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 79,
+          "onlyThisFamily": 0
+        }
+      }
+    },
+    {
+      "area": "canvas2d",
+      "description": "API presence differences in the canvas2d area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 56). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-canvas2d",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.HTMLCanvasElement.getContext.webgl_context.options_powerPreference_parameter (partial)",
+            "api.HTMLCanvasElement.getContext.webgl2_context.options_powerPreference_parameter (partial)",
+            "api.HTMLCanvasElement.mozOpaque (no)",
+            "api.HTMLCanvasElement.mozPrintCallback (no)",
+            "api.OffscreenCanvasRenderingContext2D.commit (no)",
+            "api.TextMetrics.emHeightAscent (flag)",
+            "api.TextMetrics.emHeightDescent (flag)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.CanvasRenderingContext2D.drawElementImage",
+            "api.HTMLCanvasElement.captureElementImage",
+            "api.HTMLCanvasElement.clearElementGeometry",
+            "api.HTMLCanvasElement.content",
+            "api.HTMLCanvasElement.elementgeometryupdate_event",
+            "api.HTMLCanvasElement.getContext.2d_context.options_colorType_parameter",
+            "api.HTMLCanvasElement.getContext.webgl_context.options_desynchronized_parameter",
+            "api.HTMLCanvasElement.getContext.webgl2_context.options_desynchronized_parameter"
+          ],
+          "notFullySupported": 7,
+          "onlyThisFamily": 18
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.CanvasRenderingContext2D.drawElementImage (no)",
+            "api.CanvasRenderingContext2D.drawFocusIfNeeded.path_parameter (no)",
+            "api.CanvasRenderingContext2D.imageSmoothingQuality (no)",
+            "api.HTMLCanvasElement.captureElementImage (no)",
+            "api.HTMLCanvasElement.clearElementGeometry (no)",
+            "api.HTMLCanvasElement.content (no)",
+            "api.HTMLCanvasElement.elementgeometryupdate_event (no)",
+            "api.HTMLCanvasElement.getContext.2d_context.options_colorSpace_parameter (flag)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.HTMLCanvasElement.mozOpaque",
+            "api.HTMLCanvasElement.mozPrintCallback",
+            "api.OffscreenCanvasRenderingContext2D.commit"
+          ],
+          "notFullySupported": 28,
+          "onlyThisFamily": 3
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.CanvasRenderingContext2D.drawElementImage (no)",
+            "api.CanvasRenderingContext2D.filter (flag)",
+            "api.CanvasRenderingContext2D.fontKerning (no)",
+            "api.CanvasRenderingContext2D.fontStretch (no)",
+            "api.CanvasRenderingContext2D.fontVariantCaps (no)",
+            "api.CanvasRenderingContext2D.isContextLost (no)",
+            "api.CanvasRenderingContext2D.lang (no)",
+            "api.CanvasRenderingContext2D.textRendering (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.HTMLCanvasElement.getContext.webgl_context.options_powerPreference_parameter",
+            "api.HTMLCanvasElement.getContext.webgl2_context.options_powerPreference_parameter"
+          ],
+          "notFullySupported": 44,
+          "onlyThisFamily": 2
+        }
+      }
+    },
+    {
+      "area": "color-management",
+      "description": "API presence differences in the color-management area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 14). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-color-management",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "css.types.color.color-mix.variadic_color_arguments (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "css.properties.dynamic-range-limit.constrained",
+            "css.properties.dynamic-range-limit.dynamic-range-limit-mix_values",
+            "css.properties.forced-color-adjust.preserve-parent-color"
+          ],
+          "notFullySupported": 1,
+          "onlyThisFamily": 3
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.ImageData.colorSpace (flag)",
+            "css.properties.dynamic-range-limit (no)",
+            "css.properties.dynamic-range-limit.constrained (no)",
+            "css.properties.dynamic-range-limit.dynamic-range-limit-mix_values (no)",
+            "css.properties.dynamic-range-limit.no-limit (no)",
+            "css.properties.dynamic-range-limit.standard (no)",
+            "css.properties.forced-color-adjust.preserve-parent-color (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 7,
+          "onlyThisFamily": 0
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "css.properties.dynamic-range-limit.constrained (no)",
+            "css.properties.dynamic-range-limit.dynamic-range-limit-mix_values (no)",
+            "css.properties.forced-color-adjust (no)",
+            "css.properties.forced-color-adjust.auto (no)",
+            "css.properties.forced-color-adjust.none (no)",
+            "css.properties.forced-color-adjust.preserve-parent-color (no)",
+            "css.types.color.system-color.buttonborder (no)",
+            "css.types.color.system-color.mark (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 9,
+          "onlyThisFamily": 0
+        }
+      }
+    },
+    {
+      "area": "cookies",
+      "description": "API presence differences in the cookies area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 33). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-cookies",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [],
+          "examplesOnlyThisFamily": [
+            "api.CookieStore.get.domain_return_property",
+            "api.CookieStore.get.expires_return_property",
+            "api.CookieStore.get.partitioned_return_property",
+            "api.CookieStore.get.path_return_property",
+            "api.CookieStore.get.sameSite_return_property",
+            "api.CookieStore.get.secure_return_property",
+            "api.Document.hasUnpartitionedCookieAccess",
+            "api.Document.requestStorageAccess.types_parameter"
+          ],
+          "notFullySupported": 0,
+          "onlyThisFamily": 24
+        },
+        "edge": {
+          "count": 14,
+          "differsFromChrome": [
+            "api.Document.requestStorageAccess.types_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_all_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_BroadcastChannel_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_caches_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_cookies_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_createObjectURL_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_estimate_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_getDirectory_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_indexedDB_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_localStorage_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_locks_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_revokeObjectURL_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_sessionStorage_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_SharedWorker_parameter"
+          ]
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.CookieStore.get.domain_return_property (no)",
+            "api.CookieStore.get.expires_return_property (no)",
+            "api.CookieStore.get.partitioned_return_property (no)",
+            "api.CookieStore.get.path_return_property (no)",
+            "api.CookieStore.get.sameSite_return_property (no)",
+            "api.CookieStore.get.secure_return_property (no)",
+            "api.Document.hasUnpartitionedCookieAccess (no)",
+            "api.Document.requestStorageAccess.types_parameter (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 24,
+          "onlyThisFamily": 0
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.CookieStore.delete.partitioned_option (no)",
+            "api.CookieStore.get.domain_return_property (no)",
+            "api.CookieStore.get.expires_return_property (no)",
+            "api.CookieStore.get.partitioned_return_property (no)",
+            "api.CookieStore.get.path_return_property (no)",
+            "api.CookieStore.get.sameSite_return_property (no)",
+            "api.CookieStore.get.secure_return_property (no)",
+            "api.CookieStore.set.partitioned_option (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 33,
+          "onlyThisFamily": 0
+        }
+      }
+    },
+    {
+      "area": "css",
+      "description": "API presence differences in the css area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 705). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-css",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.CSS.layoutWorklet_static (flag)",
+            "api.CSSColorValue (flag)",
+            "api.CSSColorValue.parse_static (flag)",
+            "api.CSSCustomMediaRule (no)",
+            "api.CSSFontFaceDescriptors (no)",
+            "api.CSSFontFaceDescriptors.ascent-override (no)",
+            "api.CSSFontFaceDescriptors.ascentOverride (no)",
+            "api.CSSFontFaceDescriptors.descent-override (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.CSS.paintWorklet_static",
+            "api.CSSFontFeatureValuesMap",
+            "api.CSSFontFeatureValuesMap.@@iterator",
+            "api.CSSFontFeatureValuesMap.clear",
+            "api.CSSFontFeatureValuesMap.delete",
+            "api.CSSFontFeatureValuesMap.entries",
+            "api.CSSFontFeatureValuesMap.forEach",
+            "api.CSSFontFeatureValuesMap.get"
+          ],
+          "notFullySupported": 285,
+          "onlyThisFamily": 202
+        },
+        "edge": {
+          "count": 5,
+          "differsFromChrome": [
+            "css.properties.text-decoration-skip-spaces",
+            "css.properties.text-decoration-skip-spaces.all",
+            "css.properties.text-decoration-skip-spaces.end",
+            "css.properties.text-decoration-skip-spaces.none",
+            "css.properties.text-decoration-skip-spaces.start"
+          ]
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.CSS.layoutWorklet_static (no)",
+            "api.CSS.paintWorklet_static (no)",
+            "api.CSSColorValue (no)",
+            "api.CSSColorValue.parse_static (no)",
+            "api.CSSCustomMediaRule (flag)",
+            "api.CSSFontFeatureValuesMap (no)",
+            "api.CSSFontFeatureValuesMap.@@iterator (no)",
+            "api.CSSFontFeatureValuesMap.clear (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.CSSFontFaceDescriptors.font-language-override",
+            "api.CSSFontFaceDescriptors.font-variation-settings",
+            "api.CSSFontFaceDescriptors.fontLanguageOverride",
+            "api.CSSFontFaceDescriptors.fontVariationSettings",
+            "api.CSSPageDescriptors.page-orientation",
+            "api.CSSPageDescriptors.pageOrientation",
+            "css.at-rules.font-face.src.drop_invalid_item",
+            "css.at-rules.media.-moz-device-pixel-ratio"
+          ],
+          "notFullySupported": 477,
+          "onlyThisFamily": 65
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.CSS.layoutWorklet_static (no)",
+            "api.CSS.paintWorklet_static (no)",
+            "api.CSSColorValue (no)",
+            "api.CSSColorValue.parse_static (no)",
+            "api.CSSCustomMediaRule (no)",
+            "api.CSSFontFaceDescriptors.font-language-override (no)",
+            "api.CSSFontFaceDescriptors.font-variation-settings (no)",
+            "api.CSSFontFaceDescriptors.fontLanguageOverride (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.CSSMediaRule.matches",
+            "api.CSSPrimitiveValue",
+            "api.CSSPrimitiveValue.getCounterValue",
+            "api.CSSPrimitiveValue.getFloatValue",
+            "api.CSSPrimitiveValue.getRectValue",
+            "api.CSSPrimitiveValue.getRGBColorValue",
+            "api.CSSPrimitiveValue.getStringValue",
+            "api.CSSPrimitiveValue.primitiveType"
+          ],
+          "notFullySupported": 402,
+          "onlyThisFamily": 86
+        }
+      }
+    },
+    {
+      "area": "dialogs",
+      "description": "API presence differences in the dialogs area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 1). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-dialogs",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 0,
+          "onlyThisFamily": 0
+        },
+        "gecko": {
+          "examplesNotSupported": [],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 0,
+          "onlyThisFamily": 0
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.HTMLDialogElement.HTMLDialogElement (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 1,
+          "onlyThisFamily": 0
+        }
+      }
+    },
+    {
+      "area": "dom",
+      "description": "API presence differences in the dom area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 174). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-dom",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.Document.enableStyleSheetsForSet (no)",
+            "api.Document.execCommand.defaultParagraphSeparator (no)",
+            "api.Document.execCommand.insertBrOnReturn (no)",
+            "api.Document.getBoxQuads (no)",
+            "api.Document.lastStyleSheetSet (no)",
+            "api.Document.mozSetImageElement (no)",
+            "api.Document.preferredStyleSheetSet (no)",
+            "api.Document.releaseCapture (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.CharacterData.afterHTML",
+            "api.CharacterData.afterHTMLUnsafe",
+            "api.CharacterData.beforeHTML",
+            "api.CharacterData.beforeHTMLUnsafe",
+            "api.CharacterData.replaceWithHTML",
+            "api.CharacterData.replaceWithHTMLUnsafe",
+            "api.CharacterData.streamAfterHTML",
+            "api.CharacterData.streamAfterHTMLUnsafe"
+          ],
+          "notFullySupported": 31,
+          "onlyThisFamily": 105
+        },
+        "edge": {
+          "count": 14,
+          "differsFromChrome": [
+            "api.Document.requestStorageAccess.types_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_all_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_BroadcastChannel_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_caches_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_cookies_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_createObjectURL_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_estimate_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_getDirectory_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_indexedDB_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_localStorage_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_locks_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_revokeObjectURL_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_sessionStorage_parameter",
+            "api.Document.requestStorageAccess.types_parameter.types_SharedWorker_parameter"
+          ]
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.CharacterData.afterHTML (no)",
+            "api.CharacterData.afterHTMLUnsafe (no)",
+            "api.CharacterData.beforeHTML (no)",
+            "api.CharacterData.beforeHTMLUnsafe (no)",
+            "api.CharacterData.replaceWithHTML (no)",
+            "api.CharacterData.replaceWithHTMLUnsafe (no)",
+            "api.CharacterData.streamAfterHTML (no)",
+            "api.CharacterData.streamAfterHTMLUnsafe (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.Document.enableStyleSheetsForSet",
+            "api.Document.execCommand.defaultParagraphSeparator",
+            "api.Document.execCommand.insertBrOnReturn",
+            "api.Document.lastStyleSheetSet",
+            "api.Document.mozSetImageElement",
+            "api.Document.preferredStyleSheetSet",
+            "api.Document.releaseCapture",
+            "api.Document.selectedStyleSheetSet"
+          ],
+          "notFullySupported": 125,
+          "onlyThisFamily": 17
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.CharacterData.afterHTML (no)",
+            "api.CharacterData.afterHTMLUnsafe (no)",
+            "api.CharacterData.beforeHTML (no)",
+            "api.CharacterData.beforeHTMLUnsafe (no)",
+            "api.CharacterData.replaceWithHTML (no)",
+            "api.CharacterData.replaceWithHTMLUnsafe (no)",
+            "api.CharacterData.streamAfterHTML (no)",
+            "api.CharacterData.streamAfterHTMLUnsafe (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.Element.gesturechange_event",
+            "api.Element.gestureend_event",
+            "api.Element.gesturestart_event",
+            "api.Element.webkitmouseforcechanged_event",
+            "api.Element.webkitmouseforcedown_event",
+            "api.Element.webkitmouseforceup_event",
+            "api.Element.webkitmouseforcewillbegin_event",
+            "api.Range.compareNode"
+          ],
+          "notFullySupported": 154,
+          "onlyThisFamily": 8
+        }
+      }
+    },
+    {
+      "area": "editing",
+      "description": "API presence differences in the editing area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 29). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-editing",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.Document.execCommand.defaultParagraphSeparator (no)",
+            "api.Document.execCommand.insertBrOnReturn (no)",
+            "api.InputEvent.inputType.insertFromPasteAsQuotation (no)",
+            "api.Selection.addRange.multiple_ranges (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.EditContext",
+            "api.EditContext.attachedElements",
+            "api.EditContext.characterBounds",
+            "api.EditContext.characterBoundsRangeStart",
+            "api.EditContext.characterboundsupdate_event",
+            "api.EditContext.compositionend_event",
+            "api.EditContext.compositionstart_event",
+            "api.EditContext.EditContext"
+          ],
+          "notFullySupported": 4,
+          "onlyThisFamily": 19
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.Document.execCommand.insertHTML.enforces_trusted_types (no)",
+            "api.EditContext (no)",
+            "api.EditContext.attachedElements (no)",
+            "api.EditContext.characterBounds (no)",
+            "api.EditContext.characterBoundsRangeStart (no)",
+            "api.EditContext.characterboundsupdate_event (no)",
+            "api.EditContext.compositionend_event (no)",
+            "api.EditContext.compositionstart_event (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.Document.execCommand.defaultParagraphSeparator",
+            "api.Document.execCommand.insertBrOnReturn",
+            "api.InputEvent.inputType.insertFromPasteAsQuotation",
+            "api.Selection.addRange.multiple_ranges"
+          ],
+          "notFullySupported": 20,
+          "onlyThisFamily": 4
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.Document.execCommand.defaultParagraphSeparator (no)",
+            "api.Document.execCommand.insertBrOnReturn (no)",
+            "api.Document.execCommand.paste (no)",
+            "api.EditContext (no)",
+            "api.EditContext.attachedElements (no)",
+            "api.EditContext.characterBounds (no)",
+            "api.EditContext.characterBoundsRangeStart (no)",
+            "api.EditContext.characterboundsupdate_event (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 28,
+          "onlyThisFamily": 0
+        }
+      }
+    },
+    {
+      "area": "eme",
+      "description": "API presence differences in the eme area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 1). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-eme",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 0,
+          "onlyThisFamily": 0
+        },
+        "gecko": {
+          "examplesNotSupported": [],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 0,
+          "onlyThisFamily": 0
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.MediaKeys.getStatusForPolicy (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 1,
+          "onlyThisFamily": 0
+        }
+      }
+    },
+    {
+      "area": "event-loop",
+      "description": "API presence differences in the event-loop area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 15). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-event-loop",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [],
+          "examplesOnlyThisFamily": [
+            "api.MessagePort.postMessage.options_includeUserActivation_parameter"
+          ],
+          "notFullySupported": 0,
+          "onlyThisFamily": 1
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.MessagePort.postMessage.options_includeUserActivation_parameter (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 1,
+          "onlyThisFamily": 0
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.MessagePort.postMessage.options_includeUserActivation_parameter (no)",
+            "api.Scheduler (no)",
+            "api.Scheduler.postTask (no)",
+            "api.Scheduler.yield (no)",
+            "api.TaskController (no)",
+            "api.TaskController.setPriority (no)",
+            "api.TaskController.TaskController (no)",
+            "api.TaskPriorityChangeEvent (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 15,
+          "onlyThisFamily": 0
+        }
+      }
+    },
+    {
+      "area": "extensions",
+      "description": "No BCD feature matched this area's prefix rules; behaviour differences, if any, need the difference probe.",
+      "id": "diff-bcd-extensions",
+      "kind": "no-known-difference",
+      "probe": {
+        "expect": "identical presence in all three families, or a list of differences",
+        "test": "difference probe: feature-detect every interface in the extensions area"
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 0,
+          "onlyThisFamily": 0
+        },
+        "gecko": {
+          "examplesNotSupported": [],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 0,
+          "onlyThisFamily": 0
+        },
+        "webkit": {
+          "examplesNotSupported": [],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 0,
+          "onlyThisFamily": 0
+        }
+      }
+    },
+    {
+      "area": "fetch",
+      "description": "API presence differences in the fetch area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 304). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-fetch",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.fetch.authorization_removed_cross_origin (no)",
+            "api.ReadableStream.from_static (no)",
+            "api.Request.formData (partial)",
+            "api.Response.formData (partial)",
+            "api.WebSocket.WebSocket.options_parameter (flag)",
+            "api.WebSocket.WebSocket.options_parameter.protocols (flag)",
+            "api.WebSocket.WebSocket.options_parameter.targetAddressSpace (flag)",
+            "api.WebTransport.createBidirectionalStream.options_sendOrder_parameter (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.fetch.options_parameter.browsingTopics",
+            "api.fetch.options_parameter.privateToken",
+            "api.fetch.options_parameter.targetAddressSpace",
+            "api.Request.isHistoryNavigation",
+            "api.Request.isReloadNavigation",
+            "api.Request.Request.options_parameter.browsingTopics",
+            "api.Request.Request.options_parameter.privateToken",
+            "api.Request.Request.options_parameter.targetAddressSpace"
+          ],
+          "notFullySupported": 60,
+          "onlyThisFamily": 190
+        },
+        "edge": {
+          "count": 1,
+          "differsFromChrome": [
+            "http.headers.Permissions-Policy.language-model"
+          ]
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.fetch.options_parameter.browsingTopics (no)",
+            "api.fetch.options_parameter.privateToken (no)",
+            "api.fetch.options_parameter.targetAddressSpace (no)",
+            "api.Request.isHistoryNavigation (no)",
+            "api.Request.isReloadNavigation (no)",
+            "api.Request.Request.options_parameter.browsingTopics (no)",
+            "api.Request.Request.options_parameter.privateToken (no)",
+            "api.Request.Request.options_parameter.targetAddressSpace (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.WebTransport.exportKeyingMaterial.outputLength_parameter",
+            "api.WebTransport.getStats.return_object_property_atSendCapacity",
+            "api.WebTransport.getStats.return_object_property_bytesAcknowledged",
+            "api.WebTransport.getStats.return_object_property_bytesLost",
+            "api.WebTransport.getStats.return_object_property_bytesReceived",
+            "api.WebTransport.getStats.return_object_property_datagrams_expiredOutgoing",
+            "api.WebTransport.getStats.return_object_property_datagrams_lostOutgoing",
+            "api.WebTransport.getStats.return_object_property_estimatedSendRate"
+          ],
+          "notFullySupported": 230,
+          "onlyThisFamily": 19
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.fetch.options_parameter.browsingTopics (no)",
+            "api.fetch.options_parameter.duplex (no)",
+            "api.fetch.options_parameter.privateToken (no)",
+            "api.fetch.options_parameter.targetAddressSpace (no)",
+            "api.Request.isHistoryNavigation (no)",
+            "api.Request.isReloadNavigation (no)",
+            "api.Request.Request.options_parameter.browsingTopics (no)",
+            "api.Request.Request.options_parameter.duplex (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "http.headers.Content-Security-Policy.prefetch-src"
+          ],
+          "notFullySupported": 274,
+          "onlyThisFamily": 1
+        }
+      }
+    },
+    {
+      "area": "forms",
+      "description": "API presence differences in the forms area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 42). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-forms",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.ElementInternals.ariaOwnsElements (no)",
+            "api.HTMLInputElement.alpha (no)",
+            "api.HTMLInputElement.colorSpace (no)",
+            "api.HTMLInputElement.switch (flag)",
+            "html.elements.input.alpha (no)",
+            "html.elements.input.colorspace (no)",
+            "html.elements.input.switch (no)",
+            "html.elements.input.type_color.accepts_css_colors (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.HTMLButtonElement.interestForElement",
+            "api.HTMLInputElement.incremental",
+            "api.HTMLInputElement.search_event",
+            "api.HTMLInputElement.showPicker.autocomplete_input",
+            "api.HTMLInputElement.showPicker.month_input",
+            "api.HTMLInputElement.showPicker.week_input",
+            "html.elements.button.interestfor",
+            "html.elements.input.type_month"
+          ],
+          "notFullySupported": 10,
+          "onlyThisFamily": 11
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.HTMLButtonElement.interestForElement (no)",
+            "api.HTMLInputElement.alpha (no)",
+            "api.HTMLInputElement.incremental (no)",
+            "api.HTMLInputElement.search_event (no)",
+            "api.HTMLInputElement.showPicker.autocomplete_input (no)",
+            "api.HTMLInputElement.showPicker.month_input (no)",
+            "api.HTMLInputElement.showPicker.time_input (no)",
+            "api.HTMLInputElement.showPicker.week_input (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "html.elements.input.type_password.insecure_login_handling",
+            "html.elements.textarea.autocomplete.new-password"
+          ],
+          "notFullySupported": 26,
+          "onlyThisFamily": 2
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.ElementInternals.ariaColIndexText (no)",
+            "api.ElementInternals.ariaDescription (no)",
+            "api.ElementInternals.ariaRowIndexText (no)",
+            "api.HTMLButtonElement.HTMLButtonElement (no)",
+            "api.HTMLButtonElement.interestForElement (no)",
+            "api.HTMLFormElement.HTMLFormElement (no)",
+            "api.HTMLInputElement.HTMLInputElement (no)",
+            "api.HTMLInputElement.incremental (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.HTMLInputElement.alpha",
+            "api.HTMLInputElement.switch",
+            "html.elements.input.alpha",
+            "html.elements.input.colorspace",
+            "html.elements.input.switch"
+          ],
+          "notFullySupported": 24,
+          "onlyThisFamily": 5
+        }
+      }
+    },
+    {
+      "area": "fragmentation-print",
+      "description": "API presence differences in the fragmentation-print area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 53). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-fragmentation-print",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "css.properties.break-after.always (no)",
+            "css.properties.break-after.multicol_context.always (no)",
+            "css.properties.break-after.paged_context.always (no)",
+            "css.properties.break-before.always (no)",
+            "css.properties.break-before.multicol_context.always (no)",
+            "css.properties.break-before.paged_context.always (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "css.at-rules.page.bottom-center",
+            "css.at-rules.page.bottom-left",
+            "css.at-rules.page.bottom-left-corner",
+            "css.at-rules.page.bottom-right",
+            "css.at-rules.page.bottom-right-corner",
+            "css.at-rules.page.left-bottom",
+            "css.at-rules.page.left-middle",
+            "css.at-rules.page.left-top"
+          ],
+          "notFullySupported": 6,
+          "onlyThisFamily": 31
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "css.at-rules.page.bottom-center (no)",
+            "css.at-rules.page.bottom-left (no)",
+            "css.at-rules.page.bottom-left-corner (no)",
+            "css.at-rules.page.bottom-right (no)",
+            "css.at-rules.page.bottom-right-corner (no)",
+            "css.at-rules.page.left-bottom (no)",
+            "css.at-rules.page.left-middle (no)",
+            "css.at-rules.page.left-top (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "css.properties.break-after.always",
+            "css.properties.break-after.paged_context.always",
+            "css.properties.break-before.always",
+            "css.properties.break-before.paged_context.always"
+          ],
+          "notFullySupported": 44,
+          "onlyThisFamily": 4
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "css.at-rules.page.bottom-center (no)",
+            "css.at-rules.page.bottom-left (no)",
+            "css.at-rules.page.bottom-left-corner (no)",
+            "css.at-rules.page.bottom-right (no)",
+            "css.at-rules.page.bottom-right-corner (no)",
+            "css.at-rules.page.left-bottom (no)",
+            "css.at-rules.page.left-middle (no)",
+            "css.at-rules.page.left-top (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 42,
+          "onlyThisFamily": 0
+        }
+      }
+    },
+    {
+      "area": "geometry",
+      "description": "API presence differences in the geometry area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 8). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-geometry",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.IntersectionObserverEntry.IntersectionObserverEntry (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.IntersectionObserver.delay",
+            "api.IntersectionObserver.IntersectionObserver.options_delay_parameter",
+            "api.IntersectionObserver.IntersectionObserver.options_trackVisibility_parameter",
+            "api.IntersectionObserver.trackVisibility",
+            "api.IntersectionObserverEntry.isVisible"
+          ],
+          "notFullySupported": 1,
+          "onlyThisFamily": 5
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.IntersectionObserver.delay (no)",
+            "api.IntersectionObserver.IntersectionObserver.options_delay_parameter (no)",
+            "api.IntersectionObserver.IntersectionObserver.options_trackVisibility_parameter (no)",
+            "api.IntersectionObserver.trackVisibility (no)",
+            "api.IntersectionObserverEntry.IntersectionObserverEntry (no)",
+            "api.IntersectionObserverEntry.isVisible (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 6,
+          "onlyThisFamily": 0
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.IntersectionObserver.delay (no)",
+            "api.IntersectionObserver.IntersectionObserver.options_delay_parameter (no)",
+            "api.IntersectionObserver.IntersectionObserver.options_trackVisibility_parameter (no)",
+            "api.IntersectionObserver.trackVisibility (no)",
+            "api.IntersectionObserverEntry.isVisible (no)",
+            "api.ResizeObserverEntry.devicePixelContentBoxSize (no)",
+            "api.VisualViewport.scrollend_event (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.IntersectionObserverEntry.IntersectionObserverEntry"
+          ],
+          "notFullySupported": 7,
+          "onlyThisFamily": 1
+        }
+      }
+    },
+    {
+      "area": "html-parser",
+      "description": "API presence differences in the html-parser area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 99). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-html-parser",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "html.elements.iframe.allow.ambient-light-sensor (flag)",
+            "html.elements.iframe.allow.document-domain (flag)",
+            "html.elements.iframe.allow.gamepad (no)",
+            "html.elements.iframe.allow.magnetometer (flag)",
+            "html.elements.iframe.allow.publickey-credentials-create (no)",
+            "html.elements.iframe.allow.speaker-selection (no)",
+            "html.elements.iframe.connectionAllowlist (flag)",
+            "html.elements.iframe.sandbox.allow-top-navigation-to-custom-protocols (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.Element.setHTMLUnsafe.options_runscripts_parameter",
+            "api.Element.setHTMLUnsafe.options_sanitizer_parameter",
+            "api.HTMLTemplateElement.htmlFor",
+            "api.HTMLTemplateElement.shadowRootReferenceTarget",
+            "html.elements.iframe.allow.accelerometer",
+            "html.elements.iframe.allow.bluetooth",
+            "html.elements.iframe.allow.browsing-topics",
+            "html.elements.iframe.allow.compute-pressure"
+          ],
+          "notFullySupported": 18,
+          "onlyThisFamily": 47
+        },
+        "edge": {
+          "count": 1,
+          "differsFromChrome": [
+            "html.elements.script.type.speculationrules.requires.anonymous-client-ip-when-cross-origin"
+          ]
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.Element.setHTMLUnsafe.options_runscripts_parameter (no)",
+            "api.Element.setHTMLUnsafe.options_sanitizer_parameter (no)",
+            "api.HTMLScriptElement.referrerPolicy.no-referrer-when-downgrade (no)",
+            "api.HTMLScriptElement.referrerPolicy.origin-when-cross-origin (no)",
+            "api.HTMLScriptElement.referrerPolicy.unsafe-url (no)",
+            "api.HTMLTemplateElement.htmlFor (no)",
+            "api.HTMLTemplateElement.shadowRootReferenceTarget (flag)",
+            "html.elements.iframe.allow.accelerometer (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "html.elements.iframe.allow.document-domain",
+            "html.elements.iframe.allow.publickey-credentials-create",
+            "html.elements.iframe.allow.speaker-selection",
+            "html.elements.link.rel.alternate_stylesheet",
+            "html.elements.template.shadowrootslotassignment"
+          ],
+          "notFullySupported": 74,
+          "onlyThisFamily": 5
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.Element.setHTMLUnsafe.options_runscripts_parameter (no)",
+            "api.Element.setHTMLUnsafe.options_sanitizer_parameter (no)",
+            "api.HTMLScriptElement.HTMLScriptElement (no)",
+            "api.HTMLTemplateElement.htmlFor (no)",
+            "api.HTMLTemplateElement.HTMLTemplateElement (no)",
+            "api.HTMLTemplateElement.shadowRootReferenceTarget (flag)",
+            "html.elements.iframe.allow.accelerometer (no)",
+            "html.elements.iframe.allow.ambient-light-sensor (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "html.elements.meta.name.theme-color",
+            "html.elements.meta.name.viewport",
+            "html.elements.meta.name.viewport.interactive-widget",
+            "html.elements.meta.name.viewport.interactive-widget.overlays-content",
+            "html.elements.meta.name.viewport.interactive-widget.resizes-content",
+            "html.elements.meta.name.viewport.interactive-widget.resizes-visual"
+          ],
+          "notFullySupported": 77,
+          "onlyThisFamily": 6
+        }
+      }
+    },
+    {
+      "area": "images",
+      "description": "API presence differences in the images area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 18). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-images",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "html.elements.img.controls (no)",
+            "mediatypes.image.heif (no)",
+            "mediatypes.image.tiff (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.ImageData.ImageData.settings_parameter.pixelFormat_option",
+            "api.ImageData.pixelFormat",
+            "html.elements.img.referrerpolicy.no-referrer-when-downgrade",
+            "html.elements.img.referrerpolicy.origin-when-cross-origin",
+            "html.elements.img.referrerpolicy.unsafe-url"
+          ],
+          "notFullySupported": 3,
+          "onlyThisFamily": 5
+        },
+        "edge": {
+          "count": 1,
+          "differsFromChrome": [
+            "mediatypes.image.jxl"
+          ]
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.HTMLImageElement.referrerPolicy.no-referrer-when-downgrade (no)",
+            "api.HTMLImageElement.referrerPolicy.origin-when-cross-origin (no)",
+            "api.HTMLImageElement.referrerPolicy.unsafe-url (no)",
+            "api.ImageData.colorSpace (flag)",
+            "api.ImageData.ImageData.settings_parameter (flag)",
+            "api.ImageData.ImageData.settings_parameter.colorSpace_option (flag)",
+            "api.ImageData.ImageData.settings_parameter.pixelFormat_option (no)",
+            "api.ImageData.pixelFormat (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 14,
+          "onlyThisFamily": 0
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.HTMLImageElement.HTMLImageElement (no)",
+            "api.ImageData.ImageData.settings_parameter.pixelFormat_option (no)",
+            "api.ImageData.pixelFormat (no)",
+            "html.elements.img.controls (partial)",
+            "html.elements.img.referrerpolicy.no-referrer-when-downgrade (no)",
+            "html.elements.img.referrerpolicy.origin-when-cross-origin (no)",
+            "html.elements.img.referrerpolicy.unsafe-url (no)",
+            "html.elements.img.sizes.auto (partial)"
+          ],
+          "examplesOnlyThisFamily": [
+            "mediatypes.image.heif",
+            "mediatypes.image.tiff"
+          ],
+          "notFullySupported": 9,
+          "onlyThisFamily": 2
+        }
+      }
+    },
+    {
+      "area": "input",
+      "description": "API presence differences in the input area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 68). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-input",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.ClipboardItem.presentationStyle (no)",
+            "api.DataTransfer.addElement (no)",
+            "api.DataTransfer.mozCursor (no)",
+            "api.DataTransfer.mozSourceNode (no)",
+            "api.DataTransfer.mozUserCancelled (no)",
+            "api.Gamepad.displayId (no)",
+            "api.Gamepad.hand (no)",
+            "api.Gamepad.hapticActuators (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.Clipboard.clipboardchange_event",
+            "api.Clipboard.read.formats_unsanitized_parameter",
+            "api.ClipboardItem.type_image_svg_xml",
+            "api.Keyboard",
+            "api.Keyboard.getLayoutMap",
+            "api.Keyboard.lock",
+            "api.Keyboard.unlock",
+            "api.KeyboardEvent.getModifierState.key_parameter_symbol"
+          ],
+          "notFullySupported": 14,
+          "onlyThisFamily": 36
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.Clipboard.clipboardchange_event (no)",
+            "api.Clipboard.read.formats_unsanitized_parameter (no)",
+            "api.ClipboardItem.type_image_svg_xml (no)",
+            "api.Gamepad.displayId (flag)",
+            "api.Gamepad.vibrationActuator (no)",
+            "api.Keyboard (no)",
+            "api.Keyboard.getLayoutMap (no)",
+            "api.Keyboard.lock (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.DataTransfer.addElement",
+            "api.DataTransfer.mozCursor",
+            "api.DataTransfer.mozSourceNode",
+            "api.DataTransfer.mozUserCancelled",
+            "api.Gamepad.hand",
+            "api.Gamepad.hapticActuators",
+            "api.Gamepad.pose",
+            "api.MouseEvent.getModifierState.accel_support"
+          ],
+          "notFullySupported": 40,
+          "onlyThisFamily": 9
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.Clipboard.clipboardchange_event (no)",
+            "api.Clipboard.read.formats_unsanitized_parameter (no)",
+            "api.ClipboardItem.type_image_svg_xml (no)",
+            "api.ClipboardItem.type_web (no)",
+            "api.DataTransfer.addElement (no)",
+            "api.DataTransfer.mozCursor (no)",
+            "api.DataTransfer.mozSourceNode (no)",
+            "api.DataTransfer.mozUserCancelled (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.KeyboardEvent.keyIdentifier",
+            "api.MouseEvent.webkitForce"
+          ],
+          "notFullySupported": 63,
+          "onlyThisFamily": 2
+        }
+      }
+    },
+    {
+      "area": "layout",
+      "description": "API presence differences in the layout area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 143). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-layout",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "css.properties.align-content.last_baseline (no)",
+            "css.properties.alignment-baseline.text-bottom (no)",
+            "css.properties.alignment-baseline.text-top (no)",
+            "css.properties.block-size.fit-content_function (no)",
+            "css.properties.break-after.always (no)",
+            "css.properties.break-after.multicol_context.always (no)",
+            "css.properties.break-after.paged_context.always (no)",
+            "css.properties.break-before.always (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "css.properties.align-content.flow-end",
+            "css.properties.align-content.flow-start",
+            "css.properties.align-items.flow-end",
+            "css.properties.align-items.flow-start",
+            "css.properties.align-self.flow-end",
+            "css.properties.align-self.flow-start",
+            "css.properties.break-after.avoid",
+            "css.properties.break-after.multicol_context"
+          ],
+          "notFullySupported": 34,
+          "onlyThisFamily": 70
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "css.properties.align-content.context_multicol (no)",
+            "css.properties.align-content.flow-end (no)",
+            "css.properties.align-content.flow-start (no)",
+            "css.properties.align-items.flow-end (no)",
+            "css.properties.align-items.flow-start (no)",
+            "css.properties.align-self.flow-end (no)",
+            "css.properties.align-self.flow-start (no)",
+            "css.properties.alignment-baseline.text-after-edge (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "css.properties.align-content.last_baseline",
+            "css.properties.alignment-baseline.text-bottom",
+            "css.properties.alignment-baseline.text-top",
+            "css.properties.break-after.always",
+            "css.properties.break-after.paged_context.always",
+            "css.properties.break-before.always",
+            "css.properties.break-before.paged_context.always",
+            "css.properties.display.ruby-base"
+          ],
+          "notFullySupported": 116,
+          "onlyThisFamily": 18
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "css.properties.align-content.flow-end (no)",
+            "css.properties.align-content.flow-start (no)",
+            "css.properties.align-content.last_baseline (partial)",
+            "css.properties.align-items.flow-end (no)",
+            "css.properties.align-items.flow-start (no)",
+            "css.properties.align-self.flow-end (no)",
+            "css.properties.align-self.flow-start (no)",
+            "css.properties.alignment-baseline.text-bottom (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "css.properties.display.grid-lanes",
+            "css.properties.display.inline-grid-lanes",
+            "css.properties.text-align-last.match-parent"
+          ],
+          "notFullySupported": 108,
+          "onlyThisFamily": 3
+        }
+      }
+    },
+    {
+      "area": "media",
+      "description": "API presence differences in the media area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 348). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-media",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.HTMLMediaElement.audioTracks (flag)",
+            "api.HTMLMediaElement.controller (no)",
+            "api.HTMLMediaElement.fastSeek (no)",
+            "api.HTMLMediaElement.getStartDate (no)",
+            "api.HTMLMediaElement.mediaGroup (no)",
+            "api.HTMLMediaElement.mozAudioCaptured (no)",
+            "api.HTMLMediaElement.mozCaptureStreamUntilEnded (no)",
+            "api.HTMLMediaElement.mozFragmentEnd (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.AudioEncoder.configure.opus.opus_application",
+            "api.AudioEncoder.configure.opus.opus_signal",
+            "api.HTMLMediaElement.controlsList",
+            "api.HTMLMediaElement.loading",
+            "api.MediaDevices.getDisplayMedia.audio_capture_support",
+            "api.MediaDevices.getDisplayMedia.audioSelection_option",
+            "api.MediaDevices.getDisplayMedia.controller_option",
+            "api.MediaDevices.getDisplayMedia.monitorTypeSurfaces_option"
+          ],
+          "notFullySupported": 74,
+          "onlyThisFamily": 137
+        },
+        "edge": {
+          "count": 1,
+          "differsFromChrome": [
+            "api.MediaDevices.getDisplayMedia.windowAudio_option"
+          ]
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.AudioEncoder.configure.opus.opus_application (no)",
+            "api.AudioEncoder.configure.opus.opus_signal (no)",
+            "api.HTMLMediaElement.audioTracks (flag)",
+            "api.HTMLMediaElement.controller (no)",
+            "api.HTMLMediaElement.controlsList (no)",
+            "api.HTMLMediaElement.disableRemotePlayback (no)",
+            "api.HTMLMediaElement.getStartDate (no)",
+            "api.HTMLMediaElement.loading (flag)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.HTMLMediaElement.mozAudioCaptured",
+            "api.HTMLMediaElement.mozCaptureStreamUntilEnded",
+            "api.HTMLMediaElement.mozFragmentEnd",
+            "api.HTMLMediaElement.mozGetMetadata",
+            "api.HTMLVideoElement.mozDecodedFrames",
+            "api.HTMLVideoElement.mozFrameDelay",
+            "api.HTMLVideoElement.mozHasAudio",
+            "api.HTMLVideoElement.mozPaintedFrames"
+          ],
+          "notFullySupported": 210,
+          "onlyThisFamily": 33
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.AudioEncoder.configure.opus.opus_application (no)",
+            "api.AudioEncoder.configure.opus.opus_signal (no)",
+            "api.HTMLAudioElement.HTMLAudioElement (no)",
+            "api.HTMLMediaElement.captureStream (no)",
+            "api.HTMLMediaElement.controlsList (no)",
+            "api.HTMLMediaElement.loading (no)",
+            "api.HTMLMediaElement.mozAudioCaptured (no)",
+            "api.HTMLMediaElement.mozCaptureStreamUntilEnded (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.HTMLMediaElement.audioTracks",
+            "api.HTMLMediaElement.controller",
+            "api.HTMLMediaElement.getStartDate",
+            "api.HTMLMediaElement.mediaGroup",
+            "api.HTMLMediaElement.playbackRate.negative_values",
+            "api.HTMLMediaElement.srcObject",
+            "api.HTMLMediaElement.videoTracks",
+            "api.ManagedMediaSource"
+          ],
+          "notFullySupported": 271,
+          "onlyThisFamily": 25
+        }
+      }
+    },
+    {
+      "area": "navigation",
+      "description": "API presence differences in the navigation area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 12). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-navigation",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "html.elements.a.target.unfencedTop (partial)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.Window.open.features_parameter_attributionsrc",
+            "html.elements.a.referrerpolicy.no-referrer-when-downgrade",
+            "html.elements.a.referrerpolicy.origin-when-cross-origin",
+            "html.elements.a.referrerpolicy.unsafe-url",
+            "html.elements.area.referrerpolicy.no-referrer-when-downgrade",
+            "html.elements.area.referrerpolicy.origin-when-cross-origin",
+            "html.elements.area.referrerpolicy.unsafe-url"
+          ],
+          "notFullySupported": 1,
+          "onlyThisFamily": 7
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.Window.open.features_parameter_attributionsrc (no)",
+            "html.elements.a.ping (partial)",
+            "html.elements.a.referrerpolicy.no-referrer-when-downgrade (no)",
+            "html.elements.a.referrerpolicy.origin-when-cross-origin (no)",
+            "html.elements.a.referrerpolicy.unsafe-url (no)",
+            "html.elements.a.target.unfencedTop (no)",
+            "html.elements.area.ping (partial)",
+            "html.elements.area.referrerpolicy.no-referrer-when-downgrade (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 10,
+          "onlyThisFamily": 0
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.Window.open.features_parameter_attributionsrc (no)",
+            "api.Window.open.features_parameter_popup (no)",
+            "api.Window.open.relative-multi-screen (partial)",
+            "html.elements.a.referrerpolicy.no-referrer-when-downgrade (no)",
+            "html.elements.a.referrerpolicy.origin-when-cross-origin (no)",
+            "html.elements.a.referrerpolicy.unsafe-url (no)",
+            "html.elements.a.target.unfencedTop (no)",
+            "html.elements.area.referrerpolicy.no-referrer-when-downgrade (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 10,
+          "onlyThisFamily": 0
+        }
+      }
+    },
+    {
+      "area": "paint-compositing",
+      "description": "API presence differences in the paint-compositing area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 55). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-paint-compositing",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "css.properties.mask-border (prefixed)",
+            "css.properties.mask-border-outset (prefixed)",
+            "css.properties.mask-border-repeat (prefixed)",
+            "css.properties.mask-border-slice (prefixed)",
+            "css.properties.mask-border-source (prefixed)",
+            "css.properties.mask-border-width (prefixed)",
+            "css.properties.mask-clip.border (partial)",
+            "css.properties.mask-clip.content (partial)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 22,
+          "onlyThisFamily": 0
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "css.properties.mask-border (no)",
+            "css.properties.mask-border-outset (no)",
+            "css.properties.mask-border-repeat (no)",
+            "css.properties.mask-border-repeat.repeat (no)",
+            "css.properties.mask-border-repeat.round (no)",
+            "css.properties.mask-border-repeat.space (no)",
+            "css.properties.mask-border-repeat.stretch (no)",
+            "css.properties.mask-border-slice (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 34,
+          "onlyThisFamily": 0
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "css.properties.filter.svg_elements (no)",
+            "css.properties.mask-clip.fill-box (no)",
+            "css.properties.mask-clip.no-clip (no)",
+            "css.properties.mask-clip.stroke-box (no)",
+            "css.properties.mask-clip.text (partial)",
+            "css.properties.mask-clip.view-box (no)",
+            "css.properties.mask-image.svg_masks (partial)",
+            "css.properties.mask-mode (partial)"
+          ],
+          "examplesOnlyThisFamily": [
+            "css.properties.mask-border",
+            "css.properties.mask-border-outset",
+            "css.properties.mask-border-repeat",
+            "css.properties.mask-border-slice",
+            "css.properties.mask-border-source",
+            "css.properties.mask-border-width",
+            "css.properties.mask-clip.border",
+            "css.properties.mask-clip.content"
+          ],
+          "notFullySupported": 22,
+          "onlyThisFamily": 21
+        }
+      }
+    },
+    {
+      "area": "performance",
+      "description": "API presence differences in the performance area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 61). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-performance",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.PerformanceEventTiming.targetSelector (flag)",
+            "http.headers.Server-Timing.trailer (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.LargestContentfulPaint.presentationTime",
+            "api.LayoutShift",
+            "api.LayoutShift.hadRecentInput",
+            "api.LayoutShift.lastInputTime",
+            "api.LayoutShift.sources",
+            "api.LayoutShift.toJSON",
+            "api.LayoutShift.value",
+            "api.Performance.mark.markOptions_detail_devtools_parameter"
+          ],
+          "notFullySupported": 2,
+          "onlyThisFamily": 49
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.LargestContentfulPaint.presentationTime (partial)",
+            "api.LayoutShift (no)",
+            "api.LayoutShift.hadRecentInput (no)",
+            "api.LayoutShift.lastInputTime (no)",
+            "api.LayoutShift.sources (no)",
+            "api.LayoutShift.toJSON (no)",
+            "api.LayoutShift.value (no)",
+            "api.Performance.mark.markOptions_detail_devtools_parameter (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "http.headers.Server-Timing.trailer"
+          ],
+          "notFullySupported": 55,
+          "onlyThisFamily": 1
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.LargestContentfulPaint.presentationTime (partial)",
+            "api.LayoutShift (no)",
+            "api.LayoutShift.hadRecentInput (no)",
+            "api.LayoutShift.lastInputTime (no)",
+            "api.LayoutShift.sources (no)",
+            "api.LayoutShift.toJSON (no)",
+            "api.LayoutShift.value (no)",
+            "api.Performance.mark.markOptions_detail_devtools_parameter (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 56,
+          "onlyThisFamily": 0
+        }
+      }
+    },
+    {
+      "area": "permissions",
+      "description": "API presence differences in the permissions area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 209). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-permissions",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.AmbientLightSensor (flag)",
+            "api.AmbientLightSensor.AmbientLightSensor (flag)",
+            "api.AmbientLightSensor.illuminance (flag)",
+            "api.Bluetooth (partial)",
+            "api.Bluetooth.advertisementreceived_event (flag)",
+            "api.Bluetooth.getDevices (flag)",
+            "api.Bluetooth.requestLEScan (flag)",
+            "api.HID.worker_support (partial)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.Accelerometer",
+            "api.Accelerometer.Accelerometer",
+            "api.Accelerometer.x",
+            "api.Accelerometer.y",
+            "api.Accelerometer.z",
+            "api.BatteryManager",
+            "api.BatteryManager.charging",
+            "api.BatteryManager.chargingchange_event"
+          ],
+          "notFullySupported": 24,
+          "onlyThisFamily": 143
+        },
+        "edge": {
+          "count": 1,
+          "differsFromChrome": [
+            "http.headers.Permissions-Policy.language-model"
+          ]
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.Accelerometer (no)",
+            "api.Accelerometer.Accelerometer (no)",
+            "api.Accelerometer.x (no)",
+            "api.Accelerometer.y (no)",
+            "api.Accelerometer.z (no)",
+            "api.AmbientLightSensor (no)",
+            "api.AmbientLightSensor.AmbientLightSensor (no)",
+            "api.AmbientLightSensor.illuminance (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 182,
+          "onlyThisFamily": 0
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.Accelerometer (no)",
+            "api.Accelerometer.Accelerometer (no)",
+            "api.Accelerometer.x (no)",
+            "api.Accelerometer.y (no)",
+            "api.Accelerometer.z (no)",
+            "api.AmbientLightSensor (no)",
+            "api.AmbientLightSensor.AmbientLightSensor (no)",
+            "api.AmbientLightSensor.illuminance (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 190,
+          "onlyThisFamily": 0
+        }
+      }
+    },
+    {
+      "area": "platform-surface",
+      "description": "API presence differences in the platform-surface area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 50). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-platform-surface",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "javascript.builtins.AsyncFunction.AsyncFunction.enforces_trusted_types (no)",
+            "javascript.builtins.AsyncGeneratorFunction.AsyncGeneratorFunction.enforces_trusted_types (no)",
+            "javascript.builtins.Atomics.Atomic_operations_on_non_shared_buffers (no)",
+            "javascript.builtins.BigInt.abs (no)",
+            "javascript.builtins.BigInt.cbrt (no)",
+            "javascript.builtins.BigInt.max (no)",
+            "javascript.builtins.BigInt.min (no)",
+            "javascript.builtins.BigInt.pow (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 35,
+          "onlyThisFamily": 0
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "javascript.builtins.AsyncFunction.AsyncFunction.enforces_trusted_types (no)",
+            "javascript.builtins.AsyncGeneratorFunction.AsyncGeneratorFunction.enforces_trusted_types (no)",
+            "javascript.builtins.BigInt.abs (no)",
+            "javascript.builtins.BigInt.cbrt (no)",
+            "javascript.builtins.BigInt.max (no)",
+            "javascript.builtins.BigInt.min (no)",
+            "javascript.builtins.BigInt.pow (no)",
+            "javascript.builtins.BigInt.sign (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "javascript.builtins.Atomics.Atomic_operations_on_non_shared_buffers",
+            "javascript.builtins.Error.columnNumber",
+            "javascript.builtins.Error.Error.fileName_parameter",
+            "javascript.builtins.Error.Error.lineNumber_parameter",
+            "javascript.builtins.Error.fileName",
+            "javascript.builtins.Error.lineNumber",
+            "javascript.builtins.Function.displayName",
+            "javascript.builtins.InternalError"
+          ],
+          "notFullySupported": 17,
+          "onlyThisFamily": 16
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.DOMException.serializable_object (no)",
+            "javascript.builtins.Atomics.Atomic_operations_on_non_shared_buffers (no)",
+            "javascript.builtins.BigInt.abs (flag)",
+            "javascript.builtins.BigInt.cbrt (flag)",
+            "javascript.builtins.BigInt.max (flag)",
+            "javascript.builtins.BigInt.min (flag)",
+            "javascript.builtins.BigInt.pow (flag)",
+            "javascript.builtins.BigInt.sign (flag)"
+          ],
+          "examplesOnlyThisFamily": [
+            "javascript.builtins.AsyncFunction.AsyncFunction.enforces_trusted_types",
+            "javascript.builtins.AsyncGeneratorFunction.AsyncGeneratorFunction.enforces_trusted_types",
+            "javascript.builtins.Function.Function.enforces_trusted_types",
+            "javascript.builtins.GeneratorFunction.GeneratorFunction.enforces_trusted_types",
+            "javascript.operators.import.defer",
+            "javascript.statements.import.defer"
+          ],
+          "notFullySupported": 36,
+          "onlyThisFamily": 6
+        }
+      }
+    },
+    {
+      "area": "profile-values",
+      "description": "API presence differences in the profile-values area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 68). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-profile-values",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.Navigator.mimeTypes.returns_plugin_type (no)",
+            "api.Navigator.oscpu (no)",
+            "api.Navigator.plugins.returns_plugins (no)",
+            "api.NetworkInformation.downlinkMax (partial)",
+            "api.NetworkInformation.type (partial)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.Navigator.connection",
+            "api.Navigator.deviceMemory",
+            "api.Navigator.userAgentData",
+            "api.Navigator.userAgentData.secure_context_required",
+            "api.NavigatorUAData",
+            "api.NavigatorUAData.brands",
+            "api.NavigatorUAData.getHighEntropyValues",
+            "api.NavigatorUAData.mobile"
+          ],
+          "notFullySupported": 5,
+          "onlyThisFamily": 62
+        },
+        "edge": {
+          "count": 2,
+          "differsFromChrome": [
+            "api.NetworkInformation.downlinkMax",
+            "api.NetworkInformation.type"
+          ]
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.Navigator.connection (no)",
+            "api.Navigator.deviceMemory (no)",
+            "api.Navigator.mimeTypes.returns_plugin_type (no)",
+            "api.Navigator.plugins.returns_plugins (no)",
+            "api.Navigator.userAgentData (no)",
+            "api.Navigator.userAgentData.secure_context_required (no)",
+            "api.NavigatorUAData (no)",
+            "api.NavigatorUAData.brands (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.Navigator.oscpu"
+          ],
+          "notFullySupported": 66,
+          "onlyThisFamily": 1
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.Navigator.connection (no)",
+            "api.Navigator.deviceMemory (no)",
+            "api.Navigator.doNotTrack (no)",
+            "api.Navigator.oscpu (no)",
+            "api.Navigator.userAgentData (no)",
+            "api.Navigator.userAgentData.secure_context_required (no)",
+            "api.NavigatorUAData (no)",
+            "api.NavigatorUAData.brands (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.Navigator.mimeTypes.returns_plugin_type",
+            "api.Navigator.plugins.returns_plugins"
+          ],
+          "notFullySupported": 66,
+          "onlyThisFamily": 2
+        }
+      }
+    },
+    {
+      "area": "screenshots",
+      "description": "API presence differences in the screenshots area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 27). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-screenshots",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.MediaDevices.getDisplayMedia.windowAudio_option (partial)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.BrowserCaptureMediaStreamTrack",
+            "api.BrowserCaptureMediaStreamTrack.clone",
+            "api.BrowserCaptureMediaStreamTrack.cropTo",
+            "api.BrowserCaptureMediaStreamTrack.restrictTo",
+            "api.CaptureController",
+            "api.CaptureController.CaptureController",
+            "api.CaptureController.decreaseZoomLevel",
+            "api.CaptureController.forwardWheel"
+          ],
+          "notFullySupported": 1,
+          "onlyThisFamily": 26
+        },
+        "edge": {
+          "count": 1,
+          "differsFromChrome": [
+            "api.MediaDevices.getDisplayMedia.windowAudio_option"
+          ]
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.BrowserCaptureMediaStreamTrack (no)",
+            "api.BrowserCaptureMediaStreamTrack.clone (no)",
+            "api.BrowserCaptureMediaStreamTrack.cropTo (no)",
+            "api.BrowserCaptureMediaStreamTrack.restrictTo (no)",
+            "api.CaptureController (no)",
+            "api.CaptureController.CaptureController (no)",
+            "api.CaptureController.decreaseZoomLevel (no)",
+            "api.CaptureController.forwardWheel (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 27,
+          "onlyThisFamily": 0
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.BrowserCaptureMediaStreamTrack (no)",
+            "api.BrowserCaptureMediaStreamTrack.clone (no)",
+            "api.BrowserCaptureMediaStreamTrack.cropTo (no)",
+            "api.BrowserCaptureMediaStreamTrack.restrictTo (no)",
+            "api.CaptureController (no)",
+            "api.CaptureController.CaptureController (no)",
+            "api.CaptureController.decreaseZoomLevel (no)",
+            "api.CaptureController.forwardWheel (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 27,
+          "onlyThisFamily": 0
+        }
+      }
+    },
+    {
+      "area": "scrolling",
+      "description": "API presence differences in the scrolling area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 50). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-scrolling",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.Element.scrollLeftMax (no)",
+            "api.Element.scrollTopMax (no)",
+            "api.Window.scrollByLines (no)",
+            "api.Window.scrollByPages (no)",
+            "api.Window.scrollMaxX (no)",
+            "api.Window.scrollMaxY (no)",
+            "css.properties.overscroll-container-type (flag)",
+            "css.properties.overscroll-container-type.auto (flag)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.Element.scroll.returns_promise",
+            "api.Element.scrollBy.returns_promise",
+            "api.Element.scrollIntoView.options_parameter.container_option",
+            "api.Element.scrollIntoView.returns_promise",
+            "api.Element.scrollsnapchange_event",
+            "api.Element.scrollsnapchanging_event",
+            "api.Element.scrollTo.returns_promise",
+            "api.Window.scroll.returns_promise"
+          ],
+          "notFullySupported": 11,
+          "onlyThisFamily": 26
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.Element.scroll.returns_promise (no)",
+            "api.Element.scrollBy.returns_promise (no)",
+            "api.Element.scrollIntoView.options_parameter.container_option (no)",
+            "api.Element.scrollIntoView.returns_promise (no)",
+            "api.Element.scrollIntoViewIfNeeded (no)",
+            "api.Element.scrollsnapchange_event (no)",
+            "api.Element.scrollsnapchanging_event (no)",
+            "api.Element.scrollTo.returns_promise (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.Element.scrollLeftMax",
+            "api.Element.scrollTopMax",
+            "api.Window.scrollByLines",
+            "api.Window.scrollByPages",
+            "api.Window.scrollMaxX",
+            "api.Window.scrollMaxY"
+          ],
+          "notFullySupported": 32,
+          "onlyThisFamily": 6
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.Element.scroll.returns_promise (no)",
+            "api.Element.scrollBy.returns_promise (no)",
+            "api.Element.scrollIntoView.options_parameter.container_option (no)",
+            "api.Element.scrollIntoView.returns_promise (no)",
+            "api.Element.scrollLeftMax (no)",
+            "api.Element.scrollsnapchange_event (no)",
+            "api.Element.scrollsnapchanging_event (no)",
+            "api.Element.scrollTo.returns_promise (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 49,
+          "onlyThisFamily": 0
+        }
+      }
+    },
+    {
+      "area": "storage",
+      "description": "API presence differences in the storage area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 63). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-storage",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.FileSystemHandle.move (partial)",
+            "api.IDBDatabase.transaction.mode_parameter_readwriteflush (no)",
+            "api.IDBIndex.isAutoLocale (no)",
+            "api.IDBIndex.locale (no)",
+            "api.IDBObjectStore.createIndex.options_locale_parameter (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.FileSystemDirectoryEntry.removeRecursively",
+            "api.FileSystemEntry.copyTo",
+            "api.FileSystemEntry.getMetadata",
+            "api.FileSystemEntry.moveTo",
+            "api.FileSystemEntry.remove",
+            "api.FileSystemEntry.toURL",
+            "api.FileSystemFileEntry.createWriter",
+            "api.FileSystemFileHandle.createSyncAccessHandle.mode"
+          ],
+          "notFullySupported": 5,
+          "onlyThisFamily": 55
+        },
+        "edge": {
+          "count": 13,
+          "differsFromChrome": [
+            "api.IDBRequest.error.transient_unrecoverable_read_errors",
+            "api.StorageAccessHandle",
+            "api.StorageAccessHandle.BroadcastChannel",
+            "api.StorageAccessHandle.caches",
+            "api.StorageAccessHandle.createObjectURL",
+            "api.StorageAccessHandle.estimate",
+            "api.StorageAccessHandle.getDirectory",
+            "api.StorageAccessHandle.indexedDB",
+            "api.StorageAccessHandle.localStorage",
+            "api.StorageAccessHandle.locks",
+            "api.StorageAccessHandle.revokeObjectURL",
+            "api.StorageAccessHandle.sessionStorage",
+            "api.StorageAccessHandle.SharedWorker"
+          ]
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.FileSystemDirectoryEntry.removeRecursively (no)",
+            "api.FileSystemEntry.copyTo (no)",
+            "api.FileSystemEntry.getMetadata (no)",
+            "api.FileSystemEntry.moveTo (no)",
+            "api.FileSystemEntry.remove (no)",
+            "api.FileSystemEntry.toURL (no)",
+            "api.FileSystemFileEntry.createWriter (no)",
+            "api.FileSystemFileHandle.createSyncAccessHandle.mode (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.IDBObjectStore.createIndex.options_locale_parameter"
+          ],
+          "notFullySupported": 58,
+          "onlyThisFamily": 1
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.FileSystemDirectoryEntry.removeRecursively (no)",
+            "api.FileSystemEntry.copyTo (no)",
+            "api.FileSystemEntry.getMetadata (no)",
+            "api.FileSystemEntry.moveTo (no)",
+            "api.FileSystemEntry.remove (no)",
+            "api.FileSystemEntry.toURL (no)",
+            "api.FileSystemFileEntry.createWriter (no)",
+            "api.FileSystemFileHandle.createSyncAccessHandle.mode (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 61,
+          "onlyThisFamily": 0
+        }
+      }
+    },
+    {
+      "area": "text-fonts",
+      "description": "API presence differences in the text-fonts area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 177). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-text-fonts",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.FontFaceSetLoadEvent.worker_support (no)",
+            "css.at-rules.font-face.OpenType_SVG (no)",
+            "css.at-rules.font-face.src.drop_invalid_item (partial)",
+            "css.at-rules.font-face.SVG_fonts (no)",
+            "css.at-rules.font-feature-values.historical-forms (no)",
+            "css.properties.font-family.ui-monospace (no)",
+            "css.properties.font-family.ui-rounded (no)",
+            "css.properties.font-family.ui-sans-serif (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.FontData",
+            "api.FontData.blob",
+            "api.FontData.family",
+            "api.FontData.fullName",
+            "api.FontData.postscriptName",
+            "api.FontData.style",
+            "api.Window.queryLocalFonts",
+            "css.at-rules.font-face.OpenType_CBDT_CBLC"
+          ],
+          "notFullySupported": 80,
+          "onlyThisFamily": 52
+        },
+        "edge": {
+          "count": 5,
+          "differsFromChrome": [
+            "css.properties.text-decoration-skip-spaces",
+            "css.properties.text-decoration-skip-spaces.all",
+            "css.properties.text-decoration-skip-spaces.end",
+            "css.properties.text-decoration-skip-spaces.none",
+            "css.properties.text-decoration-skip-spaces.start"
+          ]
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.FontData (no)",
+            "api.FontData.blob (no)",
+            "api.FontData.family (no)",
+            "api.FontData.fullName (no)",
+            "api.FontData.postscriptName (no)",
+            "api.FontData.style (no)",
+            "api.FontFaceSet.entries (partial)",
+            "api.FontFaceSet.keys (partial)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.FontFaceSetLoadEvent.worker_support",
+            "css.at-rules.font-face.src.drop_invalid_item",
+            "css.properties.font-style.oblique-angle",
+            "css.properties.font-synthesis-position",
+            "css.properties.font-synthesis-position.auto",
+            "css.properties.font-synthesis-position.none",
+            "css.properties.font-synthesis-style.oblique-only",
+            "css.properties.font-synthesis.position"
+          ],
+          "notFullySupported": 86,
+          "onlyThisFamily": 28
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.FontData (no)",
+            "api.FontData.blob (no)",
+            "api.FontData.family (no)",
+            "api.FontData.fullName (no)",
+            "api.FontData.postscriptName (no)",
+            "api.FontData.style (no)",
+            "api.FontFace.variant (no)",
+            "api.FontFace.variationSettings (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "css.at-rules.font-face.SVG_fonts",
+            "css.at-rules.font-feature-values.historical-forms",
+            "css.properties.font-family.ui-monospace",
+            "css.properties.font-family.ui-rounded",
+            "css.properties.font-family.ui-sans-serif",
+            "css.properties.font-family.ui-serif",
+            "css.properties.hyphenate-limit-lines",
+            "css.properties.hyphenate-limit-lines.no-limit"
+          ],
+          "notFullySupported": 124,
+          "onlyThisFamily": 21
+        }
+      }
+    },
+    {
+      "area": "web-audio",
+      "description": "API presence differences in the web-audio area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 34). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-web-audio",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.AudioContext.createMediaStreamTrackSource (no)",
+            "api.AudioWorklet.port (no)",
+            "api.AudioWorkletGlobalScope.port (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.AudioContext.AudioContext.options_renderSizeHint_parameter",
+            "api.AudioContext.AudioContext.options_sinkId_parameter",
+            "api.AudioContext.error_event",
+            "api.AudioContext.playbackStats",
+            "api.AudioContext.setSinkId",
+            "api.AudioContext.sinkchange_event",
+            "api.AudioContext.sinkId",
+            "api.AudioNode.disconnect.destination_parameter"
+          ],
+          "notFullySupported": 3,
+          "onlyThisFamily": 12
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.AudioContext.AudioContext.options_latencyHint_parameter (no)",
+            "api.AudioContext.AudioContext.options_renderSizeHint_parameter (no)",
+            "api.AudioContext.AudioContext.options_sinkId_parameter (no)",
+            "api.AudioContext.error_event (no)",
+            "api.AudioContext.playbackStats (no)",
+            "api.AudioContext.setSinkId (no)",
+            "api.AudioContext.sinkchange_event (no)",
+            "api.AudioContext.sinkId (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.AudioContext.createMediaStreamTrackSource",
+            "api.AudioWorklet.port",
+            "api.AudioWorkletGlobalScope.port"
+          ],
+          "notFullySupported": 31,
+          "onlyThisFamily": 3
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.AudioContext.AudioContext.options_renderSizeHint_parameter (no)",
+            "api.AudioContext.AudioContext.options_sinkId_parameter (no)",
+            "api.AudioContext.createMediaStreamTrackSource (no)",
+            "api.AudioContext.error_event (no)",
+            "api.AudioContext.playbackStats (no)",
+            "api.AudioContext.setSinkId (no)",
+            "api.AudioContext.sinkchange_event (no)",
+            "api.AudioContext.sinkId (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 15,
+          "onlyThisFamily": 0
+        }
+      }
+    },
+    {
+      "area": "webgl",
+      "description": "API presence differences in the webgl area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 94). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-webgl",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.EXT_disjoint_timer_query (partial)",
+            "api.EXT_disjoint_timer_query.beginQueryEXT (partial)",
+            "api.EXT_disjoint_timer_query.createQueryEXT (partial)",
+            "api.EXT_disjoint_timer_query.deleteQueryEXT (partial)",
+            "api.EXT_disjoint_timer_query.endQueryEXT (partial)",
+            "api.EXT_disjoint_timer_query.getQueryEXT (partial)",
+            "api.EXT_disjoint_timer_query.getQueryObjectEXT (partial)",
+            "api.EXT_disjoint_timer_query.isQueryEXT (partial)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.EXT_disjoint_timer_query_webgl2",
+            "api.EXT_disjoint_timer_query_webgl2.queryCounterEXT",
+            "api.WEBGL_shader_pixel_local_storage",
+            "api.WEBGL_shader_pixel_local_storage.beginPixelLocalStorageWEBGL",
+            "api.WEBGL_shader_pixel_local_storage.endPixelLocalStorageWEBGL",
+            "api.WEBGL_shader_pixel_local_storage.framebufferPixelLocalClearValuefvWEBGL",
+            "api.WEBGL_shader_pixel_local_storage.framebufferPixelLocalClearValueivWEBGL",
+            "api.WEBGL_shader_pixel_local_storage.framebufferPixelLocalClearValueuivWEBGL"
+          ],
+          "notFullySupported": 23,
+          "onlyThisFamily": 21
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.EXT_conservative_depth (no)",
+            "api.EXT_disjoint_timer_query (no)",
+            "api.EXT_disjoint_timer_query_webgl2 (no)",
+            "api.EXT_disjoint_timer_query_webgl2.queryCounterEXT (no)",
+            "api.EXT_disjoint_timer_query.beginQueryEXT (no)",
+            "api.EXT_disjoint_timer_query.createQueryEXT (no)",
+            "api.EXT_disjoint_timer_query.deleteQueryEXT (no)",
+            "api.EXT_disjoint_timer_query.endQueryEXT (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.WebGLActiveInfo.worker_support",
+            "api.WebGLBuffer.worker_support",
+            "api.WebGLContextEvent.worker_support",
+            "api.WebGLFramebuffer.worker_support",
+            "api.WebGLProgram.worker_support",
+            "api.WebGLRenderbuffer.worker_support",
+            "api.WebGLRenderingContext.worker_support",
+            "api.WebGLShader.worker_support"
+          ],
+          "notFullySupported": 48,
+          "onlyThisFamily": 11
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.EXT_disjoint_timer_query (no)",
+            "api.EXT_disjoint_timer_query_webgl2 (no)",
+            "api.EXT_disjoint_timer_query_webgl2.queryCounterEXT (no)",
+            "api.EXT_disjoint_timer_query.beginQueryEXT (no)",
+            "api.EXT_disjoint_timer_query.createQueryEXT (no)",
+            "api.EXT_disjoint_timer_query.deleteQueryEXT (no)",
+            "api.EXT_disjoint_timer_query.endQueryEXT (no)",
+            "api.EXT_disjoint_timer_query.getQueryEXT (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.WEBGL_compressed_texture_pvrtc"
+          ],
+          "notFullySupported": 78,
+          "onlyThisFamily": 1
+        }
+      }
+    },
+    {
+      "area": "webgpu",
+      "description": "API presence differences in the webgpu area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 324). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-webgpu",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.GPU.requestAdapter.discrete_adapter_default_ac (partial)",
+            "api.GPU.requestAdapter.options_featureLevel (partial)",
+            "api.GPUAdapter.isFallbackAdapter (no)",
+            "api.GPUAdapter.requestAdapterInfo (no)",
+            "api.GPUCommandEncoder.writeTimestamp (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.GPUAdapter.requestDevice.handles_duplicate_calls",
+            "api.GPUAdapter.requestDevice.undefined_limits",
+            "api.GPUCanvasContext.configure.toneMapping",
+            "api.GPUCommandEncoder.beginComputePass.timestampWrites",
+            "api.GPUCommandEncoder.beginRenderPass.accepts_GPUTexture_resources",
+            "api.GPUCommandEncoder.beginRenderPass.depthSlice_option",
+            "api.GPUCommandEncoder.beginRenderPass.separate_depth_stencil_read-only",
+            "api.GPUCommandEncoder.beginRenderPass.timestampWrites"
+          ],
+          "notFullySupported": 5,
+          "onlyThisFamily": 63
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.GPU (partial)",
+            "api.GPU.getPreferredCanvasFormat (partial)",
+            "api.GPU.requestAdapter (partial)",
+            "api.GPU.requestAdapter.discrete_adapter_default_ac (no)",
+            "api.GPU.requestAdapter.options_featureLevel (no)",
+            "api.GPU.wgslLanguageFeatures (partial)",
+            "api.GPUAdapter (partial)",
+            "api.GPUAdapter.features (partial)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 321,
+          "onlyThisFamily": 0
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.GPU.requestAdapter.discrete_adapter_default_ac (no)",
+            "api.GPU.requestAdapter.options_featureLevel (no)",
+            "api.GPUAdapter.requestAdapterInfo (no)",
+            "api.GPUAdapter.requestDevice.handles_duplicate_calls (partial)",
+            "api.GPUAdapter.requestDevice.undefined_limits (no)",
+            "api.GPUCanvasContext.configure.toneMapping (no)",
+            "api.GPUCommandEncoder.beginComputePass.timestampWrites (no)",
+            "api.GPUCommandEncoder.beginRenderPass.accepts_GPUTexture_resources (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.GPUAdapter.isFallbackAdapter"
+          ],
+          "notFullySupported": 70,
+          "onlyThisFamily": 1
+        }
+      }
+    },
+    {
+      "area": "webnn",
+      "description": "API presence differences in the webnn area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 127). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-webnn",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.ML (flag)",
+            "api.ML.createContext (flag)",
+            "api.MLContext (flag)",
+            "api.MLContext.createConstantTensor (flag)",
+            "api.MLContext.createExportableTensor (flag)",
+            "api.MLContext.createTensor (flag)",
+            "api.MLContext.destroy (flag)",
+            "api.MLContext.dispatch (flag)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 127,
+          "onlyThisFamily": 0
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.ML (no)",
+            "api.ML.createContext (no)",
+            "api.MLContext (no)",
+            "api.MLContext.createConstantTensor (no)",
+            "api.MLContext.createExportableTensor (no)",
+            "api.MLContext.createTensor (no)",
+            "api.MLContext.destroy (no)",
+            "api.MLContext.dispatch (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 127,
+          "onlyThisFamily": 0
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.ML (no)",
+            "api.ML.createContext (no)",
+            "api.MLContext (no)",
+            "api.MLContext.createConstantTensor (no)",
+            "api.MLContext.createExportableTensor (no)",
+            "api.MLContext.createTensor (no)",
+            "api.MLContext.destroy (no)",
+            "api.MLContext.dispatch (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 127,
+          "onlyThisFamily": 0
+        }
+      }
+    },
+    {
+      "area": "webxr-speech",
+      "description": "API presence differences in the webxr-speech area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 344). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-webxr-speech",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.SpeechGrammar (prefixed)",
+            "api.SpeechGrammar.SpeechGrammar (prefixed)",
+            "api.XRFrame.detectedMeshes (flag)",
+            "api.XRGPUBinding (flag)",
+            "api.XRGPUBinding.createProjectionLayer (flag)",
+            "api.XRGPUBinding.getPreferredColorFormat (flag)",
+            "api.XRGPUBinding.getViewSubImage (flag)",
+            "api.XRGPUBinding.nativeProjectionScaleFactor (flag)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.Navigator.xr",
+            "api.SpeechRecognition.available_static.options_parameter.options_quality_parameter",
+            "api.SpeechRecognition.install_static.options_parameter.options_quality_parameter",
+            "api.SpeechRecognition.phrases",
+            "api.SpeechRecognition.unspokenPunctuation",
+            "api.SpeechSynthesisEvent.elapsedTime.milliseconds",
+            "api.XRAnchor",
+            "api.XRAnchor.anchorSpace"
+          ],
+          "notFullySupported": 29,
+          "onlyThisFamily": 288
+        },
+        "edge": {
+          "count": 16,
+          "differsFromChrome": [
+            "api.XRFrame.fillJointRadii",
+            "api.XRFrame.fillPoses",
+            "api.XRFrame.getJointPose",
+            "api.XRHand",
+            "api.XRHand.@@iterator",
+            "api.XRHand.entries",
+            "api.XRHand.forEach",
+            "api.XRHand.get",
+            "api.XRHand.keys",
+            "api.XRHand.size",
+            "api.XRHand.values",
+            "api.XRInputSource.hand",
+            "api.XRJointPose",
+            "api.XRJointPose.radius",
+            "api.XRJointSpace",
+            "api.XRJointSpace.jointName"
+          ]
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.Navigator.xr (no)",
+            "api.SpeechRecognition.available_static.options_parameter.options_quality_parameter (partial)",
+            "api.SpeechRecognition.install_static.options_parameter.options_quality_parameter (partial)",
+            "api.SpeechRecognition.phrases (partial)",
+            "api.SpeechRecognition.speechend_event (partial)",
+            "api.SpeechRecognition.speechstart_event (partial)",
+            "api.SpeechRecognition.unspokenPunctuation (partial)",
+            "api.SpeechSynthesisEvent.elapsedTime.milliseconds (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.SpeechGrammar",
+            "api.SpeechGrammar.SpeechGrammar"
+          ],
+          "notFullySupported": 317,
+          "onlyThisFamily": 2
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.Navigator.xr (no)",
+            "api.SpeechGrammar (no)",
+            "api.SpeechGrammar.SpeechGrammar (no)",
+            "api.SpeechGrammar.src (no)",
+            "api.SpeechGrammar.weight (no)",
+            "api.SpeechGrammarList (no)",
+            "api.SpeechGrammarList.addFromString (no)",
+            "api.SpeechGrammarList.addFromUri (no)"
+          ],
+          "examplesOnlyThisFamily": [],
+          "notFullySupported": 342,
+          "onlyThisFamily": 0
+        }
+      }
+    },
+    {
+      "area": "workers",
+      "description": "API presence differences in the workers area among current stable Chrome 159, Edge 159, Firefox 162 and Safari 27.3 (BCD features matched by the area's prefix rules: 58). Full list: research/browsers/bcd-diff.json filtered by these prefixes.",
+      "id": "diff-bcd-workers",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "examplesNotSupported": [
+            "api.FetchEvent.respondWith.resource_url (no)",
+            "api.ServiceWorkerContainer.worker_support (no)",
+            "api.ServiceWorkerRegistration.showNotification.options_navigate_parameter (no)",
+            "api.SharedWorker.SharedWorker.mime_checks (no)",
+            "api.WindowClient.ancestorOrigins (no)",
+            "api.Worker.messageerror_event (no)",
+            "api.Worker.worker_support (partial)",
+            "api.Worker.Worker.mime_checks (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.FetchEvent.isReload",
+            "api.ServiceWorkerGlobalScope.abortpayment_event",
+            "api.ServiceWorkerGlobalScope.backgroundfetchabort_event",
+            "api.ServiceWorkerGlobalScope.backgroundfetchclick_event",
+            "api.ServiceWorkerGlobalScope.backgroundfetchfail_event",
+            "api.ServiceWorkerGlobalScope.backgroundfetchsuccess_event",
+            "api.ServiceWorkerGlobalScope.canmakepayment_event",
+            "api.ServiceWorkerGlobalScope.paymentrequest_event"
+          ],
+          "notFullySupported": 14,
+          "onlyThisFamily": 29
+        },
+        "edge": {
+          "count": 2,
+          "differsFromChrome": [
+            "api.ServiceWorkerGlobalScope.pushsubscriptionchange_event",
+            "api.SharedWorker.SharedWorker.options_sameSiteCookies_parameter"
+          ]
+        },
+        "gecko": {
+          "examplesNotSupported": [
+            "api.FetchEvent.isReload (no)",
+            "api.ServiceWorkerContainer.register.enforces_trusted_types (no)",
+            "api.ServiceWorkerGlobalScope.abortpayment_event (no)",
+            "api.ServiceWorkerGlobalScope.backgroundfetchabort_event (no)",
+            "api.ServiceWorkerGlobalScope.backgroundfetchclick_event (no)",
+            "api.ServiceWorkerGlobalScope.backgroundfetchfail_event (no)",
+            "api.ServiceWorkerGlobalScope.backgroundfetchsuccess_event (no)",
+            "api.ServiceWorkerGlobalScope.canmakepayment_event (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.FetchEvent.respondWith.resource_url",
+            "api.Worker.worker_support"
+          ],
+          "notFullySupported": 40,
+          "onlyThisFamily": 2
+        },
+        "webkit": {
+          "examplesNotSupported": [
+            "api.FetchEvent.isReload (no)",
+            "api.FetchEvent.respondWith.networkerror_on_same-origin_cors (no)",
+            "api.FetchEvent.respondWith.resource_url (no)",
+            "api.ServiceWorkerGlobalScope.abortpayment_event (no)",
+            "api.ServiceWorkerGlobalScope.backgroundfetchabort_event (no)",
+            "api.ServiceWorkerGlobalScope.backgroundfetchclick_event (no)",
+            "api.ServiceWorkerGlobalScope.backgroundfetchfail_event (no)",
+            "api.ServiceWorkerGlobalScope.backgroundfetchsuccess_event (no)"
+          ],
+          "examplesOnlyThisFamily": [
+            "api.WindowClient.ancestorOrigins"
+          ],
+          "notFullySupported": 42,
+          "onlyThisFamily": 1
+        }
+      }
+    },
+    {
+      "area": "web-audio",
+      "description": "Web Audio output and AnalyserNode data: Brave perturbs it per site and session (Shields fingerprinting \"standard\" = BALANCED by default); Chrome and Edge return true values.",
+      "id": "diff-brave-farbling-audio",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "338-342",
+          "path": "third_party/blink/renderer/core/farbling/brave_session_cache.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "32-44",
+          "path": "third_party/blink/renderer/platform/brave_audio_farbling_helper.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "brave": {
+          "behaviour": "BALANCED: x * fudge, fudge in [0.999, 1.0); MAXIMUM: noise",
+          "detail": "Web Audio (AUDIO webcompat level not OFF): BALANCED multiplies every sample by fudge = 0.999 + (token.high / 2^64) / 1000; MAXIMUM replaces samples with LFSR noise (v / 2^64) / 10 seeded by token.low. Applies to channel data and AnalyserNode time-domain data."
+        },
+        "chrome": {
+          "behaviour": "true value"
+        },
+        "edge": {
+          "behaviour": "true value"
+        }
+      }
+    },
+    {
+      "area": "canvas2d",
+      "description": "Canvas readback (getImageData/toDataURL): Brave perturbs it per site and session (Shields fingerprinting \"standard\" = BALANCED by default); Chrome and Edge return true values.",
+      "id": "diff-brave-farbling-canvas",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "362-396",
+          "path": "third_party/blink/renderer/core/farbling/brave_session_cache.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "55-57",
+          "path": "third_party/blink/renderer/core/farbling/brave_session_cache.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "brave": {
+          "behaviour": "512 LSB flips per readback",
+          "detail": "Canvas readback (when the CANVAS webcompat level is not OFF): HMAC-SHA256(key = farbling token bytes, message = pixel data) gives 32 bytes; v = first 8 bytes; for each of the 32 bytes, 16 iterations flip the low bit of channel (v % 3) of pixel (v % pixelCount) with successive key bits, advancing v with a 64-bit LFSR (v >> 1 | ((v << 62) ^ (v << 61)) & top-two-bits mask). 512 single-bit flips, deterministic per token and canvas content."
+        },
+        "chrome": {
+          "behaviour": "true value"
+        },
+        "edge": {
+          "behaviour": "true value"
+        }
+      }
+    },
+    {
+      "area": "profile-values",
+      "description": "navigator.deviceMemory: Brave perturbs it per site and session (Shields fingerprinting \"standard\" = BALANCED by default); Chrome and Edge return true values.",
+      "id": "diff-brave-farbling-device-memory",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "19-66",
+          "path": "chromium_src/third_party/blink/renderer/core/frame/navigator_device_memory.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "brave": {
+          "behaviour": "BALANCED: [4, true]; MAXIMUM: any of 2..32",
+          "detail": "navigator.deviceMemory over {2, 4, 8, 16, 32}: BALANCED picks uniformly from index 1 (4 GB) to the true value's index (returns 4 if the true value is 2 or 4); MAXIMUM picks any of the five."
+        },
+        "chrome": {
+          "behaviour": "true value"
+        },
+        "edge": {
+          "behaviour": "true value"
+        }
+      }
+    },
+    {
+      "area": "text-fonts",
+      "description": "Local font availability: Brave perturbs it per site and session (Shields fingerprinting \"standard\" = BALANCED by default); Chrome and Edge return true values.",
+      "id": "diff-brave-farbling-fonts",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "444-473",
+          "path": "third_party/blink/renderer/core/farbling/brave_session_cache.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "brave": {
+          "behaviour": "~5% of non-default fonts visible",
+          "detail": "Font enumeration (FONT webcompat not OFF and Reduce Language enabled): fonts allowed for the default language pass; other farbling-eligible fonts pass with probability 1/20 per family per token (prng discards hash % 16 values first); the rest are hidden."
+        },
+        "chrome": {
+          "behaviour": "true value"
+        },
+        "edge": {
+          "behaviour": "true value"
+        }
+      }
+    },
+    {
+      "area": "profile-values",
+      "description": "navigator.hardwareConcurrency: Brave perturbs it per site and session (Shields fingerprinting \"standard\" = BALANCED by default); Chrome and Edge return true values.",
+      "id": "diff-brave-farbling-hardware-concurrency",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "21-55",
+          "path": "chromium_src/third_party/blink/renderer/core/execution_context/navigator_base.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "brave": {
+          "behaviour": "BALANCED: [4, true]; MAXIMUM: [4, 8]",
+          "detail": "navigator.hardwareConcurrency: true value kept if below 4. BALANCED: 4 + prng() % (true + 1 - 4). MAXIMUM: same with the true value replaced by 8."
+        },
+        "chrome": {
+          "behaviour": "true value"
+        },
+        "edge": {
+          "behaviour": "true value"
+        }
+      }
+    },
+    {
+      "area": "profile-values",
+      "description": "navigator.languages: Brave perturbs it per site and session (Shields fingerprinting \"standard\" = BALANCED by default); Chrome and Edge return true values.",
+      "id": "diff-brave-farbling-languages",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "28-43",
+          "path": "chromium_src/third_party/blink/renderer/core/frame/navigator_language.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "brave": {
+          "behaviour": "BALANCED: first only; MAXIMUM: en-US, en",
+          "detail": "navigator.languages: BALANCED keeps only the first language; MAXIMUM replaces the list with [\"en-US\", \"en\"]."
+        },
+        "chrome": {
+          "behaviour": "true value"
+        },
+        "edge": {
+          "behaviour": "true value"
+        }
+      }
+    },
+    {
+      "area": "input",
+      "description": "Pointer screenX/screenY: Brave perturbs it per site and session (Shields fingerprinting \"standard\" = BALANCED by default); Chrome and Edge return true values.",
+      "id": "diff-brave-farbling-pointer-screen-coordinates",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "231-250",
+          "path": "third_party/blink/renderer/core/farbling/brave_session_cache.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "brave": {
+          "behaviour": "client * zoom + [0, 8]",
+          "detail": "With kBraveBlockScreenFingerprinting (enabled on desktop) and SCREEN webcompat not OFF, pointer screenX/screenY are client coordinates times zoom plus a per-key offset in [0, 8]."
+        },
+        "chrome": {
+          "behaviour": "true value"
+        },
+        "edge": {
+          "behaviour": "true value"
+        }
+      }
+    },
+    {
+      "area": "fetch",
+      "description": "Edge tracking prevention (Edge only): levels Off, Basic, Balanced (default), Strict; policy TrackingPrevention (Windows and macOS >= 78).",
+      "id": "diff-edge-tracking-prevention",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/microsoft-edge/web-platform/tracking-prevention"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/trackingprevention"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chrome": {
+          "equivalent": null
+        },
+        "edge": {
+          "default": "Balanced",
+          "policy": "TrackingPrevention",
+          "supportedOn": "Windows: ≥ 78 macOS: ≥ 78 Android: Not supported iOS: Not supported"
+        },
+        "gecko": {
+          "note": "Enhanced Tracking Protection is configured by separate prefs"
+        },
+        "webkit": {
+          "note": "ITP not modelled here"
+        }
+      }
+    },
+    {
+      "area": "dom",
+      "description": "Default DOMException messages (used when the throw site passes none), e.g. HierarchyRequestError.",
+      "id": "diff-exc-domexception-defaults",
+      "kind": "difference",
+      "probe": {
+        "expect": "Names identical; messages may be call-site specific rather than these defaults.",
+        "test": "document.body.appendChild(document.documentElement); document.body.removeChild(document.createElement(\"p\")); document.createElement(\"1\") — record e.name and e.message for each."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "49",
+          "path": "third_party/blink/renderer/core/dom/dom_exception.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "11",
+          "path": "dom/base/domerr.msg",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "40",
+          "path": "Source/WebCore/dom/DOMException.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {
+        "chromium": {
+          "HierarchyRequestError": "A Node was inserted somewhere it doesn't belong.",
+          "InvalidCharacterError": "The string contains invalid characters.",
+          "NotFoundError": "An attempt was made to reference a Node in a context where it does not exist."
+        },
+        "gecko": {
+          "HierarchyRequestError": "Node cannot be inserted at the specified point in the hierarchy",
+          "InvalidCharacterError": "String contains an invalid character",
+          "NotFoundError": "Node was not found"
+        },
+        "webkit": {
+          "HierarchyRequestError": "The operation would yield an incorrect node tree.",
+          "InvalidCharacterError": "The string contains invalid characters.",
+          "NotFoundError": "The object can not be found here."
+        }
+      }
+    },
+    {
+      "area": "platform-surface",
+      "description": "TypeError when a DOM method is called with a wrong this, e.g. Node.prototype.appendChild.call({}, x).",
+      "id": "diff-exc-illegal-invocation",
+      "kind": "difference",
+      "probe": {
+        "expect": "TypeError in all three; message text per family as templated.",
+        "test": "try { Node.prototype.appendChild.call({}, document.body) } catch (e) { record e.name, e.message }"
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "124",
+          "path": "src/common/message-template.h",
+          "repo": "v8/v8",
+          "revision": "ac27cdef9f6b34eb0df0842974001cc4fcca4dbc"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "38",
+          "path": "dom/bindings/Errors.msg",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "312",
+          "path": "Source/WebCore/bindings/js/JSDOMExceptionHandling.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {
+        "chromium": {
+          "template": "Illegal invocation"
+        },
+        "gecko": {
+          "template": "'{0}' called on an object that does not implement interface {1}."
+        },
+        "webkit": {
+          "template": "Can only call {interfaceNameSpan}.{unsafeSpan(functionName)} on instances of {interfaceNameSpan}"
+        }
+      }
+    },
+    {
+      "area": "platform-surface",
+      "description": "SyntaxError text from JSON.parse(\"{\").",
+      "id": "diff-exc-json-parse",
+      "kind": "difference",
+      "probe": {
+        "expect": "Per-family text.",
+        "test": "try { JSON.parse(\"{\") } catch (e) { record e.message }"
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "554",
+          "path": "src/common/message-template.h",
+          "repo": "v8/v8",
+          "revision": "ac27cdef9f6b34eb0df0842974001cc4fcca4dbc"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "547",
+          "path": "src/common/message-template.h",
+          "repo": "v8/v8",
+          "revision": "ac27cdef9f6b34eb0df0842974001cc4fcca4dbc"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "141",
+          "path": "js/public/friend/ErrorNumbers.msg",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {
+        "chromium": {
+          "templates": [
+            "Expected property name or '}' in JSON at position % (line % column %)",
+            "Unexpected end of JSON input"
+          ]
+        },
+        "gecko": {
+          "template": "JSON.parse: {0} at line {1} column {2} of the JSON data"
+        },
+        "webkit": {
+          "template": "not in the collected WebKit files"
+        }
+      }
+    },
+    {
+      "area": "platform-surface",
+      "description": "TypeError text when a DOM method gets too few arguments, e.g. document.createElement().",
+      "id": "diff-exc-not-enough-arguments",
+      "kind": "difference",
+      "probe": {
+        "expect": "Chromium: \"Failed to execute 'createElement' on 'Document': 1 argument required, but only 0 present.\"; Gecko: \"Document.createElement: At least 1 argument required, but only 0 passed\"; WebKit: record.",
+        "test": "try { document.createElement() } catch (e) { record e.name, e.message }"
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "131-138",
+          "path": "third_party/blink/renderer/platform/bindings/exception_messages.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "228-232",
+          "path": "third_party/blink/renderer/platform/bindings/exception_messages.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "54",
+          "path": "js/public/friend/ErrorNumbers.msg",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {
+        "chromium": {
+          "template": "Failed to execute '{method}' on '{type}': {detail} with detail {expected} argument{expected > 1 ? \"s\" : \"\"} required, but only {provided} present."
+        },
+        "gecko": {
+          "template": "{0}: At least {1} argument{2} required, but only {3} passed"
+        },
+        "webkit": {
+          "template": "not in the collected WebKit files (JSC \"Not enough arguments\" lives in generated bindings)"
+        }
+      }
+    },
+    {
+      "area": "platform-surface",
+      "description": "TypeError text for reading a property of undefined (undefined.x).",
+      "id": "diff-exc-property-of-undefined",
+      "kind": "difference",
+      "probe": {
+        "expect": "Chromium: \"Cannot read properties of undefined (reading 'x')\"; Gecko and WebKit: record (templates listed).",
+        "test": "try { let u; u.x } catch (e) { record e.message }"
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "182",
+          "path": "src/common/message-template.h",
+          "repo": "v8/v8",
+          "revision": "ac27cdef9f6b34eb0df0842974001cc4fcca4dbc"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "109",
+          "path": "Source/JavaScriptCore/runtime/ExceptionHelpers.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "71",
+          "path": "js/public/friend/ErrorNumbers.msg",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "105",
+          "path": "js/public/friend/ErrorNumbers.msg",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {
+        "chromium": {
+          "template": "Cannot read properties of % (reading '%')"
+        },
+        "gecko": {
+          "candidateTemplates": [
+            "JSMSG_NO_PROPERTIES: {0} has no properties",
+            "JSMSG_UNEXPECTED_TYPE: {0} is {1}"
+          ]
+        },
+        "webkit": {
+          "appender": "{clampErrorMessage(originalMessage)} (evaluating '{sourceText}')"
+        }
+      }
+    },
+    {
+      "area": "navigation",
+      "description": "Automatic HTTPS upgrade of top-level navigations.",
+      "history": [
+        {
+          "change": "HTTP navigations upgraded to HTTPS when possible (HttpsUpgradesEnabled policy page).",
+          "family": "edge",
+          "version": "120"
+        },
+        {
+          "change": "Last version supporting AutomaticHttpsDefault (92-139).",
+          "family": "edge",
+          "version": "139"
+        }
+      ],
+      "id": "diff-history-https-upgrades",
+      "kind": "version-history",
+      "probe": {
+        "expect": "Per-family upgrade and fallback behaviour.",
+        "test": "Navigate to http://<lab-host>/ where the lab serves both http and https, and to a host with https broken; record the final URL, fallback timing and any interstitial."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1245",
+          "path": "chrome/common/chrome_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1219",
+          "path": "chrome/common/chrome_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/httpsupgradesenabled"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/automatichttpsdefault"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "39-41",
+          "path": "chromium_src/net/base/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "77",
+          "path": "chromium_src/components/content_settings/core/browser/content_settings_registry.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "206",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5252",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5286",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5179",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "8771-8781",
+          "path": "Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3625-3638",
+          "path": "Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {
+        "brave": {
+          "HttpsFirstBalancedMode": "disabled",
+          "kBraveHttpsByDefault": "enabled",
+          "shieldsDefault": "CONTENT_SETTING_ASK"
+        },
+        "chrome": {
+          "HttpsFirstBalancedMode": "enabled",
+          "HttpsUpgrades": "enabled"
+        },
+        "edge": {
+          "note": "Edge tries to upgrade HTTP navigations since 120 (HttpsUpgradesEnabled policy page); AutomaticHttpsDefault policy supported 92-139"
+        },
+        "gecko": {
+          "dom.security.https_first": true,
+          "dom.security.https_first_schemeless": true,
+          "dom.security.https_only_mode": false
+        },
+        "webkit": {
+          "HTTPSByDefaultEnabled": false,
+          "UpgradeKnownHostsToHTTPSEnabled": true
+        }
+      }
+    },
+    {
+      "area": "storage",
+      "description": "Third-party storage partitioning state at the pinned versions.",
+      "history": [
+        {
+          "change": "cookieBehavior 5 (partition foreign) is the firefox.js default.",
+          "family": "gecko",
+          "version": "162"
+        },
+        {
+          "change": "ThirdPartyStoragePartitioning enabled by default.",
+          "family": "chromium",
+          "version": "159"
+        }
+      ],
+      "id": "diff-history-storage-partitioning",
+      "kind": "version-history",
+      "probe": {
+        "expect": "Partitioned (not visible top-level) in every family; record differences per storage type.",
+        "test": "Cross-site iframe writes localStorage, IndexedDB, Cache Storage and a BroadcastChannel message; the same origin opened top-level reads them."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "335",
+          "path": "net/base/features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "236-237",
+          "path": "net/base/features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "17-17",
+          "path": "chromium_src/third_party/blink/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2742",
+          "path": "browser/app/profile/firefox.js",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "19020",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {
+        "brave": {
+          "PartitionConnectionsByNetworkIsolationKey": "enabled",
+          "kBraveFirstPartyEphemeralStorage": "enabled",
+          "kPartitionBlinkMemoryCache": "enabled"
+        },
+        "chromium": {
+          "PartitionConnectionsByNetworkIsolationKey": "disabled",
+          "ThirdPartyStoragePartitioning": "enabled"
+        },
+        "gecko": {
+          "network.cookie.cookieBehavior": 5,
+          "privacy.dynamic_firstparty.use_site": true
+        },
+        "webkit": {
+          "note": "partitioning is not a preference in UnifiedWebPreferences.yaml; needs probe"
+        }
+      }
+    },
+    {
+      "area": "profile-values",
+      "description": "User-agent reduction history (only steps confirmed in fetched sources).",
+      "history": [
+        {
+          "change": "User-Agent header reduced by default (Edge UserAgentReduction policy page).",
+          "family": "edge",
+          "version": "119"
+        },
+        {
+          "change": "Last version supporting the UserAgentReduction policy (supported 99-144).",
+          "family": "edge",
+          "version": "144"
+        },
+        {
+          "change": "Last version supporting UserAgentClientHintsGREASEUpdateEnabled (102-133); the updated GREASE algorithm is no longer optional.",
+          "family": "edge",
+          "version": "133"
+        },
+        {
+          "change": "ReduceUserAgentMinorVersion is a stable runtime feature; the UA uses <major>.0.0.0.",
+          "family": "chromium",
+          "version": "159"
+        }
+      ],
+      "id": "diff-history-ua-reduction",
+      "kind": "version-history",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/useragentreduction"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/useragentclienthintsgreaseupdateenabled"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5571",
+          "path": "third_party/blink/renderer/platform/runtime_enabled_features.json5",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "393",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "39",
+          "path": "Source/WebCore/platform/mac/UserAgentMac.mm",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "brave": {
+          "kReduceUserAgentMinorVersion": "enabled"
+        },
+        "chromium": {
+          "at159": "reduced: frozen platform tokens, <major>.0.0.0"
+        },
+        "edge": {
+          "reducedSince": "119",
+          "userAgentReductionPolicy": "Windows: 99-144 macOS: 99-144 Android: 140-144 iOS: Not supported"
+        },
+        "gecko": {
+          "note": "no reduction programme in the cited source; the UA carries rv:<version> and a fixed OS token"
+        },
+        "webkit": {
+          "note": "macOS token frozen at 10_15_7 in UserAgentMac.mm"
+        }
+      }
+    },
+    {
+      "area": "fetch",
+      "description": "Mixed passive content (images, audio, video) on an https page.",
+      "id": "diff-mixed-content-autoupgrade",
+      "kind": "difference",
+      "probe": {
+        "expect": "Chromium and Gecko upgrade to https; WebKit: record.",
+        "test": "https page loads <img src=\"http://...\">, <audio>, <video> from the network lab; record whether the lab sees http or https requests and whether the element loads."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1536-1538",
+          "path": "third_party/blink/common/features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "19297",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "19291",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3830-3842",
+          "path": "Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {
+        "chromium": {
+          "AutoupgradeMixedContent": "enabled"
+        },
+        "gecko": {
+          "security.mixed_content.block_display_content": false,
+          "security.mixed_content.upgrade_display_content": true
+        },
+        "webkit": {
+          "note": "only a testing preference (IPAddressAndLocalhostMixedContentUpgradeTestingEnabled) is visible; upgrade behaviour needs probe"
+        }
+      }
+    },
+    {
+      "area": "performance",
+      "description": "Resolution of performance.now() and other high-resolution timestamps.",
+      "id": "diff-performance-now-resolution",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "23-24",
+          "path": "third_party/blink/renderer/core/timing/time_clamper.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "18761",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "18858",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "18770",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "121",
+          "path": "toolkit/components/resistfingerprinting/nsRFPService.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "900-902",
+          "path": "toolkit/components/resistfingerprinting/nsRFPService.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "73",
+          "path": "Source/WebCore/page/Performance.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "179-182",
+          "path": "Source/WebCore/page/Performance.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "104-107",
+          "path": "Source/WTF/wtf/Seconds.h",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "crossOriginIsolatedUs": 5,
+          "method": "clamped with a per-interval pseudorandom transition threshold (TimeClamper)",
+          "notIsolatedUs": 100
+        },
+        "gecko": {
+          "crossOriginIsolatedUs": 20,
+          "notIsolatedUs": 1000,
+          "prefs": {
+            "privacy.reduceTimerPrecision": true,
+            "privacy.reduceTimerPrecision.unconditional": true,
+            "privacy.resistFingerprinting.reduceTimerPrecision.jitter": true
+          }
+        },
+        "webkit": {
+          "highPrecisionUs": 20,
+          "method": "Performance::allowHighPrecisionTime() switches to Seconds::highTimePrecision()",
+          "notIsolatedUs": 1000
+        }
+      }
+    },
+    {
+      "area": "dialogs",
+      "description": "<dialog> closed by Escape: cancel, close, and focus restoration order",
+      "id": "diff-probe-dialog-close-order",
+      "kind": "pending-probe",
+      "probe": {
+        "expect": "Spec expectation: cancel, close. Record per-family sequences; no value is assumed until probed.",
+        "families": [
+          "chromium",
+          "gecko",
+          "webkit"
+        ],
+        "test": "Difference probe micro-test \"dialog-close-order\": record the event sequence with timestamps in Chrome, Edge, Brave, Firefox and Safari on the same host."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "see probe",
+          "url": "https://html.spec.whatwg.org/multipage/"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {}
+    },
+    {
+      "area": "dom",
+      "description": "Order of focus and selectionchange when clicking into a text input (plan sample record)",
+      "id": "diff-probe-focus-selectionchange",
+      "kind": "pending-probe",
+      "probe": {
+        "expect": "Spec expectation: focus, selectionchange (per the plan sample, WebKit may differ). Record per-family sequences; no value is assumed until probed.",
+        "families": [
+          "chromium",
+          "gecko",
+          "webkit"
+        ],
+        "test": "Difference probe micro-test \"focus-selectionchange\": record the event sequence with timestamps in Chrome, Edge, Brave, Firefox and Safari on the same host."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "see probe",
+          "url": "https://html.spec.whatwg.org/multipage/"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {}
+    },
+    {
+      "area": "accessibility",
+      "description": ":focus-visible matching after mouse click versus keyboard focus",
+      "id": "diff-probe-focus-visible",
+      "kind": "pending-probe",
+      "probe": {
+        "expect": "Spec expectation: no match after mouse click on a button. Record per-family sequences; no value is assumed until probed.",
+        "families": [
+          "chromium",
+          "gecko",
+          "webkit"
+        ],
+        "test": "Difference probe micro-test \"focus-visible\": record the event sequence with timestamps in Chrome, Edge, Brave, Firefox and Safari on the same host."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "see probe",
+          "url": "https://html.spec.whatwg.org/multipage/"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {}
+    },
+    {
+      "area": "media",
+      "description": "loadstart, durationchange, loadedmetadata, loadeddata, canplay, canplaythrough ordering",
+      "id": "diff-probe-media-load-order",
+      "kind": "pending-probe",
+      "probe": {
+        "expect": "Spec expectation: spec order. Record per-family sequences; no value is assumed until probed.",
+        "families": [
+          "chromium",
+          "gecko",
+          "webkit"
+        ],
+        "test": "Difference probe micro-test \"media-load-order\": record the event sequence with timestamps in Chrome, Edge, Brave, Firefox and Safari on the same host."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "see probe",
+          "url": "https://html.spec.whatwg.org/multipage/"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {}
+    },
+    {
+      "area": "input",
+      "description": "Event order for a primary-button click on a focusable element",
+      "id": "diff-probe-pointer-click-order",
+      "kind": "pending-probe",
+      "probe": {
+        "expect": "Spec expectation: pointerover, pointerenter, mouseover, mouseenter, pointermove, mousemove, pointerdown, mousedown, focus, focusin, pointerup, mouseup, click. Record per-family sequences; no value is assumed until probed.",
+        "families": [
+          "chromium",
+          "gecko",
+          "webkit"
+        ],
+        "test": "Difference probe micro-test \"pointer-click-order\": record the event sequence with timestamps in Chrome, Edge, Brave, Firefox and Safari on the same host."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "see probe",
+          "url": "https://html.spec.whatwg.org/multipage/"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {}
+    },
+    {
+      "area": "layout",
+      "description": "ResizeObserver callback timing relative to requestAnimationFrame and paint",
+      "id": "diff-probe-resizeobserver-timing",
+      "kind": "pending-probe",
+      "probe": {
+        "expect": "Spec expectation: after rAF, before paint. Record per-family sequences; no value is assumed until probed.",
+        "families": [
+          "chromium",
+          "gecko",
+          "webkit"
+        ],
+        "test": "Difference probe micro-test \"resizeobserver-timing\": record the event sequence with timestamps in Chrome, Edge, Brave, Firefox and Safari on the same host."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "see probe",
+          "url": "https://html.spec.whatwg.org/multipage/"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {}
+    },
+    {
+      "area": "html-parser",
+      "description": "Execution order of async, defer and module scripts relative to DOMContentLoaded and load",
+      "id": "diff-probe-script-order",
+      "kind": "pending-probe",
+      "probe": {
+        "expect": "Spec expectation: spec order. Record per-family sequences; no value is assumed until probed.",
+        "families": [
+          "chromium",
+          "gecko",
+          "webkit"
+        ],
+        "test": "Difference probe micro-test \"script-order\": record the event sequence with timestamps in Chrome, Edge, Brave, Firefox and Safari on the same host."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "see probe",
+          "url": "https://html.spec.whatwg.org/multipage/"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {}
+    },
+    {
+      "area": "scrolling",
+      "description": "scroll and scrollend firing for a programmatic smooth scroll",
+      "id": "diff-probe-scroll-scrollend",
+      "kind": "pending-probe",
+      "probe": {
+        "expect": "Spec expectation: scroll... then one scrollend. Record per-family sequences; no value is assumed until probed.",
+        "families": [
+          "chromium",
+          "gecko",
+          "webkit"
+        ],
+        "test": "Difference probe micro-test \"scroll-scrollend\": record the event sequence with timestamps in Chrome, Edge, Brave, Firefox and Safari on the same host."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "see probe",
+          "url": "https://html.spec.whatwg.org/multipage/"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {}
+    },
+    {
+      "area": "forms",
+      "description": "input vs change on <select> and checkbox activation",
+      "id": "diff-probe-select-change-order",
+      "kind": "pending-probe",
+      "probe": {
+        "expect": "Spec expectation: input then change. Record per-family sequences; no value is assumed until probed.",
+        "families": [
+          "chromium",
+          "gecko",
+          "webkit"
+        ],
+        "test": "Difference probe micro-test \"select-change-order\": record the event sequence with timestamps in Chrome, Edge, Brave, Firefox and Safari on the same host."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "see probe",
+          "url": "https://html.spec.whatwg.org/multipage/"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {}
+    },
+    {
+      "area": "storage",
+      "description": "storage event delivery to same-origin documents in other tabs and iframes",
+      "id": "diff-probe-storage-event",
+      "kind": "pending-probe",
+      "probe": {
+        "expect": "Spec expectation: other documents only. Record per-family sequences; no value is assumed until probed.",
+        "families": [
+          "chromium",
+          "gecko",
+          "webkit"
+        ],
+        "test": "Difference probe micro-test \"storage-event\": record the event sequence with timestamps in Chrome, Edge, Brave, Firefox and Safari on the same host."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "see probe",
+          "url": "https://html.spec.whatwg.org/multipage/"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {}
+    },
+    {
+      "area": "editing",
+      "description": "Event order when typing one character into a focused <input>",
+      "id": "diff-probe-text-input-order",
+      "kind": "pending-probe",
+      "probe": {
+        "expect": "Spec expectation: keydown, keypress, beforeinput, input, keyup (plus selectionchange timing). Record per-family sequences; no value is assumed until probed.",
+        "families": [
+          "chromium",
+          "gecko",
+          "webkit"
+        ],
+        "test": "Difference probe micro-test \"text-input-order\": record the event sequence with timestamps in Chrome, Edge, Brave, Firefox and Safari on the same host."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "see probe",
+          "url": "https://html.spec.whatwg.org/multipage/"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {}
+    },
+    {
+      "area": "animation",
+      "description": "transitionrun, transitionstart, transitionend ordering and timing with a delay",
+      "id": "diff-probe-transition-events",
+      "kind": "pending-probe",
+      "probe": {
+        "expect": "Spec expectation: transitionrun, transitionstart, transitionend. Record per-family sequences; no value is assumed until probed.",
+        "families": [
+          "chromium",
+          "gecko",
+          "webkit"
+        ],
+        "test": "Difference probe micro-test \"transition-events\": record the event sequence with timestamps in Chrome, Edge, Brave, Firefox and Safari on the same host."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "see probe",
+          "url": "https://html.spec.whatwg.org/multipage/"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {}
+    },
+    {
+      "area": "navigation",
+      "description": "Order of visibilitychange, pagehide, unload on same-origin navigation",
+      "id": "diff-probe-unload-order",
+      "kind": "pending-probe",
+      "probe": {
+        "expect": "Spec expectation: pagehide, visibilitychange, unload (spec order). Record per-family sequences; no value is assumed until probed.",
+        "families": [
+          "chromium",
+          "gecko",
+          "webkit"
+        ],
+        "test": "Difference probe micro-test \"unload-order\": record the event sequence with timestamps in Chrome, Edge, Brave, Firefox and Safari on the same host."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "see probe",
+          "url": "https://html.spec.whatwg.org/multipage/"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {}
+    },
+    {
+      "area": "workers",
+      "description": "Error event and message for an uncaught exception in a dedicated worker",
+      "id": "diff-probe-worker-error",
+      "kind": "pending-probe",
+      "probe": {
+        "expect": "Spec expectation: ErrorEvent with filename, lineno, colno. Record per-family sequences; no value is assumed until probed.",
+        "families": [
+          "chromium",
+          "gecko",
+          "webkit"
+        ],
+        "test": "Difference probe micro-test \"worker-error\": record the event sequence with timestamps in Chrome, Edge, Brave, Firefox and Safari on the same host."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "see probe",
+          "url": "https://html.spec.whatwg.org/multipage/"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {}
+    },
+    {
+      "area": "cookies",
+      "description": "Cookies without a SameSite attribute treated as SameSite=Lax.",
+      "id": "diff-samesite-lax-by-default",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/blob/v8.1.14/http/headers/Set-Cookie.json",
+          "version": "8.1.14"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "15194",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "laxByDefault": true,
+          "since": "80 (BCD)"
+        },
+        "edge": {
+          "since": "86 (BCD)"
+        },
+        "gecko": {
+          "laxByDefault": false,
+          "note": "BCD: behind a flag since 69"
+        },
+        "webkit": {
+          "laxByDefault": false
+        }
+      }
+    },
+    {
+      "area": "cookies",
+      "description": "Default third-party cookie handling in a fresh profile.",
+      "id": "diff-third-party-cookies-default",
+      "kind": "difference",
+      "probe": {
+        "expect": "Firefox: partitioned per top-level site; Safari: blocked unless Partitioned/SAA; Chrome: allowed unless the user or policy blocks; Edge and Brave: record.",
+        "test": "Top-level page on site A embeds an iframe from site B that sets a cookie (with and without Partitioned) and reads it back; then visit B top-level and read document.cookie. Also try document.requestStorageAccess() from the iframe."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "470-472",
+          "path": "net/base/features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2742",
+          "path": "browser/app/profile/firefox.js",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "8161-8174",
+          "path": "Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "6137-6150",
+          "path": "Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4458-4472",
+          "path": "Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/microsoft-edge/web-platform/tracking-prevention"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {
+        "brave": {
+          "note": "Shields cookie default not confirmed in the fetched files; needs probe"
+        },
+        "chrome": {
+          "forceThirdPartyCookieBlocking": "disabled",
+          "note": "compile-time feature default only; the user setting and policy BlockThirdPartyCookies are separate"
+        },
+        "edge": {
+          "note": "effect on third-party cookies needs the probe",
+          "trackingPreventionDefault": "Balanced"
+        },
+        "gecko": {
+          "meaning": "BEHAVIOR_PARTITION_FOREIGN (dynamic first-party isolation / Total Cookie Protection), per the firefox.js comment",
+          "network.cookie.cookieBehavior": 5
+        },
+        "webkit": {
+          "IsThirdPartyCookieBlockingDisabled": false,
+          "OptInPartitionedCookiesEnabled": true,
+          "StorageBlockingPolicy": "WebCore::StorageBlockingPolicy::BlockThirdParty"
+        }
+      }
+    },
+    {
+      "area": "event-loop",
+      "description": "Throttling of timers in background or hidden pages.",
+      "id": "diff-timer-background-throttling",
+      "kind": "difference",
+      "probe": {
+        "expect": "Per-family wake-up alignment (Chromium: 1 s, then 1 min after 5 min hidden with chained timers); Gecko budget-based throttling after 30 s; WebKit per platform.",
+        "test": "In a hidden tab for 10 minutes, run setInterval(f, 100) and record the observed periods per minute."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "922",
+          "path": "third_party/blink/common/features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4110",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5789",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5832",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3680-3693",
+          "path": "Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2281-2292",
+          "path": "Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {
+        "chromium": {
+          "intensiveWakeUpThrottling": "enabled"
+        },
+        "gecko": {
+          "dom.min_background_timeout_value": 1000,
+          "dom.timeout.background_throttling_max_budget": 50,
+          "dom.timeout.enable_budget_timer_throttling": true,
+          "dom.timeout.throttling_delay": 30000
+        },
+        "webkit": {
+          "DOMTimersThrottlingEnabled": true,
+          "HiddenPageDOMTimerThrottlingEnabled": false,
+          "conditional": true
+        }
+      }
+    },
+    {
+      "area": "event-loop",
+      "description": "Minimum delay applied to nested setTimeout/setInterval. HTML: when nesting level > 5, a timeout below 4 ms becomes 4 ms.",
+      "id": "diff-timer-nesting-clamp",
+      "kind": "difference",
+      "probe": {
+        "expect": "Chromium and Gecko: ~0 ms for levels 1-5, >= 4 ms afterwards. WebKit: confirm the level (10 for one-shot) and the clamp value.",
+        "test": "Chain setTimeout(f, 0) 20 times and record performance.now() deltas per level; same for setInterval(f, 0) over 20 ticks. Run on the same host in Chrome, Firefox and Safari."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "63-64",
+          "path": "third_party/blink/renderer/core/scheduler/dom_timer.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "352-354",
+          "path": "third_party/blink/renderer/core/scheduler/dom_timer.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "326-338",
+          "path": "dom/base/TimeoutManager.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2769",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4104",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "57-61",
+          "path": "Source/WebCore/page/DOMTimer.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "418-434",
+          "path": "Source/WebCore/page/DOMTimer.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {
+        "chromium": {
+          "appliesWhen": "nesting_level_ > 6 (Blink counts from 1, equivalent to the spec's > 5)",
+          "clampMs": 4,
+          "setTimeoutZeroUnnested": "not clamped"
+        },
+        "gecko": {
+          "appliesWhen": "nesting level >= dom.clamp.timeout.nesting.level (5)",
+          "clampMs": 4
+        },
+        "webkit": {
+          "clampMs": "ScriptExecutionContext::minimumDOMTimerInterval() — value not in the cited file",
+          "oneShotTimers": "clamped only from nesting level 10 (maxTimerNestingLevelForOneShotTimers)",
+          "repeatingTimers": "clamped from nesting level 5; minimum interval 1 ms"
+        }
+      }
+    },
+    {
+      "area": "event-loop",
+      "description": "Historical 1 ms floor on setInterval.",
+      "id": "diff-timer-setinterval-1ms",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2053",
+          "path": "third_party/blink/common/features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "369-371",
+          "path": "third_party/blink/renderer/core/scheduler/dom_timer.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "326-338",
+          "path": "dom/base/TimeoutManager.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "58",
+          "path": "Source/WebCore/page/DOMTimer.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "floorMs": 0,
+          "via": "SetIntervalWithoutClamp enabled"
+        },
+        "gecko": {
+          "floorMs": "none in CalculateDelay (only the nesting clamp)"
+        },
+        "webkit": {
+          "floorMs": 1,
+          "via": "minIntervalForRepeatingTimers { 1_ms }"
+        }
+      }
+    },
+    {
+      "area": "profile-values",
+      "description": "User-Agent Client Hints (Sec-CH-UA headers, navigator.userAgentData) and the low-entropy brand list at the pinned versions.",
+      "id": "diff-ua-client-hints",
+      "kind": "difference",
+      "probe": {
+        "expect": "Chrome and Brave equal the ua-ch.json values; Edge confirms the modelled list; Firefox and Safari send no Sec-CH-UA.",
+        "families": [
+          "chromium",
+          "gecko",
+          "webkit"
+        ],
+        "test": "Request a page from the network lab in each browser with Accept-CH: Sec-CH-UA-Full-Version-List and record Sec-CH-UA, Sec-CH-UA-Full-Version-List and navigator.userAgentData.brands."
+      },
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "153-174,214-256,504-552",
+          "path": "components/embedder_support/user_agent_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "chromium_src/components/embedder_support/user_agent_utils.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "patches/components-embedder_support-user_agent_utils.cc.patch",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/microsoft-edge/web-platform/user-agent-guidance"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14",
+          "version": "8.1.14"
+        }
+      ],
+      "status": "needs-probe",
+      "values": {
+        "brave": {
+          "note": "Brave replaces \"Brave\" with \"Google Chrome\" for sites on brave-checks.txt",
+          "secChUa": "\"Brave\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\""
+        },
+        "chrome": {
+          "secChUa": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\""
+        },
+        "edge": {
+          "note": "modelled from the upstream algorithm; Microsoft's v120 sample matches the port",
+          "secChUa": "\"Microsoft Edge\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\""
+        },
+        "gecko": {
+          "supported": false
+        },
+        "webkit": {
+          "supported": false
+        }
+      }
+    },
+    {
+      "area": "profile-values",
+      "description": "User-Agent string format on desktop.",
+      "id": "diff-ua-string-format",
+      "kind": "difference",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "298-300",
+          "path": "components/embedder_support/user_agent_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "466-471",
+          "path": "components/embedder_support/user_agent_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5571",
+          "path": "third_party/blink/renderer/platform/runtime_enabled_features.json5",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/microsoft-edge/web-platform/user-agent-guidance"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "446",
+          "path": "netwerk/protocol/http/nsHttpHandler.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "464",
+          "path": "netwerk/protocol/http/nsHttpHandler.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1081-1082",
+          "path": "netwerk/protocol/http/nsHttpHandler.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "39",
+          "path": "Source/WebCore/platform/mac/UserAgentMac.mm",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "sourced",
+      "values": {
+        "chromium": {
+          "macPlatformToken": "Macintosh; Intel Mac OS X 10_15_7",
+          "version": "<major>.0.0.0 (kReduceUserAgentMinorVersion, runtime feature status \"stable\")",
+          "windowsPlatformToken": "Windows NT 10.0; Win64; x64"
+        },
+        "edge": {
+          "note": "Edge doc: same as the Chromium UA with an added Edg token",
+          "suffix": "Edg/<major>.0.0.0"
+        },
+        "gecko": {
+          "tokens": [
+            "rv:<MOZILLA_UAVERSION>",
+            "Gecko/20100101",
+            "Firefox/<MOZILLA_UAVERSION>"
+          ],
+          "windowsPlatformToken": "Windows NT 10.0; Win64; x64"
+        },
+        "webkit": {
+          "macPrefix": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)"
+        }
+      }
+    }
+  ],
+  "revisions": {
+    "bcd": "8.1.14",
+    "brave": "v1.101.67",
+    "chromium": "159.0.8154.112",
+    "edgeDocs": "f3861ca06c6be1983f25975905c9006ba73529f8",
+    "firefox": "FIREFOX_162_0_1_RELEASE",
+    "webkit": "WebKit-7625.2.8.18.3"
+  },
+  "summary": {
+    "areasCovered": [
+      {
+        "area": "platform-surface",
+        "records": 5
+      },
+      {
+        "area": "dom",
+        "records": 3
+      },
+      {
+        "area": "html-parser",
+        "records": 2
+      },
+      {
+        "area": "forms",
+        "records": 2
+      },
+      {
+        "area": "editing",
+        "records": 2
+      },
+      {
+        "area": "event-loop",
+        "records": 4
+      },
+      {
+        "area": "css",
+        "records": 1
+      },
+      {
+        "area": "animation",
+        "records": 2
+      },
+      {
+        "area": "layout",
+        "records": 2
+      },
+      {
+        "area": "scrolling",
+        "records": 2
+      },
+      {
+        "area": "fragmentation-print",
+        "records": 1
+      },
+      {
+        "area": "geometry",
+        "records": 1
+      },
+      {
+        "area": "text-fonts",
+        "records": 2
+      },
+      {
+        "area": "paint-compositing",
+        "records": 1
+      },
+      {
+        "area": "color-management",
+        "records": 1
+      },
+      {
+        "area": "images",
+        "records": 1
+      },
+      {
+        "area": "screenshots",
+        "records": 1
+      },
+      {
+        "area": "canvas2d",
+        "records": 2
+      },
+      {
+        "area": "webgl",
+        "records": 1
+      },
+      {
+        "area": "webgpu",
+        "records": 1
+      },
+      {
+        "area": "webnn",
+        "records": 1
+      },
+      {
+        "area": "fetch",
+        "records": 3
+      },
+      {
+        "area": "cookies",
+        "records": 3
+      },
+      {
+        "area": "storage",
+        "records": 3
+      },
+      {
+        "area": "navigation",
+        "records": 3
+      },
+      {
+        "area": "workers",
+        "records": 2
+      },
+      {
+        "area": "input",
+        "records": 3
+      },
+      {
+        "area": "dialogs",
+        "records": 2
+      },
+      {
+        "area": "accessibility",
+        "records": 2
+      },
+      {
+        "area": "media",
+        "records": 2
+      },
+      {
+        "area": "web-audio",
+        "records": 2
+      },
+      {
+        "area": "eme",
+        "records": 1
+      },
+      {
+        "area": "webxr-speech",
+        "records": 1
+      },
+      {
+        "area": "permissions",
+        "records": 1
+      },
+      {
+        "area": "browser-ui",
+        "records": 1
+      },
+      {
+        "area": "extensions",
+        "records": 1
+      },
+      {
+        "area": "profile-values",
+        "records": 7
+      },
+      {
+        "area": "performance",
+        "records": 2
+      }
+    ],
+    "byKind": {
+      "difference": 59,
+      "no-known-difference": 1,
+      "pending-probe": 14,
+      "version-history": 3
+    },
+    "byStatus": {
+      "needs-probe": 27,
+      "sourced": 50
+    },
+    "records": 77
+  }
+}

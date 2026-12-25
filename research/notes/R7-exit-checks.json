@@ -1,0 +1,4 @@
+[
+  { "id": "R7.1", "status": "blocked", "evidence": "research/components/*.json (platforms, prebuiltUpstream, build.plannedSpike), research/lite-components.md", "reason": "Needs CI build spikes on six/eight targets (multi-hour native builds). Upstream binaries exist for rusty_v8, mozjs, Dawn and wgpu-native but none matches an M1 browser revision, so every platform cell is needs-build." },
+  { "id": "R7.2", "status": "partial", "evidence": "research/components/deps-map.json, research/components/<name>.json versionMap, tools/collectors/deps-map/index.mjs", "reason": "Version maps exist for all 26 M1-relevant components for chrome-159, brave-1.101 (Chromium 159.0.8154.113) and firefox-162. edge-159 is mapped to Chromium 159 but marked unverified because Microsoft does not publish the Chromium build. Several Firefox entries have only a commit, not an upstream version number. JavaScriptCore has no map (Safari is outside M1)." }
+]

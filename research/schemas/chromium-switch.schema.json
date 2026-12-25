@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/chromium-switch.schema.json",
+  "title": "Chromium command-line switches and base::Feature flags",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "planSwitchCheck": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "gpuTestingHistory": {
+      "type": "array"
+    }
+  },
+  "$defs": {
+    "record": {
+      "required": [
+        "constant",
+        "file",
+        "id",
+        "kind",
+        "line",
+        "review",
+        "sources"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "switch",
+            "feature"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "switch": {
+          "type": "string"
+        },
+        "feature": {
+          "type": "string"
+        },
+        "constant": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "defaultState": {
+          "type": "string"
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

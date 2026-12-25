@@ -1,0 +1,445 @@
+[
+  {
+    "id": "X5.1",
+    "question": "Parameters of CDP Emulation.setDeviceMetricsOverride at Chromium 159 (required vs optional, experimental)?",
+    "answer": {
+      "commandExperimental": false,
+      "required": [
+        "width (integer)",
+        "height (integer)",
+        "deviceScaleFactor (number)",
+        "mobile (boolean)"
+      ],
+      "optionalStable": [
+        "screenOrientation"
+      ],
+      "optionalExperimental": [
+        "scale",
+        "screenWidth",
+        "screenHeight",
+        "positionX",
+        "positionY",
+        "dontSetVisibleSize",
+        "viewport",
+        "scrollbarType"
+      ],
+      "deprecated": [
+        "displayFeature",
+        "devicePosture"
+      ],
+      "note": "0 for width/height/deviceScaleFactor disables the override"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "third_party/blink/public/devtools_protocol/domains/Emulation.pdl",
+        "revision": "159.0.8154.112",
+        "lines": "270-312",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X5.2",
+    "question": "Parameters of CDP Emulation.setUserAgentOverride at Chromium 159?",
+    "answer": {
+      "commandExperimental": false,
+      "params": {
+        "userAgent": "string, required",
+        "acceptLanguage": "optional string",
+        "platform": "optional string (navigator.platform)",
+        "userAgentMetadata": "experimental optional UserAgentMetadata (needed for Sec-CH-UA-* headers and navigator.userAgentData)"
+      }
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "third_party/blink/public/devtools_protocol/domains/Emulation.pdl",
+        "revision": "159.0.8154.112",
+        "lines": "605-617",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X5.3",
+    "question": "Is there a CDP command to override navigator.hardwareConcurrency, and is it experimental?",
+    "answer": {
+      "command": "Emulation.setHardwareConcurrencyOverride",
+      "experimental": true,
+      "params": [
+        "hardwareConcurrency (integer, required)"
+      ],
+      "related": "experimental Emulation.setCPUPerformanceOverride (navigator.cpuPerformance; optional enum performanceTier unknown|low|mid|high|ultra)"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "third_party/blink/public/devtools_protocol/domains/Emulation.pdl",
+        "revision": "159.0.8154.112",
+        "lines": "584-601",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X5.4",
+    "question": "Are CDP Emulation.setLocaleOverride and Emulation.setTimezoneOverride experimental at Chromium 159?",
+    "answer": {
+      "setLocaleOverride": {
+        "experimental": true,
+        "params": [
+          "optional string locale (ICU style, empty disables)"
+        ]
+      },
+      "setTimezoneOverride": {
+        "experimental": false,
+        "params": [
+          "string timezoneId (empty disables)"
+        ]
+      }
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "third_party/blink/public/devtools_protocol/domains/Emulation.pdl",
+        "revision": "159.0.8154.112",
+        "lines": "527-540",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X5.5",
+    "question": "Which Chromium switches override the GPU vendor/device ids at the pinned tag (the plan names --gpu-testing-vendor-id), and where are they defined and read?",
+    "answer": {
+      "gpuTestingSwitches": "not found: no \"gpu-testing-*\" switch in gpu/config/gpu_switches.cc/.h, content/public/common/content_switches.cc/.h, ui/gl/gl_switches.cc/.h, gpu/command_buffer/service/gpu_switches.cc",
+      "present": {
+        "--gpu-vendor-id": "gpu/config/gpu_switches.cc",
+        "--gpu-device-id": "gpu/config/gpu_switches.cc",
+        "--gpu-sub-system-id": "gpu/config/gpu_switches.cc (read on Windows only)",
+        "--gpu-revision": "gpu/config/gpu_switches.cc (read on Windows only)",
+        "--gpu-driver-version": "gpu/config/gpu_switches.cc"
+      },
+      "readBy": "gpu::CollectGraphicsDeviceInfoFromCommandLine",
+      "note": "Comments describe them as passing the active GPU ids from the browser to the info-collection GPU process"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "gpu/config/gpu_switches.cc",
+        "revision": "159.0.8154.112",
+        "lines": "95-113",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "gpu/config/gpu_info_collector.cc",
+        "revision": "159.0.8154.112",
+        "lines": "493-530",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "gpu/config/gpu_switches.h",
+        "revision": "159.0.8154.112",
+        "lines": "36-40",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X5.6",
+    "question": "Where are --lang and --force-device-scale-factor defined at Chromium 159?",
+    "answer": {
+      "--lang": "ui/base/ui_base_switches.h:71 (inline constexpr kLang; ui_base_switches.cc no longer exists)",
+      "--force-device-scale-factor": "ui/display/display_switches.cc:33 (kForceDeviceScaleFactor)"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "ui/base/ui_base_switches.h",
+        "revision": "159.0.8154.112",
+        "lines": "71",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "ui/display/display_switches.cc",
+        "revision": "159.0.8154.112",
+        "lines": "32-33",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X5.7",
+    "question": "DefaultGeolocationSetting policy: platforms/versions, dynamic refresh, per-profile, values?",
+    "answer": {
+      "supported_on": [
+        "chrome.*:10-",
+        "chrome_os:11-",
+        "android:30-"
+      ],
+      "future_on": [
+        "fuchsia"
+      ],
+      "dynamic_refresh": true,
+      "per_profile": true,
+      "type": "int-enum",
+      "values": {
+        "1": "AllowGeolocation",
+        "2": "BlockGeolocation",
+        "3": "AskGeolocation"
+      }
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "components/policy/resources/templates/policy_definitions/ContentSettings/DefaultGeolocationSetting.yaml",
+        "revision": "159.0.8154.112",
+        "lines": "12-42",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X5.8",
+    "question": "ProxySettings and ApplicationLocaleValue policies: platforms/versions, dynamic refresh, per-profile?",
+    "answer": {
+      "ProxySettings": {
+        "group": "Miscellaneous",
+        "supported_on": [
+          "chrome.*:18-",
+          "chrome_os:18-",
+          "android:30-"
+        ],
+        "dynamic_refresh": true,
+        "per_profile": true,
+        "type": "dict"
+      },
+      "ApplicationLocaleValue": {
+        "group": "Miscellaneous",
+        "supported_on": [
+          "chrome.win:8-"
+        ],
+        "dynamic_refresh": false,
+        "per_profile": false,
+        "can_be_recommended": true,
+        "type": "string"
+      }
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "components/policy/resources/templates/policy_definitions/Miscellaneous/ProxySettings.yaml",
+        "revision": "159.0.8154.112",
+        "lines": "39-74",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "components/policy/resources/templates/policy_definitions/Miscellaneous/ApplicationLocaleValue.yaml",
+        "revision": "159.0.8154.112",
+        "lines": "10-23",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X5.9",
+    "question": "Firefox policies Proxy, Preferences and RequestedLocales: version added and restart requirement?",
+    "answer": {
+      "Proxy": {
+        "firefox": "60",
+        "firefox_esr": "60",
+        "x-restart-required": false
+      },
+      "Preferences": {
+        "firefox": "68",
+        "firefox_esr": "68",
+        "x-restart-required": true
+      },
+      "RequestedLocales": {
+        "firefox": "64",
+        "firefox_esr": "60.4.0",
+        "note": "string value accepted from 68"
+      },
+      "policyCount": 128
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "3563-3570",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "3717-3724",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "browser/components/enterprisepolicies/schemas/policies-schema.json",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "3868-3875",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X5.10",
+    "question": "Which WebDriver BiDi emulation commands does Firefox 162 implement, against the spec list?",
+    "answer": {
+      "firefoxImplements": [
+        "setGeolocationOverride",
+        "setLocaleOverride",
+        "setMediaFeaturesOverride",
+        "setNetworkConditions",
+        "setScreenOrientationOverride",
+        "setScreenSettingsOverride",
+        "setTimezoneOverride",
+        "setUserAgentOverride"
+      ],
+      "specCommandsNotInFirefox": [
+        "setForcedColorsModeThemeOverride",
+        "setScriptingEnabled",
+        "setScrollbarTypeOverride",
+        "setTextLayoutModeOverride",
+        "setTouchOverride",
+        "setViewportMetaOverride"
+      ]
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "remote/webdriver-bidi/modules/root/emulation.sys.mjs",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "180-760",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "spec",
+        "url": "https://github.com/w3c/webdriver-bidi/blob/c05410b768e23c54fd893a3d37b45817069201f6/index.bs",
+        "section": "emulation module",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X5.11",
+    "question": "cgroup v2 interface files for CPU quota, CPU set, memory and I/O: format and defaults?",
+    "answer": {
+      "cpu.max": "\"$MAX $PERIOD\", default \"max 100000\"; \"max\" = no limit; writing one number updates $MAX",
+      "cpu.weight": "default 100, range [1, 10000]",
+      "cpuset.cpus": "comma-separated CPU numbers or ranges; effective set constrained by parent",
+      "memory.max": "default \"max\"; hard limit, OOM killer when exceeded",
+      "io.max": "lines keyed by $MAJ:$MIN with rbps, wbps, riops, wiops"
+    },
+    "sources": [
+      {
+        "kind": "vendor-doc",
+        "url": "https://github.com/torvalds/linux/blob/master/Documentation/admin-guide/cgroup-v2.rst",
+        "retrieved": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X5.12",
+    "question": "Units of JOBOBJECT_CPU_RATE_CONTROL_INFORMATION.CpuRate for a Windows job-object hard cap?",
+    "answer": {
+      "CpuRate": "cycles per 10,000 (percentage x 100; 20% = 2000); 0 is invalid",
+      "flags": "JOB_OBJECT_CPU_RATE_CONTROL_ENABLE (0x1) with JOB_OBJECT_CPU_RATE_CONTROL_HARD_CAP; WEIGHT_BASED (0x2) uses Weight; MIN_MAX_RATE uses MinRate/MaxRate"
+    },
+    "sources": [
+      {
+        "kind": "vendor-doc",
+        "url": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_cpu_rate_control_information",
+        "retrieved": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X5.13",
+    "question": "Where do Chromium and Firefox read enterprise policy on Windows and Linux, and does a per-user location exist?",
+    "answer": {
+      "chromium": {
+        "windows": "HKLM (machine scope) and HKCU (user scope) under the Chrome policy key; both loaded and merged",
+        "linux": "/etc/opt/chrome/policies (Google Chrome branding), /etc/chromium/policies (Chromium), /etc/opt/chrome_for_testing/policies (CfT); system-wide only"
+      },
+      "firefox": {
+        "windows": "HKCU then HKLM SOFTWARE\\Policies\\Mozilla\\<app name>; machine overrides user",
+        "linux": "SysConfD/policies/policies.json when MOZ_SYSTEM_POLICIES (e.g. /etc/firefox/policies/policies.json), else <install>/distribution/policies.json"
+      }
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "components/policy/core/common/policy_paths.cc",
+        "revision": "159.0.8154.112",
+        "lines": "15-23",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "components/policy/core/common/policy_loader_win.cc",
+        "revision": "159.0.8154.112",
+        "lines": "316-345",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "toolkit/components/enterprisepolicies/EnterprisePoliciesParent.sys.mjs",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "773-799",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "toolkit/components/enterprisepolicies/EnterprisePoliciesParent.sys.mjs",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "875-917",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X5.14",
+    "question": "Where does Blink get navigator.hardwareConcurrency?",
+    "answer": "base::SysInfo::NumberOfProcessors() in NavigatorConcurrentHardware::hardwareConcurrency()",
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "third_party/blink/renderer/core/frame/navigator_concurrent_hardware.cc",
+        "revision": "159.0.8154.112",
+        "lines": "11-12",
+        "checked": "2026-12-20"
+      }
+    ]
+  }
+]

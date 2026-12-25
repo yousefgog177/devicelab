@@ -1,0 +1,103 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "getUserMedia / enumerateDevices (videoinput)",
+        "basis": "video_capture_device_factory_win.cc enumerates KSCATEGORY_VIDEO_CAMERA / KSCATEGORY_SENSOR_CAMERA through MF; the virtual camera registers under KSCATEGORY_VIDEO_CAMERA, KSCATEGORY_VIDEO and KSCATEGORY_CAPTURE by default",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "getUserMedia / enumerateDevices (videoinput)",
+        "basis": "Firefox's libwebrtc Windows capture enumerates DirectShow CLSID_VideoInputDeviceCategory (device_info_ds.cc); whether MF virtual cameras surface through DirectShow is the key PoC question",
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "virtual-device",
+  "doctor": "Windows build >= 22000; devicelab media source CLSID registered; camera privacy allowed",
+  "id": "mf-virtual-camera-windows",
+  "limitations": [
+    {
+      "note": "Windows appends \"Windows Virtual Camera\" to the friendly name so users can distinguish it from physical cameras; the label seen by pages therefore differs from a real camera part unless the browser strips it.",
+      "status": "documented"
+    },
+    {
+      "note": "Only MFVirtualCameraType_SoftwareCameraSource is supported.",
+      "status": "documented"
+    }
+  ],
+  "mechanism": "mf-virtual-camera",
+  "needs": [
+    {
+      "kind": "os-version",
+      "status": "documented",
+      "value": "Windows 11 (build 22000) or later"
+    },
+    {
+      "kind": "driver",
+      "status": "documented",
+      "value": "devicelab custom media source registered as an in-proc COM server (its CLSID is the sourceId)"
+    },
+    {
+      "kind": "privilege",
+      "status": "documented",
+      "value": "MFVirtualCameraAccess_CurrentUser works without admin (categories limited to a subset); MFVirtualCameraAccess_AllUsers and MFVirtualCameraLifetime_System need administrator"
+    },
+    {
+      "kind": "configuration",
+      "status": "documented",
+      "value": "camera privacy setting must allow access, else E_ACCESSDENIED"
+    }
+  ],
+  "os": "windows",
+  "poc": {
+    "plan": "Register the devicelab media source, create a session-lifetime virtual camera, and check Chrome, Edge and Firefox device lists, labels and frames on Windows 11 26100.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "devices.cameras"
+  ],
+  "review": "conflict",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/mfvirtualcamera/nf-mfvirtualcamera-mfcreatevirtualcamera"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "79-92,192-199",
+      "path": "media/capture/video/win/video_capture_device_factory_win.cc",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "196,288",
+      "path": "third_party/libwebrtc/modules/video_capture/windows/device_info_ds.cc",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    },
+    {
+      "kind": "dataset",
+      "name": "@mdn/browser-compat-data api.MediaDevices.getUserMedia",
+      "retrieved": "2026-12-20",
+      "url": "https://github.com/mdn/browser-compat-data/blob/v8.1.14/api/MediaDevices.json",
+      "version": "8.1.14"
+    }
+  ],
+  "summary": "MFCreateVirtualCamera registers a software camera backed by a custom Media Foundation media source (COM CLSID); with session lifetime it disappears when the IMFVirtualCamera is shut down, with system lifetime it persists across reboots.",
+  "test": "infra-tests/gum-mf-virtualcam.spec.ts"
+}

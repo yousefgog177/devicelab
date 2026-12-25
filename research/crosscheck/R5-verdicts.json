@@ -1,0 +1,503 @@
+[
+  {
+    "id": "X5.1",
+    "recordRef": "research/emulation/cdp-protocol-versions.json#/records/48 (Emulation.setDeviceMetricsOverride); research/emulation/cdp-protocol.json#/records/21/commands/9",
+    "firstPass": {
+      "experimentalIn": [],
+      "required": [
+        "deviceScaleFactor",
+        "height",
+        "mobile",
+        "width"
+      ]
+    },
+    "crossCheck": {
+      "commandExperimental": false,
+      "required": [
+        "width (integer)",
+        "height (integer)",
+        "deviceScaleFactor (number)",
+        "mobile (boolean)"
+      ]
+    },
+    "verdict": "agree",
+    "note": "Command is stable; width, height, deviceScaleFactor and mobile required; same experimental/deprecated flags. Cross-check answer omitted three optional experimental params present at the pinned tag (screenOrientationLockEmulation, viewportMeta, textLayoutMode), which the first pass has; that was a cross-check reading error, not a conflict. Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X5.1",
+    "recordRef": "research/emulation/cdp-protocol.json#/records/21/commands/9/parameters (scrollbarType)",
+    "firstPass": {
+      "scrollbarType": [
+        "overlay",
+        "classic",
+        "default"
+      ],
+      "source": "devtools-protocol npm 0.0.1778351, pdl/domains/Emulation.pdl"
+    },
+    "crossCheck": {
+      "scrollbarType": [
+        "overlay",
+        "default"
+      ],
+      "source": "chromium/src third_party/blink/public/devtools_protocol/domains/Emulation.pdl at 159.0.8154.112, lines 311-318"
+    },
+    "verdict": "conflict",
+    "note": "Found while comparing X5.1 (not part of the phase-1 answer). cdp-protocol.json is built from the npm package, which is newer than the pinned tag: its scrollbarType enum has \"classic\", absent at Chromium 159. The first pass's npmVsPinned check compares command names only, so parameter- and enum-level drift is not flagged. A consumer reading cdp-protocol.json for Chromium 159 would send a value 159 rejects. cdp-protocol-versions.json (built from pinned tags) records scrollbarType without enum values, so it neither confirms nor contradicts."
+  },
+  {
+    "id": "X5.2",
+    "recordRef": "research/emulation/cdp-protocol-versions.json#/records/76",
+    "firstPass": {
+      "deprecatedIn": [],
+      "domain": "Emulation",
+      "experimentalIn": [],
+      "firstSeen": "115",
+      "id": "Emulation.setUserAgentOverride",
+      "kind": "command",
+      "name": "setUserAgentOverride",
+      "parameters": [
+        {
+          "firstSeen": "115",
+          "lastSeen": "161",
+          "name": "acceptLanguage",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "firstSeen": "115",
+          "lastSeen": "161",
+          "name": "platform",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "firstSeen": "115",
+          "lastSeen": "161",
+          "name": "userAgent",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "experimental": true,
+          "firstSeen": "115",
+          "lastSeen": "161",
+          "name": "userAgentMetadata",
+          "optional": true,
+          "type": "UserAgentMetadata"
+        }
+      ],
+      "review": "draft",
+      "since": "<=115"
+    },
+    "crossCheck": {
+      "commandExperimental": false,
+      "params": {
+        "userAgent": "string, required",
+        "acceptLanguage": "optional string",
+        "platform": "optional string (navigator.platform)",
+        "userAgentMetadata": "experimental optional UserAgentMetadata (needed for Sec-CH-UA-* headers and navigator.userAgentData)"
+      }
+    },
+    "verdict": "agree",
+    "note": "Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X5.3",
+    "recordRef": "research/emulation/cdp-protocol-versions.json#/records/59; research/emulation/cdp-protocol.json#/records/21/commands (setCPUPerformanceOverride)",
+    "firstPass": {
+      "experimentalIn": [
+        "115",
+        "120",
+        "125",
+        "130",
+        "135",
+        "140",
+        "145",
+        "150",
+        "155",
+        "159",
+        "161"
+      ],
+      "parameters": [
+        "hardwareConcurrency:integer"
+      ]
+    },
+    "crossCheck": {
+      "command": "Emulation.setHardwareConcurrencyOverride",
+      "experimental": true,
+      "params": [
+        "hardwareConcurrency (integer, required)"
+      ],
+      "related": "experimental Emulation.setCPUPerformanceOverride (navigator.cpuPerformance; optional enum performanceTier unknown|low|mid|high|ultra)"
+    },
+    "verdict": "agree",
+    "note": "Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X5.4",
+    "recordRef": "research/emulation/cdp-protocol-versions.json#/records/61, /records/74",
+    "firstPass": {
+      "setLocaleOverride": {
+        "experimentalIn": [
+          "115",
+          "120",
+          "125",
+          "130",
+          "135",
+          "140",
+          "145",
+          "150",
+          "155",
+          "159",
+          "161"
+        ]
+      },
+      "setTimezoneOverride": {
+        "experimentalIn": [
+          "115",
+          "120"
+        ]
+      }
+    },
+    "crossCheck": {
+      "setLocaleOverride": {
+        "experimental": true,
+        "params": [
+          "optional string locale (ICU style, empty disables)"
+        ]
+      },
+      "setTimezoneOverride": {
+        "experimental": false,
+        "params": [
+          "string timezoneId (empty disables)"
+        ]
+      }
+    },
+    "verdict": "agree",
+    "note": "Both say setLocaleOverride experimental at 159 and setTimezoneOverride stable at 159 (first pass adds that it was experimental in 115 and 120). Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X5.5",
+    "recordRef": "research/emulation/chromium-switches.json#/gpuTestingHistory, #/planSwitchCheck, #/records/737, 724, 736, 733, 727",
+    "firstPass": {
+      "gpuTestingSwitchesAtPinnedTag": false,
+      "removedBetween": "64.0.3282.186 and 65.0.3325.181",
+      "present": [
+        "gpu/config/gpu_switches.cc:gpu-vendor-id:97",
+        "gpu/config/gpu_switches.cc:gpu-device-id:101",
+        "gpu/config/gpu_switches.cc:gpu-sub-system-id:105",
+        "gpu/config/gpu_switches.cc:gpu-revision:109",
+        "gpu/config/gpu_switches.cc:gpu-driver-version:113"
+      ]
+    },
+    "crossCheck": {
+      "gpuTestingSwitches": "not found: no \"gpu-testing-*\" switch in gpu/config/gpu_switches.cc/.h, content/public/common/content_switches.cc/.h, ui/gl/gl_switches.cc/.h, gpu/command_buffer/service/gpu_switches.cc",
+      "present": {
+        "--gpu-vendor-id": "gpu/config/gpu_switches.cc",
+        "--gpu-device-id": "gpu/config/gpu_switches.cc",
+        "--gpu-sub-system-id": "gpu/config/gpu_switches.cc (read on Windows only)",
+        "--gpu-revision": "gpu/config/gpu_switches.cc (read on Windows only)",
+        "--gpu-driver-version": "gpu/config/gpu_switches.cc"
+      },
+      "readBy": "gpu::CollectGraphicsDeviceInfoFromCommandLine",
+      "note": "Comments describe them as passing the active GPU ids from the browser to the info-collection GPU process"
+    },
+    "verdict": "agree",
+    "note": "Both find no --gpu-testing-* switch at 159; the plan text (01-research.md R5) still names them. Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X5.6",
+    "recordRef": "research/emulation/chromium-switches.json#/records/780, /records/666",
+    "firstPass": {
+      "--lang": "ui/base/ui_base_switches.h:71",
+      "--force-device-scale-factor": "ui/display/display_switches.cc:33"
+    },
+    "crossCheck": {
+      "--lang": "ui/base/ui_base_switches.h:71 (inline constexpr kLang; ui_base_switches.cc no longer exists)",
+      "--force-device-scale-factor": "ui/display/display_switches.cc:33 (kForceDeviceScaleFactor)"
+    },
+    "verdict": "agree",
+    "note": "Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X5.7",
+    "recordRef": "research/emulation/chromium-policies.json#/records/19",
+    "firstPass": {
+      "default": null,
+      "deprecated": false,
+      "dynamicRefresh": true,
+      "features": {
+        "dynamic_refresh": true,
+        "per_profile": true
+      },
+      "futureOn": [
+        "fuchsia"
+      ],
+      "group": "ContentSettings",
+      "id": "DefaultGeolocationSetting",
+      "items": [
+        {
+          "name": "AllowGeolocation",
+          "value": 1
+        },
+        {
+          "name": "BlockGeolocation",
+          "value": 2
+        },
+        {
+          "name": "AskGeolocation",
+          "value": 3
+        }
+      ],
+      "perProfile": true,
+      "scope": "profile",
+      "supportedAtPinnedTag": true,
+      "supportedOn": [
+        {
+          "platform": "chrome.*",
+          "since": "10"
+        },
+        {
+          "platform": "chrome_os",
+          "since": "11"
+        },
+        {
+          "platform": "android",
+          "since": "30"
+        }
+      ],
+      "type": "int-enum"
+    },
+    "crossCheck": {
+      "supported_on": [
+        "chrome.*:10-",
+        "chrome_os:11-",
+        "android:30-"
+      ],
+      "future_on": [
+        "fuchsia"
+      ],
+      "dynamic_refresh": true,
+      "per_profile": true,
+      "type": "int-enum",
+      "values": {
+        "1": "AllowGeolocation",
+        "2": "BlockGeolocation",
+        "3": "AskGeolocation"
+      }
+    },
+    "verdict": "agree",
+    "note": "Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X5.8",
+    "recordRef": "research/emulation/chromium-policies.json#/records/57, /records/0",
+    "firstPass": {
+      "ProxySettings": {
+        "supportedOn": [
+          {
+            "platform": "chrome.*",
+            "since": "18"
+          },
+          {
+            "platform": "chrome_os",
+            "since": "18"
+          },
+          {
+            "platform": "android",
+            "since": "30"
+          }
+        ],
+        "features": {
+          "dynamic_refresh": true,
+          "per_profile": true
+        }
+      },
+      "ApplicationLocaleValue": {
+        "supportedOn": [
+          {
+            "platform": "chrome.win",
+            "since": "8"
+          }
+        ],
+        "features": {
+          "can_be_recommended": true,
+          "dynamic_refresh": false,
+          "per_profile": false
+        }
+      }
+    },
+    "crossCheck": {
+      "ProxySettings": {
+        "group": "Miscellaneous",
+        "supported_on": [
+          "chrome.*:18-",
+          "chrome_os:18-",
+          "android:30-"
+        ],
+        "dynamic_refresh": true,
+        "per_profile": true,
+        "type": "dict"
+      },
+      "ApplicationLocaleValue": {
+        "group": "Miscellaneous",
+        "supported_on": [
+          "chrome.win:8-"
+        ],
+        "dynamic_refresh": false,
+        "per_profile": false,
+        "can_be_recommended": true,
+        "type": "string"
+      }
+    },
+    "verdict": "agree",
+    "note": "Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X5.9",
+    "recordRef": "research/emulation/gecko-policies.json#/records/106, /records/101, /records/108",
+    "firstPass": {
+      "Proxy": {
+        "since": "60",
+        "esr": "60",
+        "restartRequired": false
+      },
+      "Preferences": {
+        "since": "68",
+        "esr": "68",
+        "restartRequired": true
+      },
+      "RequestedLocales": {
+        "since": "64",
+        "esr": "60.4.0",
+        "restartRequired": true
+      }
+    },
+    "crossCheck": {
+      "Proxy": {
+        "firefox": "60",
+        "firefox_esr": "60",
+        "x-restart-required": false
+      },
+      "Preferences": {
+        "firefox": "68",
+        "firefox_esr": "68",
+        "x-restart-required": true
+      },
+      "RequestedLocales": {
+        "firefox": "64",
+        "firefox_esr": "60.4.0",
+        "note": "string value accepted from 68"
+      },
+      "policyCount": 128
+    },
+    "verdict": "agree",
+    "note": "First pass also records RequestedLocales x-restart-required true, which the schema confirms (policies-schema.json:3877). Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X5.10",
+    "recordRef": "research/emulation/bidi-support.json#/records (module emulation, 14 command records)",
+    "firstPass": {
+      "firefoxSupportedOrPartial": [
+        "setGeolocationOverride",
+        "setLocaleOverride",
+        "setMediaFeaturesOverride (partial)",
+        "setNetworkConditions",
+        "setScreenOrientationOverride",
+        "setScreenSettingsOverride",
+        "setTimezoneOverride",
+        "setUserAgentOverride (partial)"
+      ],
+      "firefoxAbsent": [
+        "setForcedColorsModeThemeOverride",
+        "setScriptingEnabled",
+        "setScrollbarTypeOverride",
+        "setTextLayoutModeOverride",
+        "setTouchOverride",
+        "setViewportMetaOverride"
+      ]
+    },
+    "crossCheck": {
+      "firefoxImplements": [
+        "setGeolocationOverride",
+        "setLocaleOverride",
+        "setMediaFeaturesOverride",
+        "setNetworkConditions",
+        "setScreenOrientationOverride",
+        "setScreenSettingsOverride",
+        "setTimezoneOverride",
+        "setUserAgentOverride"
+      ],
+      "specCommandsNotInFirefox": [
+        "setForcedColorsModeThemeOverride",
+        "setScriptingEnabled",
+        "setScrollbarTypeOverride",
+        "setTextLayoutModeOverride",
+        "setTouchOverride",
+        "setViewportMetaOverride"
+      ]
+    },
+    "verdict": "agree",
+    "note": "Same 8 implemented and 6 absent, against the same spec commit c05410b7. First pass further marks setMediaFeaturesOverride and setUserAgentOverride as partial. Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X5.11",
+    "recordRef": "research/emulation/resource-controls.json#/records/0 (cpu.max), /records/1 (cpuset.cpus), /records/2 (io.max), /records/3 (memory.max)",
+    "firstPass": {
+      "cgroup v2 cpu.max": "cpu.max = \"$MAX $PERIOD\" (microseconds; \"max\" = no limit)",
+      "cgroup v2 cpuset.cpus": "cpuset.cpus = CPU list (e.g. \"0-3,8\")",
+      "cgroup v2 io.max": "io.max = \"MAJ:MIN rbps= wbps= riops= wiops=\"",
+      "cgroup v2 memory.max": "memory.max = bytes or \"max\"; OOM killer runs in the cgroup when exceeded"
+    },
+    "crossCheck": {
+      "cpu.max": "\"$MAX $PERIOD\", default \"max 100000\"; \"max\" = no limit; writing one number updates $MAX",
+      "cpu.weight": "default 100, range [1, 10000]",
+      "cpuset.cpus": "comma-separated CPU numbers or ranges; effective set constrained by parent",
+      "memory.max": "default \"max\"; hard limit, OOM killer when exceeded",
+      "io.max": "lines keyed by $MAJ:$MIN with rbps, wbps, riops, wiops"
+    },
+    "verdict": "agree",
+    "note": "First pass cites docs.kernel.org HTML; cross-check read the .rst source on GitHub. First pass does not state the cpu.max default \"max 100000\" but nothing contradicts it. Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X5.12",
+    "recordRef": "research/emulation/resource-controls.json#/records/7 (windows.job.cpu-rate)",
+    "firstPass": "SetInformationJobObject(JobObjectCpuRateControlInformation) with JOB_OBJECT_CPU_RATE_CONTROL_ENABLE | JOB_OBJECT_CPU_RATE_CONTROL_HARD_CAP and CpuRate (cycles per 10,000)",
+    "crossCheck": {
+      "CpuRate": "cycles per 10,000 (percentage x 100; 20% = 2000); 0 is invalid",
+      "flags": "JOB_OBJECT_CPU_RATE_CONTROL_ENABLE (0x1) with JOB_OBJECT_CPU_RATE_CONTROL_HARD_CAP; WEIGHT_BASED (0x2) uses Weight; MIN_MAX_RATE uses MinRate/MaxRate"
+    },
+    "verdict": "agree",
+    "note": "Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X5.13",
+    "recordRef": "research/emulation/policy-scoping.json#/records/0, /records/2, /records/3, /records/5",
+    "firstPass": {
+      "chromium.linux.config-dir": "JSON files in <policy dir>/managed (mandatory) and /recommended; policy dir is /etc/opt/chrome/policies (Chrome), /etc/chromium/policies (Chromium), /etc/opt/chrome_for_testing/policies (CfT). No per-user location",
+      "chromium.windows.registry": "Registry policies, HKLM = machine scope, HKCU = user scope",
+      "firefox.json-file": "policies.json: on Linux (MOZ_SYSTEM_POLICIES builds) SysConfD/policies/policies.json (/etc/firefox/policies); otherwise <install>/distribution/policies.json",
+      "firefox.windows.gpo": "Registry policies: HKCU read first, then HKLM overrides it"
+    },
+    "crossCheck": {
+      "chromium": {
+        "windows": "HKLM (machine scope) and HKCU (user scope) under the Chrome policy key; both loaded and merged",
+        "linux": "/etc/opt/chrome/policies (Google Chrome branding), /etc/chromium/policies (Chromium), /etc/opt/chrome_for_testing/policies (CfT); system-wide only"
+      },
+      "firefox": {
+        "windows": "HKCU then HKLM SOFTWARE\\Policies\\Mozilla\\<app name>; machine overrides user",
+        "linux": "SysConfD/policies/policies.json when MOZ_SYSTEM_POLICIES (e.g. /etc/firefox/policies/policies.json), else <install>/distribution/policies.json"
+      }
+    },
+    "verdict": "agree",
+    "note": "Collector-generated file: not edited; agreement listed here only."
+  },
+  {
+    "id": "X5.14",
+    "recordRef": "research/emulation/chromium-source-of-truth.json#/records/39 (blink.hardwareConcurrency)",
+    "firstPass": "third_party/blink/renderer/core/frame/navigator_concurrent_hardware.cc:11-12, base::SysInfo::NumberOfProcessors()",
+    "crossCheck": "base::SysInfo::NumberOfProcessors() in NavigatorConcurrentHardware::hardwareConcurrency()",
+    "verdict": "agree",
+    "note": "Collector-generated file: not edited; agreement listed here only."
+  }
+]

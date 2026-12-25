@@ -1,0 +1,3445 @@
+{
+  "collector": "apple-errors",
+  "docPages": {
+    "cfNetwork": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors",
+    "urlError": "https://developer.apple.com/documentation/foundation/urlerror/code"
+  },
+  "gap": "macOS SDK headers NSURLError.h and CFNetworkErrors.h were not read (no macOS SDK on this host). NSURLError codes come from Apple's open-source swift-corelibs-foundation; CFNetworkErrors codes come from dotnet/macios bindings and are marked unverified until checked against the SDK header on a Mac (xcrun --show-sdk-path).",
+  "gaps": [],
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "code": 311,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The HTTPS proxy returned an unexpected status code, such as a 3xx redirect.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFStreamErrorHTTPSProxyFailureUnexpectedResponseToCONNECTMethod",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfstreamerrorhttpsproxyfailureunexpectedresponsetoconnectmethod"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "66",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfStreamErrorHTTPSProxyFailureUnexpectedResponseToCONNECTMethod"
+    },
+    {
+      "code": 310,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "A connection couldn’t be established to the HTTPS proxy.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFErrorHTTPSProxyConnectionFailure",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorhttpsproxyconnectionfailure"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "64",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfErrorHTTPSProxyConnectionFailure"
+    },
+    {
+      "code": 309,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The authentication credentials provided by the proxy autoconfiguration file were rejected.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFErrorPACFileAuth",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorpacfileauth"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "62",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfErrorPACFileAuth"
+    },
+    {
+      "code": 308,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "An error occurred with the proxy autoconfiguration file.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFErrorPACFileError",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorpacfileerror"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "60",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfErrorPACFileError"
+    },
+    {
+      "code": 307,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The proxy rejected the authentication credentials provided for logging in.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFErrorHTTPBadProxyCredentials",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorhttpbadproxycredentials"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "58",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfErrorHTTPBadProxyCredentials"
+    },
+    {
+      "code": 306,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "A connection to the HTTPS proxy couldn’t be established.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFErrorHTTPProxyConnectionFailure",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorhttpproxyconnectionfailure"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "56",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfErrorHTTPProxyConnectionFailure"
+    },
+    {
+      "code": 305,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The requested URL couldn’t be retrieved.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFErrorHTTPBadURL",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorhttpbadurl"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "54",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfErrorHTTPBadURL"
+    },
+    {
+      "code": 304,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "Too many HTTP redirects occurred before reaching a page that didn’t redirect the client to another page.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFErrorHTTPRedirectionLoopDetected",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorhttpredirectionloopdetected"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "52",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfErrorHTTPRedirectionLoopDetected"
+    },
+    {
+      "code": 303,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The HTTP server response couldn’t be parsed.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFErrorHTTPParseFailure",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorhttpparsefailure"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "50",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfErrorHTTPParseFailure"
+    },
+    {
+      "code": 302,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection to the server was dropped.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFErrorHTTPConnectionLost",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorhttpconnectionlost"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "48",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfErrorHTTPConnectionLost"
+    },
+    {
+      "code": 301,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The server rejected the credentials provided for an authenticated connection.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFErrorHTTPBadCredentials",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorhttpbadcredentials"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "46",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfErrorHTTPBadCredentials"
+    },
+    {
+      "code": 300,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The client and server couldn’t agree on a supported authentication type.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFErrorHTTPAuthenticationTypeUnsupported",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cferrorhttpauthenticationtypeunsupported"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "44",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfErrorHTTPAuthenticationTypeUnsupported"
+    },
+    {
+      "code": 200,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The server returned an unexpected status code.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFFTPErrorUnexpectedStatusCode",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfftperrorunexpectedstatuscode"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "41",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfftpErrorUnexpectedStatusCode"
+    },
+    {
+      "code": 124,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The client and server couldn’t find a mutually agreeable authentication method.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFSOCKS5ErrorNoAcceptableMethod",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsocks5errornoacceptablemethod"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "38",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfsocks5ErrorNoAcceptableMethod"
+    },
+    {
+      "code": 123,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The requested method isn’t supported.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFSOCKS5ErrorUnsupportedNegotiationMethod",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsocks5errorunsupportednegotiationmethod"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfsocks5ErrorUnsupportedNegotiationMethod"
+    },
+    {
+      "code": 122,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The SOCKS server refused the client connection because of bad login credentials.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFSOCKS5ErrorBadCredentials",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsocks5errorbadcredentials"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "34",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfsocks5ErrorBadCredentials"
+    },
+    {
+      "code": 121,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The address type returned isn’t supported.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFSOCKS5ErrorBadResponseAddr",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsocks5errorbadresponseaddr"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "32",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfsocks5ErrorBadResponseAddr"
+    },
+    {
+      "code": 120,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The stream isn’t in a state that allows the requested operation.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFSOCKS5ErrorBadState",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsocks5errorbadstate"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "30",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfsocks5ErrorBadState"
+    },
+    {
+      "code": 113,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The server returned an unknown status code.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFSOCKS4ErrorUnknownStatusCode",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsocks4errorunknownstatuscode"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "28",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfsocks4ErrorUnknownStatusCode"
+    },
+    {
+      "code": 112,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The server rejected the request because the client program and the identd daemon reported different user IDs.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFSOCKS4ErrorIdConflict",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsocks4erroridconflict"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "26",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfsocks4ErrorIdConflict"
+    },
+    {
+      "code": 111,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The server couldn’t connect to the identd daemon on the client and rejected the request.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFSOCKS4ErrorIdentdFailed",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsocks4erroridentdfailed"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "24",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfsocks4ErrorIdentdFailed"
+    },
+    {
+      "code": 110,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The server rejected the request, or the request failed.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFSOCKS4ErrorRequestFailed",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsocks4errorrequestfailed"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "22",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfsocks4ErrorRequestFailed"
+    },
+    {
+      "code": 101,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The SOCKS server doesn’t support the requested version.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFSOCKSErrorUnsupportedServerVersion",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsockserrorunsupportedserverversion"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "20",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfsocksErrorUnsupportedServerVersion"
+    },
+    {
+      "code": 100,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The SOCKS server rejected access because it doesn’t support connections with the requested SOCKS version.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFSOCKSErrorUnknownClientVersion",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfsockserrorunknownclientversion"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "18",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfsocksErrorUnknownClientVersion"
+    },
+    {
+      "code": 2,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "An unknown error.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFHostErrorUnknown",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfhosterrorunknown"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "15",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfHostErrorUnknown"
+    },
+    {
+      "code": 1,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The specified host wasn’t found.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFHostErrorHostNotFound",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfhosterrorhostnotfound"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfHostErrorHostNotFound"
+    },
+    {
+      "code": -996,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The background session failed because it was in use by another process.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorBackgroundSessionInUseByAnotherProcess",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorbackgroundsessioninusebyanotherprocess"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "70",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorBackgroundSessionInUseByAnotherProcess"
+    },
+    {
+      "code": -997,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The background session failed because it was disconnected.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorBackgroundSessionWasDisconnected",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorbackgroundsessionwasdisconnected"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "72",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorBackgroundSessionWasDisconnected"
+    },
+    {
+      "code": -998,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "An unknown error occurred.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorUnknown",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorunknown"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "76",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorUnknown"
+    },
+    {
+      "code": -999,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection was cancelled.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorCancelled",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcancelled"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "80",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorCancelled"
+    },
+    {
+      "code": -1000,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection failed due to a malformed URL.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorBadURL",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorbadurl"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "82",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorBadURL"
+    },
+    {
+      "code": -1001,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection timed out.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorTimedOut",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrortimedout"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "84",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorTimedOut"
+    },
+    {
+      "code": -1002,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection failed due to an unsupported URL scheme.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorUnsupportedURL",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorunsupportedurl"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "86",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorUnsupportedURL"
+    },
+    {
+      "code": -1003,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection failed because the host couldn’t be found.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorCannotFindHost",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotfindhost"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "88",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorCannotFindHost"
+    },
+    {
+      "code": -1004,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection failed because a connection can’t be made to the host.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorCannotConnectToHost",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotconnecttohost"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "90",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorCannotConnectToHost"
+    },
+    {
+      "code": -1005,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection failed because the network connection was lost.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorNetworkConnectionLost",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrornetworkconnectionlost"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "92",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorNetworkConnectionLost"
+    },
+    {
+      "code": -1006,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection failed because the DNS lookup failed.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorDNSLookupFailed",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrordnslookupfailed"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "94",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorDNSLookupFailed"
+    },
+    {
+      "code": -1007,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The HTTP connection failed due to too many redirects.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorHTTPTooManyRedirects",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorhttptoomanyredirects"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "96",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorHTTPTooManyRedirects"
+    },
+    {
+      "code": -1008,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection’s resource is unavailable.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorResourceUnavailable",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorresourceunavailable"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "98",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorResourceUnavailable"
+    },
+    {
+      "code": -1009,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection failed because the device isn’t connected to the internet.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorNotConnectedToInternet",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrornotconnectedtointernet"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "100",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorNotConnectedToInternet"
+    },
+    {
+      "code": -1010,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection was redirected to a nonexistent location.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorRedirectToNonExistentLocation",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorredirecttononexistentlocation"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "102",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorRedirectToNonExistentLocation"
+    },
+    {
+      "code": -1011,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection received an invalid server response.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorBadServerResponse",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorbadserverresponse"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "104",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorBadServerResponse"
+    },
+    {
+      "code": -1012,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection failed because the user cancelled required authentication.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorUserCancelledAuthentication",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorusercancelledauthentication"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "106",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorUserCancelledAuthentication"
+    },
+    {
+      "code": -1013,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection failed because it requires authentication.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorUserAuthenticationRequired",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerroruserauthenticationrequired"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "108",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorUserAuthenticationRequired"
+    },
+    {
+      "code": -1014,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The resource retrieved by the connection is zero bytes.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorZeroByteResource",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorzerobyteresource"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "110",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorZeroByteResource"
+    },
+    {
+      "code": -1015,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection can’t decode data encoded with a known content encoding.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorCannotDecodeRawData",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotdecoderawdata"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "112",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorCannotDecodeRawData"
+    },
+    {
+      "code": -1016,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection can’t decode data encoded with an unknown content encoding.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorCannotDecodeContentData",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotdecodecontentdata"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "114",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorCannotDecodeContentData"
+    },
+    {
+      "code": -1017,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection can’t parse the server’s response.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorCannotParseResponse",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotparseresponse"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "116",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorCannotParseResponse"
+    },
+    {
+      "code": -1018,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection failed because international roaming is disabled on the device.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorInternationalRoamingOff",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorinternationalroamingoff"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "118",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorInternationalRoamingOff"
+    },
+    {
+      "code": -1019,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection failed because a call is active.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorCallIsActive",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcallisactive"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "120",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorCallIsActive"
+    },
+    {
+      "code": -1020,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection failed because data use isn’t currently allowed on the device.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorDataNotAllowed",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrordatanotallowed"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "122",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorDataNotAllowed"
+    },
+    {
+      "code": -1021,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection failed because the request’s body stream was exhausted.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorRequestBodyStreamExhausted",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorrequestbodystreamexhausted"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "124",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorRequestBodyStreamExhausted"
+    },
+    {
+      "code": -1022,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection failed because the App Transport Security configuration requires a secure connection.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorAppTransportSecurityRequiresSecureConnection",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorapptransportsecurityrequiressecureconnection"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "126",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorAppTransportSecurityRequiresSecureConnection"
+    },
+    {
+      "code": -1100,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The file operation failed because the file doesn’t exist.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorFileDoesNotExist",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorfiledoesnotexist"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "129",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorFileDoesNotExist"
+    },
+    {
+      "code": -1101,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The file operation failed because the file is a directory.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorFileIsDirectory",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorfileisdirectory"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "131",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorFileIsDirectory"
+    },
+    {
+      "code": -1102,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The file operation failed because it doesn’t have permission to read the file.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorNoPermissionsToReadFile",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrornopermissionstoreadfile"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "133",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorNoPermissionsToReadFile"
+    },
+    {
+      "code": -1103,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The file operation failed because the file is too large.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorDataLengthExceedsMaximum",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrordatalengthexceedsmaximum"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "135",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorDataLengthExceedsMaximum"
+    },
+    {
+      "code": -1104,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The file is outside of the safe area.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorFileOutsideSafeArea",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorfileoutsidesafearea"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "137",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorFileOutsideSafeArea"
+    },
+    {
+      "code": -1200,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The secure connection failed for an unknown reason.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorSecureConnectionFailed",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorsecureconnectionfailed"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "140",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorSecureConnectionFailed"
+    },
+    {
+      "code": -1201,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The secure connection failed because the server’s certificate has an invalid date.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorServerCertificateHasBadDate",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorservercertificatehasbaddate"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "142",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorServerCertificateHasBadDate"
+    },
+    {
+      "code": -1202,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The secure connection failed because the server’s certificate isn’t trusted.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorServerCertificateUntrusted",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorservercertificateuntrusted"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "144",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorServerCertificateUntrusted"
+    },
+    {
+      "code": -1203,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The secure connection failed because the server’s certificate has an unknown root.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorServerCertificateHasUnknownRoot",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorservercertificatehasunknownroot"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "146",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorServerCertificateHasUnknownRoot"
+    },
+    {
+      "code": -1204,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The secure connection failed because the server’s certificate isn’t valid yet.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorServerCertificateNotYetValid",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorservercertificatenotyetvalid"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "148",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorServerCertificateNotYetValid"
+    },
+    {
+      "code": -1205,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The secure connection failed because the client’s certificate was rejected.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorClientCertificateRejected",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorclientcertificaterejected"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "150",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorClientCertificateRejected"
+    },
+    {
+      "code": -1206,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The secure connection failed because the server requires a client certificate.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorClientCertificateRequired",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorclientcertificaterequired"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "152",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorClientCertificateRequired"
+    },
+    {
+      "code": -2000,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The connection failed because it’s being required to return a cached resource, but one isn’t available.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorCannotLoadFromNetwork",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotloadfromnetwork"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "155",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorCannotLoadFromNetwork"
+    },
+    {
+      "code": -3000,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The file can’t be created.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorCannotCreateFile",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotcreatefile"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "158",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorCannotCreateFile"
+    },
+    {
+      "code": -3001,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The file can’t be opened.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorCannotOpenFile",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotopenfile"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "160",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorCannotOpenFile"
+    },
+    {
+      "code": -3002,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The file can’t be closed.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorCannotCloseFile",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotclosefile"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "162",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorCannotCloseFile"
+    },
+    {
+      "code": -3003,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The file can’t be written.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorCannotWriteToFile",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotwritetofile"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "164",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorCannotWriteToFile"
+    },
+    {
+      "code": -3004,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The file can’t be removed.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorCannotRemoveFile",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotremovefile"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "166",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorCannotRemoveFile"
+    },
+    {
+      "code": -3005,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The file can’t be moved.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorCannotMoveFile",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrorcannotmovefile"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "168",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorCannotMoveFile"
+    },
+    {
+      "code": -3006,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The download failed because decoding of the downloaded data failed midstream.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorDownloadDecodingFailedMidStream",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrordownloaddecodingfailedmidstream"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "170",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorDownloadDecodingFailedMidStream"
+    },
+    {
+      "code": -3007,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The download failed because decoding of the downloaded data failed to complete.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFURLErrorDownloadDecodingFailedToComplete",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfurlerrordownloaddecodingfailedtocomplete"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "172",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfurlErrorDownloadDecodingFailedToComplete"
+    },
+    {
+      "code": -4000,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The cookie file can’t be parsed.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFHTTPCookieCannotParseCookieFile",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfhttpcookiecannotparsecookiefile"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "176",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfhttpCookieCannotParseCookieFile"
+    },
+    {
+      "code": -72000,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "An error of unknown type has occurred.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFNetServiceErrorUnknown",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfnetserviceerrorunknown"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "179",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfNetServiceErrorUnknown"
+    },
+    {
+      "code": -72001,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "An attempt was made to use a name that’s already in use.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFNetServiceErrorCollision",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfnetserviceerrorcollision"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "181",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfNetServiceErrorCollision"
+    },
+    {
+      "code": -72002,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "This error isn’t used.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFNetServiceErrorNotFound",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfnetserviceerrornotfound"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "183",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfNetServiceErrorNotFound"
+    },
+    {
+      "code": -72003,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "A new search couldn’t be started because a search is already in progress.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFNetServiceErrorInProgress",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfnetserviceerrorinprogress"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "185",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfNetServiceErrorInProgress"
+    },
+    {
+      "code": -72004,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "A required argument either wasn’t provided or wasn’t valid.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFNetServiceErrorBadArgument",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfnetserviceerrorbadargument"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "187",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfNetServiceErrorBadArgument"
+    },
+    {
+      "code": -72005,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The search or service was canceled.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFNetServiceErrorCancel",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfnetserviceerrorcancel"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "189",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfNetServiceErrorCancel"
+    },
+    {
+      "code": -72006,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "Invalid data was passed to a CFNetServices function.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFNetServiceErrorInvalid",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfnetserviceerrorinvalid"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "191",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfNetServiceErrorInvalid"
+    },
+    {
+      "code": -72007,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "Resolution failed because the timeout was reached.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFNetServiceErrorTimeout",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfnetserviceerrortimeout"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "193",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfNetServiceErrorTimeout"
+    },
+    {
+      "code": -73000,
+      "codeSource": "dotnet-macios (generated from Xcode SDK headers; secondary)",
+      "description": "The DNS service discovery returned an error.",
+      "domain": "kCFErrorDomainCFNetwork",
+      "family": "safari",
+      "name": "kCFNetServiceErrorDNSServiceFailure",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors/cfnetserviceerrordnsservicefailure"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "196",
+          "path": "src/CoreFoundation/CFNetwork.cs",
+          "repo": "dotnet/macios",
+          "revision": "dotnet-11.0.1xx-xcode27.3-11109"
+        }
+      ],
+      "status": "unverified",
+      "swiftName": "CFNetworkErrors.cfNetServiceErrorDNSServiceFailure"
+    },
+    {
+      "code": -1,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "The URL Loading System encountered an error that it can’t interpret.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorUnknown",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/unknown"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "49",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.unknown"
+    },
+    {
+      "code": -995,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "The shared container identifier of the URL session configuration is needed but has not been set.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorBackgroundSessionRequiresSharedContainer",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/backgroundsessionrequiressharedcontainer"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "100",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.backgroundSessionRequiresSharedContainer"
+    },
+    {
+      "code": -996,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "An app or app extension attempted to connect to a background session that is already connected to a process.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorBackgroundSessionInUseByAnotherProcess",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/backgroundsessioninusebyanotherprocess"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "101",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.backgroundSessionInUseByAnotherProcess"
+    },
+    {
+      "code": -997,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "The app is suspended or exits while a background data task is processing.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorBackgroundSessionWasDisconnected",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/backgroundsessionwasdisconnected"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "102",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.backgroundSessionWasDisconnected"
+    },
+    {
+      "code": -999,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "An asynchronous load has been canceled.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorCancelled",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cancelled"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "50",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.cancelled"
+    },
+    {
+      "code": -1000,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A malformed URL prevented a URL request from being initiated.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorBadURL",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/badurl"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "51",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.badURL"
+    },
+    {
+      "code": -1001,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "An asynchronous operation timed out.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorTimedOut",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/timedout"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "52",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.timedOut"
+    },
+    {
+      "code": -1002,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A properly formed URL couldn’t be handled by the framework.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorUnsupportedURL",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/unsupportedurl"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "53",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.unsupportedURL"
+    },
+    {
+      "code": -1003,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "The host name for a URL could not be resolved.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorCannotFindHost",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotfindhost"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "54",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.cannotFindHost"
+    },
+    {
+      "code": -1004,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "An attempt to connect to a host failed.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorCannotConnectToHost",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotconnecttohost"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "55",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.cannotConnectToHost"
+    },
+    {
+      "code": -1005,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A client or server connection was severed in the middle of an in-progress load.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorNetworkConnectionLost",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/networkconnectionlost"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "56",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.networkConnectionLost"
+    },
+    {
+      "code": -1006,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "The host address could not be found via DNS lookup.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorDNSLookupFailed",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/dnslookupfailed"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "57",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.dnsLookupFailed"
+    },
+    {
+      "code": -1007,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A redirect loop has been detected or the threshold for number of allowable redirects has been exceeded (currently 16).",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorHTTPTooManyRedirects",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/httptoomanyredirects"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "58",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.httpTooManyRedirects"
+    },
+    {
+      "code": -1008,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A requested resource couldn’t be retrieved.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorResourceUnavailable",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/resourceunavailable"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "59",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.resourceUnavailable"
+    },
+    {
+      "code": -1009,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A network resource was requested, but an internet connection has not been established and cannot be established automatically.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorNotConnectedToInternet",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/notconnectedtointernet"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "60",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.notConnectedToInternet"
+    },
+    {
+      "code": -1010,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A redirect was specified by way of server response code, but the server did not accompany this code with a redirect URL.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorRedirectToNonExistentLocation",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/redirecttononexistentlocation"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "61",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.redirectToNonExistentLocation"
+    },
+    {
+      "code": -1011,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "The URL Loading system received bad data from the server.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorBadServerResponse",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/badserverresponse"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "62",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.badServerResponse"
+    },
+    {
+      "code": -1012,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "An asynchronous request for authentication has been canceled by the user.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorUserCancelledAuthentication",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/usercancelledauthentication"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "63",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.userCancelledAuthentication"
+    },
+    {
+      "code": -1013,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "Authentication is required to access a resource.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorUserAuthenticationRequired",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/userauthenticationrequired"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "64",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.userAuthenticationRequired"
+    },
+    {
+      "code": -1014,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A server reported that a URL has a non-zero content length, but terminated the network connection gracefully without sending any data.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorZeroByteResource",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/zerobyteresource"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "65",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.zeroByteResource"
+    },
+    {
+      "code": -1015,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "Content data received during a connection request could not be decoded for a known content encoding.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorCannotDecodeRawData",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotdecoderawdata"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "66",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.cannotDecodeRawData"
+    },
+    {
+      "code": -1016,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "Content data received during a connection request had an unknown content encoding.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorCannotDecodeContentData",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotdecodecontentdata"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "67",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.cannotDecodeContentData"
+    },
+    {
+      "code": -1017,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A task could not parse a response.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorCannotParseResponse",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotparseresponse"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "68",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.cannotParseResponse"
+    },
+    {
+      "code": -1018,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "The attempted connection required activating a data context while roaming, but international roaming is disabled.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorInternationalRoamingOff",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/internationalroamingoff"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "95",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.internationalRoamingOff"
+    },
+    {
+      "code": -1019,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A connection was attempted while a phone call is active on a network that does not support simultaneous phone and data communication (EDGE or GPRS).",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorCallIsActive",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/callisactive"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "96",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.callIsActive"
+    },
+    {
+      "code": -1020,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "The cellular network disallowed a connection.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorDataNotAllowed",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/datanotallowed"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "97",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.dataNotAllowed"
+    },
+    {
+      "code": -1021,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A body stream is needed but the client did not provide one.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorRequestBodyStreamExhausted",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/requestbodystreamexhausted"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "98",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.requestBodyStreamExhausted"
+    },
+    {
+      "code": -1022,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "App Transport Security disallowed a connection because there is no secure network connection.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorAppTransportSecurityRequiresSecureConnection",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/apptransportsecurityrequiressecureconnection"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "69",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.appTransportSecurityRequiresSecureConnection"
+    },
+    {
+      "code": -1100,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A file does not exist.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorFileDoesNotExist",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/filedoesnotexist"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "70",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.fileDoesNotExist"
+    },
+    {
+      "code": -1101,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A request for an FTP file resulted in the server responding that the file is not a plain file, but a directory.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorFileIsDirectory",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/fileisdirectory"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "71",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.fileIsDirectory"
+    },
+    {
+      "code": -1102,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A resource couldn’t be read because of insufficient permissions.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorNoPermissionsToReadFile",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/nopermissionstoreadfile"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "72",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.noPermissionsToReadFile"
+    },
+    {
+      "code": -1103,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "The length of the resource data exceeds the maximum allowed.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorDataLengthExceedsMaximum",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/datalengthexceedsmaximum"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "73",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.dataLengthExceedsMaximum"
+    },
+    {
+      "code": -1201,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "An attempt to establish a secure connection failed for reasons that can’t be expressed more specifically.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorSecureConnectionFailed",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/secureconnectionfailed"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "76",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.secureConnectionFailed"
+    },
+    {
+      "code": -1202,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A server certificate had a date which indicates it has expired, or is not yet valid.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorServerCertificateHasBadDate",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/servercertificatehasbaddate"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "77",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.serverCertificateHasBadDate"
+    },
+    {
+      "code": -1203,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A server certificate was signed by a root server that isn’t trusted.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorServerCertificateUntrusted",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/servercertificateuntrusted"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "78",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.serverCertificateUntrusted"
+    },
+    {
+      "code": -1204,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A server certificate was not signed by any root server.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorServerCertificateHasUnknownRoot",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/servercertificatehasunknownroot"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "79",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.serverCertificateHasUnknownRoot"
+    },
+    {
+      "code": -1205,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A server certificate is not yet valid.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorServerCertificateNotYetValid",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/servercertificatenotyetvalid"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "80",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.serverCertificateNotYetValid"
+    },
+    {
+      "code": -1206,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A server certificate was rejected.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorClientCertificateRejected",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/clientcertificaterejected"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "81",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.clientCertificateRejected"
+    },
+    {
+      "code": -1207,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A client certificate was required to authenticate an SSL connection during a request.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorClientCertificateRequired",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/clientcertificaterequired"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "82",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.clientCertificateRequired"
+    },
+    {
+      "code": -2000,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A request to load an item only from the cache could not be satisfied.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorCannotLoadFromNetwork",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotloadfromnetwork"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "83",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.cannotLoadFromNetwork"
+    },
+    {
+      "code": -3000,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A download task couldn’t create the downloaded file on disk because of an I/O failure.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorCannotCreateFile",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotcreatefile"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "86",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.cannotCreateFile"
+    },
+    {
+      "code": -3001,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A download task was unable to open the downloaded file on disk.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorCannotOpenFile",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotopenfile"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "87",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.cannotOpenFile"
+    },
+    {
+      "code": -3002,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A download task couldn’t close the downloaded file on disk.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorCannotCloseFile",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotclosefile"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "88",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.cannotCloseFile"
+    },
+    {
+      "code": -3003,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A download task was unable to write to the downloaded file on disk.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorCannotWriteToFile",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotwritetofile"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "89",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.cannotWriteToFile"
+    },
+    {
+      "code": -3004,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A download task was unable to remove a downloaded file from disk.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorCannotRemoveFile",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotremovefile"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "90",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.cannotRemoveFile"
+    },
+    {
+      "code": -3005,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A download task was unable to move a downloaded file on disk.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorCannotMoveFile",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotmovefile"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "91",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.cannotMoveFile"
+    },
+    {
+      "code": -3006,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A download task failed to decode an encoded file during the download.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorDownloadDecodingFailedMidStream",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/downloaddecodingfailedmidstream"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "92",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.downloadDecodingFailedMidStream"
+    },
+    {
+      "code": -3007,
+      "codeSource": "swift-corelibs-foundation",
+      "description": "A download task failed to decode an encoded file after downloading.",
+      "domain": "NSURLErrorDomain",
+      "family": "safari",
+      "name": "NSURLErrorDownloadDecodingFailedToComplete",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.apple.com/documentation/foundation/urlerror/code/downloaddecodingfailedtocomplete"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "93",
+          "path": "Sources/Foundation/NSURLError.swift",
+          "repo": "swiftlang/swift-corelibs-foundation",
+          "revision": "swift-6.4.4-RELEASE"
+        }
+      ],
+      "status": "verified",
+      "swiftName": "URLError.Code.downloadDecodingFailedToComplete"
+    }
+  ],
+  "revision": "swiftlang/swift-corelibs-foundation@swift-6.4.4-RELEASE; dotnet/macios@dotnet-11.0.1xx-xcode27.3-11109; Apple docs retrieved 2026-12-20"
+}

@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/lite-component.schema.json",
+  "title": "research/components/<name>.json: one lite-mode component (plans/01-research.md R7 sample)",
+  "type": "object",
+  "required": [
+    "component",
+    "licence",
+    "families",
+    "binding",
+    "platforms",
+    "versionMap",
+    "buildMinutes",
+    "binaryMB",
+    "build",
+    "sources",
+    "review"
+  ],
+  "properties": {
+    "component": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "licence": {
+      "type": "object",
+      "required": [
+        "spdx"
+      ],
+      "properties": {
+        "spdx": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        }
+      }
+    },
+    "families": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "chromium",
+          "gecko",
+          "webkit"
+        ]
+      }
+    },
+    "binding": {
+      "type": "string"
+    },
+    "platforms": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "win-x64",
+          "win-arm64",
+          "mac-x64",
+          "mac-arm64",
+          "linux-x64",
+          "linux-arm64",
+          "linux-x64-musl",
+          "linux-arm64-musl"
+        ]
+      },
+      "additionalProperties": {
+        "enum": [
+          "ok",
+          "needs-build",
+          "os-component",
+          "not-applicable",
+          "failed"
+        ]
+      }
+    },
+    "prebuiltUpstream": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "versionMap": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "version"
+        ],
+        "properties": {
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "engineTag": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "buildMinutes": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "binaryMB": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "linkMode": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "build": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "needs-build",
+            "failed"
+          ]
+        },
+        "recipe": {
+          "type": [
+            "string",
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/sources"
+    },
+    "review": {
+      "$ref": "common.schema.json#/$defs/review"
+    }
+  }
+}

@@ -1,0 +1,899 @@
+{
+  "collector": "processing-models",
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "algorithms": [
+        {
+          "anchor": "https://drafts.csswg.org/css-grid-2/#auto-placement-algo",
+          "anchorVerified": true,
+          "intro": "To aid in clarity, this algorithm is written with the assumption that grid-auto-flow has row specified. If it is instead set to column, swap all mentions of rows and columns, inline and block, etc. in this algorithm.",
+          "name": "grid item placement algorithm",
+          "source": {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "path": "ed/algorithms/css-grid-2.json",
+            "repo": "w3c/webref",
+            "revision": "d6710620eff8d1e783500c0592c596caefe93d44"
+          },
+          "spec": "css-grid-2",
+          "specCrawl": {
+            "date": "30 October 2023",
+            "specRevision": "11f4e10fa4ef5de6b627a24d29a1571425b64f7e",
+            "url": "https://drafts.csswg.org/css-grid-2/"
+          },
+          "steps": [
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-items",
+                  "text": "§ 6 Grid Items"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-item",
+                  "text": "grid items"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-placement-property",
+                  "text": "grid-placement properties"
+                }
+              ],
+              "n": "1",
+              "text": "Generate anonymous grid items as described in § 6 Grid Items. (Anonymous grid items are always auto-placed, since their boxes can’t have any grid-placement properties specified.)"
+            },
+            {
+              "n": "2",
+              "text": "Position anything that’s not auto-positioned."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-item",
+                  "text": "grid item"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#definite-grid-position",
+                  "text": "definite row position"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#propdef-grid-row-start",
+                  "text": "grid-row-start"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#propdef-grid-row-end",
+                  "text": "grid-row-end"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-display-3/#order-modified-document-order",
+                  "text": "order-modified document order"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-placement",
+                  "text": "placement"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-area",
+                  "text": "grid area"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#occupied",
+                  "text": "occupied"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#valdef-grid-auto-flow-dense",
+                  "text": "dense"
+                }
+              ],
+              "n": "3",
+              "text": "Process the items locked to a given row. For each grid item with a definite row position (that is, the grid-row-start and grid-row-end properties define a definite grid position), in order-modified document order: “sparse” packing (default behavior) Set the column-start line of its placement to the earliest (smallest positive index) line index that ensures this item’s grid area will not overlap any occupied grid cells and that is past any grid items previously placed in this row by this step. “dense” packing (dense specified) Set the column-start line of its placement to the earliest (smallest positive index) line index that ensures this item’s grid area will not overlap any occupied grid cells."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#implicit-grid",
+                  "text": "implicit grid"
+                }
+              ],
+              "n": "4",
+              "steps": [
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#explicit-grid",
+                      "text": "explicit grid"
+                    }
+                  ],
+                  "n": "4.1",
+                  "text": "Start with the columns from the explicit grid."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#definite-grid-position",
+                      "text": "definite column position"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#implicit-grid",
+                      "text": "implicit grid"
+                    }
+                  ],
+                  "n": "4.2",
+                  "text": "Among all the items with a definite column position (explicitly positioned items, items positioned in the previous step, and items not yet positioned but with a definite column) add columns to the beginning and end of the implicit grid as necessary to accommodate those items."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#grid-span",
+                      "text": "column span"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#definite-grid-position",
+                      "text": "definite column position"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#implicit-grid",
+                      "text": "implicit grid"
+                    }
+                  ],
+                  "n": "4.3",
+                  "text": "If the largest column span among all the items without a definite column position is larger than the width of the implicit grid, add columns to the end of the implicit grid to accommodate that column span."
+                }
+              ],
+              "text": "Create columns in the implicit grid:"
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-line",
+                  "text": "grid lines"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#auto-placement-cursor",
+                  "text": "auto-placement cursor"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#implicit-grid",
+                  "text": "implicit grid"
+                }
+              ],
+              "n": "5",
+              "steps": [
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#auto-placement-cursor",
+                      "text": "cursor"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#grid-item",
+                      "text": "grid item’s"
+                    }
+                  ],
+                  "n": "5.1",
+                  "text": "Set the column position of the cursor to the grid item’s column-start line. If this is less than the previous column position of the cursor, increment the row position by 1."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#auto-placement-cursor",
+                      "text": "cursor"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#grid-item",
+                      "text": "grid item"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#occupied",
+                      "text": "occupied"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#implicit-grid",
+                      "text": "implicit grid"
+                    }
+                  ],
+                  "n": "5.2",
+                  "text": "Increment the cursor’s row position until a value is found where the grid item does not overlap any occupied grid cells (creating new rows in the implicit grid as necessary)."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#auto-placement-cursor",
+                      "text": "cursor’s"
+                    }
+                  ],
+                  "n": "5.3",
+                  "text": "Set the item’s row-start line to the cursor’s row position, and set the item’s row-end line according to its span from that position."
+                }
+              ],
+              "text": "The auto-placement cursor defines the current “insertion point” in the grid, specified as a pair of row and column grid lines. Initially the auto-placement cursor is set to the start-most row and column lines in the implicit grid."
+            }
+          ]
+        },
+        {
+          "anchor": "https://drafts.csswg.org/css-grid-2/#layout-algorithm",
+          "anchorVerified": true,
+          "intro": "This section defines the grid layout algorithm, which sizes the grid container, sizes and positions all the grid tracks, and lays out the grid items which have been placed into its grid areas.",
+          "name": "grid layout algorithm",
+          "source": {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "path": "ed/algorithms/css-grid-2.json",
+            "repo": "w3c/webref",
+            "revision": "d6710620eff8d1e783500c0592c596caefe93d44"
+          },
+          "spec": "css-grid-2",
+          "specCrawl": {
+            "date": "30 October 2023",
+            "specRevision": "11f4e10fa4ef5de6b627a24d29a1571425b64f7e",
+            "url": "https://drafts.csswg.org/css-grid-2/"
+          },
+          "steps": [
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-item-placement-algorithm",
+                  "text": "Grid Item Placement Algorithm"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-item",
+                  "text": "grid items"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#subgrid",
+                  "text": "subgrids"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid",
+                  "text": "grid"
+                }
+              ],
+              "n": "1",
+              "text": "Run the Grid Item Placement Algorithm to resolve the placement of all grid items (including subgrids and their sub-items) in the grid."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-container",
+                  "text": "grid container"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#intrinsic-sizes",
+                  "text": "§ 5.2 Sizing Grid Containers"
+                }
+              ],
+              "n": "2",
+              "text": "Find the size of the grid container, per § 5.2 Sizing Grid Containers."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-container",
+                  "text": "grid container"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#algo-grid-sizing",
+                  "text": "Grid Sizing Algorithm"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid",
+                  "text": "grid"
+                }
+              ],
+              "n": "3",
+              "text": "Given the resulting grid container size, run the Grid Sizing Algorithm to size the grid."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-item",
+                  "text": "grid items"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-area",
+                  "text": "grid area’s"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-sizing-3/#definite",
+                  "text": "definite"
+                }
+              ],
+              "n": "4",
+              "text": "Lay out the grid items into their respective containing blocks. Each grid area’s width and height are considered definite for this purpose."
+            }
+          ]
+        },
+        {
+          "anchor": "https://drafts.csswg.org/css-grid-2/#algo-grid-sizing",
+          "anchorVerified": true,
+          "intro": "The grid sizing algorithm defines how to resolve these sizing constraints into used track sizes.",
+          "name": "grid sizing algorithm",
+          "source": {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "path": "ed/algorithms/css-grid-2.json",
+            "repo": "w3c/webref",
+            "revision": "d6710620eff8d1e783500c0592c596caefe93d44"
+          },
+          "spec": "css-grid-2",
+          "specCrawl": {
+            "date": "30 October 2023",
+            "specRevision": "11f4e10fa4ef5de6b627a24d29a1571425b64f7e",
+            "url": "https://drafts.csswg.org/css-grid-2/"
+          },
+          "steps": [
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#track-sizing-algorithm",
+                  "text": "track sizing algorithm"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-column",
+                  "text": "grid columns"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-item",
+                  "text": "grid item"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-container",
+                  "text": "grid container"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-writing-modes-4/#inline-axis",
+                  "text": "inline axis"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-writing-modes-4/#block-axis",
+                  "text": "block axis"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-grid-1/#algo-content",
+                  "text": "Resolve Intrinsic Track Sizes"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-sizing-3/#available",
+                  "text": "available space"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-sizing-3/#definite",
+                  "text": "definite"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#max-track-sizing-function",
+                  "text": "max track sizing function"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-align-3/#propdef-align-content",
+                  "text": "align-content"
+                }
+              ],
+              "n": "1",
+              "text": "First, the track sizing algorithm is used to resolve the sizes of the grid columns. In this process, any grid item which is subgridded in the grid container’s inline axis is treated as empty and its grid items (the grandchildren) are treated as direct children of the grid container (their grandparent). This introspection is recursive. Items which are subgridded only in the block axis, and whose grid container size in the inline axis depends on the size of its contents are also introspected: since the size of the item in this dimension can be dependent on the sizing of its subgridded tracks in the other, the size contribution of any such item to this grid’s column sizing (see Resolve Intrinsic Track Sizes) is taken under the provision of having determined its track sizing only up to the same point in the Grid Sizing Algorithm as this itself. E.g. for the first pass through this step, the item will have its tracks sized only through this first step; if a second pass of this step is triggered then the item will have completed a first pass through steps 1-3 as well as the second pass of this step prior to returning its size for consideration in this grid’s column sizing. Again, this introspection is recursive. If calculating the layout of a grid item in this step depends on the available space in the block axis, assume the available space that it would have if any row with a definite max track sizing function had that size and all other rows were infinite. If both the grid container and all tracks have definite sizes, also apply align-content to find the final effective size of any gaps spanned by such items; otherwise ignore the effects of track alignment in this estimation."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#track-sizing-algorithm",
+                  "text": "track sizing algorithm"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-row",
+                  "text": "grid rows"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-item",
+                  "text": "grid item"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-container",
+                  "text": "grid container"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-writing-modes-4/#block-axis",
+                  "text": "block axis"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-writing-modes-4/#inline-axis",
+                  "text": "inline axis"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-sizing-3/#available",
+                  "text": "available space"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-column",
+                  "text": "grid column"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-sizing-3/#inline-size",
+                  "text": "inline size"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-sizing-3/#definite",
+                  "text": "definite"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-align-3/#propdef-justify-content",
+                  "text": "justify-content"
+                }
+              ],
+              "n": "2",
+              "text": "Next, the track sizing algorithm resolves the sizes of the grid rows. In this process, any grid item which is subgridded in the grid container’s block axis is treated as empty and its grid items (the grandchildren) are treated as direct children of the grid container (their grandparent). This introspection is recursive. As with sizing columns, items which are subgridded only in the inline axis, and whose grid container size in the block axis depends on the size of its contents are also introspected. (As with sizing columns, the size contribution to this grid’s row sizing is taken under the provision of having determined its track sizing only up to this corresponding point in the algorithm; and again, this introspection is recursive.) To find the inline-axis available space for any items whose block-axis size contributions require it, use the grid column sizes calculated in the previous step. If the grid container’s inline size is definite, also apply justify-content to account for the effective column gap sizes."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://www.w3.org/TR/css-sizing-3/#min-content-contribution",
+                  "text": "min-content contribution"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-column",
+                  "text": "grid columns"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-sizing-3/#max-content-contribution",
+                  "text": "max-content contributions"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-writing-modes-4/#block-axis",
+                  "text": "block-axis"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-sizing-3/#available",
+                  "text": "available space"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-writing-modes-4/#inline-axis",
+                  "text": "inline-axis"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-row",
+                  "text": "grid row"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-container",
+                  "text": "grid container"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-sizing-3/#block-size",
+                  "text": "block size"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-sizing-3/#definite",
+                  "text": "definite"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-align-3/#propdef-align-content",
+                  "text": "align-content"
+                }
+              ],
+              "n": "3",
+              "text": "Then, if the min-content contribution of any grid item has changed based on the row sizes and alignment calculated in step 2, re-resolve the sizes of the grid columns with the new min-content and max-content contributions (once only). To find the block-axis available space for any items whose inline-axis size contributions require it, use the grid row sizes calculated in the previous step. If the grid container’s block size is definite, also apply align-content to account for the effective row gap sizes."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://www.w3.org/TR/css-sizing-3/#min-content-contribution",
+                  "text": "min-content contribution"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-row",
+                  "text": "grid rows"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-sizing-3/#max-content-contribution",
+                  "text": "max-content contributions"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-writing-modes-4/#inline-axis",
+                  "text": "inline-axis"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-sizing-3/#available",
+                  "text": "available space"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-writing-modes-4/#block-axis",
+                  "text": "block-axis"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-column",
+                  "text": "grid column"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-container",
+                  "text": "grid container"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-sizing-3/#inline-size",
+                  "text": "inline size"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-sizing-3/#definite",
+                  "text": "definite"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-align-3/#propdef-justify-content",
+                  "text": "justify-content"
+                }
+              ],
+              "n": "4",
+              "text": "Next, if the min-content contribution of any grid item has changed based on the column sizes and alignment calculated in step 3, re-resolve the sizes of the grid rows with the new min-content and max-content contributions (once only). To find the inline-axis available space for any items whose block-axis size contributions require it, use the grid column sizes calculated in the previous step. If the grid container’s inline size is definite, also apply justify-content to account for the effective column gap sizes."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-container",
+                  "text": "grid container"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-align-3/#propdef-align-content",
+                  "text": "align-content"
+                },
+                {
+                  "href": "https://www.w3.org/TR/css-align-3/#propdef-justify-content",
+                  "text": "justify-content"
+                }
+              ],
+              "n": "5",
+              "text": "Finally, align the tracks within the grid container according to the align-content and justify-content properties."
+            }
+          ]
+        },
+        {
+          "anchor": "https://drafts.csswg.org/css-grid-2/#track-sizing-algorithm",
+          "anchorVerified": true,
+          "intro": "The remainder of this section is the track sizing algorithm, which calculates from the min and max track sizing functions the used track size. Each track has a base size, a <length> which grows throughout the algorithm and which will eventually be the track’s final size, and a growth limit, a <length> which provides a desired maximum size for the base size. There are 5 steps:",
+          "name": "track sizing algorithm",
+          "source": {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "path": "ed/algorithms/css-grid-2.json",
+            "repo": "w3c/webref",
+            "revision": "d6710620eff8d1e783500c0592c596caefe93d44"
+          },
+          "spec": "css-grid-2",
+          "specCrawl": {
+            "date": "30 October 2023",
+            "specRevision": "11f4e10fa4ef5de6b627a24d29a1571425b64f7e",
+            "url": "https://drafts.csswg.org/css-grid-2/"
+          },
+          "steps": [
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#algo-init",
+                  "text": "Initialize Track Sizes"
+                }
+              ],
+              "n": "1",
+              "text": "Initialize Track Sizes"
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#algo-content",
+                  "text": "Resolve Intrinsic Track Sizes"
+                }
+              ],
+              "n": "2",
+              "text": "Resolve Intrinsic Track Sizes"
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#algo-grow-tracks",
+                  "text": "Maximize Tracks"
+                }
+              ],
+              "n": "3",
+              "text": "Maximize Tracks"
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#algo-flex-tracks",
+                  "text": "Expand Flexible Tracks"
+                }
+              ],
+              "n": "4",
+              "text": "Expand Flexible Tracks"
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#algo-stretch",
+                  "text": "Expand Stretched auto Tracks"
+                }
+              ],
+              "n": "5",
+              "text": "Expand Stretched auto Tracks"
+            }
+          ]
+        },
+        {
+          "anchor": "https://drafts.csswg.org/css-grid-2/#distribute-extra-space",
+          "anchorVerified": true,
+          "intro": "To distribute extra space, perform the following steps, with these inputs: whether to affect base sizes or growth limits (the affected sizes). which tracks to affect (the affected tracks). what intrinsic size contributions are being accommodated (the size contributions) of which grid items spanning those tracks (the items).",
+          "name": "distribute extra space",
+          "source": {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "path": "ed/algorithms/css-grid-2.json",
+            "repo": "w3c/webref",
+            "revision": "d6710620eff8d1e783500c0592c596caefe93d44"
+          },
+          "spec": "css-grid-2",
+          "specCrawl": {
+            "date": "30 October 2023",
+            "specRevision": "11f4e10fa4ef5de6b627a24d29a1571425b64f7e",
+            "url": "https://drafts.csswg.org/css-grid-2/"
+          },
+          "steps": [
+            {
+              "n": "1",
+              "text": "Maintain separately for each affected track a planned increase, initially set to 0. (This prevents the size increases from becoming order-dependent.)"
+            },
+            {
+              "links": [
+                {
+                  "href": "https://infra.spec.whatwg.org/#list-iterate",
+                  "text": "For each"
+                }
+              ],
+              "n": "2",
+              "steps": [
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#growth-limit",
+                      "text": "growth limits"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#base-size",
+                      "text": "base size"
+                    }
+                  ],
+                  "n": "2.1",
+                  "text": "Find the space to distribute: Subtract the affected size of every spanned track (not just the affected tracks) from the item’s size contribution, flooring it at zero. (For infinite growth limits, substitute the track’s base size.) This remaining size contribution is the space to distribute. space = max(0, size contribution - ∑track-sizes)"
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#base-size",
+                      "text": "base sizes"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#growth-limit",
+                      "text": "growth limit"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#funcdef-grid-template-columns-fit-content",
+                      "text": "fit-content()"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#infinitely-growable",
+                      "text": "infinitely growable"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#grid-template-rows-track-sizing-function",
+                      "text": "track sizing function"
+                    }
+                  ],
+                  "n": "2.2",
+                  "text": "Distribute space up to limits: Find the item-incurred increase for each affected track by: distributing the space equally among these tracks, freezing a track’s item-incurred increase as its affected size + item-incurred increase reaches its limit (and continuing to grow the unfrozen tracks as needed). For base sizes, the limit is its growth limit, capped by its fit-content() argument if any. For growth limits, the limit is the growth limit if the growth limit is finite and the track is not infinitely growable, otherwise its fit-content() argument if it has a fit-content() track sizing function, and infinity otherwise."
+                },
+                {
+                  "n": "2.3",
+                  "text": "Distribute space to non-affected tracks: If extra space remains at this point, and the item spans both affected tracks and non-affected tracks, distribute space as for the previous step, but into the non-affected tracks instead."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#track-size-intrinsic-min",
+                      "text": "accommodating minimum contributions"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#track-size-content-min",
+                      "text": "accommodating min-content contributions"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#base-size",
+                      "text": "base sizes"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#max-track-sizing-function",
+                      "text": "max track sizing function"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#track-size-max-content-min",
+                      "text": "accommodating max-content contributions"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#valdef-grid-template-columns-max-content",
+                      "text": "max-content"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#growth-limit",
+                      "text": "growth limits"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#funcdef-grid-template-columns-fit-content",
+                      "text": "fit-content()"
+                    },
+                    {
+                      "href": "https://drafts.csswg.org/css-grid-2/#fixed-sizing-function",
+                      "text": "fixed sizing function"
+                    }
+                  ],
+                  "n": "2.4",
+                  "text": "Distribute space beyond limits: If extra space remains at this point, unfreeze and continue to distribute space to the item-incurred increase of… when accommodating minimum contributions or accommodating min-content contributions into base sizes: any affected track that happens to also have an intrinsic max track sizing function; if there are no such tracks, then all affected tracks. when accommodating max-content contributions into base sizes: any affected track that happens to also have a max-content max track sizing function; if there are no such tracks, then all affected tracks. when accommodating any contribution into growth limits: any affected track that has an intrinsic max track sizing function. For this purpose, the max track sizing function of a fit-content() track is treated as max-content until the track reaches the limit specified as the fit-content() argument, after which its max track sizing function is treated as being a fixed sizing function of that argument (which can change which tracks continue to receive space in this step)."
+                },
+                {
+                  "n": "2.5",
+                  "text": "For each affected track, if the track’s item-incurred increase is larger than the track’s planned increase set the track’s planned increase to that value."
+                }
+              ],
+              "text": "For each accommodated item, considering only tracks the item spans:"
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#growth-limit",
+                  "text": "growth limit"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#base-size",
+                  "text": "base size"
+                }
+              ],
+              "n": "3",
+              "text": "Update the tracks' affected sizes by adding in the planned increase, so that the next round of space distribution will account for the increase. (If the affected size is an infinite growth limit, set it to the track’s base size plus the planned increase.)"
+            }
+          ]
+        },
+        {
+          "anchor": "https://drafts.csswg.org/css-grid-2/#space-to-fill",
+          "anchorVerified": true,
+          "intro": "This algorithm finds the largest size that an fr unit can be without exceeding the target size. It must be called with a set of grid tracks and some quantity of space to fill.",
+          "name": "space to fill",
+          "source": {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "path": "ed/algorithms/css-grid-2.json",
+            "repo": "w3c/webref",
+            "revision": "d6710620eff8d1e783500c0592c596caefe93d44"
+          },
+          "spec": "css-grid-2",
+          "specCrawl": {
+            "date": "30 October 2023",
+            "specRevision": "11f4e10fa4ef5de6b627a24d29a1571425b64f7e",
+            "url": "https://drafts.csswg.org/css-grid-2/"
+          },
+          "steps": [
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#space-to-fill",
+                  "text": "space to fill"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#base-size",
+                  "text": "base sizes"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-track",
+                  "text": "grid tracks"
+                }
+              ],
+              "n": "1",
+              "text": "Let leftover space be the space to fill minus the base sizes of the non-flexible grid tracks."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-template-columns-flex-factor",
+                  "text": "flex factors"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#flexible-tracks",
+                  "text": "flexible tracks"
+                }
+              ],
+              "n": "2",
+              "text": "Let flex factor sum be the sum of the flex factors of the flexible tracks. If this value is less than 1, set it to 1 instead."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#leftover-space",
+                  "text": "leftover space"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#flex-factor-sum",
+                  "text": "flex factor sum"
+                }
+              ],
+              "n": "3",
+              "text": "Let the hypothetical fr size be the leftover space divided by the flex factor sum."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#hypothetical-fr-size",
+                  "text": "hypothetical fr size"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#flexible-tracks",
+                  "text": "flexible track"
+                },
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#grid-template-columns-flex-factor",
+                  "text": "flex factor"
+                }
+              ],
+              "n": "4",
+              "text": "If the product of the hypothetical fr size and a flexible track’s flex factor is less than the track’s base size, restart this algorithm treating all such tracks as inflexible."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://drafts.csswg.org/css-grid-2/#hypothetical-fr-size",
+                  "text": "hypothetical fr size"
+                }
+              ],
+              "n": "5",
+              "text": "Return the hypothetical fr size."
+            }
+          ]
+        }
+      ],
+      "liteSection": "plans/05-lite-engine.md \"Layout modes\" (Taffy)",
+      "model": "grid-layout",
+      "problems": [],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "ed/algorithms/css-grid-2.json",
+          "repo": "w3c/webref",
+          "revision": "d6710620eff8d1e783500c0592c596caefe93d44"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/css-grid-2/#auto-placement-algo"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/css-grid-2/#layout-algorithm"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/css-grid-2/#algo-grid-sizing"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/css-grid-2/#track-sizing-algorithm"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/css-grid-2/#distribute-extra-space"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/css-grid-2/#space-to-fill"
+        }
+      ],
+      "title": "Grid layout: auto-placement, grid sizing and track sizing (CSS Grid 2)"
+    }
+  ],
+  "revision": "w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 w3c/csswg-drafts@11f4e10fa4ef5de6b627a24d29a1571425b64f7e"
+}

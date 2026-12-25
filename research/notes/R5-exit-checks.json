@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R5.1",
+    "status": "partial",
+    "evidence": "research/emulation-support.json; research/emulation-support.md; research/emulation/emulation-support-table.md; research/schemas/emulation-support.schema.json",
+    "reason": "All 113 profile fields have a record for each of chromium, gecko and webkit (339 records), each with a read-back and a scope. 100 are documented at the pinned revisions. The rest still need work: 145 need a probe and 5 need a device, mostly OS-user and host mechanisms and almost all WebKit fields. 24 are unverified, either because no mechanism was confirmed in a fetched source or because one reference did not resolve (setPageZoomFactorOfBrowsingContext is not in Automation.json at the WebKit pin). Version ranges are bounded for CDP commands (11 sampled milestones), Chromium policies (supported_on) and Firefox policies (x-compatibility). Switches, prefs and BiDi/WebDriver commands are checked only at the pinned tag (versionRange.checkedAt)."
+  },
+  {
+    "id": "R5.2",
+    "status": "partial",
+    "evidence": "research/emulation/realm-reach.json; research/emulation/probes/realm-reach-edge-159-win11.json; tools/collectors/realm-reach/",
+    "reason": "Edge 159.0.4402.55 was run headless (new) on this Windows 11 host, once: all 13 realm types were reached and the baseline was valid. Chrome 159 and Brave 1.101 were not installed here; they need the same runner on reference hosts. Firefox 162 needs a WebDriver BiDi runner, which has not been written. Safari 27.3 needs macOS. Headful runs and Linux runs are also still to do. Those 52 records are needs-probe, each with the planned probe."
+  },
+  {
+    "id": "R5.3",
+    "status": "partial",
+    "evidence": "research/notes/R5-collector-timing-cold.json; research/notes/R5-collector-timing-warm.json; tools/collectors/emulation-support/run-r5.mjs",
+    "reason": "With an empty cache, all R5 collectors plus generation and validation ran in 140.4 s on this dev host (dev-win11-local, Node 24.16.0). With a warm cache they ran in 2.5 s, and two runs gave byte-identical outputs. cdp-protocol covers 11 Chromium versions in that time. The other collectors ran only at the pinned stable tag. chromium-switches, chromium-policies and gecko-policies take a tag argument, but they were not run for beta, ESR or older versions, and nothing was timed on a CI machine."
+  }
+]

@@ -1,0 +1,599 @@
+{
+  "$schema": "../../../packages/schema/json-schema/part.schema.json",
+  "kind": "fonts",
+  "id": "ubuntu-24-04",
+  "version": 1,
+  "data": {
+    "defaultGeneric": {
+      "gecko": "serif"
+    },
+    "generics": {
+      "chromium": {
+        "cursive": [
+          "Comic Sans MS"
+        ],
+        "fantasy": [
+          "Impact"
+        ],
+        "math": [
+          "Latin Modern Math"
+        ],
+        "monospace": [
+          "Monospace"
+        ],
+        "sans-serif": [
+          "Arial"
+        ],
+        "serif": [
+          "Times New Roman"
+        ],
+        "standard": [
+          "Times New Roman"
+        ]
+      },
+      "gecko": {
+        "cursive": [
+          "cursive"
+        ],
+        "emoji": [
+          "Noto Color Emoji",
+          "Twemoji Mozilla"
+        ],
+        "monospace": [
+          "monospace"
+        ],
+        "sans-serif": [
+          "sans-serif"
+        ],
+        "serif": [
+          "serif"
+        ]
+      }
+    },
+    "os": "ubuntu-24.04",
+    "perScript": {
+      "chromium": {
+        "arabic_nastaliq": {
+          "sans-serif": [
+            "Noto Nastaliq Urdu"
+          ],
+          "serif": [
+            "Noto Nastaliq Urdu"
+          ],
+          "standard": [
+            "Noto Nastaliq Urdu"
+          ]
+        },
+        "devanagari": {
+          "monospace": [
+            "Noto Sans Mono"
+          ],
+          "sans-serif": [
+            "Noto Sans Devanagari"
+          ],
+          "serif": [
+            "Noto Serif Devanagari"
+          ],
+          "standard": [
+            "Noto Sans Devanagari"
+          ]
+        },
+        "japanese": {
+          "monospace": [
+            "Noto Sans Mono CJK JP"
+          ],
+          "sans-serif": [
+            "Noto Sans JP",
+            "Noto Sans CJK JP",
+            "Arial"
+          ],
+          "serif": [
+            "Noto Serif JP",
+            "Noto Serif CJK JP",
+            "Times New Roman"
+          ],
+          "standard": [
+            "Noto Sans JP",
+            "Noto Sans CJK JP",
+            "Times New Roman"
+          ]
+        },
+        "korean": {
+          "sans-serif": [
+            "Noto Sans KR",
+            "Noto Sans CJK KR",
+            "Arial"
+          ],
+          "serif": [
+            "Noto Serif KR",
+            "Noto Serif CJK KR",
+            "Times New Roman"
+          ],
+          "standard": [
+            "Noto Sans KR",
+            "Noto Sans CJK KR",
+            "Times New Roman"
+          ]
+        },
+        "simplified_han": {
+          "sans-serif": [
+            "Noto Sans SC",
+            "Noto Sans CJK SC",
+            "Arial"
+          ],
+          "serif": [
+            "Noto Serif SC",
+            "Noto Serif CJK SC",
+            "Times New Roman"
+          ],
+          "standard": [
+            "Noto Sans SC",
+            "Noto Sans CJK SC",
+            "Times New Roman"
+          ]
+        },
+        "traditional_han": {
+          "sans-serif": [
+            "Noto Sans TC",
+            "Noto Sans CJK TC",
+            "Arial"
+          ],
+          "serif": [
+            "Noto Serif TC",
+            "Noto Serif CJK TC",
+            "Times New Roman"
+          ],
+          "standard": [
+            "Noto Sans TC",
+            "Noto Sans CJK TC",
+            "Times New Roman"
+          ]
+        }
+      }
+    }
+  },
+  "provenance": {
+    "data.defaultGeneric.gecko": {
+      "confidence": {
+        "band": "high",
+        "basis": "gecko source at FIREFOX_162_0_1_RELEASE",
+        "score": 0.9
+      },
+      "field": "defaults.defaultGeneric",
+      "note": "generic used when a page sets no font-family",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#gecko/linux",
+      "validFor": {
+        "browsers": [
+          "firefox-162"
+        ],
+        "os": [
+          "ubuntu-24.04"
+        ]
+      }
+    },
+    "data.generics.chromium.cursive": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "defaults.cursive",
+      "note": "ordered candidates, the first installed family wins; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/linux",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "ubuntu-24.04"
+        ]
+      }
+    },
+    "data.generics.chromium.fantasy": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "defaults.fantasy",
+      "note": "ordered candidates, the first installed family wins; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/linux",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "ubuntu-24.04"
+        ]
+      }
+    },
+    "data.generics.chromium.math": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "defaults.math",
+      "note": "ordered candidates, the first installed family wins; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/linux",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "ubuntu-24.04"
+        ]
+      }
+    },
+    "data.generics.chromium.monospace": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "defaults.monospace",
+      "note": "ordered candidates, the first installed family wins; a fontconfig alias, the effective family needs a probe; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/linux",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "ubuntu-24.04"
+        ]
+      }
+    },
+    "data.generics.chromium.sans-serif": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "defaults.sans-serif",
+      "note": "ordered candidates, the first installed family wins; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/linux",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "ubuntu-24.04"
+        ]
+      }
+    },
+    "data.generics.chromium.serif": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "defaults.serif",
+      "note": "ordered candidates, the first installed family wins; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/linux",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "ubuntu-24.04"
+        ]
+      }
+    },
+    "data.generics.chromium.standard": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "defaults.standard",
+      "note": "ordered candidates, the first installed family wins; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/linux",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "ubuntu-24.04"
+        ]
+      }
+    },
+    "data.generics.gecko.cursive": {
+      "confidence": {
+        "band": "high",
+        "basis": "gecko source at FIREFOX_162_0_1_RELEASE",
+        "score": 0.9
+      },
+      "field": "defaults.cursive",
+      "note": "ordered candidates, the first installed family wins; a fontconfig alias, the effective family needs a probe",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#gecko/linux",
+      "validFor": {
+        "browsers": [
+          "firefox-162"
+        ],
+        "os": [
+          "ubuntu-24.04"
+        ]
+      }
+    },
+    "data.generics.gecko.emoji": {
+      "confidence": {
+        "band": "high",
+        "basis": "gecko source at FIREFOX_162_0_1_RELEASE",
+        "score": 0.9
+      },
+      "field": "defaults.emoji",
+      "note": "ordered candidates, the first installed family wins",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#gecko/linux",
+      "validFor": {
+        "browsers": [
+          "firefox-162"
+        ],
+        "os": [
+          "ubuntu-24.04"
+        ]
+      }
+    },
+    "data.generics.gecko.monospace": {
+      "confidence": {
+        "band": "high",
+        "basis": "gecko source at FIREFOX_162_0_1_RELEASE",
+        "score": 0.9
+      },
+      "field": "defaults.monospace",
+      "note": "ordered candidates, the first installed family wins; a fontconfig alias, the effective family needs a probe",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#gecko/linux",
+      "validFor": {
+        "browsers": [
+          "firefox-162"
+        ],
+        "os": [
+          "ubuntu-24.04"
+        ]
+      }
+    },
+    "data.generics.gecko.sans-serif": {
+      "confidence": {
+        "band": "high",
+        "basis": "gecko source at FIREFOX_162_0_1_RELEASE",
+        "score": 0.9
+      },
+      "field": "defaults.sans-serif",
+      "note": "ordered candidates, the first installed family wins; a fontconfig alias, the effective family needs a probe",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#gecko/linux",
+      "validFor": {
+        "browsers": [
+          "firefox-162"
+        ],
+        "os": [
+          "ubuntu-24.04"
+        ]
+      }
+    },
+    "data.generics.gecko.serif": {
+      "confidence": {
+        "band": "high",
+        "basis": "gecko source at FIREFOX_162_0_1_RELEASE",
+        "score": 0.9
+      },
+      "field": "defaults.serif",
+      "note": "ordered candidates, the first installed family wins; a fontconfig alias, the effective family needs a probe",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#gecko/linux",
+      "validFor": {
+        "browsers": [
+          "firefox-162"
+        ],
+        "os": [
+          "ubuntu-24.04"
+        ]
+      }
+    },
+    "data.os": {
+      "field": "os",
+      "note": "subject definition: the OS build this font set is for",
+      "record": "research/os/font-sets/ubuntu-24.04.json#ubuntu-24.04"
+    },
+    "data.perScript.chromium.arabic_nastaliq": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "perScript.arabic_nastaliq",
+      "note": "per-script default family per generic (browser font settings), ordered candidates; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/linux",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "ubuntu-24.04"
+        ]
+      }
+    },
+    "data.perScript.chromium.devanagari": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "perScript.devanagari",
+      "note": "per-script default family per generic (browser font settings), ordered candidates; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/linux",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "ubuntu-24.04"
+        ]
+      }
+    },
+    "data.perScript.chromium.japanese": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "perScript.japanese",
+      "note": "per-script default family per generic (browser font settings), ordered candidates; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/linux",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "ubuntu-24.04"
+        ]
+      }
+    },
+    "data.perScript.chromium.korean": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "perScript.korean",
+      "note": "per-script default family per generic (browser font settings), ordered candidates; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/linux",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "ubuntu-24.04"
+        ]
+      }
+    },
+    "data.perScript.chromium.simplified_han": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "perScript.simplified_han",
+      "note": "per-script default family per generic (browser font settings), ordered candidates; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/linux",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "ubuntu-24.04"
+        ]
+      }
+    },
+    "data.perScript.chromium.traditional_han": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "perScript.traditional_han",
+      "note": "per-script default family per generic (browser font settings), ordered candidates; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/linux",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "ubuntu-24.04"
+        ]
+      }
+    }
+  },
+  "meta": {
+    "contentSha256": "2b1aeb7bc69907c7d9cfae0f59f465870631e92daeb696259b9564524efad9c1",
+    "counts": {
+      "inferred": 0,
+      "measured": 0,
+      "missing": 4,
+      "public": 19,
+      "unlabelled": 1
+    },
+    "crossChecks": {
+      "agree": 10,
+      "single-source": 10
+    },
+    "fontSet": "fonts/ubuntu-24.04",
+    "generated": "2026-12-20",
+    "generator": "packages/data-pipeline (generateParts)",
+    "label": "Fonts of ubuntu-24.04 (generated from research)",
+    "missing": {
+      "data.fallback": {
+        "field": "captures",
+        "probe": "Harvest probe in full mode on a ubuntu-24.04 reference host with chrome-159: render the control/scrollbar/colour test pages, read getComputedStyle for system colours under each colour scheme and contrast theme, enumerate speechSynthesis.getVoices(), and record fallback fonts via the DevTools CSS.getPlatformFontsForNode (Chromium) or document.fonts/inspector equivalents (Firefox).",
+        "reason": "the per-script fallback chain needs the harvest (chrome-159, firefox-162: needs-probe)",
+        "record": "research/os/harvest-status.json#ubuntu-24.04",
+        "status": "needs-probe"
+      },
+      "data.families": {
+        "field": "manifest",
+        "probe": "Extend fonts-inventory with the Linux walk (/usr/share/fonts, /usr/local/share/fonts, ~/.local/share/fonts) plus `fc-match` for each generic family and script on a clean Ubuntu 24.04 desktop image; Chromium \"Monospace\" and Gecko \"serif\"/\"sans-serif\" resolve through fontconfig, so the effective family is only known from the probe.",
+        "reason": "research/os/font-sets/ubuntu-24.04.json: no font inventory for ubuntu-24.04 (status needs-probe)",
+        "record": "research/os/font-sets/ubuntu-24.04.json#ubuntu-24.04",
+        "status": "needs-probe"
+      },
+      "data.files": {
+        "field": "manifest",
+        "probe": "Extend fonts-inventory with the Linux walk (/usr/share/fonts, /usr/local/share/fonts, ~/.local/share/fonts) plus `fc-match` for each generic family and script on a clean Ubuntu 24.04 desktop image; Chromium \"Monospace\" and Gecko \"serif\"/\"sans-serif\" resolve through fontconfig, so the effective family is only known from the probe.",
+        "reason": "research/os/font-sets/ubuntu-24.04.json: no font inventory for ubuntu-24.04, so no file hashes",
+        "record": "research/os/font-sets/ubuntu-24.04.json#ubuntu-24.04",
+        "status": "needs-probe"
+      },
+      "data.generics.chromium.emoji": {
+        "field": "defaults",
+        "probe": "Harvest probe in full mode on a ubuntu-24.04 reference host with chrome-159: render the control/scrollbar/colour test pages, read getComputedStyle for system colours under each colour scheme and contrast theme, enumerate speechSynthesis.getVoices(), and record fallback fonts via the DevTools CSS.getPlatformFontsForNode (Chromium) or document.fonts/inspector equivalents (Firefox).",
+        "reason": "Chromium sets no default emoji family; the emoji font comes from OS fallback, which the harvest probe records",
+        "record": "research/os/font-defaults.json#blink/linux",
+        "status": "needs-probe"
+      }
+    },
+    "note": "Generated from research by @devicelab/data-pipeline. families and files are measured where an inventory exists (listed missing otherwise); generic, default-generic and per-script defaults are public (browser source), the Chromium Windows monospace default is inferred from a ClearType reading where one exists, and the per-script fallback chains need the harvest probe.",
+    "reference": false,
+    "review": {
+      "cross-checked": 10,
+      "draft": 10
+    },
+    "sources": [
+      "chromium-font-defaults",
+      "gecko-font-prefs"
+    ],
+    "status": "preview",
+    "subject": {
+      "file": "research/os/font-sets/ubuntu-24.04.json",
+      "id": "ubuntu-24.04"
+    }
+  }
+}

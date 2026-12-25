@@ -1,0 +1,44 @@
+{
+  "name": "devicelab",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "The package users install: launch(), defineConfig(), engine loading (plans/02, plans/09)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./vitest": {
+      "types": "./dist/vitest.d.ts",
+      "import": "./dist/vitest.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit"
+  },
+  "dependencies": {
+    "@devicelab/schema": "workspace:*",
+    "@devicelab/profiles": "workspace:*",
+    "@devicelab/rules": "workspace:*",
+    "@devicelab/graphics": "workspace:*",
+    "@devicelab/full": "workspace:*",
+    "@devicelab/perf": "workspace:*"
+  },
+  "peerDependencies": {
+    "vitest": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vitest": {
+      "optional": true
+    }
+  }
+}

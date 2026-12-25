@@ -1,0 +1,1869 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "ua-client-hints",
+  "profileFields": [
+    "browser.name",
+    "browser.version",
+    "browser.userAgent.clientHints",
+    "os.name",
+    "os.version",
+    "os.build",
+    "os.arch"
+  ],
+  "records": [
+    {
+      "api": "navigator.userAgentData",
+      "bcd": {
+        "key": "api.Navigator.userAgentData",
+        "support": {
+          "chrome": {
+            "versionAdded": "90"
+          },
+          "edge": {
+            "versionAdded": "90"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "NavigatorUA (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [
+        "SecureContext"
+      ],
+      "group": "ua-client-hints",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "userAgentData",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-navigatorua-useragentdata"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.userAgentData)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-navigatorua-useragentdata",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "NavigatorUAData",
+      "valueRules": {
+        "interface": "NavigatorUAData",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "ua-client-hints/useragentdata.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "NavigatorUABrandVersion.brand",
+      "definedOn": "NavigatorUABrandVersion",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "ua-client-hints",
+      "hosts": [
+        "NavigatorUABrandVersion"
+      ],
+      "interface": "NavigatorUABrandVersion",
+      "kind": "idl-dict-member",
+      "member": "brand",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-navigatoruabrandversion-brand"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-navigatoruabrandversion-brand",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "string"
+      },
+      "via": "NavigatorUAData.brands",
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "ua-client-hints/useragentdata.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "NavigatorUABrandVersion.version",
+      "definedOn": "NavigatorUABrandVersion",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "ua-client-hints",
+      "hosts": [
+        "NavigatorUABrandVersion"
+      ],
+      "interface": "NavigatorUABrandVersion",
+      "kind": "idl-dict-member",
+      "member": "version",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-navigatoruabrandversion-version"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-navigatoruabrandversion-version",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "string"
+      },
+      "via": "NavigatorUAData.brands",
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "ua-client-hints/useragentdata.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "NavigatorUAData.brands",
+      "bcd": {
+        "key": "api.NavigatorUAData.brands",
+        "support": {
+          "chrome": {
+            "versionAdded": "90"
+          },
+          "edge": {
+            "versionAdded": "90"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "NavigatorUAData",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "ua-client-hints",
+      "hosts": [
+        "NavigatorUAData"
+      ],
+      "interface": "NavigatorUAData",
+      "kind": "idl-attribute",
+      "member": "brands",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-navigatoruadata-brands"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "4.1.2-4.1.3",
+          "url": "https://wicg.github.io/ua-client-hints/#create-brands"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.NavigatorUAData.brands)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-navigatoruadata-brands",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "FrozenArray<NavigatorUABrandVersion>",
+      "valueRules": {
+        "derivedFrom": "browser.name, browser.version",
+        "grease": {
+          "brandChars": "ASCII alpha and SP, with GREASE characters ' ()-./:;=?_' interleaved",
+          "brandMaxBytes": 20,
+          "count": 1,
+          "orderRandomized": true
+        },
+        "items": "NavigatorUABrandVersion {brand, version}",
+        "sameArrayPerGlobal": true,
+        "status": "spec-rule",
+        "type": "array",
+        "versionType": "significant version"
+      },
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "ua-client-hints/useragentdata.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "NavigatorUAData.getHighEntropyValues()",
+      "bcd": {
+        "key": "api.NavigatorUAData.getHighEntropyValues",
+        "support": {
+          "chrome": {
+            "notes": [
+              "From Chrome 144, whether or not this feature can return high-entropy values can be controlled with the <code>ch-ua-high-entropy-values</code> permissions policy."
+            ],
+            "versionAdded": "90"
+          },
+          "edge": {
+            "notes": [
+              "From Edge 144, whether or not this feature can return high-entropy values can be controlled with the <code>ch-ua-high-entropy-values</code> permissions policy."
+            ],
+            "versionAdded": "90"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "NavigatorUAData",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "ua-client-hints",
+      "hosts": [
+        "NavigatorUAData"
+      ],
+      "interface": "NavigatorUAData",
+      "kind": "idl-operation",
+      "member": "getHighEntropyValues",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "getHighEntropyValues(sequence<DOMString> hints)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-navigatoruadata-gethighentropyvalues"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "4.1.6",
+          "url": "https://wicg.github.io/ua-client-hints/#getters"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.NavigatorUAData.getHighEntropyValues)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-navigatoruadata-gethighentropyvalues",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "Promise<UADataValues>",
+      "valueRules": {
+        "alwaysIncludes": [
+          "brands",
+          "mobile",
+          "platform"
+        ],
+        "gatedBy": "permissions policy ch-ua-high-entropy-values",
+        "hints": [
+          "architecture",
+          "bitness",
+          "formFactors",
+          "fullVersionList",
+          "model",
+          "platformVersion",
+          "uaFullVersion",
+          "wow64"
+        ],
+        "interface": "UADataValues",
+        "mayReturnFictitious": [
+          "uaFullVersion",
+          "architecture",
+          "bitness",
+          "wow64",
+          "model"
+        ],
+        "promise": true,
+        "status": "spec-rule",
+        "type": "promise"
+      },
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "ua-client-hints/useragentdata.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "NavigatorUAData.mobile",
+      "bcd": {
+        "key": "api.NavigatorUAData.mobile",
+        "support": {
+          "chrome": {
+            "versionAdded": "90"
+          },
+          "edge": {
+            "versionAdded": "90"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "NavigatorUAData",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "ua-client-hints",
+      "hosts": [
+        "NavigatorUAData"
+      ],
+      "interface": "NavigatorUAData",
+      "kind": "idl-attribute",
+      "member": "mobile",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-navigatoruadata-mobile"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#getters"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.NavigatorUAData.mobile)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-navigatoruadata-mobile",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "equals": "user agent mobileness",
+        "status": "spec-rule",
+        "type": "boolean"
+      },
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "ua-client-hints/useragentdata.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "NavigatorUAData.platform",
+      "bcd": {
+        "key": "api.NavigatorUAData.platform",
+        "support": {
+          "chrome": {
+            "versionAdded": "93"
+          },
+          "edge": {
+            "versionAdded": "93"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "NavigatorUAData",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "ua-client-hints",
+      "hosts": [
+        "NavigatorUAData"
+      ],
+      "interface": "NavigatorUAData",
+      "kind": "idl-attribute",
+      "member": "platform",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-navigatoruadata-platform"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#user-agent-model"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.NavigatorUAData.platform)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-navigatoruadata-platform",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "derivedFrom": "os.name",
+        "equals": "platform brand (OS commercial name)",
+        "examples": [
+          "Windows",
+          "macOS",
+          "Linux",
+          "Android",
+          "iOS",
+          "Chrome OS"
+        ],
+        "status": "spec-rule",
+        "type": "string"
+      },
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "ua-client-hints/useragentdata.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "NavigatorUAData.toJSON()",
+      "bcd": {
+        "key": "api.NavigatorUAData.toJSON",
+        "support": {
+          "chrome": {
+            "versionAdded": "93"
+          },
+          "edge": {
+            "versionAdded": "93"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "NavigatorUAData",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "ua-client-hints",
+      "hosts": [
+        "NavigatorUAData"
+      ],
+      "interface": "NavigatorUAData",
+      "kind": "idl-operation",
+      "member": "toJSON",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "toJSON()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-navigatoruadata-tojson"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.NavigatorUAData.toJSON)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-navigatoruadata-tojson",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "UALowEntropyJSON",
+      "valueRules": {
+        "interface": "UALowEntropyJSON",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "ua-client-hints/useragentdata.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "UADataValues.architecture",
+      "definedOn": "UADataValues",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "ua-client-hints",
+      "hosts": [
+        "UADataValues"
+      ],
+      "interface": "UADataValues",
+      "kind": "idl-dict-member",
+      "member": "architecture",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-architecture"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#user-agent-model"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-architecture",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "derivedFrom": "os.arch",
+        "enum": [
+          "x86",
+          "arm",
+          ""
+        ],
+        "note": "must be bucketed; UAs should return '' or a fictitious value unless binary downloads per architecture are likely",
+        "status": "spec-rule",
+        "type": "string"
+      },
+      "via": "NavigatorUAData.getHighEntropyValues()",
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "ua-client-hints/useragentdata.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "UADataValues.bitness",
+      "definedOn": "UADataValues",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "ua-client-hints",
+      "hosts": [
+        "UADataValues"
+      ],
+      "interface": "UADataValues",
+      "kind": "idl-dict-member",
+      "member": "bitness",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-bitness"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#user-agent-model"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-bitness",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "derivedFrom": "os.arch",
+        "examples": [
+          "32",
+          "64",
+          ""
+        ],
+        "status": "spec-rule",
+        "type": "string"
+      },
+      "via": "NavigatorUAData.getHighEntropyValues()",
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "UADataValues.brands",
+      "definedOn": "UADataValues",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "ua-client-hints",
+      "hosts": [
+        "UADataValues"
+      ],
+      "interface": "UADataValues",
+      "kind": "idl-dict-member",
+      "member": "brands",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-brands"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-brands",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "sequence<NavigatorUABrandVersion>",
+      "valueRules": {
+        "items": "NavigatorUABrandVersion",
+        "status": "idl-only",
+        "type": "array"
+      },
+      "via": "NavigatorUAData.getHighEntropyValues()",
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "ua-client-hints/useragentdata.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "UADataValues.formFactors",
+      "definedOn": "UADataValues",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "ua-client-hints",
+      "hosts": [
+        "UADataValues"
+      ],
+      "interface": "UADataValues",
+      "kind": "idl-dict-member",
+      "member": "formFactors",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-formfactors"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-formfactors",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "sequence<DOMString>",
+      "valueRules": {
+        "items": "DOMString",
+        "status": "idl-only",
+        "type": "array"
+      },
+      "via": "NavigatorUAData.getHighEntropyValues()",
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "UADataValues.fullVersionList",
+      "definedOn": "UADataValues",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "ua-client-hints",
+      "hosts": [
+        "UADataValues"
+      ],
+      "interface": "UADataValues",
+      "kind": "idl-dict-member",
+      "member": "fullVersionList",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-fullversionlist"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#create-brands"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-fullversionlist",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "sequence<NavigatorUABrandVersion>",
+      "valueRules": {
+        "items": "NavigatorUABrandVersion",
+        "note": "same brands (including GREASE) with full versions",
+        "status": "spec-rule",
+        "type": "array",
+        "versionType": "full version"
+      },
+      "via": "NavigatorUAData.getHighEntropyValues()",
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "UADataValues.mobile",
+      "definedOn": "UADataValues",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "ua-client-hints",
+      "hosts": [
+        "UADataValues"
+      ],
+      "interface": "UADataValues",
+      "kind": "idl-dict-member",
+      "member": "mobile",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-mobile"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-mobile",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "via": "NavigatorUAData.getHighEntropyValues()",
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "ua-client-hints/useragentdata.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "UADataValues.model",
+      "definedOn": "UADataValues",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "ua-client-hints",
+      "hosts": [
+        "UADataValues"
+      ],
+      "interface": "UADataValues",
+      "kind": "idl-dict-member",
+      "member": "model",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-model"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#user-agent-model"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-model",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "rule": "should be '' when mobileness is false",
+        "status": "spec-rule",
+        "type": "string"
+      },
+      "via": "NavigatorUAData.getHighEntropyValues()",
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "UADataValues.platform",
+      "definedOn": "UADataValues",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "ua-client-hints",
+      "hosts": [
+        "UADataValues"
+      ],
+      "interface": "UADataValues",
+      "kind": "idl-dict-member",
+      "member": "platform",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-platform"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-platform",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "string"
+      },
+      "via": "NavigatorUAData.getHighEntropyValues()",
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "ua-client-hints/useragentdata.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "UADataValues.platformVersion",
+      "definedOn": "UADataValues",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "ua-client-hints",
+      "hosts": [
+        "UADataValues"
+      ],
+      "interface": "UADataValues",
+      "kind": "idl-dict-member",
+      "member": "platformVersion",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-platformversion"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#get-the-platform-version"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-platformversion",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "algorithm": "get the platform version: '' for Linux/Fuchsia; Windows 10+: Windows.Foundation.UniversalApiContract version as a unified platform version string; macOS: major.minor.patch; Android: Build.VERSION.RELEASE; iOS: UIDevice systemVersion",
+        "derivedFrom": "os.name, os.version, os.build",
+        "status": "spec-rule",
+        "type": "string"
+      },
+      "via": "NavigatorUAData.getHighEntropyValues()",
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "ua-client-hints/useragentdata.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "UADataValues.uaFullVersion",
+      "definedOn": "UADataValues",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "ua-client-hints",
+      "hosts": [
+        "UADataValues"
+      ],
+      "interface": "UADataValues",
+      "kind": "idl-dict-member",
+      "member": "uaFullVersion",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-uafullversion"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-uafullversion",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "string"
+      },
+      "via": "NavigatorUAData.getHighEntropyValues()",
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "UADataValues.wow64",
+      "definedOn": "UADataValues",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "ua-client-hints",
+      "hosts": [
+        "UADataValues"
+      ],
+      "interface": "UADataValues",
+      "kind": "idl-dict-member",
+      "member": "wow64",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-wow64"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#user-agent-model"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-uadatavalues-wow64",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "equals": "32-bit binary on 64-bit Windows",
+        "status": "spec-rule",
+        "type": "boolean"
+      },
+      "via": "NavigatorUAData.getHighEntropyValues()",
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "ua-client-hints/useragentdata.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "UALowEntropyJSON.brands",
+      "definedOn": "UALowEntropyJSON",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "ua-client-hints",
+      "hosts": [
+        "UALowEntropyJSON"
+      ],
+      "interface": "UALowEntropyJSON",
+      "kind": "idl-dict-member",
+      "member": "brands",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-ualowentropyjson-brands"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-ualowentropyjson-brands",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "sequence<NavigatorUABrandVersion>",
+      "valueRules": {
+        "items": "NavigatorUABrandVersion",
+        "status": "idl-only",
+        "type": "array"
+      },
+      "via": "NavigatorUAData.toJSON()",
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "ua-client-hints/useragentdata.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "UALowEntropyJSON.mobile",
+      "definedOn": "UALowEntropyJSON",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "ua-client-hints",
+      "hosts": [
+        "UALowEntropyJSON"
+      ],
+      "interface": "UALowEntropyJSON",
+      "kind": "idl-dict-member",
+      "member": "mobile",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-ualowentropyjson-mobile"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-ualowentropyjson-mobile",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "via": "NavigatorUAData.toJSON()",
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "ua-client-hints/useragentdata.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "UALowEntropyJSON.platform",
+      "definedOn": "UALowEntropyJSON",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "ua-client-hints",
+      "hosts": [
+        "UALowEntropyJSON"
+      ],
+      "interface": "UALowEntropyJSON",
+      "kind": "idl-dict-member",
+      "member": "platform",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent.clientHints",
+        "os.name",
+        "os.version",
+        "os.build",
+        "os.arch"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/ua-client-hints/#dom-ualowentropyjson-platform"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/ua-client-hints/#dom-ualowentropyjson-platform",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "ua-client-hints",
+        "specRevision": "a7175eefdfd30e583210bced571faa221df9cd4d",
+        "status": "Draft Community Group Report",
+        "title": "User-Agent Client Hints",
+        "url": "https://wicg.github.io/ua-client-hints/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "string"
+      },
+      "via": "NavigatorUAData.toJSON()",
+      "wpt": [
+        "ua-client-hints/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "ua-client-hints/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "ua-client-hints/useragentdata.https.any.js"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "summary": "navigator.userAgentData is [SecureContext] on Navigator and WorkerNavigator. brands is created with the significant version and should include one GREASE brand (arbitrary brand of ASCII alpha, spaces and GREASE characters, at most 20 bytes) in randomized order; mobile is the user agent's mobileness; platform is the platform brand. getHighEntropyValues() always returns brands, mobile and platform and adds the requested hints (architecture, bitness, formFactors, fullVersionList, model, platformVersion, uaFullVersion, wow64) only when the document may use ch-ua-high-entropy-values. Architecture must be bucketed to 'x86' or 'arm'; platformVersion is '' for Linux; on Windows it comes from Windows.Foundation.UniversalApiContract. A WebDriver BiDi emulated client hints value overrides each property.",
+  "title": "User-Agent Client Hints (navigator.userAgentData)"
+}

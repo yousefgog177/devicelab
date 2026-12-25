@@ -1,0 +1,964 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "navigator-settings",
+  "profileFields": [
+    "browser.settings.thirdPartyCookies",
+    "browser.settings.globalPrivacyControl",
+    "browser.settings.autoplay",
+    "network.shaping.preset"
+  ],
+  "records": [
+    {
+      "api": "document.hasStorageAccess()",
+      "bcd": {
+        "key": "api.Document.hasStorageAccess",
+        "support": {
+          "chrome": {
+            "versionAdded": "119"
+          },
+          "edge": {
+            "versionAdded": "85"
+          },
+          "firefox": {
+            "versionAdded": "65"
+          },
+          "safari": {
+            "versionAdded": "11.1"
+          }
+        }
+      },
+      "definedOn": "Document (partial)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "navigator-settings",
+      "hosts": [
+        "Document"
+      ],
+      "interface": "Document",
+      "kind": "idl-operation",
+      "member": "hasStorageAccess",
+      "profileFields": [
+        "browser.settings.thirdPartyCookies",
+        "browser.settings.globalPrivacyControl",
+        "browser.settings.autoplay",
+        "network.shaping.preset"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "hasStorageAccess()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://privacycg.github.io/storage-access/#dom-document-hasstorageaccess"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Document.hasStorageAccess)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://privacycg.github.io/storage-access/#dom-document-hasstorageaccess",
+        "anchorVerified": "verified",
+        "crawled": "26 October 2026",
+        "shortname": "storage-access",
+        "specRevision": "f11249e1fb3793aea4d1ee7d6f97521d94c0e937",
+        "status": "Editor's Draft",
+        "title": "The Storage Access API",
+        "url": "https://privacycg.github.io/storage-access/"
+      },
+      "type": "Promise<boolean>",
+      "valueRules": {
+        "promise": true,
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "wpt": [
+        "storage-access-api/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "storage-access-api/hasStorageAccess-ABA.sub.https.window.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "storage-access-api/hasStorageAccess-insecure.sub.window.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "storage-access-api/hasStorageAccess.sub.https.window.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "storage-access-api/idlharness.window.js"
+        }
+      ]
+    },
+    {
+      "api": "navigator.cookieEnabled",
+      "bcd": {
+        "key": "api.Navigator.cookieEnabled",
+        "support": {
+          "chrome": {
+            "versionAdded": "1"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "notes": [
+              "Before Firefox 8, <code>navigator.cookieEnabled</code> would report the wrong result if a site exception was in place for the page on which the check was performed. This has been fixed."
+            ],
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": "18"
+          }
+        }
+      },
+      "definedOn": "NavigatorCookies (mixin)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "navigator-settings",
+      "hosts": [
+        "Navigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "cookieEnabled",
+      "profileFields": [
+        "browser.settings.thirdPartyCookies",
+        "browser.settings.globalPrivacyControl",
+        "browser.settings.autoplay",
+        "network.shaping.preset"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-cookieenabled"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.cookieEnabled)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-cookieenabled",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "equals": "true unless the UA ignores cookie change requests",
+        "status": "spec-rule",
+        "type": "boolean"
+      },
+      "wpt": [
+        "html/dom/",
+        "html/webappapis/system-state-and-capabilities/",
+        "html/webappapis/system-state-and-capabilities/the-navigator-object/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/navigatorcookies-cookieenabled-false-manual.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/navigatorcookies-cookieenabled-true.html"
+        }
+      ]
+    },
+    {
+      "api": "navigator.getAutoplayPolicy()",
+      "bcd": {
+        "key": "api.Navigator.getAutoplayPolicy",
+        "support": {
+          "chrome": {
+            "versionAdded": false
+          },
+          "edge": {
+            "versionAdded": false
+          },
+          "firefox": {
+            "versionAdded": "112"
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "Navigator (partial)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "navigator-settings",
+      "hosts": [
+        "Navigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-operation",
+      "member": "getAutoplayPolicy",
+      "overloads": 3,
+      "profileFields": [
+        "browser.settings.thirdPartyCookies",
+        "browser.settings.globalPrivacyControl",
+        "browser.settings.autoplay",
+        "network.shaping.preset"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "getAutoplayPolicy(AutoplayPolicyMediaType type)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/autoplay/#dom-navigator-getautoplaypolicy"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.getAutoplayPolicy)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/autoplay/#dom-navigator-getautoplaypolicy",
+        "anchorVerified": "verified",
+        "crawled": "16 November 2026",
+        "shortname": "autoplay-detection",
+        "specRevision": "8e0177d14ac00554f9d58accbc9c223ca16fd600",
+        "status": "Working Draft",
+        "title": "Autoplay Policy Detection",
+        "trUrl": "https://www.w3.org/TR/autoplay-detection/",
+        "url": "https://w3c.github.io/autoplay/"
+      },
+      "type": "AutoplayPolicy",
+      "valueRules": {
+        "enum": [
+          "allowed",
+          "allowed-muted",
+          "disallowed"
+        ],
+        "enumName": "AutoplayPolicy",
+        "status": "idl-enum",
+        "type": "enum"
+      },
+      "wpt": [
+        "autoplay-policy-detection/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "autoplay-policy-detection/idlharness.window.js"
+        }
+      ]
+    },
+    {
+      "api": "navigator.globalPrivacyControl",
+      "bcd": {
+        "key": "api.Navigator.globalPrivacyControl",
+        "support": {
+          "chrome": {
+            "versionAdded": "159"
+          },
+          "edge": {
+            "versionAdded": "159"
+          },
+          "firefox": {
+            "notes": [
+              "Opt-in to GPC using the Website Privacy Preference setting (<code>about:preferences#privacy</code>) checkbox 'Tell websites not to sell or share my data', or by setting the preference <code>privacy.globalprivacycontrol.enabled</code> to <code>true</code>."
+            ],
+            "versionAdded": "120"
+          },
+          "safari": {
+            "versionAdded": "27.3"
+          }
+        }
+      },
+      "definedOn": "GlobalPrivacyControl (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "navigator-settings",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "globalPrivacyControl",
+      "profileFields": [
+        "browser.settings.thirdPartyCookies",
+        "browser.settings.globalPrivacyControl",
+        "browser.settings.autoplay",
+        "network.shaping.preset"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/gpc/#dom-globalprivacycontrol-globalprivacycontrol"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.globalPrivacyControl)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/gpc/#dom-globalprivacycontrol-globalprivacycontrol",
+        "anchorVerified": "verified",
+        "crawled": "24 September 2026",
+        "shortname": "gpc",
+        "status": "Working Draft",
+        "title": "Global Privacy Control (GPC)",
+        "trUrl": "https://www.w3.org/TR/gpc/",
+        "url": "https://w3c.github.io/gpc/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "wpt": [
+        "gpc/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "gpc/idlharness.any.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "gpc/navigator-globalPrivacyControl.https.html"
+        }
+      ]
+    },
+    {
+      "api": "navigator.javaEnabled()",
+      "bcd": {
+        "key": "api.Navigator.javaEnabled",
+        "support": {
+          "chrome": {
+            "versionAdded": "1"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": "1"
+          }
+        }
+      },
+      "definedOn": "NavigatorPlugins (mixin)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "navigator-settings",
+      "hosts": [
+        "Navigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-operation",
+      "member": "javaEnabled",
+      "profileFields": [
+        "browser.settings.thirdPartyCookies",
+        "browser.settings.globalPrivacyControl",
+        "browser.settings.autoplay",
+        "network.shaping.preset"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "javaEnabled()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-javaenabled"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.javaEnabled)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-javaenabled",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "constant": false,
+        "status": "spec-rule",
+        "type": "boolean"
+      },
+      "wpt": [
+        "html/dom/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        }
+      ]
+    },
+    {
+      "api": "navigator.mimeTypes",
+      "bcd": {
+        "key": "api.Navigator.mimeTypes",
+        "support": {
+          "chrome": {
+            "versionAdded": "1"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": "1"
+          }
+        }
+      },
+      "definedOn": "NavigatorPlugins (mixin)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "SameObject"
+      ],
+      "group": "navigator-settings",
+      "hosts": [
+        "Navigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "mimeTypes",
+      "profileFields": [
+        "browser.settings.thirdPartyCookies",
+        "browser.settings.globalPrivacyControl",
+        "browser.settings.autoplay",
+        "network.shaping.preset"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": true,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-mimetypes"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#pdf-viewing-support"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.mimeTypes)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-mimetypes",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "MimeTypeArray",
+      "valueRules": {
+        "ifPdfViewerSupported": [
+          "application/pdf",
+          "text/pdf"
+        ],
+        "interface": "MimeTypeArray",
+        "otherwise": [],
+        "status": "spec-rule",
+        "type": "MimeTypeArray"
+      },
+      "wpt": [
+        "html/dom/",
+        "html/webappapis/system-state-and-capabilities/",
+        "html/webappapis/system-state-and-capabilities/the-navigator-object/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/plugins-and-mimetypes.html"
+        }
+      ]
+    },
+    {
+      "api": "navigator.onLine",
+      "bcd": {
+        "key": "api.Navigator.onLine",
+        "support": {
+          "chrome": {
+            "notes": [
+              "Earlier versions of Chrome incorrectly return true when a tab is first opened, but it starts reporting the correct connectivity status after the first network event. Windows: 11, macOS: 14, ChromeOS: 13, Linux: Always returns <code>true</code>. For history, see <a href=\"https://crbug.com/40530968\">bug 40530968</a>."
+            ],
+            "versionAdded": "2"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "notes": [
+              "Since Firefox 4 the browser returns <code>true</code> when 'Work Offline' mode is disabled and <code>false</code> when it is enabled, regardless of actual connectivity. Since Firefox 41, on OS X and Windows, the returned values follow the actual network connectivity, unless 'Work offline' mode is selected (where it will always return <code>false</code>)."
+            ],
+            "versionAdded": "1.5"
+          },
+          "safari": {
+            "versionAdded": "4"
+          }
+        }
+      },
+      "definedOn": "NavigatorOnLine (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "navigator-settings",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "onLine",
+      "profileFields": [
+        "browser.settings.thirdPartyCookies",
+        "browser.settings.globalPrivacyControl",
+        "browser.settings.autoplay",
+        "network.shaping.preset"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-online"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.onLine)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-online",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "derivedFrom": "network.shaping.preset == offline",
+        "equals": "not (relevant settings object is offline)",
+        "status": "spec-rule",
+        "type": "boolean"
+      },
+      "wpt": [
+        "html/dom/",
+        "workers/",
+        "workers/interfaces/WorkerUtils/navigator/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "workers/interfaces/WorkerUtils/navigator/006.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "workers/WorkerNavigator_onLine.htm"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "workers/WorkerNavigator.any.js"
+        }
+      ]
+    },
+    {
+      "api": "navigator.pdfViewerEnabled",
+      "bcd": {
+        "key": "api.Navigator.pdfViewerEnabled",
+        "support": {
+          "chrome": {
+            "versionAdded": "94"
+          },
+          "edge": {
+            "versionAdded": "94"
+          },
+          "firefox": {
+            "notes": [
+              "Returns <code>true</code> even if Firefox is configured to open PDFs in external applications. See <a href=\"https://bugzil.la/1821747\">bug 1821747</a>."
+            ],
+            "versionAdded": "99"
+          },
+          "safari": {
+            "versionAdded": "16.4"
+          }
+        }
+      },
+      "definedOn": "NavigatorPlugins (mixin)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "navigator-settings",
+      "hosts": [
+        "Navigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "pdfViewerEnabled",
+      "profileFields": [
+        "browser.settings.thirdPartyCookies",
+        "browser.settings.globalPrivacyControl",
+        "browser.settings.autoplay",
+        "network.shaping.preset"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-pdfviewerenabled"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#pdf-viewing-support"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.pdfViewerEnabled)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-pdfviewerenabled",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "equals": "PDF viewer supported (implementation-defined, may vary with user preferences)",
+        "status": "spec-rule",
+        "type": "boolean"
+      },
+      "wpt": [
+        "html/dom/",
+        "html/webappapis/system-state-and-capabilities/",
+        "html/webappapis/system-state-and-capabilities/the-navigator-object/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/plugins-and-mimetypes.html"
+        }
+      ]
+    },
+    {
+      "api": "navigator.plugins",
+      "bcd": {
+        "key": "api.Navigator.plugins",
+        "support": {
+          "chrome": {
+            "versionAdded": "1"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": "1"
+          }
+        }
+      },
+      "definedOn": "NavigatorPlugins (mixin)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "SameObject"
+      ],
+      "group": "navigator-settings",
+      "hosts": [
+        "Navigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "plugins",
+      "profileFields": [
+        "browser.settings.thirdPartyCookies",
+        "browser.settings.globalPrivacyControl",
+        "browser.settings.autoplay",
+        "network.shaping.preset"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": true,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-plugins"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#pdf-viewing-support"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.plugins)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-plugins",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "PluginArray",
+      "valueRules": {
+        "ifPdfViewerSupported": [
+          "PDF Viewer",
+          "Chrome PDF Viewer",
+          "Chromium PDF Viewer",
+          "Microsoft Edge PDF Viewer",
+          "WebKit built-in PDF"
+        ],
+        "interface": "PluginArray",
+        "otherwise": [],
+        "status": "spec-rule",
+        "type": "PluginArray"
+      },
+      "wpt": [
+        "html/dom/",
+        "html/webappapis/system-state-and-capabilities/",
+        "html/webappapis/system-state-and-capabilities/the-navigator-object/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/plugins-and-mimetypes.html"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "summary": "cookieEnabled reflects whether the UA handles cookies at all (not third-party cookie blocking). pdfViewerEnabled reflects the UA's implementation-defined 'PDF viewer supported' boolean, which also fixes navigator.plugins (5 fixed PDF plugin names or empty) and navigator.mimeTypes ('application/pdf', 'text/pdf' or empty); javaEnabled() always returns false. onLine is false when the relevant settings object is offline. getAutoplayPolicy() returns one of 'allowed', 'allowed-muted', 'disallowed'. globalPrivacyControl is a boolean from the GPC spec.",
+  "title": "Navigator members driven by browser settings"
+}

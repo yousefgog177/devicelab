@@ -1,0 +1,1967 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "permissions",
+  "profileFields": [
+    "permissions"
+  ],
+  "records": [
+    {
+      "api": "IdleDetector.requestPermission()",
+      "definedOn": "IdleDetector",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "Exposed=Window"
+      ],
+      "group": "permissions",
+      "hosts": [
+        "IdleDetector"
+      ],
+      "interface": "IdleDetector",
+      "kind": "idl-operation",
+      "member": "requestPermission",
+      "profileFields": [
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "requestPermission()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/idle-detection/#dom-idledetector-requestpermission"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/idle-detection/#dom-idledetector-requestpermission",
+        "anchorVerified": "verified",
+        "crawled": "8 January 2025",
+        "shortname": "idle-detection",
+        "specRevision": "183730b9a7a73e015866d5296c7e957aafe19463",
+        "status": "Draft Community Group Report",
+        "title": "Idle Detection API",
+        "url": "https://wicg.github.io/idle-detection/"
+      },
+      "static": true,
+      "type": "Promise<PermissionState>",
+      "valueRules": {
+        "enum": [
+          "granted",
+          "denied",
+          "prompt"
+        ],
+        "enumName": "PermissionState",
+        "promise": true,
+        "status": "idl-enum",
+        "type": "enum"
+      },
+      "wpt": [
+        "idle-detection/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "idle-detection/idle-detection-detached-frame.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "idle-detection/idle-permission.tentative.https.window.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "idle-detection/idlharness-worker.https.window.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "idle-detection/idlharness.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "IdleDetector.screenState",
+      "bcd": {
+        "key": "api.IdleDetector.screenState",
+        "support": {
+          "chrome": {
+            "versionAdded": "94"
+          },
+          "edge": {
+            "versionAdded": "114"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "IdleDetector",
+      "exposure": [
+        "Window",
+        "DedicatedWorker"
+      ],
+      "extAttrs": [],
+      "group": "permissions",
+      "hosts": [
+        "IdleDetector"
+      ],
+      "interface": "IdleDetector",
+      "kind": "idl-attribute",
+      "member": "screenState",
+      "profileFields": [
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/idle-detection/#dom-idledetector-screenstate"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.IdleDetector.screenState)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/idle-detection/#dom-idledetector-screenstate",
+        "anchorVerified": "verified",
+        "crawled": "8 January 2025",
+        "shortname": "idle-detection",
+        "specRevision": "183730b9a7a73e015866d5296c7e957aafe19463",
+        "status": "Draft Community Group Report",
+        "title": "Idle Detection API",
+        "url": "https://wicg.github.io/idle-detection/"
+      },
+      "type": "ScreenIdleState?",
+      "valueRules": {
+        "enum": [
+          "locked",
+          "unlocked"
+        ],
+        "enumName": "ScreenIdleState",
+        "nullable": true,
+        "status": "idl-enum",
+        "type": "enum"
+      },
+      "wpt": [
+        "idle-detection/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "idle-detection/basics.tentative.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "idle-detection/idle-permission.tentative.https.window.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "idle-detection/idlharness-worker.https.window.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "idle-detection/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "idle-detection/interceptor.https.html"
+        }
+      ]
+    },
+    {
+      "api": "IdleDetector.start()",
+      "bcd": {
+        "key": "api.IdleDetector.start",
+        "support": {
+          "chrome": {
+            "versionAdded": "94"
+          },
+          "edge": {
+            "versionAdded": "114"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "IdleDetector",
+      "exposure": [
+        "Window",
+        "DedicatedWorker"
+      ],
+      "extAttrs": [],
+      "group": "permissions",
+      "hosts": [
+        "IdleDetector"
+      ],
+      "interface": "IdleDetector",
+      "kind": "idl-operation",
+      "member": "start",
+      "profileFields": [
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "start(optional IdleOptions options)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/idle-detection/#dom-idledetector-start"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.IdleDetector.start)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/idle-detection/#dom-idledetector-start",
+        "anchorVerified": "verified",
+        "crawled": "8 January 2025",
+        "shortname": "idle-detection",
+        "specRevision": "183730b9a7a73e015866d5296c7e957aafe19463",
+        "status": "Draft Community Group Report",
+        "title": "Idle Detection API",
+        "url": "https://wicg.github.io/idle-detection/"
+      },
+      "type": "Promise<undefined>",
+      "valueRules": {
+        "promise": true,
+        "status": "idl-only",
+        "type": "undefined"
+      },
+      "wpt": [
+        "idle-detection/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "idle-detection/basics.tentative.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "idle-detection/idle-detection-allowed-by-permissions-policy-attribute-redirect-on-load.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "idle-detection/idle-detection-allowed-by-permissions-policy-attribute.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "idle-detection/idle-detection-allowed-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "idle-detection/idle-detection-default-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "idle-detection/idle-detection-detached-frame.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "idle-detection/idle-detection-disabled-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "idle-detection/idle-permission.tentative.https.window.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "idle-detection/idlharness-worker.https.window.js"
+        },
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "idle-detection/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "idle-detection/interceptor.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "idle-detection/page-visibility.https.html"
+        }
+      ]
+    },
+    {
+      "api": "IdleDetector.userState",
+      "bcd": {
+        "key": "api.IdleDetector.userState",
+        "support": {
+          "chrome": {
+            "versionAdded": "94"
+          },
+          "edge": {
+            "versionAdded": "114"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "IdleDetector",
+      "exposure": [
+        "Window",
+        "DedicatedWorker"
+      ],
+      "extAttrs": [],
+      "group": "permissions",
+      "hosts": [
+        "IdleDetector"
+      ],
+      "interface": "IdleDetector",
+      "kind": "idl-attribute",
+      "member": "userState",
+      "profileFields": [
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/idle-detection/#dom-idledetector-userstate"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.IdleDetector.userState)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/idle-detection/#dom-idledetector-userstate",
+        "anchorVerified": "verified",
+        "crawled": "8 January 2025",
+        "shortname": "idle-detection",
+        "specRevision": "183730b9a7a73e015866d5296c7e957aafe19463",
+        "status": "Draft Community Group Report",
+        "title": "Idle Detection API",
+        "url": "https://wicg.github.io/idle-detection/"
+      },
+      "type": "UserIdleState?",
+      "valueRules": {
+        "enum": [
+          "active",
+          "idle"
+        ],
+        "enumName": "UserIdleState",
+        "nullable": true,
+        "status": "idl-enum",
+        "type": "enum"
+      },
+      "wpt": [
+        "idle-detection/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "idle-detection/basics.tentative.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "idle-detection/idle-permission.tentative.https.window.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "idle-detection/idlharness-worker.https.window.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "idle-detection/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "idle-detection/interceptor.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "idle-detection/page-visibility.https.html"
+        }
+      ]
+    },
+    {
+      "api": "navigator.permissions",
+      "bcd": {
+        "key": "api.Navigator.permissions",
+        "support": {
+          "chrome": {
+            "versionAdded": "43"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "46"
+          },
+          "safari": {
+            "versionAdded": "16"
+          }
+        }
+      },
+      "definedOn": "Navigator (partial)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [
+        "SameObject"
+      ],
+      "group": "permissions",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "permissions",
+      "profileFields": [
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": true,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/permissions/#dom-navigator-permissions"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.permissions)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/permissions/#dom-navigator-permissions",
+        "anchorVerified": "verified",
+        "crawled": "16 November 2026",
+        "shortname": "permissions",
+        "specRevision": "46a8959bd9e4639ac6dc45f13d74a08235985ca8",
+        "status": "Working Draft",
+        "title": "Permissions",
+        "trUrl": "https://www.w3.org/TR/permissions/",
+        "url": "https://w3c.github.io/permissions/"
+      },
+      "type": "Permissions",
+      "valueRules": {
+        "interface": "Permissions",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "permissions/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "permissions/all-permissions.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "permissions/camera-pan-tilt-zoom-permissions-policy.https.sub.window.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "permissions/crashtests/permissions-query-worker.window.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "permissions/crashtests/permissions-query.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/edge-cases.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/event-model.https.html"
+        },
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "permissions/idlharness.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/midi-permission.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/non-fully-active.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "permissions/permissions-cg.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "permissions/permissions-garbage-collect.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "permissions/permissions-query-permissions-policy-attribute.https.sub.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "permissions/permissionsstatus-name.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/revocation.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/worker.https.html"
+        }
+      ]
+    },
+    {
+      "api": "navigator.requestMIDIAccess()",
+      "bcd": {
+        "key": "api.Navigator.requestMIDIAccess",
+        "support": {
+          "chrome": {
+            "versionAdded": "43"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "notes": [
+              "API access is gated by installation of a <a href=\"https://support.mozilla.org/en-US/kb/site-permission-add-ons\">site permission add-on</a> (user prompt), secure context, and <a href=\"https://developer.mozilla.org/docs/Web/HTTP/Headers/Feature-Policy/midi\"><code>Permission Policy: midi</code></a>."
+            ],
+            "versionAdded": "108"
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "Navigator (partial)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "SecureContext"
+      ],
+      "group": "permissions",
+      "hosts": [
+        "Navigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-operation",
+      "member": "requestMIDIAccess",
+      "profileFields": [
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "requestMIDIAccess(optional MIDIOptions options)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://webaudio.github.io/web-midi-api/#dom-navigator-requestmidiaccess"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.requestMIDIAccess)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://webaudio.github.io/web-midi-api/#dom-navigator-requestmidiaccess",
+        "anchorVerified": "verified",
+        "crawled": "30 November 2026",
+        "shortname": "webmidi",
+        "status": "Working Draft",
+        "title": "Web MIDI API",
+        "trUrl": "https://www.w3.org/TR/webmidi/",
+        "url": "https://webaudio.github.io/web-midi-api/"
+      },
+      "type": "Promise<MIDIAccess>",
+      "valueRules": {
+        "interface": "MIDIAccess",
+        "promise": true,
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "webmidi/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "webmidi/idlharness.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "navigator.wakeLock",
+      "bcd": {
+        "key": "api.Navigator.wakeLock",
+        "support": {
+          "chrome": {
+            "versionAdded": "84"
+          },
+          "edge": {
+            "versionAdded": "84"
+          },
+          "firefox": {
+            "versionAdded": "126"
+          },
+          "safari": {
+            "versionAdded": "16.4"
+          }
+        }
+      },
+      "definedOn": "Navigator (partial)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "SameObject"
+      ],
+      "group": "permissions",
+      "hosts": [
+        "Navigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "wakeLock",
+      "profileFields": [
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": true,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/screen-wake-lock/#dom-navigator-wakelock"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.wakeLock)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/screen-wake-lock/#dom-navigator-wakelock",
+        "anchorVerified": "verified",
+        "crawled": "24 November 2026",
+        "shortname": "screen-wake-lock",
+        "status": "Working Draft",
+        "title": "Screen Wake Lock API",
+        "trUrl": "https://www.w3.org/TR/screen-wake-lock/",
+        "url": "https://w3c.github.io/screen-wake-lock/"
+      },
+      "type": "WakeLock",
+      "valueRules": {
+        "interface": "WakeLock",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "screen-wake-lock/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-wake-lock/chrome-bug-1348019.https.html"
+        },
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "screen-wake-lock/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-active-document.https.window.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-disabled-by-permissions-policy.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-document-detached-while-pending.https.window.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-document-hidden.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-enabled-by-permissions-policy-attribute-redirect-on-load.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-enabled-by-permissions-policy-attribute.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-enabled-by-permissions-policy.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-enabled-on-self-origin-by-permissions-policy.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "screen-wake-lock/wakelock-insecure-context.any.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-onrelease.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-released.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-request-denied.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-screen-type-on-worker.https.worker.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "screen-wake-lock/wakelock-supported-by-permissions-policy.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-type.https.window.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "screen-wake-lock/wakelockpermissiondescriptor.https.html"
+        }
+      ]
+    },
+    {
+      "api": "Notification.maxActions",
+      "definedOn": "Notification",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "permissions",
+      "hosts": [
+        "Notification"
+      ],
+      "interface": "Notification",
+      "kind": "idl-attribute",
+      "member": "maxActions",
+      "profileFields": [
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://notifications.spec.whatwg.org/#dom-notification-maxactions"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://notifications.spec.whatwg.org/#dom-notification-maxactions",
+        "anchorVerified": "verified",
+        "crawled": "12 November 2026",
+        "shortname": "notifications",
+        "specRevision": "b5ae3f28540948e333e6a57eafbf4b9b4556d905",
+        "status": "Living Standard",
+        "title": "Notifications API Standard",
+        "url": "https://notifications.spec.whatwg.org/"
+      },
+      "static": true,
+      "type": "unsigned long",
+      "valueRules": {
+        "range": {
+          "max": 4294967295,
+          "min": 0
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "wpt": [
+        "notifications/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "notifications/idlharness.https.any.js"
+        }
+      ]
+    },
+    {
+      "api": "Notification.permission",
+      "definedOn": "Notification",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "permissions",
+      "hosts": [
+        "Notification"
+      ],
+      "interface": "Notification",
+      "kind": "idl-attribute",
+      "member": "permission",
+      "profileFields": [
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://notifications.spec.whatwg.org/#dom-notification-permission"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/permissions/#dom-permissionstate"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://notifications.spec.whatwg.org/#dom-notification-permission",
+        "anchorVerified": "verified",
+        "crawled": "12 November 2026",
+        "shortname": "notifications",
+        "specRevision": "b5ae3f28540948e333e6a57eafbf4b9b4556d905",
+        "status": "Living Standard",
+        "title": "Notifications API Standard",
+        "url": "https://notifications.spec.whatwg.org/"
+      },
+      "static": true,
+      "type": "NotificationPermission",
+      "valueRules": {
+        "derivedFrom": "permissions.notifications",
+        "enum": [
+          "default",
+          "denied",
+          "granted"
+        ],
+        "enumName": "NotificationPermission",
+        "mapFromProfile": {
+          "denied": "denied",
+          "granted": "granted",
+          "prompt": "default"
+        },
+        "status": "spec-rule",
+        "type": "enum"
+      },
+      "wpt": [
+        "notifications/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "notifications/cross-origin-nested.tentative.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "notifications/cross-origin-same-site-request.tentative.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "notifications/event-onerror-default-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "notifications/event-onerror-denied-manual.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "notifications/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "notifications/permission.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "notifications/permissions-non-secure.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "notifications/requestPermission-denied-manual.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "notifications/requestPermission-granted-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "notifications/requireInteraction-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "notifications/shownotification-resolve-manual.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "notifications/shownotification-without-permission.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "Notification.requestPermission()",
+      "definedOn": "Notification",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "Exposed=Window"
+      ],
+      "group": "permissions",
+      "hosts": [
+        "Notification"
+      ],
+      "interface": "Notification",
+      "kind": "idl-operation",
+      "member": "requestPermission",
+      "profileFields": [
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "requestPermission(optional NotificationPermissionCallback deprecatedCallback)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://notifications.spec.whatwg.org/#dom-notification-requestpermission"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://notifications.spec.whatwg.org/#dom-notification-requestpermission",
+        "anchorVerified": "verified",
+        "crawled": "12 November 2026",
+        "shortname": "notifications",
+        "specRevision": "b5ae3f28540948e333e6a57eafbf4b9b4556d905",
+        "status": "Living Standard",
+        "title": "Notifications API Standard",
+        "url": "https://notifications.spec.whatwg.org/"
+      },
+      "static": true,
+      "type": "Promise<NotificationPermission>",
+      "valueRules": {
+        "enum": [
+          "default",
+          "denied",
+          "granted"
+        ],
+        "enumName": "NotificationPermission",
+        "promise": true,
+        "status": "idl-enum",
+        "type": "enum"
+      },
+      "wpt": [
+        "notifications/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "notifications/cross-origin-nested.tentative.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "notifications/event-onerror-default-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "notifications/event-onerror-denied-manual.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "notifications/idlharness.https.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "notifications/permissions-non-secure.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "notifications/requestPermission-denied-manual.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "notifications/requestPermission-granted-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "notifications/requireInteraction-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "notifications/shownotification-resolve-manual.https.html"
+        }
+      ]
+    },
+    {
+      "api": "Permissions.query()",
+      "bcd": {
+        "key": "api.Permissions.query",
+        "support": {
+          "chrome": {
+            "versionAdded": "43"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "46"
+          },
+          "safari": {
+            "versionAdded": "16"
+          }
+        }
+      },
+      "definedOn": "Permissions",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "permissions",
+      "hosts": [
+        "Permissions"
+      ],
+      "interface": "Permissions",
+      "kind": "idl-operation",
+      "member": "query",
+      "profileFields": [
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "query(object permissionDesc)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/permissions/#dom-permissions-query"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Permissions.query)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/permissions/#dom-permissions-query",
+        "anchorVerified": "verified",
+        "crawled": "16 November 2026",
+        "shortname": "permissions",
+        "specRevision": "46a8959bd9e4639ac6dc45f13d74a08235985ca8",
+        "status": "Working Draft",
+        "title": "Permissions",
+        "trUrl": "https://www.w3.org/TR/permissions/",
+        "url": "https://w3c.github.io/permissions/"
+      },
+      "type": "Promise<PermissionStatus>",
+      "valueRules": {
+        "interface": "PermissionStatus",
+        "promise": true,
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "permissions/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/all-permissions.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "permissions/crashtests/permissions-query-worker.window.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "permissions/crashtests/permissions-query.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/edge-cases.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/event-model.https.html"
+        },
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "permissions/idlharness.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/midi-permission.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/non-fully-active.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/permissions-cg.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/permissions-garbage-collect.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "permissions/permissions-query-permissions-policy-attribute.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/permissionsstatus-name.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/revocation.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/worker.https.html"
+        }
+      ]
+    },
+    {
+      "api": "PermissionStatus.name",
+      "bcd": {
+        "key": "api.PermissionStatus.name",
+        "support": {
+          "chrome": {
+            "versionAdded": "97"
+          },
+          "edge": {
+            "versionAdded": "97"
+          },
+          "firefox": {
+            "versionAdded": "93"
+          },
+          "safari": {
+            "versionAdded": "16"
+          }
+        }
+      },
+      "definedOn": "PermissionStatus",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "permissions",
+      "hosts": [
+        "PermissionStatus"
+      ],
+      "interface": "PermissionStatus",
+      "kind": "idl-attribute",
+      "member": "name",
+      "profileFields": [
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/permissions/#dom-permissionstatus-name"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.PermissionStatus.name)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/permissions/#dom-permissionstatus-name",
+        "anchorVerified": "verified",
+        "crawled": "16 November 2026",
+        "shortname": "permissions",
+        "specRevision": "46a8959bd9e4639ac6dc45f13d74a08235985ca8",
+        "status": "Working Draft",
+        "title": "Permissions",
+        "trUrl": "https://www.w3.org/TR/permissions/",
+        "url": "https://w3c.github.io/permissions/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "string"
+      },
+      "wpt": [
+        "permissions/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/all-permissions.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/crashtests/permissions-query-worker.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/crashtests/permissions-query.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/edge-cases.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/event-model.https.html"
+        },
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "permissions/idlharness.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/midi-permission.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/non-fully-active.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/permissions-cg.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/permissions-garbage-collect.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/permissionsstatus-name.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/revocation.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/worker.https.html"
+        }
+      ]
+    },
+    {
+      "api": "PermissionStatus.state",
+      "bcd": {
+        "key": "api.PermissionStatus.state",
+        "support": {
+          "chrome": {
+            "versionAdded": "44"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "46"
+          },
+          "safari": {
+            "versionAdded": "16"
+          }
+        }
+      },
+      "definedOn": "PermissionStatus",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "permissions",
+      "hosts": [
+        "PermissionStatus"
+      ],
+      "interface": "PermissionStatus",
+      "kind": "idl-attribute",
+      "member": "state",
+      "profileFields": [
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/permissions/#dom-permissionstatus-state"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/permissions/#dom-permissionstate"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.PermissionStatus.state)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/permissions/#dom-permissionstatus-state",
+        "anchorVerified": "verified",
+        "crawled": "16 November 2026",
+        "shortname": "permissions",
+        "specRevision": "46a8959bd9e4639ac6dc45f13d74a08235985ca8",
+        "status": "Working Draft",
+        "title": "Permissions",
+        "trUrl": "https://www.w3.org/TR/permissions/",
+        "url": "https://w3c.github.io/permissions/"
+      },
+      "type": "PermissionState",
+      "valueRules": {
+        "derivedFrom": "permissions.<name>",
+        "enum": [
+          "granted",
+          "denied",
+          "prompt"
+        ],
+        "enumName": "PermissionState",
+        "status": "spec-rule",
+        "type": "enum"
+      },
+      "wpt": [
+        "permissions/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/event-model.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "permissions/idlharness.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/non-fully-active.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/permissions-cg.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/permissions-query-permissions-policy-attribute.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/revocation.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "permissions/worker.https.html"
+        }
+      ]
+    },
+    {
+      "api": "WakeLock.request()",
+      "bcd": {
+        "key": "api.WakeLock.request",
+        "support": {
+          "chrome": {
+            "versionAdded": "84"
+          },
+          "edge": {
+            "versionAdded": "84"
+          },
+          "firefox": {
+            "versionAdded": "126"
+          },
+          "safari": {
+            "versionAdded": "16.4"
+          }
+        }
+      },
+      "definedOn": "WakeLock",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "permissions",
+      "hosts": [
+        "WakeLock"
+      ],
+      "interface": "WakeLock",
+      "kind": "idl-operation",
+      "member": "request",
+      "profileFields": [
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "request(optional WakeLockType type)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/screen-wake-lock/#dom-wakelock-request"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.WakeLock.request)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/screen-wake-lock/#dom-wakelock-request",
+        "anchorVerified": "verified",
+        "crawled": "24 November 2026",
+        "shortname": "screen-wake-lock",
+        "status": "Working Draft",
+        "title": "Screen Wake Lock API",
+        "trUrl": "https://www.w3.org/TR/screen-wake-lock/",
+        "url": "https://w3c.github.io/screen-wake-lock/"
+      },
+      "type": "Promise<WakeLockSentinel>",
+      "valueRules": {
+        "interface": "WakeLockSentinel",
+        "promise": true,
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "screen-wake-lock/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-wake-lock/chrome-bug-1348019.https.html"
+        },
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "screen-wake-lock/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-active-document.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-disabled-by-permissions-policy.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-document-detached-while-pending.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-document-hidden.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-enabled-by-permissions-policy-attribute-redirect-on-load.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-enabled-by-permissions-policy-attribute.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-enabled-by-permissions-policy.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-enabled-on-self-origin-by-permissions-policy.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-onrelease.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-released.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-request-denied.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-screen-type-on-worker.https.worker.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-wake-lock/wakelock-type.https.window.js"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "summary": "PermissionStatus.state is one of 'granted', 'denied', 'prompt' (PermissionState). Notification.permission and requestPermission() use NotificationPermission ('default', 'denied', 'granted'), so 'prompt' in a profile maps to 'default' there.",
+  "title": "Permissions API and permission-state getters"
+}

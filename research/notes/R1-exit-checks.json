@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R1.1",
+    "status": "pass",
+    "evidence": "tools/collectors/spec-values/surface.json; research/specs/index.json (376 records in 35 groups); research/specs/<group>.json; research/specs/_generated/spec-values.json",
+    "reason": "Every IDL member in the profile surface derived from plans/03 section 1 has a record with type, exposure, [SecureContext], [SameObject], spec anchor and value rules. Depth varies: 158 records carry spec prose rules, 15 IDL enums/constants, 202 only IDL-type ranges (status idl-only). Non-IDL surfaces (Sec-CH-* request headers, Accept-Language, CSS system colours, non-standard navigator members) are listed as gaps in research/notes/R1-notes.md."
+  },
+  {
+    "id": "R1.2",
+    "status": "pass",
+    "evidence": "research/specs/_generated/wpt-map.json; research/specs/index.json counts (withWpt 318, withOtherTestsOnly 58, withNoTests 0); research/schemas/spec-record.schema.json enforces wptNone when wpt is empty",
+    "reason": "318 records list WPT directories at merge_pr_66954; the 58 others record wptNone with the reason and list verified files in gpuweb/cts, KhronosGroup/WebGL or tc39/test262 at pinned commits."
+  },
+  {
+    "id": "R1.3",
+    "status": "partial",
+    "evidence": "research/specs/processing-models/{event-loop,update-the-rendering,timers,navigation,fetch,secure-context,flex-layout,grid-layout,cascade}.json and .md",
+    "reason": "Anchored step lists (anchors verified against webref ed/ids at d6710620) exist for the event loop, update the rendering, timers, navigation, fetch, secure contexts, the cascade, and flex and grid layout. Other models lite mode implements have no step list yet: block/inline formatting (no step algorithm in CSS 2.2 or CSS Inline 3), positioned layout, tables, multi-column, fragmentation, worker lifecycle, cookies, storage/IndexedDB, Web Animations timing, Canvas 2D."
+  }
+]

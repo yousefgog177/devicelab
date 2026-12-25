@@ -1,0 +1,333 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "touch-pointer",
+  "profileFields": [
+    "input.touch",
+    "input.pointer",
+    "input.pen"
+  ],
+  "records": [
+    {
+      "api": "navigator.maxTouchPoints",
+      "bcd": {
+        "key": "api.Navigator.maxTouchPoints",
+        "support": {
+          "chrome": {
+            "versionAdded": "35"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "59"
+          },
+          "safari": {
+            "versionAdded": "13"
+          }
+        }
+      },
+      "definedOn": "Navigator (partial)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "touch-pointer",
+      "hosts": [
+        "Navigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "maxTouchPoints",
+      "profileFields": [
+        "input.touch",
+        "input.pointer",
+        "input.pen"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/pointerevents/#dom-navigator-maxtouchpoints"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/pointerevents/#extensions-to-the-navigator-interface"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.maxTouchPoints)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/pointerevents/#dom-navigator-maxtouchpoints",
+        "anchorVerified": "verified",
+        "crawled": "08 October 2026",
+        "shortname": "pointerevents4",
+        "status": "Working Draft",
+        "title": "Pointer Events",
+        "trUrl": "https://www.w3.org/TR/pointerevents4/",
+        "url": "https://w3c.github.io/pointerevents/"
+      },
+      "type": "long",
+      "valueRules": {
+        "derivedFrom": "input.touch",
+        "equals": "BiDi emulated max touch points if set, else max simultaneous touch contacts (max over digitizers)",
+        "range": {
+          "max": 2147483647,
+          "min": 0
+        },
+        "status": "spec-rule",
+        "type": "integer"
+      },
+      "wpt": [
+        "pointerevents/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "pointerevents/idlharness.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "TouchEvent",
+      "bcd": {
+        "key": "api.TouchEvent",
+        "support": {
+          "chrome": {
+            "versionAdded": "22"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "52"
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "TouchEvent",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "Exposed=Window"
+      ],
+      "group": "touch-pointer",
+      "hosts": [
+        "TouchEvent"
+      ],
+      "interface": "TouchEvent",
+      "kind": "idl-interface",
+      "member": null,
+      "profileFields": [
+        "input.touch",
+        "input.pointer",
+        "input.pen"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/touch-events/#dom-touchevent"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.TouchEvent)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/touch-events/#dom-touchevent",
+        "anchorVerified": "verified",
+        "crawled": "04 July 2024",
+        "shortname": "touch-events",
+        "status": "Recommendation",
+        "title": "Touch Events - Level 2",
+        "trUrl": "https://www.w3.org/TR/touch-events/",
+        "url": "https://w3c.github.io/touch-events/"
+      },
+      "type": "TouchEvent",
+      "valueRules": {
+        "interface": "TouchEvent",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "touch-events/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "touch-events/expose-legacy-touch-event-apis.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "touch-events/historical.html"
+        },
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "touch-events/idlharness.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "touch-events/multi-touch-interfaces.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "touch-events/single-touch.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "touch-events/touch-retargeting-dom-mutation.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "touch-events/touch-retargeting-manual.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "touch-events/touch-touchevent-constructor.html"
+        }
+      ]
+    },
+    {
+      "api": "window.ontouchstart",
+      "definedOn": "GlobalEventHandlers (partial) (mixin)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "touch-pointer",
+      "hosts": [
+        "Document",
+        "HTMLElement",
+        "Window"
+      ],
+      "interface": "Window",
+      "kind": "idl-attribute",
+      "member": "ontouchstart",
+      "profileFields": [
+        "input.touch",
+        "input.pointer",
+        "input.pen"
+      ],
+      "readonly": false,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/touch-events/#dom-globaleventhandlers-ontouchstart"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/touch-events/#dom-globaleventhandlers-ontouchstart",
+        "anchorVerified": "verified",
+        "crawled": "04 July 2024",
+        "shortname": "touch-events",
+        "status": "Recommendation",
+        "title": "Touch Events - Level 2",
+        "trUrl": "https://www.w3.org/TR/touch-events/",
+        "url": "https://w3c.github.io/touch-events/"
+      },
+      "type": "EventHandler",
+      "valueRules": {
+        "interface": "EventHandlerNonNull",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "touch-events/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "touch-events/expose-legacy-touch-event-apis.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "touch-events/idlharness.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "touch-events/touch-globaleventhandler-interface.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "touch-events/touch-touchevent-constructor.html"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "summary": "navigator.maxTouchPoints returns the WebDriver BiDi emulated max touch points when set, otherwise the maximum number of simultaneous touch contacts supported by the device (the maximum across digitizers; 0 without touch). Touch event handler attributes (ontouchstart etc.) and TouchEvent are defined by Touch Events; whether a UA exposes them without a touch screen is a browser difference (R2).",
+  "title": "Touch and pointer capability (maxTouchPoints, touch event exposure)"
+}

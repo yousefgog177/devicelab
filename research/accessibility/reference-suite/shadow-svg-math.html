@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>R12 shadow, SVG, MathML</title></head>
+<body>
+<x-host data-ax="shadow-host"><span slot="s" data-ax="slotted">Slotted text</span><span data-ax="unslotted">Unslotted</span></x-host>
+<x-button data-ax="ce-internals-role">Custom</x-button>
+<svg data-ax="svg" width="10" height="10" aria-label="Chart"><g data-ax="svg-g"><a data-ax="svg-a" href="#"><text>t</text></a></g></svg>
+<math data-ax="math"><mfrac data-ax="mfrac"><mi>x</mi><mn>2</mn></mfrac></math>
+<ruby data-ax="ruby">漢<rt data-ax="rt">kan</rt></ruby>
+<script>
+customElements.define('x-host', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<button data-ax="shadow-button">In shadow</button><slot name="s"></slot>'; } });
+customElements.define('x-button', class extends HTMLElement { constructor() { super(); const i = this.attachInternals(); i.role = 'button'; i.ariaLabel = 'Internals label'; this.tabIndex = 0; } });
+</script>
+</body></html>

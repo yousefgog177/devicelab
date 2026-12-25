@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/rasterizer-params.schema.json",
+  "title": "research/rendering/rasterizer-params.json: text rasterizer parameter rules per browser and OS (R4)",
+  "type": "object",
+  "required": ["collector", "revision", "generated", "records"],
+  "properties": {
+    "collector": { "type": "string" }, "revision": { "type": "string" }, "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "browser", "os", "rasterizer", "parameters", "status", "sources", "review"],
+        "properties": {
+          "kind": { "const": "rasterizer-params" }, "browser": { "enum": ["chromium", "firefox", "safari"] }, "os": { "enum": ["windows", "linux", "macos"] },
+          "rasterizer": { "type": "string" }, "mOneScope": { "type": "boolean" },
+          "parameters": { "type": "object", "additionalProperties": { "type": "object", "required": ["sources"], "properties": { "sources": { "$ref": "common.schema.json#/$defs/sources" } } } },
+          "hostInputs": { "type": "array", "items": { "type": "string" } },
+          "devHostSample": { "type": "object", "required": ["label", "inputs", "resolved", "sources"], "properties": { "sources": { "$ref": "common.schema.json#/$defs/sources" } } },
+          "status": { "enum": ["partial", "needs-probe", "needs-device", "complete"] }, "statusNote": { "type": "string" },
+          "sources": { "$ref": "common.schema.json#/$defs/sources" }, "review": { "$ref": "common.schema.json#/$defs/review" }
+        }
+      }
+    }
+  }
+}

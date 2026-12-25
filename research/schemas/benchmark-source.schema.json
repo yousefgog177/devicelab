@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/benchmark-source.schema.json",
+  "title": "Calibration benchmarks and the sources of published per-device scores (R11, research/timing/benchmark-sources.json)",
+  "type": "object",
+  "required": ["generated", "records"],
+  "properties": {
+    "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "records": { "type": "array", "items": { "$ref": "#/$defs/entry" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["id", "kind", "name", "status", "sources", "review"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "enum": ["benchmark", "score-source"] },
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "url": { "type": "string" },
+        "benchmarks": { "type": "array", "items": { "type": "string" }, "description": "score-source: which benchmarks and versions it publishes" },
+        "granularity": { "type": "string", "description": "score-source: per CPU, per device, per run" },
+        "recordsBrowserAndOs": { "enum": ["yes", "no", "partly", "unknown"] },
+        "access": { "type": "string", "description": "How a collector can read it (HTML table, JSON, blocked to automated clients)" },
+        "usage": { "type": "string" },
+        "status": { "enum": ["vendor-doc", "dataset", "needs-probe", "unverified", "blocked"] },
+        "note": { "type": "string" },
+        "sources": { "$ref": "common.schema.json#/$defs/sources" },
+        "review": { "$ref": "common.schema.json#/$defs/review" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "webauthn",
+  "profileFields": [
+    "devices.authenticators"
+  ],
+  "records": [
+    {
+      "api": "PublicKeyCredential.getClientCapabilities()",
+      "definedOn": "PublicKeyCredential (partial)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "webauthn",
+      "hosts": [
+        "PublicKeyCredential"
+      ],
+      "interface": "PublicKeyCredential",
+      "kind": "idl-operation",
+      "member": "getClientCapabilities",
+      "profileFields": [
+        "devices.authenticators"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "getClientCapabilities()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/webauthn/#dom-publickeycredential-getclientcapabilities"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/webauthn/#dom-publickeycredential-getclientcapabilities",
+        "anchorVerified": "verified",
+        "crawled": "25 August 2026",
+        "shortname": "webauthn-4",
+        "specRevision": "17bb14eca2e72739412136bb4a67de4590dfc618",
+        "status": "First Public Working Draft",
+        "title": "Web Authentication: An API for accessing Public Key Credentials - Level 3",
+        "trUrl": "https://www.w3.org/TR/webauthn-4/",
+        "url": "https://w3c.github.io/webauthn/"
+      },
+      "static": true,
+      "type": "Promise<PublicKeyCredentialClientCapabilities>",
+      "valueRules": {
+        "interface": "PublicKeyCredentialClientCapabilities",
+        "promise": true,
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "webauthn/",
+        "webdriver/tests/classic/external/webauthn/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "webauthn/getclientcapabilities.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webauthn/idlharness-manual.https.window.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webauthn/idlharness.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "PublicKeyCredential.isConditionalMediationAvailable()",
+      "definedOn": "PublicKeyCredential",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "webauthn",
+      "hosts": [
+        "PublicKeyCredential"
+      ],
+      "interface": "PublicKeyCredential",
+      "kind": "idl-operation",
+      "member": "isConditionalMediationAvailable",
+      "profileFields": [
+        "devices.authenticators"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "isConditionalMediationAvailable()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/webauthn/#dom-publickeycredential-isconditionalmediationavailable"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/webauthn/#dom-publickeycredential-isconditionalmediationavailable",
+        "anchorVerified": "verified",
+        "crawled": "25 August 2026",
+        "shortname": "webauthn-4",
+        "specRevision": "17bb14eca2e72739412136bb4a67de4590dfc618",
+        "status": "First Public Working Draft",
+        "title": "Web Authentication: An API for accessing Public Key Credentials - Level 3",
+        "trUrl": "https://www.w3.org/TR/webauthn-4/",
+        "url": "https://w3c.github.io/webauthn/"
+      },
+      "static": true,
+      "type": "Promise<boolean>",
+      "valueRules": {
+        "promise": true,
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "wpt": [
+        "webauthn/",
+        "webdriver/tests/classic/external/webauthn/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webauthn/idlharness-manual.https.window.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webauthn/idlharness.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()",
+      "definedOn": "PublicKeyCredential (partial)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "webauthn",
+      "hosts": [
+        "PublicKeyCredential"
+      ],
+      "interface": "PublicKeyCredential",
+      "kind": "idl-operation",
+      "member": "isUserVerifyingPlatformAuthenticatorAvailable",
+      "profileFields": [
+        "devices.authenticators"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "isUserVerifyingPlatformAuthenticatorAvailable()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/webauthn/#dom-publickeycredential-isuserverifyingplatformauthenticatoravailable"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/webauthn/#dom-publickeycredential-isuserverifyingplatformauthenticatoravailable",
+        "anchorVerified": "verified",
+        "crawled": "25 August 2026",
+        "shortname": "webauthn-4",
+        "specRevision": "17bb14eca2e72739412136bb4a67de4590dfc618",
+        "status": "First Public Working Draft",
+        "title": "Web Authentication: An API for accessing Public Key Credentials - Level 3",
+        "trUrl": "https://www.w3.org/TR/webauthn-4/",
+        "url": "https://w3c.github.io/webauthn/"
+      },
+      "static": true,
+      "type": "Promise<boolean>",
+      "valueRules": {
+        "promise": true,
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "wpt": [
+        "webauthn/",
+        "webdriver/tests/classic/external/webauthn/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webauthn/idlharness-manual.https.window.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webauthn/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "webauthn/isuserverifyingplatformauthenticatoravailable.https.html"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "title": "WebAuthn platform-authenticator capability queries"
+}

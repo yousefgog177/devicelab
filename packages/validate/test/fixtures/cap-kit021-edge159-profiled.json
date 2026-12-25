@@ -1,0 +1,3193 @@
+{
+  "$schema": "../../../schemas/gpu-dataset-capture.schema.json",
+  "schemaVersion": "0.2.1",
+  "captureId": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-030845",
+  "kit": {
+    "version": "0.2.1",
+    "buildSha256": "2b87042f8b55af6660d94950157e38df5988bd5c17b4aacbf69f636052d818dd",
+    "files": ["kit.js", "probe.html", "run-cdp.mjs", "serve.mjs"],
+    "signed": false,
+    "signatureNote": "Phase 0 build, not signed. Signed builds are part of the community design."
+  },
+  "label": {
+    "reference": false,
+    "note": "Development-host capture, NOT a reference capture. One page run (quick mode; layer D carries per-benchmark repetition statistics), headless browser, page loaded from file://; host not checked for idleness."
+  },
+  "consent": {
+    "mode": "owner-run",
+    "personalDataCollected": false,
+    "uploaded": false
+  },
+  "metadata": {
+    "capturedAt": "2026-12-25T03:08:45.805Z",
+    "host": {
+      "label": "dev-win11-local",
+      "isReference": false,
+      "os": {
+        "name": "windows",
+        "version": "10.0.26300",
+        "arch": "x64",
+        "patch": {
+          "build": "26300",
+          "ubr": 10251,
+          "full": "10.0.26300.10251",
+          "displayVersion": "26H2",
+          "source": "registry HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion (CurrentBuild, UBR, DisplayVersion)"
+        }
+      },
+      "cpuModel": "12th Gen Intel(R) Core(TM) i9-12900KF",
+      "gpu": {
+        "source": "native",
+        "sourceDetail": "DXGI adapter enumeration (first non-software adapter) and the display-class registry entry with the same PCI ids (driver version)",
+        "pciVendor": "0x10de",
+        "pciDevice": "0x2c05",
+        "subSysId": "0x89f41043",
+        "revision": 161,
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.16.2147",
+        "name": "NVIDIA GeForce RTX 5070 Ti",
+        "d3d11FeatureLevel": "12.1",
+        "d3d11FeatureLevelSource": "native: D3D11CreateDevice on this DXGI adapter (D3D_DRIVER_TYPE_UNKNOWN, levels 12_1..9_1, as Chromium CollectD3D11FeatureInfo)",
+        "adapters": [
+          {
+            "pciVendor": "0x10de",
+            "pciDevice": "0x2c05",
+            "subSysId": "0x89f41043",
+            "revision": 161,
+            "name": "NVIDIA GeForce RTX 5070 Ti",
+            "d3d11FeatureLevel": "12.1"
+          },
+          {
+            "pciVendor": "0x1414",
+            "pciDevice": "0x008c",
+            "subSysId": "0x00000000",
+            "revision": 0,
+            "name": "Microsoft Basic Render Driver",
+            "d3d11FeatureLevel": "12.1"
+          }
+        ],
+        "crossCheck": [
+          {
+            "source": "vulkaninfo",
+            "agrees": true,
+            "pciVendor": "0x10de",
+            "pciDevice": "0x2c05",
+            "name": "NVIDIA GeForce RTX 5070 Ti"
+          },
+          {
+            "source": "nvidia-smi",
+            "agrees": true,
+            "name": "NVIDIA GeForce RTX 5070 Ti",
+            "driverVersion": "621.47"
+          },
+          {
+            "source": "cdp-systeminfo of this session (profiled: shows the profile identity when the browser applies it)",
+            "agrees": true,
+            "pciVendor": "0x10de",
+            "pciDevice": "0x2c05",
+            "driverVersion": "32.0.16.2147"
+          }
+        ]
+      }
+    },
+    "browser": {
+      "name": "edge",
+      "product": "Edg/159.0.4402.78",
+      "version": "159.0.4402.78",
+      "revision": "@61046c966d521af1a09faa023fb22cbcbb7fe70e",
+      "jsVersion": "15.9.17.7",
+      "protocolVersion": "1.3",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+    },
+    "launch": {
+      "headless": true,
+      "switches": [
+        "--headless=new",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--envbuild-profile=<redacted: see metadata.profile>"
+      ],
+      "profile": "fresh temporary user-data-dir, deleted after the run",
+      "pageOrigin": "file"
+    },
+    "gpu": {
+      "pciVendor": "0x10de",
+      "pciDevice": "0x2c05",
+      "subSysId": "0x89f41043",
+      "revision": 161,
+      "driverVendor": "NVIDIA",
+      "driverVersion": "32.0.16.2147"
+    },
+    "profile": {
+      "switch": "--envbuild-profile",
+      "recordId": "gpurec-nvidia-rtx-5070-ti-pilot-dev-win11",
+      "sha256": "62b5f843fefa8e39f3c35e3cccc118a181efff0eb66f573af8090f1b247f406a",
+      "sha256Of": "profile file bytes",
+      "envbuildProfile": 1,
+      "fieldCount": 109,
+      "backends": {
+        "webgl": "d3d11",
+        "webgpu": "d3d12"
+      }
+    },
+    "backend": {
+      "angle": "d3d11",
+      "angleSource": "parsed from UNMASKED_RENDERER_WEBGL",
+      "webgpu": "d3d12",
+      "webgpuSource": "Dawn default backend for Windows in Chromium; not readable from the page",
+      "glImplementationParts": "(gl=egl-angle,angle=d3d11)",
+      "skiaBackendType": "GraphiteDawnD3D11"
+    }
+  },
+  "browserCapture": {
+    "kitVersion": "0.2.1",
+    "mode": "quick",
+    "crossOriginIsolated": false,
+    "pageProtocol": "file",
+    "layers": {
+      "A": {
+        "webgl2": {
+          "available": true,
+          "vendor": "WebKit",
+          "renderer": "WebKit WebGL",
+          "unmaskedVendor": "Google Inc. (NVIDIA)",
+          "unmaskedRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+          "extensions": [
+            "EXT_clip_control",
+            "EXT_color_buffer_float",
+            "EXT_color_buffer_half_float",
+            "EXT_conservative_depth",
+            "EXT_depth_clamp",
+            "EXT_disjoint_timer_query_webgl2",
+            "EXT_float_blend",
+            "EXT_polygon_offset_clamp",
+            "EXT_render_snorm",
+            "EXT_texture_compression_bptc",
+            "EXT_texture_compression_rgtc",
+            "EXT_texture_filter_anisotropic",
+            "EXT_texture_mirror_clamp_to_edge",
+            "EXT_texture_norm16",
+            "KHR_parallel_shader_compile",
+            "NV_shader_noperspective_interpolation",
+            "OES_draw_buffers_indexed",
+            "OES_sample_variables",
+            "OES_shader_multisample_interpolation",
+            "OES_texture_float_linear",
+            "OVR_multiview2",
+            "WEBGL_blend_func_extended",
+            "WEBGL_clip_cull_distance",
+            "WEBGL_compressed_texture_s3tc",
+            "WEBGL_compressed_texture_s3tc_srgb",
+            "WEBGL_debug_renderer_info",
+            "WEBGL_debug_shaders",
+            "WEBGL_lose_context",
+            "WEBGL_multi_draw",
+            "WEBGL_polygon_mode",
+            "WEBGL_provoking_vertex",
+            "WEBGL_shader_pixel_local_storage",
+            "WEBGL_stencil_texturing"
+          ],
+          "params": {
+            "MAX_TEXTURE_SIZE": 16384,
+            "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+            "MAX_RENDERBUFFER_SIZE": 16384,
+            "MAX_VIEWPORT_DIMS": [32767, 32767],
+            "MAX_TEXTURE_IMAGE_UNITS": 16,
+            "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 32,
+            "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 16,
+            "MAX_VERTEX_ATTRIBS": 16,
+            "MAX_VERTEX_UNIFORM_VECTORS": 4095,
+            "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+            "MAX_VARYING_VECTORS": 30,
+            "ALIASED_LINE_WIDTH_RANGE": [1, 1],
+            "ALIASED_POINT_SIZE_RANGE": [1, 1024],
+            "SUBPIXEL_BITS": 4,
+            "RED_BITS": 8,
+            "GREEN_BITS": 8,
+            "BLUE_BITS": 8,
+            "ALPHA_BITS": 8,
+            "DEPTH_BITS": 24,
+            "STENCIL_BITS": 0,
+            "SAMPLES": 4,
+            "SAMPLE_BUFFERS": 1,
+            "IMPLEMENTATION_COLOR_READ_FORMAT": 6408,
+            "IMPLEMENTATION_COLOR_READ_TYPE": 5121,
+            "MAX_3D_TEXTURE_SIZE": 2048,
+            "MAX_ARRAY_TEXTURE_LAYERS": 2048,
+            "MAX_DRAW_BUFFERS": 8,
+            "MAX_COLOR_ATTACHMENTS": 8,
+            "MAX_SAMPLES": 8,
+            "MAX_ELEMENT_INDEX": 4294967294,
+            "MAX_SERVER_WAIT_TIMEOUT": 0,
+            "MAX_CLIENT_WAIT_TIMEOUT_WEBGL": 0,
+            "MAX_TEXTURE_LOD_BIAS": 2,
+            "MAX_UNIFORM_BUFFER_BINDINGS": 24,
+            "MAX_UNIFORM_BLOCK_SIZE": 65536,
+            "MAX_VERTEX_UNIFORM_COMPONENTS": 16380,
+            "MAX_FRAGMENT_UNIFORM_COMPONENTS": 4096,
+            "MAX_VARYING_COMPONENTS": 120,
+            "MAX_VERTEX_OUTPUT_COMPONENTS": 120,
+            "MAX_FRAGMENT_INPUT_COMPONENTS": 120,
+            "MAX_COMBINED_UNIFORM_BLOCKS": 24,
+            "MAX_VERTEX_UNIFORM_BLOCKS": 12,
+            "MAX_FRAGMENT_UNIFORM_BLOCKS": 12,
+            "MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS": 212988,
+            "MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS": 200704,
+            "MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS": 4,
+            "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS": 120,
+            "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS": 4,
+            "MIN_PROGRAM_TEXEL_OFFSET": -8,
+            "MAX_PROGRAM_TEXEL_OFFSET": 7,
+            "UNIFORM_BUFFER_OFFSET_ALIGNMENT": 256,
+            "MAX_ELEMENTS_VERTICES": 2147483647,
+            "MAX_ELEMENTS_INDICES": 2147483647,
+            "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+            "QUERY_COUNTER_BITS_TIME_ELAPSED": 64
+          },
+          "precision": {
+            "VERTEX_SHADER.LOW_FLOAT": [127, 127, 23],
+            "VERTEX_SHADER.MEDIUM_FLOAT": [127, 127, 23],
+            "VERTEX_SHADER.HIGH_FLOAT": [127, 127, 23],
+            "VERTEX_SHADER.LOW_INT": [31, 30, 0],
+            "VERTEX_SHADER.MEDIUM_INT": [31, 30, 0],
+            "VERTEX_SHADER.HIGH_INT": [31, 30, 0],
+            "FRAGMENT_SHADER.LOW_FLOAT": [127, 127, 23],
+            "FRAGMENT_SHADER.MEDIUM_FLOAT": [127, 127, 23],
+            "FRAGMENT_SHADER.HIGH_FLOAT": [127, 127, 23],
+            "FRAGMENT_SHADER.LOW_INT": [31, 30, 0],
+            "FRAGMENT_SHADER.MEDIUM_INT": [31, 30, 0],
+            "FRAGMENT_SHADER.HIGH_INT": [31, 30, 0]
+          },
+          "contextAttributes": {
+            "alpha": true,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "default",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "renderbufferSampleCounts": {
+            "RGBA8": [8, 4, 2, 1],
+            "SRGB8_ALPHA8": [8, 4, 2, 1],
+            "RGB565": [8, 4, 2, 1],
+            "RGBA4": [8, 4, 2, 1],
+            "RGB10_A2": [8, 4, 2, 1],
+            "R8": [8, 4, 2, 1],
+            "RG8": [8, 4, 2, 1],
+            "RGBA16F": [8, 4, 2, 1],
+            "RGBA32F": [8, 4, 2, 1],
+            "R11F_G11F_B10F": [8, 4, 2, 1],
+            "DEPTH_COMPONENT16": [8, 4, 2, 1],
+            "DEPTH_COMPONENT24": [8, 4, 2, 1],
+            "DEPTH_COMPONENT32F": [8, 4, 2, 1],
+            "DEPTH24_STENCIL8": [8, 4, 2, 1],
+            "DEPTH32F_STENCIL8": [8, 4, 2, 1],
+            "RGBA8UI": []
+          }
+        },
+        "webgl1": {
+          "available": true,
+          "vendor": "WebKit",
+          "renderer": "WebKit WebGL",
+          "unmaskedVendor": "Google Inc. (NVIDIA)",
+          "unmaskedRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+          "shadingLanguageVersion": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+          "extensions": [
+            "ANGLE_instanced_arrays",
+            "EXT_blend_minmax",
+            "EXT_clip_control",
+            "EXT_color_buffer_half_float",
+            "EXT_depth_clamp",
+            "EXT_disjoint_timer_query",
+            "EXT_float_blend",
+            "EXT_frag_depth",
+            "EXT_polygon_offset_clamp",
+            "EXT_shader_texture_lod",
+            "EXT_texture_compression_bptc",
+            "EXT_texture_compression_rgtc",
+            "EXT_texture_filter_anisotropic",
+            "EXT_texture_mirror_clamp_to_edge",
+            "EXT_sRGB",
+            "KHR_parallel_shader_compile",
+            "OES_element_index_uint",
+            "OES_fbo_render_mipmap",
+            "OES_standard_derivatives",
+            "OES_texture_float",
+            "OES_texture_float_linear",
+            "OES_texture_half_float",
+            "OES_texture_half_float_linear",
+            "OES_vertex_array_object",
+            "WEBGL_blend_func_extended",
+            "WEBGL_color_buffer_float",
+            "WEBGL_compressed_texture_s3tc",
+            "WEBGL_compressed_texture_s3tc_srgb",
+            "WEBGL_debug_renderer_info",
+            "WEBGL_debug_shaders",
+            "WEBGL_depth_texture",
+            "WEBGL_draw_buffers",
+            "WEBGL_lose_context",
+            "WEBGL_multi_draw",
+            "WEBGL_polygon_mode"
+          ],
+          "params": {
+            "MAX_TEXTURE_SIZE": 16384,
+            "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+            "MAX_RENDERBUFFER_SIZE": 16384,
+            "MAX_VIEWPORT_DIMS": [32767, 32767],
+            "MAX_TEXTURE_IMAGE_UNITS": 16,
+            "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 32,
+            "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 16,
+            "MAX_VERTEX_ATTRIBS": 16,
+            "MAX_VERTEX_UNIFORM_VECTORS": 4095,
+            "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+            "MAX_VARYING_VECTORS": 30,
+            "ALIASED_LINE_WIDTH_RANGE": [1, 1],
+            "ALIASED_POINT_SIZE_RANGE": [1, 1024],
+            "SUBPIXEL_BITS": 4,
+            "RED_BITS": 8,
+            "GREEN_BITS": 8,
+            "BLUE_BITS": 8,
+            "ALPHA_BITS": 8,
+            "DEPTH_BITS": 24,
+            "STENCIL_BITS": 0,
+            "SAMPLES": 4,
+            "SAMPLE_BUFFERS": 1,
+            "IMPLEMENTATION_COLOR_READ_FORMAT": 6408,
+            "IMPLEMENTATION_COLOR_READ_TYPE": 5121,
+            "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+            "MAX_DRAW_BUFFERS_WEBGL": 8,
+            "QUERY_COUNTER_BITS_TIME_ELAPSED": 64
+          },
+          "precision": {
+            "VERTEX_SHADER.LOW_FLOAT": [127, 127, 23],
+            "VERTEX_SHADER.MEDIUM_FLOAT": [127, 127, 23],
+            "VERTEX_SHADER.HIGH_FLOAT": [127, 127, 23],
+            "VERTEX_SHADER.LOW_INT": [31, 30, 0],
+            "VERTEX_SHADER.MEDIUM_INT": [31, 30, 0],
+            "VERTEX_SHADER.HIGH_INT": [31, 30, 0],
+            "FRAGMENT_SHADER.LOW_FLOAT": [127, 127, 23],
+            "FRAGMENT_SHADER.MEDIUM_FLOAT": [127, 127, 23],
+            "FRAGMENT_SHADER.HIGH_FLOAT": [127, 127, 23],
+            "FRAGMENT_SHADER.LOW_INT": [31, 30, 0],
+            "FRAGMENT_SHADER.MEDIUM_INT": [31, 30, 0],
+            "FRAGMENT_SHADER.HIGH_INT": [31, 30, 0]
+          },
+          "contextAttributes": {
+            "alpha": true,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "default",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          }
+        },
+        "webgpu": {
+          "default": {
+            "available": true,
+            "requested": {},
+            "info": {
+              "vendor": "nvidia",
+              "architecture": "blackwell",
+              "device": "",
+              "description": "",
+              "subgroupMinSize": 32,
+              "subgroupMaxSize": 32,
+              "isFallbackAdapter": false
+            },
+            "features": [
+              "atomic-vec2u-min-max",
+              "bgra8unorm-storage",
+              "clip-distances",
+              "core-features-and-limits",
+              "depth-clip-control",
+              "depth32float-stencil8",
+              "dual-source-blending",
+              "float32-blendable",
+              "float32-filterable",
+              "indirect-first-instance",
+              "primitive-index",
+              "rg11b10ufloat-renderable",
+              "shader-f16",
+              "subgroup-size-control",
+              "subgroups",
+              "texture-component-swizzle",
+              "texture-compression-bc",
+              "texture-compression-bc-sliced-3d",
+              "texture-compression-unaligned",
+              "texture-formats-tier1",
+              "texture-formats-tier2",
+              "timestamp-query"
+            ],
+            "limits": {
+              "maxTextureDimension1D": 16384,
+              "maxTextureDimension2D": 16384,
+              "maxTextureDimension3D": 2048,
+              "maxTextureArrayLayers": 2048,
+              "maxBindGroups": 4,
+              "maxBindGroupsPlusVertexBuffers": 24,
+              "maxBindingsPerBindGroup": 1000,
+              "maxDynamicUniformBuffersPerPipelineLayout": 10,
+              "maxDynamicStorageBuffersPerPipelineLayout": 8,
+              "maxSampledTexturesPerShaderStage": 48,
+              "maxSamplersPerShaderStage": 16,
+              "maxStorageBuffersPerShaderStage": 16,
+              "maxStorageTexturesPerShaderStage": 8,
+              "maxUniformBuffersPerShaderStage": 12,
+              "maxUniformBufferBindingSize": 65536,
+              "maxStorageBufferBindingSize": 2147483644,
+              "minUniformBufferOffsetAlignment": 256,
+              "minStorageBufferOffsetAlignment": 256,
+              "maxVertexBuffers": 8,
+              "maxBufferSize": 2147483648,
+              "maxVertexAttributes": 30,
+              "maxVertexBufferArrayStride": 2048,
+              "maxInterStageShaderVariables": 28,
+              "maxColorAttachments": 8,
+              "maxColorAttachmentBytesPerSample": 128,
+              "maxComputeWorkgroupStorageSize": 32768,
+              "maxComputeInvocationsPerWorkgroup": 1024,
+              "maxComputeWorkgroupSizeX": 1024,
+              "maxComputeWorkgroupSizeY": 1024,
+              "maxComputeWorkgroupSizeZ": 64,
+              "maxComputeWorkgroupsPerDimension": 65535,
+              "maxImmediateSize": 64,
+              "maxStorageBuffersInFragmentStage": 16,
+              "maxStorageTexturesInFragmentStage": 8,
+              "maxStorageBuffersInVertexStage": 16,
+              "maxStorageTexturesInVertexStage": 8
+            }
+          },
+          "lowPower": {
+            "available": true,
+            "requested": {
+              "powerPreference": "low-power"
+            },
+            "info": {
+              "vendor": "nvidia",
+              "architecture": "blackwell",
+              "device": "",
+              "description": "",
+              "subgroupMinSize": 32,
+              "subgroupMaxSize": 32,
+              "isFallbackAdapter": false
+            },
+            "features": [
+              "atomic-vec2u-min-max",
+              "bgra8unorm-storage",
+              "clip-distances",
+              "core-features-and-limits",
+              "depth-clip-control",
+              "depth32float-stencil8",
+              "dual-source-blending",
+              "float32-blendable",
+              "float32-filterable",
+              "indirect-first-instance",
+              "primitive-index",
+              "rg11b10ufloat-renderable",
+              "shader-f16",
+              "subgroup-size-control",
+              "subgroups",
+              "texture-component-swizzle",
+              "texture-compression-bc",
+              "texture-compression-bc-sliced-3d",
+              "texture-compression-unaligned",
+              "texture-formats-tier1",
+              "texture-formats-tier2",
+              "timestamp-query"
+            ],
+            "limits": {
+              "maxTextureDimension1D": 16384,
+              "maxTextureDimension2D": 16384,
+              "maxTextureDimension3D": 2048,
+              "maxTextureArrayLayers": 2048,
+              "maxBindGroups": 4,
+              "maxBindGroupsPlusVertexBuffers": 24,
+              "maxBindingsPerBindGroup": 1000,
+              "maxDynamicUniformBuffersPerPipelineLayout": 10,
+              "maxDynamicStorageBuffersPerPipelineLayout": 8,
+              "maxSampledTexturesPerShaderStage": 48,
+              "maxSamplersPerShaderStage": 16,
+              "maxStorageBuffersPerShaderStage": 16,
+              "maxStorageTexturesPerShaderStage": 8,
+              "maxUniformBuffersPerShaderStage": 12,
+              "maxUniformBufferBindingSize": 65536,
+              "maxStorageBufferBindingSize": 2147483644,
+              "minUniformBufferOffsetAlignment": 256,
+              "minStorageBufferOffsetAlignment": 256,
+              "maxVertexBuffers": 8,
+              "maxBufferSize": 2147483648,
+              "maxVertexAttributes": 30,
+              "maxVertexBufferArrayStride": 2048,
+              "maxInterStageShaderVariables": 28,
+              "maxColorAttachments": 8,
+              "maxColorAttachmentBytesPerSample": 128,
+              "maxComputeWorkgroupStorageSize": 32768,
+              "maxComputeInvocationsPerWorkgroup": 1024,
+              "maxComputeWorkgroupSizeX": 1024,
+              "maxComputeWorkgroupSizeY": 1024,
+              "maxComputeWorkgroupSizeZ": 64,
+              "maxComputeWorkgroupsPerDimension": 65535,
+              "maxImmediateSize": 64,
+              "maxStorageBuffersInFragmentStage": 16,
+              "maxStorageTexturesInFragmentStage": 8,
+              "maxStorageBuffersInVertexStage": 16,
+              "maxStorageTexturesInVertexStage": 8
+            }
+          },
+          "highPerformance": {
+            "available": true,
+            "requested": {
+              "powerPreference": "high-performance"
+            },
+            "info": {
+              "vendor": "nvidia",
+              "architecture": "blackwell",
+              "device": "",
+              "description": "",
+              "subgroupMinSize": 32,
+              "subgroupMaxSize": 32,
+              "isFallbackAdapter": false
+            },
+            "features": [
+              "atomic-vec2u-min-max",
+              "bgra8unorm-storage",
+              "clip-distances",
+              "core-features-and-limits",
+              "depth-clip-control",
+              "depth32float-stencil8",
+              "dual-source-blending",
+              "float32-blendable",
+              "float32-filterable",
+              "indirect-first-instance",
+              "primitive-index",
+              "rg11b10ufloat-renderable",
+              "shader-f16",
+              "subgroup-size-control",
+              "subgroups",
+              "texture-component-swizzle",
+              "texture-compression-bc",
+              "texture-compression-bc-sliced-3d",
+              "texture-compression-unaligned",
+              "texture-formats-tier1",
+              "texture-formats-tier2",
+              "timestamp-query"
+            ],
+            "limits": {
+              "maxTextureDimension1D": 16384,
+              "maxTextureDimension2D": 16384,
+              "maxTextureDimension3D": 2048,
+              "maxTextureArrayLayers": 2048,
+              "maxBindGroups": 4,
+              "maxBindGroupsPlusVertexBuffers": 24,
+              "maxBindingsPerBindGroup": 1000,
+              "maxDynamicUniformBuffersPerPipelineLayout": 10,
+              "maxDynamicStorageBuffersPerPipelineLayout": 8,
+              "maxSampledTexturesPerShaderStage": 48,
+              "maxSamplersPerShaderStage": 16,
+              "maxStorageBuffersPerShaderStage": 16,
+              "maxStorageTexturesPerShaderStage": 8,
+              "maxUniformBuffersPerShaderStage": 12,
+              "maxUniformBufferBindingSize": 65536,
+              "maxStorageBufferBindingSize": 2147483644,
+              "minUniformBufferOffsetAlignment": 256,
+              "minStorageBufferOffsetAlignment": 256,
+              "maxVertexBuffers": 8,
+              "maxBufferSize": 2147483648,
+              "maxVertexAttributes": 30,
+              "maxVertexBufferArrayStride": 2048,
+              "maxInterStageShaderVariables": 28,
+              "maxColorAttachments": 8,
+              "maxColorAttachmentBytesPerSample": 128,
+              "maxComputeWorkgroupStorageSize": 32768,
+              "maxComputeInvocationsPerWorkgroup": 1024,
+              "maxComputeWorkgroupSizeX": 1024,
+              "maxComputeWorkgroupSizeY": 1024,
+              "maxComputeWorkgroupSizeZ": 64,
+              "maxComputeWorkgroupsPerDimension": 65535,
+              "maxImmediateSize": 64,
+              "maxStorageBuffersInFragmentStage": 16,
+              "maxStorageTexturesInFragmentStage": 8,
+              "maxStorageBuffersInVertexStage": 16,
+              "maxStorageTexturesInVertexStage": 8
+            }
+          },
+          "compatibility": {
+            "available": true,
+            "requested": {
+              "featureLevel": "compatibility"
+            },
+            "info": {
+              "vendor": "nvidia",
+              "architecture": "blackwell",
+              "device": "",
+              "description": "",
+              "subgroupMinSize": 32,
+              "subgroupMaxSize": 32,
+              "isFallbackAdapter": false
+            },
+            "features": [
+              "atomic-vec2u-min-max",
+              "bgra8unorm-storage",
+              "clip-distances",
+              "core-features-and-limits",
+              "depth-clip-control",
+              "depth32float-stencil8",
+              "dual-source-blending",
+              "float32-blendable",
+              "float32-filterable",
+              "indirect-first-instance",
+              "primitive-index",
+              "rg11b10ufloat-renderable",
+              "shader-f16",
+              "subgroup-size-control",
+              "subgroups",
+              "texture-component-swizzle",
+              "texture-compression-bc",
+              "texture-compression-bc-sliced-3d",
+              "texture-compression-unaligned",
+              "texture-formats-tier1",
+              "texture-formats-tier2",
+              "timestamp-query"
+            ],
+            "limits": {
+              "maxTextureDimension1D": 16384,
+              "maxTextureDimension2D": 16384,
+              "maxTextureDimension3D": 2048,
+              "maxTextureArrayLayers": 2048,
+              "maxBindGroups": 4,
+              "maxBindGroupsPlusVertexBuffers": 24,
+              "maxBindingsPerBindGroup": 1000,
+              "maxDynamicUniformBuffersPerPipelineLayout": 10,
+              "maxDynamicStorageBuffersPerPipelineLayout": 8,
+              "maxSampledTexturesPerShaderStage": 48,
+              "maxSamplersPerShaderStage": 16,
+              "maxStorageBuffersPerShaderStage": 16,
+              "maxStorageTexturesPerShaderStage": 8,
+              "maxUniformBuffersPerShaderStage": 12,
+              "maxUniformBufferBindingSize": 65536,
+              "maxStorageBufferBindingSize": 2147483644,
+              "minUniformBufferOffsetAlignment": 256,
+              "minStorageBufferOffsetAlignment": 256,
+              "maxVertexBuffers": 8,
+              "maxBufferSize": 2147483648,
+              "maxVertexAttributes": 30,
+              "maxVertexBufferArrayStride": 2048,
+              "maxInterStageShaderVariables": 28,
+              "maxColorAttachments": 8,
+              "maxColorAttachmentBytesPerSample": 128,
+              "maxComputeWorkgroupStorageSize": 32768,
+              "maxComputeInvocationsPerWorkgroup": 1024,
+              "maxComputeWorkgroupSizeX": 1024,
+              "maxComputeWorkgroupSizeY": 1024,
+              "maxComputeWorkgroupSizeZ": 64,
+              "maxComputeWorkgroupsPerDimension": 65535,
+              "maxImmediateSize": 64,
+              "maxStorageBuffersInFragmentStage": 16,
+              "maxStorageTexturesInFragmentStage": 8,
+              "maxStorageBuffersInVertexStage": 16,
+              "maxStorageTexturesInVertexStage": 8
+            }
+          },
+          "wgslLanguageFeatures": [
+            "buffer_view",
+            "immediate_address_space",
+            "linear_indexing",
+            "packed_4x8_integer_dot_product",
+            "pointer_composite_access",
+            "readonly_and_readwrite_storage_textures",
+            "subgroup_id",
+            "subgroup_uniformity",
+            "swizzle_assignment",
+            "texture_and_sampler_let",
+            "texture_formats_tier1",
+            "uniform_buffer_standard_layout",
+            "unrestricted_pointer_parameters"
+          ],
+          "preferredCanvasFormat": "bgra8unorm"
+        }
+      },
+      "B": {
+        "webgpu": {
+          "stage": "compute",
+          "inputs": 65536,
+          "inputsSha256": "3a4f627bce2d5c7f51827c06bb1c47f34c18fec194d4c4a6626611b1209e31b7",
+          "functions": [
+            {
+              "function": "sin",
+              "domain": "normal fp32 inputs in the function domain (v0.1.0 definition, kept for comparability)",
+              "inDomain": 33942,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 4284,
+              "nanInDomain": 0,
+              "metric": "per-range",
+              "reference": "correctly rounded fp32 of the JavaScript double result; absolute and relative error against the double result",
+              "ranges": [
+                {
+                  "range": "core |x| <= pi",
+                  "metric": "abs",
+                  "n": 33942,
+                  "bitExact": 4284,
+                  "nan": 0,
+                  "maxAbsError": 3.2240367676961146e-7,
+                  "meanAbsError": 6.482282211222002e-8,
+                  "p99AbsError": 2.4848382385034284e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "sin/cos: absolute error <= 2^-11 inside [-pi, pi]",
+                      "violations": 0
+                    },
+                    {
+                      "spec": "d3d11",
+                      "bound": "sincos: absolute error <= 0.0008 in [-100pi, 100pi]",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "wide pi < |x| <= 100pi",
+                  "metric": "abs",
+                  "n": 19027,
+                  "bitExact": 245,
+                  "nan": 0,
+                  "maxAbsError": 0.000034471777715894616,
+                  "meanAbsError": 0.000002731237896595864,
+                  "p99AbsError": 0.000013986322331099865,
+                  "specChecks": [
+                    {
+                      "spec": "d3d11",
+                      "bound": "sincos: absolute error <= 0.0008 in [-100pi, 100pi]",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "beyond |x| > 100pi",
+                  "metric": "abs",
+                  "n": 12520,
+                  "bitExact": 1,
+                  "nan": 0,
+                  "maxAbsError": 1.7194795309431328,
+                  "meanAbsError": 0.35452662734510065,
+                  "p99AbsError": 0.9996888267212557,
+                  "specChecks": [],
+                  "note": "no spec bound; shows range reduction"
+                }
+              ],
+              "notSummarised": 0,
+              "outputSha256": "846d65a6a7aa28f076adccd1a61299485b2a7e7b80edea701ee64f64f0c28ad8"
+            },
+            {
+              "function": "cos",
+              "domain": "normal fp32 inputs in the function domain (v0.1.0 definition, kept for comparability)",
+              "inDomain": 33942,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 13189,
+              "nanInDomain": 0,
+              "metric": "per-range",
+              "reference": "correctly rounded fp32 of the JavaScript double result; absolute and relative error against the double result",
+              "ranges": [
+                {
+                  "range": "core |x| <= pi",
+                  "metric": "abs",
+                  "n": 33942,
+                  "bitExact": 13189,
+                  "nan": 0,
+                  "maxAbsError": 3.8022887333122313e-7,
+                  "meanAbsError": 6.233749325669378e-8,
+                  "p99AbsError": 2.831432912575593e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "sin/cos: absolute error <= 2^-11 inside [-pi, pi]",
+                      "violations": 0
+                    },
+                    {
+                      "spec": "d3d11",
+                      "bound": "sincos: absolute error <= 0.0008 in [-100pi, 100pi]",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "wide pi < |x| <= 100pi",
+                  "metric": "abs",
+                  "n": 19027,
+                  "bitExact": 278,
+                  "nan": 0,
+                  "maxAbsError": 0.000035407666781520075,
+                  "meanAbsError": 0.0000027420573424685473,
+                  "p99AbsError": 0.000013517930532613853,
+                  "specChecks": [
+                    {
+                      "spec": "d3d11",
+                      "bound": "sincos: absolute error <= 0.0008 in [-100pi, 100pi]",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "beyond |x| > 100pi",
+                  "metric": "abs",
+                  "n": 12520,
+                  "bitExact": 1,
+                  "nan": 0,
+                  "maxAbsError": 1.999999995248737,
+                  "meanAbsError": 0.5478487672576499,
+                  "p99AbsError": 1.9980019919862153,
+                  "specChecks": [],
+                  "note": "no spec bound; shows range reduction"
+                }
+              ],
+              "notSummarised": 0,
+              "outputSha256": "f9e78b4e55d791d463cdbbcf2c61224666fa75f970cd2f21a8ad7a5b6dbd75a6"
+            },
+            {
+              "function": "tan",
+              "domain": "normal fp32 inputs in the function domain (v0.1.0 definition, kept for comparability)",
+              "inDomain": 24568,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 969,
+              "nanInDomain": 0,
+              "metric": "per-range",
+              "reference": "correctly rounded fp32 of the JavaScript double result; absolute and relative error against the double result",
+              "ranges": [
+                {
+                  "range": "tiny |x| < 2^-12",
+                  "metric": "abs+ulp",
+                  "n": 10556,
+                  "bitExact": 0,
+                  "nan": 0,
+                  "maxAbsError": 1.871467247867284e-7,
+                  "meanAbsError": 3.578447205211457e-8,
+                  "p99AbsError": 1.8019091064711522e-7,
+                  "maxUlp": 876954855,
+                  "meanUlp": 276572643.4395,
+                  "p50Ulp": 180951911,
+                  "p99Ulp": 864694986,
+                  "ulpHistogram": {
+                    "0": 0,
+                    "1": 0,
+                    "2": 0,
+                    "3-4": 0,
+                    "5-16": 1,
+                    "17-256": 43,
+                    "257-4096": 303,
+                    ">4096": 10209
+                  },
+                  "maxRelError": 1,
+                  "outputEqualsInput": 0,
+                  "specChecks": [],
+                  "note": "Vulkan: inherited from sin()/cos(), so about 2^-11 absolute; correctly rounded tan(x) equals x here"
+                },
+                {
+                  "range": "core 2^-12 <= |x| < 1.5",
+                  "metric": "ulp",
+                  "n": 14012,
+                  "bitExact": 969,
+                  "nan": 0,
+                  "maxUlp": 6063,
+                  "meanUlp": 169.847,
+                  "p50Ulp": 5,
+                  "p99Ulp": 4010,
+                  "ulpHistogram": {
+                    "0": 969,
+                    "1": 1897,
+                    "2": 1556,
+                    "3-4": 2248,
+                    "5-16": 3082,
+                    "17-256": 2915,
+                    "257-4096": 1212,
+                    ">4096": 133
+                  },
+                  "maxAbsError": 0.000026712762387859357,
+                  "maxRelError": 0.0007150000764253893,
+                  "specChecks": [],
+                  "note": "Vulkan: inherited from sin()/cos(); no direct bound"
+                }
+              ],
+              "notSummarised": 40921,
+              "outputSha256": "753fa06132b6b4df85ef3cf94af4f7a42606ac703142e2b32c2e8d8de0fb30bc"
+            },
+            {
+              "function": "exp",
+              "domain": "normal fp32 inputs in the function domain (v0.1.0 definition, kept for comparability)",
+              "inDomain": 48759,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 24198,
+              "nanInDomain": 0,
+              "metric": "per-range",
+              "reference": "correctly rounded fp32 of the JavaScript double result; absolute and relative error against the double result",
+              "ranges": [
+                {
+                  "range": "|x| <= 1",
+                  "metric": "ulp",
+                  "n": 21582,
+                  "bitExact": 17555,
+                  "nan": 0,
+                  "maxUlp": 2,
+                  "meanUlp": 0.1889,
+                  "p50Ulp": 0,
+                  "p99Ulp": 1,
+                  "ulpHistogram": {
+                    "0": 17555,
+                    "1": 3978,
+                    "2": 49,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 3.0021173769156917e-7,
+                  "maxRelError": 1.384027852723188e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "exp/exp2: <= 3 + 2|x| ULP",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "1 < |x| < 80",
+                  "metric": "ulp",
+                  "n": 27177,
+                  "bitExact": 6643,
+                  "nan": 0,
+                  "maxUlp": 59,
+                  "meanUlp": 6.0986,
+                  "p50Ulp": 1,
+                  "p99Ulp": 42,
+                  "ulpHistogram": {
+                    "0": 6643,
+                    "1": 7245,
+                    "2": 2000,
+                    "3-4": 2000,
+                    "5-16": 5865,
+                    "17-256": 3424,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 1.733941160153075e29,
+                  "maxRelError": 0.0000036646599533687343,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "exp/exp2: <= 3 + 2|x| ULP",
+                      "violations": 0
+                    }
+                  ]
+                }
+              ],
+              "notSummarised": 16730,
+              "outputSha256": "88034d7df4f2a8103494856070d97d96dce9b98badcd06491327560f021042cb"
+            },
+            {
+              "function": "exp2",
+              "domain": "normal fp32 inputs in the function domain (v0.1.0 definition, kept for comparability)",
+              "inDomain": 52307,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 33047,
+              "nanInDomain": 0,
+              "metric": "per-range",
+              "reference": "correctly rounded fp32 of the JavaScript double result; absolute and relative error against the double result",
+              "ranges": [
+                {
+                  "range": "|x| <= 1",
+                  "metric": "ulp",
+                  "n": 21582,
+                  "bitExact": 17709,
+                  "nan": 0,
+                  "maxUlp": 2,
+                  "meanUlp": 0.1795,
+                  "p50Ulp": 0,
+                  "p99Ulp": 1,
+                  "ulpHistogram": {
+                    "0": 17709,
+                    "1": 3871,
+                    "2": 2,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 1.562013951517116e-7,
+                  "maxRelError": 1.3485562246264286e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "exp/exp2: <= 3 + 2|x| ULP",
+                      "violations": 0
+                    },
+                    {
+                      "spec": "d3d11",
+                      "bound": "exp (base 2) instruction: relative error <= 2^-21",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "1 < |x| < 120",
+                  "metric": "ulp",
+                  "n": 30725,
+                  "bitExact": 15338,
+                  "nan": 0,
+                  "maxUlp": 2,
+                  "meanUlp": 0.5076,
+                  "p50Ulp": 1,
+                  "p99Ulp": 1,
+                  "ulpHistogram": {
+                    "0": 15338,
+                    "1": 15178,
+                    "2": 209,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 7.331284642031347e28,
+                  "maxRelError": 1.415812652176686e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "exp/exp2: <= 3 + 2|x| ULP",
+                      "violations": 0
+                    },
+                    {
+                      "spec": "d3d11",
+                      "bound": "exp (base 2) instruction: relative error <= 2^-21",
+                      "violations": 0
+                    }
+                  ]
+                }
+              ],
+              "notSummarised": 13182,
+              "outputSha256": "1758bfeb70573ee1a8baac05105dec627ceee0cdd4603394466fdbbab7db0ad0"
+            },
+            {
+              "function": "log",
+              "domain": "normal fp32 inputs in the function domain (v0.1.0 definition, kept for comparability)",
+              "inDomain": 40908,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 20611,
+              "nanInDomain": 0,
+              "metric": "per-range",
+              "reference": "correctly rounded fp32 of the JavaScript double result; absolute and relative error against the double result",
+              "ranges": [
+                {
+                  "range": "near 1: [0.5, 2]",
+                  "metric": "abs",
+                  "n": 4956,
+                  "bitExact": 1176,
+                  "nan": 0,
+                  "maxAbsError": 1.5817327259082248e-7,
+                  "meanAbsError": 4.1467501408748415e-8,
+                  "p99AbsError": 1.1395725185714412e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "log/log2: absolute error < 2^-21 inside [0.5, 2]",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "(0, 0.5)",
+                  "metric": "ulp",
+                  "n": 13075,
+                  "bitExact": 5732,
+                  "nan": 0,
+                  "maxUlp": 3,
+                  "meanUlp": 0.6173,
+                  "p50Ulp": 1,
+                  "p99Ulp": 2,
+                  "ulpHistogram": {
+                    "0": 5732,
+                    "1": 6628,
+                    "2": 702,
+                    "3-4": 13,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 0.000008645765333881172,
+                  "maxRelError": 2.494426857515247e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "log/log2: 3 ULP outside [0.5, 2]",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "(2, +inf)",
+                  "metric": "ulp",
+                  "n": 22877,
+                  "bitExact": 13703,
+                  "nan": 0,
+                  "maxUlp": 2,
+                  "meanUlp": 0.4122,
+                  "p50Ulp": 0,
+                  "p99Ulp": 2,
+                  "ulpHistogram": {
+                    "0": 13703,
+                    "1": 8917,
+                    "2": 257,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 0.000008468508582382128,
+                  "maxRelError": 1.515937509326735e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "log/log2: 3 ULP outside [0.5, 2]",
+                      "violations": 0
+                    }
+                  ]
+                }
+              ],
+              "notSummarised": 24581,
+              "outputSha256": "031378f947592aebfcfc19d443edaabe44b2680ad14d20a7d9ac206a4f6f8862"
+            },
+            {
+              "function": "log2",
+              "domain": "normal fp32 inputs in the function domain (v0.1.0 definition, kept for comparability)",
+              "inDomain": 40908,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 20402,
+              "nanInDomain": 0,
+              "metric": "per-range",
+              "reference": "correctly rounded fp32 of the JavaScript double result; absolute and relative error against the double result",
+              "ranges": [
+                {
+                  "range": "near 1: [0.5, 2]",
+                  "metric": "abs",
+                  "n": 4956,
+                  "bitExact": 1138,
+                  "nan": 0,
+                  "maxAbsError": 2.0546092793782833e-7,
+                  "meanAbsError": 5.7886588720543825e-8,
+                  "p99AbsError": 1.5775954387287072e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "log/log2: absolute error < 2^-21 inside [0.5, 2]",
+                      "violations": 0
+                    },
+                    {
+                      "spec": "d3d11",
+                      "bound": "log (base 2) instruction: absolute error <= 2^-21 for x in [0.5, 2]",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "(0, 0.5)",
+                  "metric": "ulp",
+                  "n": 13075,
+                  "bitExact": 5160,
+                  "nan": 0,
+                  "maxUlp": 2,
+                  "meanUlp": 0.6165,
+                  "p50Ulp": 1,
+                  "p99Ulp": 2,
+                  "ulpHistogram": {
+                    "0": 5160,
+                    "1": 7769,
+                    "2": 146,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 0.00000771968146295876,
+                  "maxRelError": 2.1389645076278453e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "log/log2: 3 ULP outside [0.5, 2]",
+                      "violations": 0
+                    },
+                    {
+                      "spec": "d3d11",
+                      "bound": "log (base 2) instruction: relative error <= 2^-21 outside [0.5, 2]",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "(2, +inf)",
+                  "metric": "ulp",
+                  "n": 22877,
+                  "bitExact": 14104,
+                  "nan": 0,
+                  "maxUlp": 1,
+                  "meanUlp": 0.3835,
+                  "p50Ulp": 0,
+                  "p99Ulp": 1,
+                  "ulpHistogram": {
+                    "0": 14104,
+                    "1": 8773,
+                    "2": 0,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 0.000007612101711629293,
+                  "maxRelError": 1.3730837757897046e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "log/log2: 3 ULP outside [0.5, 2]",
+                      "violations": 0
+                    },
+                    {
+                      "spec": "d3d11",
+                      "bound": "log (base 2) instruction: relative error <= 2^-21 outside [0.5, 2]",
+                      "violations": 0
+                    }
+                  ]
+                }
+              ],
+              "notSummarised": 24581,
+              "outputSha256": "6c387ce43616825be20d95ba63d36f6b0aed9832f5f14b01648dd7b19649b42e"
+            },
+            {
+              "function": "sqrt",
+              "domain": "normal fp32 inputs in the function domain (v0.1.0 definition, kept for comparability)",
+              "inDomain": 40908,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 34088,
+              "nanInDomain": 0,
+              "metric": "per-range",
+              "reference": "correctly rounded fp32 of the JavaScript double result; absolute and relative error against the double result",
+              "ranges": [
+                {
+                  "range": "[2^-126, 1)",
+                  "metric": "ulp",
+                  "n": 14861,
+                  "bitExact": 12400,
+                  "nan": 0,
+                  "maxUlp": 1,
+                  "meanUlp": 0.1656,
+                  "p50Ulp": 0,
+                  "p99Ulp": 1,
+                  "ulpHistogram": {
+                    "0": 12400,
+                    "1": 2461,
+                    "2": 0,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 5.351196374903111e-8,
+                  "maxRelError": 9.769680952289101e-8,
+                  "specChecks": [
+                    {
+                      "spec": "d3d11",
+                      "bound": "sqrt: 1 ULP",
+                      "violations": 0
+                    }
+                  ],
+                  "note": "Vulkan: inherited from 1.0 / inversesqrt()"
+                },
+                {
+                  "range": "[1, +inf)",
+                  "metric": "ulp",
+                  "n": 26047,
+                  "bitExact": 21688,
+                  "nan": 0,
+                  "maxUlp": 1,
+                  "meanUlp": 0.1674,
+                  "p50Ulp": 0,
+                  "p99Ulp": 1,
+                  "ulpHistogram": {
+                    "0": 21688,
+                    "1": 4359,
+                    "2": 0,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 814624933888,
+                  "maxRelError": 9.893603101807969e-8,
+                  "specChecks": [
+                    {
+                      "spec": "d3d11",
+                      "bound": "sqrt: 1 ULP",
+                      "violations": 0
+                    }
+                  ],
+                  "note": "Vulkan: inherited from 1.0 / inversesqrt()"
+                }
+              ],
+              "notSummarised": 24581,
+              "outputSha256": "574384d2980ff2483883f31b5b75eada95ecadff82f0baa00689a4ccf489fefe"
+            },
+            {
+              "function": "inverseSqrt",
+              "domain": "normal fp32 inputs in the function domain (v0.1.0 definition, kept for comparability)",
+              "inDomain": 40908,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 31682,
+              "nanInDomain": 0,
+              "metric": "per-range",
+              "reference": "correctly rounded fp32 of the JavaScript double result; absolute and relative error against the double result",
+              "ranges": [
+                {
+                  "range": "[2^-126, 1)",
+                  "metric": "ulp",
+                  "n": 14861,
+                  "bitExact": 11539,
+                  "nan": 0,
+                  "maxUlp": 1,
+                  "meanUlp": 0.2235,
+                  "p50Ulp": 0,
+                  "p99Ulp": 1,
+                  "ulpHistogram": {
+                    "0": 11539,
+                    "1": 3322,
+                    "2": 0,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 618669368320,
+                  "maxRelError": 1.1422274209357722e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "inversesqrt: 2 ULP",
+                      "violations": 0
+                    },
+                    {
+                      "spec": "d3d11",
+                      "bound": "rsq: relative error <= 2^-21",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "[1, +inf)",
+                  "metric": "ulp",
+                  "n": 26047,
+                  "bitExact": 20143,
+                  "nan": 0,
+                  "maxUlp": 1,
+                  "meanUlp": 0.2267,
+                  "p50Ulp": 0,
+                  "p99Ulp": 1,
+                  "ulpHistogram": {
+                    "0": 20143,
+                    "1": 5904,
+                    "2": 0,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 8.522905703411965e-8,
+                  "maxRelError": 1.214717778021904e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "inversesqrt: 2 ULP",
+                      "violations": 0
+                    },
+                    {
+                      "spec": "d3d11",
+                      "bound": "rsq: relative error <= 2^-21",
+                      "violations": 0
+                    }
+                  ]
+                }
+              ],
+              "notSummarised": 24581,
+              "outputSha256": "29be1cf4f2527fe2cad527f6827643e9130848e4d109bafd792c4a256e0bc48b"
+            },
+            {
+              "function": "atan",
+              "domain": "normal fp32 inputs in the function domain (v0.1.0 definition, kept for comparability)",
+              "inDomain": 65489,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 61616,
+              "nanInDomain": 0,
+              "metric": "per-range",
+              "reference": "correctly rounded fp32 of the JavaScript double result; absolute and relative error against the double result",
+              "ranges": [
+                {
+                  "range": "tiny |x| < 2^-12",
+                  "metric": "abs+ulp",
+                  "n": 10556,
+                  "bitExact": 10556,
+                  "nan": 0,
+                  "maxAbsError": 4.835884649537561e-12,
+                  "meanAbsError": 1.0658051849831082e-13,
+                  "p99AbsError": 3.0705665603463633e-12,
+                  "maxUlp": 0,
+                  "meanUlp": 0,
+                  "p50Ulp": 0,
+                  "p99Ulp": 0,
+                  "ulpHistogram": {
+                    "0": 10556,
+                    "1": 0,
+                    "2": 0,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxRelError": 1.9827907027842907e-8,
+                  "outputEqualsInput": 10556,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "atan: 4096 ULP",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "2^-12 <= |x| <= 1",
+                  "metric": "ulp",
+                  "n": 11026,
+                  "bitExact": 8945,
+                  "nan": 0,
+                  "maxUlp": 1,
+                  "meanUlp": 0.1887,
+                  "p50Ulp": 0,
+                  "p99Ulp": 1,
+                  "ulpHistogram": {
+                    "0": 8945,
+                    "1": 2081,
+                    "2": 0,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 5.458030161165084e-8,
+                  "maxRelError": 9.579232521441091e-8,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "atan: 4096 ULP",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "|x| > 1",
+                  "metric": "ulp",
+                  "n": 43907,
+                  "bitExact": 42115,
+                  "nan": 0,
+                  "maxUlp": 1,
+                  "meanUlp": 0.0408,
+                  "p50Ulp": 0,
+                  "p99Ulp": 1,
+                  "ulpHistogram": {
+                    "0": 42115,
+                    "1": 1792,
+                    "2": 0,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 9.983679816194524e-8,
+                  "maxRelError": 9.859597335175003e-8,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "atan: 4096 ULP",
+                      "violations": 0
+                    }
+                  ]
+                }
+              ],
+              "notSummarised": 0,
+              "outputSha256": "2c8f25c8d3981a9a148edeb20e965db46f8aa6a25588bc3e1b0395433250f21b"
+            }
+          ],
+          "special": {
+            "fmaContraction": "0x00000000",
+            "denormalInputTimesOne": "0x00000000",
+            "denormalProduct": "0x00000000",
+            "zeroDivZero": "0x7fffffff",
+            "oneDivThree": "0x3eaaaaab",
+            "sqrt2": "0x3fb504f3",
+            "overflowProduct": "0x7f800000",
+            "minNaN1": "0x3f800000",
+            "interpretation": {
+              "fmaContracted": false,
+              "denormalInputFlushed": true,
+              "denormalOutputFlushed": true,
+              "divisionCorrectlyRounded": true,
+              "sqrtCorrectlyRounded": true
+            }
+          }
+        },
+        "webgpuFilterWeights": {
+          "positions": 257,
+          "distinctWeights": 257,
+          "impliedSubtexelBits": 8,
+          "weights": [
+            0, 0.003906309604644775, 0.00781261920928955, 0.011718928813934326, 0.0156252384185791,
+            0.019531548023223877, 0.023437857627868652, 0.027344167232513428, 0.0312504768371582, 0.03515678644180298,
+            0.039063096046447754, 0.04296940565109253, 0.046875715255737305, 0.05078202486038208, 0.054688334465026855,
+            0.05859464406967163, 0.0625009536743164, 0.06640726327896118, 0.07031357288360596, 0.07421988248825073,
+            0.07812619209289551, 0.08203250169754028, 0.08593881130218506, 0.08984512090682983, 0.09375143051147461,
+            0.09765774011611938, 0.10156404972076416, 0.10547035932540894, 0.10937666893005371, 0.11328297853469849,
+            0.11718928813934326, 0.12109559774398804, 0.1250019073486328, 0.1289082169532776, 0.13281452655792236,
+            0.13672083616256714, 0.14062714576721191, 0.1445334553718567, 0.14843976497650146, 0.15234607458114624,
+            0.15625238418579102, 0.1601586937904358, 0.16406500339508057, 0.16797131299972534, 0.17187762260437012,
+            0.1757839322090149, 0.17969024181365967, 0.18359655141830444, 0.18750286102294922, 0.191409170627594,
+            0.19531548023223877, 0.19922178983688354, 0.20312809944152832, 0.2070344090461731, 0.21094071865081787,
+            0.21484702825546265, 0.21875333786010742, 0.2226596474647522, 0.22656595706939697, 0.23047226667404175,
+            0.23437857627868652, 0.2382848858833313, 0.24219119548797607, 0.24609750509262085, 0.2500038146972656,
+            0.2539101243019104, 0.2578164339065552, 0.26172274351119995, 0.2656290531158447, 0.2695353627204895,
+            0.2734416723251343, 0.27734798192977905, 0.28125429153442383, 0.2851606011390686, 0.2890669107437134,
+            0.29297322034835815, 0.29687952995300293, 0.3007858395576477, 0.3046921491622925, 0.30859845876693726,
+            0.31250476837158203, 0.3164110779762268, 0.3203173875808716, 0.32422369718551636, 0.32813000679016113,
+            0.3320363163948059, 0.3359426259994507, 0.33984893560409546, 0.34375524520874023, 0.347661554813385,
+            0.3515678644180298, 0.35547417402267456, 0.35938048362731934, 0.3632867932319641, 0.3671931028366089,
+            0.37109941244125366, 0.37500572204589844, 0.3789120316505432, 0.382818341255188, 0.38672465085983276,
+            0.39063096046447754, 0.3945372700691223, 0.3984435796737671, 0.40234988927841187, 0.40625619888305664,
+            0.4101625084877014, 0.4140688180923462, 0.41797512769699097, 0.42188143730163574, 0.4257877469062805,
+            0.4296940565109253, 0.43360036611557007, 0.43750667572021484, 0.4414129853248596, 0.4453192949295044,
+            0.44922560453414917, 0.45313191413879395, 0.4570382237434387, 0.4609445333480835, 0.46485084295272827,
+            0.46875715255737305, 0.4726634621620178, 0.4765697717666626, 0.4804760813713074, 0.48438239097595215,
+            0.4882887005805969, 0.4921950101852417, 0.4961013197898865, 0.5000076293945312, 0.5038986802101135,
+            0.5078049898147583, 0.5117112994194031, 0.5156176090240479, 0.5195239186286926, 0.5234302282333374,
+            0.5273365378379822, 0.531242847442627, 0.5351491570472717, 0.5390554666519165, 0.5429617762565613,
+            0.546868085861206, 0.5507743954658508, 0.5546807050704956, 0.5585870146751404, 0.5624933242797852,
+            0.5663996338844299, 0.5703059434890747, 0.5742122530937195, 0.5781185626983643, 0.582024872303009,
+            0.5859311819076538, 0.5898374915122986, 0.5937438011169434, 0.5976501107215881, 0.6015564203262329,
+            0.6054627299308777, 0.6093690395355225, 0.6132753491401672, 0.617181658744812, 0.6210879683494568,
+            0.6249942779541016, 0.6289005875587463, 0.6328068971633911, 0.6367132067680359, 0.6406195163726807,
+            0.6445258259773254, 0.6484321355819702, 0.652338445186615, 0.6562447547912598, 0.6601510643959045,
+            0.6640573740005493, 0.6679636836051941, 0.6718699932098389, 0.6757763028144836, 0.6796826124191284,
+            0.6835889220237732, 0.687495231628418, 0.6914015412330627, 0.6953078508377075, 0.6992141604423523,
+            0.7031204700469971, 0.7070267796516418, 0.7109330892562866, 0.7148393988609314, 0.7187457084655762,
+            0.722652018070221, 0.7265583276748657, 0.7304646372795105, 0.7343709468841553, 0.7382772564888,
+            0.7421835660934448, 0.7460898756980896, 0.7499961853027344, 0.7539024949073792, 0.7578088045120239,
+            0.7617151141166687, 0.7656214237213135, 0.7695277333259583, 0.773434042930603, 0.7773403525352478,
+            0.7812466621398926, 0.7851529717445374, 0.7890592813491821, 0.7929655909538269, 0.7968719005584717,
+            0.8007782101631165, 0.8046845197677612, 0.808590829372406, 0.8124971389770508, 0.8164034485816956,
+            0.8203097581863403, 0.8242160677909851, 0.8281223773956299, 0.8320286870002747, 0.8359349966049194,
+            0.8398413062095642, 0.843747615814209, 0.8476539254188538, 0.8515602350234985, 0.8554665446281433,
+            0.8593728542327881, 0.8632791638374329, 0.8671854734420776, 0.8710917830467224, 0.8749980926513672,
+            0.878904402256012, 0.8828107118606567, 0.8867170214653015, 0.8906233310699463, 0.8945296406745911,
+            0.8984359502792358, 0.9023422598838806, 0.9062485694885254, 0.9101548790931702, 0.9140611886978149,
+            0.9179674983024597, 0.9218738079071045, 0.9257801175117493, 0.929686427116394, 0.9335927367210388,
+            0.9374990463256836, 0.9414053559303284, 0.9453116655349731, 0.9492179751396179, 0.9531242847442627,
+            0.9570305943489075, 0.9609369039535522, 0.964843213558197, 0.9687495231628418, 0.9726558327674866,
+            0.9765621423721313, 0.9804684519767761, 0.9843747615814209, 0.9882810711860657, 0.9921873807907104,
+            0.9960936903953552, 1
+          ]
+        },
+        "webgl": {
+          "stage": "vertex (transform feedback)",
+          "inputs": 65536,
+          "inputsSha256": "3a4f627bce2d5c7f51827c06bb1c47f34c18fec194d4c4a6626611b1209e31b7",
+          "functions": [
+            {
+              "function": "sin",
+              "domain": "normal fp32 inputs in the function domain (v0.1.0 definition, kept for comparability)",
+              "inDomain": 33942,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 4284,
+              "nanInDomain": 0,
+              "metric": "per-range",
+              "reference": "correctly rounded fp32 of the JavaScript double result; absolute and relative error against the double result",
+              "ranges": [
+                {
+                  "range": "core |x| <= pi",
+                  "metric": "abs",
+                  "n": 33942,
+                  "bitExact": 4284,
+                  "nan": 0,
+                  "maxAbsError": 3.2240367676961146e-7,
+                  "meanAbsError": 6.482282211222002e-8,
+                  "p99AbsError": 2.4848382385034284e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "sin/cos: absolute error <= 2^-11 inside [-pi, pi]",
+                      "violations": 0
+                    },
+                    {
+                      "spec": "d3d11",
+                      "bound": "sincos: absolute error <= 0.0008 in [-100pi, 100pi]",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "wide pi < |x| <= 100pi",
+                  "metric": "abs",
+                  "n": 19027,
+                  "bitExact": 245,
+                  "nan": 0,
+                  "maxAbsError": 0.000034471777715894616,
+                  "meanAbsError": 0.000002731237896595864,
+                  "p99AbsError": 0.000013986322331099865,
+                  "specChecks": [
+                    {
+                      "spec": "d3d11",
+                      "bound": "sincos: absolute error <= 0.0008 in [-100pi, 100pi]",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "beyond |x| > 100pi",
+                  "metric": "abs",
+                  "n": 12520,
+                  "bitExact": 1,
+                  "nan": 0,
+                  "maxAbsError": 1.7194795309431328,
+                  "meanAbsError": 0.35452662734510065,
+                  "p99AbsError": 0.9996888267212557,
+                  "specChecks": [],
+                  "note": "no spec bound; shows range reduction"
+                }
+              ],
+              "notSummarised": 0,
+              "outputSha256": "846d65a6a7aa28f076adccd1a61299485b2a7e7b80edea701ee64f64f0c28ad8"
+            },
+            {
+              "function": "cos",
+              "domain": "normal fp32 inputs in the function domain (v0.1.0 definition, kept for comparability)",
+              "inDomain": 33942,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 13189,
+              "nanInDomain": 0,
+              "metric": "per-range",
+              "reference": "correctly rounded fp32 of the JavaScript double result; absolute and relative error against the double result",
+              "ranges": [
+                {
+                  "range": "core |x| <= pi",
+                  "metric": "abs",
+                  "n": 33942,
+                  "bitExact": 13189,
+                  "nan": 0,
+                  "maxAbsError": 3.8022887333122313e-7,
+                  "meanAbsError": 6.233749325669378e-8,
+                  "p99AbsError": 2.831432912575593e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "sin/cos: absolute error <= 2^-11 inside [-pi, pi]",
+                      "violations": 0
+                    },
+                    {
+                      "spec": "d3d11",
+                      "bound": "sincos: absolute error <= 0.0008 in [-100pi, 100pi]",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "wide pi < |x| <= 100pi",
+                  "metric": "abs",
+                  "n": 19027,
+                  "bitExact": 278,
+                  "nan": 0,
+                  "maxAbsError": 0.000035407666781520075,
+                  "meanAbsError": 0.0000027420573424685473,
+                  "p99AbsError": 0.000013517930532613853,
+                  "specChecks": [
+                    {
+                      "spec": "d3d11",
+                      "bound": "sincos: absolute error <= 0.0008 in [-100pi, 100pi]",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "beyond |x| > 100pi",
+                  "metric": "abs",
+                  "n": 12520,
+                  "bitExact": 1,
+                  "nan": 0,
+                  "maxAbsError": 1.999999995248737,
+                  "meanAbsError": 0.5478487672576499,
+                  "p99AbsError": 1.9980019919862153,
+                  "specChecks": [],
+                  "note": "no spec bound; shows range reduction"
+                }
+              ],
+              "notSummarised": 0,
+              "outputSha256": "f9e78b4e55d791d463cdbbcf2c61224666fa75f970cd2f21a8ad7a5b6dbd75a6"
+            },
+            {
+              "function": "tan",
+              "domain": "normal fp32 inputs in the function domain (v0.1.0 definition, kept for comparability)",
+              "inDomain": 24568,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 969,
+              "nanInDomain": 0,
+              "metric": "per-range",
+              "reference": "correctly rounded fp32 of the JavaScript double result; absolute and relative error against the double result",
+              "ranges": [
+                {
+                  "range": "tiny |x| < 2^-12",
+                  "metric": "abs+ulp",
+                  "n": 10556,
+                  "bitExact": 0,
+                  "nan": 0,
+                  "maxAbsError": 1.871467247867284e-7,
+                  "meanAbsError": 3.578447205211457e-8,
+                  "p99AbsError": 1.8019091064711522e-7,
+                  "maxUlp": 876954855,
+                  "meanUlp": 276572643.4395,
+                  "p50Ulp": 180951911,
+                  "p99Ulp": 864694986,
+                  "ulpHistogram": {
+                    "0": 0,
+                    "1": 0,
+                    "2": 0,
+                    "3-4": 0,
+                    "5-16": 1,
+                    "17-256": 43,
+                    "257-4096": 303,
+                    ">4096": 10209
+                  },
+                  "maxRelError": 1,
+                  "outputEqualsInput": 0,
+                  "specChecks": [],
+                  "note": "Vulkan: inherited from sin()/cos(), so about 2^-11 absolute; correctly rounded tan(x) equals x here"
+                },
+                {
+                  "range": "core 2^-12 <= |x| < 1.5",
+                  "metric": "ulp",
+                  "n": 14012,
+                  "bitExact": 969,
+                  "nan": 0,
+                  "maxUlp": 6063,
+                  "meanUlp": 169.847,
+                  "p50Ulp": 5,
+                  "p99Ulp": 4010,
+                  "ulpHistogram": {
+                    "0": 969,
+                    "1": 1897,
+                    "2": 1556,
+                    "3-4": 2248,
+                    "5-16": 3082,
+                    "17-256": 2915,
+                    "257-4096": 1212,
+                    ">4096": 133
+                  },
+                  "maxAbsError": 0.000026712762387859357,
+                  "maxRelError": 0.0007150000764253893,
+                  "specChecks": [],
+                  "note": "Vulkan: inherited from sin()/cos(); no direct bound"
+                }
+              ],
+              "notSummarised": 40921,
+              "outputSha256": "753fa06132b6b4df85ef3cf94af4f7a42606ac703142e2b32c2e8d8de0fb30bc"
+            },
+            {
+              "function": "exp",
+              "domain": "normal fp32 inputs in the function domain (v0.1.0 definition, kept for comparability)",
+              "inDomain": 48759,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 24198,
+              "nanInDomain": 0,
+              "metric": "per-range",
+              "reference": "correctly rounded fp32 of the JavaScript double result; absolute and relative error against the double result",
+              "ranges": [
+                {
+                  "range": "|x| <= 1",
+                  "metric": "ulp",
+                  "n": 21582,
+                  "bitExact": 17555,
+                  "nan": 0,
+                  "maxUlp": 2,
+                  "meanUlp": 0.1889,
+                  "p50Ulp": 0,
+                  "p99Ulp": 1,
+                  "ulpHistogram": {
+                    "0": 17555,
+                    "1": 3978,
+                    "2": 49,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 3.0021173769156917e-7,
+                  "maxRelError": 1.384027852723188e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "exp/exp2: <= 3 + 2|x| ULP",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "1 < |x| < 80",
+                  "metric": "ulp",
+                  "n": 27177,
+                  "bitExact": 6643,
+                  "nan": 0,
+                  "maxUlp": 59,
+                  "meanUlp": 6.0986,
+                  "p50Ulp": 1,
+                  "p99Ulp": 42,
+                  "ulpHistogram": {
+                    "0": 6643,
+                    "1": 7245,
+                    "2": 2000,
+                    "3-4": 2000,
+                    "5-16": 5865,
+                    "17-256": 3424,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 1.733941160153075e29,
+                  "maxRelError": 0.0000036646599533687343,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "exp/exp2: <= 3 + 2|x| ULP",
+                      "violations": 0
+                    }
+                  ]
+                }
+              ],
+              "notSummarised": 16730,
+              "outputSha256": "88034d7df4f2a8103494856070d97d96dce9b98badcd06491327560f021042cb"
+            },
+            {
+              "function": "exp2",
+              "domain": "normal fp32 inputs in the function domain (v0.1.0 definition, kept for comparability)",
+              "inDomain": 52307,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 33047,
+              "nanInDomain": 0,
+              "metric": "per-range",
+              "reference": "correctly rounded fp32 of the JavaScript double result; absolute and relative error against the double result",
+              "ranges": [
+                {
+                  "range": "|x| <= 1",
+                  "metric": "ulp",
+                  "n": 21582,
+                  "bitExact": 17709,
+                  "nan": 0,
+                  "maxUlp": 2,
+                  "meanUlp": 0.1795,
+                  "p50Ulp": 0,
+                  "p99Ulp": 1,
+                  "ulpHistogram": {
+                    "0": 17709,
+                    "1": 3871,
+                    "2": 2,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 1.562013951517116e-7,
+                  "maxRelError": 1.3485562246264286e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "exp/exp2: <= 3 + 2|x| ULP",
+                      "violations": 0
+                    },
+                    {
+                      "spec": "d3d11",
+                      "bound": "exp (base 2) instruction: relative error <= 2^-21",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "1 < |x| < 120",
+                  "metric": "ulp",
+                  "n": 30725,
+                  "bitExact": 15338,
+                  "nan": 0,
+                  "maxUlp": 2,
+                  "meanUlp": 0.5076,
+                  "p50Ulp": 1,
+                  "p99Ulp": 1,
+                  "ulpHistogram": {
+                    "0": 15338,
+                    "1": 15178,
+                    "2": 209,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 7.331284642031347e28,
+                  "maxRelError": 1.415812652176686e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "exp/exp2: <= 3 + 2|x| ULP",
+                      "violations": 0
+                    },
+                    {
+                      "spec": "d3d11",
+                      "bound": "exp (base 2) instruction: relative error <= 2^-21",
+                      "violations": 0
+                    }
+                  ]
+                }
+              ],
+              "notSummarised": 13182,
+              "outputSha256": "1758bfeb70573ee1a8baac05105dec627ceee0cdd4603394466fdbbab7db0ad0"
+            },
+            {
+              "function": "log",
+              "domain": "normal fp32 inputs in the function domain (v0.1.0 definition, kept for comparability)",
+              "inDomain": 40908,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 20611,
+              "nanInDomain": 0,
+              "metric": "per-range",
+              "reference": "correctly rounded fp32 of the JavaScript double result; absolute and relative error against the double result",
+              "ranges": [
+                {
+                  "range": "near 1: [0.5, 2]",
+                  "metric": "abs",
+                  "n": 4956,
+                  "bitExact": 1176,
+                  "nan": 0,
+                  "maxAbsError": 1.5817327259082248e-7,
+                  "meanAbsError": 4.1467501408748415e-8,
+                  "p99AbsError": 1.1395725185714412e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "log/log2: absolute error < 2^-21 inside [0.5, 2]",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "(0, 0.5)",
+                  "metric": "ulp",
+                  "n": 13075,
+                  "bitExact": 5732,
+                  "nan": 0,
+                  "maxUlp": 3,
+                  "meanUlp": 0.6173,
+                  "p50Ulp": 1,
+                  "p99Ulp": 2,
+                  "ulpHistogram": {
+                    "0": 5732,
+                    "1": 6628,
+                    "2": 702,
+                    "3-4": 13,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 0.000008645765333881172,
+                  "maxRelError": 2.494426857515247e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "log/log2: 3 ULP outside [0.5, 2]",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "(2, +inf)",
+                  "metric": "ulp",
+                  "n": 22877,
+                  "bitExact": 13703,
+                  "nan": 0,
+                  "maxUlp": 2,
+                  "meanUlp": 0.4122,
+                  "p50Ulp": 0,
+                  "p99Ulp": 2,
+                  "ulpHistogram": {
+                    "0": 13703,
+                    "1": 8917,
+                    "2": 257,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 0.000008468508582382128,
+                  "maxRelError": 1.515937509326735e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "log/log2: 3 ULP outside [0.5, 2]",
+                      "violations": 0
+                    }
+                  ]
+                }
+              ],
+              "notSummarised": 24581,
+              "outputSha256": "031378f947592aebfcfc19d443edaabe44b2680ad14d20a7d9ac206a4f6f8862"
+            },
+            {
+              "function": "log2",
+              "domain": "normal fp32 inputs in the function domain (v0.1.0 definition, kept for comparability)",
+              "inDomain": 40908,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 20402,
+              "nanInDomain": 0,
+              "metric": "per-range",
+              "reference": "correctly rounded fp32 of the JavaScript double result; absolute and relative error against the double result",
+              "ranges": [
+                {
+                  "range": "near 1: [0.5, 2]",
+                  "metric": "abs",
+                  "n": 4956,
+                  "bitExact": 1138,
+                  "nan": 0,
+                  "maxAbsError": 2.0546092793782833e-7,
+                  "meanAbsError": 5.7886588720543825e-8,
+                  "p99AbsError": 1.5775954387287072e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "log/log2: absolute error < 2^-21 inside [0.5, 2]",
+                      "violations": 0
+                    },
+                    {
+                      "spec": "d3d11",
+                      "bound": "log (base 2) instruction: absolute error <= 2^-21 for x in [0.5, 2]",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "(0, 0.5)",
+                  "metric": "ulp",
+                  "n": 13075,
+                  "bitExact": 5160,
+                  "nan": 0,
+                  "maxUlp": 2,
+                  "meanUlp": 0.6165,
+                  "p50Ulp": 1,
+                  "p99Ulp": 2,
+                  "ulpHistogram": {
+                    "0": 5160,
+                    "1": 7769,
+                    "2": 146,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 0.00000771968146295876,
+                  "maxRelError": 2.1389645076278453e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "log/log2: 3 ULP outside [0.5, 2]",
+                      "violations": 0
+                    },
+                    {
+                      "spec": "d3d11",
+                      "bound": "log (base 2) instruction: relative error <= 2^-21 outside [0.5, 2]",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "(2, +inf)",
+                  "metric": "ulp",
+                  "n": 22877,
+                  "bitExact": 14104,
+                  "nan": 0,
+                  "maxUlp": 1,
+                  "meanUlp": 0.3835,
+                  "p50Ulp": 0,
+                  "p99Ulp": 1,
+                  "ulpHistogram": {
+                    "0": 14104,
+                    "1": 8773,
+                    "2": 0,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 0.000007612101711629293,
+                  "maxRelError": 1.3730837757897046e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "log/log2: 3 ULP outside [0.5, 2]",
+                      "violations": 0
+                    },
+                    {
+                      "spec": "d3d11",
+                      "bound": "log (base 2) instruction: relative error <= 2^-21 outside [0.5, 2]",
+                      "violations": 0
+                    }
+                  ]
+                }
+              ],
+              "notSummarised": 24581,
+              "outputSha256": "6c387ce43616825be20d95ba63d36f6b0aed9832f5f14b01648dd7b19649b42e"
+            },
+            {
+              "function": "sqrt",
+              "domain": "normal fp32 inputs in the function domain (v0.1.0 definition, kept for comparability)",
+              "inDomain": 40908,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 34088,
+              "nanInDomain": 0,
+              "metric": "per-range",
+              "reference": "correctly rounded fp32 of the JavaScript double result; absolute and relative error against the double result",
+              "ranges": [
+                {
+                  "range": "[2^-126, 1)",
+                  "metric": "ulp",
+                  "n": 14861,
+                  "bitExact": 12400,
+                  "nan": 0,
+                  "maxUlp": 1,
+                  "meanUlp": 0.1656,
+                  "p50Ulp": 0,
+                  "p99Ulp": 1,
+                  "ulpHistogram": {
+                    "0": 12400,
+                    "1": 2461,
+                    "2": 0,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 5.351196374903111e-8,
+                  "maxRelError": 9.769680952289101e-8,
+                  "specChecks": [
+                    {
+                      "spec": "d3d11",
+                      "bound": "sqrt: 1 ULP",
+                      "violations": 0
+                    }
+                  ],
+                  "note": "Vulkan: inherited from 1.0 / inversesqrt()"
+                },
+                {
+                  "range": "[1, +inf)",
+                  "metric": "ulp",
+                  "n": 26047,
+                  "bitExact": 21688,
+                  "nan": 0,
+                  "maxUlp": 1,
+                  "meanUlp": 0.1674,
+                  "p50Ulp": 0,
+                  "p99Ulp": 1,
+                  "ulpHistogram": {
+                    "0": 21688,
+                    "1": 4359,
+                    "2": 0,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 814624933888,
+                  "maxRelError": 9.893603101807969e-8,
+                  "specChecks": [
+                    {
+                      "spec": "d3d11",
+                      "bound": "sqrt: 1 ULP",
+                      "violations": 0
+                    }
+                  ],
+                  "note": "Vulkan: inherited from 1.0 / inversesqrt()"
+                }
+              ],
+              "notSummarised": 24581,
+              "outputSha256": "574384d2980ff2483883f31b5b75eada95ecadff82f0baa00689a4ccf489fefe"
+            },
+            {
+              "function": "inverseSqrt",
+              "domain": "normal fp32 inputs in the function domain (v0.1.0 definition, kept for comparability)",
+              "inDomain": 40908,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 31682,
+              "nanInDomain": 0,
+              "metric": "per-range",
+              "reference": "correctly rounded fp32 of the JavaScript double result; absolute and relative error against the double result",
+              "ranges": [
+                {
+                  "range": "[2^-126, 1)",
+                  "metric": "ulp",
+                  "n": 14861,
+                  "bitExact": 11539,
+                  "nan": 0,
+                  "maxUlp": 1,
+                  "meanUlp": 0.2235,
+                  "p50Ulp": 0,
+                  "p99Ulp": 1,
+                  "ulpHistogram": {
+                    "0": 11539,
+                    "1": 3322,
+                    "2": 0,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 618669368320,
+                  "maxRelError": 1.1422274209357722e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "inversesqrt: 2 ULP",
+                      "violations": 0
+                    },
+                    {
+                      "spec": "d3d11",
+                      "bound": "rsq: relative error <= 2^-21",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "[1, +inf)",
+                  "metric": "ulp",
+                  "n": 26047,
+                  "bitExact": 20143,
+                  "nan": 0,
+                  "maxUlp": 1,
+                  "meanUlp": 0.2267,
+                  "p50Ulp": 0,
+                  "p99Ulp": 1,
+                  "ulpHistogram": {
+                    "0": 20143,
+                    "1": 5904,
+                    "2": 0,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 8.522905703411965e-8,
+                  "maxRelError": 1.214717778021904e-7,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "inversesqrt: 2 ULP",
+                      "violations": 0
+                    },
+                    {
+                      "spec": "d3d11",
+                      "bound": "rsq: relative error <= 2^-21",
+                      "violations": 0
+                    }
+                  ]
+                }
+              ],
+              "notSummarised": 24581,
+              "outputSha256": "29be1cf4f2527fe2cad527f6827643e9130848e4d109bafd792c4a256e0bc48b"
+            },
+            {
+              "function": "atan",
+              "domain": "normal fp32 inputs in the function domain (v0.1.0 definition, kept for comparability)",
+              "inDomain": 65489,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 9194,
+              "nanInDomain": 0,
+              "metric": "per-range",
+              "reference": "correctly rounded fp32 of the JavaScript double result; absolute and relative error against the double result",
+              "ranges": [
+                {
+                  "range": "tiny |x| < 2^-12",
+                  "metric": "abs+ulp",
+                  "n": 10556,
+                  "bitExact": 0,
+                  "nan": 0,
+                  "maxAbsError": 3.267876571826241e-8,
+                  "meanAbsError": 2.1264267567342e-9,
+                  "p99AbsError": 2.8082125824187678e-8,
+                  "maxUlp": 2248,
+                  "meanUlp": 1665.4061,
+                  "p50Ulp": 1655,
+                  "p99Ulp": 2236,
+                  "ulpHistogram": {
+                    "0": 0,
+                    "1": 0,
+                    "2": 0,
+                    "3-4": 0,
+                    "5-16": 0,
+                    "17-256": 0,
+                    "257-4096": 10556,
+                    ">4096": 0
+                  },
+                  "maxRelError": 0.00013404877032865257,
+                  "outputEqualsInput": 0,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "atan: 4096 ULP",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "2^-12 <= |x| <= 1",
+                  "metric": "ulp",
+                  "n": 11026,
+                  "bitExact": 5,
+                  "nan": 0,
+                  "maxUlp": 2247,
+                  "meanUlp": 833.9554,
+                  "p50Ulp": 624,
+                  "p99Ulp": 2191,
+                  "ulpHistogram": {
+                    "0": 5,
+                    "1": 19,
+                    "2": 11,
+                    "3-4": 29,
+                    "5-16": 157,
+                    "17-256": 3881,
+                    "257-4096": 6924,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 0.00001151458117493176,
+                  "maxRelError": 0.00013407258264805705,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "atan: 4096 ULP",
+                      "violations": 0
+                    }
+                  ]
+                },
+                {
+                  "range": "|x| > 1",
+                  "metric": "ulp",
+                  "n": 43907,
+                  "bitExact": 9189,
+                  "nan": 0,
+                  "maxUlp": 192,
+                  "meanUlp": 37.7688,
+                  "p50Ulp": 20,
+                  "p99Ulp": 186,
+                  "ulpHistogram": {
+                    "0": 9189,
+                    "1": 2538,
+                    "2": 553,
+                    "3-4": 581,
+                    "5-16": 6605,
+                    "17-256": 24441,
+                    "257-4096": 0,
+                    ">4096": 0
+                  },
+                  "maxAbsError": 0.000011609643719712182,
+                  "maxRelError": 0.000014466927639967284,
+                  "specChecks": [
+                    {
+                      "spec": "vulkan",
+                      "bound": "atan: 4096 ULP",
+                      "violations": 0
+                    }
+                  ]
+                }
+              ],
+              "notSummarised": 0,
+              "outputSha256": "587f6cc7eb9c3b87704543343c2749b71e7fa4010161733fbbe26b425f48e212"
+            }
+          ],
+          "special": {
+            "fmaContraction": "0x33800000",
+            "denormalInputTimesOne": "0x00000000",
+            "denormalProduct": "0x00000000",
+            "zeroDivZero": "0x7fffffff",
+            "oneDivThree": "0x3eaaaaab",
+            "sqrt2": "0x3fb504f3",
+            "overflowProduct": "0x7f800000",
+            "minNaN1": "0x3f800000",
+            "interpretation": {
+              "fmaContracted": true,
+              "denormalInputFlushed": true,
+              "denormalOutputFlushed": true,
+              "divisionCorrectlyRounded": true,
+              "sqrtCorrectlyRounded": true
+            }
+          }
+        }
+      },
+      "pixels": {
+        "scenes": [
+          {
+            "scene": "webgl-triangles-msaa",
+            "variantId": "webgl2-rb4x",
+            "implementation": "kit-v0",
+            "variant": "kit-v0: 48 thin triangles, explicit 4x MSAA renderbuffer resolved by blit",
+            "width": 256,
+            "height": 256,
+            "rgbaSha256": "dfaae919639f867540efc2ebd1c7a7610233b17d8686306d3e8faa5197fb0c96",
+            "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-030845/webgl-triangles-msaa--webgl2-rb4x.png"
+          },
+          {
+            "scene": "webgl-triangles-msaa",
+            "variantId": "webgl2-rb8x",
+            "implementation": "kit-v0.2",
+            "variant": "kit-v0.2: 48 thin triangles, explicit 8x MSAA renderbuffer resolved by blit",
+            "width": 256,
+            "height": 256,
+            "rgbaSha256": "5ecf3af4c0f0abd6331eb0759eae2134c6e7f600d3882efd886ec99e55c73172",
+            "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-030845/webgl-triangles-msaa--webgl2-rb8x.png"
+          },
+          {
+            "scene": "webgl-triangles-msaa",
+            "variantId": "webgl-default-fb-aa-on",
+            "implementation": "kit-v0.2",
+            "variant": "kit-v0.2: 48 thin triangles, WebGL 1 default framebuffer, antialias true",
+            "details": {
+              "contextAntialias": true,
+              "samples": 4,
+              "sampleBuffers": 1
+            },
+            "width": 256,
+            "height": 256,
+            "rgbaSha256": "dfaae919639f867540efc2ebd1c7a7610233b17d8686306d3e8faa5197fb0c96",
+            "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-030845/webgl-triangles-msaa--webgl-default-fb-aa-on.png"
+          },
+          {
+            "scene": "webgl-triangles-msaa",
+            "variantId": "webgl-default-fb-aa-off",
+            "implementation": "kit-v0.2",
+            "variant": "kit-v0.2: 48 thin triangles, WebGL 1 default framebuffer, antialias false",
+            "details": {
+              "contextAntialias": false,
+              "samples": 0,
+              "sampleBuffers": 0
+            },
+            "width": 256,
+            "height": 256,
+            "rgbaSha256": "956167c4ff66601612eedd98719485128962b907c106f80f59c389ce9a5b7841",
+            "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-030845/webgl-triangles-msaa--webgl-default-fb-aa-off.png"
+          },
+          {
+            "scene": "webgl-triangles-msaa",
+            "variantId": "webgl2-default-fb-aa-on",
+            "implementation": "kit-v0.2",
+            "variant": "kit-v0.2: 48 thin triangles, WebGL 2 default framebuffer, antialias true",
+            "details": {
+              "contextAntialias": true,
+              "samples": 4,
+              "sampleBuffers": 1
+            },
+            "width": 256,
+            "height": 256,
+            "rgbaSha256": "dfaae919639f867540efc2ebd1c7a7610233b17d8686306d3e8faa5197fb0c96",
+            "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-030845/webgl-triangles-msaa--webgl2-default-fb-aa-on.png"
+          },
+          {
+            "scene": "webgl-triangles-msaa",
+            "variantId": "webgl2-default-fb-aa-off",
+            "implementation": "kit-v0.2",
+            "variant": "kit-v0.2: 48 thin triangles, WebGL 2 default framebuffer, antialias false",
+            "details": {
+              "contextAntialias": false,
+              "samples": 0,
+              "sampleBuffers": 0
+            },
+            "width": 256,
+            "height": 256,
+            "rgbaSha256": "956167c4ff66601612eedd98719485128962b907c106f80f59c389ce9a5b7841",
+            "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-030845/webgl-triangles-msaa--webgl2-default-fb-aa-off.png"
+          },
+          {
+            "scene": "webgl-precision",
+            "variantId": "highp-hash",
+            "implementation": "kit-v0",
+            "variant": "kit-v0: full-screen highp transcendental/fract hash shader",
+            "width": 256,
+            "height": 256,
+            "rgbaSha256": "0cc86cd3389db90ab278475368269a011f01e2e3fb99c6902ccbc653739872cc",
+            "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-030845/webgl-precision--highp-hash.png"
+          },
+          {
+            "scene": "webgl-texture-filtering",
+            "variantId": "perspective-trilinear-aniso16",
+            "implementation": "kit-v0.2",
+            "variant": "kit-v0.2: true-perspective receding checkerboard plane (per-vertex w), trilinear + 16x anisotropic",
+            "details": {
+              "anisotropyRequested": true,
+              "anisotropyApplied": true
+            },
+            "width": 256,
+            "height": 256,
+            "rgbaSha256": "965cb82b447f977a0d17d1f0b3185cc3e243fc53b10aede8b0be397aba00103d",
+            "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-030845/webgl-texture-filtering--perspective-trilinear-aniso16.png"
+          },
+          {
+            "scene": "webgl-texture-filtering",
+            "variantId": "perspective-trilinear",
+            "implementation": "kit-v0.2",
+            "variant": "kit-v0.2: true-perspective receding checkerboard plane (per-vertex w), trilinear",
+            "details": {
+              "anisotropyRequested": false,
+              "anisotropyApplied": false
+            },
+            "width": 256,
+            "height": 256,
+            "rgbaSha256": "2839490389df24afdcecdfbe03bdb637fe620cf12573b9935a4433471d178d29",
+            "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-030845/webgl-texture-filtering--perspective-trilinear.png"
+          },
+          {
+            "scene": "webgpu-basic",
+            "variantId": "vertex-colour-msaa4",
+            "implementation": "kit-v0",
+            "variant": "kit-v0: vertex-colour triangle, 4x MSAA resolve, rgba8unorm",
+            "width": 256,
+            "height": 256,
+            "rgbaSha256": "4c8c615dc99b835fa7c48faaeae935c8db9ce5a48be68c46a98b39c817d9d57c",
+            "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-030845/webgpu-basic--vertex-colour-msaa4.png"
+          },
+          {
+            "scene": "webgpu-basic",
+            "variantId": "storage-write-linear-sampler-msaa4",
+            "implementation": "kit-v0.2",
+            "variant": "kit-v0.2: compute pass writes a 64x64 rgba8unorm storage texture; a rotated quad samples it (linear, repeat x2.5) into a 4x MSAA target, resolved",
+            "width": 256,
+            "height": 256,
+            "rgbaSha256": "ae407f164f5d9ab7868174f96f837c48683baf05abcf6ecd9ee4b14e1026a9cb",
+            "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-030845/webgpu-basic--storage-write-linear-sampler-msaa4.png"
+          },
+          {
+            "scene": "canvas2d-paths",
+            "variantId": "basic",
+            "implementation": "kit-v0",
+            "variant": "kit-v0: gradient, arc, bezier, shadowed rect (no text)",
+            "width": 300,
+            "height": 150,
+            "rgbaSha256": "75057e01b312c54b80c06be642588acfb80a4f6d699f995afae8bca65592f539",
+            "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-030845/canvas2d-paths--basic.png"
+          },
+          {
+            "scene": "canvas2d-images-filters",
+            "variantId": "smoothing-and-filters",
+            "implementation": "kit-v0.2",
+            "variant": "kit-v0.2: 32px synthetic image upscaled x3 and 128px one-pixel checker downscaled to 64px with smoothing off/low/medium/high; ctx.filter blur, drop-shadow, contrast+saturate+hue-rotate, grayscale+brightness (no text, no external images)",
+            "details": {
+              "filterSupported": true
+            },
+            "width": 384,
+            "height": 256,
+            "rgbaSha256": "c0b4b6768c57a4dc3fcd364d2ec9c1979c0da6e0fa83aad5d29ee30c190b28d6",
+            "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-030845/canvas2d-images-filters--smoothing-and-filters.png"
+          },
+          {
+            "scene": "canvas2d-p3",
+            "variantId": "p3-swatches",
+            "implementation": "kit-v0.2",
+            "variant": "kit-v0.2: display-p3 canvas with p3 red/green, sRGB red and a p3-blue to sRGB-yellow gradient; rgbaSha256 is the display-p3 readback",
+            "details": {
+              "contextColorSpace": "display-p3",
+              "p3ReadbackColorSpace": "display-p3",
+              "srgbReadbackSha256": "7b72fd409cd8d9ea6328e3f873df2657f006e52be1599a1e88c412d8d95f03f8"
+            },
+            "width": 128,
+            "height": 64,
+            "rgbaSha256": "7d52238d8a497340ed6462e0a36f1dbc22f08d63aa1b29eedf7729c615981e80",
+            "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-030845/canvas2d-p3--p3-swatches.png"
+          },
+          {
+            "scene": "color-gradients-banding",
+            "variantId": "canvas2d-gradients",
+            "implementation": "kit-v0.2",
+            "variant": "kit-v0.2 proxy: Canvas 2D long linear gradients (16->48 grey over 512px; black->white), radial, conic, and a transparent-to-opaque gradient over a checker",
+            "details": {
+              "conicGradientSupported": true
+            },
+            "width": 512,
+            "height": 320,
+            "rgbaSha256": "f22ba51b6ca1c9bfe75ff185ee86178d7b764b2486081b0ed6d524af6dbd2814",
+            "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-030845/color-gradients-banding--canvas2d-gradients.png"
+          },
+          {
+            "scene": "compositing-blend-modes",
+            "variantId": "canvas2d-composite-ops",
+            "implementation": "kit-v0.2",
+            "variant": "kit-v0.2 proxy: 16 Canvas 2D globalCompositeOperation blend modes (gradient circle over gradient tile) and per-shape alpha vs an opacity group",
+            "details": {
+              "modesSupported": 16,
+              "modesTested": 16
+            },
+            "width": 256,
+            "height": 320,
+            "rgbaSha256": "d3d2336fc1925daee75fe5bc1658b2a50e74acb49aafbf7423d750732a560a11",
+            "png": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-030845/compositing-blend-modes--canvas2d-composite-ops.png"
+          }
+        ]
+      },
+      "D": {
+        "crossOriginIsolated": false,
+        "timerResolutionMs": 0.1,
+        "timestampQueryAvailable": true,
+        "protocol": {
+          "mode": "quick",
+          "warmup": 2,
+          "reps": 10,
+          "targetMs": 10,
+          "timerResolutionMs": 0.1,
+          "crossOriginIsolated": false,
+          "statistic": "median; p25/p75; MAD; distribution-free 95% interval for the median (binomial order statistics)",
+          "calibration": "work size scaled so one sample lasts about targetMs"
+        },
+        "webgpu": {
+          "fmaThroughput": {
+            "unit": "GFLOP/s",
+            "invocations": 4194304,
+            "iterations": 16,
+            "flopPerSample": 536870912,
+            "wallMs": 3.7,
+            "gflopsWall": 145.1002,
+            "gflopsWallCi95": [127.8264, 198.8411],
+            "samplesMs": [3.7, 4.2, 2.6, 2.7, 2.7, 4.2, 2.7, 3.7, 3.8, 3.7],
+            "stats": {
+              "n": 10,
+              "median": 3.7,
+              "p25": 2.7,
+              "p75": 3.775,
+              "min": 2.6,
+              "max": 4.2,
+              "mean": 3.4,
+              "sd": 0.6515,
+              "cv": 0.1916,
+              "mad": 0.5,
+              "ci95Median": [2.7, 4.2],
+              "ciCoverage": 0.9785
+            },
+            "timestampMs": 0.0655,
+            "gflopsTimestamp": 8196.5025,
+            "gflopsTimestampCi95": [8196.5025, 8196.5025],
+            "timestampSamplesMs": [0.0655, 0.0655, 0.0655, 0.1311, 0.0655, 0.0655, 0.0655, 0.0655, 0.0655, 0.0655],
+            "timestampStats": {
+              "n": 10,
+              "median": 0.0655,
+              "p25": 0.0655,
+              "p75": 0.0655,
+              "min": 0.0655,
+              "max": 0.1311,
+              "mean": 0.0721,
+              "sd": 0.0207,
+              "cv": 0.2875,
+              "mad": 0,
+              "ci95Median": [0.0655, 0.0655],
+              "ciCoverage": 0.9785
+            },
+            "timestampDurationGcdNs": 65536,
+            "repeats": 10,
+            "warmup": 2
+          },
+          "copyBandwidth": {
+            "unit": "GB/s (bytes read + written)",
+            "bufferBytes": 67108864,
+            "copiesPerSample": 2,
+            "wallMs": 2.95,
+            "gbps": 90.9951,
+            "gbpsCi95": [83.8861, 95.8698],
+            "samplesMs": [3, 2.9, 3.2, 2.7, 2.9, 2.9, 3.7, 2.8, 3.1, 3],
+            "stats": {
+              "n": 10,
+              "median": 2.95,
+              "p25": 2.9,
+              "p75": 3.075,
+              "min": 2.7,
+              "max": 3.7,
+              "mean": 3.02,
+              "sd": 0.2781,
+              "cv": 0.0921,
+              "mad": 0.1,
+              "ci95Median": [2.8, 3.2],
+              "ciCoverage": 0.9785
+            },
+            "repeats": 10,
+            "warmup": 2
+          }
+        },
+        "webgl": {
+          "blendFillRate": {
+            "unit": "Gpixel/s",
+            "quadsPerSample": 46,
+            "wallMs": 1.25,
+            "gpixps": 154.3504,
+            "gpixpsCi95": [120.5862, 175.3982],
+            "samplesMs": [1.2, 1.6, 1.5, 1.3, 1.1, 1.2, 1.4, 1.2, 1, 1.6],
+            "stats": {
+              "n": 10,
+              "median": 1.25,
+              "p25": 1.2,
+              "p75": 1.475,
+              "min": 1,
+              "max": 1.6,
+              "mean": 1.31,
+              "sd": 0.2079,
+              "cv": 0.1587,
+              "mad": 0.15,
+              "ci95Median": [1.1, 1.6],
+              "ciCoverage": 0.9785
+            },
+            "repeats": 10,
+            "warmup": 2
+          },
+          "drawCallOverhead": {
+            "unit": "microseconds per draw",
+            "drawsPerSample": 12121,
+            "wallMs": 2.15,
+            "usPerDraw": 0.1774,
+            "usPerDrawCi95": [0.1568, 0.2228],
+            "samplesMs": [2.9, 2.1, 1.8, 1.9, 2.2, 2.2, 1.9, 2.1, 2.5, 2.7],
+            "stats": {
+              "n": 10,
+              "median": 2.15,
+              "p25": 1.95,
+              "p75": 2.425,
+              "min": 1.8,
+              "max": 2.9,
+              "mean": 2.23,
+              "sd": 0.3622,
+              "cv": 0.1624,
+              "mad": 0.25,
+              "ci95Median": [1.9, 2.7],
+              "ciCoverage": 0.9785
+            },
+            "repeats": 10,
+            "warmup": 2
+          },
+          "shaderCompileLink": {
+            "unit": "ms per program (compile, link, first draw)",
+            "medianMs": 13.9,
+            "firstMs": 14.7,
+            "programs": 10,
+            "warmup": 2,
+            "samplesMs": [13.9, 13.3, 13.7, 14.2, 13.9, 12.8, 13.3, 13.9, 13.9, 14.4],
+            "stats": {
+              "n": 10,
+              "median": 13.9,
+              "p25": 13.4,
+              "p75": 13.9,
+              "min": 12.8,
+              "max": 14.4,
+              "mean": 13.73,
+              "sd": 0.4739,
+              "cv": 0.0345,
+              "mad": 0.25,
+              "ci95Median": [13.3, 14.2],
+              "ciCoverage": 0.9785
+            }
+          }
+        }
+      },
+      "E": {
+        "decodingInfo": {
+          "h264-high@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "h264-high@2160p60": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "hevc-main@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "hevc-main@2160p60": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "hevc-main10@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "hevc-main10@2160p60": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "vp9-p0@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "vp9-p0@2160p60": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "vp9-p2-10bit@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "vp9-p2-10bit@2160p60": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "av1-main-8bit@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "av1-main-8bit@2160p60": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "av1-main-10bit@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "av1-main-10bit@2160p60": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          }
+        },
+        "encodingInfo": {
+          "webrtc:h264@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": false
+          },
+          "webrtc:vp8@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": false
+          },
+          "webrtc:vp9@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": false
+          },
+          "webrtc:av1@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": false
+          },
+          "webrtc:hevc@1080p30": {
+            "supported": false,
+            "smooth": false,
+            "powerEfficient": false
+          },
+          "record:vp9@1080p30": {
+            "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+          },
+          "record:h264@1080p30": {
+            "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+          },
+          "record:av1@1080p30": {
+            "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+          }
+        },
+        "videoDecoderConfig": {
+          "h264:prefer-hardware": true,
+          "h264:prefer-software": true,
+          "hevc:prefer-hardware": true,
+          "hevc:prefer-software": false,
+          "vp9:prefer-hardware": true,
+          "vp9:prefer-software": true,
+          "av1:prefer-hardware": true,
+          "av1:prefer-software": true
+        },
+        "videoEncoderConfig": {
+          "h264:prefer-hardware": true,
+          "h264:prefer-software": true,
+          "hevc:prefer-hardware": false,
+          "hevc:prefer-software": false,
+          "vp9:prefer-hardware": false,
+          "vp9:prefer-software": true,
+          "av1:prefer-hardware": true,
+          "av1:prefer-software": true
+        }
+      }
+    },
+    "timingsMs": {
+      "webgl2": 260.7,
+      "webgl1": 28.7,
+      "webgpu-adapter": 5157.5,
+      "webgpu-adapter-low-power": 40.2,
+      "webgpu-adapter-high-performance": 0.3,
+      "webgpu-adapter-compat": 0.1,
+      "formats-webgl2": 238.1,
+      "formats-webgpu": 186.9,
+      "webgpu-device": 24.3,
+      "numerics-webgpu": 900.7,
+      "filter-weights-webgpu": 33.5,
+      "numerics-webgl": 174,
+      "sample-positions-webgl": 69.9,
+      "sample-positions-webgpu": 51.8,
+      "blend-rounding-rgba8": 36.7,
+      "blend-rounding-srgb8a8": 14.9,
+      "scene-webgl-triangles-msaa": 31.6,
+      "scene-webgl-triangles-msaa-rb8x": 13.7,
+      "scene-webgl-triangles-msaa-webgl1-aa-on": 22.7,
+      "scene-webgl-triangles-msaa-webgl1-aa-off": 13.5,
+      "scene-webgl-triangles-msaa-webgl2-aa-on": 20.8,
+      "scene-webgl-triangles-msaa-webgl2-aa-off": 13.2,
+      "scene-webgl-precision": 23.3,
+      "scene-webgl-texture-filtering": 28.5,
+      "scene-webgl-texture-filtering-trilinear": 13.3,
+      "scene-webgpu-basic": 51.5,
+      "scene-webgpu-basic-storage-sampler": 57,
+      "scene-canvas2d-paths": 137.4,
+      "scene-canvas2d-images-filters": 201.9,
+      "scene-canvas2d-p3": 202.9,
+      "scene-color-gradients-banding": 194.7,
+      "scene-compositing-blend-modes": 1207.1,
+      "bench-webgpu": 170,
+      "bench-webgl": 232.5,
+      "media": 508.3
+    },
+    "totalMs": 11632.5,
+    "errors": {}
+  },
+  "pageError": null,
+  "systemInfo": {
+    "devices": [
+      {
+        "vendorId": 4318,
+        "deviceId": 11269,
+        "subSysId": 2314473539,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 5070 Ti",
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.16.2147"
+      },
+      {
+        "vendorId": 5140,
+        "deviceId": 140,
+        "subSysId": 0,
+        "revision": 0,
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver",
+        "driverVendor": "Microsoft",
+        "driverVersion": "10.0.26100.10248"
+      }
+    ],
+    "featureStatus": {
+      "2d_canvas": "enabled",
+      "direct_rendering_display_compositor": "disabled_off_ok",
+      "gpu_compositing": "enabled",
+      "multiple_raster_threads": "enabled_on",
+      "opengl": "enabled_on",
+      "rasterization": "enabled",
+      "skia_graphite": "enabled_on",
+      "trees_in_viz": "disabled_off",
+      "video_decode": "enabled",
+      "video_encode": "enabled",
+      "webgl": "enabled",
+      "webgpu": "enabled",
+      "webnn": "disabled_off"
+    },
+    "driverBugWorkarounds": [
+      "disable_d3d11_vp9_ksvc_decoding",
+      "disable_graphite_d3d11_delay_flush",
+      "disabled_extension_GL_KHR_blend_equation_advanced",
+      "disabled_extension_GL_KHR_blend_equation_advanced_coherent",
+      "enable_webgl_timer_query_extensions",
+      "exit_on_context_lost",
+      "use_g22_topleft_color_space_for_yuv_vp"
+    ],
+    "auxAttributes": {
+      "glImplementationParts": "(gl=egl-angle,angle=d3d11)",
+      "glVendor": "Google Inc. (NVIDIA)",
+      "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2147)",
+      "glVersion": "OpenGL ES 3.0 (ANGLE 2.1.49393 git hash: f009ba7e446e)",
+      "directRenderingVersion": "",
+      "inProcessGpu": false,
+      "passthroughCmdDecoder": true,
+      "canSupportThreadedTextureMailbox": false,
+      "sandboxed": true,
+      "optimus": false,
+      "amdSwitchable": false,
+      "displayType": "ANGLE_D3D11",
+      "skiaBackendType": "GraphiteDawnD3D11",
+      "targetCpuBits": 64,
+      "dx11FeatureLevel": "Not supported",
+      "directMLFeatureLevel": "Not supported",
+      "dx12FeatureLevel": "Not supported",
+      "vulkanVersion": "Not supported"
+    },
+    "videoDecoding": [],
+    "videoEncoding": [],
+    "imageDecoding": null
+  },
+  "native": {
+    "tools": {
+      "nvidiaSmi": {
+        "name": "NVIDIA GeForce RTX 5070 Ti",
+        "driverVersion": "621.47",
+        "memoryTotalMiB": 16303,
+        "maxGraphicsClockMHz": 3090,
+        "maxMemoryClockMHz": 14001,
+        "pcieGenMax": 5,
+        "pcieWidthMax": 16,
+        "powerLimitW": 300
+      },
+      "vulkaninfo": {
+        "instanceVersion": "1.4.357",
+        "devices": [
+          {
+            "apiVersion": "1.4.357",
+            "driverVersion": "621.47.0.0",
+            "vendorID": "0x10de",
+            "deviceID": "0x2c05",
+            "deviceType": "PHYSICAL_DEVICE_TYPE_DISCRETE_GPU",
+            "deviceName": "NVIDIA GeForce RTX 5070 Ti",
+            "driverID": "DRIVER_ID_NVIDIA_PROPRIETARY",
+            "driverName": "NVIDIA",
+            "driverInfo": "621.47",
+            "conformanceVersion": "1.4.3.3"
+          }
+        ],
+        "excluded": ["deviceUUID", "driverUUID", "deviceLUID"]
+      },
+      "windows": {
+        "source": "PowerShell: HKLM Windows NT\\CurrentVersion, display-class registry key {4d36e968-...}, DXGI EnumAdapters + D3D11CreateDevice",
+        "display": [
+          {
+            "pciVendor": "0x10de",
+            "pciDevice": "0x2c05",
+            "driverVersion": "32.0.16.2147",
+            "driverDesc": "NVIDIA GeForce RTX 5070 Ti",
+            "provider": "NVIDIA"
+          }
+        ],
+        "dxgi": [
+          {
+            "index": 0,
+            "pciVendor": "0x10de",
+            "pciDevice": "0x2c05",
+            "subSysId": "0x89f41043",
+            "revision": 161,
+            "d3d11FeatureLevel": "12.1",
+            "name": "NVIDIA GeForce RTX 5070 Ti"
+          },
+          {
+            "index": 1,
+            "pciVendor": "0x1414",
+            "pciDevice": "0x008c",
+            "subSysId": "0x00000000",
+            "revision": 0,
+            "d3d11FeatureLevel": "12.1",
+            "name": "Microsoft Basic Render Driver"
+          }
+        ],
+        "version": {
+          "major": 10,
+          "minor": 0,
+          "build": "26300",
+          "ubr": 10251,
+          "displayVersion": "26H2"
+        }
+      }
+    },
+    "planned": [
+      "D3D11 CheckFormatSupport table (native helper, not in v0.2.1)",
+      "D3D12 options (CheckFeatureSupport) for Dawn",
+      "full vulkaninfo --json minus identifiers"
+    ]
+  },
+  "sources": [
+    {
+      "kind": "probe",
+      "run": "research/gpu-dataset/pilot/captures/cap-2026-12-25-nvidia-2c05-edge159-d3d11-030845.json",
+      "host": "dev-win11-local"
+    }
+  ],
+  "review": "draft",
+  "privacy": {
+    "excluded": [
+      "command line and user-data-dir path",
+      "debugging and loopback server ports",
+      "machine and user names",
+      "adapter LUIDs",
+      "PCI instance path and GPU serial/UUID",
+      "Vulkan deviceUUID/driverUUID/deviceLUID",
+      "envbuild profile file path or switch value (only record id and SHA-256 in metadata.profile)",
+      "registry hardware id beyond PCI vendor/device/subsystem/revision",
+      "IP address (nothing is uploaded)"
+    ]
+  }
+}

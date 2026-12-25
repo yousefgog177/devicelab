@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devicelab scene: text-on-transparent-layers</title>
+<!-- devicelab capture kit DOM scene (kit 0.3.0): the same text on opaque, transparent and transformed layers. Chromium
+     decides per layer whether text may use LCD (subpixel) anti-aliasing or must fall back to grayscale: opaque
+     background, integer translation and no opacity are needed for LCD text. -->
+<style>
+html, body { margin: 0; padding: 0; width: 800px; height: 600px; overflow: hidden; background: #e8eef4; color: #000; }
+body { font: 14px/18px sans-serif; }
+.grid { display: grid; grid-template-columns: 390px 390px; gap: 6px; padding: 6px; }
+.cell { height: 64px; padding: 4px 6px; box-sizing: border-box; overflow: hidden; }
+.cell b { display: block; font: 10px/12px monospace; color: #444; }
+.opaque { background: #fff; }
+.transparent { background: transparent; }
+.translucent { background: rgba(255, 255, 255, 0.5); }
+.layer { will-change: transform; }
+.int { transform: translate(1px, 0); }
+.frac { transform: translate(0.5px, 0.25px); }
+.rot { transform: rotate(0.5deg); }
+.scale { transform: scale(1.05); transform-origin: 0 0; }
+.op { opacity: 0.99; }
+.p3d { transform: translateZ(0); }
+.serif { font-family: serif; }
+</style>
+</head>
+<body>
+<div class="grid" id="grid"></div>
+<script>
+const TEXT = 'Subpixel or grayscale AA? The quick brown fox 0123';
+const CASES = [
+  ['opaque', 'opaque background, no layer'],
+  ['transparent', 'transparent background, no layer'],
+  ['opaque layer', 'opaque, will-change: transform'],
+  ['transparent layer', 'transparent, will-change: transform'],
+  ['translucent layer', 'rgba(255,255,255,.5), will-change'],
+  ['opaque layer int', 'opaque layer, translate(1px, 0)'],
+  ['opaque layer frac', 'opaque layer, translate(.5px, .25px)'],
+  ['opaque rot', 'opaque, rotate(0.5deg)'],
+  ['opaque scale', 'opaque, scale(1.05)'],
+  ['opaque op', 'opaque, opacity 0.99'],
+  ['opaque p3d', 'opaque, translateZ(0)'],
+  ['transparent p3d', 'transparent, translateZ(0)'],
+  ['opaque layer serif', 'opaque layer, serif'],
+  ['transparent layer serif', 'transparent layer, serif'],
+];
+const grid = document.getElementById('grid');
+for (const [cls, label] of CASES) {
+  const c = document.createElement('div'); c.className = `cell ${cls}`; c.dataset.fp = cls.replace(/ /g, '-');
+  c.innerHTML = `<b>${label}</b>${TEXT}<br><span style="font-size:11px">11px: ${TEXT}</span>`;
+  grid.append(c);
+}
+window.__devicelabScene = { scene: 'text-on-transparent-layers', version: 1, ready: (async () => { await document.fonts.ready; return { cases: CASES.map((c) => c[1]) }; })() };
+</script>
+</body>
+</html>

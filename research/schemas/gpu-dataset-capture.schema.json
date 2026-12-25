@@ -1,0 +1,3092 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/gpu-dataset-capture.schema.json",
+  "title": "GPU capture-kit output: one run of the capture kit on one GPU, browser, backend and driver",
+  "description": "Raw capture written by research/gpu-dataset/capture-kit/run-cdp.mjs (owner or partner runs) or by the hosted kit page (community submissions). Layer tags follow research/gpu-identity-options.md Part II: A identity and capabilities, B numerical behaviour, render (reference-scene pixels), C driver decisions, D performance, E video. Metadata objects are closed (additionalProperties false) so that a capture cannot carry fields outside the privacy allow-list. schemaVersion 0.1.0 covers kit v0.1.0 captures (the pilot); 0.2.0 covers kit v0.2.x, which adds per-range numerics, format tables, sample-position and blend-rounding probes, scene variants and repetition statistics for layer D. Every 0.2.0 addition is optional at the property level so 0.1.0 captures stay valid; the 0.2.0 conditional below makes the version-specific parts required. 0.2.1 (kit v0.2.1, runner change only, page measurements identical to 0.2.0) adds metadata.host.gpu (the real host GPU from a source the devicelab profile cannot relabel, with the D3D11 feature level), metadata.host.os.patch (OS build and update revision) and metadata.profile (which devicelab profile the session was launched with: record id and SHA-256, never the file path); the profile switch value in metadata.launch.switches is redacted. 0.3.0 (kit v0.3.0, run-cdp.mjs --scenes) adds the top-level renders section: DOM reference scenes of reference/scenes/manifest.json (text, layout, CSS colour, compositing, SVG, form controls, scrollbars, <img> decoding) rendered from capture-kit/scenes/ by runner screenshot at each manifest DPR on the hardware or software GPU path, with the decoded-RGBA SHA-256, the platform fonts used and the manifest captureRecord fields. browserCapture may be null (--no-probe); a 0.3.0 capture without --no-probe carries the unchanged kit 0.2.1 page measurements in browserCapture.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "captureId",
+    "kit",
+    "label",
+    "consent",
+    "metadata",
+    "browserCapture",
+    "privacy",
+    "sources",
+    "review"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "enum": [
+        "0.1.0",
+        "0.2.0",
+        "0.2.1",
+        "0.3.0"
+      ],
+      "description": "0.1.0: kit v0.1.0 (pilot captures). 0.2.0: kit v0.2.0. 0.2.1: kit v0.2.1 (adds metadata.host.gpu, metadata.host.os.patch and metadata.profile; same page measurements as 0.2.0). 0.3.0: kit v0.3.0 with --scenes (adds renders; same page measurements as 0.2.1) Kit 0.2.3 keeps schemaVersion 0.2.1 and adds two optional parts, present only with --enforcement: browserCapture.layers.enforcement and metadata.launch.enforcement. Kit 0.2.4 keeps schemaVersion 0.2.1 and adds the canvas2d-text pixel scene (details: $defs/canvasTextDetails)."
+    },
+    "captureId": {
+      "type": "string",
+      "pattern": "^cap-\\d{4}-\\d{2}-\\d{2}-[a-z0-9-]+$"
+    },
+    "kit": {
+      "type": "object",
+      "required": [
+        "version",
+        "buildSha256",
+        "signed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "buildSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 over the kit files in the order given in files"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "signed": {
+          "type": "boolean"
+        },
+        "signature": {
+          "type": "string",
+          "description": "Detached signature of buildSha256 by the devicelab release key (community builds only)"
+        },
+        "signatureNote": {
+          "type": "string"
+        }
+      }
+    },
+    "label": {
+      "type": "object",
+      "required": [
+        "reference",
+        "note"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "type": "boolean",
+          "description": "true only for captures on a reference host under the reference procedure (locked clocks, idle host, pinned browser)"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "consent": {
+      "type": "object",
+      "required": [
+        "mode",
+        "personalDataCollected",
+        "uploaded"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "owner-run",
+            "partner",
+            "rental",
+            "community-opt-in"
+          ]
+        },
+        "personalDataCollected": {
+          "const": false
+        },
+        "uploaded": {
+          "type": "boolean"
+        },
+        "licence": {
+          "const": "CDLA-Permissive-2.0",
+          "description": "Required when mode is community-opt-in: the data licence the contributor agreed to. CDLA-Permissive-2.0 (owner decision 2026-12-25; see phase0-plan.md)"
+        },
+        "consentTextVersion": {
+          "type": "string"
+        }
+      },
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "community-opt-in"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "licence",
+          "consentTextVersion"
+        ]
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "capturedAt",
+        "host",
+        "browser",
+        "launch",
+        "gpu",
+        "backend"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "capturedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "host": {
+          "type": "object",
+          "required": [
+            "label",
+            "isReference",
+            "os"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "type": "string",
+              "description": "Pseudonymous host label chosen by devicelab (owner/partner) or a random per-submission id (community). Never a machine or user name"
+            },
+            "isReference": {
+              "type": "boolean"
+            },
+            "os": {
+              "type": "object",
+              "required": [
+                "name",
+                "version"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "enum": [
+                    "windows",
+                    "linux",
+                    "macos",
+                    "chromeos",
+                    "android",
+                    "unknown"
+                  ]
+                },
+                "version": {
+                  "type": "string"
+                },
+                "arch": {
+                  "type": "string"
+                },
+                "patch": {
+                  "type": "object",
+                  "required": [
+                    "source"
+                  ],
+                  "additionalProperties": false,
+                  "description": "OS patch level. Windows: CurrentBuild and UBR (update build revision) from HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion; full is major.minor.build.UBR. Written by run-cdp.mjs --native",
+                  "properties": {
+                    "build": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "ubr": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "full": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "displayVersion": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Windows DisplayVersion, e.g. 24H2"
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "cpuModel": {
+              "type": "string"
+            },
+            "gpu": {
+              "type": "object",
+              "required": [
+                "source",
+                "pciVendor",
+                "pciDevice",
+                "driverVersion"
+              ],
+              "additionalProperties": false,
+              "description": "The real host GPU, from a source an devicelab profile cannot relabel (unlike metadata.gpu and systemInfo.devices, which a profiled session reports with the profile identity). native: Windows display-class registry key (PCI vendor/device from MatchingDeviceId, DriverVersion in the GPUInfo format) and DXGI adapter enumeration, cross-checked with nvidia-smi and vulkaninfo. cdp-systeminfo-unprofiled: the session itself was launched without a profile switch, so its SystemInfo device list is the host. cdp-systeminfo-preflight: SystemInfo.getInfo of a separate launch of the same browser without the profile switches, before the profiled session. unavailable: no source worked (values null). PCI instance paths, LUIDs and serials are never recorded",
+              "properties": {
+                "source": {
+                  "enum": [
+                    "native",
+                    "cdp-systeminfo-unprofiled",
+                    "cdp-systeminfo-preflight",
+                    "unavailable"
+                  ]
+                },
+                "sourceDetail": {
+                  "type": "string"
+                },
+                "pciVendor": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^0x[0-9a-f]{4}$"
+                },
+                "pciDevice": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^0x[0-9a-f]{4}$"
+                },
+                "subSysId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^0x[0-9a-f]{8}$"
+                },
+                "revision": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "driverVendor": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "driverVersion": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Windows driver version as GPUInfo reports it (e.g. 32.0.16.2147)"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "d3d11FeatureLevel": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^\\d+\\.\\d+$",
+                  "description": "D3D11 feature level as Chromium spells it in gpu_control_list (D3DFeatureLevelToNumberString), e.g. \"12.1\""
+                },
+                "d3d11FeatureLevelSource": {
+                  "type": "string",
+                  "description": "native DXGI/D3D11CreateDevice (levels 12_1..9_1, as Chromium CollectD3D11FeatureInfo), or CDP SystemInfo auxAttributes.dx11FeatureLevel (GPUInfo d3d11_feature_level; not relabelled by the profile), or why it is null"
+                },
+                "adapters": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "pciVendor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^0x[0-9a-f]{4}$"
+                      },
+                      "pciDevice": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^0x[0-9a-f]{4}$"
+                      },
+                      "subSysId": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^0x[0-9a-f]{8}$"
+                      },
+                      "revision": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "d3d11FeatureLevel": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^\\d+\\.\\d+$",
+                        "description": "D3D11 feature level as Chromium spells it in gpu_control_list (D3DFeatureLevelToNumberString), e.g. \"12.1\""
+                      }
+                    }
+                  },
+                  "description": "DXGI adapter enumeration order (native only); includes the Microsoft Basic Render Driver"
+                },
+                "crossCheck": {
+                  "type": "array",
+                  "description": "Other host sources and whether they agree with the chosen one",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "source",
+                      "agrees"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "source": {
+                        "type": "string"
+                      },
+                      "agrees": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "pciVendor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^0x[0-9a-f]{4}$"
+                      },
+                      "pciDevice": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^0x[0-9a-f]{4}$"
+                      },
+                      "driverVersion": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "browser": {
+          "type": "object",
+          "required": [
+            "name",
+            "version"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "enum": [
+                "chrome",
+                "edge",
+                "brave",
+                "chromium",
+                "firefox",
+                "safari",
+                "other"
+              ]
+            },
+            "product": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "string"
+            },
+            "jsVersion": {
+              "type": "string"
+            },
+            "protocolVersion": {
+              "type": "string"
+            },
+            "userAgent": {
+              "type": "string"
+            }
+          }
+        },
+        "launch": {
+          "type": "object",
+          "required": [
+            "headless",
+            "switches"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "headless": {
+              "type": "boolean"
+            },
+            "switches": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "allOf": [
+                  {
+                    "not": {
+                      "pattern": "user-data-dir|remote-debugging"
+                    }
+                  },
+                  {
+                    "not": {
+                      "pattern": "^--devicelab-(gpu-)?profile=(?!<redacted)"
+                    }
+                  }
+                ]
+              },
+              "description": "Switches that change behaviour; the user-data-dir, debugging port and devicelab profile path or value are never recorded (the profile switch value is replaced by \"<redacted: see metadata.profile>\")"
+            },
+            "profile": {
+              "type": "string"
+            },
+            "pageOrigin": {
+              "enum": [
+                "file",
+                "http-loopback-coop-coep",
+                "https-hosted"
+              ],
+              "description": "How the page was loaded: file:// (not cross-origin isolated), from capture-kit/serve.mjs on 127.0.0.1 with COOP/COEP headers (cross-origin isolated), or the hosted submission page (capture-kit/submit.html) on an https: origin that is not a loopback host (https-hosted; crossOriginIsolated is recorded separately). Only the category is recorded: never the URL, host name or port. Absent in 0.1.0 captures (always file://)"
+            },
+            "enforcement": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "requested",
+                "profileValues"
+              ],
+              "description": "Kit 0.2.3, run-cdp.mjs --enforcement: whether the limit values came from a profile (record id only, never a path)",
+              "properties": {
+                "requested": {
+                  "const": true
+                },
+                "profileValues": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": false,
+                  "required": [
+                    "source",
+                    "recordId",
+                    "fieldCount"
+                  ],
+                  "properties": {
+                    "source": {
+                      "enum": [
+                        "profile switch",
+                        "--enforcement-profile"
+                      ]
+                    },
+                    "recordId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "fieldCount": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "gpu": {
+          "type": "object",
+          "required": [
+            "pciVendor",
+            "pciDevice",
+            "driverVersion"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "pciVendor": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^0x[0-9a-f]{4}$"
+            },
+            "pciDevice": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^0x[0-9a-f]{4}$"
+            },
+            "subSysId": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^0x[0-9a-f]{8}$",
+              "description": "Board-partner subsystem id (product-level, not a serial)"
+            },
+            "revision": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "driverVendor": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "driverVersion": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "backend": {
+          "type": "object",
+          "required": [
+            "angle",
+            "webgpu"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "angle": {
+              "enum": [
+                "d3d11",
+                "d3d11on12",
+                "d3d9",
+                "vulkan",
+                "gl",
+                "gles",
+                "metal",
+                "swiftshader",
+                "unknown"
+              ]
+            },
+            "angleSource": {
+              "type": "string"
+            },
+            "webgpu": {
+              "enum": [
+                "d3d12",
+                "vulkan",
+                "metal",
+                "d3d11",
+                "opengles",
+                "swiftshader",
+                "unknown"
+              ]
+            },
+            "webgpuSource": {
+              "type": "string"
+            },
+            "glImplementationParts": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "skiaBackendType": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "profile": {
+          "type": "object",
+          "required": [
+            "switch",
+            "recordId",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "description": "The devicelab profile the session was launched with (run-cdp.mjs --switch=--devicelab-profile=<file> or --devicelab-gpu-profile=<base64>). The file path is never recorded (it can contain the user name); the switch value in metadata.launch.switches is redacted",
+          "properties": {
+            "switch": {
+              "enum": [
+                "--devicelab-profile",
+                "--devicelab-gpu-profile",
+                "--envbuild-profile",
+                "--envbuild-gpu-profile"
+              ],
+              "description": "--envbuild-* in captures made before the project was renamed to devicelab"
+            },
+            "recordId": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "gpu.record of the profile: the dataset record it was built from (null for --devicelab-gpu-profile, which carries no record id, or an unreadable file)"
+            },
+            "sha256": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "sha256Of": {
+              "enum": [
+                "profile file bytes",
+                "switch value"
+              ]
+            },
+            "devicelabProfile": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "profile format version (devicelabProfile)"
+            },
+            "envbuildProfile": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "profile format version, under its name in captures made before the project was renamed to devicelab"
+            },
+            "fieldCount": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "backends": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "webgl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "webgpu": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "error": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "browserCapture": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "kitVersion",
+        "layers",
+        "timingsMs",
+        "totalMs",
+        "errors"
+      ],
+      "properties": {
+        "kitVersion": {
+          "type": "string"
+        },
+        "layers": {
+          "type": "object",
+          "required": [
+            "A"
+          ],
+          "properties": {
+            "A": {
+              "x-layer": "A",
+              "type": "object",
+              "required": [
+                "webgl2",
+                "webgl1",
+                "webgpu"
+              ],
+              "properties": {
+                "webgl2": {
+                  "$ref": "#/$defs/glDump"
+                },
+                "webgl1": {
+                  "$ref": "#/$defs/glDump"
+                },
+                "webgpu": {
+                  "type": "object",
+                  "required": [
+                    "default",
+                    "wgslLanguageFeatures",
+                    "preferredCanvasFormat"
+                  ],
+                  "properties": {
+                    "default": {
+                      "$ref": "#/$defs/adapterDump"
+                    },
+                    "lowPower": {
+                      "$ref": "#/$defs/adapterDump"
+                    },
+                    "highPerformance": {
+                      "$ref": "#/$defs/adapterDump"
+                    },
+                    "compatibility": {
+                      "$ref": "#/$defs/adapterDump"
+                    },
+                    "wgslLanguageFeatures": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "preferredCanvasFormat": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "webgl2FormatSupport": {
+                  "$ref": "#/$defs/webgl2FormatSupport"
+                },
+                "webgpuFormatCaps": {
+                  "$ref": "#/$defs/webgpuFormatCaps"
+                }
+              }
+            },
+            "B": {
+              "x-layer": "B",
+              "type": "object",
+              "properties": {
+                "webgpu": {
+                  "$ref": "#/$defs/numerics"
+                },
+                "webgl": {
+                  "$ref": "#/$defs/numerics"
+                },
+                "webgpuFilterWeights": {
+                  "type": "object",
+                  "required": [
+                    "positions",
+                    "distinctWeights",
+                    "weights"
+                  ],
+                  "properties": {
+                    "positions": {
+                      "type": "integer"
+                    },
+                    "distinctWeights": {
+                      "type": "integer"
+                    },
+                    "impliedSubtexelBits": {
+                      "type": "number"
+                    },
+                    "weights": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                },
+                "msaaSamplePositions": {
+                  "type": "object",
+                  "description": "MSAA sample-position probe (kit v0.2): coverage of sub-pixel half-plane sweeps at 1/64-pixel steps",
+                  "properties": {
+                    "webgl": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "api": {
+                          "const": "webgl2"
+                        },
+                        "method": {
+                          "type": "string"
+                        },
+                        "sampleCounts": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/$defs/samplePositions"
+                          }
+                        }
+                      }
+                    },
+                    "webgpu": {
+                      "oneOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "$ref": "#/$defs/samplePositions"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "blendRounding": {
+                  "type": "object",
+                  "description": "Float-to-unorm8 conversion and SRC_ALPHA/ONE_MINUS_SRC_ALPHA blend rounding on RGBA8 and SRGB8_ALPHA8 targets (kit v0.2)",
+                  "properties": {
+                    "webgl": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/blendRounding"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "pixels": {
+              "x-layer": "render",
+              "type": "object",
+              "required": [
+                "scenes"
+              ],
+              "properties": {
+                "scenes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "scene",
+                      "variant",
+                      "width",
+                      "height",
+                      "rgbaSha256"
+                    ],
+                    "properties": {
+                      "scene": {
+                        "type": "string",
+                        "description": "Scene id from reference/scenes/manifest.json"
+                      },
+                      "variant": {
+                        "type": "string"
+                      },
+                      "width": {
+                        "type": "integer"
+                      },
+                      "height": {
+                        "type": "integer"
+                      },
+                      "rgbaSha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "png": {
+                        "type": "string",
+                        "description": "Path of the PNG relative to the capture file"
+                      },
+                      "variantId": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9-]+$",
+                        "description": "Stable id of the variant within the scene (kit v0.2). scene + variantId is unique within a capture; PNG files are named <scene>--<variantId>.png"
+                      },
+                      "implementation": {
+                        "enum": [
+                          "kit-v0",
+                          "kit-v0.2"
+                        ],
+                        "description": "kit-v0: implementation unchanged since kit v0.1.0 (hash comparable with 0.1.0 captures); kit-v0.2: new or changed in v0.2"
+                      },
+                      "details": {
+                        "type": "object",
+                        "description": "Scene-specific facts the page observed (for example the default framebuffer sample count, anisotropy applied, colour space)"
+                      }
+                    },
+                    "allOf": [
+                      {
+                        "if": {
+                          "required": [
+                            "scene"
+                          ],
+                          "properties": {
+                            "scene": {
+                              "const": "canvas2d-text"
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "details": {
+                              "$ref": "#/$defs/canvasTextDetails"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "D": {
+              "x-layer": "D",
+              "type": "object",
+              "description": "Microbenchmarks. Kit v0.2: work size calibrated so one sample lasts about protocol.targetMs, then protocol.warmup discarded runs and protocol.reps measured samples (at least 10); each benchmark reports samplesMs, stats (median, quartiles, MAD, distribution-free 95% interval for the median) and the derived rate with its interval. The v0.1.0 summary keys (gflopsWall, gbps, gpixps, usPerDraw, medianMs, ...) are kept with the same meaning",
+              "properties": {
+                "crossOriginIsolated": {
+                  "type": "boolean"
+                },
+                "timerResolutionMs": {
+                  "type": "number"
+                },
+                "timestampQueryAvailable": {
+                  "type": "boolean"
+                },
+                "protocol": {
+                  "type": "object",
+                  "properties": {
+                    "mode": {
+                      "enum": [
+                        "quick",
+                        "perf"
+                      ]
+                    },
+                    "warmup": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "reps": {
+                      "type": "integer",
+                      "minimum": 10
+                    },
+                    "targetMs": {
+                      "type": "number"
+                    },
+                    "timerResolutionMs": {
+                      "type": "number"
+                    },
+                    "crossOriginIsolated": {
+                      "type": "boolean"
+                    },
+                    "statistic": {
+                      "type": "string"
+                    },
+                    "calibration": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "webgpu": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": {
+                    "$ref": "#/$defs/benchResult"
+                  }
+                },
+                "webgl": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": {
+                    "$ref": "#/$defs/benchResult"
+                  }
+                }
+              }
+            },
+            "E": {
+              "x-layer": "E",
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "enforcement": {
+              "$ref": "#/$defs/enforcementLayer"
+            }
+          }
+        },
+        "timingsMs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "totalMs": {
+          "type": "number"
+        },
+        "errors": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "mode": {
+          "enum": [
+            "quick",
+            "perf"
+          ],
+          "description": "Page mode (?mode=): quick (default, under 30 s) or perf (more warm-up and repetitions for layer D). Absent in 0.1.0"
+        },
+        "crossOriginIsolated": {
+          "type": "boolean",
+          "description": "self.crossOriginIsolated when the page ran. Also repeated in layers.D"
+        },
+        "pageProtocol": {
+          "type": "string",
+          "description": "location.protocol without the colon (file, http)"
+        }
+      }
+    },
+    "pageError": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "systemInfo": {
+      "x-layer": "C",
+      "description": "CDP SystemInfo.getInfo, allow-listed fields only. Not available to hosted community runs (no CDP); those captures leave it null",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "devices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "vendorId": {
+                "type": "integer"
+              },
+              "deviceId": {
+                "type": "integer"
+              },
+              "subSysId": {
+                "type": "integer"
+              },
+              "revision": {
+                "type": "integer"
+              },
+              "vendorString": {
+                "type": "string"
+              },
+              "deviceString": {
+                "type": "string"
+              },
+              "driverVendor": {
+                "type": "string"
+              },
+              "driverVersion": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "featureStatus": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "driverBugWorkarounds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "auxAttributes": {
+          "type": "object"
+        },
+        "videoDecoding": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "videoEncoding": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "imageDecoding": {
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      }
+    },
+    "native": {
+      "description": "Optional native/CLI part. Identifiers (UUIDs, LUIDs, serials) are excluded by the collector",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "tools": {
+          "type": "object"
+        },
+        "planned": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "if": {
+        "type": "object"
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "deviceUUID"
+              ]
+            },
+            {
+              "required": [
+                "serial"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "required": [
+        "excluded"
+      ],
+      "properties": {
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/sources"
+    },
+    "review": {
+      "$ref": "common.schema.json#/$defs/review"
+    },
+    "renders": {
+      "x-layer": "render",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kitVersion",
+        "implementation",
+        "manifest",
+        "gpuPath",
+        "gpuPathSwitches",
+        "scenes",
+        "skipped",
+        "errors"
+      ],
+      "description": "kit 0.3.0 (run-cdp.mjs --scenes): DOM reference scenes rendered by runner screenshot",
+      "properties": {
+        "kitVersion": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "implementation": {
+          "const": "kit-v0.3-dom"
+        },
+        "manifest": {
+          "type": "object",
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "manifestVersion": {
+              "type": "integer"
+            },
+            "generated": {
+              "type": "string"
+            }
+          }
+        },
+        "gpuPath": {
+          "enum": [
+            "hardware",
+            "software"
+          ]
+        },
+        "gpuPathSwitches": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Switches added for the GPU path (software: the manifest captureRecord.softwarePath.chromium.switch); also present in metadata.launch.switches"
+        },
+        "gpuPathNote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "featureStatus": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "rasterization": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "gpu_compositing": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "canvas_2d": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "description": "CDP SystemInfo featureStatus entries that show which raster path the session used"
+        },
+        "colorProfile": {
+          "type": "string"
+        },
+        "protocol": {
+          "type": "string"
+        },
+        "selection": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "dprOverride": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number"
+          }
+        },
+        "scenes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/renderScene"
+          }
+        },
+        "skipped": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "scene",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "scene": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "key",
+              "error"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "scene": {
+                "type": "string"
+              },
+              "variantId": {
+                "type": "string"
+              },
+              "dpr": {
+                "type": "number"
+              },
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "totalMs": {
+          "type": "number"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": {
+            "enum": [
+              "0.2.0",
+              "0.2.1"
+            ]
+          }
+        },
+        "required": [
+          "schemaVersion"
+        ]
+      },
+      "then": {
+        "properties": {
+          "kit": {
+            "properties": {
+              "version": {
+                "pattern": "^0\\.2\\.\\d+$"
+              }
+            }
+          },
+          "metadata": {
+            "properties": {
+              "launch": {
+                "required": [
+                  "pageOrigin"
+                ]
+              }
+            }
+          },
+          "browserCapture": {
+            "if": {
+              "type": "object"
+            },
+            "then": {
+              "required": [
+                "mode",
+                "crossOriginIsolated"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": {
+            "const": "0.1.0"
+          }
+        },
+        "required": [
+          "schemaVersion"
+        ]
+      },
+      "then": {
+        "properties": {
+          "kit": {
+            "properties": {
+              "version": {
+                "pattern": "^0\\.1\\.\\d+$"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": {
+            "enum": [
+              "0.2.1",
+              "0.3.0"
+            ]
+          }
+        },
+        "required": [
+          "schemaVersion"
+        ]
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "host": {
+                "required": [
+                  "gpu"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": {
+            "const": "0.3.0"
+          }
+        },
+        "required": [
+          "schemaVersion"
+        ]
+      },
+      "then": {
+        "required": [
+          "renders"
+        ],
+        "properties": {
+          "kit": {
+            "properties": {
+              "version": {
+                "pattern": "^0\\.3\\.\\d+$"
+              }
+            }
+          },
+          "metadata": {
+            "properties": {
+              "launch": {
+                "required": [
+                  "pageOrigin"
+                ]
+              }
+            }
+          },
+          "browserCapture": {
+            "if": {
+              "type": "object"
+            },
+            "then": {
+              "required": [
+                "mode",
+                "crossOriginIsolated"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "glDump": {
+      "type": "object",
+      "required": [
+        "available"
+      ],
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "vendor": {
+          "type": "string"
+        },
+        "renderer": {
+          "type": "string"
+        },
+        "unmaskedVendor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unmaskedRenderer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": "string"
+        },
+        "shadingLanguageVersion": {
+          "type": "string"
+        },
+        "extensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "params": {
+          "type": "object"
+        },
+        "precision": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        "contextAttributes": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "renderbufferSampleCounts": {
+          "type": "object"
+        }
+      }
+    },
+    "adapterDump": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "available"
+      ],
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "requested": {
+          "type": "object"
+        },
+        "info": {
+          "type": "object",
+          "properties": {
+            "vendor": {
+              "type": "string"
+            },
+            "architecture": {
+              "type": "string"
+            },
+            "device": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "subgroupMinSize": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "subgroupMaxSize": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "isFallbackAdapter": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "numerics": {
+      "type": "object",
+      "required": [
+        "stage",
+        "inputs",
+        "functions",
+        "special"
+      ],
+      "properties": {
+        "stage": {
+          "type": "string"
+        },
+        "inputs": {
+          "type": "integer"
+        },
+        "inputsSha256": {
+          "type": "string"
+        },
+        "functions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "function",
+              "inDomain",
+              "bitExactVsCorrectlyRounded",
+              "outputSha256"
+            ],
+            "properties": {
+              "function": {
+                "type": "string"
+              },
+              "domain": {
+                "type": "string"
+              },
+              "inDomain": {
+                "type": "integer"
+              },
+              "denormalInputs": {
+                "type": "integer"
+              },
+              "denormalInputsActingAsZero": {
+                "type": "integer"
+              },
+              "bitExactVsCorrectlyRounded": {
+                "type": "integer"
+              },
+              "nanInDomain": {
+                "type": "integer"
+              },
+              "metric": {
+                "enum": [
+                  "ulp",
+                  "abs",
+                  "per-range"
+                ],
+                "description": "0.1.0: one global metric (ulp or abs). 0.2.0: per-range (see ranges)"
+              },
+              "maxUlp": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "meanUlp": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "maxAbsError": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "outputSha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "reference": {
+                "type": "string"
+              },
+              "ranges": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/rangeStats"
+                },
+                "description": "Kit v0.2: statistics per input range. Absolute error where the specs bound absolute error (sin/cos in [-pi, pi]; log/log2 in [0.5, 2]); ULP elsewhere; tan and atan reported separately for tiny arguments. outputSha256 keeps its 0.1.0 meaning: SHA-256 of the raw output bits for the unchanged 65,536-value corpus"
+              },
+              "notSummarised": {
+                "type": "integer",
+                "description": "Normal inputs that fall in no range (for example tan beyond |x| >= 1.5); still part of outputSha256"
+              }
+            }
+          }
+        },
+        "special": {
+          "type": "object",
+          "required": [
+            "interpretation"
+          ]
+        }
+      }
+    },
+    "rangeStats": {
+      "type": "object",
+      "required": [
+        "range",
+        "metric",
+        "n",
+        "bitExact",
+        "nan",
+        "specChecks"
+      ],
+      "properties": {
+        "range": {
+          "type": "string"
+        },
+        "metric": {
+          "enum": [
+            "abs",
+            "ulp",
+            "abs+ulp"
+          ]
+        },
+        "n": {
+          "type": "integer"
+        },
+        "bitExact": {
+          "type": "integer"
+        },
+        "nan": {
+          "type": "integer"
+        },
+        "infiniteOutputs": {
+          "type": "integer"
+        },
+        "maxAbsError": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "meanAbsError": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "p99AbsError": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "maxUlp": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "meanUlp": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "p50Ulp": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "p99Ulp": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "maxRelError": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "ulpHistogram": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "outputEqualsInput": {
+          "type": "integer",
+          "description": "Tiny-argument ranges: outputs bit-identical to the input (the correctly rounded tan(x) and atan(x) for |x| < 2^-12)"
+        },
+        "specChecks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "spec",
+              "bound",
+              "violations"
+            ],
+            "properties": {
+              "spec": {
+                "enum": [
+                  "vulkan",
+                  "d3d11"
+                ]
+              },
+              "bound": {
+                "type": "string"
+              },
+              "violations": {
+                "type": "integer"
+              }
+            }
+          },
+          "description": "Instruction-level tolerances from the Vulkan SPIR-V environment appendix and the D3D11.3 functional spec; a shading-language function may be lowered to several instructions, so violations are findings, not conformance verdicts"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "timingStats": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "n",
+        "median"
+      ],
+      "properties": {
+        "n": {
+          "type": "integer"
+        },
+        "median": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "p25": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "p75": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mean": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "sd": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "cv": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mad": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "ci95Median": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "ciCoverage": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "benchResult": {
+      "type": "object",
+      "description": "One microbenchmark. 0.1.0: summary keys only. 0.2.0: adds samplesMs, stats and the rate interval (keys ending in Ci95)",
+      "properties": {
+        "unit": {
+          "type": "string"
+        },
+        "repeats": {
+          "type": "integer"
+        },
+        "warmup": {
+          "type": "integer"
+        },
+        "samplesMs": {
+          "type": "array",
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "stats": {
+          "$ref": "#/$defs/timingStats"
+        },
+        "timestampSamplesMs": {
+          "type": "array",
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "timestampStats": {
+          "$ref": "#/$defs/timingStats"
+        },
+        "timestampDurationGcdNs": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "GCD of the raw timestamp-query durations: an estimate of the timestamp quantisation"
+        }
+      },
+      "patternProperties": {
+        "Ci95$": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "webgpuFormatCaps": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "available"
+      ],
+      "description": "Kit v0.2: WebGPU texture format capabilities on a device created with every format-related feature the adapter offers (featuresEnabled). Values are true/false from validation error scopes",
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "featuresEnabled": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sampleCountsTested": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "method": {
+          "type": "string"
+        },
+        "formats": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "createThrows": {
+                "type": "string",
+                "description": "Exception name from createTexture: the format is unknown to the browser or needs a feature that is not enabled"
+              },
+              "sampled": {
+                "type": [
+                  "boolean",
+                  "string",
+                  "null"
+                ]
+              },
+              "renderable": {
+                "type": [
+                  "boolean",
+                  "string",
+                  "null"
+                ]
+              },
+              "filterable": {
+                "type": [
+                  "boolean",
+                  "string",
+                  "null"
+                ]
+              },
+              "blendable": {
+                "type": [
+                  "boolean",
+                  "string",
+                  "null"
+                ]
+              },
+              "multisample4": {
+                "type": [
+                  "boolean",
+                  "string",
+                  "null"
+                ]
+              },
+              "resolve": {
+                "type": [
+                  "boolean",
+                  "string",
+                  "null"
+                ]
+              },
+              "storage": {
+                "type": "object",
+                "properties": {
+                  "write-only": {
+                    "type": [
+                      "boolean",
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "read-only": {
+                    "type": [
+                      "boolean",
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "read-write": {
+                    "type": [
+                      "boolean",
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "webgl2FormatSupport": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "available"
+      ],
+      "description": "Kit v0.2: WebGL 2 per-format support with the listed extensions enabled",
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "extensionsEnabled": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "compressedExtensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "compressedTextureFormats": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^0x[0-9a-f]+$"
+          }
+        },
+        "method": {
+          "type": "string"
+        },
+        "formats": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "allocate": {
+                "type": [
+                  "boolean",
+                  "string",
+                  "null"
+                ]
+              },
+              "upload": {
+                "type": [
+                  "boolean",
+                  "string",
+                  "null"
+                ]
+              },
+              "colorRenderable": {
+                "type": [
+                  "boolean",
+                  "string",
+                  "null"
+                ]
+              },
+              "depthRenderable": {
+                "type": [
+                  "boolean",
+                  "string",
+                  "null"
+                ]
+              },
+              "blendable": {
+                "type": [
+                  "boolean",
+                  "string",
+                  "null"
+                ]
+              },
+              "filterable": {
+                "type": [
+                  "boolean",
+                  "string",
+                  "null"
+                ]
+              },
+              "linearMidpointR": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              }
+            }
+          }
+        }
+      }
+    },
+    "samplePositions": {
+      "type": "object",
+      "required": [
+        "samples",
+        "convention",
+        "xCoords",
+        "yCoords",
+        "xPlusY",
+        "xMinusY",
+        "xPlus2Y"
+      ],
+      "properties": {
+        "api": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "requestedSamples": {
+          "type": "integer"
+        },
+        "samples": {
+          "type": "integer"
+        },
+        "convention": {
+          "type": "string"
+        },
+        "resolution": {
+          "type": "string"
+        },
+        "xCoords": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "yCoords": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "xPlusY": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "monotonic": {
+          "type": "boolean"
+        },
+        "pairing": {
+          "type": "object",
+          "description": "Pairings of xCoords and yCoords consistent with the x+y, x-y and x+2y sweeps within their quantisation error (exhaustive for N <= 8). positions is set only when the pairing is unique",
+          "properties": {
+            "solutions": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "positions": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "type": "array"
+              }
+            }
+          }
+        },
+        "d3dStandardPattern": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Comparison with the D3D11 standard pattern for this sample count, in the convention above",
+          "properties": {
+            "marginalsMatch": {
+              "type": "boolean"
+            },
+            "positionsMatch": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "standardAmongSolutions": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "perSample": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "index": {
+                "type": "integer"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "sweepsConsistent": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "rowCounts": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "xMinusY": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "xPlus2Y": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "description": "Sample positions estimated at 1/64-pixel resolution from five half-plane sweeps (x, y, x+y, x-y, x+2y), one isolated pixel per step; rowCounts holds the covered-sample count per sweep and step"
+    },
+    "blendRounding": {
+      "type": "object",
+      "required": [
+        "target",
+        "available"
+      ],
+      "properties": {
+        "target": {
+          "enum": [
+            "RGBA8",
+            "SRGB8_ALPHA8"
+          ]
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "width": {
+          "type": "integer"
+        },
+        "conversion": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "offset",
+              "counts"
+            ],
+            "properties": {
+              "offset": {
+                "type": "number"
+              },
+              "n": {
+                "type": "integer"
+              },
+              "counts": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              },
+              "exactTies": {
+                "type": "integer"
+              },
+              "maxAbsDeviation": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "rowSha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        },
+        "blend": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "src",
+              "alpha",
+              "counts"
+            ],
+            "properties": {
+              "src": {
+                "type": "number"
+              },
+              "alpha": {
+                "type": "number"
+              },
+              "n": {
+                "type": "integer"
+              },
+              "counts": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              },
+              "deviationFromNearest": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              },
+              "maxAbsDeviation": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "dstSha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "rowSha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        },
+        "rRowsBase64": {
+          "type": "string",
+          "description": "Red channel of every row (conversion rows, then blended rows), 256 bytes per row"
+        },
+        "rRowsSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "renderFontFace": {
+      "type": "object",
+      "required": [
+        "familyName",
+        "glyphCount"
+      ],
+      "additionalProperties": false,
+      "description": "One platform font face that drew text, from CDP CSS.getPlatformFontsForNode, merged over an element and its descendants",
+      "properties": {
+        "familyName": {
+          "type": "string"
+        },
+        "postScriptName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "isCustomFont": {
+          "type": "boolean"
+        },
+        "glyphCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "renderCaptureRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "device",
+        "os",
+        "browser",
+        "gpu",
+        "driver",
+        "gpuPath",
+        "dpr",
+        "switches",
+        "path",
+        "sha256",
+        "capturedAt"
+      ],
+      "description": "The fields of reference/scenes/manifest.json captureRecord.fields for this render, shaped like a manifest captures[] entry. device is the host label (never a machine name); sha256 is the RGBA SHA-256 of the decoded screenshot; path is the PNG relative to the capture directory",
+      "properties": {
+        "device": {
+          "type": "string"
+        },
+        "os": {
+          "type": "string"
+        },
+        "browser": {
+          "type": "string"
+        },
+        "gpu": {
+          "type": "string"
+        },
+        "driver": {
+          "type": "string"
+        },
+        "gpuPath": {
+          "enum": [
+            "hardware",
+            "software"
+          ]
+        },
+        "dpr": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "colorProfile": {
+          "type": "string"
+        },
+        "switches": {
+          "$ref": "#/properties/metadata/properties/launch/properties/switches"
+        },
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "capturedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "renderScene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "scene",
+        "implementation",
+        "variant",
+        "page",
+        "pageSha256",
+        "viewport",
+        "dpr",
+        "gpuPath",
+        "width",
+        "height",
+        "rgbaSha256",
+        "screenshot",
+        "captureRecord"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^render\\.[a-z0-9-]+(\\.[a-z0-9-]+)?@[0-9.]+x(\\.software)?$",
+          "description": "Dataset field key: render.<scene>[.<variantId>]@<dpr>x, with .software appended on the software path"
+        },
+        "scene": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Scene id from reference/scenes/manifest.json"
+        },
+        "variantId": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Variant within the scene (layout-zoom: zoom-90, zoom-110, zoom-125)"
+        },
+        "implementation": {
+          "const": "kit-v0.3-dom"
+        },
+        "variant": {
+          "type": "string"
+        },
+        "page": {
+          "type": "string",
+          "pattern": "^scenes/[a-z0-9-]+\\.html$"
+        },
+        "pageSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "pageVersion": {
+          "type": "integer"
+        },
+        "viewport": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Manifest viewport, CSS px"
+        },
+        "cssViewport": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "CSS viewport set with Emulation.setDeviceMetricsOverride (viewport / zoom)"
+        },
+        "dpr": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "zoom": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "deviceScaleFactor": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "gpuPath": {
+          "enum": [
+            "hardware",
+            "software"
+          ]
+        },
+        "width": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "rgbaSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 over the decoded 8-bit RGBA rows of the screenshot, top row first (same definition as layers.pixels rgbaSha256)"
+        },
+        "pngSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "png": {
+          "type": "string",
+          "description": "Path of the PNG relative to the capture file"
+        },
+        "screenshot": {
+          "type": "object",
+          "required": [
+            "shots",
+            "stable"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "shots": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "stable": {
+              "type": "boolean",
+              "description": "true when the settle rule was met: consecutive screenshots (3 in kit 0.3.0, see renders.protocol) decoded to the same pixels"
+            },
+            "distinctHashes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sizeAsExpected": {
+              "type": "boolean"
+            }
+          }
+        },
+        "fonts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "probes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "label",
+                  "platformFonts"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "computedFamily": {
+                    "type": "string"
+                  },
+                  "computedSize": {
+                    "type": "string"
+                  },
+                  "lang": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "platformFonts": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/renderFontFace"
+                    }
+                  }
+                }
+              }
+            },
+            "document": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/renderFontFace"
+              }
+            },
+            "fontFaceSetSize": {
+              "type": "integer"
+            },
+            "fontFaceSetStatus": {
+              "type": "string"
+            }
+          }
+        },
+        "details": {
+          "type": "object",
+          "description": "Scene-specific facts the page observed (computed colours, read-back geometry, generated file hashes, CSS.supports results, devicePixelRatio)"
+        },
+        "captureRecord": {
+          "$ref": "#/$defs/renderCaptureRecord"
+        },
+        "capturedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "timingMs": {
+          "type": "number"
+        }
+      }
+    },
+    "probeOutcome": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "COMPARE.md observed outcome kinds (gl-error, compile-or-link-fails, links, value, exposed, reject, resolve, validation-error, no-error), plus kit-side failures: exception, unavailable, no-adapter, device-request-failed"
+        },
+        "value": {
+          "description": "gl-error: getError() name; value: array read back; exposed: names still visible (empty = refused as expected); reject: DOMException/TypeError name; exception/device-request-failed: error name"
+        }
+      }
+    },
+    "enforcementLayer": {
+      "type": "object",
+      "x-layer": "A",
+      "description": "Kit 0.2.3 limit-enforcement probes (?enforcement=1 / run-cdp.mjs --enforcement). Each probe requests one step past a limit and records the observed refusal; control is the positive request at the limit. Ids, kinds and expectations: tools/collectors/gpu-dataset/COMPARE.md \"Enforcement probes\"; compare.mjs evaluates them against its plan.",
+      "required": [
+        "kitVersion",
+        "valuesFrom",
+        "probes"
+      ],
+      "properties": {
+        "kitVersion": {
+          "type": "string"
+        },
+        "valuesFrom": {
+          "enum": [
+            "profile",
+            "reported",
+            "mixed",
+            "none"
+          ],
+          "description": "profile: the runner injected profile field values; reported: the values the page read in layer A"
+        },
+        "profileRecord": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "method": {
+          "type": "string"
+        },
+        "probes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "outcome"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^(webgl1|webgl2|webgpu|media)\\.[a-z0-9-]+(:[A-Za-z0-9_]+)?$"
+              },
+              "valueSource": {
+                "enum": [
+                  "profile",
+                  "reported",
+                  null
+                ]
+              },
+              "value": {
+                "description": "the limit value the probe stepped past"
+              },
+              "params": {
+                "type": "object"
+              },
+              "outcome": {
+                "$ref": "#/$defs/probeOutcome"
+              },
+              "control": {
+                "$ref": "#/$defs/probeOutcome"
+              },
+              "outcomeLog": {
+                "type": "string"
+              },
+              "controlLog": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "unavailable": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "totalMs": {
+          "type": "number"
+        }
+      }
+    },
+    "canvasTextDetails": {
+      "type": "object",
+      "description": "Kit 0.2.4 canvas2d-text scene details: the generic families and sizes drawn, the font strings the context normalised them to, and a measureText table. Values follow the platform fonts the generic families resolve to, so they are host facts, not GPU facts.",
+      "properties": {
+        "families": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sizesPx": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "textAlign": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "textBaseline": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "contextFonts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Requested font string -> ctx.font read back"
+        },
+        "measureText": {
+          "type": "array",
+          "description": "One row per family x size x sample string; metric fields are the TextMetrics values, null where the browser does not expose that field",
+          "items": {
+            "type": "object",
+            "required": [
+              "family",
+              "sizePx",
+              "text",
+              "width"
+            ],
+            "properties": {
+              "family": {
+                "type": "string"
+              },
+              "sizePx": {
+                "type": "number"
+              },
+              "font": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "width": {
+                "type": "number"
+              },
+              "actualBoundingBoxLeft": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "actualBoundingBoxRight": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "actualBoundingBoxAscent": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "actualBoundingBoxDescent": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "fontBoundingBoxAscent": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "fontBoundingBoxDescent": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "emHeightAscent": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "emHeightDescent": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "alphabeticBaseline": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "hangingBaseline": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "ideographicBaseline": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "measureTextSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 of JSON.stringify(measureText) (UTF-8)"
+        },
+        "platformFonts": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object"
+          },
+          "description": "Resolved platform fonts when the page can tell; null in kit 0.2.4 (pages cannot; see platformFontsNote)"
+        },
+        "platformFontsNote": {
+          "type": "string"
+        },
+        "fontFaceSetSize": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "textRenderingSupported": {
+          "type": "boolean"
+        },
+        "fontKerningSupported": {
+          "type": "boolean"
+        },
+        "letterSpacingSupported": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

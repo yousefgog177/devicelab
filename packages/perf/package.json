@@ -1,0 +1,27 @@
+{
+  "name": "@devicelab/perf",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Performance shaping core: CPU calibration math, resource-shaping plans (cgroup v2, job objects, GPU clocks), GPU perf model (plans/07, plans/04 section 11)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@devicelab/schema": "workspace:*"
+  }
+}

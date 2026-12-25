@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/ua-stylesheet.schema.json",
+  "title": "research/components/ua-stylesheets.json: UA stylesheet hashes, summaries and a display diff",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "type": "string"
+    },
+    "revision": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "engine",
+              "tag",
+              "path",
+              "sha256",
+              "bytes",
+              "rules",
+              "selectors",
+              "declarations",
+              "properties",
+              "sources",
+              "review"
+            ],
+            "properties": {
+              "kind": {
+                "const": "sheet"
+              },
+              "engine": {
+                "enum": [
+                  "blink",
+                  "gecko",
+                  "webkit"
+                ]
+              },
+              "browsers": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tag": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer"
+              },
+              "rules": {
+                "type": "integer"
+              },
+              "selectors": {
+                "type": "integer"
+              },
+              "declarations": {
+                "type": "integer"
+              },
+              "atRules": {
+                "type": "object"
+              },
+              "properties": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "displayByElement": {
+                "type": "object"
+              },
+              "sources": {
+                "$ref": "common.schema.json#/$defs/sources"
+              },
+              "review": {
+                "$ref": "common.schema.json#/$defs/review"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "differences",
+              "sources",
+              "review"
+            ],
+            "properties": {
+              "kind": {
+                "const": "display-diff"
+              },
+              "differences": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "element",
+                    "blink",
+                    "gecko",
+                    "webkit"
+                  ]
+                }
+              },
+              "sources": {
+                "$ref": "common.schema.json#/$defs/sources"
+              },
+              "review": {
+                "$ref": "common.schema.json#/$defs/review"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

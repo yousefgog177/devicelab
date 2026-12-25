@@ -1,0 +1,82 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "getUserMedia / enumerateDevices",
+        "basis": "Core Audio devices",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "getUserMedia / enumerateDevices",
+        "basis": "cubeb audiounit backend",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "getUserMedia / enumerateDevices",
+        "basis": "not source-read",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ]
+  },
+  "category": "virtual-device",
+  "doctor": "plug-in bundle present in /Library/Audio/Plug-Ins/HAL; device listed by system_profiler SPAudioDataType",
+  "id": "audio-server-plugin-macos",
+  "limitations": [
+    {
+      "note": "macOS is outside the M1 profile set.",
+      "status": "documented"
+    }
+  ],
+  "mechanism": "audio-server-plugin",
+  "needs": [
+    {
+      "kind": "privilege",
+      "status": "documented",
+      "value": "admin to install the .driver bundle into /Library/Audio/Plug-Ins/HAL"
+    },
+    {
+      "kind": "reboot",
+      "status": "documented",
+      "value": "reboot (or restart coreaudiod) after installing"
+    },
+    {
+      "kind": "signing",
+      "status": "unverified",
+      "value": "code signing of the plug-in bundle"
+    }
+  ],
+  "os": "macos",
+  "poc": {
+    "plan": "Adapt Apple's \"Creating an Audio Server Driver Plug-in\" sample (44.1/48 kHz, 2-ch float) on a macOS 14 host.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "devices.microphones",
+    "devices.speakers"
+  ],
+  "review": "draft",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://developer.apple.com/documentation/coreaudio/creating-an-audio-server-driver-plug-in"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "158-176",
+      "path": "media/libcubeb/src/cubeb.c",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    }
+  ],
+  "summary": "An AudioServerPlugIn (HAL driver plug-in, C) loaded by coreaudiod publishes virtual input/output devices; devicelab feeds/drains them from media files.",
+  "test": "infra-tests/gum-coreaudio-plugin.spec.ts"
+}

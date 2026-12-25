@@ -1,0 +1,239 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "navigator-language",
+  "profileFields": [
+    "locale",
+    "browser.settings.languages"
+  ],
+  "records": [
+    {
+      "api": "navigator.language",
+      "bcd": {
+        "key": "api.Navigator.language",
+        "support": {
+          "chrome": {
+            "versionAdded": "1"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "notes": [
+              "Before Firefox 4, this property's value was also part of the user agent string, as reported by <code>navigator.userAgent</code>. Starting in Firefox 5, this property's value is based on the value of the <code>Accept-Language</code> <a href=\"https://developer.mozilla.org/docs/Web/HTTP/Headers\">HTTP header</a>."
+            ],
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": "1"
+          }
+        }
+      },
+      "definedOn": "NavigatorLanguage (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "navigator-language",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "language",
+      "profileFields": [
+        "locale",
+        "browser.settings.languages"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-language"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.language)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-language",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "derivedFrom": "browser.settings.languages[0], locale",
+        "equals": "WebDriver BiDi emulated language if set, else the user's most preferred (or a plausible) language",
+        "format": "valid BCP 47 language tag",
+        "status": "spec-rule",
+        "type": "string"
+      },
+      "wpt": [
+        "html/dom/",
+        "html/webappapis/system-state-and-capabilities/",
+        "html/webappapis/system-state-and-capabilities/the-navigator-object/",
+        "workers/",
+        "workers/interfaces/WorkerUtils/navigator/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/get-navigatorlanguage-manual.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/navigatorlanguage.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "workers/interfaces/WorkerUtils/navigator/language.html"
+        }
+      ]
+    },
+    {
+      "api": "navigator.languages",
+      "bcd": {
+        "key": "api.Navigator.languages",
+        "support": {
+          "chrome": {
+            "notes": [
+              "Before Chrome 65, <code>navigator.languages[0]</code> is not guaranteed to equal <code>navigator.language</code>."
+            ],
+            "versionAdded": "37"
+          },
+          "edge": {
+            "versionAdded": "16"
+          },
+          "firefox": {
+            "notes": [
+              "In Firefox, the <code>navigator.languages</code> property's value is taken from the <code>intl.accept_languages</code> preference."
+            ],
+            "versionAdded": "32"
+          },
+          "safari": {
+            "versionAdded": "10.1"
+          }
+        }
+      },
+      "definedOn": "NavigatorLanguage (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "navigator-language",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "languages",
+      "profileFields": [
+        "locale",
+        "browser.settings.languages"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-languages"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.languages)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-languages",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "FrozenArray<DOMString>",
+      "valueRules": {
+        "derivedFrom": "browser.settings.languages",
+        "frozen": true,
+        "invariant": "languages[0] === language",
+        "items": "valid BCP 47 language tag",
+        "status": "spec-rule",
+        "type": "array"
+      },
+      "wpt": [
+        "html/dom/",
+        "html/webappapis/system-state-and-capabilities/",
+        "html/webappapis/system-state-and-capabilities/the-navigator-object/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/navigatorlanguage.html"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "summary": "navigator.language returns a valid BCP 47 tag for a plausible language or the user's most preferred language; navigator.languages returns a frozen array of tags with the most preferred first, whose first entry equals navigator.language. Both return the WebDriver BiDi emulated language when one is set. A languagechange event fires when preferences change.",
+  "title": "navigator.language and navigator.languages"
+}

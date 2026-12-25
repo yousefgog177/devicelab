@@ -1,0 +1,28 @@
+{
+  "name": "@devicelab/rules",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "The consistency rules engine; each rule cites a spec or data source (plans/03 section 6)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "sync-data": "node scripts/sync-data.mjs",
+    "build": "node scripts/sync-data.mjs --check && tsc -b",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@devicelab/schema": "workspace:*"
+  }
+}

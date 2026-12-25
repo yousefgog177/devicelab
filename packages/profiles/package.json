@@ -1,0 +1,30 @@
+{
+  "name": "@devicelab/profiles",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Profile parts, composition, matrices and their source records (plans/03 sections 2-3)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "copy-gpu-parts": "node scripts/copy-gpu-parts.ts",
+    "bench-cold": "node scripts/bench-cold.ts"
+  },
+  "dependencies": {
+    "@devicelab/rules": "workspace:*",
+    "@devicelab/schema": "workspace:*"
+  }
+}

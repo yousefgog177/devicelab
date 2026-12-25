@@ -1,0 +1,25 @@
+{
+  "name": "devicelab-monorepo",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "devicelab: describe a browser environment in one profile, launch it, test against it (plans/02-architecture.md). Licence to be decided (MIT or Apache-2.0); see docs/adr/0001-monorepo-layout-and-tooling.md.",
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "lint": "biome check .",
+    "format": "biome format --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^26.6.12",
+    "turbo": "^2.11.17",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

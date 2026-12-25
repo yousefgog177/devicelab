@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/automation-fact.schema.json",
+  "title": "Sourced statement about automation protocols, builds, safaridriver or agent signing",
+  "type": "object",
+  "required": [
+    "records"
+  ],
+  "properties": {
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "topic",
+        "statement",
+        "status",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "topic": {
+          "enum": [
+            "headless",
+            "chrome-for-testing",
+            "webdriver-spec",
+            "firefox-remote",
+            "safaridriver",
+            "agent-signing",
+            "bidi"
+          ]
+        },
+        "statement": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "sourced",
+            "partial",
+            "unverified"
+          ]
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      }
+    }
+  }
+}

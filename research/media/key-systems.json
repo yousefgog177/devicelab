@@ -1,0 +1,169 @@
+{
+  "$comment": "R10.2: one integration recipe per EME key system. Hand-written by the R10 research agent on 2026-12-20 from browser source at the pinned tags and vendor documents. Schema: research/schemas/key-system-recipe.schema.json. Probe results are needs-probe; the probe is tools/collectors/media-types/probe/codec-probe.html (eme-* entries of research/media/codec-matrix.json).",
+  "records": [
+    {
+      "id": "clearkey",
+      "keySystems": ["org.w3.clearkey"],
+      "vendor": "W3C (the EME baseline key system)",
+      "capabilities": {
+        "initDataTypes": ["cenc", "keyids", "webm"],
+        "encryptionSchemes": ["cenc (required by the spec)", "cbcs (Chromium)"],
+        "robustness": [""],
+        "sessionTypes": ["temporary", "persistent-license (optional in the spec; off in Chromium; Gecko only with media.clearkey.persistent-license.enabled)"],
+        "distinctiveIdentifier": "\"required\" is not supported",
+        "persistentState": "not \"required\" unless non-temporary sessions are requested"
+      },
+      "perBrowser": {
+        "chrome": { "available": "yes", "how": "Built in: ClearKeyKeySystemInfo uses the in-process AesDecryptor; cenc and cbcs, cenc/webm/keyids init data, empty robustness only, no persistent-license, no distinctive identifier or persistent state." },
+        "edge": { "available": "unverified", "how": "Chromium baseline; Edge's own key-system additions are not in the open source." },
+        "brave": { "available": "unverified", "how": "Chromium baseline." },
+        "firefox": { "available": "yes", "how": "Gecko ClearKey GMP (on Windows Media Foundation decodes H.264 for it when available); cenc/keyids/webm init data; persistent-license only with media.clearkey.persistent-license.enabled=true (default false). On Linux media.eme.enabled defaults to false; whether Clear Key is exempt is needs-probe." },
+        "safari": { "available": "needs-probe", "how": "WebKit has CDMClearKey (accepts only org.w3.clearkey, init data keyids/cenc/webm, temporary and persistent-license); whether Safari registers it on the shipping macOS is needs-probe." }
+      },
+      "fullMode": [
+        "Nothing to install: every browser in the profile set ships Clear Key.",
+        "License server: devicelab's network lab serves the JSON Web Key Set licence format of EME 9.1.4 ({\"keys\":[{\"kty\":\"oct\",\"k\":<base64url key>,\"kid\":<base64url key id>}]}) in answer to the 9.1.3 licence request ({\"kids\":[...],\"type\":\"temporary\"}).",
+        "Test media: package with Shaka Packager or MP4Box using cenc (and cbcs for Chromium) and a fixed key/kid pair kept in the test fixtures.",
+        "Profiles that request persistent-license sessions must expect NotSupportedError in Chromium and in Firefox with default prefs."
+      ],
+      "liteMode": [
+        "Implement Clear Key in lite mode directly: AES-128 CTR (cenc) and CBC pattern (cbcs) decryption of subsample-encrypted samples, the EME session state machine and the JSON licence formats of EME 9.1.3-9.1.6.",
+        "Copy per-browser differences from the source tables: Chromium rejects persistent-license, non-empty robustness and distinctiveIdentifier=required; Gecko accepts persistent-license only behind the pref."
+      ],
+      "licensing": "None: the spec defines Clear Key as the baseline any user agent can implement.",
+      "test": "infra-tests/eme-clearkey.spec.ts (planned): requestMediaKeySystemAccess with each eme-* clearkey configuration, then play a cenc and a cbcs clip against the lab licence server",
+      "status": "desk-research",
+      "sources": [
+        { "kind": "spec", "url": "https://www.w3.org/TR/encrypted-media-2/#clear-key", "section": "9.1 Clear Key", "checked": "2026-12-20" },
+        { "kind": "source", "repo": "chromium/src", "path": "media/base/key_systems_impl.cc", "revision": "159.0.8154.112", "lines": "139-193", "checked": "2026-12-20" },
+        { "kind": "source", "repo": "mozilla-firefox/firefox", "path": "dom/media/eme/KeySystemConfig.cpp", "revision": "FIREFOX_162_0_1_RELEASE", "lines": "75-119", "checked": "2026-12-20" },
+        { "kind": "source", "repo": "mozilla-firefox/firefox", "path": "modules/libpref/init/StaticPrefList.yaml", "revision": "FIREFOX_162_0_1_RELEASE", "lines": "12832-12845", "checked": "2026-12-20" },
+        { "kind": "source", "repo": "WebKit/WebKit", "path": "Source/WebCore/platform/encryptedmedia/clearkey/CDMClearKey.cpp", "revision": "WebKit-7625.2.8.18.3", "lines": "271-335", "checked": "2026-12-20" }
+      ],
+      "review": "cross-checked"
+    },
+    {
+      "id": "widevine",
+      "keySystems": ["com.widevine.alpha", "com.widevine.alpha.experiment (Firefox, Media Foundation L1 experiment)", "com.widevine.alpha.experiment2 (Firefox experiment)"],
+      "vendor": "Google",
+      "capabilities": {
+        "initDataTypes": ["cenc", "keyids", "webm"],
+        "encryptionSchemes": ["cenc", "cbcs (CDM-reported)"],
+        "robustness": ["SW_SECURE_CRYPTO", "SW_SECURE_DECODE", "HW_SECURE_CRYPTO", "HW_SECURE_DECODE", "HW_SECURE_ALL"],
+        "sessionTypes": ["temporary", "persistent-license (Chromium behind kWidevinePersistentLicenseSupport; Firefox only on Android)"],
+        "distinctiveIdentifier": "Chromium: requestable on Windows and ChromeOS, not supported on Linux/macOS",
+        "persistentState": "Chromium: requestable"
+      },
+      "perBrowser": {
+        "chrome": { "available": "conditional", "how": "enable_widevine is true for Chrome-branded and Chrome for Testing builds; the CDM is bundled and updated as component oimompecagnajdejgnnjijobebaeigek. Desktop maximum video robustness is SW_SECURE_DECODE unless the hardware-secure capability is reported (Windows Media Foundation); a HW_SECURE_ALL request on desktop is needs-probe." },
+        "edge": { "available": "needs-probe", "how": "Edge ships Widevine as a component (not visible in Chromium source); needs-probe." },
+        "brave": { "available": "needs-probe", "how": "Brave signs Widevine (brave-core build/commands/lib/config.ts sign_widevine_* settings); the CDM is opt-in for users; needs-probe in a fresh profile." },
+        "firefox": { "available": "conditional", "how": "GMP plugin downloaded on demand (media.gmp-widevinecdm.enabled/visible true, chromium-guid oimompecagnajdejgnnjijobebaeigek); L3 config offers SW_SECURE_CRYPTO/SW_SECURE_DECODE; on Linux EME is off by default (media.eme.enabled false) and the user is prompted to enable DRM." },
+        "safari": { "available": "no", "how": "WebKit registers FairPlay, not Widevine." }
+      },
+      "fullMode": [
+        "Use the CDM that the real browser installs: pre-seed the session profile with the component (Chrome: WidevineCdm directory of the user data dir; Firefox: gmp-widevinecdm in the profile) captured from a licensed install on the same OS and architecture, or let the component updater fetch it and keep the network lab's allow list open to update.googleapis.com / the Mozilla GMP update URL.",
+        "Linux Firefox profiles that need DRM set media.eme.enabled=true in the session profile.",
+        "Licence traffic goes to the site's real licence server (a lab proxy may observe it but cannot answer it).",
+        "Hardware-secure robustness (HW_SECURE_*) only works on a host whose GPU/driver path supports it: the grid must place such profiles on matching hardware."
+      ],
+      "liteMode": [
+        "Blocked: the Widevine CDM is distributed only inside licensed browsers (widevine.gni points to //third_party/widevine/LICENSE; CDM host verification signs the host binaries). Lite mode cannot load it without a licence agreement with Google.",
+        "Lite mode answers requestMediaKeySystemAccess for com.widevine.alpha from the profile's recorded answers (eme-* records) and fails playback with the error the browser would show without a CDM; this is a product decision to record in research/decisions.md."
+      ],
+      "licensing": "Widevine DRM is free to use for content providers but the CDM binary and device certification are under Google's terms; no public licence lets devicelab redistribute or host the CDM in its own engine.",
+      "test": "infra-tests/eme-widevine.spec.ts (planned): full mode only; requestMediaKeySystemAccess for each robustness level and a playback against a public Widevine test stream on each M1 host",
+      "status": "needs-probe",
+      "sources": [
+        { "kind": "source", "repo": "chromium/src", "path": "third_party/widevine/cdm/widevine.gni", "revision": "159.0.8154.112", "lines": "10-60", "checked": "2026-12-20" },
+        { "kind": "source", "repo": "chromium/src", "path": "chrome/browser/component_updater/widevine_cdm_component_installer.cc", "revision": "159.0.8154.112", "lines": "61-72", "checked": "2026-12-20" },
+        { "kind": "source", "repo": "chromium/src", "path": "components/cdm/renderer/key_system_support_update.cc", "revision": "159.0.8154.112", "lines": "303-400", "checked": "2026-12-20" },
+        { "kind": "source", "repo": "chromium/src", "path": "third_party/widevine/cdm/widevine_cdm_common.h", "revision": "159.0.8154.112", "lines": "17", "checked": "2026-12-20" },
+        { "kind": "source", "repo": "mozilla-firefox/firefox", "path": "dom/media/eme/KeySystemConfig.cpp", "revision": "FIREFOX_162_0_1_RELEASE", "lines": "121-192", "checked": "2026-12-20" },
+        { "kind": "source", "repo": "mozilla-firefox/firefox", "path": "browser/app/profile/firefox.js", "revision": "FIREFOX_162_0_1_RELEASE", "lines": "2670-2692", "checked": "2026-12-20" },
+        { "kind": "source", "repo": "mozilla-firefox/firefox", "path": "modules/libpref/init/StaticPrefList.yaml", "revision": "FIREFOX_162_0_1_RELEASE", "lines": "12832-12845", "checked": "2026-12-20" },
+        { "kind": "vendor-doc", "url": "https://www.widevine.com/", "retrieved": "2026-12-20" }
+      ],
+      "review": "cross-checked"
+    },
+    {
+      "id": "playready",
+      "keySystems": ["com.microsoft.playready.recommendation", "com.microsoft.playready.recommendation.3000", "com.microsoft.playready (deprecated)"],
+      "vendor": "Microsoft",
+      "capabilities": {
+        "initDataTypes": ["cenc (CDM-reported)"],
+        "encryptionSchemes": ["cenc", "cbcs (CDM-reported)"],
+        "robustness": ["\"\" (security level 2000)", "3000 (hardware, security level 3000)"],
+        "sessionTypes": ["temporary"],
+        "distinctiveIdentifier": "CDM-dependent",
+        "persistentState": "Media Foundation persists data; Chromium does not offer PlayReady when the profile cannot persist data (incognito)"
+      },
+      "perBrowser": {
+        "chrome": { "available": "conditional", "how": "enable_playready = is_win && is_chrome_branded; Chrome registers only the hardware-secure (SL3000) PlayReady, and only when Media Foundation encrypted playback is supported and the hardware CDM reports a temporary session type. Not available on Linux or macOS." },
+        "edge": { "available": "conditional", "how": "Microsoft documents com.microsoft.playready.recommendation (SL2000) and .3000 (on devices with the required hardware) for Windows 10+ and Microsoft Edge." },
+        "brave": { "available": "unverified", "how": "enable_playready requires is_chrome_branded; Brave is not Chrome-branded, so likely absent (unverified)." },
+        "firefox": { "available": "conditional", "how": "Windows only (MOZ_WMF_CDM): media.eme.playready.enabled true and media.wmf.media-engine.enabled 2 (encrypted only), but release builds set media.eme.mfcdm.origin-filter.enabled to 4 (blocked by default, allowed per origin via Remote Settings), so availability on an arbitrary origin is needs-probe." },
+        "safari": { "available": "no", "how": "Not a WebKit key system." }
+      },
+      "fullMode": [
+        "Windows hosts only. SL2000 works on any supported Windows 10/11 install; SL3000 needs the hardware DRM path (TEE in the GPU driver), so the grid must place SL3000 profiles on GPUs whose drivers support it.",
+        "Chrome: nothing to install; check in the doctor report that Media Foundation encrypted playback is available.",
+        "Firefox: the origin filter blocks most origins on release; a test origin must be on Mozilla's allow list or the session profile must change media.eme.mfcdm.origin-filter.enabled (which changes page-visible behaviour, so record it in the applied report).",
+        "Licence requests in tests go to a PlayReady test licence server (to be chosen; not verified in this pass)."
+      ],
+      "liteMode": [
+        "Possible only on Windows: lite mode can host the Windows Media Foundation PlayReady CDM through the same OS API the browsers use (IMFContentDecryptionModule / MF media engine). Proof of concept needs-probe on a Windows reference host.",
+        "On Linux and macOS lite mode reports PlayReady as unavailable, which matches every browser there."
+      ],
+      "licensing": "The Windows PlayReady client is part of Windows; using it through Media Foundation needs no separate client licence, but content needs a PlayReady licence server.",
+      "test": "infra-tests/eme-playready.spec.ts (planned): Windows hosts; SL2000 and SL3000 requests in Chrome, Edge and Firefox; playback against a PlayReady test licence server",
+      "status": "needs-probe",
+      "sources": [
+        { "kind": "vendor-doc", "url": "https://learn.microsoft.com/en-us/playready/overview/key-system-strings", "retrieved": "2026-12-20" },
+        { "kind": "vendor-doc", "url": "https://learn.microsoft.com/en-us/windows/uwp/audio-video-camera/hardware-drm", "retrieved": "2026-12-20" },
+        { "kind": "source", "repo": "chromium/src", "path": "components/cdm/common/playready.gni", "revision": "159.0.8154.112", "lines": "7-12", "checked": "2026-12-20" },
+        { "kind": "source", "repo": "chromium/src", "path": "components/cdm/common/playready_cdm_common.h", "revision": "159.0.8154.112", "lines": "22-38", "checked": "2026-12-20" },
+        { "kind": "source", "repo": "chromium/src", "path": "components/cdm/renderer/key_system_support_update.cc", "revision": "159.0.8154.112", "lines": "416-467", "checked": "2026-12-20" },
+        { "kind": "source", "repo": "mozilla-firefox/firefox", "path": "dom/media/eme/KeySystemNames.h", "revision": "FIREFOX_162_0_1_RELEASE", "lines": "33-42", "checked": "2026-12-20" },
+        { "kind": "source", "repo": "mozilla-firefox/firefox", "path": "modules/libpref/init/StaticPrefList.yaml", "revision": "FIREFOX_162_0_1_RELEASE", "lines": "13466-13564", "checked": "2026-12-20" }
+      ],
+      "review": "cross-checked"
+    },
+    {
+      "id": "fairplay",
+      "keySystems": ["com.apple.fps", "com.apple.fps.*"],
+      "vendor": "Apple",
+      "capabilities": {
+        "initDataTypes": ["sinf", "skd", "cenc"],
+        "encryptionSchemes": ["cbcs", "cenc"],
+        "robustness": [],
+        "sessionTypes": ["temporary", "persistent-license (needs-probe)"],
+        "distinctiveIdentifier": "needs-probe",
+        "persistentState": "needs-probe"
+      },
+      "perBrowser": {
+        "chrome": { "available": "no", "how": "Not registered by Chromium." },
+        "edge": { "available": "no", "how": "Not registered by Chromium." },
+        "brave": { "available": "no", "how": "Not registered by Chromium." },
+        "firefox": { "available": "no", "how": "Gecko builds configs only for Clear Key, Widevine and PlayReady." },
+        "safari": { "available": "needs-probe", "how": "WebKit's CDMFairPlayStreaming accepts com.apple.fps and com.apple.fps.* with sinf/skd/cenc init data and cbcs/cenc schemes; Needs a macOS host probe." }
+      },
+      "fullMode": [
+        "Safari sessions run on macOS hosts of the grid; FairPlay is part of the OS.",
+        "Playback needs a Key Server Module (KSM) with FairPlay Streaming credentials. Apple approves production credentials only for teams that provide a streaming service to consumers; the FPS Server SDK includes development keys and Apple publishes test streams, which are enough for devicelab's tests."
+      ],
+      "liteMode": [
+        "Blocked: FairPlay decryption exists only inside Apple's media stack (AVFoundation). Lite mode reports the key system per the profile's recorded Safari answers and cannot play FairPlay content."
+      ],
+      "licensing": "FairPlay Streaming credentials are approved by Apple per content owner; third-party accounts acting on behalf of content owners are not approved.",
+      "test": "infra-tests/eme-fairplay.spec.ts (planned): macOS host; requestMediaKeySystemAccess for com.apple.fps with sinf/skd init data; playback of Apple's FPS test stream with the SDK development KSM",
+      "status": "needs-probe",
+      "sources": [
+        { "kind": "vendor-doc", "url": "https://developer.apple.com/streaming/fps/", "retrieved": "2026-12-20" },
+        { "kind": "source", "repo": "WebKit/WebKit", "path": "Source/WebCore/platform/graphics/avfoundation/CDMFairPlayStreaming.cpp", "revision": "WebKit-7625.2.8.18.3", "lines": "70-92", "checked": "2026-12-20" },
+        { "kind": "source", "repo": "WebKit/WebKit", "path": "Source/WebCore/platform/graphics/avfoundation/CDMFairPlayStreaming.cpp", "revision": "WebKit-7625.2.8.18.3", "lines": "310", "checked": "2026-12-20" }
+      ],
+      "review": "cross-checked"
+    }
+  ]
+}

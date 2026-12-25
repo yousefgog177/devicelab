@@ -1,0 +1,76 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "*",
+        "basis": "scheduling is not page-visible; the placed host determines every other value",
+        "value": "not-applicable"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "*",
+        "basis": "as chromium",
+        "value": "not-applicable"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "as chromium",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "scheduling",
+  "doctor": "host agent publishes its capability document",
+  "id": "host-grid-any",
+  "limitations": [
+    {
+      "note": "Scheduling algorithm (bin-packing, GPU sharing, per-host session limits) is a design decision for plans/02-architecture.md, not research.",
+      "status": "documented"
+    }
+  ],
+  "mechanism": "host-grid",
+  "needs": [
+    {
+      "kind": "service",
+      "status": "unverified",
+      "value": "grid coordinator and a host agent running devicelab doctor to publish capability labels"
+    }
+  ],
+  "os": "any",
+  "poc": {
+    "plan": "Two-host pool (Windows NVIDIA, Ubuntu iGPU); submit the 24 M1 profiles and check each lands on a host whose doctor report satisfies it, or is rejected with the missing capability.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "os.name",
+    "os.version",
+    "cpu.ref",
+    "gpu.ref",
+    "display.ref",
+    "performance.cpuThrottle",
+    "performance.gpuClock"
+  ],
+  "review": "draft",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://www.selenium.dev/documentation/grid/"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://developer.hashicorp.com/nomad/docs/job-specification/constraint"
+    }
+  ],
+  "summary": "Design record for @devicelab/grid: hosts advertise capabilities from these R13 records (OS/build, GPU model and driver, CPU model/speed/cores, displays, available virtual-device and shaping mechanisms from devicelab doctor); sessions are placed on a host whose capabilities satisfy the profile. Prior art: Selenium Grid routes WebDriver sessions to nodes by capabilities; Kubernetes nodeSelector/node affinity match pod constraints to node labels; Nomad constraints match job attributes such as ${attr.kernel.name}.",
+  "test": "infra-tests/grid-placement.spec.ts"
+}

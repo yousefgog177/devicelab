@@ -1,0 +1,38 @@
+[
+  {
+    "id": "R8.1",
+    "status": "partial",
+    "evidence": "research/network/net-knobs.json; research/network.md section 5; tools/collectors/net-knobs/index.mjs",
+    "reason": "Every mapped knob has its mechanism for Chromium 159 and Firefox 162 from pinned source. First supporting version is available only for Chromium policies (supported_on). Switches, features and Firefox prefs are marked needs-history (needs a bisect over release tags). Safari knobs are not covered (no settings source on this host; R5 webkit-prefs plus a macOS probe needed). Edge/Brave inherit Chromium records unverified. Chromium 159 has no mechanism for tls.minVersion/maxVersion or tls.postQuantumKeyAgreement (policies ended at 97/74/146), which needs a plan decision."
+  },
+  {
+    "id": "R8.2",
+    "status": "partial",
+    "evidence": "research/network/net-errors.json; research/network/nss-errors.json; research/network/firefox-cert-error-strings.json; research/network/apple-errors.json",
+    "reason": "Extracted for Chromium 159 and 161 beta (covering Chrome, Edge, Brave by Chromium version) and Firefox 162, 153 ESR and 163 beta. Apple codes come from Apple docs plus swift-corelibs-foundation (NSURLError) and dotnet/macios (CFNetworkErrors, unverified) because the macOS SDK headers are not available here. How each error surfaces to the page and to BiDi/safaridriver is needs-probe."
+  },
+  {
+    "id": "R8.3",
+    "status": "partial",
+    "evidence": "research/network/tls-libraries.json; research/network.md section 4",
+    "reason": "All 45 cells (5 libraries x 9 questions) carry a fetched citation. 3 cells are needs-probe (Apple ECH, Apple certificate compression, OpenSSL ECH re-check) and 5 are marked unverified (lab-only 'linkedBy' for OpenSSL/rustls, Apple linkedBy, OpenSSL apiModel/verification cited from man pages that do not state the claim directly). Sub-claims inside verified cells (Apple default PQ key-share list, Safari legacy TLS, NSS SHA-1 default offer) need lab observation."
+  },
+  {
+    "id": "R8.4",
+    "status": "blocked",
+    "evidence": "research/network/stack-internals.json#cronet.native-api.removed, #cronet.build.recipe; .cache/sources/r8-stacks/cronet-dir-*.json",
+    "reason": "Multi-hour Chromium builds on three OSes are not possible here. Also, components/cronet/native (the C API) was removed between 145.0.7632.159 and 159.0.8154.112, so a native desktop Cronet build at the newest stable milestone is not possible from upstream; needs an ADR."
+  },
+  {
+    "id": "R8.5",
+    "status": "blocked",
+    "evidence": "research/network/stack-internals.json#nss.build.recipe, #necko-neqo.build.recipe, #apple-cfnetwork.helper.build",
+    "reason": "Recipes drafted from upstream docs; builds and handshakes need the network lab (crates/netlab-tls, netlab-quic) and a macOS host."
+  },
+  {
+    "id": "R8.6",
+    "status": "blocked",
+    "evidence": "research/network.md section 8",
+    "reason": "Lab sweeps need the network lab and reference hosts with Chrome 159, Edge 159, Brave 1.101 and Firefox 162; knob records carry observed.status=needs-probe with the planned probe."
+  }
+]

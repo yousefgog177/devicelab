@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/bcd-diff.schema.json",
+  "title": "Features whose support differs among current stable browsers",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "const": "bcd-diff"
+    },
+    "revision": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object"
+        }
+      ]
+    },
+    "generated": {
+      "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/date"
+    },
+    "currentStable": {
+      "type": "object"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "feature",
+        "area",
+        "stateAtCurrent",
+        "families",
+        "ranges",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "feature": {
+          "type": "string"
+        },
+        "area": {
+          "type": "string"
+        },
+        "stateAtCurrent": {
+          "type": "object"
+        },
+        "families": {
+          "type": "object",
+          "required": [
+            "chromium",
+            "gecko",
+            "webkit"
+          ]
+        },
+        "ranges": {
+          "type": "object"
+        },
+        "sources": {
+          "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/review"
+        }
+      }
+    }
+  }
+}

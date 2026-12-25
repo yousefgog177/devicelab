@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/a11y-tree-capture.schema.json",
+  "title": "R12 reference suite and accessibility tree capture plan",
+  "description": "research/accessibility/tree-captures.json: the reference pages (kind reference-page) and one record per browser x OS x capture method (kind capture), with status needs-probe until the reference-host run lands, or captured with a probe source.",
+  "type": "object",
+  "required": ["records"],
+  "properties": {
+    "$comment": { "type": "string" },
+    "records": { "type": "array", "items": { "oneOf": [{ "$ref": "#/$defs/page" }, { "$ref": "#/$defs/capture" }] } }
+  },
+  "$defs": {
+    "page": {
+      "type": "object",
+      "required": ["id", "kind", "path", "covers", "elements", "sources", "review"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^page:" },
+        "kind": { "const": "reference-page" },
+        "path": { "type": "string" },
+        "covers": { "type": "array", "items": { "type": "string" } },
+        "elements": { "type": "integer", "minimum": 1, "description": "Number of [data-ax] probe points" },
+        "sources": { "$ref": "common.schema.json#/$defs/sources" },
+        "review": { "$ref": "common.schema.json#/$defs/review" }
+      }
+    },
+    "capture": {
+      "type": "object",
+      "required": ["id", "kind", "browser", "os", "method", "status", "sources", "review"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^capture:" },
+        "kind": { "const": "capture" },
+        "browser": { "type": "string" },
+        "os": { "type": "string" },
+        "method": { "enum": ["cdp-getFullAXTree", "cdp-getPartialAXTree", "playwright-ariaSnapshot", "playwright-getByRole", "webdriver-computed-role-label", "bidi-locateNodes-accessibility", "uia", "msaa-ia2", "at-spi", "ax-api"] },
+        "status": { "enum": ["needs-probe", "captured", "captured-local-prototype", "not-applicable"] },
+        "run": { "type": "string" },
+        "notes": { "type": "string" },
+        "sources": { "$ref": "common.schema.json#/$defs/sources" },
+        "review": { "$ref": "common.schema.json#/$defs/review" }
+      }
+    }
+  }
+}

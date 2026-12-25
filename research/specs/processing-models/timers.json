@@ -1,0 +1,619 @@
+{
+  "collector": "processing-models",
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "algorithms": [
+        {
+          "anchor": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timer-initialisation-steps",
+          "anchorVerified": true,
+          "intro": "To perform the timer initialization steps, given a WindowOrWorkerGlobalScope global, a string or Function or TrustedScript handler, a number timeout, a list arguments, a boolean repeat, and optionally (and only if repeat is true) a number previousId, perform the following steps. They return a number.",
+          "name": "timer initialization steps",
+          "source": {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "path": "ed/algorithms/html.json",
+            "repo": "w3c/webref",
+            "revision": "d6710620eff8d1e783500c0592c596caefe93d44"
+          },
+          "spec": "html",
+          "specCrawl": {
+            "date": "16 December 2026",
+            "url": "https://html.spec.whatwg.org/multipage/"
+          },
+          "steps": [
+            {
+              "links": [
+                {
+                  "href": "https://webidl.spec.whatwg.org/#common-Function",
+                  "text": "Function"
+                }
+              ],
+              "n": "1",
+              "steps": [
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/nav-history-apis.html#window",
+                      "text": "Window"
+                    }
+                  ],
+                  "n": "1.1",
+                  "text": "Let globalName be \"Window\" if global is a Window object; \"WorkerGlobalScope\" otherwise."
+                },
+                {
+                  "n": "1.2",
+                  "text": "Let methodName be \"setInterval\" if repeat is true; \"setTimeout\" otherwise."
+                },
+                {
+                  "n": "1.3",
+                  "text": "Let sink be a concatenation of globalName, U+0020 SPACE, and methodName."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://w3c.github.io/trusted-types/dist/spec/#get-trusted-type-compliant-string",
+                      "text": "get trusted type compliant string"
+                    },
+                    {
+                      "href": "https://w3c.github.io/trusted-types/dist/spec/#trustedscript",
+                      "text": "TrustedScript"
+                    }
+                  ],
+                  "n": "1.4",
+                  "text": "Set handler to the result of invoking the get trusted type compliant string algorithm with TrustedScript, global, handler, sink, and \"script\"."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://w3c.github.io/webappsec-csp/#can-compile-strings",
+                      "text": "EnsureCSPDoesNotBlockStringCompilation"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-relevant-realm",
+                      "text": "relevant realm"
+                    }
+                  ],
+                  "n": "1.5",
+                  "text": "Perform EnsureCSPDoesNotBlockStringCompilation(global's relevant realm, « », handler, handler, timer, « », handler). If this throws an exception, catch it and return 0."
+                }
+              ],
+              "text": "If handler is not a Function and previousId was not given:"
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/workers.html#workerglobalscope",
+                  "text": "WorkerGlobalScope"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/nav-history-apis.html#windowproxy",
+                  "text": "WindowProxy"
+                }
+              ],
+              "n": "2",
+              "text": "Let thisArg be global if that is a WorkerGlobalScope object; otherwise let thisArg be the WindowProxy that corresponds to global."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://infra.spec.whatwg.org/#implementation-defined",
+                  "text": "implementation-defined"
+                },
+                {
+                  "href": "https://infra.spec.whatwg.org/#map-exists",
+                  "text": "exist"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#map-of-settimeout-and-setinterval-ids",
+                  "text": "map of setTimeout and setInterval IDs"
+                }
+              ],
+              "n": "3",
+              "text": "If previousId was given, let id be previousId; otherwise, let id be an implementation-defined integer that is greater than zero and does not already exist in global's map of setTimeout and setInterval IDs."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://tc39.es/ecma262/#surrounding-agent",
+                  "text": "surrounding agent"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-agent-event-loop",
+                  "text": "event loop"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#currently-running-task",
+                  "text": "currently running task"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-task",
+                  "text": "task"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timer-nesting-level",
+                  "text": "timer nesting level"
+                }
+              ],
+              "n": "4",
+              "text": "If the surrounding agent's event loop's currently running task is a task that was created by this algorithm, then let nestingLevel be the task's timer nesting level. Otherwise, let nestingLevel be 0."
+            },
+            {
+              "n": "5",
+              "text": "If timeout is less than 0, then set timeout to 0."
+            },
+            {
+              "n": "6",
+              "text": "If nestingLevel is greater than 5, and timeout is less than 4, then set timeout to 4."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#active-script",
+                  "text": "active script"
+                }
+              ],
+              "n": "7",
+              "text": "Let initiating script be the active script."
+            },
+            {
+              "n": "8",
+              "text": "Let uniqueHandle be null."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-task",
+                  "text": "task"
+                }
+              ],
+              "n": "9",
+              "steps": [
+                {
+                  "links": [
+                    {
+                      "href": "https://infra.spec.whatwg.org/#assert",
+                      "text": "Assert"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unique-internal-value",
+                      "text": "unique internal value"
+                    }
+                  ],
+                  "n": "9.1",
+                  "text": "Assert: uniqueHandle is a unique internal value, not null."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://infra.spec.whatwg.org/#map-exists",
+                      "text": "exist"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#map-of-settimeout-and-setinterval-ids",
+                      "text": "map of setTimeout and setInterval IDs"
+                    }
+                  ],
+                  "n": "9.2",
+                  "text": "If id does not exist in global's map of setTimeout and setInterval IDs, then abort these steps."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#map-of-settimeout-and-setinterval-ids",
+                      "text": "map of setTimeout and setInterval IDs"
+                    }
+                  ],
+                  "n": "9.3",
+                  "text": "If global's map of setTimeout and setInterval IDs[id] does not equal uniqueHandle, then abort these steps."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#relevant-settings-object",
+                      "text": "relevant settings object"
+                    }
+                  ],
+                  "n": "9.4",
+                  "text": "Let settings object be global's relevant settings object."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-environment-noscript",
+                      "text": "scripting is disabled"
+                    }
+                  ],
+                  "n": "9.5",
+                  "text": "If scripting is disabled for settings object, then abort these steps."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://w3c.github.io/long-animation-frames/#record-timing-info-for-timer-handler",
+                      "text": "Record timing info for timer handler"
+                    }
+                  ],
+                  "n": "9.6",
+                  "text": "Record timing info for timer handler given handler, settings object, and repeat."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://webidl.spec.whatwg.org/#common-Function",
+                      "text": "Function"
+                    },
+                    {
+                      "href": "https://webidl.spec.whatwg.org/#invoke-a-callback-function",
+                      "text": "invoke"
+                    },
+                    {
+                      "href": "https://webidl.spec.whatwg.org/#dfn-callback-this-value",
+                      "text": "callback this value"
+                    }
+                  ],
+                  "n": "9.7",
+                  "text": "If handler is a Function, then invoke handler given arguments and \"report\", and with callback this value set to thisArg."
+                },
+                {
+                  "n": "9.8",
+                  "steps": [
+                    {
+                      "links": [
+                        {
+                          "href": "https://infra.spec.whatwg.org/#assert",
+                          "text": "Assert"
+                        }
+                      ],
+                      "n": "9.8.1",
+                      "text": "Assert: handler is a string."
+                    },
+                    {
+                      "links": [
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/webappapis.html#default-script-fetch-options",
+                          "text": "default script fetch options"
+                        }
+                      ],
+                      "n": "9.8.2",
+                      "text": "Let fetch options be the default script fetch options."
+                    },
+                    {
+                      "links": [
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/webappapis.html#api-base-url",
+                          "text": "API base URL"
+                        }
+                      ],
+                      "n": "9.8.3",
+                      "text": "Let base URL be settings object's API base URL."
+                    },
+                    {
+                      "n": "9.8.4",
+                      "steps": [
+                        {
+                          "links": [
+                            {
+                              "href": "https://html.spec.whatwg.org/multipage/webappapis.html#script-fetch-options",
+                              "text": "script fetch options"
+                            },
+                            {
+                              "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-script-fetch-options-nonce",
+                              "text": "cryptographic nonce"
+                            },
+                            {
+                              "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-script-script-fetch-options",
+                              "text": "fetch options"
+                            },
+                            {
+                              "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-script-fetch-options-integrity",
+                              "text": "integrity metadata"
+                            },
+                            {
+                              "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-script-fetch-options-parser",
+                              "text": "parser metadata"
+                            },
+                            {
+                              "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-script-fetch-options-credentials",
+                              "text": "credentials mode"
+                            },
+                            {
+                              "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-script-fetch-options-referrer-policy",
+                              "text": "referrer policy"
+                            },
+                            {
+                              "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-script-fetch-options-fetch-priority",
+                              "text": "fetch priority"
+                            }
+                          ],
+                          "n": "9.8.4.1",
+                          "text": "Set fetch options to a script fetch options whose cryptographic nonce is initiating script's fetch options's cryptographic nonce, integrity metadata is the empty string, parser metadata is \"not-parser-inserted\", credentials mode is initiating script's fetch options's credentials mode, referrer policy is initiating script's fetch options's referrer policy, and fetch priority is \"auto\"."
+                        },
+                        {
+                          "links": [
+                            {
+                              "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-script-base-url",
+                              "text": "base URL"
+                            }
+                          ],
+                          "n": "9.8.4.2",
+                          "text": "Set base URL to initiating script's base URL."
+                        }
+                      ],
+                      "text": "If initiating script is not null:"
+                    },
+                    {
+                      "links": [
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/webappapis.html#creating-a-classic-script",
+                          "text": "creating a classic script"
+                        }
+                      ],
+                      "n": "9.8.5",
+                      "text": "Let script be the result of creating a classic script given handler, settings object, base URL, and fetch options."
+                    },
+                    {
+                      "links": [
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/webappapis.html#run-a-classic-script",
+                          "text": "Run the classic script"
+                        }
+                      ],
+                      "n": "9.8.6",
+                      "text": "Run the classic script script."
+                    }
+                  ],
+                  "text": "Otherwise:"
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://infra.spec.whatwg.org/#map-exists",
+                      "text": "exist"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#map-of-settimeout-and-setinterval-ids",
+                      "text": "map of setTimeout and setInterval IDs"
+                    }
+                  ],
+                  "n": "9.9",
+                  "text": "If id does not exist in global's map of setTimeout and setInterval IDs, then abort these steps."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#map-of-settimeout-and-setinterval-ids",
+                      "text": "map of setTimeout and setInterval IDs"
+                    }
+                  ],
+                  "n": "9.10",
+                  "text": "If global's map of setTimeout and setInterval IDs[id] does not equal uniqueHandle, then abort these steps."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timer-initialisation-steps",
+                      "text": "timer initialization steps"
+                    }
+                  ],
+                  "n": "9.11",
+                  "text": "If repeat is true, then perform the timer initialization steps again, given global, handler, timeout, arguments, true, and id."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://infra.spec.whatwg.org/#map-remove",
+                      "text": "remove"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#map-of-settimeout-and-setinterval-ids",
+                      "text": "map of setTimeout and setInterval IDs"
+                    }
+                  ],
+                  "n": "9.12",
+                  "text": "Otherwise, remove global's map of setTimeout and setInterval IDs[id]."
+                }
+              ],
+              "text": "Let task be a task that runs the following substeps:"
+            },
+            {
+              "n": "10",
+              "text": "Increment nestingLevel by one."
+            },
+            {
+              "n": "11",
+              "text": "Set task's timer nesting level to nestingLevel."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#queue-a-global-task",
+                  "text": "queues a global task"
+                }
+              ],
+              "n": "12",
+              "text": "Let completionStep be an algorithm step which queues a global task on the timer task source given global to run task."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#run-steps-after-a-timeout",
+                  "text": "running steps after a timeout"
+                }
+              ],
+              "n": "13",
+              "text": "Set uniqueHandle to the result of running steps after a timeout given global, \"setTimeout/setInterval\", timeout, and completionStep."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://infra.spec.whatwg.org/#map-set",
+                  "text": "Set"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#map-of-settimeout-and-setinterval-ids",
+                  "text": "map of setTimeout and setInterval IDs"
+                }
+              ],
+              "n": "14",
+              "text": "Set global's map of setTimeout and setInterval IDs[id] to uniqueHandle."
+            },
+            {
+              "n": "15",
+              "text": "Return id."
+            }
+          ]
+        },
+        {
+          "anchor": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#run-steps-after-a-timeout",
+          "anchorVerified": true,
+          "intro": "To run steps after a timeout, given a WindowOrWorkerGlobalScope global, a string orderingIdentifier, a number milliseconds, and a set of steps completionSteps, perform the following steps. They return a unique internal value.",
+          "name": "run steps after a timeout",
+          "source": {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "path": "ed/algorithms/html.json",
+            "repo": "w3c/webref",
+            "revision": "d6710620eff8d1e783500c0592c596caefe93d44"
+          },
+          "spec": "html",
+          "specCrawl": {
+            "date": "16 December 2026",
+            "url": "https://html.spec.whatwg.org/multipage/"
+          },
+          "steps": [
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unique-internal-value",
+                  "text": "unique internal value"
+                }
+              ],
+              "n": "1",
+              "text": "Let timerKey be a new unique internal value."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://w3c.github.io/hr-time/#dfn-current-high-resolution-time",
+                  "text": "current high resolution time"
+                }
+              ],
+              "n": "2",
+              "text": "Let startTime be the current high resolution time given global."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://infra.spec.whatwg.org/#map-set",
+                  "text": "Set"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#map-of-active-timers",
+                  "text": "map of active timers"
+                }
+              ],
+              "n": "3",
+              "text": "Set global's map of active timers[timerKey] to startTime plus milliseconds."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/infrastructure.html#in-parallel",
+                  "text": "in parallel"
+                }
+              ],
+              "n": "4",
+              "steps": [
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/nav-history-apis.html#window",
+                      "text": "Window"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/nav-history-apis.html#concept-document-window",
+                      "text": "associated Document"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#fully-active",
+                      "text": "fully active"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/workers.html#workerglobalscope",
+                      "text": "WorkerGlobalScope"
+                    }
+                  ],
+                  "n": "4.1",
+                  "text": "If global is a Window object, wait until global's associated Document has been fully active for a further milliseconds milliseconds (not necessarily consecutively). Otherwise, global is a WorkerGlobalScope object; wait until milliseconds milliseconds have passed with the worker not suspended (not necessarily consecutively)."
+                },
+                {
+                  "n": "4.2",
+                  "text": "Wait until any invocations of this algorithm that had the same global and orderingIdentifier, that started before this one, and whose milliseconds is less than or equal to this one's, have completed."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://infra.spec.whatwg.org/#implementation-defined",
+                      "text": "implementation-defined"
+                    }
+                  ],
+                  "n": "4.3",
+                  "text": "Optionally, wait a further implementation-defined length of time."
+                },
+                {
+                  "n": "4.4",
+                  "text": "Perform completionSteps."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://infra.spec.whatwg.org/#map-remove",
+                      "text": "Remove"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#map-of-active-timers",
+                      "text": "map of active timers"
+                    }
+                  ],
+                  "n": "4.5",
+                  "text": "Remove global's map of active timers[timerKey]."
+                }
+              ],
+              "text": "Run the following steps in parallel:"
+            },
+            {
+              "n": "5",
+              "text": "Return timerKey."
+            }
+          ]
+        }
+      ],
+      "liteSection": "plans/05-lite-engine.md \"Timers\"",
+      "model": "timers",
+      "problems": [],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "ed/algorithms/html.json",
+          "repo": "w3c/webref",
+          "revision": "d6710620eff8d1e783500c0592c596caefe93d44"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timer-initialisation-steps"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#run-steps-after-a-timeout"
+        }
+      ],
+      "title": "Timers: setTimeout/setInterval initialisation, nesting clamp, run steps after a timeout"
+    }
+  ],
+  "revision": "w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 w3c/csswg-drafts@11f4e10fa4ef5de6b627a24d29a1571425b64f7e"
+}

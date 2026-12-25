@@ -1,0 +1,2314 @@
+{
+  "collector": "a11y-roles",
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "engine": "playwright",
+      "id": "playwright:getByRole-selector",
+      "kind": "locator-rule",
+      "name": "getByRoleSelector",
+      "options": [
+        {
+          "selectorAttribute": "checked",
+          "valueExpression": "String(options.checked)"
+        },
+        {
+          "selectorAttribute": "disabled",
+          "valueExpression": "String(options.disabled)"
+        },
+        {
+          "selectorAttribute": "selected",
+          "valueExpression": "String(options.selected)"
+        },
+        {
+          "selectorAttribute": "expanded",
+          "valueExpression": "String(options.expanded)"
+        },
+        {
+          "selectorAttribute": "include-hidden",
+          "valueExpression": "String(options.includeHidden)"
+        },
+        {
+          "selectorAttribute": "level",
+          "valueExpression": "String(options.level)"
+        },
+        {
+          "selectorAttribute": "name",
+          "valueExpression": "escapeForAttributeSelector(options.name, !!options.exact)"
+        },
+        {
+          "selectorAttribute": "description",
+          "valueExpression": "escapeForAttributeSelector(options.description, !!options.exact)"
+        },
+        {
+          "selectorAttribute": "pressed",
+          "valueExpression": "String(options.pressed)"
+        }
+      ],
+      "review": "draft",
+      "rules": [
+        "page.getByRole(role, options) compiles to the selector internal:role=<role>[attr=value]...",
+        "name/description strings are quoted with suffix i (exact:false) or s (exact:true) by escapeForAttributeSelector",
+        "internal:role with a case-insensitive \"=\" name match is converted to \"*=\" (substring) in queryRole; exact:true means case-sensitive full match",
+        "accessible name and the query string are whitespace-normalised (zero-width space and soft hyphen removed, runs of whitespace collapsed, trimmed) before matching",
+        "hidden elements (isElementHiddenForAria) are skipped unless includeHidden:true; includeHidden also includes hidden content in the name computation",
+        "the role is computed in page JavaScript by the injected script, not read from the browser accessibility tree; shadow roots are traversed"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "69-89",
+          "path": "packages/isomorphic/locatorUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "118-128",
+          "path": "packages/isomorphic/stringUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "143-206",
+          "path": "packages/injected/src/roleSelectorEngine.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "attributes": [
+        {
+          "attribute": "aria-atomic",
+          "prohibitedOnRoles": []
+        },
+        {
+          "attribute": "aria-busy",
+          "prohibitedOnRoles": []
+        },
+        {
+          "attribute": "aria-controls",
+          "prohibitedOnRoles": []
+        },
+        {
+          "attribute": "aria-current",
+          "prohibitedOnRoles": []
+        },
+        {
+          "attribute": "aria-describedby",
+          "prohibitedOnRoles": []
+        },
+        {
+          "attribute": "aria-details",
+          "prohibitedOnRoles": []
+        },
+        {
+          "attribute": "aria-dropeffect",
+          "prohibitedOnRoles": []
+        },
+        {
+          "attribute": "aria-flowto",
+          "prohibitedOnRoles": []
+        },
+        {
+          "attribute": "aria-grabbed",
+          "prohibitedOnRoles": []
+        },
+        {
+          "attribute": "aria-hidden",
+          "prohibitedOnRoles": []
+        },
+        {
+          "attribute": "aria-keyshortcuts",
+          "prohibitedOnRoles": []
+        },
+        {
+          "attribute": "aria-label",
+          "prohibitedOnRoles": [
+            "caption",
+            "code",
+            "deletion",
+            "emphasis",
+            "generic",
+            "insertion",
+            "paragraph",
+            "presentation",
+            "strong",
+            "subscript",
+            "superscript"
+          ]
+        },
+        {
+          "attribute": "aria-labelledby",
+          "prohibitedOnRoles": [
+            "caption",
+            "code",
+            "deletion",
+            "emphasis",
+            "generic",
+            "insertion",
+            "paragraph",
+            "presentation",
+            "strong",
+            "subscript",
+            "superscript"
+          ]
+        },
+        {
+          "attribute": "aria-live",
+          "prohibitedOnRoles": []
+        },
+        {
+          "attribute": "aria-owns",
+          "prohibitedOnRoles": []
+        },
+        {
+          "attribute": "aria-relevant",
+          "prohibitedOnRoles": []
+        },
+        {
+          "attribute": "aria-roledescription",
+          "prohibitedOnRoles": [
+            "generic"
+          ]
+        }
+      ],
+      "engine": "playwright",
+      "id": "playwright:global-aria-attributes",
+      "kind": "attribute-list",
+      "name": "kGlobalAriaAttributes",
+      "note": "A global ARIA attribute or focusability makes role=none/presentation fall back to the implicit role (hasPresentationConflictResolution).",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "31-57",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "elements": [
+        "style",
+        "script",
+        "noscript",
+        "template"
+      ],
+      "engine": "playwright",
+      "id": "playwright:ignored-tags",
+      "kind": "element-list",
+      "name": "isElementIgnoredForAria",
+      "note": "Always hidden for ARIA. Other hidden rules: display:none, visibility not visible (except option in select and slot), aria-hidden=true on self or ancestor, display:contents with no visible children, light-DOM children of a shadow host that are not slotted.",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "306-337",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": true,
+      "element": "a",
+      "engine": "playwright",
+      "id": "playwright:implicit:a",
+      "kind": "implicit-role",
+      "mayBeNone": true,
+      "review": "draft",
+      "roles": [
+        "link"
+      ],
+      "rule": "(e: Element) => { return e.hasAttribute('href') ? 'link' : null; }",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "90-92",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": true,
+      "element": "area",
+      "engine": "playwright",
+      "id": "playwright:implicit:area",
+      "kind": "implicit-role",
+      "mayBeNone": true,
+      "review": "draft",
+      "roles": [
+        "link"
+      ],
+      "rule": "(e: Element) => { return e.hasAttribute('href') ? 'link' : null; }",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "93-95",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "article",
+      "engine": "playwright",
+      "id": "playwright:implicit:article",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "article"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "96-96",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "aside",
+      "engine": "playwright",
+      "id": "playwright:implicit:aside",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "complementary"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "97-97",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "blockquote",
+      "engine": "playwright",
+      "id": "playwright:implicit:blockquote",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "blockquote"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "98-98",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "button",
+      "engine": "playwright",
+      "id": "playwright:implicit:button",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "button"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "99-99",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "caption",
+      "engine": "playwright",
+      "id": "playwright:implicit:caption",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "caption"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "100-100",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "code",
+      "engine": "playwright",
+      "id": "playwright:implicit:code",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "code"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "101-101",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "datalist",
+      "engine": "playwright",
+      "id": "playwright:implicit:datalist",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "listbox"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "102-102",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "dd",
+      "engine": "playwright",
+      "id": "playwright:implicit:dd",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "definition"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "103-103",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "del",
+      "engine": "playwright",
+      "id": "playwright:implicit:del",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "deletion"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "104-104",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "details",
+      "engine": "playwright",
+      "id": "playwright:implicit:details",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "group"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "105-105",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "dfn",
+      "engine": "playwright",
+      "id": "playwright:implicit:dfn",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "term"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "106-106",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "dialog",
+      "engine": "playwright",
+      "id": "playwright:implicit:dialog",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "dialog"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "107-107",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "dt",
+      "engine": "playwright",
+      "id": "playwright:implicit:dt",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "term"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "108-108",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "em",
+      "engine": "playwright",
+      "id": "playwright:implicit:em",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "emphasis"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "109-109",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "fieldset",
+      "engine": "playwright",
+      "id": "playwright:implicit:fieldset",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "group"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "110-110",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "figure",
+      "engine": "playwright",
+      "id": "playwright:implicit:figure",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "figure"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "111-111",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": true,
+      "element": "footer",
+      "engine": "playwright",
+      "id": "playwright:implicit:footer",
+      "kind": "implicit-role",
+      "mayBeNone": true,
+      "review": "draft",
+      "roles": [
+        "contentinfo"
+      ],
+      "rule": "(e: Element) => closestCrossShadow(e, kAncestorPreventingLandmark) ? null : 'contentinfo'",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "112-112",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": true,
+      "element": "form",
+      "engine": "playwright",
+      "id": "playwright:implicit:form",
+      "kind": "implicit-role",
+      "mayBeNone": true,
+      "review": "draft",
+      "roles": [
+        "form"
+      ],
+      "rule": "(e: Element) => hasExplicitAccessibleName(e) ? 'form' : null",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "113-113",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "h1",
+      "engine": "playwright",
+      "id": "playwright:implicit:h1",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "heading"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "114-114",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "h2",
+      "engine": "playwright",
+      "id": "playwright:implicit:h2",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "heading"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "115-115",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "h3",
+      "engine": "playwright",
+      "id": "playwright:implicit:h3",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "heading"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "116-116",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "h4",
+      "engine": "playwright",
+      "id": "playwright:implicit:h4",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "heading"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "117-117",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "h5",
+      "engine": "playwright",
+      "id": "playwright:implicit:h5",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "heading"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "118-118",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "h6",
+      "engine": "playwright",
+      "id": "playwright:implicit:h6",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "heading"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "119-119",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": true,
+      "element": "header",
+      "engine": "playwright",
+      "id": "playwright:implicit:header",
+      "kind": "implicit-role",
+      "mayBeNone": true,
+      "review": "draft",
+      "roles": [
+        "banner"
+      ],
+      "rule": "(e: Element) => closestCrossShadow(e, kAncestorPreventingLandmark) ? null : 'banner'",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "120-120",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "hr",
+      "engine": "playwright",
+      "id": "playwright:implicit:hr",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "separator"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "121-121",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "html",
+      "engine": "playwright",
+      "id": "playwright:implicit:html",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "document"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "122-122",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": true,
+      "element": "img",
+      "engine": "playwright",
+      "id": "playwright:implicit:img",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "img",
+        "presentation"
+      ],
+      "rule": "(e: Element) => (e.getAttribute('alt') === '') && !e.getAttribute('title') && !hasGlobalAriaAttribute(e) && !hasTabIndex(e) ? 'presentation' : 'img'",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "123-123",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": true,
+      "element": "input",
+      "engine": "playwright",
+      "id": "playwright:implicit:input",
+      "kind": "implicit-role",
+      "mayBeNone": true,
+      "review": "draft",
+      "roles": [
+        "button",
+        "combobox",
+        "searchbox",
+        "textbox"
+      ],
+      "rule": "(e: Element) => { const type = (e as HTMLInputElement).type.toLowerCase(); if (['email', 'search', 'tel', 'text', 'url', ''].includes(type)) { const list = getIdRefs(e, e.getAttribute('list'))[0]; if (list && elementSafeTagName(list) === 'DATALIST') return 'combobox'; return type === 'search' ? 'searchbox' : 'textbox'; } if (type === 'hidden') return null; if (type === 'file') return 'button'; return inputTypeToRole[type] || 'textbox'; }",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "124-135",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "input[type=button]",
+      "engine": "playwright",
+      "id": "playwright:implicit:input[type=button]",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "button"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1383-1389",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "input[type=checkbox]",
+      "engine": "playwright",
+      "id": "playwright:implicit:input[type=checkbox]",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "checkbox"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1383-1389",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": true,
+      "element": "input[type=email]",
+      "engine": "playwright",
+      "id": "playwright:implicit:input[type=email]",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "textbox"
+      ],
+      "rule": "combobox when the list attribute references a datalist element",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "124-142",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "input[type=file]",
+      "engine": "playwright",
+      "id": "playwright:implicit:input[type=file]",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "button"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "124-142",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "input[type=hidden]",
+      "engine": "playwright",
+      "id": "playwright:implicit:input[type=hidden]",
+      "kind": "implicit-role",
+      "mayBeNone": true,
+      "review": "draft",
+      "roles": [],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "124-142",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "input[type=image]",
+      "engine": "playwright",
+      "id": "playwright:implicit:input[type=image]",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "button"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1383-1389",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "input[type=number]",
+      "engine": "playwright",
+      "id": "playwright:implicit:input[type=number]",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "spinbutton"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1383-1389",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "input[type=radio]",
+      "engine": "playwright",
+      "id": "playwright:implicit:input[type=radio]",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "radio"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1383-1389",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "input[type=range]",
+      "engine": "playwright",
+      "id": "playwright:implicit:input[type=range]",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "slider"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1383-1389",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "input[type=reset]",
+      "engine": "playwright",
+      "id": "playwright:implicit:input[type=reset]",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "button"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1383-1389",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": true,
+      "element": "input[type=search]",
+      "engine": "playwright",
+      "id": "playwright:implicit:input[type=search]",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "searchbox"
+      ],
+      "rule": "combobox when the list attribute references a datalist element",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "124-142",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "input[type=submit]",
+      "engine": "playwright",
+      "id": "playwright:implicit:input[type=submit]",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "button"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1383-1389",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": true,
+      "element": "input[type=tel]",
+      "engine": "playwright",
+      "id": "playwright:implicit:input[type=tel]",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "textbox"
+      ],
+      "rule": "combobox when the list attribute references a datalist element",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "124-142",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": true,
+      "element": "input[type=text]",
+      "engine": "playwright",
+      "id": "playwright:implicit:input[type=text]",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "textbox"
+      ],
+      "rule": "combobox when the list attribute references a datalist element",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "124-142",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": true,
+      "element": "input[type=url]",
+      "engine": "playwright",
+      "id": "playwright:implicit:input[type=url]",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "textbox"
+      ],
+      "rule": "combobox when the list attribute references a datalist element",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "124-142",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "ins",
+      "engine": "playwright",
+      "id": "playwright:implicit:ins",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "insertion"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "142-142",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "li",
+      "engine": "playwright",
+      "id": "playwright:implicit:li",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "listitem"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "143-143",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "main",
+      "engine": "playwright",
+      "id": "playwright:implicit:main",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "main"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "144-144",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "mark",
+      "engine": "playwright",
+      "id": "playwright:implicit:mark",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "mark"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "145-145",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "math",
+      "engine": "playwright",
+      "id": "playwright:implicit:math",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "math"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "146-146",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "menu",
+      "engine": "playwright",
+      "id": "playwright:implicit:menu",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "list"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "147-147",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "meter",
+      "engine": "playwright",
+      "id": "playwright:implicit:meter",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "meter"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "148-148",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "nav",
+      "engine": "playwright",
+      "id": "playwright:implicit:nav",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "navigation"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "149-149",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "ol",
+      "engine": "playwright",
+      "id": "playwright:implicit:ol",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "list"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "150-150",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "optgroup",
+      "engine": "playwright",
+      "id": "playwright:implicit:optgroup",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "group"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "151-151",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "option",
+      "engine": "playwright",
+      "id": "playwright:implicit:option",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "option"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "152-152",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "output",
+      "engine": "playwright",
+      "id": "playwright:implicit:output",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "status"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "153-153",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "p",
+      "engine": "playwright",
+      "id": "playwright:implicit:p",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "paragraph"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "154-154",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "progress",
+      "engine": "playwright",
+      "id": "playwright:implicit:progress",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "progressbar"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "155-155",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "search",
+      "engine": "playwright",
+      "id": "playwright:implicit:search",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "search"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "156-156",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": true,
+      "element": "section",
+      "engine": "playwright",
+      "id": "playwright:implicit:section",
+      "kind": "implicit-role",
+      "mayBeNone": true,
+      "review": "draft",
+      "roles": [
+        "region"
+      ],
+      "rule": "(e: Element) => hasExplicitAccessibleName(e) ? 'region' : null",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "157-157",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": true,
+      "element": "select",
+      "engine": "playwright",
+      "id": "playwright:implicit:select",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "combobox",
+        "listbox"
+      ],
+      "rule": "(e: Element) => isListBoxSelect(e as HTMLSelectElement) ? 'listbox' : 'combobox'",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "158-158",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "strong",
+      "engine": "playwright",
+      "id": "playwright:implicit:strong",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "strong"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "159-159",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "sub",
+      "engine": "playwright",
+      "id": "playwright:implicit:sub",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "subscript"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "160-160",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "sup",
+      "engine": "playwright",
+      "id": "playwright:implicit:sup",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "superscript"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "161-161",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "svg",
+      "engine": "playwright",
+      "id": "playwright:implicit:svg",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "img"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "166-166",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "table",
+      "engine": "playwright",
+      "id": "playwright:implicit:table",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "table"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "167-167",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "tbody",
+      "engine": "playwright",
+      "id": "playwright:implicit:tbody",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "rowgroup"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "168-168",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": true,
+      "element": "td",
+      "engine": "playwright",
+      "id": "playwright:implicit:td",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "cell",
+        "gridcell"
+      ],
+      "rule": "(e: Element) => { const table = closestCrossShadow(e, 'table'); const role = table ? getExplicitAriaRole(table) : ''; return (role === 'grid' || role === 'treegrid') ? 'gridcell' : 'cell'; }",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "169-173",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "textarea",
+      "engine": "playwright",
+      "id": "playwright:implicit:textarea",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "textbox"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "174-174",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "tfoot",
+      "engine": "playwright",
+      "id": "playwright:implicit:tfoot",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "rowgroup"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "175-175",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": true,
+      "element": "th",
+      "engine": "playwright",
+      "id": "playwright:implicit:th",
+      "kind": "implicit-role",
+      "mayBeNone": true,
+      "review": "draft",
+      "roles": [
+        "columnheader",
+        "rowheader"
+      ],
+      "rule": "(e: Element) => { const scope = e.getAttribute('scope'); if (scope === 'col' || scope === 'colgroup') return 'columnheader'; if (scope === 'row' || scope === 'rowgroup') return 'rowheader'; const nextSibling = e.nextElementSibling; const prevSibling = e.previousElementSibling; const row = !!e.parentElement && elementSafeTagName(e.parentElement) === 'TR' ? e.parentElement : undefined; if (!nextSibling && !prevSibling) { if (row) { const table = closestCrossShadow(row, 'table') as HTMLTableElement | undefined; if (table && table.rows.length <= 1) return null; } return 'columnheader'; } if (isHea",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "176-194",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "thead",
+      "engine": "playwright",
+      "id": "playwright:implicit:thead",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "rowgroup"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "213-213",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "time",
+      "engine": "playwright",
+      "id": "playwright:implicit:time",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "time"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "214-214",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "tr",
+      "engine": "playwright",
+      "id": "playwright:implicit:tr",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "row"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "215-215",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "conditional": false,
+      "element": "ul",
+      "engine": "playwright",
+      "id": "playwright:implicit:ul",
+      "kind": "implicit-role",
+      "review": "draft",
+      "roles": [
+        "list"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "216-216",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "engine": "playwright",
+      "id": "playwright:kAriaCheckedRoles",
+      "kind": "role-list",
+      "name": "kAriaCheckedRoles",
+      "note": "getByRole state option is only accepted for these roles (validateSupportedRole) where the engine checks it.",
+      "review": "draft",
+      "roles": [
+        "checkbox",
+        "menuitemcheckbox",
+        "option",
+        "radio",
+        "switch",
+        "menuitemradio",
+        "treeitem"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1135-1135",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "engine": "playwright",
+      "id": "playwright:kAriaDisabledRoles",
+      "kind": "role-list",
+      "name": "kAriaDisabledRoles",
+      "note": "getByRole state option is only accepted for these roles (validateSupportedRole) where the engine checks it.",
+      "review": "draft",
+      "roles": [
+        "application",
+        "button",
+        "composite",
+        "gridcell",
+        "group",
+        "input",
+        "link",
+        "menuitem",
+        "scrollbar",
+        "separator",
+        "tab",
+        "checkbox",
+        "columnheader",
+        "combobox",
+        "grid",
+        "listbox",
+        "menu",
+        "menubar",
+        "menuitemcheckbox",
+        "menuitemradio",
+        "option",
+        "radio",
+        "radiogroup",
+        "row",
+        "rowheader",
+        "searchbox",
+        "select",
+        "slider",
+        "spinbutton",
+        "switch",
+        "tablist",
+        "textbox",
+        "toolbar",
+        "tree",
+        "treegrid",
+        "treeitem"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1234-1234",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "engine": "playwright",
+      "id": "playwright:kAriaExpandedRoles",
+      "kind": "role-list",
+      "name": "kAriaExpandedRoles",
+      "note": "getByRole state option is only accepted for these roles (validateSupportedRole) where the engine checks it.",
+      "review": "draft",
+      "roles": [
+        "application",
+        "button",
+        "checkbox",
+        "combobox",
+        "gridcell",
+        "link",
+        "listbox",
+        "menuitem",
+        "row",
+        "rowheader",
+        "tab",
+        "treeitem",
+        "columnheader",
+        "menuitemcheckbox",
+        "menuitemradio",
+        "rowheader",
+        "switch"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1207-1207",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "engine": "playwright",
+      "id": "playwright:kAriaInvalidRoles",
+      "kind": "role-list",
+      "name": "kAriaInvalidRoles",
+      "note": "getByRole state option is only accepted for these roles (validateSupportedRole) where the engine checks it.",
+      "review": "draft",
+      "roles": [
+        "application",
+        "checkbox",
+        "columnheader",
+        "combobox",
+        "gridcell",
+        "listbox",
+        "radiogroup",
+        "rowheader",
+        "searchbox",
+        "slider",
+        "spinbutton",
+        "switch",
+        "textbox",
+        "tree"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "631-631",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "engine": "playwright",
+      "id": "playwright:kAriaLevelRoles",
+      "kind": "role-list",
+      "name": "kAriaLevelRoles",
+      "note": "getByRole state option is only accepted for these roles (validateSupportedRole) where the engine checks it.",
+      "review": "draft",
+      "roles": [
+        "heading",
+        "listitem",
+        "row",
+        "treeitem"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1218-1218",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "engine": "playwright",
+      "id": "playwright:kAriaPressedRoles",
+      "kind": "role-list",
+      "name": "kAriaPressedRoles",
+      "note": "getByRole state option is only accepted for these roles (validateSupportedRole) where the engine checks it.",
+      "review": "draft",
+      "roles": [
+        "button"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1194-1194",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "engine": "playwright",
+      "id": "playwright:kAriaRequiredRoles",
+      "kind": "role-list",
+      "name": "kAriaRequiredRoles",
+      "note": "getByRole state option is only accepted for these roles (validateSupportedRole) where the engine checks it.",
+      "review": "draft",
+      "roles": [
+        "checkbox",
+        "combobox",
+        "gridcell",
+        "listbox",
+        "radiogroup",
+        "spinbutton",
+        "textbox",
+        "tree",
+        "columnheader",
+        "rowheader",
+        "searchbox",
+        "switch",
+        "treegrid"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1184-1184",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "engine": "playwright",
+      "id": "playwright:kAriaSelectedRoles",
+      "kind": "role-list",
+      "name": "kAriaSelectedRoles",
+      "note": "getByRole state option is only accepted for these roles (validateSupportedRole) where the engine checks it.",
+      "review": "draft",
+      "roles": [
+        "gridcell",
+        "option",
+        "row",
+        "tab",
+        "rowheader",
+        "columnheader",
+        "treeitem"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1124-1124",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "engine": "playwright",
+      "id": "playwright:name-from-content:always",
+      "kind": "role-list",
+      "name": "alwaysAllowsNameFromContent",
+      "review": "draft",
+      "roles": [
+        "button",
+        "cell",
+        "checkbox",
+        "columnheader",
+        "gridcell",
+        "heading",
+        "link",
+        "menuitem",
+        "menuitemcheckbox",
+        "menuitemradio",
+        "option",
+        "radio",
+        "row",
+        "rowheader",
+        "switch",
+        "tab",
+        "tooltip",
+        "treeitem"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "529-538",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "engine": "playwright",
+      "id": "playwright:name-from-content:descendant",
+      "kind": "role-list",
+      "name": "descendantAllowsNameFromContent",
+      "note": "Applies only while traversing descendants of the element being named; empty string means no role.",
+      "review": "draft",
+      "roles": [
+        "",
+        "caption",
+        "code",
+        "contentinfo",
+        "definition",
+        "deletion",
+        "emphasis",
+        "insertion",
+        "list",
+        "listitem",
+        "mark",
+        "none",
+        "paragraph",
+        "presentation",
+        "region",
+        "row",
+        "rowgroup",
+        "section",
+        "strong",
+        "subscript",
+        "superscript",
+        "table",
+        "term",
+        "time"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "529-550",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    },
+    {
+      "engine": "playwright",
+      "id": "playwright:valid-roles",
+      "kind": "role-list",
+      "name": "validRoles",
+      "note": "Roles accepted from the role attribute; the first token in this list wins (getExplicitAriaRole).",
+      "review": "draft",
+      "roles": [
+        "alert",
+        "alertdialog",
+        "application",
+        "article",
+        "banner",
+        "blockquote",
+        "button",
+        "caption",
+        "cell",
+        "checkbox",
+        "code",
+        "columnheader",
+        "combobox",
+        "complementary",
+        "contentinfo",
+        "definition",
+        "deletion",
+        "dialog",
+        "directory",
+        "document",
+        "emphasis",
+        "feed",
+        "figure",
+        "form",
+        "generic",
+        "grid",
+        "gridcell",
+        "group",
+        "heading",
+        "img",
+        "insertion",
+        "link",
+        "list",
+        "listbox",
+        "listitem",
+        "log",
+        "main",
+        "mark",
+        "marquee",
+        "math",
+        "meter",
+        "menu",
+        "menubar",
+        "menuitem",
+        "menuitemcheckbox",
+        "menuitemradio",
+        "navigation",
+        "none",
+        "note",
+        "option",
+        "paragraph",
+        "presentation",
+        "progressbar",
+        "radio",
+        "radiogroup",
+        "region",
+        "row",
+        "rowgroup",
+        "rowheader",
+        "scrollbar",
+        "search",
+        "searchbox",
+        "separator",
+        "slider",
+        "spinbutton",
+        "status",
+        "strong",
+        "subscript",
+        "superscript",
+        "switch",
+        "tab",
+        "table",
+        "tablist",
+        "tabpanel",
+        "term",
+        "textbox",
+        "time",
+        "timer",
+        "toolbar",
+        "tooltip",
+        "tree",
+        "treegrid",
+        "treeitem"
+      ],
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "262-268",
+          "path": "packages/injected/src/roleUtils.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ]
+    }
+  ],
+  "revision": "playwright v1.66.1"
+}

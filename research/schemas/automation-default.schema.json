@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/automation-default.schema.json",
+  "title": "Default launch switch, feature, argument, environment variable or preference applied by an automation framework (collector automation-defaults)",
+  "type": "object",
+  "required": [
+    "records"
+  ],
+  "properties": {
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "collector": {
+      "const": "automation-defaults"
+    },
+    "revision": {
+      "type": "object"
+    },
+    "classes": {
+      "type": "object"
+    },
+    "unclassified": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "counts": {
+      "type": "object"
+    },
+    "changes": {
+      "type": "array"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "framework",
+        "version",
+        "browser",
+        "kind",
+        "class",
+        "effectSource",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "framework": {
+          "enum": [
+            "playwright",
+            "puppeteer",
+            "chromedriver"
+          ]
+        },
+        "version": {
+          "type": "string"
+        },
+        "browser": {
+          "enum": [
+            "chromium",
+            "firefox",
+            "webkit"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "switch",
+            "feature",
+            "arg",
+            "env",
+            "pref"
+          ]
+        },
+        "switch": {
+          "type": "string"
+        },
+        "feature": {
+          "type": "string"
+        },
+        "pref": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "condition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "setBy": {
+          "type": "string"
+        },
+        "class": {
+          "enum": [
+            "page-behaviour",
+            "automation-indicator",
+            "profile-hygiene",
+            "diagnostics"
+          ]
+        },
+        "alsoAffects": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "page-behaviour",
+              "automation-indicator",
+              "profile-hygiene",
+              "diagnostics"
+            ]
+          }
+        },
+        "classifiedBy": {
+          "type": "string"
+        },
+        "effect": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "effectSource": {
+          "enum": [
+            "chromium-definition",
+            "classification-note",
+            "framework-comment",
+            "none"
+          ]
+        },
+        "frameworkComment": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "chromiumDefinition": {
+          "oneOf": [
+            {
+              "enum": [
+                "not-found",
+                "not-in-chromium"
+              ]
+            },
+            {
+              "type": "object",
+              "required": [
+                "file",
+                "line"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "chromiumDefault": {
+          "oneOf": [
+            {
+              "enum": [
+                "not-found",
+                "not-in-chromium"
+              ]
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      }
+    }
+  }
+}

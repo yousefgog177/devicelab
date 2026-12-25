@@ -1,0 +1,22 @@
+{
+  "description": "Public spec facts for NVIDIA Blackwell desktop GeForce cards, transcribed by hand (not scraped) from pages retrieved once on 2026-12-20 and cached under .cache/sources/gpu-dataset/2026-12-20/ and .cache/sources/gpu-identity-options/ext/. Each value was checked against the cached raw HTML by string search. NVIDIA's site terms forbid automated extraction (phase0-plan.md section 2), so these facts are kept as short citations, not as a copy of the page.",
+  "retrieved": "2026-12-20",
+  "sourceDefs": {
+    "nvidia-compare": { "kind": "vendor-doc", "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/", "retrieved": "2026-12-20" },
+    "wikipedia-rtx50": { "kind": "article", "url": "https://en.wikipedia.org/wiki/GeForce_RTX_50_series", "retrieved": "2026-12-20" },
+    "nv-codec-matrix": { "kind": "vendor-doc", "url": "https://developer.nvidia.com/video-encode-and-decode-gpu-support-matrix-new", "retrieved": "2026-12-20" },
+    "pci-ids": { "kind": "dataset", "name": "PCI ID Repository pci.ids", "url": "https://github.com/pciutils/pciids/blob/7ee17872000bb86239b3ab1cf980c4399a330907/pci.ids", "version": "2026.12.19", "retrieved": "2026-12-20" },
+    "dawn-gpu-info": { "kind": "source", "repo": "dawn", "path": "src/dawn/gpu_info.json", "revision": "0538bada48babf48af3401c0a34706536fd46a3d", "lines": "236-249", "checked": "2026-12-20" }
+  },
+  "cards": {
+    "rtx-5070-ti": { "name": "NVIDIA GeForce RTX 5070 Ti", "pciDevice": "0x2c05", "pciSource": "pci.ids line 13811 'GB203 [GeForce RTX 5070 Ti]'", "die": "GB203-300", "cudaCores": 8960, "boostClockGHz": 2.45, "baseClockGHz": 2.30, "memoryGB": 16, "memoryType": "GDDR7", "busWidthBits": 256, "memoryBandwidthGBs": 896, "fp32Tflops": 43.9, "pixelFillGpixs": 235.4, "textureFillGtexs": 686.6, "rops": 96, "tmus": 280, "tgpW": 300, "nvenc": 2, "nvdec": 1, "nvencGen": "9th Gen", "nvdecGen": "6th Gen" },
+    "rtx-5080": { "name": "NVIDIA GeForce RTX 5080", "pciDevice": "0x2c02", "pciSource": "pci.ids line 13810 'GB203 [GeForce RTX 5080]'", "die": "GB203-400", "cudaCores": 10752, "boostClockGHz": 2.62, "baseClockGHz": 2.30, "memoryGB": 16, "memoryType": "GDDR7", "busWidthBits": 256, "memoryBandwidthGBs": 960, "fp32Tflops": 56.3, "pixelFillGpixs": 293.1, "textureFillGtexs": 879.3, "rops": 112, "tmus": 336, "tgpW": 360, "nvenc": 2, "nvdec": 2, "nvencGen": "9th Gen", "nvdecGen": "6th Gen" },
+    "rtx-5070": { "name": "NVIDIA GeForce RTX 5070", "pciDevice": "0x2f04", "pciDeviceAlternates": ["0x2c09"], "pciSource": "pci.ids lists both 0x2f04 'GB205 [GeForce RTX 5070]' and 0x2c09 'GB203 [GeForce RTX 5070]'; Wikipedia gives the die as GB205-300, so 0x2f04 is used and 0x2c09 is kept as an unverified alternate", "die": "GB205-300", "cudaCores": 6144, "boostClockGHz": 2.51, "baseClockGHz": 2.33, "memoryGB": 12, "memoryType": "GDDR7", "busWidthBits": 192, "memoryBandwidthGBs": 672, "fp32Tflops": 30.9, "pixelFillGpixs": 201.0, "textureFillGtexs": 482.3, "rops": 80, "tmus": 192, "tgpW": 250, "nvenc": 1, "nvdec": 1, "nvencGen": "9th Gen", "nvdecGen": "6th Gen" },
+    "rtx-5060-ti": { "name": "NVIDIA GeForce RTX 5060 Ti", "pciDevice": "0x2d04", "pciSource": "pci.ids 'GB206 [GeForce RTX 5060 Ti]'", "die": "GB206-300", "cudaCores": 4608, "boostClockGHz": 2.57, "baseClockGHz": 2.41, "memoryGB": 16, "memoryGBVariants": [16, 8], "memoryType": "GDDR7", "busWidthBits": 128, "memoryBandwidthGBs": 448, "fp32Tflops": 23.7, "pixelFillGpixs": 123.5, "textureFillGtexs": 370.4, "rops": 48, "tmus": 144, "tgpW": 180, "nvenc": 1, "nvdec": 1, "nvencGen": "9th Gen", "nvdecGen": "6th Gen" }
+  },
+  "fieldSources": {
+    "cudaCores": ["nvidia-compare", "wikipedia-rtx50"], "boostClockGHz": ["nvidia-compare"], "baseClockGHz": ["nvidia-compare"], "memoryGB": ["nvidia-compare"], "memoryType": ["nvidia-compare"], "busWidthBits": ["nvidia-compare"], "tgpW": ["nvidia-compare"],
+    "memoryBandwidthGBs": ["wikipedia-rtx50"], "fp32Tflops": ["wikipedia-rtx50"], "pixelFillGpixs": ["wikipedia-rtx50"], "textureFillGtexs": ["wikipedia-rtx50"], "rops": ["wikipedia-rtx50"], "tmus": ["wikipedia-rtx50"], "die": ["wikipedia-rtx50"],
+    "nvenc": ["nv-codec-matrix", "nvidia-compare"], "nvdec": ["nv-codec-matrix", "nvidia-compare"], "nvencGen": ["nv-codec-matrix"], "nvdecGen": ["nv-codec-matrix"]
+  }
+}

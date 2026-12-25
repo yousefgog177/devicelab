@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/cdp-side-effect.schema.json",
+  "title": "Documented and source-described side effects of a CDP command devicelab issues",
+  "type": "object",
+  "required": [
+    "records"
+  ],
+  "properties": {
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "protocolVersion": {
+      "type": "string"
+    },
+    "probe": {
+      "type": "string"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "command",
+        "protocolDescription",
+        "facts",
+        "status",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "command": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z]+\\.[a-zA-Z]+$"
+        },
+        "experimental": {
+          "type": "boolean"
+        },
+        "protocolDescription": {
+          "type": "string"
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "statement",
+              "sources"
+            ],
+            "properties": {
+              "statement": {
+                "type": "string"
+              },
+              "sources": {
+                "$ref": "common.schema.json#/$defs/sources"
+              }
+            }
+          }
+        },
+        "pageVisibleEffect": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "needs-probe",
+            "source-derived",
+            "observed"
+          ]
+        },
+        "probe": {
+          "type": "string"
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/realm-reach.schema.json",
+  "title": "Realm-reach results: does the preload script run before each realm's first statement",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "testPages": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "record": {
+      "required": [
+        "browser",
+        "family",
+        "id",
+        "mechanism",
+        "preloadBeforeFirstStatement",
+        "realm",
+        "review",
+        "sources",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "browser": {
+          "type": "string"
+        },
+        "family": {
+          "enum": [
+            "chromium",
+            "gecko",
+            "webkit"
+          ]
+        },
+        "realm": {
+          "type": "string"
+        },
+        "mechanism": {
+          "type": "string"
+        },
+        "mechanismDescription": {
+          "type": "string"
+        },
+        "inProfileSet": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "reached",
+            "not-reached",
+            "inconclusive",
+            "needs-probe"
+          ]
+        },
+        "preloadBeforeFirstStatement": {
+          "type": [
+            "boolean",
+            "null",
+            "string"
+          ]
+        },
+        "baselineValid": {
+          "type": "boolean"
+        },
+        "conditions": {
+          "type": "object"
+        },
+        "plannedProbe": {
+          "type": "string"
+        },
+        "testPage": {
+          "type": "string"
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

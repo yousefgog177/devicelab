@@ -1,0 +1,248 @@
+{
+  "generated": "2026-12-20",
+  "summary": {
+    "pass": 5,
+    "partial": 22,
+    "blocked": 7
+  },
+  "checks": [
+    {
+      "id": "R1.1",
+      "status": "pass",
+      "evidence": "tools/collectors/spec-values/surface.json; research/specs/index.json (376 records in 35 groups); research/specs/<group>.json; research/specs/_generated/spec-values.json",
+      "reason": "Every IDL member in the profile surface derived from plans/03 section 1 has a record with type, exposure, [SecureContext], [SameObject], spec anchor and value rules. Depth varies: 158 records carry spec prose rules, 15 IDL enums/constants, 202 only IDL-type ranges (status idl-only). Non-IDL surfaces (Sec-CH-* request headers, Accept-Language, CSS system colours, non-standard navigator members) are listed as gaps in research/notes/R1-notes.md.",
+      "file": "research/notes/R1-exit-checks.json"
+    },
+    {
+      "id": "R1.2",
+      "status": "pass",
+      "evidence": "research/specs/_generated/wpt-map.json; research/specs/index.json counts (withWpt 318, withOtherTestsOnly 58, withNoTests 0); research/schemas/spec-record.schema.json enforces wptNone when wpt is empty",
+      "reason": "318 records list WPT directories at merge_pr_66954; the 58 others record wptNone with the reason and list verified files in gpuweb/cts, KhronosGroup/WebGL or tc39/test262 at pinned commits.",
+      "file": "research/notes/R1-exit-checks.json"
+    },
+    {
+      "id": "R1.3",
+      "status": "partial",
+      "evidence": "research/specs/processing-models/{event-loop,update-the-rendering,timers,navigation,fetch,secure-context,flex-layout,grid-layout,cascade}.json and .md",
+      "reason": "Anchored step lists (anchors verified against webref ed/ids at d6710620) exist for the event loop, update the rendering, timers, navigation, fetch, secure contexts, the cascade, and flex and grid layout. Other models lite mode implements have no step list yet: block/inline formatting (no step algorithm in CSS 2.2 or CSS Inline 3), positioned layout, tables, multi-column, fragmentation, worker lifecycle, cookies, storage/IndexedDB, Web Animations timing, Canvas 2D.",
+      "file": "research/notes/R1-exit-checks.json"
+    },
+    {
+      "id": "R2.1",
+      "status": "partial",
+      "evidence": "research/browsers/differences.json (77 records over 38 lite feature areas), research/browsers/bcd-diff.json, research/browsers/exception-messages.json, research/browsers/gecko-prefs.json, research/browsers/webkit-prefs.json, research/browsers/brave-diff.json",
+      "reason": "Every lite feature area has a sourced API-presence difference list for chromium, gecko and webkit from BCD 8.1.14, except extensions (no BCD data in the collected areas). 50 records are sourced; 27 need the difference probe: 14 event-order micro-tests, WebKit timer clamp value, third-party cookies, storage partitioning, mixed content, HTTPS upgrades and composed exception messages. No probe runs exist yet, so no 'no known difference' record is probe-backed, and the behaviour lists are incomplete until the probe runs on reference hosts (Safari needs macOS/iOS).",
+      "file": "research/notes/R2-exit-checks.json"
+    },
+    {
+      "id": "R2.2",
+      "status": "partial",
+      "evidence": "tools/collectors/ua-ch/brand-list.mjs, tools/collectors/ua-ch/index.mjs, research/browsers/ua-ch.json",
+      "reason": "Done: the port reproduces all 23 brand-list assertions in user_agent_utils_unittest.cc at Chromium 159.0.8154.112 and 161.0.8219.4, its constants match the source, Brave's override is checked structurally, and it reproduces Microsoft's published Edge 120 Sec-CH-UA sample. Blocked: confirmation against real Sec-CH-UA headers from Chrome, Edge and Brave at the profile-set versions needs the difference probe on reference hosts. Edge's full-version list is unknown until probed.",
+      "file": "research/notes/R2-exit-checks.json"
+    },
+    {
+      "id": "R3.1",
+      "status": "partial",
+      "evidence": "research/data-sources.md; research/hardware/cpu.json; research/hardware/gpu.json; research/hardware/display.json; research/hardware/gpu-lists.json; research/hardware/pci-ids.json; research/hardware/angle-strings.json; research/hardware/webgpu-tiers.json",
+      "reason": "Every cpu, gpu and display field is mapped to a source rated 3 or higher, but several of those sources are rated provisionally and were not used in this pass: the harvest probe (S7), AMD pages (S11), device-farm benchmarks (S12) and usage-share data (S18). Many fields have no value yet: WebGL parameters, driver versions, WebGPU tier per GPU, gamut/HDR/refresh rate, multi-screen, Linux avail area, benchmarks, and desktop/Linux CPU models (needs-decision).",
+      "file": "research/notes/R3-exit-checks.json"
+    },
+    {
+      "id": "R3.2",
+      "status": "partial",
+      "evidence": "research/hardware/angle-strings.json; research/hardware/gpu.json; research/notes/R3-probes/dev-host-edge159-angle-backends.json; tools/collectors/angle-strings/probe/",
+      "reason": "Desk-research portion done: the per-backend and per-browser string formats are derived from ANGLE, Blink and Firefox source at the pinned revisions, fixed parts (vendor, device id, shader model, version) are filled per M1 GPU, and the format is confirmed on the dev host (non-M1 RTX 5070 Ti; D3D11, D3D11on12 and Vulkan). Harvesting the actual strings needs a reference host with each M1 GPU, running Chrome, Edge and Brave on Windows D3D11 and Chrome and Firefox on Ubuntu, so the harvested values are blocked.",
+      "file": "research/notes/R3-exit-checks.json"
+    },
+    {
+      "id": "R4.1",
+      "status": "partial",
+      "evidence": "research/rendering/rasterizer-params.json; research/rendering.md#4-text-rasterizers-per-os; research/notes/R4-probes/dev-host-text-display.json; research/notes/R4-source-anchors.json",
+      "reason": "Parameter rules from source exist for Chromium on Windows (DirectWrite) and Linux (FreeType/fontconfig), and for Firefox on Linux and Windows, with a dev-host Windows sample. Still missing: Ubuntu 24.04 default font settings (needs a Linux reference host), Core Text / Safari and macOS Chromium smoothing (not read), and glyph-corpus renders on each M1 OS (needs devices).",
+      "file": "research/notes/R4-exit-checks.json"
+    },
+    {
+      "id": "R4.2",
+      "status": "partial",
+      "evidence": "research/rendering/layout-units.json; research/rendering.md#5-layout-arithmetic; research/notes/R4-probes/layout-units-blink.json; research/notes/R4-probes/layout-units-gecko.json; research/notes/R4-probes/layout-units-webkit.json; tools/collectors/rendering-sources/probe/layout-units.html",
+      "reason": "Rules are documented with source citations for Blink, WebKit and Gecko, and confirmed by test pages in all three engines, but only on the dev host at DPR 1 with unpinned Gecko (Firefox 157 Playwright build) and WebKit (Playwright build) binaries. Runs with Firefox 162 and a known Safari, at DPR 1.25/1.5 and with zoom, on reference hosts are still to do.",
+      "file": "research/notes/R4-exit-checks.json"
+    },
+    {
+      "id": "R4.3",
+      "status": "blocked",
+      "evidence": "reference/scenes/manifest.json",
+      "reason": "Needs M1 devices in the device farm or reference host pool. 32 starter scenes are defined (target 100), each with DPRs, GPU paths and switch sweeps; all captures are empty with status needs-device.",
+      "file": "research/notes/R4-exit-checks.json"
+    },
+    {
+      "id": "R5.1",
+      "status": "partial",
+      "evidence": "research/emulation-support.json; research/emulation-support.md; research/emulation/emulation-support-table.md; research/schemas/emulation-support.schema.json",
+      "reason": "All 113 profile fields have a record for each of chromium, gecko and webkit (339 records), each with a read-back and a scope. 100 are documented at the pinned revisions. The rest still need work: 145 need a probe and 5 need a device, mostly OS-user and host mechanisms and almost all WebKit fields. 24 are unverified, either because no mechanism was confirmed in a fetched source or because one reference did not resolve (setPageZoomFactorOfBrowsingContext is not in Automation.json at the WebKit pin). Version ranges are bounded for CDP commands (11 sampled milestones), Chromium policies (supported_on) and Firefox policies (x-compatibility). Switches, prefs and BiDi/WebDriver commands are checked only at the pinned tag (versionRange.checkedAt).",
+      "file": "research/notes/R5-exit-checks.json"
+    },
+    {
+      "id": "R5.2",
+      "status": "partial",
+      "evidence": "research/emulation/realm-reach.json; research/emulation/probes/realm-reach-edge-159-win11.json; tools/collectors/realm-reach/",
+      "reason": "Edge 159.0.4402.55 was run headless (new) on this Windows 11 host, once: all 13 realm types were reached and the baseline was valid. Chrome 159 and Brave 1.101 were not installed here; they need the same runner on reference hosts. Firefox 162 needs a WebDriver BiDi runner, which has not been written. Safari 27.3 needs macOS. Headful runs and Linux runs are also still to do. Those 52 records are needs-probe, each with the planned probe.",
+      "file": "research/notes/R5-exit-checks.json"
+    },
+    {
+      "id": "R5.3",
+      "status": "partial",
+      "evidence": "research/notes/R5-collector-timing-cold.json; research/notes/R5-collector-timing-warm.json; tools/collectors/emulation-support/run-r5.mjs",
+      "reason": "With an empty cache, all R5 collectors plus generation and validation ran in 140.4 s on this dev host (dev-win11-local, Node 24.16.0). With a warm cache they ran in 2.5 s, and two runs gave byte-identical outputs. cdp-protocol covers 11 Chromium versions in that time. The other collectors ran only at the pinned stable tag. chromium-switches, chromium-policies and gecko-policies take a tag argument, but they were not run for beta, ESR or older versions, and nothing was timed on a CI machine.",
+      "file": "research/notes/R5-exit-checks.json"
+    },
+    {
+      "id": "R6.1",
+      "status": "pass",
+      "evidence": "research/components/prior-art.json, research/prior-art.md, tools/collectors/prior-art/index.mjs",
+      "reason": "All 18 projects have a pinned revision (tag + commit, or commit with reason; SDK package version for the Android Emulator; Xcode version/build for the iOS Simulator) and a licence record. Open items: the wptrunner manifest/licence-file conflict, Stylo declared-only licence, and the Xcode version from a third-party index.",
+      "file": "research/notes/R6-exit-checks.json"
+    },
+    {
+      "id": "R7.1",
+      "status": "blocked",
+      "evidence": "research/components/*.json (platforms, prebuiltUpstream, build.plannedSpike), research/lite-components.md",
+      "reason": "Needs CI build spikes on six/eight targets (multi-hour native builds). Upstream binaries exist for rusty_v8, mozjs, Dawn and wgpu-native but none matches an M1 browser revision, so every platform cell is needs-build.",
+      "file": "research/notes/R7-exit-checks.json"
+    },
+    {
+      "id": "R7.2",
+      "status": "partial",
+      "evidence": "research/components/deps-map.json, research/components/<name>.json versionMap, tools/collectors/deps-map/index.mjs",
+      "reason": "Version maps exist for all 26 M1-relevant components for chrome-159, brave-1.101 (Chromium 159.0.8154.113) and firefox-162. edge-159 is mapped to Chromium 159 but marked unverified because Microsoft does not publish the Chromium build. Several Firefox entries have only a commit, not an upstream version number. JavaScriptCore has no map (Safari is outside M1).",
+      "file": "research/notes/R7-exit-checks.json"
+    },
+    {
+      "id": "R8.1",
+      "status": "partial",
+      "evidence": "research/network/net-knobs.json; research/network.md section 5; tools/collectors/net-knobs/index.mjs",
+      "reason": "Every mapped knob has its mechanism for Chromium 159 and Firefox 162 from pinned source. First supporting version is available only for Chromium policies (supported_on). Switches, features and Firefox prefs are marked needs-history (needs a bisect over release tags). Safari knobs are not covered (no settings source on this host; R5 webkit-prefs plus a macOS probe needed). Edge/Brave inherit Chromium records unverified. Chromium 159 has no mechanism for tls.minVersion/maxVersion or tls.postQuantumKeyAgreement (policies ended at 97/74/146), which needs a plan decision.",
+      "file": "research/notes/R8-exit-checks.json"
+    },
+    {
+      "id": "R8.2",
+      "status": "partial",
+      "evidence": "research/network/net-errors.json; research/network/nss-errors.json; research/network/firefox-cert-error-strings.json; research/network/apple-errors.json",
+      "reason": "Extracted for Chromium 159 and 161 beta (covering Chrome, Edge, Brave by Chromium version) and Firefox 162, 153 ESR and 163 beta. Apple codes come from Apple docs plus swift-corelibs-foundation (NSURLError) and dotnet/macios (CFNetworkErrors, unverified) because the macOS SDK headers are not available here. How each error surfaces to the page and to BiDi/safaridriver is needs-probe.",
+      "file": "research/notes/R8-exit-checks.json"
+    },
+    {
+      "id": "R8.3",
+      "status": "partial",
+      "evidence": "research/network/tls-libraries.json; research/network.md section 4",
+      "reason": "All 45 cells (5 libraries x 9 questions) carry a fetched citation. 3 cells are needs-probe (Apple ECH, Apple certificate compression, OpenSSL ECH re-check) and 5 are marked unverified (lab-only 'linkedBy' for OpenSSL/rustls, Apple linkedBy, OpenSSL apiModel/verification cited from man pages that do not state the claim directly). Sub-claims inside verified cells (Apple default PQ key-share list, Safari legacy TLS, NSS SHA-1 default offer) need lab observation.",
+      "file": "research/notes/R8-exit-checks.json"
+    },
+    {
+      "id": "R8.4",
+      "status": "blocked",
+      "evidence": "research/network/stack-internals.json#cronet.native-api.removed, #cronet.build.recipe; .cache/sources/r8-stacks/cronet-dir-*.json",
+      "reason": "Multi-hour Chromium builds on three OSes are not possible here. Also, components/cronet/native (the C API) was removed between 145.0.7632.159 and 159.0.8154.112, so a native desktop Cronet build at the newest stable milestone is not possible from upstream; needs an ADR.",
+      "file": "research/notes/R8-exit-checks.json"
+    },
+    {
+      "id": "R8.5",
+      "status": "blocked",
+      "evidence": "research/network/stack-internals.json#nss.build.recipe, #necko-neqo.build.recipe, #apple-cfnetwork.helper.build",
+      "reason": "Recipes drafted from upstream docs; builds and handshakes need the network lab (crates/netlab-tls, netlab-quic) and a macOS host.",
+      "file": "research/notes/R8-exit-checks.json"
+    },
+    {
+      "id": "R8.6",
+      "status": "blocked",
+      "evidence": "research/network.md section 8",
+      "reason": "Lab sweeps need the network lab and reference hosts with Chrome 159, Edge 159, Brave 1.101 and Firefox 162; knob records carry observed.status=needs-probe with the planned probe.",
+      "file": "research/notes/R8-exit-checks.json"
+    },
+    {
+      "id": "R9.1",
+      "status": "blocked",
+      "evidence": "research/os/harvest-status.json, research/os/font-sets/*.json, research/os/font-defaults.json, research/os/fonts/dev-win11-local.json",
+      "reason": "Harvest records need full-mode probe runs on the M1 reference hosts (Windows 11 26100/26200, Ubuntu 24.04) for Chrome, Edge, Brave and Firefox; none was run. Desk-research parts (default font families from source, the font-inventory collector exercised on the dev host) are done.",
+      "file": "research/notes/R9-exit-checks.json"
+    },
+    {
+      "id": "R9.2",
+      "status": "pass",
+      "evidence": "research/os/icu-versions.json, tools/collectors/icu-versions/index.mjs",
+      "reason": "ICU, CLDR and tzdata recorded from source for chrome-159, brave-1.101 and firefox-162; edge-159 recorded as Chromium 159 with status unverified (Edge publishes no Chromium build), to be confirmed by a probe. Safari (outside M1) is needs-probe.",
+      "file": "research/notes/R9-exit-checks.json"
+    },
+    {
+      "id": "R9.3",
+      "status": "partial",
+      "evidence": "research/os/keyboard-layouts.json, tools/collectors/keyboard-layouts/index.mjs",
+      "reason": "Linux (XKB) code→key maps for 20 layouts at four levels are done; Windows and macOS maps for the same layouts are needs-probe; the 20-layout selection is an assumption (no usage dataset found).",
+      "file": "research/notes/R9-exit-checks.json"
+    },
+    {
+      "id": "R10.1",
+      "status": "partial",
+      "evidence": "research/media/codec-matrix.json; research/media/chrome-windows.json; research/media/chrome-linux.json; research/media/chrome-macos.json; research/media/edge-windows.json; research/media/brave-windows.json; research/media/firefox-windows.json; research/media/firefox-linux.json; research/media/firefox-macos.json; research/media/safari-macos.json; research/media/source-tables.json; tools/collectors/media-types/; tools/collectors/media-types/probe/codec-probe.html",
+      "reason": "Desk portion done: 636-configuration matrix; per browser and OS records with source-derived expected answers (about half of each Chromium/Gecko file is decided by source, the rest is platform-dependent or not modelled); probe page and merge tool written. No captured answers: the probe must run on the M1 reference hosts (Windows 11 26100/26200 with Chrome, Edge and Brave on three GPU classes; Ubuntu 24.04 with Chrome and Firefox on iGPU and dGPU), which are not available. The optional local run on this Windows host was skipped.",
+      "file": "research/notes/R10-exit-checks.json"
+    },
+    {
+      "id": "R10.2",
+      "status": "partial",
+      "evidence": "research/media/key-systems.json; research/schemas/key-system-recipe.schema.json; research/media.md section 7; eme-* records in research/media/<browser>-<os>.json",
+      "reason": "A recipe exists for Clear Key, Widevine, PlayReady and FairPlay, with per-browser availability from pinned source and vendor documents, full-mode steps, lite-mode path and a planned test. Not yet proven: the planned tests (infra-tests/eme-*.spec.ts) need reference hosts (PlayReady SL3000 hardware, a macOS host for FairPlay). Two lite-mode paths are blocked by licensing (Widevine, FairPlay) and need a decision in research/decisions.md.",
+      "file": "research/notes/R10-exit-checks.json"
+    },
+    {
+      "id": "R11.1",
+      "status": "partial",
+      "evidence": "research/timing/timer-constants.json; research/timing/chrome.json; research/timing/edge.json; research/timing/brave.json; research/timing/firefox.json; research/timing/safari.json; research/performance.md; research/notes/R11-notes.md",
+      "reason": "Desk portion done: source-derived timer behaviour for every profile-set browser (Chrome, Edge and Brave 159, Firefox 162, Safari via a WebKit proxy tag), covering ordinary and automation-default sessions. The constants are collector-extracted at pinned tags. Measured values (clamp index, background tiers, intensive grace period, clock step, rAF pacing at 60/90/120/144 Hz, saver modes, the automation diff) are needs-probe. Probes T1-T11 must run on the M1 reference hosts (Windows 11 26100/26200, Ubuntu 24.04) and a macOS host for Safari. Safari's pinned version is unresolved.",
+      "file": "research/notes/R11-exit-checks.json"
+    },
+    {
+      "id": "R12.1",
+      "status": "partial",
+      "evidence": "research/accessibility/tree-captures.json; research/accessibility/reference-suite/; research/accessibility/probes/dev-win11-local/edge-159.0.4402.55/; research/accessibility/role-comparison.json; tools/collectors/a11y-roles/probe-cdp-axtree.mjs",
+      "reason": "Desk portion done: reference suite (6 pages, 169 probe points), capture plan for every M1 browser x OS x method (38 records, needs-probe), engine role tables extracted from pinned source, and a CDP prototype capture on a local Edge 159.0.4402.55 (not a reference host, not the pinned 159.0.4402.72). The captures themselves (Chrome/Edge/Brave on Windows 11, Chrome/Firefox on Ubuntu 24.04; CDP, Playwright, WebDriver, BiDi, UIA, MSAA/IA2, AT-SPI) need probe runs on the reference host pool.",
+      "file": "research/notes/R12-exit-checks.json"
+    },
+    {
+      "id": "R13.1",
+      "status": "partial",
+      "evidence": "research/infrastructure/*.json (36 records, schema research/schemas/infrastructure-mechanism.schema.json, ajv-valid), research/infrastructure.md, research/briefs/R13.md, research/notes/R13-notes.md",
+      "reason": "Privilege and dependency records exist for every listed mechanism (virtual HID/USB/serial/camera/audio/display on Linux, Windows and macOS; input injection and IMEs; cpufreq, Windows power settings, job objects, cgroup v2, nvidia-smi, rocm-smi/amd-smi, resctrl MBA; netem, WinDivert, dnctl/pf; host grid; device farm), each citing vendor or kernel docs and, for browser visibility, browser source at the pinned tags or BCD 8.1.14. No proof of concept has run: every poc is needs-probe (device-farm needs-device), because they need prepared Ubuntu 24.04, Windows 11 and macOS hosts with root/admin, driver signing, specific GPUs and an MBA-capable CPU. The planned run per mechanism is in each record's poc.plan.",
+      "file": "research/notes/R13-exit-checks.json"
+    },
+    {
+      "id": "R14.1",
+      "status": "pass",
+      "evidence": "research/automation/framework-defaults.json (header.unclassified is empty; 1,729 records across Playwright 1.66.1/1.65.2/1.64.1/1.60.0/1.59.0, Puppeteer 26.3.0/26.2.0/26.1.0/25.19.0, ChromeDriver 159); tools/collectors/automation-defaults/",
+      "reason": "Every default switch, feature, argument, env var and pref is classified. Caveats for review: 7 Chromium switches and 23 features have no Chromium definition found (effect taken from chrome-flags-for-tools.md or framework comments), and Firefox prefs are classified by prefix rules.",
+      "file": "research/notes/R14-exit-checks.json"
+    },
+    {
+      "id": "R14.2",
+      "status": "partial",
+      "evidence": "research/automation/indicator-matrix.json (31 rows: chrome-159 ×9 modes, edge-159 ×7, brave-1.101 ×7, firefox-162 ×5, safari-27.3 ×3; six realms each); research/automation/probes.json#webdriver-active",
+      "reason": "The matrix covers every browser in the profile set (plus Safari), every automation mode identified and every realm type. Cells derived from source are filled. Edge/Brave rows, Chrome new-headless, the CDP override in iframes, Playwright Juggler/WebKit and safaridriver cells are needs-probe pending runs on reference hosts.",
+      "file": "research/notes/R14-exit-checks.json"
+    },
+    {
+      "id": "R14.3",
+      "status": "partial",
+      "evidence": "research/automation/ordinary-vs-automated.json (183 differences for chrome-159, edge-159, brave-1.101, firefox-162, each with pageVisibleEffect); research/automation/probes.json#ordinary-vs-automated, #variations-capture",
+      "reason": "The difference list exists for every M1 browser version, with a page-visible effect from source or docs for each item. No item has been observed on a reference host yet (observed: needs-probe), and variations seed captures need ordinary branded installs.",
+      "file": "research/notes/R14-exit-checks.json"
+    },
+    {
+      "id": "R14.4",
+      "status": "blocked",
+      "evidence": "research/automation/facts.json (agent-signing:*), research/automation/probes.json#signature-interop",
+      "reason": "envbuild's signer does not exist yet. The requirements from RFC 9421 and draft-ietf-webbotauth-httpsig-protocol-01 and three independent verifier libraries (cloudflare/web-bot-auth, pyauth http-message-signatures, yaronf/httpsign) are recorded for the interop run.",
+      "file": "research/notes/R14-exit-checks.json"
+    }
+  ]
+}

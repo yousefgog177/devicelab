@@ -1,0 +1,66 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "Pointer Events pointerType touch/pen, pressure, tilt; Touch Events; navigator.maxTouchPoints",
+        "basis": "whether a synthetic pointer device changes maxTouchPoints and (any-pointer: coarse) like a digitizer is a PoC question",
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "same",
+        "basis": "same",
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "input-injection",
+  "doctor": "Windows build >= 17763",
+  "id": "synthetic-pointer-windows",
+  "limitations": [],
+  "mechanism": "synthetic-pointer",
+  "needs": [
+    {
+      "kind": "os-version",
+      "status": "documented",
+      "value": "Windows 10 version 1809 or later, desktop apps"
+    },
+    {
+      "kind": "privilege",
+      "status": "unverified",
+      "value": "same UIPI constraints as SendInput"
+    }
+  ],
+  "os": "windows",
+  "poc": {
+    "plan": "Inject a two-finger pinch and a pen stroke with pressure; log pointer events and media queries in Chrome, Edge, Firefox.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "input.touch",
+    "input.pen"
+  ],
+  "review": "cross-checked",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-createsyntheticpointerdevice"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-injectsyntheticpointerinput"
+    }
+  ],
+  "summary": "CreateSyntheticPointerDevice(PT_TOUCH up to MAX_TOUCH_COUNT contacts, or PT_PEN with 1) and InjectSyntheticPointerInput inject touch and pen input with pressure, tilt and contact geometry.",
+  "test": "infra-tests/input-synthetic-pointer.spec.ts"
+}

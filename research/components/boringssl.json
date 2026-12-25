@@ -1,0 +1,76 @@
+{
+  "binaryMB": null,
+  "binding": "linked into Cronet",
+  "bindingBasis": "design (plans/01-research.md R7, plans/05-lite-engine.md); not yet validated by a spike",
+  "build": {
+    "plannedSpike": "CI build on win-x64/arm64, mac-x64/arm64, linux-x64/arm64 (glibc and musl) at each versionMap revision; record recipe, buildMinutes, binaryMB, linkMode and binding surface.",
+    "recipe": null,
+    "status": "needs-build"
+  },
+  "buildMinutes": null,
+  "component": "boringssl",
+  "families": [
+    "chromium"
+  ],
+  "licence": {
+    "note": "from README.chromium at 159.0.8154.112",
+    "spdx": "Apache-2.0, BSD-3-Clause"
+  },
+  "linkMode": null,
+  "platforms": {
+    "linux-arm64": "needs-build",
+    "linux-arm64-musl": "needs-build",
+    "linux-x64": "needs-build",
+    "linux-x64-musl": "needs-build",
+    "mac-arm64": "needs-build",
+    "mac-x64": "needs-build",
+    "win-arm64": "needs-build",
+    "win-x64": "needs-build"
+  },
+  "prebuiltUpstream": null,
+  "review": "draft",
+  "role": "TLS for Chromium profiles (inside Cronet)",
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "2161",
+      "path": "DEPS",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "third_party/boringssl/README.chromium",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "package.json",
+      "repo": "brave/brave-core",
+      "revision": "v1.101.67"
+    }
+  ],
+  "versionMap": {
+    "brave-1.101": {
+      "engineTag": "159.0.8154.113",
+      "revision": "7968531b8f882e3ab4c38fac8d8674231f40442e",
+      "version": "0.20260413.0"
+    },
+    "chrome-159": {
+      "engineTag": "159.0.8154.112",
+      "revision": "7968531b8f882e3ab4c38fac8d8674231f40442e",
+      "version": "0.20260413.0"
+    },
+    "edge-159": {
+      "engineTag": "159.0.8154.112",
+      "note": "Edge does not publish its Chromium build; assumed Chromium 159 at the Chrome pin",
+      "revision": "7968531b8f882e3ab4c38fac8d8674231f40442e",
+      "status": "unverified",
+      "version": "0.20260413.0"
+    }
+  }
+}

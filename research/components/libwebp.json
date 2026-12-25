@@ -1,0 +1,89 @@
+{
+  "binaryMB": null,
+  "binding": "C library in the image decoder",
+  "bindingBasis": "design (plans/01-research.md R7, plans/05-lite-engine.md); not yet validated by a spike",
+  "build": {
+    "plannedSpike": "CI build on win-x64/arm64, mac-x64/arm64, linux-x64/arm64 (glibc and musl) at each versionMap revision; record recipe, buildMinutes, binaryMB, linkMode and binding surface.",
+    "recipe": null,
+    "status": "needs-build"
+  },
+  "buildMinutes": null,
+  "component": "libwebp",
+  "families": [
+    "chromium",
+    "gecko"
+  ],
+  "licence": {
+    "note": "from README.chromium at 159.0.8154.112",
+    "spdx": "BSD-3-Clause, WebM-Project-Patent"
+  },
+  "linkMode": null,
+  "platforms": {
+    "linux-arm64": "needs-build",
+    "linux-arm64-musl": "needs-build",
+    "linux-x64": "needs-build",
+    "linux-x64-musl": "needs-build",
+    "mac-arm64": "needs-build",
+    "mac-x64": "needs-build",
+    "win-arm64": "needs-build",
+    "win-x64": "needs-build"
+  },
+  "prebuiltUpstream": null,
+  "review": "draft",
+  "role": "WebP images",
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "2681",
+      "path": "DEPS",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "third_party/libwebp/README.chromium",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "package.json",
+      "repo": "brave/brave-core",
+      "revision": "v1.101.67"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "media/libwebp/moz.yaml",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    }
+  ],
+  "versionMap": {
+    "brave-1.101": {
+      "engineTag": "159.0.8154.113",
+      "revision": "68dd1c3040d500f56fe7ffb754b1813fb64b5887",
+      "version": "1.6.0"
+    },
+    "chrome-159": {
+      "engineTag": "159.0.8154.112",
+      "revision": "68dd1c3040d500f56fe7ffb754b1813fb64b5887",
+      "version": "1.6.0"
+    },
+    "edge-159": {
+      "engineTag": "159.0.8154.112",
+      "note": "Edge does not publish its Chromium build; assumed Chromium 159 at the Chrome pin",
+      "revision": "68dd1c3040d500f56fe7ffb754b1813fb64b5887",
+      "status": "unverified",
+      "version": "1.6.0"
+    },
+    "firefox-162": {
+      "engineTag": "FIREFOX_162_0_1_RELEASE",
+      "revision": "991170bbab3e6afc74666d124f3f1dc7be942cd0",
+      "version": null
+    }
+  }
+}

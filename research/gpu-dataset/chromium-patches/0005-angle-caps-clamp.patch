@@ -1,0 +1,253 @@
+DRAFT - not applied, not compiled. devicelab native-tier GPU hooks for Chromium 159.0.8154.112
+(src 320e043c27115e490236803d38a3bac84239eff5, ANGLE a7c669049dfa4981aa817c3132148d7e765645e2,
+Dawn 0538bada48babf48af3401c0a34706536fd46a3d). See PLAN.md in this folder.
+Repo: third_party/angle (apply with git -C third_party/angle apply). Requires 0003.
+0005 (layer A, enforced): lower-only clamp of WebGL caps in Context::initCaps, per-format
+sample counts in Context::updateCaps, reported-only precision formats.
+diff --git a/src/libANGLE/Context.cpp b/src/libANGLE/Context.cpp
+index 9bb231c..4e052a8 100644
+--- a/src/libANGLE/Context.cpp
++++ b/src/libANGLE/Context.cpp
+@@ -18,13 +18,17 @@
+ #include <stdio.h>
+ #include <string.h>
+ 
++#include <cstdlib>
+ #include <iterator>
++#include <map>
+ #include <sstream>
++#include <string>
+ #include <vector>
+ 
+ #include "common/PackedEnums.h"
+ #include "common/angle_version_info.h"
+ #include "common/hash_utils.h"
++#include "common/mathutil.h"
+ #include "common/matrix_utils.h"
+ #include "common/platform.h"
+ #include "common/string_utils.h"
+@@ -621,6 +625,200 @@ class ScopedPLSFramebufferFetchDrawBuffersDisable
+     std::array<GLenum, IMPLEMENTATION_MAX_DRAW_BUFFERS> mOriginalDrawBufferState;
+     GLsizei mOriginalDrawBufferCount;
+ };
++
++// devicelab: lower-only application of the profile's WebGL-visible caps
++// (EGL_PLATFORM_ANGLE_DEVICELAB_PROFILE_ANGLEX). A profile value may lower a
++// cap, never raise it above what the backend reports, so everything the page
++// is told is also what ANGLE validates against (texImage2D sizes, shader
++// resource limits, renderbuffer samples).
++using DeviceLabProfile = std::map<std::string, std::string>;
++
++bool DeviceLabParseNumber(const DeviceLabProfile &profile, const std::string &key, double *out)
++{
++    auto it = profile.find(key);
++    if (it == profile.end() || it->second.empty())
++    {
++        return false;
++    }
++    char *end    = nullptr;
++    double value = std::strtod(it->second.c_str(), &end);
++    if (end == it->second.c_str())
++    {
++        return false;
++    }
++    *out = value;
++    return true;
++}
++
++// For limits where larger is better: cap = min(cap, profile).
++template <typename T>
++void DeviceLabLowerMax(const DeviceLabProfile &profile, const char *name, T *cap)
++{
++    double value = 0;
++    if (DeviceLabParseNumber(profile, std::string("cap.") + name, &value) && value >= 0 &&
++        value < static_cast<double>(*cap))
++    {
++        *cap = static_cast<T>(value);
++    }
++}
++
++void ApplyDeviceLabCaps(const DeviceLabProfile &profile, Caps *caps)
++{
++    if (profile.empty())
++    {
++        return;
++    }
++    // TODO(devicelab): keep this table in sync with the webgl*.params.* fields
++    // the capture kit reads. Parameters that are not limits (RED_BITS,
++    // SUBPIXEL_BITS, IMPLEMENTATION_COLOR_READ_*) are not touched here: they
++    // describe formats the host really uses, and a mismatch is reported by the
++    // capture-kit diff instead.
++    DeviceLabLowerMax(profile, "MAX_TEXTURE_SIZE", &caps->max2DTextureSize);
++    DeviceLabLowerMax(profile, "MAX_CUBE_MAP_TEXTURE_SIZE", &caps->maxCubeMapTextureSize);
++    DeviceLabLowerMax(profile, "MAX_3D_TEXTURE_SIZE", &caps->max3DTextureSize);
++    DeviceLabLowerMax(profile, "MAX_ARRAY_TEXTURE_LAYERS", &caps->maxArrayTextureLayers);
++    DeviceLabLowerMax(profile, "MAX_RENDERBUFFER_SIZE", &caps->maxRenderbufferSize);
++    DeviceLabLowerMax(profile, "MAX_VIEWPORT_DIMS", &caps->maxViewportWidth);
++    DeviceLabLowerMax(profile, "MAX_VIEWPORT_DIMS", &caps->maxViewportHeight);
++    DeviceLabLowerMax(profile, "MAX_SAMPLES", &caps->maxSamples);
++    DeviceLabLowerMax(profile, "MAX_COLOR_ATTACHMENTS", &caps->maxColorAttachments);
++    DeviceLabLowerMax(profile, "MAX_DRAW_BUFFERS", &caps->maxDrawBuffers);
++    DeviceLabLowerMax(profile, "MAX_VERTEX_ATTRIBS", &caps->maxVertexAttributes);
++    DeviceLabLowerMax(profile, "MAX_VERTEX_UNIFORM_VECTORS", &caps->maxVertexUniformVectors);
++    DeviceLabLowerMax(profile, "MAX_FRAGMENT_UNIFORM_VECTORS", &caps->maxFragmentUniformVectors);
++    DeviceLabLowerMax(profile, "MAX_VARYING_VECTORS", &caps->maxVaryingVectors);
++    DeviceLabLowerMax(profile, "MAX_VARYING_COMPONENTS", &caps->maxVaryingComponents);
++    DeviceLabLowerMax(profile, "MAX_VERTEX_UNIFORM_COMPONENTS",
++                     &caps->maxShaderUniformComponents[ShaderType::Vertex]);
++    DeviceLabLowerMax(profile, "MAX_FRAGMENT_UNIFORM_COMPONENTS",
++                     &caps->maxShaderUniformComponents[ShaderType::Fragment]);
++    DeviceLabLowerMax(profile, "MAX_VERTEX_UNIFORM_BLOCKS",
++                     &caps->maxShaderUniformBlocks[ShaderType::Vertex]);
++    DeviceLabLowerMax(profile, "MAX_FRAGMENT_UNIFORM_BLOCKS",
++                     &caps->maxShaderUniformBlocks[ShaderType::Fragment]);
++    DeviceLabLowerMax(profile, "MAX_COMBINED_UNIFORM_BLOCKS", &caps->maxCombinedUniformBlocks);
++    DeviceLabLowerMax(profile, "MAX_UNIFORM_BUFFER_BINDINGS", &caps->maxUniformBufferBindings);
++    DeviceLabLowerMax(profile, "MAX_UNIFORM_BLOCK_SIZE", &caps->maxUniformBlockSize);
++    DeviceLabLowerMax(profile, "MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS",
++                     &caps->maxCombinedShaderUniformComponents[ShaderType::Vertex]);
++    DeviceLabLowerMax(profile, "MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS",
++                     &caps->maxCombinedShaderUniformComponents[ShaderType::Fragment]);
++    DeviceLabLowerMax(profile, "MAX_TEXTURE_IMAGE_UNITS",
++                     &caps->maxShaderTextureImageUnits[ShaderType::Fragment]);
++    DeviceLabLowerMax(profile, "MAX_VERTEX_TEXTURE_IMAGE_UNITS",
++                     &caps->maxShaderTextureImageUnits[ShaderType::Vertex]);
++    DeviceLabLowerMax(profile, "MAX_COMBINED_TEXTURE_IMAGE_UNITS",
++                     &caps->maxCombinedTextureImageUnits);
++    DeviceLabLowerMax(profile, "MAX_VERTEX_OUTPUT_COMPONENTS", &caps->maxVertexOutputComponents);
++    DeviceLabLowerMax(profile, "MAX_FRAGMENT_INPUT_COMPONENTS", &caps->maxFragmentInputComponents);
++    DeviceLabLowerMax(profile, "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS",
++                     &caps->maxTransformFeedbackInterleavedComponents);
++    DeviceLabLowerMax(profile, "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS",
++                     &caps->maxTransformFeedbackSeparateAttributes);
++    DeviceLabLowerMax(profile, "MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS",
++                     &caps->maxTransformFeedbackSeparateComponents);
++    DeviceLabLowerMax(profile, "MAX_ELEMENT_INDEX", &caps->maxElementIndex);
++    DeviceLabLowerMax(profile, "MAX_ELEMENTS_INDICES", &caps->maxElementsIndices);
++    DeviceLabLowerMax(profile, "MAX_ELEMENTS_VERTICES", &caps->maxElementsVertices);
++    DeviceLabLowerMax(profile, "MAX_PROGRAM_TEXEL_OFFSET", &caps->maxProgramTexelOffset);
++    DeviceLabLowerMax(profile, "MAX_TEXTURE_LOD_BIAS", &caps->maxLODBias);
++    DeviceLabLowerMax(profile, "MAX_TEXTURE_MAX_ANISOTROPY_EXT", &caps->maxTextureAnisotropy);
++    DeviceLabLowerMax(profile, "ALIASED_POINT_SIZE_RANGE", &caps->maxAliasedPointSize);
++    DeviceLabLowerMax(profile, "ALIASED_LINE_WIDTH_RANGE", &caps->maxAliasedLineWidth);
++
++    // Smaller (more negative) is better for MIN_PROGRAM_TEXEL_OFFSET.
++    double minTexelOffset = 0;
++    if (DeviceLabParseNumber(profile, "cap.MIN_PROGRAM_TEXEL_OFFSET", &minTexelOffset) &&
++        minTexelOffset <= 0 && minTexelOffset > caps->minProgramTexelOffset)
++    {
++        caps->minProgramTexelOffset = static_cast<GLint>(minTexelOffset);
++    }
++
++    // Larger is more restrictive for alignments. Only accept multiples of the
++    // backend's value, so buffers the page aligns to the profile value are
++    // also aligned for the backend.
++    double uboAlignment = 0;
++    if (DeviceLabParseNumber(profile, "cap.UNIFORM_BUFFER_OFFSET_ALIGNMENT", &uboAlignment) &&
++        caps->uniformBufferOffsetAlignment > 0 &&
++        uboAlignment > caps->uniformBufferOffsetAlignment &&
++        static_cast<GLint>(uboAlignment) % caps->uniformBufferOffsetAlignment == 0)
++    {
++        caps->uniformBufferOffsetAlignment = static_cast<GLint>(uboAlignment);
++    }
++
++    // Shader precision formats: reported only. Lowering a reported precision
++    // does not change the arithmetic the backend performs (D3D11 runs fp32 for
++    // every precision qualifier), so these keys cannot enforce anything.
++    struct PrecisionKey
++    {
++        const char *name;
++        TypePrecision *precision;
++    };
++    const PrecisionKey precisionKeys[] = {
++        {"VERTEX_SHADER.HIGH_FLOAT", &caps->vertexHighpFloat},
++        {"VERTEX_SHADER.MEDIUM_FLOAT", &caps->vertexMediumpFloat},
++        {"VERTEX_SHADER.LOW_FLOAT", &caps->vertexLowpFloat},
++        {"VERTEX_SHADER.HIGH_INT", &caps->vertexHighpInt},
++        {"VERTEX_SHADER.MEDIUM_INT", &caps->vertexMediumpInt},
++        {"VERTEX_SHADER.LOW_INT", &caps->vertexLowpInt},
++        {"FRAGMENT_SHADER.HIGH_FLOAT", &caps->fragmentHighpFloat},
++        {"FRAGMENT_SHADER.MEDIUM_FLOAT", &caps->fragmentMediumpFloat},
++        {"FRAGMENT_SHADER.LOW_FLOAT", &caps->fragmentLowpFloat},
++        {"FRAGMENT_SHADER.HIGH_INT", &caps->fragmentHighpInt},
++        {"FRAGMENT_SHADER.MEDIUM_INT", &caps->fragmentMediumpInt},
++        {"FRAGMENT_SHADER.LOW_INT", &caps->fragmentLowpInt},
++    };
++    for (const PrecisionKey &key : precisionKeys)
++    {
++        auto it = profile.find(std::string("precision.") + key.name);
++        if (it == profile.end())
++        {
++            continue;
++        }
++        GLint rangeMin = 0, rangeMax = 0, bits = 0;
++        // TODO(devicelab): use a stricter parser than sscanf.
++        if (sscanf(it->second.c_str(), "%d,%d,%d", &rangeMin, &rangeMax, &bits) != 3)
++        {
++            continue;
++        }
++        key.precision->range[0]  = std::min(key.precision->range[0], rangeMin);
++        key.precision->range[1]  = std::min(key.precision->range[1], rangeMax);
++        key.precision->precision = std::min(key.precision->precision, bits);
++    }
++}
++
++// devicelab: lower-only clamp of the per-format sample counts
++// (keys "samples.0x<internal format>" = "8,4,2,1").
++void ApplyDeviceLabSampleCounts(const DeviceLabProfile &profile,
++                               GLenum sizedInternalFormat,
++                               TextureCaps *formatCaps)
++{
++    if (profile.empty())
++    {
++        return;
++    }
++    std::ostringstream key;
++    key << "samples.0x" << std::hex << sizedInternalFormat;
++    auto it = profile.find(key.str());
++    if (it == profile.end())
++    {
++        // TODO(devicelab): decide whether formats absent from the profile keep
++        // the host's sample counts (current behaviour) or lose multisampling.
++        return;
++    }
++    SupportedSampleSet allowed;
++    std::istringstream values(it->second);
++    std::string token;
++    while (std::getline(values, token, ','))
++    {
++        const GLuint count = static_cast<GLuint>(std::strtoul(token.c_str(), nullptr, 10));
++        if (count > 0 && count <= IMPLEMENTATION_MAX_SAMPLES && gl::isPow2(count))
++        {
++            allowed.insert(count);
++        }
++    }
++    formatCaps->sampleCounts = formatCaps->sampleCounts & allowed;
++}
+ }  // anonymous namespace
+ 
+ #if defined(ANGLE_PLATFORM_APPLE)
+@@ -4687,6 +4885,10 @@ void Context::initCaps()
+         getShareGroup()->getFrameCaptureShared()->determineMemoryProtectionSupport(this);
+     }
+ 
++    // devicelab: clamp to the profile (lower only). After the implementation
++    // limits and the capture limits above, before PLS caps are derived below.
++    ApplyDeviceLabCaps(mDisplay->getState().devicelabProfile, caps);
++
+     // Disable support for OES_get_program_binary
+     if (mDisplay->getFrontendFeatures().disableProgramBinary.enabled)
+     {
+@@ -4774,6 +4976,12 @@ void Context::updateCaps()
+         formatCaps.blendable = formatCaps.blendable &&
+                                formatInfo.blendSupport(getClientVersion(), mState.getExtensions());
+ 
++        // devicelab: per-format sample counts from the profile (lower only).
++        // Done before MAX_SAMPLES is derived from the required formats below,
++        // so MAX_SAMPLES and getInternalformatParameter(GL_SAMPLES) agree.
++        ApplyDeviceLabSampleCounts(mDisplay->getState().devicelabProfile, sizedInternalFormat,
++                                  &formatCaps);
++
+         const bool isIntColorFormat = formatInfo.isInt() && formatInfo.stencilBits == 0;
+ 
+         // OpenGL ES does not support multisampling with non-rendererable formats

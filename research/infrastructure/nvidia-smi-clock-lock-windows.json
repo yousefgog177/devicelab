@@ -1,0 +1,72 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "WebGL/WebGPU frame times",
+        "basis": "throughput only",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "same",
+        "basis": "same",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "perf-shaping",
+  "doctor": "nvidia-smi present; elevated agent",
+  "id": "nvidia-smi-clock-lock-windows",
+  "limitations": [
+    {
+      "note": "Support of clock locking under WDDM on GeForce boards is unconfirmed.",
+      "status": "needs-probe"
+    }
+  ],
+  "mechanism": "nvidia-smi-clock-lock",
+  "needs": [
+    {
+      "kind": "driver",
+      "status": "documented",
+      "value": "NVIDIA Windows driver with nvidia-smi"
+    },
+    {
+      "kind": "hardware",
+      "status": "documented",
+      "value": "Volta or newer GPU"
+    },
+    {
+      "kind": "privilege",
+      "status": "unverified",
+      "value": "Administrator (the man page says \"Requires root\")"
+    }
+  ],
+  "os": "windows",
+  "poc": {
+    "plan": "As the Linux PoC on a Windows 11 RTX 4060 host (WDDM).",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "performance.gpuClock"
+  ],
+  "review": "draft",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://docs.nvidia.com/deploy/nvidia-smi/index.html"
+    }
+  ],
+  "summary": "Same nvidia-smi -lgc/-lmc options; nvidia-smi documents support for 64-bit Windows.",
+  "test": "infra-tests/perf-gpu-lock-nvidia.spec.ts"
+}

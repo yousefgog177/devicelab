@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>layout-units probe</title>
+<style>body{margin:0;font:16px/1 sans-serif} .row{display:block;height:4px;background:#000;margin:0} .abs{position:absolute;top:200px;height:4px;background:#000}
+.box{width:100px;display:flex} .pc{height:4px;background:#000}</style></head>
+<body>
+<div id="rows"></div><div id="abs"></div><div id="pcs"></div><div id="nest"></div>
+<script>
+// Fractional lengths whose stored value reveals the engine's unit: Blink/WebKit 1/64 px, Gecko 1/60 px.
+const widths = [10.3, 10.33333, 10.015625, 10.01, 0.01, 0.02, 0.5, 1/3, 2/3, 99.99];
+const lefts = [0.3, 0.33333, 0.01, 0.0078125, 0.5, 1.49];
+const percents = [33.3333, 66.6667, 12.5, 14.2857, 0.1];
+const out = { ua: navigator.userAgent, dpr: devicePixelRatio, widths: [], lefts: [], percents: [], nested: null, transformed: null };
+for (const w of widths) { const d = document.createElement('div'); d.className = 'row'; d.style.width = w + 'px'; rows.append(d); out.widths.push({ specified: w, rect: d.getBoundingClientRect().width, offsetWidth: d.offsetWidth }); }
+for (const l of lefts) { const d = document.createElement('div'); d.className = 'abs'; d.style.left = l + 'px'; d.style.width = '10px'; abs.append(d); const r = d.getBoundingClientRect(); out.lefts.push({ specified: l, rectLeft: r.left, offsetLeft: d.offsetLeft }); }
+for (const p of percents) { const b = document.createElement('div'); b.className = 'box'; const c = document.createElement('div'); c.className = 'pc'; c.style.width = p + '%'; b.append(c); pcs.append(b); out.percents.push({ specified: p, parent: 100, rect: c.getBoundingClientRect().width }); }
+// Nested percentages: 33.3333% of 33.3333% of 100.5px
+const n1 = document.createElement('div'); n1.style.width = '100.5px'; const n2 = document.createElement('div'); n2.style.width = '33.3333%'; const n3 = document.createElement('div'); n3.style.width = '33.3333%'; n3.style.height = '2px'; n2.append(n3); n1.append(n2); nest.append(n1);
+out.nested = { outer: n1.getBoundingClientRect().width, mid: n2.getBoundingClientRect().width, inner: n3.getBoundingClientRect().width };
+// Transform: scale(1.1) on a 10.3px box (transforms are applied in floating point after layout)
+const t = document.createElement('div'); t.style.cssText = 'width:10.3px;height:2px;transform:scale(1.1);transform-origin:0 0'; nest.append(t);
+out.transformed = { rect: t.getBoundingClientRect().width, layout: t.offsetWidth };
+// Tolerance 1e-3 units: Gecko exposes DOMRect values through float32, so 618/60 reads back as 10.300003.
+const units = (v, d) => Math.abs(v * d - Math.round(v * d)) < 1e-3;
+out.analysis = {
+  allWidthsMultipleOf1_64: out.widths.every((x) => units(x.rect, 64)),
+  allWidthsMultipleOf1_60: out.widths.every((x) => units(x.rect, 60)),
+  allPercentsMultipleOf1_64: out.percents.every((x) => units(x.rect, 64)),
+  allPercentsMultipleOf1_60: out.percents.every((x) => units(x.rect, 60)),
+};
+const body = JSON.stringify(out);
+if (location.protocol.startsWith('http')) fetch('/result', { method: 'POST', body }).catch(() => {});
+document.title = 'done';
+const pre = document.createElement('pre'); pre.id = 'out'; pre.textContent = body; document.body.append(pre);
+</script></body></html>

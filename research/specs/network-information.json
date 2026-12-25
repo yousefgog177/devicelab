@@ -1,0 +1,759 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "network-information",
+  "profileFields": [
+    "network.shaping.preset",
+    "network.shaping.custom"
+  ],
+  "records": [
+    {
+      "api": "navigator.connection",
+      "bcd": {
+        "key": "api.Navigator.connection",
+        "support": {
+          "chrome": {
+            "versionAdded": "61"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "31",
+            "versionRemoved": "32"
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "NavigatorNetworkInformation (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [
+        "SameObject"
+      ],
+      "group": "network-information",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "connection",
+      "profileFields": [
+        "network.shaping.preset",
+        "network.shaping.custom"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": true,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/netinfo/#dom-navigatornetworkinformation-connection"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.connection)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/netinfo/#dom-navigatornetworkinformation-connection",
+        "anchorVerified": "verified",
+        "crawled": "11 May 2020",
+        "shortname": "netinfo",
+        "status": "Draft Community Group Report",
+        "title": "Network Information API",
+        "url": "https://wicg.github.io/netinfo/"
+      },
+      "type": "NetworkInformation",
+      "valueRules": {
+        "interface": "NetworkInformation",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "netinfo/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "netinfo/idlharness.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "netinfo/netinfo-basics.html"
+        }
+      ]
+    },
+    {
+      "api": "NetworkInformation.downlink",
+      "bcd": {
+        "key": "api.NetworkInformation.downlink",
+        "support": {
+          "chrome": {
+            "notes": [
+              "The value is never greater than 10 Mbps, as a non-standard anti-fingerprinting measure."
+            ],
+            "versionAdded": "61"
+          },
+          "edge": {
+            "notes": [
+              "The value is never greater than 10 Mbps, as a non-standard anti-fingerprinting measure."
+            ],
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "NetworkInformation",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "network-information",
+      "hosts": [
+        "NetworkInformation"
+      ],
+      "interface": "NetworkInformation",
+      "kind": "idl-attribute",
+      "member": "downlink",
+      "profileFields": [
+        "network.shaping.preset",
+        "network.shaping.custom"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/netinfo/#dom-networkinformation-downlink"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/netinfo/#downlink-attribute"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.NetworkInformation.downlink)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/netinfo/#dom-networkinformation-downlink",
+        "anchorVerified": "verified",
+        "crawled": "11 May 2020",
+        "shortname": "netinfo",
+        "status": "Draft Community Group Report",
+        "title": "Network Information API",
+        "url": "https://wicg.github.io/netinfo/"
+      },
+      "type": "Megabit",
+      "valueRules": {
+        "derivedFrom": "network.shaping (downKbps)",
+        "finite": false,
+        "hysteresis": "updates only when the rounded value differs by more than 10%",
+        "rounding": "nearest multiple of 25 kbit/s",
+        "status": "spec-rule",
+        "type": "number",
+        "unit": "Mbit/s"
+      },
+      "via": "navigator.connection",
+      "wpt": [
+        "netinfo/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "netinfo/idlharness.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "netinfo/netinfo-basics.html"
+        }
+      ]
+    },
+    {
+      "api": "NetworkInformation.downlinkMax",
+      "bcd": {
+        "key": "api.NetworkInformation.downlinkMax",
+        "support": {
+          "chrome": {
+            "notes": [
+              "Only supported on ChromeOS"
+            ],
+            "versionAdded": "61"
+          },
+          "edge": {
+            "versionAdded": false
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "NetworkInformation",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "network-information",
+      "hosts": [
+        "NetworkInformation"
+      ],
+      "interface": "NetworkInformation",
+      "kind": "idl-attribute",
+      "member": "downlinkMax",
+      "profileFields": [
+        "network.shaping.preset",
+        "network.shaping.custom"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/netinfo/#dom-networkinformation-downlinkmax"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.NetworkInformation.downlinkMax)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/netinfo/#dom-networkinformation-downlinkmax",
+        "anchorVerified": "verified",
+        "crawled": "11 May 2020",
+        "shortname": "netinfo",
+        "status": "Draft Community Group Report",
+        "title": "Network Information API",
+        "url": "https://wicg.github.io/netinfo/"
+      },
+      "type": "Megabit",
+      "valueRules": {
+        "finite": false,
+        "status": "idl-only",
+        "type": "number"
+      },
+      "via": "navigator.connection",
+      "wpt": [
+        "netinfo/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "netinfo/idlharness.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "netinfo/netinfo-basics.html"
+        }
+      ]
+    },
+    {
+      "api": "NetworkInformation.effectiveType",
+      "bcd": {
+        "key": "api.NetworkInformation.effectiveType",
+        "support": {
+          "chrome": {
+            "versionAdded": "61"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "NetworkInformation",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "network-information",
+      "hosts": [
+        "NetworkInformation"
+      ],
+      "interface": "NetworkInformation",
+      "kind": "idl-attribute",
+      "member": "effectiveType",
+      "profileFields": [
+        "network.shaping.preset",
+        "network.shaping.custom"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/netinfo/#dom-networkinformation-effectivetype"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/netinfo/#effective-connection-types"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.NetworkInformation.effectiveType)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/netinfo/#dom-networkinformation-effectivetype",
+        "anchorVerified": "verified",
+        "crawled": "11 May 2020",
+        "shortname": "netinfo",
+        "status": "Draft Community Group Report",
+        "title": "Network Information API",
+        "url": "https://wicg.github.io/netinfo/"
+      },
+      "type": "EffectiveConnectionType",
+      "valueRules": {
+        "derivedFrom": "network.shaping",
+        "enum": [
+          "2g",
+          "3g",
+          "4g",
+          "slow-2g"
+        ],
+        "enumName": "EffectiveConnectionType",
+        "status": "spec-rule",
+        "table": {
+          "2g": {
+            "maxDownlinkKbps": 70,
+            "minRttMs": 1400
+          },
+          "3g": {
+            "maxDownlinkKbps": 700,
+            "minRttMs": 270
+          },
+          "4g": {
+            "maxDownlinkKbps": null,
+            "minRttMs": 0
+          },
+          "slow-2g": {
+            "maxDownlinkKbps": 50,
+            "minRttMs": 2000
+          }
+        },
+        "type": "enum"
+      },
+      "via": "navigator.connection",
+      "wpt": [
+        "netinfo/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "netinfo/idlharness.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "netinfo/netinfo-basics.html"
+        }
+      ]
+    },
+    {
+      "api": "NetworkInformation.rtt",
+      "bcd": {
+        "key": "api.NetworkInformation.rtt",
+        "support": {
+          "chrome": {
+            "notes": [
+              "The value is never greater than 3000 ms, as a non-standard anti-fingerprinting measure."
+            ],
+            "versionAdded": "61"
+          },
+          "edge": {
+            "notes": [
+              "The value is never greater than 3000 ms, as a non-standard anti-fingerprinting measure."
+            ],
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "NetworkInformation",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "network-information",
+      "hosts": [
+        "NetworkInformation"
+      ],
+      "interface": "NetworkInformation",
+      "kind": "idl-attribute",
+      "member": "rtt",
+      "profileFields": [
+        "network.shaping.preset",
+        "network.shaping.custom"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/netinfo/#dom-networkinformation-rtt"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/netinfo/#rtt-attribute"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.NetworkInformation.rtt)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/netinfo/#dom-networkinformation-rtt",
+        "anchorVerified": "verified",
+        "crawled": "11 May 2020",
+        "shortname": "netinfo",
+        "status": "Draft Community Group Report",
+        "title": "Network Information API",
+        "url": "https://wicg.github.io/netinfo/"
+      },
+      "type": "Millisecond",
+      "valueRules": {
+        "derivedFrom": "network.shaping (rttMs)",
+        "hysteresis": "updates only when the rounded value differs by more than 10%",
+        "range": {
+          "max": 9007199254740991,
+          "min": 0
+        },
+        "rounding": "nearest multiple of 25 ms",
+        "status": "spec-rule",
+        "type": "integer",
+        "unit": "ms"
+      },
+      "via": "navigator.connection",
+      "wpt": [
+        "netinfo/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "netinfo/idlharness.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "netinfo/netinfo-basics.html"
+        }
+      ]
+    },
+    {
+      "api": "NetworkInformation.saveData",
+      "bcd": {
+        "key": "api.NetworkInformation.saveData",
+        "support": {
+          "chrome": {
+            "versionAdded": "65"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "NetworkInformationSaveData (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [
+        "SameObject"
+      ],
+      "group": "network-information",
+      "hosts": [
+        "NetworkInformation"
+      ],
+      "interface": "NetworkInformation",
+      "kind": "idl-attribute",
+      "member": "saveData",
+      "profileFields": [
+        "network.shaping.preset",
+        "network.shaping.custom"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": true,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/savedata/#dom-networkinformationsavedata-savedata"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.NetworkInformation.saveData)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/savedata/#dom-networkinformationsavedata-savedata",
+        "anchorVerified": "verified",
+        "crawled": "02 February 2023",
+        "shortname": "savedata",
+        "status": "Editor's Draft",
+        "title": "Save Data API",
+        "url": "https://wicg.github.io/savedata/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "via": "navigator.connection",
+      "wpt": [
+        "savedata/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "savedata/idlharness.any.js"
+        }
+      ]
+    },
+    {
+      "api": "NetworkInformation.type",
+      "bcd": {
+        "key": "api.NetworkInformation.type",
+        "support": {
+          "chrome": {
+            "notes": [
+              "Only supported on ChromeOS"
+            ],
+            "versionAdded": "61"
+          },
+          "edge": {
+            "versionAdded": false
+          },
+          "firefox": {
+            "versionAdded": "31",
+            "versionRemoved": "32"
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "NetworkInformation",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "network-information",
+      "hosts": [
+        "NetworkInformation"
+      ],
+      "interface": "NetworkInformation",
+      "kind": "idl-attribute",
+      "member": "type",
+      "profileFields": [
+        "network.shaping.preset",
+        "network.shaping.custom"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/netinfo/#dom-networkinformation-type"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.NetworkInformation.type)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/netinfo/#dom-networkinformation-type",
+        "anchorVerified": "verified",
+        "crawled": "11 May 2020",
+        "shortname": "netinfo",
+        "status": "Draft Community Group Report",
+        "title": "Network Information API",
+        "url": "https://wicg.github.io/netinfo/"
+      },
+      "type": "ConnectionType",
+      "valueRules": {
+        "enum": [
+          "bluetooth",
+          "cellular",
+          "ethernet",
+          "mixed",
+          "none",
+          "other",
+          "unknown",
+          "wifi",
+          "wimax"
+        ],
+        "enumName": "ConnectionType",
+        "status": "idl-enum",
+        "type": "enum"
+      },
+      "via": "navigator.connection",
+      "wpt": [
+        "netinfo/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "netinfo/idlharness.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "netinfo/netinfo-basics.html"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "summary": "NetworkInformation.downlink is in Mbit/s rounded to the nearest multiple of 25 kbit/s; rtt is in ms rounded to the nearest multiple of 25 ms; both only update when the rounded value changes by more than 10%. effectiveType is derived from rtt and downlink using the ECT table (slow-2g: min RTT 2000 ms / max downlink 50 kbit/s; 2g: 1400 / 70; 3g: 270 / 700; 4g: 0 / unbounded). type uses ConnectionType. Shaping presets in a profile must produce rounded values consistent with these rules.",
+  "title": "Network Information API"
+}

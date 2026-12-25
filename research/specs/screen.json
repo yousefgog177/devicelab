@@ -1,0 +1,1240 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "screen",
+  "profileFields": [
+    "display.ref",
+    "display.screens",
+    "display.orientation"
+  ],
+  "records": [
+    {
+      "api": "screen.availHeight",
+      "bcd": {
+        "key": "api.Screen.availHeight",
+        "support": {
+          "chrome": {
+            "versionAdded": "1"
+          },
+          "edge": {
+            "notes": [
+              "Always reflects the main screen."
+            ],
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": "1"
+          }
+        }
+      },
+      "definedOn": "Screen",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "screen",
+      "hosts": [
+        "Screen"
+      ],
+      "interface": "Screen",
+      "kind": "idl-attribute",
+      "member": "availHeight",
+      "profileFields": [
+        "display.ref",
+        "display.screens",
+        "display.orientation"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#dom-screen-availheight"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#web-exposed-available-screen-area"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Screen.availHeight)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://drafts.csswg.org/cssom-view-1/#dom-screen-availheight",
+        "anchorVerified": "verified",
+        "crawled": "2 December 2026",
+        "shortname": "cssom-view-1",
+        "specRevision": "11f4e10fa4ef5de6b627a24d29a1571425b64f7e",
+        "status": "Working Draft",
+        "title": "CSSOM View Module Level 1",
+        "trUrl": "https://www.w3.org/TR/cssom-view-1/",
+        "url": "https://drafts.csswg.org/cssom-view-1/"
+      },
+      "type": "long",
+      "valueRules": {
+        "derivedFrom": "display.ref (taskbar layout)",
+        "equals": "height of the Web-exposed available screen area",
+        "invariant": "availHeight <= height",
+        "range": {
+          "max": 2147483647,
+          "min": -2147483648
+        },
+        "status": "spec-rule",
+        "type": "integer",
+        "unit": "CSS px"
+      },
+      "wpt": [
+        "css/cssom-view/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "css/cssom-view/idlharness.html"
+        }
+      ]
+    },
+    {
+      "api": "screen.availWidth",
+      "bcd": {
+        "key": "api.Screen.availWidth",
+        "support": {
+          "chrome": {
+            "versionAdded": "1"
+          },
+          "edge": {
+            "notes": [
+              "Always reflects the main screen."
+            ],
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": "1"
+          }
+        }
+      },
+      "definedOn": "Screen",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "screen",
+      "hosts": [
+        "Screen"
+      ],
+      "interface": "Screen",
+      "kind": "idl-attribute",
+      "member": "availWidth",
+      "profileFields": [
+        "display.ref",
+        "display.screens",
+        "display.orientation"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#dom-screen-availwidth"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#web-exposed-available-screen-area"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Screen.availWidth)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://drafts.csswg.org/cssom-view-1/#dom-screen-availwidth",
+        "anchorVerified": "verified",
+        "crawled": "2 December 2026",
+        "shortname": "cssom-view-1",
+        "specRevision": "11f4e10fa4ef5de6b627a24d29a1571425b64f7e",
+        "status": "Working Draft",
+        "title": "CSSOM View Module Level 1",
+        "trUrl": "https://www.w3.org/TR/cssom-view-1/",
+        "url": "https://drafts.csswg.org/cssom-view-1/"
+      },
+      "type": "long",
+      "valueRules": {
+        "derivedFrom": "display.ref (taskbar layout)",
+        "equals": "width of the Web-exposed available screen area",
+        "invariant": "availWidth <= width",
+        "range": {
+          "max": 2147483647,
+          "min": -2147483648
+        },
+        "status": "spec-rule",
+        "type": "integer",
+        "unit": "CSS px"
+      },
+      "wpt": [
+        "css/cssom-view/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "css/cssom-view/idlharness.html"
+        }
+      ]
+    },
+    {
+      "api": "screen.colorDepth",
+      "bcd": {
+        "key": "api.Screen.colorDepth",
+        "support": {
+          "chrome": {
+            "notes": [
+              "Starting with version 59 this property is no longer required to always return 24."
+            ],
+            "versionAdded": "1"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": "1"
+          }
+        }
+      },
+      "definedOn": "Screen",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "screen",
+      "hosts": [
+        "Screen"
+      ],
+      "interface": "Screen",
+      "kind": "idl-attribute",
+      "member": "colorDepth",
+      "profileFields": [
+        "display.ref",
+        "display.screens",
+        "display.orientation"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#dom-screen-colordepth"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Screen.colorDepth)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://drafts.csswg.org/cssom-view-1/#dom-screen-colordepth",
+        "anchorVerified": "verified",
+        "crawled": "2 December 2026",
+        "shortname": "cssom-view-1",
+        "specRevision": "11f4e10fa4ef5de6b627a24d29a1571425b64f7e",
+        "status": "Working Draft",
+        "title": "CSSOM View Module Level 1",
+        "trUrl": "https://www.w3.org/TR/cssom-view-1/",
+        "url": "https://drafts.csswg.org/cssom-view-1/"
+      },
+      "type": "unsigned long",
+      "valueRules": {
+        "default": 24,
+        "derivedFrom": "display.ref (colour depth)",
+        "invariant": "colorDepth === pixelDepth; colorDepth >= 3 * (color media feature)",
+        "note": "some non-conforming implementations return 32",
+        "range": {
+          "max": 4294967295,
+          "min": 0
+        },
+        "status": "spec-rule",
+        "type": "integer"
+      },
+      "wpt": [
+        "css/cssom-view/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "css/cssom-view/idlharness.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "css/cssom-view/Screen-pixelDepth-Screen-colorDepth001.html"
+        }
+      ]
+    },
+    {
+      "api": "screen.height",
+      "bcd": {
+        "key": "api.Screen.height",
+        "support": {
+          "chrome": {
+            "versionAdded": "1"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": "1"
+          }
+        }
+      },
+      "definedOn": "Screen",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "screen",
+      "hosts": [
+        "Screen"
+      ],
+      "interface": "Screen",
+      "kind": "idl-attribute",
+      "member": "height",
+      "profileFields": [
+        "display.ref",
+        "display.screens",
+        "display.orientation"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#dom-screen-height"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#web-exposed-screen-area"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Screen.height)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://drafts.csswg.org/cssom-view-1/#dom-screen-height",
+        "anchorVerified": "verified",
+        "crawled": "2 December 2026",
+        "shortname": "cssom-view-1",
+        "specRevision": "11f4e10fa4ef5de6b627a24d29a1571425b64f7e",
+        "status": "Working Draft",
+        "title": "CSSOM View Module Level 1",
+        "trUrl": "https://www.w3.org/TR/cssom-view-1/",
+        "url": "https://drafts.csswg.org/cssom-view-1/"
+      },
+      "type": "long",
+      "valueRules": {
+        "derivedFrom": "display.ref",
+        "equals": "height of the Web-exposed screen area",
+        "range": {
+          "max": 2147483647,
+          "min": -2147483648
+        },
+        "status": "spec-rule",
+        "type": "integer",
+        "unit": "CSS px"
+      },
+      "wpt": [
+        "css/cssom-view/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "css/cssom-view/idlharness.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "css/cssom-view/window-screen-height-immutable.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "css/cssom-view/window-screen-height.html"
+        }
+      ]
+    },
+    {
+      "api": "screen.isExtended",
+      "bcd": {
+        "key": "api.Screen.isExtended",
+        "support": {
+          "chrome": {
+            "versionAdded": "100"
+          },
+          "edge": {
+            "versionAdded": "100"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "Screen (partial)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "SecureContext"
+      ],
+      "group": "screen",
+      "hosts": [
+        "Screen"
+      ],
+      "interface": "Screen",
+      "kind": "idl-attribute",
+      "member": "isExtended",
+      "profileFields": [
+        "display.ref",
+        "display.screens",
+        "display.orientation"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/window-management/#dom-screen-isextended"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Screen.isExtended)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/window-management/#dom-screen-isextended",
+        "anchorVerified": "verified",
+        "crawled": "11 December 2026",
+        "shortname": "window-management",
+        "specRevision": "25dfdda86549ff3b90684a985e88dcfb8662a7bf",
+        "status": "Working Draft",
+        "title": "Window Management",
+        "trUrl": "https://www.w3.org/TR/window-management/",
+        "url": "https://w3c.github.io/window-management/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "wpt": [
+        "window-management/"
+      ],
+      "wptFiles": []
+    },
+    {
+      "api": "screen.orientation",
+      "bcd": {
+        "key": "api.Screen.orientation",
+        "support": {
+          "chrome": {
+            "versionAdded": "38"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "43"
+          },
+          "safari": {
+            "versionAdded": "16.4"
+          }
+        }
+      },
+      "definedOn": "Screen (partial)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "SameObject"
+      ],
+      "group": "screen",
+      "hosts": [
+        "Screen"
+      ],
+      "interface": "Screen",
+      "kind": "idl-attribute",
+      "member": "orientation",
+      "profileFields": [
+        "display.ref",
+        "display.screens",
+        "display.orientation"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": true,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/screen-orientation/#dom-screen-orientation"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Screen.orientation)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/screen-orientation/#dom-screen-orientation",
+        "anchorVerified": "verified",
+        "crawled": "30 November 2026",
+        "shortname": "screen-orientation",
+        "status": "Working Draft",
+        "title": "Screen Orientation",
+        "trUrl": "https://www.w3.org/TR/screen-orientation/",
+        "url": "https://w3c.github.io/screen-orientation/"
+      },
+      "type": "ScreenOrientation",
+      "valueRules": {
+        "interface": "ScreenOrientation",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "screen-orientation/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/active-lock.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/event-before-promise.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/fullscreen-interactions.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/hidden_document.html"
+        },
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "screen-orientation/idlharness.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/lock-bad-argument.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/lock-basic.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/lock-sandboxed-iframe.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/lock-unlock-check.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/nested-documents.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/non-fully-active.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/onchange-event-subframe.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/onchange-event.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "screen-orientation/orientation-reading.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/page-visibility-manual.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/unlock.html"
+        }
+      ]
+    },
+    {
+      "api": "screen.pixelDepth",
+      "bcd": {
+        "key": "api.Screen.pixelDepth",
+        "support": {
+          "chrome": {
+            "notes": [
+              "Starting with version 59 this property is no longer required to always return 24."
+            ],
+            "versionAdded": "1"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": "1"
+          }
+        }
+      },
+      "definedOn": "Screen",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "screen",
+      "hosts": [
+        "Screen"
+      ],
+      "interface": "Screen",
+      "kind": "idl-attribute",
+      "member": "pixelDepth",
+      "profileFields": [
+        "display.ref",
+        "display.screens",
+        "display.orientation"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#dom-screen-pixeldepth"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Screen.pixelDepth)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://drafts.csswg.org/cssom-view-1/#dom-screen-pixeldepth",
+        "anchorVerified": "verified",
+        "crawled": "2 December 2026",
+        "shortname": "cssom-view-1",
+        "specRevision": "11f4e10fa4ef5de6b627a24d29a1571425b64f7e",
+        "status": "Working Draft",
+        "title": "CSSOM View Module Level 1",
+        "trUrl": "https://www.w3.org/TR/cssom-view-1/",
+        "url": "https://drafts.csswg.org/cssom-view-1/"
+      },
+      "type": "unsigned long",
+      "valueRules": {
+        "default": 24,
+        "invariant": "pixelDepth === colorDepth",
+        "range": {
+          "max": 4294967295,
+          "min": 0
+        },
+        "status": "spec-rule",
+        "type": "integer"
+      },
+      "wpt": [
+        "css/cssom-view/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "css/cssom-view/idlharness.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "css/cssom-view/Screen-pixelDepth-Screen-colorDepth001.html"
+        }
+      ]
+    },
+    {
+      "api": "screen.width",
+      "bcd": {
+        "key": "api.Screen.width",
+        "support": {
+          "chrome": {
+            "versionAdded": "1"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": "1"
+          }
+        }
+      },
+      "definedOn": "Screen",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "screen",
+      "hosts": [
+        "Screen"
+      ],
+      "interface": "Screen",
+      "kind": "idl-attribute",
+      "member": "width",
+      "profileFields": [
+        "display.ref",
+        "display.screens",
+        "display.orientation"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#dom-screen-width"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/cssom-view-1/#web-exposed-screen-area"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Screen.width)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://drafts.csswg.org/cssom-view-1/#dom-screen-width",
+        "anchorVerified": "verified",
+        "crawled": "2 December 2026",
+        "shortname": "cssom-view-1",
+        "specRevision": "11f4e10fa4ef5de6b627a24d29a1571425b64f7e",
+        "status": "Working Draft",
+        "title": "CSSOM View Module Level 1",
+        "trUrl": "https://www.w3.org/TR/cssom-view-1/",
+        "url": "https://drafts.csswg.org/cssom-view-1/"
+      },
+      "type": "long",
+      "valueRules": {
+        "derivedFrom": "display.ref (resolution / scale factor)",
+        "equals": "width of the Web-exposed screen area (BiDi emulated total screen area, else output device or viewport area)",
+        "range": {
+          "max": 2147483647,
+          "min": -2147483648
+        },
+        "status": "spec-rule",
+        "type": "integer",
+        "unit": "CSS px"
+      },
+      "wpt": [
+        "css/cssom-view/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "css/cssom-view/idlharness.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "css/cssom-view/window-screen-width-immutable.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "css/cssom-view/window-screen-width.html"
+        }
+      ]
+    },
+    {
+      "api": "ScreenOrientation.angle",
+      "bcd": {
+        "key": "api.ScreenOrientation.angle",
+        "support": {
+          "chrome": {
+            "versionAdded": "38"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "43"
+          },
+          "safari": {
+            "versionAdded": "16.4"
+          }
+        }
+      },
+      "definedOn": "ScreenOrientation",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "screen",
+      "hosts": [
+        "ScreenOrientation"
+      ],
+      "interface": "ScreenOrientation",
+      "kind": "idl-attribute",
+      "member": "angle",
+      "profileFields": [
+        "display.ref",
+        "display.screens",
+        "display.orientation"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/screen-orientation/#dom-screenorientation-angle"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/screen-orientation/#dfn-screen-orientation-values-lists"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.ScreenOrientation.angle)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/screen-orientation/#dom-screenorientation-angle",
+        "anchorVerified": "verified",
+        "crawled": "30 November 2026",
+        "shortname": "screen-orientation",
+        "status": "Working Draft",
+        "title": "Screen Orientation",
+        "trUrl": "https://www.w3.org/TR/screen-orientation/",
+        "url": "https://w3c.github.io/screen-orientation/"
+      },
+      "type": "unsigned short",
+      "valueRules": {
+        "byNaturalOrientation": {
+          "landscape": {
+            "landscape-primary": 0,
+            "landscape-secondary": 180,
+            "portrait-primary": 90,
+            "portrait-secondary": 270
+          },
+          "portrait": {
+            "landscape-primary": 90,
+            "landscape-secondary": 270,
+            "portrait-primary": 0,
+            "portrait-secondary": 180
+          }
+        },
+        "derivedFrom": "display.orientation",
+        "enum": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "range": {
+          "max": 65535,
+          "min": 0
+        },
+        "status": "spec-rule",
+        "type": "integer"
+      },
+      "via": "screen.orientation",
+      "wpt": [
+        "screen-orientation/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "screen-orientation/idlharness.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/orientation-reading.html"
+        }
+      ]
+    },
+    {
+      "api": "ScreenOrientation.type",
+      "bcd": {
+        "key": "api.ScreenOrientation.type",
+        "support": {
+          "chrome": {
+            "versionAdded": "38"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "43"
+          },
+          "safari": {
+            "versionAdded": "16.4"
+          }
+        }
+      },
+      "definedOn": "ScreenOrientation",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "screen",
+      "hosts": [
+        "ScreenOrientation"
+      ],
+      "interface": "ScreenOrientation",
+      "kind": "idl-attribute",
+      "member": "type",
+      "profileFields": [
+        "display.ref",
+        "display.screens",
+        "display.orientation"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/screen-orientation/#dom-screenorientation-type"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.ScreenOrientation.type)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/screen-orientation/#dom-screenorientation-type",
+        "anchorVerified": "verified",
+        "crawled": "30 November 2026",
+        "shortname": "screen-orientation",
+        "status": "Working Draft",
+        "title": "Screen Orientation",
+        "trUrl": "https://www.w3.org/TR/screen-orientation/",
+        "url": "https://w3c.github.io/screen-orientation/"
+      },
+      "type": "OrientationType",
+      "valueRules": {
+        "derivedFrom": "display.orientation",
+        "enum": [
+          "portrait-primary",
+          "portrait-secondary",
+          "landscape-primary",
+          "landscape-secondary"
+        ],
+        "enumName": "OrientationType",
+        "status": "spec-rule",
+        "type": "enum"
+      },
+      "via": "screen.orientation",
+      "wpt": [
+        "screen-orientation/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/active-lock.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/event-before-promise.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/fullscreen-interactions.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/hidden_document.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "screen-orientation/idlharness.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/lock-bad-argument.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/lock-basic.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/lock-sandboxed-iframe.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/lock-unlock-check.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/nested-documents.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/non-fully-active.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/onchange-event-subframe.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/onchange-event.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/orientation-reading.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/page-visibility-manual.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "screen-orientation/unlock.html"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "summary": "Screen width/height return the Web-exposed screen area and availWidth/availHeight the Web-exposed available screen area, in CSS pixels; both use the WebDriver BiDi emulated screen area when set, otherwise the output device (or viewport) area. colorDepth and pixelDepth are equal, at least 3 x the 'color' media feature, and 24 when the UA does not know or will not tell (some implementations return 32). Screen orientation angles are standardized per natural orientation (landscape-natural: landscape-primary 0, portrait-primary 90, landscape-secondary 180, portrait-secondary 270).",
+  "title": "Screen and ScreenOrientation"
+}

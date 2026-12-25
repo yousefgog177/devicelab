@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/infrastructure-mechanism.schema.json",
+  "title": "R13 host and device infrastructure mechanism record",
+  "description": "One record per mechanism and OS (research/infrastructure/<mechanism>-<os>.json). Read by @devicelab/vdev, @devicelab/perf, @devicelab/grid and `devicelab doctor` to know what a host must provide and what a real browser is expected to see.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "mechanism", "os", "category", "summary", "needs", "browserSees", "test", "poc", "limitations", "sources", "review"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "<mechanism>-<os>, equal to the file name without .json" },
+    "mechanism": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "os": { "enum": ["linux", "windows", "macos", "any"] },
+    "category": { "enum": ["virtual-device", "input-injection", "ime", "perf-shaping", "network-shaping", "scheduling", "device-farm"] },
+    "summary": { "type": "string" },
+    "profileFields": {
+      "description": "Profile fields (plans/03-profiles-and-data.md section 1) this mechanism applies",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "needs": {
+      "description": "What the host must provide before the mechanism works",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "value"],
+        "properties": {
+          "kind": { "enum": ["privilege", "kernel-module", "kernel-config", "driver", "package", "signing", "entitlement", "user-approval", "os-version", "hardware", "reboot", "configuration", "service"] },
+          "value": { "type": "string" },
+          "note": { "type": "string" },
+          "status": { "enum": ["documented", "unverified", "needs-probe"], "default": "documented" }
+        }
+      }
+    },
+    "browserSees": {
+      "description": "Per browser family, the web APIs through which the device or limit is expected to surface. value true/false is used only when a cited source or dataset settles it; otherwise needs-probe, with `expected` giving the source-reading expectation.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chromium", "firefox", "webkit"],
+      "properties": {
+        "chromium": { "$ref": "#/$defs/familyView" },
+        "firefox": { "$ref": "#/$defs/familyView" },
+        "webkit": { "$ref": "#/$defs/familyView" }
+      }
+    },
+    "test": { "type": "string", "description": "Planned infra test path" },
+    "doctor": { "type": "string", "description": "What `devicelab doctor` checks on a host to report this mechanism as available" },
+    "poc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "plan"],
+      "properties": {
+        "status": { "enum": ["needs-probe", "needs-device", "needs-build", "done"] },
+        "plan": { "type": "string" },
+        "host": { "type": "string" },
+        "run": { "type": "string" }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["note", "status"],
+        "properties": {
+          "note": { "type": "string" },
+          "status": { "enum": ["documented", "unverified", "needs-probe"] }
+        }
+      }
+    },
+    "sources": { "$ref": "common.schema.json#/$defs/sources" },
+    "review": { "$ref": "common.schema.json#/$defs/review" }
+  },
+  "$defs": {
+    "familyView": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["api", "value", "basis"],
+        "properties": {
+          "api": { "type": "string", "description": "Web API or page-visible behaviour, e.g. WebHID, Gamepad, WebUSB, Web Serial, getUserMedia, getScreenDetails, Pointer Events, composition events" },
+          "value": { "enum": [true, false, "needs-probe", "not-applicable"] },
+          "expected": { "type": "boolean", "description": "Expectation from source reading, pending the probe" },
+          "basis": { "type": "string", "description": "Why: the cited source, dataset entry or reasoning" }
+        }
+      }
+    }
+  }
+}

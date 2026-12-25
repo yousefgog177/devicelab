@@ -1,0 +1,68 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "composition events",
+        "basis": "NSTextInputClient path",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "composition events",
+        "basis": "NSTextInputClient path",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "composition events",
+        "basis": "NSTextInputClient path",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ]
+  },
+  "category": "ime",
+  "doctor": "input source enabled (TISCreateInputSourceList)",
+  "id": "inputmethodkit-macos",
+  "limitations": [
+    {
+      "note": "macOS is outside the M1 profile set.",
+      "status": "documented"
+    }
+  ],
+  "mechanism": "inputmethodkit",
+  "needs": [
+    {
+      "kind": "privilege",
+      "status": "unverified",
+      "value": "install bundle into /Library/Input Methods (admin) or ~/Library/Input Methods"
+    },
+    {
+      "kind": "user-approval",
+      "status": "unverified",
+      "value": "enable the input source for the session user (System Settings > Keyboard > Input Sources, or scripted TIS APIs)"
+    }
+  ],
+  "os": "macos",
+  "poc": {
+    "plan": "macOS 14 host; minimal IMK input method accepting scripted compositions.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "input.keyboardLayout"
+  ],
+  "review": "draft",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://developer.apple.com/documentation/inputmethodkit"
+    }
+  ],
+  "summary": "devicelab scriptable input method built with InputMethodKit (IMKServer/IMKInputController, extended Info.plist), installed as an input source and driven over IPC.",
+  "test": "infra-tests/ime-imk.spec.ts"
+}

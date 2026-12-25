@@ -1,0 +1,161 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "device-memory",
+  "profileFields": [
+    "memory.deviceMemoryGB"
+  ],
+  "records": [
+    {
+      "api": "navigator.deviceMemory",
+      "bcd": {
+        "key": "api.Navigator.deviceMemory",
+        "support": {
+          "chrome": {
+            "notes": [
+              "From Chrome 147, reported values are 2, 4, 8, 16, and 32.",
+              "Before Chrome 147, reported values were 0.25, 0.5, 1, 2, 4, and 8."
+            ],
+            "versionAdded": "63"
+          },
+          "edge": {
+            "notes": [
+              "From Edge 147, reported values are 2, 4, 8, 16, and 32.",
+              "Before Edge 147, reported values were 0.25, 0.5, 1, 2, 4, and 8."
+            ],
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "NavigatorDeviceMemory (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "device-memory",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "deviceMemory",
+      "profileFields": [
+        "memory.deviceMemoryGB"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/device-memory/#dom-navigatordevicememory-devicememory"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "2",
+          "url": "https://wicg.github.io/device-memory/#computing-device-memory"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "53-79",
+          "path": "third_party/blink/common/device_memory/approximated_device_memory.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.deviceMemory)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/device-memory/#dom-navigatordevicememory-devicememory",
+        "anchorVerified": "verified",
+        "crawled": "11 November 2026",
+        "shortname": "device-memory",
+        "specRevision": "ff84f8d8b481fbaef8211432802b675decc7a1b6",
+        "status": "Draft Community Group Report",
+        "title": "Device Memory API",
+        "url": "https://wicg.github.io/device-memory/"
+      },
+      "type": "double",
+      "valueRules": {
+        "derivedFrom": "memory.deviceMemoryGB",
+        "finite": true,
+        "note": "Chromium 159 desktop range [2, 32] differs from the plan's 0.25-8 assumption; Firefox and Safari do not implement the API (check R2).",
+        "perBrowser": {
+          "chromium-159-android": {
+            "max": 8,
+            "min": 1,
+            "values": [
+              1,
+              2,
+              4,
+              8
+            ]
+          },
+          "chromium-159-desktop": {
+            "max": 32,
+            "min": 2,
+            "values": [
+              2,
+              4,
+              8,
+              16,
+              32
+            ]
+          }
+        },
+        "range": {
+          "max": "implementation-defined",
+          "min": "implementation-defined"
+        },
+        "rounding": "nearest-power-of-two-ties-lower",
+        "status": "spec-rule",
+        "type": "number"
+      },
+      "wpt": [
+        "device-memory/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "device-memory/device-memory.https.any.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "device-memory/idlharness.https.any.js"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "summary": "The Device Memory API (WICG Draft CG Report) exposes navigator.deviceMemory on Navigator and WorkerNavigator, [SecureContext]. The spec computes the value by rounding physical memory to the nearest power of two (ties go to the lower bound) and clamping to implementation-defined lower and upper bounds. Chromium 159 (tag 159.0.8154.112) clamps to [2, 32] GiB on desktop and [1, 8] GiB on Android. This contradicts plans/03-profiles-and-data.md section 1.7 ('0.25-8, Chromium caps at 8'): for Chromium 159 desktop profiles the reachable values are 2, 4, 8, 16 and 32.",
+  "title": "Device Memory API"
+}

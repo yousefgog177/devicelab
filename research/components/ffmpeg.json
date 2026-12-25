@@ -1,0 +1,90 @@
+{
+  "binaryMB": null,
+  "binding": "C library in the media helper",
+  "bindingBasis": "design (plans/01-research.md R7, plans/05-lite-engine.md); not yet validated by a spike",
+  "build": {
+    "plannedSpike": "CI build on win-x64/arm64, mac-x64/arm64, linux-x64/arm64 (glibc and musl) at each versionMap revision; record recipe, buildMinutes, binaryMB, linkMode and binding surface.",
+    "recipe": null,
+    "status": "needs-build"
+  },
+  "buildMinutes": null,
+  "component": "ffmpeg",
+  "families": [
+    "chromium",
+    "gecko"
+  ],
+  "licence": {
+    "note": "License field of Chromium third_party/ffmpeg README.chromium at the DEPS revision; Firefox media/ffvpx licence not re-read in this pass",
+    "spdx": "BSD-2-Clause, BSD-3-Clause, ISC, LGPL-2.1, MIT",
+    "status": "partial"
+  },
+  "linkMode": null,
+  "platforms": {
+    "linux-arm64": "needs-build",
+    "linux-arm64-musl": "needs-build",
+    "linux-x64": "needs-build",
+    "linux-x64-musl": "needs-build",
+    "mac-arm64": "needs-build",
+    "mac-x64": "needs-build",
+    "win-arm64": "needs-build",
+    "win-x64": "needs-build"
+  },
+  "prebuiltUpstream": null,
+  "review": "draft",
+  "role": "Audio/video decoding (libavcodec)",
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "2268",
+      "path": "DEPS",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "RELEASE",
+      "repo": "chromium.googlesource.com/chromium/third_party/ffmpeg",
+      "revision": "69fcec9338cdd9f1c48ee80851c2edbb337328b7"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "package.json",
+      "repo": "brave/brave-core",
+      "revision": "v1.101.67"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "media/ffvpx/README_MOZILLA",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    }
+  ],
+  "versionMap": {
+    "brave-1.101": {
+      "engineTag": "159.0.8154.113",
+      "revision": "69fcec9338cdd9f1c48ee80851c2edbb337328b7",
+      "version": "8.0.git"
+    },
+    "chrome-159": {
+      "engineTag": "159.0.8154.112",
+      "revision": "69fcec9338cdd9f1c48ee80851c2edbb337328b7",
+      "version": "8.0.git"
+    },
+    "edge-159": {
+      "engineTag": "159.0.8154.112",
+      "note": "Edge does not publish its Chromium build; assumed Chromium 159 at the Chrome pin",
+      "revision": "69fcec9338cdd9f1c48ee80851c2edbb337328b7",
+      "status": "unverified",
+      "version": "8.0.git"
+    },
+    "firefox-162": {
+      "engineTag": "FIREFOX_162_0_1_RELEASE",
+      "revision": null,
+      "version": "9.0.1"
+    }
+  }
+}

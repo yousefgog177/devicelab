@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/chromium-source-of-truth.schema.json",
+  "title": "Where each profile value originates in Chromium source",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "byField": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "record": {
+      "required": [
+        "anchors",
+        "category",
+        "fields",
+        "file",
+        "id",
+        "review",
+        "role",
+        "sources",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "origin",
+            "transport",
+            "exposure"
+          ]
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "file": {
+          "type": "string"
+        },
+        "fileFound": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "partial",
+            "anchor-not-found",
+            "file-not-found"
+          ]
+        },
+        "anchors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "found"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "pattern": {
+                "type": "string"
+              },
+              "found": {
+                "type": "boolean"
+              },
+              "line": {
+                "type": "integer"
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

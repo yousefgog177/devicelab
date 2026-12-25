@@ -1,0 +1,209 @@
+[
+  {
+    "id": "X4.1",
+    "recordRef": "research/rendering/layout-units.json#/records/0 (blink); research/rendering.md#5 Blink",
+    "firstPass": {
+      "denominator": 64,
+      "storage": "int32 (LayoutUnit = FixedPoint<6, int32_t>); inline layout uses FixedPoint<16, int32/int64> (1/65536 px)"
+    },
+    "crossCheck": {
+      "LayoutUnit": "FixedPoint<6, int32_t> (1/64 px)",
+      "TextRunLayoutUnit": "FixedPoint<16, int32_t> (1/65536 px)",
+      "InlineLayoutUnit": "FixedPoint<16, int64_t>"
+    },
+    "verdict": "agree",
+    "note": "Collector-generated file (compose-records.mjs): not edited; agreement listed here only."
+  },
+  {
+    "id": "X4.2",
+    "recordRef": "research/rendering/layout-units.json#/records/2 (gecko); research/rendering.md#5 Gecko",
+    "firstPass": {
+      "denominator": 60,
+      "storage": "nscoord = int32, limited to +/-((1 << 30) - 1)"
+    },
+    "crossCheck": {
+      "AppUnitsPerCSSPixel": 60,
+      "AppUnitsPerCSSInch": 5760
+    },
+    "verdict": "agree",
+    "note": "Collector-generated file (compose-records.mjs): not edited; agreement listed here only."
+  },
+  {
+    "id": "X4.3",
+    "recordRef": "research/rendering/layout-units.json#/records/1 (webkit)",
+    "firstPass": {
+      "denominator": 64,
+      "storage": "int (kLayoutUnitFractionalBits = 6)"
+    },
+    "crossCheck": {
+      "kLayoutUnitFractionalBits": 6,
+      "kFixedPointDenominator": 64
+    },
+    "verdict": "agree",
+    "note": "Collector-generated file (compose-records.mjs): not edited; agreement listed here only."
+  },
+  {
+    "id": "X4.4",
+    "recordRef": "research/rendering.md#2 Colour management (accepted values table)",
+    "firstPass": {
+      "values": [
+        "srgb",
+        "display-p3-d65",
+        "rec2020",
+        "scrgb-linear",
+        "hdr10",
+        "extended-srgb",
+        "generic-rgb",
+        "color-spin-gamma24"
+      ],
+      "invalid": "logs an error and falls back to sRGB",
+      "note": "switch comment lists only three values; parser is the authority"
+    },
+    "crossCheck": {
+      "values": [
+        "srgb",
+        "display-p3-d65",
+        "rec2020",
+        "scrgb-linear",
+        "hdr10",
+        "extended-srgb",
+        "generic-rgb",
+        "color-spin-gamma24"
+      ],
+      "invalid": "LOG(ERROR) \"Invalid forced color profile\" and falls back to sRGB",
+      "sharedParser": "ForcedColorProfileStringToColorSpace (both switches)",
+      "note": "The switch comment in display_switches.cc lists only srgb, generic-rgb and color-spin-gamma24 (stale)"
+    },
+    "verdict": "agree",
+    "note": "Prose file without review fields: agreement listed here only."
+  },
+  {
+    "id": "X4.5",
+    "recordRef": "research/rendering.md#2 Colour management (Firefox)",
+    "firstPass": {
+      "default": 2,
+      "meaning": "tagged images only"
+    },
+    "crossCheck": {
+      "default": 2,
+      "meanings": {
+        "0": "off",
+        "1": "full",
+        "2": "tagged images only"
+      }
+    },
+    "verdict": "agree",
+    "note": "First pass cites StaticPrefList.yaml:7754-7757; cross-check 7752-7757 includes the 0/1/2 comment. Prose file without review fields: agreement listed here only."
+  },
+  {
+    "id": "X4.6",
+    "recordRef": "research/rendering.md#3 Image decoders (JPEG XL row, Firefox)",
+    "firstPass": "yes: MOZ_JXL is on unless --disable-jxl, and image.jxl.enabled defaults to true",
+    "crossCheck": {
+      "decodesByDefault": true,
+      "buildFlag": "MOZ_JXL, on by default (option --disable-jxl)",
+      "pref": "image.jxl.enabled = true (defined only under #ifdef MOZ_JXL)"
+    },
+    "verdict": "agree",
+    "note": "Prose file without review fields: agreement listed here only. Both passes flag that this is from source defaults; worth an early probe."
+  },
+  {
+    "id": "X4.7",
+    "recordRef": "research/rendering.md#3 Image decoders (JPEG XL row, Chromium)",
+    "firstPass": "yes: built with enable_jxl_decoder = true using jxl-rs v0.8, and kJXLImageFormat is enabled by default",
+    "crossCheck": {
+      "decodesByDefault": true,
+      "buildFlag": "enable_jxl_decoder = true (third_party/blink/renderer/config.gni) -> BUILDFLAG(ENABLE_JXL_DECODER)",
+      "feature": "kJXLImageFormat FEATURE_ENABLED_BY_DEFAULT",
+      "decoder": "jxl-rs (//third_party/rust/jxl/v0_8)"
+    },
+    "verdict": "agree",
+    "note": "Prose file without review fields: agreement listed here only."
+  },
+  {
+    "id": "X4.8",
+    "recordRef": "research/rendering.md#1 Chromium, Skia backend",
+    "firstPass": "kSkiaGraphite enabled on Apple and Windows; Intel on Windows governed by kSkiaGraphiteWinIntel (disabled) when kLateGraphiteFeatureCheck (on by default on Windows); Linux stays on Ganesh",
+    "crossCheck": {
+      "kSkiaGraphite": {
+        "windows": true,
+        "apple": true,
+        "linux": false
+      },
+      "intelOnWindows": "governed by kSkiaGraphiteWinIntel (disabled by default) when kLateGraphiteFeatureCheck is enabled (enabled by default on Windows), so Intel GPUs on Windows default to Ganesh",
+      "kLateGraphiteFeatureCheck": {
+        "windows": true,
+        "other": false
+      }
+    },
+    "verdict": "agree",
+    "note": "Prose file without review fields: agreement listed here only."
+  },
+  {
+    "id": "X4.9",
+    "recordRef": "research/rendering/rasterizer-params.json#/records/1/parameters/subpixelPositioning and /antialiasingOff",
+    "firstPass": "On desktop Linux: enabled only when the device scale factor > 1 (unless --disable-font-subpixel-positioning); when enabled, hinting is forced to none | If antialiasing is off: full hinting, no subpixel rendering, no subpixel positioning",
+    "crossCheck": {
+      "rule": "If antialiasing is off: hinting FULL, no subpixel rendering or positioning. Else, unless --disable-font-subpixel-positioning: subpixel_positioning = device_scale_factor > 1.0 (non-ChromeOS); when on, hinting = NONE.",
+      "atDPR": {
+        "1": false,
+        "1.25": true,
+        "1.5": true
+      }
+    },
+    "verdict": "agree",
+    "note": "Collector-generated file (compose-records.mjs): not edited; agreement listed here only."
+  },
+  {
+    "id": "X4.10",
+    "recordRef": "research/rendering/rasterizer-params.json#/records/0/parameters",
+    "firstPass": {
+      "antialiasing": "SystemParametersInfo(SPI_GETFONTSMOOTHING)",
+      "subpixelPositioning": "true when antialiasing is on, else false",
+      "hinting": "medium",
+      "subpixelRendering": "Only when SPI_GETFONTSMOOTHINGTYPE == FE_FONTSMOOTHINGCLEARTYPE: PixelStructure from HKCU\\SOFTWARE\\Microsoft\\Avalon.Graphics\\<primary DISPLAYn> (0 none, 1 RGB, 2 BGR, other none); if that key is absent, SPI_GETFONTSMOOTHINGORIENTATION (RGB/BGR); otherwise none",
+      "contrast": "kUseGammaContrastRegistrySettings (enabled by default): if the Avalon.Graphics key of the primary display exists, IDWriteRenderingParams::GetEnhancedContrast() clamped to SkSurfaceProps contrast range; otherwise SK_GAMMA_CONTRAST, which skia/BUILD.gn sets to 1.0 on Windows"
+    },
+    "crossCheck": {
+      "defaults": {
+        "antialiasing": false,
+        "subpixel_positioning": false,
+        "hinting": "MEDIUM",
+        "subpixel_rendering": "NONE"
+      },
+      "SPI_GETFONTSMOOTHING": "on -> antialiasing and subpixel_positioning true",
+      "SPI_GETFONTSMOOTHINGTYPE": "FE_FONTSMOOTHINGCLEARTYPE -> subpixel_rendering from SPI_GETFONTSMOOTHINGORIENTATION (RGB/BGR, else NONE)",
+      "gammaContrast": "kUseGammaContrastRegistrySettings (enabled by default): if HKCU\\SOFTWARE\\Microsoft\\Avalon.Graphics\\<primary display> exists, contrast and gamma from IDWriteRenderingParams (clamped to Skia ranges); otherwise SK_GAMMA_CONTRAST / SK_GAMMA_EXPONENT"
+    },
+    "verdict": "agree",
+    "note": "First pass additionally reads PixelStructure from the Avalon.Graphics key before SPI_GETFONTSMOOTHINGORIENTATION (font_render_params_win.cc:31-40), which the cross-check did not read but does not contradict. Collector-generated file (compose-records.mjs): not edited; agreement listed here only."
+  },
+  {
+    "id": "X4.11",
+    "recordRef": "research/rendering/rasterizer-params.json#/records/3/parameters/prefOverrides",
+    "firstPass": "When system text quality is ClearType, prefs gfx.font_rendering.cleartype_params.cleartype_level (0-100), .enhanced_contrast (0-1000, /100), .gamma (1000-2200, /1000), .pixel_structure (0-2) and .rendering_mode (0-5) override; a valid rendering_mode also disables forced GDI-classic",
+    "crossCheck": {
+      "prefs": {
+        "gfx.font_rendering.cleartype_params.gamma": -1,
+        "gfx.font_rendering.cleartype_params.enhanced_contrast": -1,
+        "gfx.font_rendering.cleartype_params.cleartype_level": -1,
+        "gfx.font_rendering.cleartype_params.pixel_structure": -1,
+        "gfx.font_rendering.cleartype_params.rendering_mode": -1
+      },
+      "meaning": "-1 = use the system value"
+    },
+    "verdict": "agree",
+    "note": "Same five pref names. First pass gives valid ranges but not the all.js default of -1 (use system value); consistent, not a conflict. Collector-generated file (compose-records.mjs): not edited; agreement listed here only."
+  },
+  {
+    "id": "X4.12",
+    "recordRef": "research/rendering.md#3 Image decoders (AVIF row, Firefox)",
+    "firstPass": "AVIF: yes (no enabling pref named); decoder library left to R7 deps-map",
+    "crossCheck": {
+      "imageAvifEnabledPref": "absent (AVIF always on)",
+      "decoderPref": "image.avif.use-dav1d = true (dav1d; false selects libaom)"
+    },
+    "verdict": "agree",
+    "note": "Agree that AVIF has no enabling pref in Firefox 162. The decoder-selection pref image.avif.use-dav1d (default true; StaticPrefList.yaml:9526-9529) is not recorded; brief question 3 asks for preferences, so the next pass could add it. Prose file without review fields: agreement listed here only."
+  }
+]

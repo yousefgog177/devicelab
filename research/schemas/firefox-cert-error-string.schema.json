@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/firefox-cert-error-string.schema.json",
+  "title": "Firefox certificate-error page strings (firefox-cert-error-strings.json)",
+  "description": "Fluent message id and en-US value from toolkit/locales/en-US/toolkit/neterror/certError.ftl per Firefox tag.",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "const": "nss-errors"
+    },
+    "revision": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "firefoxTag",
+        "id",
+        "value",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "firefoxTag": {
+          "type": "string"
+        },
+        "channel": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      }
+    }
+  }
+}

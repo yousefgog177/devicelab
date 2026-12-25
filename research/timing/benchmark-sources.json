@@ -1,0 +1,147 @@
+{
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "id": "benchmark.speedometer",
+      "kind": "benchmark",
+      "name": "Speedometer",
+      "review": "cross-checked",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://browserbench.org/"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/WebKit/Speedometer"
+        }
+      ],
+      "status": "vendor-doc",
+      "url": "https://browserbench.org/Speedometer3.1",
+      "usage": "CPU calibration: responsiveness of web-app workloads; run per host x browser under each shaping setting",
+      "version": "3.1"
+    },
+    {
+      "id": "benchmark.jetstream",
+      "kind": "benchmark",
+      "name": "JetStream",
+      "review": "cross-checked",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://browserbench.org/"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/WebKit/JetStream"
+        }
+      ],
+      "status": "vendor-doc",
+      "url": "https://browserbench.org/JetStream3.0",
+      "usage": "CPU calibration: JavaScript and WebAssembly throughput",
+      "version": "3.0"
+    },
+    {
+      "id": "benchmark.motionmark",
+      "kind": "benchmark",
+      "name": "MotionMark",
+      "review": "cross-checked",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://browserbench.org/"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/WebKit/MotionMark"
+        }
+      ],
+      "status": "vendor-doc",
+      "url": "https://browserbench.org/MotionMark1.3.2",
+      "usage": "Graphics calibration (with the plans/06 GPU work)",
+      "version": "1.3.2"
+    },
+    {
+      "access": "HTML table with selectable columns (fetched with curl on 2026-12-20); no MotionMark column",
+      "benchmarks": [
+        "Speedometer 3 (Score 3.1)",
+        "Speedometer 2.0",
+        "JetStream 2.0",
+        "JetStream 2.2",
+        "JetStream 3.0"
+      ],
+      "granularity": "per CPU, aggregated from Notebookcheck device reviews; smartphone SoCs in Smartphone-Processors-Benchmark-List.149513.0.html",
+      "id": "scores.notebookcheck-cpu-lists",
+      "kind": "score-source",
+      "name": "Notebookcheck processor benchmark lists",
+      "note": "Column keys seen in the page: speedometer31, jetstream2, jetstream2_2, jetstream3. Reuse terms not reviewed.",
+      "recordsBrowserAndOs": "partly",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "Notebookcheck Mobile Processors Benchmark List",
+          "retrieved": "2026-12-20",
+          "url": "https://www.notebookcheck.net/Mobile-Processors-Benchmarklist.2436.0.html"
+        },
+        {
+          "kind": "dataset",
+          "name": "Notebookcheck Smartphone Processors Benchmark List",
+          "retrieved": "2026-12-20",
+          "url": "https://www.notebookcheck.net/Smartphone-Processors-Benchmark-List.149513.0.html"
+        }
+      ],
+      "status": "dataset",
+      "url": "https://www.notebookcheck.net/Mobile-Processors-Benchmarklist.2436.0.html",
+      "usage": "Seeds profiles/parts/cpu benchmark scores with a source; the browser and OS of each score must be taken from the linked review"
+    },
+    {
+      "access": "HTTP 403 to automated clients on 2026-12-20",
+      "granularity": "per public result upload (full system description)",
+      "id": "scores.openbenchmarking-selenium",
+      "kind": "score-source",
+      "name": "OpenBenchmarking.org system/selenium test profile",
+      "note": "Content not verified; check manually whether it carries Speedometer 3 / JetStream / MotionMark results.",
+      "recordsBrowserAndOs": "unknown",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "article",
+          "retrieved": "2026-12-20",
+          "url": "https://openbenchmarking.org/test/system/selenium"
+        }
+      ],
+      "status": "blocked",
+      "url": "https://openbenchmarking.org/test/system/selenium"
+    },
+    {
+      "benchmarks": [
+        "Speedometer 3.1",
+        "JetStream 3.0",
+        "MotionMark 1.3.2"
+      ],
+      "granularity": "per host x browser version x shaping setting x run",
+      "id": "scores.devicelab-reference-runs",
+      "kind": "score-source",
+      "name": "devicelab reference-host benchmark runs",
+      "note": "Planned: 5 runs each, report median and spread, with the cpufreq / power-plan state recorded (R13 records).",
+      "recordsBrowserAndOs": "yes",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://browserbench.org/"
+        }
+      ],
+      "status": "needs-probe",
+      "usage": "Primary calibration table for @devicelab/perf (plans/07); published scores only seed parts files"
+    }
+  ]
+}

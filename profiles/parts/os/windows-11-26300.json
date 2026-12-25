@@ -1,0 +1,148 @@
+{
+  "$schema": "../../../packages/schema/json-schema/part.schema.json",
+  "kind": "os",
+  "id": "windows-11-26300",
+  "version": 1,
+  "data": {
+    "build": "26300",
+    "displayName": "Windows 11 26H2 (build 26300.10251)",
+    "name": "windows",
+    "uaPlatformVersion": "19.0.0",
+    "version": "11"
+  },
+  "provenance": {
+    "data.build": {
+      "confidence": {
+        "band": "high",
+        "basis": "registry CurrentBuild on the host",
+        "score": 0.9
+      },
+      "field": "currentBuild",
+      "note": "NON-REFERENCE host dev-win11-local (windows-11-26300): CurrentBuild 26300, UBR 10251",
+      "provenance": "measured",
+      "record": "research/os/probes/dev-win11-local/os-info.json#dev-win11-local",
+      "status": "unverified",
+      "validFor": {
+        "os": [
+          "windows-11-26300"
+        ]
+      }
+    },
+    "data.displayName": {
+      "confidence": {
+        "band": "high",
+        "basis": "os.version(), DisplayVersion, CurrentBuild and UBR on the host",
+        "score": 0.9
+      },
+      "field": "displayVersion",
+      "note": "NON-REFERENCE host dev-win11-local (windows-11-26300): display name composed from os.version(), DisplayVersion, CurrentBuild and UBR",
+      "provenance": "measured",
+      "record": "research/os/probes/dev-win11-local/os-info.json#dev-win11-local",
+      "status": "unverified",
+      "validFor": {
+        "os": [
+          "windows-11-26300"
+        ]
+      }
+    },
+    "data.name": {
+      "confidence": {
+        "band": "high",
+        "basis": "os.platform() on the host",
+        "score": 0.9
+      },
+      "field": "platform",
+      "note": "NON-REFERENCE host dev-win11-local (windows-11-26300): os.platform() is win32",
+      "provenance": "measured",
+      "record": "research/os/probes/dev-win11-local/os-info.json#dev-win11-local",
+      "status": "unverified",
+      "validFor": {
+        "os": [
+          "windows-11-26300"
+        ]
+      }
+    },
+    "data.uaPlatformVersion": {
+      "capture": {
+        "agreement": "2 of 2 browsers with values report \"19.0.0\"; no values recorded for brave",
+        "browser": "edge, chrome",
+        "browserVersion": "159.0.4402.78, 158.0.8127.110",
+        "captureIds": [
+          "research/gpu-dataset/pilot/ua-ch-dev-host-2026-12-25.json#edge-159.0.4402.78",
+          "research/gpu-dataset/pilot/ua-ch-dev-host-2026-12-25.json#chrome-158.0.8127.110"
+        ],
+        "date": "2026-12-25",
+        "os": "windows-11-26300",
+        "osVersion": "10.0.26300.10251",
+        "reference": false
+      },
+      "confidence": {
+        "band": "high",
+        "basis": "navigator.userAgentData.getHighEntropyValues(['platformVersion']) in 2 stock browsers on host dev-win11-local",
+        "score": 0.9
+      },
+      "field": "values.platformVersion",
+      "note": "NON-REFERENCE host dev-win11-local (windows-11-26300): edge 159.0.4402.78 and chrome 158.0.8127.110 report platformVersion \"19.0.0\" (headless runs); holds for build 26300 only, not inferred for other builds",
+      "provenance": "measured",
+      "record": "research/gpu-dataset/pilot/ua-ch-dev-host-2026-12-25.json#observations",
+      "status": "unverified",
+      "validFor": {
+        "browsers": [
+          "edge-159",
+          "chrome-158"
+        ],
+        "os": [
+          "windows-11-26300"
+        ]
+      }
+    },
+    "data.version": {
+      "confidence": {
+        "band": "high",
+        "basis": "os.version() on the host",
+        "score": 0.9
+      },
+      "field": "version",
+      "note": "NON-REFERENCE host dev-win11-local (windows-11-26300): os.version() reads \"Windows 11 Pro\" (the registry ProductName reads \"Windows 10 Pro\"; research/notes/R9-notes.md records both)",
+      "provenance": "measured",
+      "record": "research/os/probes/dev-win11-local/os-info.json#dev-win11-local",
+      "status": "unverified",
+      "validFor": {
+        "os": [
+          "windows-11-26300"
+        ]
+      }
+    }
+  },
+  "meta": {
+    "contentSha256": "b7dcf1cb24d864bc28aaa4235a3e040b303552d3345ca254f488ff0c20c6b305",
+    "counts": {
+      "inferred": 0,
+      "measured": 5,
+      "missing": 0,
+      "public": 0,
+      "unlabelled": 0
+    },
+    "crossChecks": {
+      "agree": 2,
+      "single-source": 3
+    },
+    "generated": "2026-12-25",
+    "generator": "packages/data-pipeline (generateParts)",
+    "label": "Windows 11 build 26300 (dev host dev-win11-local, generated from research)",
+    "note": "Generated from research by @devicelab/data-pipeline from measurements on the non-reference development host dev-win11-local; not an M1 build. arch comes from the cpu part.",
+    "reference": false,
+    "review": {
+      "cross-checked": 2,
+      "draft": 3
+    },
+    "sources": [
+      "S8"
+    ],
+    "status": "preview",
+    "subject": {
+      "file": "research/gpu-dataset/pilot/ua-ch-dev-host-2026-12-25.json",
+      "id": "dev-win11-local"
+    }
+  }
+}

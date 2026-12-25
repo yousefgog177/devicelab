@@ -1,0 +1,554 @@
+DRAFT - not applied, not compiled. devicelab native-tier GPU hooks for Chromium 159.0.8154.112
+(src 320e043c27115e490236803d38a3bac84239eff5, ANGLE a7c669049dfa4981aa817c3132148d7e765645e2,
+Dawn 0538bada48babf48af3401c0a34706536fd46a3d). See PLAN.md in this folder.
+Repo: chromium/src (apply from src/).
+0001: --devicelab-profile / --devicelab-gpu-profile switches, gpu::DeviceLabGpuProfile
+(parse, filter, base64 switch value), browser-side loader in GpuDataManagerImplPrivate,
+copy to the GPU process via kSwitchNames. No behaviour change by itself.
+Regenerated 2026-12-25 (git diff of the 0001 files): decisions.driverBugWorkarounds added
+to kForwardedPrefixes (read for reporting by 0009) and to the unit test.
+diff --git a/content/browser/gpu/gpu_data_manager_impl_private.cc b/content/browser/gpu/gpu_data_manager_impl_private.cc
+index 3f109c6..cfcf525 100644
+--- a/content/browser/gpu/gpu_data_manager_impl_private.cc
++++ b/content/browser/gpu/gpu_data_manager_impl_private.cc
+@@ -56,6 +56,7 @@
+ #include "content/public/common/content_switches.h"
+ #include "gpu/command_buffer/service/gpu_switches.h"
+ #include "gpu/command_buffer/service/service_utils.h"
++#include "gpu/config/devicelab_gpu_profile.h"
+ #include "gpu/config/gpu_blocklist.h"
+ #include "gpu/config/gpu_driver_bug_list.h"
+ #include "gpu/config/gpu_driver_bug_workaround_type.h"
+@@ -454,6 +455,13 @@ GpuDataManagerImplPrivate::GpuDataManagerImplPrivate(GpuDataManagerImpl* owner)
+     SetGpuCompositingDisabled();
+   }
+ 
++  // devicelab: turn --devicelab-profile=<path> into --devicelab-gpu-profile on
++  // the browser command line. This must happen before threads are created
++  // (see BrowserMainLoop::PreCreateThreads) and before the in-process GPU
++  // command line is assembled below, so that both the sandboxed GPU process
++  // (via kSwitchNames) and an in-process GPU thread see the same slice.
++  gpu::DeviceLabGpuProfile::LoadIntoCommandLine(command_line);
++
+   if (command_line->HasSwitch(switches::kSingleProcess) ||
+       command_line->HasSwitch(switches::kInProcessGPU)) {
+     AppendGpuCommandLine(command_line, GPU_PROCESS_KIND_SANDBOXED);
+diff --git a/content/browser/gpu/gpu_process_host.cc b/content/browser/gpu/gpu_process_host.cc
+index b40f374..972fd5c 100644
+--- a/content/browser/gpu/gpu_process_host.cc
++++ b/content/browser/gpu/gpu_process_host.cc
+@@ -268,6 +268,7 @@ static const char* const kSwitchNames[] = {
+ #endif  // BUILDFLAG(IS_WIN)
+     switches::kBackgroundThreadPoolFieldTrial,
+     switches::kEnableANGLEFeatures,
++    switches::kDeviceLabGpuProfile,  // devicelab: GPU slice of the profile.
+     switches::kDelegatedInkRenderer,
+     switches::kDisableANGLEFeatures,
+     switches::kDisableBreakpad,
+diff --git a/gpu/BUILD.gn b/gpu/BUILD.gn
+index 35ab1db..4bb2ef0 100644
+--- a/gpu/BUILD.gn
++++ b/gpu/BUILD.gn
+@@ -509,6 +509,7 @@ test("gpu_unittests") {
+     "config/gpu_control_list_testing_data.h",
+     "config/gpu_control_list_testing_entry_enums_autogen.h",
+     "config/gpu_control_list_testing_exceptions_autogen.h",
++    "config/devicelab_gpu_profile_unittest.cc",
+     "config/gpu_control_list_unittest.cc",
+     "config/gpu_control_list_version_unittest.cc",
+     "config/gpu_driver_bug_list_unittest.cc",
+diff --git a/gpu/config/BUILD.gn b/gpu/config/BUILD.gn
+index d780ec1..332682d 100644
+--- a/gpu/config/BUILD.gn
++++ b/gpu/config/BUILD.gn
+@@ -83,6 +83,8 @@ component("config") {
+   sources = [
+     "device_perf_info.cc",
+     "device_perf_info.h",
++    "devicelab_gpu_profile.cc",
++    "devicelab_gpu_profile.h",
+     "gpu_blocklist.cc",
+     "gpu_blocklist.h",
+     "gpu_config_export.h",
+diff --git a/gpu/config/devicelab_gpu_profile.cc b/gpu/config/devicelab_gpu_profile.cc
+new file mode 100644
+index 0000000..f5e8f00
+--- /dev/null
++++ b/gpu/config/devicelab_gpu_profile.cc
+@@ -0,0 +1,242 @@
++// Copyright 2026 devicelab authors. All rights reserved.
++// Use of this source code is governed by a BSD-style license that can be
++// found in the LICENSE file.
++
++#include "gpu/config/devicelab_gpu_profile.h"
++
++#include <array>
++#include <utility>
++
++#include "base/base64.h"
++#include "base/command_line.h"
++#include "base/files/file_path.h"
++#include "base/files/file_util.h"
++#include "base/json/json_reader.h"
++#include "base/json/json_writer.h"
++#include "base/logging.h"
++#include "base/no_destructor.h"
++#include "base/strings/string_util.h"
++#include "gpu/config/gpu_switches.h"
++#include "ui/gl/gl_switches.h"
++
++namespace gpu {
++
++namespace {
++
++// Only keys a hook reads reach the GPU process (exact keys or prefixes ending
++// in '.'). Everything else in a dataset record is reference data for devicelab:
++// numerics.*, perf.*, render.*, spec.*, native.*, and the decisions.* fields
++// other than the renderer string and the workaround list, which are what
++// Chromium's own lists must reproduce from the identity (validation targets,
++// not inputs). decisions.driverBugWorkarounds is read only for reporting: the
++// browser uses it to list in chrome://gpu the same workaround entries as the
++// real card (patch 0009); it never enables or disables a workaround.
++// TODO(devicelab): keep in sync with make-profile.mjs (same list).
++constexpr auto kForwardedPrefixes = std::to_array<std::string_view>({
++    "identity.",
++    "decisions.nonWebglRendererString",
++    "decisions.driverBugWorkarounds",
++    "webgl1.extensions",
++    "webgl2.extensions",
++    "webgl1.params.",
++    "webgl2.params.",
++    "webgl2.precision",
++    "webgl2.renderbufferSampleCounts",
++    "webgpu.adapterInfo.",
++    "webgpu.limits.",
++    "webgpu.features",
++    "media.hwDecode",
++});
++
++// Upper bound for the encoded switch. Windows limits a command line to 32767
++// UTF-16 characters and the GPU process command line already carries
++// --gpu-preferences, feature lists and workaround switches.
++// TODO(devicelab): measure the real headroom on a full profile; if it gets
++// tight, move the slice to a read-only shared memory region passed with the
++// launch (ChildProcessLauncherFileData) instead of a switch.
++constexpr size_t kMaxSwitchValueLength = 16 * 1024;
++
++// Upper bound for the profile file read in the browser process.
++constexpr size_t kMaxProfileFileBytes = 4 * 1024 * 1024;
++
++bool IsForwardedKey(std::string_view key) {
++  for (std::string_view prefix : kForwardedPrefixes) {
++    if (base::StartsWith(key, prefix)) {
++      return true;
++    }
++  }
++  return false;
++}
++
++}  // namespace
++
++DeviceLabGpuProfile::DeviceLabGpuProfile() = default;
++DeviceLabGpuProfile::DeviceLabGpuProfile(DeviceLabGpuProfile&&) = default;
++DeviceLabGpuProfile& DeviceLabGpuProfile::operator=(DeviceLabGpuProfile&&) =
++    default;
++DeviceLabGpuProfile::~DeviceLabGpuProfile() = default;
++
++// static
++const DeviceLabGpuProfile* DeviceLabGpuProfile::GetForCurrentProcess() {
++  // Parsed once per process. The command line does not change after startup
++  // (switches are appended before threads are created).
++  static const base::NoDestructor<std::optional<DeviceLabGpuProfile>> profile(
++      []() -> std::optional<DeviceLabGpuProfile> {
++        const base::CommandLine* command_line =
++            base::CommandLine::ForCurrentProcess();
++        if (!command_line->HasSwitch(switches::kDeviceLabGpuProfile)) {
++          return std::nullopt;
++        }
++        std::optional<DeviceLabGpuProfile> parsed = FromSwitchValue(
++            command_line->GetSwitchValueASCII(switches::kDeviceLabGpuProfile));
++        if (!parsed) {
++          LOG(ERROR) << "devicelab: invalid --"
++                     << switches::kDeviceLabGpuProfile << "; using stock values";
++        } else {
++          VLOG(1) << "devicelab: GPU profile loaded, "
++                  << parsed->fields().size() << " fields";
++        }
++        return parsed;
++      }());
++  return profile->has_value() ? &profile->value() : nullptr;
++}
++
++// static
++bool DeviceLabGpuProfile::LoadIntoCommandLine(base::CommandLine* command_line) {
++  if (command_line->HasSwitch(switches::kDeviceLabGpuProfile)) {
++    // The launcher passed the slice directly. Validate it, keep it.
++    return FromSwitchValue(command_line->GetSwitchValueASCII(
++               switches::kDeviceLabGpuProfile))
++        .has_value();
++  }
++  if (!command_line->HasSwitch(switches::kDeviceLabProfile)) {
++    return false;
++  }
++
++  base::FilePath path =
++      command_line->GetSwitchValuePath(switches::kDeviceLabProfile);
++  std::string contents;
++  // TODO(devicelab): this runs on the UI thread in
++  // GpuDataManagerImplPrivate's constructor, before threads exist. Confirm
++  // that blocking I/O is still allowed at that point in 159
++  // (base::ThreadRestrictions); if not, read the file in
++  // ContentMainRunnerImpl and hand the bytes over, or let the launcher pass
++  // --devicelab-gpu-profile directly.
++  if (!base::ReadFileToStringWithMaxSize(path, &contents,
++                                         kMaxProfileFileBytes)) {
++    LOG(ERROR) << "devicelab: cannot read profile " << path;
++    return false;
++  }
++  std::optional<base::DictValue> root =
++      base::JSONReader::ReadDict(contents, base::JSON_PARSE_RFC);
++  const base::DictValue* gpu = root ? root->FindDict("gpu") : nullptr;
++  if (!gpu) {
++    LOG(ERROR) << "devicelab: profile has no \"gpu\" object";
++    return false;
++  }
++  std::optional<std::string> gpu_json = base::WriteJson(*gpu);
++  if (!gpu_json) {
++    return false;
++  }
++  std::optional<DeviceLabGpuProfile> profile = FromJson(*gpu_json);
++  if (!profile) {
++    LOG(ERROR) << "devicelab: invalid \"gpu\" object in " << path;
++    return false;
++  }
++  std::string value = profile->ToSwitchValue();
++  if (value.size() > kMaxSwitchValueLength) {
++    LOG(ERROR) << "devicelab: GPU slice too large (" << value.size()
++               << " bytes)";
++    return false;
++  }
++  command_line->AppendSwitchASCII(switches::kDeviceLabGpuProfile, value);
++  return true;
++}
++
++// static
++std::optional<DeviceLabGpuProfile> DeviceLabGpuProfile::FromJson(
++    std::string_view json) {
++  // Expected shape (written by the devicelab launcher from a dataset record):
++  // {
++  //   "record": "gpurec-...",                       (informational)
++  //   "backends": {"webgl": "d3d11", "webgpu": "d3d12"},
++  //   "fields": { "<dataset path>": <value>, ... }
++  // }
++  std::optional<base::DictValue> gpu =
++      base::JSONReader::ReadDict(json, base::JSON_PARSE_RFC);
++  if (!gpu) {
++    return std::nullopt;
++  }
++  const base::DictValue* fields = gpu->FindDict("fields");
++  if (!fields || fields->empty()) {
++    return std::nullopt;
++  }
++
++  DeviceLabGpuProfile profile;
++  for (auto [key, value] : *fields) {
++    if (IsForwardedKey(key)) {
++      profile.fields_.Set(key, value.Clone());
++    }
++  }
++  if (const base::DictValue* backends = gpu->FindDict("backends")) {
++    if (const std::string* webgl = backends->FindString("webgl")) {
++      profile.webgl_backend_ = *webgl;
++    }
++    if (const std::string* webgpu = backends->FindString("webgpu")) {
++      profile.webgpu_backend_ = *webgpu;
++    }
++  }
++  // TODO(devicelab): validate value types per key against the dataset schema
++  // (numbers for *.params.* and webgpu.limits.*, lists of strings for
++  // *.extensions and webgpu.features) and reject the whole slice on mismatch
++  // instead of silently skipping bad keys in each hook.
++  return profile;
++}
++
++// static
++std::optional<DeviceLabGpuProfile> DeviceLabGpuProfile::FromSwitchValue(
++    std::string_view base64_json) {
++  std::string json;
++  if (!base::Base64Decode(base64_json, &json)) {
++    return std::nullopt;
++  }
++  return FromJson(json);
++}
++
++std::string DeviceLabGpuProfile::ToSwitchValue() const {
++  base::DictValue gpu;
++  gpu.Set("fields", fields_.Clone());
++  base::DictValue backends;
++  if (!webgl_backend_.empty()) {
++    backends.Set("webgl", webgl_backend_);
++  }
++  if (!webgpu_backend_.empty()) {
++    backends.Set("webgpu", webgpu_backend_);
++  }
++  gpu.Set("backends", std::move(backends));
++  std::optional<std::string> json = base::WriteJson(gpu);
++  return json ? base::Base64Encode(*json) : std::string();
++}
++
++const std::string* DeviceLabGpuProfile::FindString(std::string_view path) const {
++  return fields_.FindString(path);
++}
++
++std::optional<double> DeviceLabGpuProfile::FindNumber(
++    std::string_view path) const {
++  // FindDouble() also accepts integer values. Note: dataset values above 2^31
++  // (maxBufferSize, MAX_ELEMENT_INDEX) arrive as doubles; 2^53 is exact.
++  return fields_.FindDouble(path);
++}
++
++const base::ListValue* DeviceLabGpuProfile::FindList(
++    std::string_view path) const {
++  return fields_.FindList(path);
++}
++
++const base::DictValue* DeviceLabGpuProfile::FindDict(
++    std::string_view path) const {
++  return fields_.FindDict(path);
++}
++
++}  // namespace gpu
+diff --git a/gpu/config/devicelab_gpu_profile.h b/gpu/config/devicelab_gpu_profile.h
+new file mode 100644
+index 0000000..6e98d6e
+--- /dev/null
++++ b/gpu/config/devicelab_gpu_profile.h
+@@ -0,0 +1,90 @@
++// Copyright 2026 devicelab authors. All rights reserved.
++// Use of this source code is governed by a BSD-style license that can be
++// found in the LICENSE file.
++
++#ifndef GPU_CONFIG_DEVICELAB_GPU_PROFILE_H_
++#define GPU_CONFIG_DEVICELAB_GPU_PROFILE_H_
++
++#include <optional>
++#include <string>
++#include <string_view>
++#include <vector>
++
++#include "base/values.h"
++#include "gpu/config/gpu_config_export.h"
++
++namespace base {
++class CommandLine;
++}
++
++namespace gpu {
++
++// devicelab "native tier": the GPU slice of an devicelab profile.
++//
++// The slice is a flat dictionary keyed by GPU dataset field paths
++// (research/schemas/gpu-dataset-record.schema.json), each holding the plain
++// field value, for example:
++//   "identity.pci": {"vendor": "0x10de", "device": "0x2c05"}
++//   "identity.webgl.unmaskedRenderer": "ANGLE (NVIDIA, ...)"
++//   "webgl2.params.MAX_TEXTURE_SIZE": 16384
++//   "webgpu.limits.maxBufferSize": 2147483648
++//
++// Every hook that consumes a value applies the lower-only rule: a profile value
++// never raises a capability above what the host GPU really provides. Identity
++// strings and IDs are replaced; capabilities are clamped; feature/extension
++// sets are intersected.
++//
++// Life cycle:
++//  - Browser process: LoadIntoCommandLine() reads --devicelab-profile=<path>
++//    (or validates an existing --devicelab-gpu-profile), keeps only the keys the
++//    hooks read, and appends --devicelab-gpu-profile=<base64 JSON> to the
++//    browser command line before any thread is created.
++//  - GPU process: the switch is copied through kSwitchNames;
++//    GetForCurrentProcess() parses it lazily, once.
++class GPU_CONFIG_EXPORT DeviceLabGpuProfile {
++ public:
++  DeviceLabGpuProfile();
++  DeviceLabGpuProfile(DeviceLabGpuProfile&&);
++  DeviceLabGpuProfile& operator=(DeviceLabGpuProfile&&);
++  ~DeviceLabGpuProfile();
++
++  // Returns the profile of the current process, or nullptr when no
++  // --devicelab-gpu-profile switch is present (stock behaviour).
++  static const DeviceLabGpuProfile* GetForCurrentProcess();
++
++  // Browser process only. Must run before threads are created (see the
++  // comment in BrowserMainLoop::PreCreateThreads about appending GPU switches).
++  // Returns false and leaves the command line unchanged if the profile is
++  // missing or invalid; the session then runs with stock GPU values and the
++  // devicelab launcher reports the failure from the log.
++  static bool LoadIntoCommandLine(base::CommandLine* command_line);
++
++  // Parses the "gpu" object of a profile file, or the decoded switch value.
++  static std::optional<DeviceLabGpuProfile> FromJson(std::string_view json);
++  static std::optional<DeviceLabGpuProfile> FromSwitchValue(
++      std::string_view base64_json);
++  std::string ToSwitchValue() const;
++
++  // Accessors by dataset path. Return nullptr / nullopt if absent or of the
++  // wrong type.
++  const std::string* FindString(std::string_view path) const;
++  std::optional<double> FindNumber(std::string_view path) const;
++  const base::ListValue* FindList(std::string_view path) const;
++  const base::DictValue* FindDict(std::string_view path) const;
++  const base::DictValue& fields() const { return fields_; }
++
++  // Backends the profile values were captured on ("d3d11", "d3d12",
++  // "vulkan", "gl"). Hooks refuse to apply backend-templated values (renderer
++  // strings) when the running backend differs.
++  const std::string& webgl_backend() const { return webgl_backend_; }
++  const std::string& webgpu_backend() const { return webgpu_backend_; }
++
++ private:
++  base::DictValue fields_;
++  std::string webgl_backend_;
++  std::string webgpu_backend_;
++};
++
++}  // namespace gpu
++
++#endif  // GPU_CONFIG_DEVICELAB_GPU_PROFILE_H_
+diff --git a/gpu/config/devicelab_gpu_profile_unittest.cc b/gpu/config/devicelab_gpu_profile_unittest.cc
+new file mode 100644
+index 0000000..e375743
+--- /dev/null
++++ b/gpu/config/devicelab_gpu_profile_unittest.cc
+@@ -0,0 +1,72 @@
++// Copyright 2026 devicelab authors. All rights reserved.
++// Use of this source code is governed by a BSD-style license that can be
++// found in the LICENSE file.
++
++#include "gpu/config/devicelab_gpu_profile.h"
++
++#include "testing/gtest/include/gtest/gtest.h"
++
++namespace gpu {
++
++namespace {
++
++constexpr char kSlice[] = R"json({
++  "record": "gpurec-nvidia-rtx-5070-ti-pilot-dev-win11",
++  "backends": {"webgl": "d3d11", "webgpu": "d3d12"},
++  "fields": {
++    "identity.pci": {"vendor": "0x10de", "device": "0x2c05"},
++    "identity.webgl.unmaskedRenderer":
++        "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
++    "webgl2.params.MAX_TEXTURE_SIZE": 16384,
++    "webgpu.limits.maxBufferSize": 2147483648,
++    "webgl1.extensions": ["ANGLE_instanced_arrays", "WEBGL_lose_context"],
++    "decisions.driverBugWorkarounds": [
++        "exit_on_context_lost",
++        "disabled_webgl_extension_WEBGL_compressed_texture_etc1"],
++    "decisions.featureStatus": {"webgl": "enabled"},
++    "numerics.webgl.sin": {"bitExactVsCorrectlyRounded": 4284},
++    "perf.webgl.drawCallUs": 0.14
++  }
++})json";
++
++}  // namespace
++
++TEST(DeviceLabGpuProfileTest, ParsesAndFiltersKeys) {
++  std::optional<DeviceLabGpuProfile> profile =
++      DeviceLabGpuProfile::FromJson(kSlice);
++  ASSERT_TRUE(profile);
++  EXPECT_EQ("d3d11", profile->webgl_backend());
++  EXPECT_EQ("d3d12", profile->webgpu_backend());
++  EXPECT_EQ(16384.0, profile->FindNumber("webgl2.params.MAX_TEXTURE_SIZE"));
++  EXPECT_EQ(2147483648.0, profile->FindNumber("webgpu.limits.maxBufferSize"));
++  ASSERT_TRUE(profile->FindDict("identity.pci"));
++  // Read for reporting (workaround list), so it is kept.
++  const base::ListValue* workarounds =
++      profile->FindList("decisions.driverBugWorkarounds");
++  ASSERT_TRUE(workarounds);
++  EXPECT_EQ(2u, workarounds->size());
++  // Reference-only keys are not forwarded to the GPU process.
++  EXPECT_FALSE(profile->FindDict("numerics.webgl.sin"));
++  EXPECT_FALSE(profile->FindNumber("perf.webgl.drawCallUs"));
++  EXPECT_FALSE(profile->FindDict("decisions.featureStatus"));
++}
++
++TEST(DeviceLabGpuProfileTest, SwitchValueRoundTrip) {
++  std::optional<DeviceLabGpuProfile> profile =
++      DeviceLabGpuProfile::FromJson(kSlice);
++  ASSERT_TRUE(profile);
++  std::optional<DeviceLabGpuProfile> copy =
++      DeviceLabGpuProfile::FromSwitchValue(profile->ToSwitchValue());
++  ASSERT_TRUE(copy);
++  EXPECT_EQ(profile->fields(), copy->fields());
++  EXPECT_EQ(profile->webgl_backend(), copy->webgl_backend());
++}
++
++TEST(DeviceLabGpuProfileTest, RejectsEmptyOrMalformed) {
++  EXPECT_FALSE(DeviceLabGpuProfile::FromJson("{}"));
++  EXPECT_FALSE(DeviceLabGpuProfile::FromJson(R"({"fields": {}})"));
++  EXPECT_FALSE(DeviceLabGpuProfile::FromJson("not json"));
++  EXPECT_FALSE(DeviceLabGpuProfile::FromSwitchValue("%%%"));
++}
++
++}  // namespace gpu
+diff --git a/gpu/config/gpu_switches.cc b/gpu/config/gpu_switches.cc
+index 018cc8b..a3378e2 100644
+--- a/gpu/config/gpu_switches.cc
++++ b/gpu/config/gpu_switches.cc
+@@ -112,6 +112,11 @@ const char kGpuRevision[] = "gpu-revision";
+ // collection GPU process.
+ const char kGpuDriverVersion[] = "gpu-driver-version";
+ 
++// devicelab: path of the session's devicelab profile file
++// (profile.devicelab.json). Read once by the browser process, which extracts
++// the GPU slice into switches::kDeviceLabGpuProfile (ui/gl/gl_switches.h).
++const char kDeviceLabProfile[] = "devicelab-profile";
++
+ // Enables using protected memory for vulkan resources.
+ const char kEnableVulkanProtectedMemory[] = "enable-vulkan-protected-memory";
+ 
+diff --git a/gpu/config/gpu_switches.h b/gpu/config/gpu_switches.h
+index c4aa207..7a2c2d0 100644
+--- a/gpu/config/gpu_switches.h
++++ b/gpu/config/gpu_switches.h
+@@ -38,6 +38,7 @@ GPU_CONFIG_EXPORT extern const char kGpuDeviceId[];
+ GPU_CONFIG_EXPORT extern const char kGpuSubSystemId[];
+ GPU_CONFIG_EXPORT extern const char kGpuRevision[];
+ GPU_CONFIG_EXPORT extern const char kGpuDriverVersion[];
++GPU_CONFIG_EXPORT extern const char kDeviceLabProfile[];
+ GPU_CONFIG_EXPORT extern const char kEnableVulkanProtectedMemory[];
+ GPU_CONFIG_EXPORT extern const char kDisableVulkanFallbackToGLForTesting[];
+ GPU_CONFIG_EXPORT extern const char kVulkanHeapMemoryLimitMb[];
+diff --git a/ui/gl/gl_switches.cc b/ui/gl/gl_switches.cc
+index 73346cc..a9dc7b8 100644
+--- a/ui/gl/gl_switches.cc
++++ b/ui/gl/gl_switches.cc
+@@ -164,6 +164,14 @@ const char kEnableDirectCompositionVideoOverlays[] =
+ // only used on Windows, as LUID is a Windows specific structure.
+ const char kUseAdapterLuid[] = "use-adapter-luid";
+ 
++// devicelab: base64 (RFC 4648, no line breaks) of the compact JSON GPU slice of
++// an devicelab profile. Written by the browser process from --devicelab-profile
++// (or passed directly by the devicelab launcher) and copied to the GPU process
++// through kSwitchNames in content/browser/gpu/gpu_process_host.cc. Declared in
++// ui/gl so that ui/gl/gl_display.cc can forward the ANGLE part as an EGL
++// display attribute without depending on gpu/config.
++const char kDeviceLabGpuProfile[] = "devicelab-gpu-profile";
++
+ // Allow usage of SwiftShader for WebGL
+ const char kEnableUnsafeSwiftShader[] = "enable-unsafe-swiftshader";
+ 
+diff --git a/ui/gl/gl_switches.h b/ui/gl/gl_switches.h
+index 66887b0..ba4e6e3 100644
+--- a/ui/gl/gl_switches.h
++++ b/ui/gl/gl_switches.h
+@@ -85,6 +85,8 @@ GL_EXPORT extern const char kDisableGLExtensions[];
+ GL_EXPORT extern const char kDisableDirectComposition[];
+ GL_EXPORT extern const char kEnableDirectCompositionVideoOverlays[];
+ GL_EXPORT extern const char kUseAdapterLuid[];
++// devicelab: GPU slice of the devicelab profile (see gpu/config/devicelab_gpu_profile.h).
++GL_EXPORT extern const char kDeviceLabGpuProfile[];
+ GL_EXPORT extern const char kEnableUnsafeSwiftShader[];
+ GL_EXPORT extern const char kDisableD3D11Warp[];
+ 

@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>R12 names and hiding</title>
+<style>.vh{visibility:hidden}.dn{display:none}.cv{content-visibility:hidden}.gen::before{content:"Before ";}.alt::before{content:"\2605" / "Star";}.contents{display:contents}</style></head>
+<body>
+<img data-ax="img-alt" alt="Alt text" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<img data-ax="img-empty-alt" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<img data-ax="img-empty-alt-title" alt="" title="Titled" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<img data-ax="img-noalt" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<button data-ax="btn-labelledby" aria-labelledby="l1 l2">ignored</button><span id="l1">First</span><span id="l2" hidden>Hidden second</span>
+<button data-ax="btn-label-and-content" aria-label="Label wins">Content</button>
+<button data-ax="btn-title" title="Title only"></button>
+<button data-ax="btn-generated" class="gen">Text</button>
+<button data-ax="btn-css-alt" class="alt"></button>
+<a data-ax="link-img" href="#"><img alt="Logo"> Home</a>
+<div data-ax="div-hidden" class="dn"><button data-ax="btn-in-display-none">x</button></div>
+<div class="vh"><button data-ax="btn-in-visibility-hidden">x</button></div>
+<div aria-hidden="true"><button data-ax="btn-in-aria-hidden">x</button></div>
+<div inert><button data-ax="btn-in-inert">x</button></div>
+<div class="cv"><button data-ax="btn-in-content-visibility">x</button></div>
+<div class="contents" data-ax="div-contents"><button data-ax="btn-in-contents">x</button></div>
+<div role="button" tabindex="0" data-ax="div-role-button">Div button</div>
+<div role="presentation" tabindex="0" data-ax="div-presentation-focusable">focusable presentation</div>
+<div role="nonsense button" data-ax="div-role-fallback">fallback token</div>
+<span role="checkbox" aria-checked="mixed" data-ax="span-checkbox-mixed" tabindex="0">mixed</span>
+<h2 aria-level="5" data-ax="h2-level5">Level override</h2>
+<p data-ax="p">Paragraph <em data-ax="em">em</em> <strong data-ax="strong">strong</strong> <code data-ax="code">code</code> <mark data-ax="mark">mark</mark> <sub data-ax="sub">sub</sub><sup data-ax="sup">sup</sup> <del data-ax="del">del</del><ins data-ax="ins">ins</ins> <s data-ax="s">s</s> <time data-ax="time">2026</time> <abbr data-ax="abbr" title="Abbreviation">abbr</abbr> <q data-ax="q">quote</q></p>
+<blockquote data-ax="blockquote">bq</blockquote><figure data-ax="figure"><figcaption data-ax="figcaption">Caption</figcaption></figure><hr data-ax="hr">
+</body></html>

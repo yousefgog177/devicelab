@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/net-error.schema.json",
+  "title": "R8 network error tables (net-errors.json, nss-errors.json, apple-errors.json)",
+  "description": "One record per error name per browser version. code is the numeric value in the family's own space (net::Error, PRErrorCode, NSURLErrorDomain or kCFErrorDomainCFNetwork).",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "enum": [
+        "net-errors",
+        "nss-errors",
+        "apple-errors"
+      ]
+    },
+    "revision": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "family",
+        "name",
+        "code",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "family": {
+          "enum": [
+            "chromium",
+            "firefox",
+            "safari"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "code": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string"
+        },
+        "chromiumVersion": {
+          "type": "string"
+        },
+        "firefoxTag": {
+          "type": "string"
+        },
+        "domain": {
+          "type": "string"
+        },
+        "errorFamily": {
+          "type": "string"
+        },
+        "nssVersion": {
+          "type": "string"
+        },
+        "fluentId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "localizedMessage": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      }
+    }
+  }
+}

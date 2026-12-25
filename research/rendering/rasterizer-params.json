@@ -1,0 +1,512 @@
+{
+  "collector": "rendering-sources/compose-records",
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "browser": "chromium",
+      "devHostSample": {
+        "inputs": {
+          "SPI_GETFONTSMOOTHING": 1,
+          "SPI_GETFONTSMOOTHINGCONTRAST": 1200,
+          "SPI_GETFONTSMOOTHINGORIENTATION": 1,
+          "SPI_GETFONTSMOOTHINGTYPE": 2,
+          "avalonGraphicsKeys": 0
+        },
+        "label": "dev-win11-local, NOT a reference host",
+        "note": "Resolved by applying the cited source rules to the captured inputs; not read back from the browser",
+        "resolved": {
+          "antialiasing": true,
+          "contrast": 1,
+          "gamma": "sRGB",
+          "hinting": "medium",
+          "subpixelPositioning": true,
+          "subpixelRendering": "rgb"
+        },
+        "sources": [
+          {
+            "host": "dev-win11-local",
+            "kind": "probe",
+            "run": "research/notes/R4-probes/dev-host-text-display.json"
+          }
+        ]
+      },
+      "hostInputs": [
+        "SPI_GETFONTSMOOTHING",
+        "SPI_GETFONTSMOOTHINGTYPE",
+        "SPI_GETFONTSMOOTHINGORIENTATION",
+        "HKCU\\SOFTWARE\\Microsoft\\Avalon.Graphics\\DISPLAYn: PixelStructure, EnhancedContrastLevel, GammaLevel (via IDWriteRenderingParams)"
+      ],
+      "kind": "rasterizer-params",
+      "os": "windows",
+      "parameters": {
+        "antialiasing": {
+          "rule": "SystemParametersInfo(SPI_GETFONTSMOOTHING)",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "73-110",
+              "path": "ui/gfx/font_render_params_win.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        "contrast": {
+          "default": 1,
+          "rule": "kUseGammaContrastRegistrySettings (enabled by default): if the Avalon.Graphics key of the primary display exists, IDWriteRenderingParams::GetEnhancedContrast() clamped to SkSurfaceProps contrast range; otherwise SK_GAMMA_CONTRAST, which skia/BUILD.gn sets to 1.0 on Windows",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "428-429",
+              "path": "ui/base/ui_base_features.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "25-51",
+              "path": "ui/gfx/font_util_win.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "73-84",
+              "path": "ui/gfx/font_util_win.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "118-148",
+              "path": "skia/BUILD.gn",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        "gamma": {
+          "default": "sRGB transfer (SK_GAMMA_SRGB; SK_GAMMA_EXPONENT defaults to 0.0 = sRGB)",
+          "rule": "With the Avalon key: IDWriteRenderingParams::GetGamma() clamped below SkSurfaceProps max; otherwise SK_GAMMA_EXPONENT",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "25-51",
+              "path": "ui/gfx/font_util_win.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "118-148",
+              "path": "skia/BUILD.gn",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "84-93",
+              "path": "include/core/SkTypes.h",
+              "repo": "skia",
+              "revision": "9512aca3e71f1f5b9d8148e3936b43e7213d3c91"
+            }
+          ]
+        },
+        "hinting": {
+          "rule": "always HINTING_MEDIUM on Windows",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "73-110",
+              "path": "ui/gfx/font_render_params_win.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ],
+          "value": "medium"
+        },
+        "subpixelPositioning": {
+          "rule": "true when antialiasing is on, else false",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "73-110",
+              "path": "ui/gfx/font_render_params_win.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        "subpixelRendering": {
+          "rule": "Only when SPI_GETFONTSMOOTHINGTYPE == FE_FONTSMOOTHINGCLEARTYPE: PixelStructure from HKCU\\SOFTWARE\\Microsoft\\Avalon.Graphics\\<primary DISPLAYn> (0 none, 1 RGB, 2 BGR, other none); if that key is absent, SPI_GETFONTSMOOTHINGORIENTATION (RGB/BGR); otherwise none",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "31-59",
+              "path": "ui/gfx/font_render_params_win.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "56-69",
+              "path": "ui/gfx/font_util_win.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        }
+      },
+      "rasterizer": "Skia DirectWrite scaler context (fonts via DirectWrite; glyph masks blitted by Skia)",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "73-110",
+          "path": "ui/gfx/font_render_params_win.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "118-148",
+          "path": "skia/BUILD.gn",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "partial",
+      "statusNote": "Rules from source; renders of the glyph corpus on each M1 Windows device are needs-device. Whether Blink uses LCD (subpixel) text for a given layer also depends on compositing (opaque background, no transforms), recorded by the reference renders."
+    },
+    {
+      "browser": "chromium",
+      "hostInputs": [
+        "fontconfig configuration (/etc/fonts, ~/.config/fontconfig) as matched per family and size",
+        "GTK/GNOME font settings (antialiasing, hinting, rgba) through LinuxUi",
+        "device scale factor"
+      ],
+      "kind": "rasterizer-params",
+      "os": "linux",
+      "parameters": {
+        "antialiasingOff": {
+          "rule": "If antialiasing is off: full hinting, no subpixel rendering, no subpixel positioning",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "238-274",
+              "path": "ui/gfx/font_render_params_linux.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        "baseline": {
+          "rule": "Start from the GTK/LinuxUi default FontRenderParams, then let the fontconfig match for the family/size have the final say (antialias, hinting/hintstyle, rgba, autohint, embeddedbitmap)",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "238-274",
+              "path": "ui/gfx/font_render_params_linux.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "128-202",
+              "path": "ui/gfx/font_render_params_linux.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        "contrast": {
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "118-148",
+              "path": "skia/BUILD.gn",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ],
+          "value": 0.2
+        },
+        "gamma": {
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "118-148",
+              "path": "skia/BUILD.gn",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ],
+          "value": 1.2
+        },
+        "subpixelPositioning": {
+          "rule": "On desktop Linux: enabled only when the device scale factor > 1 (unless --disable-font-subpixel-positioning); when enabled, hinting is forced to none",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "238-274",
+              "path": "ui/gfx/font_render_params_linux.cc",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        }
+      },
+      "rasterizer": "Skia FreeType scaler context with fontconfig settings",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "238-274",
+          "path": "ui/gfx/font_render_params_linux.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "118-148",
+          "path": "skia/BUILD.gn",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "partial",
+      "statusNote": "Ubuntu 24.04 default fontconfig/GNOME values need a probe (fc-match -v and gsettings org.gnome.desktop.interface font-antialiasing/font-hinting/font-rgba-order) plus glyph-corpus renders on each M1 Linux device"
+    },
+    {
+      "browser": "chromium",
+      "kind": "rasterizer-params",
+      "mOneScope": false,
+      "os": "macos",
+      "parameters": {
+        "contrast": {
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "118-148",
+              "path": "skia/BUILD.gn",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ],
+          "value": 0
+        },
+        "gamma": {
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "118-148",
+              "path": "skia/BUILD.gn",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "84-93",
+              "path": "include/core/SkTypes.h",
+              "repo": "skia",
+              "revision": "9512aca3e71f1f5b9d8148e3936b43e7213d3c91"
+            }
+          ],
+          "value": "sRGB (SK_GAMMA_SRGB)"
+        }
+      },
+      "rasterizer": "Skia Core Text scaler context",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "118-148",
+          "path": "skia/BUILD.gn",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "partial",
+      "statusNote": "Font smoothing and subpixel positioning on macOS are not yet read from source; later families"
+    },
+    {
+      "browser": "firefox",
+      "kind": "rasterizer-params",
+      "mOneScope": false,
+      "os": "windows",
+      "parameters": {
+        "defaults": {
+          "rule": "Hard-coded defaults, then IDWriteFactory::CreateRenderingParams values (enhanced contrast only if HKCU\\Software\\Microsoft\\Avalon.Graphics\\DISPLAY1\\EnhancedContrastLevel exists)",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "174-263",
+              "path": "gfx/thebes/gfxDWriteFonts.cpp",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "22-36",
+              "path": "gfx/thebes/gfxDWriteCommon.h",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            }
+          ],
+          "value": {
+            "clearTypeLevel": 1,
+            "enhancedContrast": 1,
+            "gamma": 2.2,
+            "pixelGeometry": "RGB",
+            "renderingMode": "DWRITE_RENDERING_MODE_DEFAULT"
+          }
+        },
+        "perMonitor": {
+          "rule": "Per-monitor rendering params are also enumerated (CreateMonitorRenderingParams) for about:support",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "1316-1340",
+              "path": "gfx/thebes/gfxWindowsPlatform.cpp",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            }
+          ]
+        },
+        "prefOverrides": {
+          "rule": "When system text quality is ClearType, prefs gfx.font_rendering.cleartype_params.cleartype_level (0-100), .enhanced_contrast (0-1000, /100), .gamma (1000-2200, /1000), .pixel_structure (0-2) and .rendering_mode (0-5) override; a valid rendering_mode also disables forced GDI-classic",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "174-263",
+              "path": "gfx/thebes/gfxDWriteFonts.cpp",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "22-36",
+              "path": "gfx/thebes/gfxDWriteCommon.h",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            }
+          ]
+        }
+      },
+      "rasterizer": "DirectWrite (gfxDWriteFont) with WebRender glyph rasterization",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "174-263",
+          "path": "gfx/thebes/gfxDWriteFonts.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "status": "partial",
+      "statusNote": "Firefox on Windows is not in the M1 set; recorded for later families"
+    },
+    {
+      "browser": "firefox",
+      "kind": "rasterizer-params",
+      "os": "linux",
+      "parameters": {
+        "fromFontconfig": {
+          "rule": "Per-font instance flags from the fontconfig pattern: FC_AUTOHINT -> autohint, FC_EMBOLDEN, FC_HINTING + FC_HINT_STYLE (slight -> light, medium -> normal, full -> full, none), FC_ANTIALIAS (off keeps embedded bitmaps), FC_RGBA -> subpixel order, LCD filter default FT_LCD_FILTER_LEGACY",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "121-210",
+              "path": "gfx/2d/ScaledFontFontconfig.cpp",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            }
+          ]
+        },
+        "subpixelPositioning": {
+          "rule": "Prefs gfx.text.subpixel-position.force-enabled / force-disabled override the platform choice",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "8333-8336",
+              "path": "modules/libpref/init/StaticPrefList.yaml",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            }
+          ]
+        }
+      },
+      "rasterizer": "FreeType via ScaledFontFontconfig (WebRender glyph rasterizer)",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "121-210",
+          "path": "gfx/2d/ScaledFontFontconfig.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "status": "partial",
+      "statusNote": "Gamma/contrast handling in WebRender's glyph rasterizer not yet read; Ubuntu defaults and glyph renders need probe/device"
+    },
+    {
+      "browser": "safari",
+      "kind": "rasterizer-params",
+      "mOneScope": false,
+      "os": "macos",
+      "parameters": {},
+      "rasterizer": "Core Text / Core Graphics",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "63-64",
+          "path": "Source/WebCore/platform/LayoutUnit.h",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "status": "partial",
+      "statusNote": "Not read in this pass (Safari is not in M1); needs WebKit FontCascade/Core Text source reading and a macOS probe (defaults read -g AppleFontSmoothing)"
+    }
+  ],
+  "revision": "{\"chromium\":\"159.0.8154.112\",\"firefox\":\"FIREFOX_162_0_1_RELEASE\",\"webkit\":\"WebKit-7625.2.8.18.3\"}"
+}

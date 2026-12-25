@@ -1,0 +1,111 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "webdriver",
+  "profileFields": [
+    "automation.protocol",
+    "automation.sessionBehaviour"
+  ],
+  "records": [
+    {
+      "api": "navigator.webdriver",
+      "bcd": {
+        "key": "api.Navigator.webdriver",
+        "support": {
+          "chrome": {
+            "versionAdded": "63"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "60"
+          },
+          "safari": {
+            "versionAdded": "10.1"
+          }
+        }
+      },
+      "definedOn": "NavigatorAutomationInformation (mixin)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "webdriver",
+      "hosts": [
+        "Navigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "webdriver",
+      "profileFields": [
+        "automation.protocol",
+        "automation.sessionBehaviour"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/webdriver/#dom-navigatorautomationinformation-webdriver"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "4",
+          "url": "https://w3c.github.io/webdriver/#interface"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.webdriver)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/webdriver/#dom-navigatorautomationinformation-webdriver",
+        "anchorVerified": "verified",
+        "crawled": "26 November 2026",
+        "shortname": "webdriver2",
+        "specRevision": "af8e2d9b57fca20c6f1162b96f4fbbff3918997d",
+        "status": "Working Draft",
+        "title": "WebDriver",
+        "trUrl": "https://www.w3.org/TR/webdriver2/",
+        "url": "https://w3c.github.io/webdriver/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "devicelabTarget": false,
+        "equals": "webdriver-active flag",
+        "notOnWorkerNavigator": true,
+        "status": "spec-rule",
+        "type": "boolean"
+      },
+      "wpt": [
+        "webdriver/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webdriver/tests/classic/idlharness.window.js"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "summary": "navigator.webdriver returns the webdriver-active flag (true when the UA is under remote control). The mixin is included only in Navigator, and the spec notes it should not be exposed on WorkerNavigator. devicelab profiles keep it false in every realm (plans/03 section 1.15).",
+  "title": "navigator.webdriver"
+}

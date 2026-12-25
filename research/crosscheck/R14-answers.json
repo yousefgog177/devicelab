@@ -1,0 +1,225 @@
+[
+  {
+    "id": "X14.1",
+    "question": "Playwright 1.66.1: which Chromium switches, features and conditional arguments are applied by default?",
+    "answer": {
+      "alwaysFromChromiumSwitches": ["--disable-field-trial-config", "--disable-background-networking", "--disable-background-timer-throttling", "--disable-backgrounding-occluded-windows", "--disable-back-forward-cache", "--disable-breakpad", "--disable-component-extensions-with-background-pages", "--disable-component-update", "--no-default-browser-check", "--disable-default-apps", "--disable-dev-shm-usage", "--disable-edgeupdater", "--disable-extensions", "--disable-features=...", "--enable-features=...", "--allow-pre-commit-input", "--disable-hang-monitor", "--disable-ipc-flooding-protection", "--disable-popup-blocking", "--disable-prompt-on-repost", "--disable-renderer-backgrounding", "--disable-updater-scheduler", "--force-color-profile=srgb", "--metrics-recording-only", "--optimization-guide-performance-class=8", "--no-first-run", "--password-store=basic", "--use-mock-keychain", "--no-service-autorun", "--disable-search-engine-choice-screen", "--unsafely-disable-devtools-self-xss-warnings", "--enable-unsafe-swiftshader", "--edge-skip-compat-layer-relaunch", "--disable-stack-profiler", "--disable-infobars", "--disable-sync (unless android)", "--do-not-de-elevate"],
+      "disabledFeatures": ["AvoidUnnecessaryBeforeUnloadCheckSync", "DestroyProfileOnBrowserClose", "HttpsUpgrades", "HttpsFirstBalancedModeAutoEnable", "LensOverlay", "MediaRouter", "PaintHolding", "SuppressFullscreenFromUnfocusedView", "ThirdPartyStoragePartitioning", "AvoidCorsURLLoaderRestartOnRedirect", "TcpPortRandomizationWin", "OptimizationHints", "NetworkTimeServiceQuerying", "AimEnabled", "PreconnectToSearch", "msForceBrowserSignIn", "msEdgeUpdateLaunchServicesPreferredVersion"],
+      "enabledFeatures": ["CDPScreenshotNewSurface (unless env PLAYWRIGHT_LEGACY_SCREENSHOT)", "SkipListAccountsWithoutGaiaCookies"],
+      "conditional": {
+        "headless": ["--headless", "--hide-scrollbars", "--mute-audio", "--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4"],
+        "chromiumSandbox !== true": ["--no-sandbox"],
+        "always (defaultArgs)": ["--user-data-dir=<dir>", "--remote-debugging-pipe"],
+        "persistent context": ["about:blank"],
+        "non-persistent": ["--no-startup-window"],
+        "launchWithSeleniumHub": ["--remote-debugging-port=0"]
+      },
+      "note": "No --enable-automation anywhere in the 1.66.1 default path; it only appears as ignoreDefaultArgs in launchApp.ts and dashboardApp.ts."
+    },
+    "sources": [
+      { "kind": "source", "repo": "microsoft/playwright", "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts", "revision": "v1.66.1", "lines": "19-119", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "microsoft/playwright", "path": "packages/playwright-core/src/server/chromium/chromium.ts", "revision": "v1.66.1", "lines": "326-359", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X14.2",
+    "question": "Which Playwright versions in scope pass --enable-automation by default?",
+    "answer": {
+      "v1.59.0": "yes, unless assistantMode (then it adds AutomationControlled to --disable-features instead)",
+      "v1.60.0": "no",
+      "v1.64.1": "no",
+      "v1.65.2": "no",
+      "v1.66.1": "no"
+    },
+    "sources": [
+      { "kind": "source", "repo": "microsoft/playwright", "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts", "revision": "v1.59.0", "lines": "47,86", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "microsoft/playwright", "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts", "revision": "v1.60.0", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "microsoft/playwright", "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts", "revision": "v1.66.1", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X14.3",
+    "question": "Puppeteer 26.3.0: default Chrome arguments, features and conditional arguments",
+    "answer": {
+      "always": ["--allow-pre-commit-input", "--disable-background-networking", "--disable-background-timer-throttling", "--disable-backgrounding-occluded-windows", "--disable-breakpad", "--disable-client-side-phishing-detection", "--disable-component-extensions-with-background-pages", "--disable-crash-reporter", "--disable-default-apps", "--disable-dev-shm-usage", "--disable-hang-monitor", "--disable-infobars", "--disable-ipc-flooding-protection", "--disable-popup-blocking", "--disable-prompt-on-repost", "--disable-renderer-backgrounding", "--disable-search-engine-choice-screen", "--disable-sync", "--enable-automation", "--export-tagged-pdf", "--force-color-profile=srgb", "--generate-pdf-document-outline", "--metrics-recording-only", "--no-first-run", "--password-store=basic", "--use-mock-keychain"],
+      "disabledFeatures": ["Translate", "AcceptCHFrame", "MediaRouter", "OptimizationHints", "WebUIReloadButton", "WebUIOmniboxPopup", "WebUIOmniboxAimPopup", "ProcessPerSiteUpToMainFrameThreshold (unless turnOnExperimentalFeaturesForTesting)", "IsolateSandboxedIframes (unless turnOnExperimentalFeaturesForTesting)"],
+      "enabledFeatures": ["PdfOopif"],
+      "conditional": {
+        "headless (default true unless devtools)": ["--headless=new (headless: true) or --headless (headless: 'shell')", "--hide-scrollbars", "--mute-audio"],
+        "enableExtensions false (default)": ["--disable-extensions"],
+        "PUPPETEER_DANGEROUS_NO_SANDBOX=true": ["--no-sandbox"],
+        "devtools": ["--auto-open-devtools-for-tabs"],
+        "transport": "--remote-debugging-port=<port or 0> by default; --remote-debugging-pipe when pipe: true",
+        "no positional args": ["about:blank"]
+      }
+    },
+    "sources": [
+      { "kind": "source", "repo": "puppeteer/puppeteer", "path": "packages/puppeteer-core/src/node/ChromeLauncher.ts", "revision": "puppeteer-v26.3.0", "lines": "90-104,182-291", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X14.4",
+    "question": "What does ChromeDriver 159.0.8154.112 add to the Chrome command line by default?",
+    "answer": {
+      "common": ["--disable-popup-blocking", "--enable-automation", "--allow-pre-commit-input", "--disable-features=IgnoreDuplicateNavs", "--disable-features=Prewarm", "--disable-background-networking", "--disable-background-timer-throttling", "--disable-backgrounding-occluded-windows"],
+      "desktop": ["--disable-hang-monitor", "--disable-prompt-on-repost", "--disable-sync", "--no-first-run", "--disable-background-networking", "--disable-client-side-phishing-detection", "--disable-default-apps", "--log-level=0", "--password-store=basic", "--use-mock-keychain", "--test-type=webdriver", "--no-service-autorun"],
+      "transport": "--remote-debugging-port=0 when neither port nor pipe is given; if both are given, pipe is removed"
+    },
+    "sources": [
+      { "kind": "source", "repo": "chromium/src", "path": "chrome/test/chromedriver/chrome_launcher.cc", "revision": "159.0.8154.112", "lines": "87-118,184-202", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X14.5",
+    "question": "In Chromium 159, which switches make navigator.webdriver true, and what does the getter check?",
+    "answer": {
+      "switches": ["--enable-automation", "--headless (any value)", "--remote-debugging-pipe", "--remote-debugging-port=0 (only the value 0; a specific port leaves it unset)"],
+      "mechanism": "content/child/runtime_features.cc maps each switch to WebRuntimeFeatures::EnableAutomationControlled(true)",
+      "getter": "Navigator::webdriver() returns true if RuntimeEnabledFeatures::AutomationControlledEnabled(); otherwise the value from probe::ApplyAutomationOverride (Emulation.setAutomationOverride). An override can therefore turn the value on but not off while the runtime feature is enabled."
+    },
+    "sources": [
+      { "kind": "source", "repo": "chromium/src", "path": "content/child/runtime_features.cc", "revision": "159.0.8154.112", "lines": "345-347,388-403", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "chromium/src", "path": "third_party/blink/renderer/core/frame/navigator.cc", "revision": "159.0.8154.112", "lines": "81-88", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X14.6",
+    "question": "In which realms is navigator.webdriver exposed (Window vs workers)?",
+    "answer": {
+      "window": "exposed (Navigator includes NavigatorAutomationInformation)",
+      "sameOriginIframe": "exposed (each frame has a Window/Navigator)",
+      "crossOriginIframe": "exposed",
+      "dedicatedWorker": "not exposed (undefined): WorkerNavigator does not include the mixin",
+      "sharedWorker": "not exposed",
+      "serviceWorker": "not exposed",
+      "perEngine": "Spec note: should not be exposed on WorkerNavigator. Chromium navigator.idl, Firefox Navigator.webidl and WebKit Navigator+WebDriver.idl all attach it to Navigator only."
+    },
+    "sources": [
+      { "kind": "spec", "url": "https://w3c.github.io/webdriver/#interface", "section": "4. Interface (Editor's Draft 26 November 2026)", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "chromium/src", "path": "third_party/blink/renderer/core/frame/navigator.idl", "revision": "159.0.8154.112", "lines": "33", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "mozilla-firefox/firefox", "path": "dom/webidl/Navigator.webidl", "revision": "FIREFOX_162_0_1_RELEASE", "lines": "41,313-317", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "WebKit/WebKit", "path": "Source/WebCore/Modules/webdriver/Navigator+WebDriver.idl", "revision": "WebKit-7625.2.8.18.3", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X14.7",
+    "question": "Which code paths set navigator.webdriver in Firefox 162.0.1 and Safari (WebKit-7625.2.8.18.3)?",
+    "answer": {
+      "firefox": "Navigator::Webdriver() (only #ifdef ENABLE_WEBDRIVER) returns true if nsIMarionette.isBrowserAutomationRunning or nsIRemoteAgent.isBrowserAutomationRunning; the attribute is [Constant, Cached], so the value is fixed per Navigator object once read.",
+      "webkit": "NavigatorWebDriver::webdriver() follows Settings navigatorWebDriverActivePolicy: Enabled -> true, Disabled -> false, Auto -> page->isControlledByAutomation(); false if the navigator has no frame/page."
+    },
+    "sources": [
+      { "kind": "source", "repo": "mozilla-firefox/firefox", "path": "dom/base/Navigator.cpp", "revision": "FIREFOX_162_0_1_RELEASE", "lines": "2376-2398", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "WebKit/WebKit", "path": "Source/WebCore/Modules/webdriver/NavigatorWebDriver.cpp", "revision": "WebKit-7625.2.8.18.3", "lines": "45-77", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X14.8",
+    "question": "When does Firefox show its remote-control cue (robot icon, striped URL bar)?",
+    "answer": "gRemoteControl.updateVisualCue() sets remotecontrol=\"true\" on the main window when getRemoteControlComponent() returns DevTools (a DevTools socket that is not a Browser Toolbox socket), Marionette (Marionette.running) or RemoteAgent (RemoteAgent.running). It runs on window load and on the remote-listening notification. It is skipped when pref browser.chrome.disableRemoteControlCueForTests is true and Cu.isInAutomation.",
+    "sources": [
+      { "kind": "source", "repo": "mozilla-firefox/firefox", "path": "browser/base/content/browser.js", "revision": "FIREFOX_162_0_1_RELEASE", "lines": "4154-4215", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X14.9",
+    "question": "Under which conditions does Chromium 159 show the automation infobar and the Chrome for Testing infobar, and does --disable-infobars affect them?",
+    "answer": {
+      "automationInfobar": "Shown when the current process command line has --enable-automation, unless the CommandLineFlagSecurityWarningsEnabled policy is managed and false.",
+      "cftInfobar": "Only in BUILDFLAG(CHROME_FOR_TESTING) builds; shown unless --test-type=gpu, and subject to the same policy gate.",
+      "disableInfobars": "Not referenced in chrome/browser/ui/startup/infobar_utils.cc and not defined in chrome/common/chrome_switches.h at 159.0.8154.112 (Playwright's comment claims it hides the CfT infobar; not confirmed here, cross-check unsure whether another file reads it)."
+    },
+    "sources": [
+      { "kind": "source", "repo": "chromium/src", "path": "chrome/browser/ui/startup/infobar_utils.cc", "revision": "159.0.8154.112", "lines": "75-112,159-208", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "chromium/src", "path": "chrome/common/chrome_switches.h", "revision": "159.0.8154.112", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X14.10",
+    "question": "CDP: definitions of Emulation.setAutomationOverride, Page.addScriptToEvaluateOnNewDocument, Page.createIsolatedWorld, Target.setAutoAttach, Runtime.enable and Debugger.enable at Chromium 159",
+    "answer": {
+      "Emulation.setAutomationOverride": "experimental; one parameter boolean enabled; 'Allows overriding the automation flag.'",
+      "Page.addScriptToEvaluateOnNewDocument": "stable; params source, experimental worldName (creates an isolated world with that name), experimental includeCommandLineAPI (default false), experimental runImmediately (default false: run on existing contexts); returns identifier; 'Evaluates given script in every frame upon creation (before loading frame's scripts).'",
+      "Page.createIsolatedWorld": "stable; params frameId, optional worldName, optional grantUniveralAccess, optional contentSecurityPolicy; returns executionContextId",
+      "Target.setAutoAttach": "stable; params autoAttach, waitForDebuggerOnStart (pause new targets until Runtime.runIfWaitingForDebugger), experimental flatten, experimental filter; also attaches to existing related targets",
+      "Runtime.enable": "reports execution-context creation via executionContextCreated, sent immediately for each existing context",
+      "Debugger.enable": "optional maxScriptsCacheSize (no limit if omitted); clients should not assume debugging is enabled until the result arrives"
+    },
+    "sources": [
+      { "kind": "source", "repo": "chromium/src", "path": "third_party/blink/public/devtools_protocol/domains/Emulation.pdl", "revision": "159.0.8154.112", "lines": "618-622", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "chromium/src", "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl", "revision": "159.0.8154.112", "lines": "561-577,630-649", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "chromium/src", "path": "third_party/blink/public/devtools_protocol/domains/Target.pdl", "revision": "159.0.8154.112", "lines": "229-249", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "v8/v8", "path": "include/js_protocol.pdl", "revision": "ac27cdef", "lines": "191-196,1523-1526", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X14.11",
+    "question": "New headless vs chrome-headless-shell: what are the version milestones?",
+    "answer": {
+      "newHeadless": "Introduced as --headless=new in Chrome 112; creates but does not display platform windows and shares the //chrome browser code.",
+      "oldHeadlessRemoval": "Removed from the Chrome binary in Chrome 132 (132.0.6793.0): --headless=old prints an error; --headless and --headless=new run new headless.",
+      "chromeHeadlessShell": "Old headless is only available as the separate chrome-headless-shell binary, downloadable from Chrome for Testing; Puppeteer selects it with headless: 'shell'."
+    },
+    "sources": [
+      { "kind": "vendor-doc", "url": "https://developer.chrome.com/docs/chromium/headless", "retrieved": "2026-12-20" },
+      { "kind": "vendor-doc", "url": "https://developer.chrome.com/blog/removing-headless-old-from-chrome", "retrieved": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X14.12",
+    "question": "Do Chrome for Testing and unbranded Chromium builds fetch a variations seed by default?",
+    "answer": "No. VariationsService IsFetchingEnabled() returns true in GOOGLE_CHROME_BRANDING builds (unless --disable-variations-seed-fetch); otherwise only when --variations-server-url is given (or for tests). Chrome for Testing cannot be is_chrome_branded (chrome_build.gni asserts is_chrome_for_testing is incompatible with is_chrome_branded), so CfT does not fetch a seed by default. Separately, non-Chrome-branded builds apply fieldtrial_testing_config by default unless --disable-field-trial-config, --force-fieldtrials or --variations-server-url is passed.",
+    "sources": [
+      { "kind": "source", "repo": "chromium/src", "path": "components/variations/service/variations_service.cc", "revision": "159.0.8154.112", "lines": "290-309", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "chromium/src", "path": "build/config/chrome_build.gni", "revision": "159.0.8154.112", "lines": "81-85", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "chromium/src", "path": "components/variations/variations_switches.cc", "revision": "159.0.8154.112", "lines": "26-37", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X14.13",
+    "question": "Which switches pin variations state or select the seed source, and what formats do they take?",
+    "answer": {
+      "--force-fieldtrials": "base/base_switches.h; 'Trial/Group/...' pairs separated by slashes; '*' prefix activates the trial",
+      "--force-fieldtrial-params": "'Trial1.Group1:k1/v1/k2/v2,Trial2.Group2:k3/v3' with URL-escaped non-alphanumerics",
+      "--disable-field-trial-config": "disables fieldtrial_testing_config.json trials",
+      "--enable-field-trial-config": "enables testing config (needed on Chrome-branded builds); value 'benchmarking' enables benchmarking mode",
+      "--variations-test-seed-path": "JSON seed file with compressed seed and signature keys, populates Local State",
+      "--variations-state-file": "base64 JSON from chrome://version 'Command-line Variations'",
+      "--variations-server-url / --variations-insecure-server-url": "seed server; enables the service on unofficial builds",
+      "--fake-variations-channel": "stable|beta|dev|canary",
+      "--variations-override-country": "country for evaluation, not persisted",
+      "--disable-variations-seed-fetch": "disables seed fetching",
+      "--accept-empty-variations-seed-signature": "testing"
+    },
+    "sources": [
+      { "kind": "source", "repo": "chromium/src", "path": "components/variations/variations_switches.cc", "revision": "159.0.8154.112", "lines": "10-133", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "chromium/src", "path": "base/base_switches.h", "revision": "159.0.8154.112", "lines": "50-57", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X14.14",
+    "question": "What do RFC 9421 and draft-ietf-webbotauth-httpsig-protocol-01 require of a signed bot request and the key directory?",
+    "answer": {
+      "rfc9421Params": "created (RECOMMENDED), expires, nonce, alg, keyid, tag; ed25519 algorithm is EdDSA over edwards25519 (Section 3.3.6)",
+      "components": "MUST cover at least one of @authority or @target-uri, plus the signature-agent member keyed to the signature label, e.g. (\"@authority\" \"signature-agent\";key=\"sig1\"); @method, @path, @target-uri, @query-param are SHOULD to narrow scope; body only via Content-Digest when needed",
+      "params": "MUST include created, expires (RECOMMENDED <= 24 h after created), keyid = base64url JWK SHA-256 thumbprint (RFC 7638; RFC 8037 A.3 for ed25519), tag = \"web-bot-auth\"; nonce not required",
+      "signatureAgent": "MUST be present; Structured Fields Dictionary whose members are String https URIs without parameters (legacy bare String MAY be accepted by verifiers; signers MUST send the dictionary form)",
+      "directory": "JWKS served with 200 over HTTPS, no redirects followed; at /.well-known/http-message-signatures-directory it MUST use media type application/http-message-signatures-directory+json and any kid MUST equal the thumbprint; example key kty OKP, crv Ed25519",
+      "directorySignature": "RECOMMENDED (Appendix B.1) one signature per key over @authority;req and content-digest with created, expires, keyid and tag = \"http-message-signatures-directory\"",
+      "caching": "verifiers SHOULD cache the directory and refresh on expiry using normal HTTP caching (Cache-Control, Expires, ETag, Last-Modified); negative cache entries no more than five minutes; the draft does not mention Vary"
+    },
+    "sources": [
+      { "kind": "spec", "url": "https://www.rfc-editor.org/rfc/rfc9421", "section": "2.3, 3.3.6", "checked": "2026-12-20" },
+      { "kind": "spec", "url": "https://www.ietf.org/archive/id/draft-ietf-webbotauth-httpsig-protocol-01.txt", "section": "5.2, 5.2.1, 5.5, 5.5.1, 5.5.2, B.1, C.4, C.5", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X14.15",
+    "question": "safaridriver session rules",
+    "answer": "Only one Safari browser instance can be active at a time and only one WebDriver session can be attached to it. Tests run in isolated automation windows (orange Smart Search field) that start from a clean slate without history or AutoFill. A transparent glass pane blocks stray user input; breaking it ends the session permanently and leaves the window open. Remote automation must be enabled once with `safaridriver --enable` (High Sierra and later). Safari and Safari Technology Preview each have their own safaridriver and can run at the same time. Capabilities safari:automaticInspection and safari:automaticProfiling are supported.",
+    "sources": [
+      { "kind": "vendor-doc", "url": "https://developer.apple.com/documentation/webkit/about-webdriver-for-safari", "retrieved": "2026-12-20" },
+      { "kind": "vendor-doc", "url": "https://developer.apple.com/documentation/webkit/testing-with-webdriver-in-safari", "retrieved": "2026-12-20" }
+    ]
+  }
+]

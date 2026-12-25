@@ -1,0 +1,58 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "typecheck": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$"],
+      "outputs": []
+    },
+    "test": {
+      "dependsOn": ["^build"]
+    },
+    "@devicelab/full#test": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/research/**", "$TURBO_ROOT$/profiles/**"]
+    },
+    "@devicelab/rules#test": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/research/**", "$TURBO_ROOT$/profiles/**"]
+    },
+    "@devicelab/rules#build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/research/**"]
+    },
+    "devicelab#test": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/research/**", "$TURBO_ROOT$/profiles/**"]
+    },
+    "@devicelab/cli#test": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/research/**", "$TURBO_ROOT$/profiles/**"]
+    },
+    "@devicelab/profiles#test": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/research/**", "$TURBO_ROOT$/profiles/**"]
+    },
+    "@devicelab/validate#test": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/research/**", "$TURBO_ROOT$/profiles/**"]
+    },
+    "@devicelab/submissions#test": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/research/**", "$TURBO_ROOT$/tools/collectors/gpu-dataset/**"]
+    },
+    "@devicelab/perf#test": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/research/**"]
+    },
+    "@devicelab/graphics#test": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/research/**", "$TURBO_ROOT$/profiles/**"]
+    }
+  }
+}

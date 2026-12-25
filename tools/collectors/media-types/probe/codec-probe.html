@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>devicelab codec probe</title>
+<!--
+  R10 codec probe. Serve the repository root over http://127.0.0.1 or https (MediaCapabilities with
+  keySystemConfiguration, EME and WebCodecs need a secure context; localhost counts) and open
+  /tools/collectors/media-types/probe/codec-probe.html. Query parameters:
+    matrix=<url>   matrix to run (default ../../../../research/media/codec-matrix.json)
+    only=<prefix>  run only ids starting with the prefix (ctp, mse, dec, enc, wc, eme, wa)
+    timeout=<ms>   per-entry timeout (default 5000)
+  The harness waits for document.title === "done" and reads window.__codecProbeResult (also printed
+  in #result). Web Audio entries create and close an AudioContext each; run them after a user gesture
+  (the harness clicks #gesture) when the autoplay state matters.
+-->
+<button id="gesture">start</button>
+<pre id="status">loading</pre>
+<pre id="result"></pre>
+<script src="codec-probe.js"></script>

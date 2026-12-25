@@ -1,0 +1,975 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "media-capabilities",
+  "profileFields": [
+    "gpu.ref",
+    "os.name",
+    "browser.name",
+    "browser.version"
+  ],
+  "records": [
+    {
+      "api": "HTMLMediaElement.canPlayType()",
+      "bcd": {
+        "key": "api.HTMLMediaElement.canPlayType",
+        "support": {
+          "chrome": {
+            "notes": [
+              "<code>codecs</code> string can contain any subset of optional parameters (should be all or none).",
+              "Errors if <code>codecs</code> string contains unexpected characters (should evaluate string up to character)."
+            ],
+            "versionAdded": "3"
+          },
+          "edge": {
+            "notes": [
+              "<code>codecs</code> string can contain any subset of optional parameters (should be all or none).",
+              "Errors if <code>codecs</code> string contains unexpected characters (should evaluate string up to character)."
+            ],
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "notes": [
+              "Before Firefox 28, <code>canPlayType()</code> returned <code>probably</code> when asked about WebM audio or video files without the <code>codecs</code> parameter. Since multiple codecs are supported, this is not enough information to determine if a file can be played, so <code>maybe</code> is now correctly returned.",
+              "Before Firefox 101, <code>canPlayType()</code> ignored <code>codecs</code> parameter options for <code>av01</code> codecs (treating them as <code>av1</code>)."
+            ],
+            "versionAdded": "3.5"
+          },
+          "safari": {
+            "versionAdded": "4"
+          }
+        }
+      },
+      "definedOn": "HTMLMediaElement",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "media-capabilities",
+      "hosts": [
+        "HTMLMediaElement"
+      ],
+      "interface": "HTMLMediaElement",
+      "kind": "idl-operation",
+      "member": "canPlayType",
+      "profileFields": [
+        "gpu.ref",
+        "os.name",
+        "browser.name",
+        "browser.version"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "canPlayType(DOMString type)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/media.html#dom-navigator-canplaytype"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.HTMLMediaElement.canPlayType)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/media.html#dom-navigator-canplaytype",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "CanPlayTypeResult",
+      "valueRules": {
+        "enum": [
+          "",
+          "maybe",
+          "probably"
+        ],
+        "enumName": "CanPlayTypeResult",
+        "status": "idl-enum",
+        "type": "enum"
+      },
+      "wpt": [
+        "html/",
+        "html/dom/",
+        "html/semantics/embedded-content/media-elements/mime-types/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/media-elements/mime-types/canPlayType.html"
+        }
+      ]
+    },
+    {
+      "api": "MediaCapabilities.decodingInfo()",
+      "bcd": {
+        "key": "api.MediaCapabilities.decodingInfo",
+        "support": {
+          "chrome": {
+            "notes": [
+              "<code>codecs</code> string can contain any subset of optional parameters (should be all or none).",
+              "Errors if <code>codecs</code> string contains unexpected characters (should evaluate string up to character)."
+            ],
+            "versionAdded": "66"
+          },
+          "edge": {
+            "notes": [
+              "<code>codecs</code> string can contain any subset of optional parameters (should be all or none).",
+              "Errors if <code>codecs</code> string contains unexpected characters (should evaluate string up to character)."
+            ],
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "notes": [
+              "Before Firefox 101, <code>decodingInfo()</code> ignored <code>codecs</code> parameter options for <code>av01</code> codecs (treating them as <code>av1</code>)."
+            ],
+            "versionAdded": "63"
+          },
+          "safari": {
+            "versionAdded": "13"
+          }
+        }
+      },
+      "definedOn": "MediaCapabilities",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [
+        "NewObject"
+      ],
+      "group": "media-capabilities",
+      "hosts": [
+        "MediaCapabilities"
+      ],
+      "interface": "MediaCapabilities",
+      "kind": "idl-operation",
+      "member": "decodingInfo",
+      "profileFields": [
+        "gpu.ref",
+        "os.name",
+        "browser.name",
+        "browser.version"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "decodingInfo(MediaDecodingConfiguration configuration)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/media-capabilities/#dom-mediacapabilities-decodinginfo"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.MediaCapabilities.decodingInfo)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/media-capabilities/#dom-mediacapabilities-decodinginfo",
+        "anchorVerified": "verified",
+        "crawled": "9 November 2026",
+        "shortname": "media-capabilities",
+        "specRevision": "ca10627f9e52289e58ba16df4981cc1a8e21f396",
+        "status": "Working Draft",
+        "title": "Media Capabilities",
+        "trUrl": "https://www.w3.org/TR/media-capabilities/",
+        "url": "https://w3c.github.io/media-capabilities/"
+      },
+      "type": "Promise<MediaCapabilitiesDecodingInfo>",
+      "valueRules": {
+        "interface": "MediaCapabilitiesDecodingInfo",
+        "promise": true,
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "media-capabilities/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "media-capabilities/decodingInfo-webrtc.any.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "media-capabilities/decodingInfo.any.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "media-capabilities/decodingInfoEncryptedMedia.http.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "media-capabilities/decodingInfoEncryptedMedia.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "media-capabilities/idlharness.any.js"
+        }
+      ]
+    },
+    {
+      "api": "MediaCapabilities.encodingInfo()",
+      "bcd": {
+        "key": "api.MediaCapabilities.encodingInfo",
+        "support": {
+          "chrome": {
+            "versionAdded": "101"
+          },
+          "edge": {
+            "versionAdded": "101"
+          },
+          "firefox": {
+            "versionAdded": "63"
+          },
+          "safari": {
+            "versionAdded": "15.4"
+          }
+        }
+      },
+      "definedOn": "MediaCapabilities",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [
+        "NewObject"
+      ],
+      "group": "media-capabilities",
+      "hosts": [
+        "MediaCapabilities"
+      ],
+      "interface": "MediaCapabilities",
+      "kind": "idl-operation",
+      "member": "encodingInfo",
+      "profileFields": [
+        "gpu.ref",
+        "os.name",
+        "browser.name",
+        "browser.version"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "encodingInfo(MediaEncodingConfiguration configuration)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/media-capabilities/#dom-mediacapabilities-encodinginfo"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.MediaCapabilities.encodingInfo)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/media-capabilities/#dom-mediacapabilities-encodinginfo",
+        "anchorVerified": "verified",
+        "crawled": "9 November 2026",
+        "shortname": "media-capabilities",
+        "specRevision": "ca10627f9e52289e58ba16df4981cc1a8e21f396",
+        "status": "Working Draft",
+        "title": "Media Capabilities",
+        "trUrl": "https://www.w3.org/TR/media-capabilities/",
+        "url": "https://w3c.github.io/media-capabilities/"
+      },
+      "type": "Promise<MediaCapabilitiesEncodingInfo>",
+      "valueRules": {
+        "interface": "MediaCapabilitiesEncodingInfo",
+        "promise": true,
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "media-capabilities/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "media-capabilities/encodingInfo-webrtc.any.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "media-capabilities/encodingInfo.any.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "media-capabilities/idlharness.any.js"
+        }
+      ]
+    },
+    {
+      "api": "MediaCapabilitiesInfo.powerEfficient",
+      "definedOn": "MediaCapabilitiesInfo",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "media-capabilities",
+      "hosts": [
+        "MediaCapabilitiesInfo"
+      ],
+      "interface": "MediaCapabilitiesInfo",
+      "kind": "idl-dict-member",
+      "member": "powerEfficient",
+      "profileFields": [
+        "gpu.ref",
+        "os.name",
+        "browser.name",
+        "browser.version"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/media-capabilities/#dom-mediacapabilitiesinfo-powerefficient"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/media-capabilities/#dom-mediacapabilitiesinfo-powerefficient",
+        "anchorVerified": "verified",
+        "crawled": "9 November 2026",
+        "shortname": "media-capabilities",
+        "specRevision": "ca10627f9e52289e58ba16df4981cc1a8e21f396",
+        "status": "Working Draft",
+        "title": "Media Capabilities",
+        "trUrl": "https://www.w3.org/TR/media-capabilities/",
+        "url": "https://w3c.github.io/media-capabilities/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "via": "MediaCapabilities.decodingInfo()",
+      "wpt": [
+        "media-capabilities/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "media-capabilities/decodingInfo-webrtc.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "media-capabilities/decodingInfo.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "media-capabilities/decodingInfoEncryptedMedia.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "media-capabilities/encodingInfo-webrtc.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "media-capabilities/encodingInfo.any.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "media-capabilities/idlharness.any.js"
+        }
+      ]
+    },
+    {
+      "api": "MediaCapabilitiesInfo.smooth",
+      "definedOn": "MediaCapabilitiesInfo",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "media-capabilities",
+      "hosts": [
+        "MediaCapabilitiesInfo"
+      ],
+      "interface": "MediaCapabilitiesInfo",
+      "kind": "idl-dict-member",
+      "member": "smooth",
+      "profileFields": [
+        "gpu.ref",
+        "os.name",
+        "browser.name",
+        "browser.version"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/media-capabilities/#dom-mediacapabilitiesinfo-smooth"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/media-capabilities/#dom-mediacapabilitiesinfo-smooth",
+        "anchorVerified": "verified",
+        "crawled": "9 November 2026",
+        "shortname": "media-capabilities",
+        "specRevision": "ca10627f9e52289e58ba16df4981cc1a8e21f396",
+        "status": "Working Draft",
+        "title": "Media Capabilities",
+        "trUrl": "https://www.w3.org/TR/media-capabilities/",
+        "url": "https://w3c.github.io/media-capabilities/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "via": "MediaCapabilities.decodingInfo()",
+      "wpt": [
+        "media-capabilities/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "media-capabilities/decodingInfo-webrtc.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "media-capabilities/decodingInfo.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "media-capabilities/decodingInfoEncryptedMedia.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "media-capabilities/encodingInfo-webrtc.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "media-capabilities/encodingInfo.any.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "media-capabilities/idlharness.any.js"
+        }
+      ]
+    },
+    {
+      "api": "MediaCapabilitiesInfo.supported",
+      "definedOn": "MediaCapabilitiesInfo",
+      "exposure": [],
+      "extAttrs": [],
+      "group": "media-capabilities",
+      "hosts": [
+        "MediaCapabilitiesInfo"
+      ],
+      "interface": "MediaCapabilitiesInfo",
+      "kind": "idl-dict-member",
+      "member": "supported",
+      "profileFields": [
+        "gpu.ref",
+        "os.name",
+        "browser.name",
+        "browser.version"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": null,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/media-capabilities/#dom-mediacapabilitiesinfo-supported"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/media-capabilities/#dom-mediacapabilitiesinfo-supported",
+        "anchorVerified": "verified",
+        "crawled": "9 November 2026",
+        "shortname": "media-capabilities",
+        "specRevision": "ca10627f9e52289e58ba16df4981cc1a8e21f396",
+        "status": "Working Draft",
+        "title": "Media Capabilities",
+        "trUrl": "https://www.w3.org/TR/media-capabilities/",
+        "url": "https://w3c.github.io/media-capabilities/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "via": "MediaCapabilities.decodingInfo()",
+      "wpt": [
+        "media-capabilities/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "media-capabilities/decodingInfo-webrtc.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "media-capabilities/decodingInfo.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "media-capabilities/decodingInfoEncryptedMedia.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "media-capabilities/encodingInfo-webrtc.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "media-capabilities/encodingInfo.any.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "media-capabilities/idlharness.any.js"
+        }
+      ]
+    },
+    {
+      "api": "MediaRecorder.isTypeSupported()",
+      "definedOn": "MediaRecorder",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "media-capabilities",
+      "hosts": [
+        "MediaRecorder"
+      ],
+      "interface": "MediaRecorder",
+      "kind": "idl-operation",
+      "member": "isTypeSupported",
+      "profileFields": [
+        "gpu.ref",
+        "os.name",
+        "browser.name",
+        "browser.version"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "isTypeSupported(DOMString type)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/mediacapture-record/#dom-mediarecorder-istypesupported"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/mediacapture-record/#dom-mediarecorder-istypesupported",
+        "anchorVerified": "verified",
+        "crawled": "16 March 2026",
+        "shortname": "mediastream-recording",
+        "specRevision": "64994cf74ff13b6a44339ea2e67ceedd55e56d8a",
+        "status": "Working Draft",
+        "title": "MediaStream Recording",
+        "trUrl": "https://www.w3.org/TR/mediastream-recording/",
+        "url": "https://w3c.github.io/mediacapture-record/"
+      },
+      "static": true,
+      "type": "boolean",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "wpt": [
+        "mediacapture-record/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "mediacapture-record/idlharness.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "mediacapture-record/legacy/MediaRecorder-canvas-media-source-legacy.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "mediacapture-record/MediaRecorder-canvas-media-source.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "mediacapture-record/MediaRecorder-events-and-exceptions.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "mediacapture-record/MediaRecorder-mimetype.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "mediacapture-record/MediaRecorder-pause-resume.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "mediacapture-record/MediaRecorder-peerconnection.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "mediacapture-record/MediaRecorder-start.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "mediacapture-record/MediaRecorder-stop.html"
+        }
+      ]
+    },
+    {
+      "api": "MediaSource.isTypeSupported()",
+      "definedOn": "MediaSource",
+      "exposure": [
+        "Window",
+        "DedicatedWorker"
+      ],
+      "extAttrs": [],
+      "group": "media-capabilities",
+      "hosts": [
+        "MediaSource"
+      ],
+      "interface": "MediaSource",
+      "kind": "idl-operation",
+      "member": "isTypeSupported",
+      "profileFields": [
+        "gpu.ref",
+        "os.name",
+        "browser.name",
+        "browser.version"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "isTypeSupported(DOMString type)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/media-source/#dom-mediasource-istypesupported"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/media-source/#dom-mediasource-istypesupported",
+        "anchorVerified": "verified",
+        "crawled": "09 November 2026",
+        "shortname": "media-source-2",
+        "specRevision": "5ab8ec0480c40183a2681fd0e42cbc82c0133990",
+        "status": "Working Draft",
+        "title": "Media Source Extensions™",
+        "trUrl": "https://www.w3.org/TR/media-source-2/",
+        "url": "https://w3c.github.io/media-source/"
+      },
+      "static": true,
+      "type": "boolean",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "wpt": [
+        "media-source/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "media-source/idlharness.any.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "media-source/mediasource-is-type-supported.html"
+        }
+      ]
+    },
+    {
+      "api": "navigator.mediaCapabilities",
+      "bcd": {
+        "key": "api.Navigator.mediaCapabilities",
+        "support": {
+          "chrome": {
+            "versionAdded": "66"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "63"
+          },
+          "safari": {
+            "versionAdded": "13"
+          }
+        }
+      },
+      "definedOn": "Navigator (partial)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [
+        "SameObject"
+      ],
+      "group": "media-capabilities",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "mediaCapabilities",
+      "profileFields": [
+        "gpu.ref",
+        "os.name",
+        "browser.name",
+        "browser.version"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": true,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/media-capabilities/#dom-navigator-mediacapabilities"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.mediaCapabilities)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/media-capabilities/#dom-navigator-mediacapabilities",
+        "anchorVerified": "verified",
+        "crawled": "9 November 2026",
+        "shortname": "media-capabilities",
+        "specRevision": "ca10627f9e52289e58ba16df4981cc1a8e21f396",
+        "status": "Working Draft",
+        "title": "Media Capabilities",
+        "trUrl": "https://www.w3.org/TR/media-capabilities/",
+        "url": "https://w3c.github.io/media-capabilities/"
+      },
+      "type": "MediaCapabilities",
+      "valueRules": {
+        "interface": "MediaCapabilities",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "media-capabilities/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "media-capabilities/decodingInfo-webrtc.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "media-capabilities/decodingInfo.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "media-capabilities/decodingInfoEncryptedMedia.http.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "media-capabilities/decodingInfoEncryptedMedia.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "media-capabilities/encodingInfo-webrtc.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "media-capabilities/encodingInfo.any.js"
+        },
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "media-capabilities/idlharness.any.js"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "title": "Codec and decode/encode capability queries"
+}

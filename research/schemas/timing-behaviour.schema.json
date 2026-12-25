@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/timing-behaviour.schema.json",
+  "title": "Per-browser timer, clock and frame-pacing behaviour records (R11, research/timing/<browser>.json)",
+  "type": "object",
+  "required": ["browser", "version", "sourceRevision", "generated", "records"],
+  "properties": {
+    "browser": { "enum": ["chrome", "edge", "brave", "firefox", "safari"] },
+    "version": { "type": "string", "description": "Browser version the records describe (from research/pins.json)" },
+    "sourceRevision": { "type": "string", "description": "Source tag the source-derived records were read at" },
+    "inherits": { "type": "string", "description": "For Chromium-based browsers: the file whose records apply unless a record here overrides them" },
+    "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "records": { "type": "array", "items": { "$ref": "#/$defs/behaviour" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "behaviour": {
+      "type": "object",
+      "required": ["id", "behaviour", "session", "summary", "status", "sources", "review"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$" },
+        "behaviour": {
+          "enum": ["nested-clamp", "interval-clamp", "background-throttling", "intensive-throttling", "cpu-budget-throttling",
+                   "timer-alignment", "page-freezing", "tab-discard", "energy-saver", "load-deferral",
+                   "clock-resolution", "raf-pacing", "raf-hidden", "automation-defaults", "policy-control", "inheritance"]
+        },
+        "session": { "enum": ["ordinary", "automation-defaults", "both"], "description": "Which sessionBehaviour value (plans/03 section 1) the record applies to" },
+        "condition": { "type": "string", "description": "When the behaviour applies (visibility, audio, isolation, refresh rate, platform)" },
+        "summary": { "type": "string" },
+        "expected": { "type": "object", "description": "Machine-readable expected values consumed by @devicelab/perf timer models" },
+        "constants": { "type": "array", "items": { "type": "string" }, "description": "ids in research/timing/timer-constants.json this record depends on" },
+        "status": {
+          "enum": ["spec-derived", "source-derived", "vendor-doc", "needs-probe", "unverified"],
+          "description": "How the expected value is known. needs-probe: the value must be measured by the timing probe; any expected value is a source-derived prediction to be confirmed"
+        },
+        "probe": {
+          "type": "object",
+          "required": ["test", "description"],
+          "properties": {
+            "test": { "type": "string", "description": "Timing-probe test id (research/performance.md section 'Timing probe')" },
+            "description": { "type": "string" },
+            "hosts": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "conflict": { "type": "string", "description": "Disagreement between sources, kept for the cross-check pass" },
+        "sources": { "$ref": "common.schema.json#/$defs/sources" },
+        "review": { "$ref": "common.schema.json#/$defs/review" }
+      },
+      "allOf": [ { "if": { "properties": { "status": { "const": "needs-probe" } } }, "then": { "required": ["probe"] } } ],
+      "additionalProperties": false
+    }
+  }
+}

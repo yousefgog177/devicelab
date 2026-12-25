@@ -1,0 +1,1798 @@
+{
+  "$schema": "../../../schemas/gpu-dataset-capture.schema.json",
+  "schemaVersion": "0.1.0",
+  "captureId": "cap-2026-12-20-nvidia-2c05-edge159-d3d11-011906",
+  "kit": {
+    "version": "0.1.0",
+    "buildSha256": "1f3bf9d74406ca38fe1dffec6c5246b78ee91b3a1a1285d5427aafb8e726c577",
+    "files": [
+      "kit.js",
+      "probe.html",
+      "run-cdp.mjs"
+    ],
+    "signed": false,
+    "signatureNote": "Phase 0 pilot build, not signed. Signed builds are part of the community design."
+  },
+  "label": {
+    "reference": false,
+    "note": "Development-host pilot capture, NOT a reference capture. One run, no repeat statistics, headless browser on a desktop that was otherwise in use."
+  },
+  "consent": {
+    "mode": "owner-run",
+    "personalDataCollected": false,
+    "uploaded": false
+  },
+  "metadata": {
+    "capturedAt": "2026-12-20T01:19:06.959Z",
+    "host": {
+      "label": "dev-win11-local",
+      "isReference": false,
+      "os": {
+        "name": "windows",
+        "version": "10.0.26300",
+        "arch": "x64"
+      },
+      "cpuModel": "12th Gen Intel(R) Core(TM) i9-12900KF"
+    },
+    "browser": {
+      "name": "edge",
+      "product": "Edg/159.0.4402.72",
+      "version": "159.0.4402.72",
+      "revision": "@0d5c29413492f83d7b7780815a9e5499657edbdc",
+      "jsVersion": "15.9.17.7",
+      "protocolVersion": "1.3",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+    },
+    "launch": {
+      "headless": true,
+      "switches": [
+        "--headless=new",
+        "--no-first-run",
+        "--no-default-browser-check"
+      ],
+      "profile": "fresh temporary user-data-dir, deleted after the run"
+    },
+    "gpu": {
+      "pciVendor": "0x10de",
+      "pciDevice": "0x2c05",
+      "subSysId": "0x89f41043",
+      "revision": 161,
+      "driverVendor": "NVIDIA",
+      "driverVersion": "32.0.16.2147"
+    },
+    "backend": {
+      "angle": "d3d11",
+      "angleSource": "parsed from UNMASKED_RENDERER_WEBGL",
+      "webgpu": "d3d12",
+      "webgpuSource": "Dawn default backend for Windows in Chromium; not readable from the page",
+      "glImplementationParts": "(gl=egl-angle,angle=d3d11)",
+      "skiaBackendType": "GraphiteDawnD3D11"
+    }
+  },
+  "browserCapture": {
+    "kitVersion": "0.1.0",
+    "layers": {
+      "A": {
+        "webgl2": {
+          "available": true,
+          "vendor": "WebKit",
+          "renderer": "WebKit WebGL",
+          "unmaskedVendor": "Google Inc. (NVIDIA)",
+          "unmaskedRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+          "extensions": [
+            "EXT_clip_control",
+            "EXT_color_buffer_float",
+            "EXT_color_buffer_half_float",
+            "EXT_conservative_depth",
+            "EXT_depth_clamp",
+            "EXT_disjoint_timer_query_webgl2",
+            "EXT_float_blend",
+            "EXT_polygon_offset_clamp",
+            "EXT_render_snorm",
+            "EXT_texture_compression_bptc",
+            "EXT_texture_compression_rgtc",
+            "EXT_texture_filter_anisotropic",
+            "EXT_texture_mirror_clamp_to_edge",
+            "EXT_texture_norm16",
+            "KHR_parallel_shader_compile",
+            "NV_shader_noperspective_interpolation",
+            "OES_draw_buffers_indexed",
+            "OES_sample_variables",
+            "OES_shader_multisample_interpolation",
+            "OES_texture_float_linear",
+            "OVR_multiview2",
+            "WEBGL_blend_func_extended",
+            "WEBGL_clip_cull_distance",
+            "WEBGL_compressed_texture_s3tc",
+            "WEBGL_compressed_texture_s3tc_srgb",
+            "WEBGL_debug_renderer_info",
+            "WEBGL_debug_shaders",
+            "WEBGL_lose_context",
+            "WEBGL_multi_draw",
+            "WEBGL_polygon_mode",
+            "WEBGL_provoking_vertex",
+            "WEBGL_shader_pixel_local_storage",
+            "WEBGL_stencil_texturing"
+          ],
+          "params": {
+            "MAX_TEXTURE_SIZE": 16384,
+            "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+            "MAX_RENDERBUFFER_SIZE": 16384,
+            "MAX_VIEWPORT_DIMS": [
+              32767,
+              32767
+            ],
+            "MAX_TEXTURE_IMAGE_UNITS": 16,
+            "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 32,
+            "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 16,
+            "MAX_VERTEX_ATTRIBS": 16,
+            "MAX_VERTEX_UNIFORM_VECTORS": 4095,
+            "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+            "MAX_VARYING_VECTORS": 30,
+            "ALIASED_LINE_WIDTH_RANGE": [
+              1,
+              1
+            ],
+            "ALIASED_POINT_SIZE_RANGE": [
+              1,
+              1024
+            ],
+            "SUBPIXEL_BITS": 4,
+            "RED_BITS": 8,
+            "GREEN_BITS": 8,
+            "BLUE_BITS": 8,
+            "ALPHA_BITS": 8,
+            "DEPTH_BITS": 24,
+            "STENCIL_BITS": 0,
+            "SAMPLES": 4,
+            "SAMPLE_BUFFERS": 1,
+            "IMPLEMENTATION_COLOR_READ_FORMAT": 6408,
+            "IMPLEMENTATION_COLOR_READ_TYPE": 5121,
+            "MAX_3D_TEXTURE_SIZE": 2048,
+            "MAX_ARRAY_TEXTURE_LAYERS": 2048,
+            "MAX_DRAW_BUFFERS": 8,
+            "MAX_COLOR_ATTACHMENTS": 8,
+            "MAX_SAMPLES": 8,
+            "MAX_ELEMENT_INDEX": 4294967294,
+            "MAX_SERVER_WAIT_TIMEOUT": 0,
+            "MAX_CLIENT_WAIT_TIMEOUT_WEBGL": 0,
+            "MAX_TEXTURE_LOD_BIAS": 2,
+            "MAX_UNIFORM_BUFFER_BINDINGS": 24,
+            "MAX_UNIFORM_BLOCK_SIZE": 65536,
+            "MAX_VERTEX_UNIFORM_COMPONENTS": 16380,
+            "MAX_FRAGMENT_UNIFORM_COMPONENTS": 4096,
+            "MAX_VARYING_COMPONENTS": 120,
+            "MAX_VERTEX_OUTPUT_COMPONENTS": 120,
+            "MAX_FRAGMENT_INPUT_COMPONENTS": 120,
+            "MAX_COMBINED_UNIFORM_BLOCKS": 24,
+            "MAX_VERTEX_UNIFORM_BLOCKS": 12,
+            "MAX_FRAGMENT_UNIFORM_BLOCKS": 12,
+            "MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS": 212988,
+            "MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS": 200704,
+            "MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS": 4,
+            "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS": 120,
+            "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS": 4,
+            "MIN_PROGRAM_TEXEL_OFFSET": -8,
+            "MAX_PROGRAM_TEXEL_OFFSET": 7,
+            "UNIFORM_BUFFER_OFFSET_ALIGNMENT": 256,
+            "MAX_ELEMENTS_VERTICES": 2147483647,
+            "MAX_ELEMENTS_INDICES": 2147483647,
+            "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+            "QUERY_COUNTER_BITS_TIME_ELAPSED": 64
+          },
+          "precision": {
+            "VERTEX_SHADER.LOW_FLOAT": [
+              127,
+              127,
+              23
+            ],
+            "VERTEX_SHADER.MEDIUM_FLOAT": [
+              127,
+              127,
+              23
+            ],
+            "VERTEX_SHADER.HIGH_FLOAT": [
+              127,
+              127,
+              23
+            ],
+            "VERTEX_SHADER.LOW_INT": [
+              31,
+              30,
+              0
+            ],
+            "VERTEX_SHADER.MEDIUM_INT": [
+              31,
+              30,
+              0
+            ],
+            "VERTEX_SHADER.HIGH_INT": [
+              31,
+              30,
+              0
+            ],
+            "FRAGMENT_SHADER.LOW_FLOAT": [
+              127,
+              127,
+              23
+            ],
+            "FRAGMENT_SHADER.MEDIUM_FLOAT": [
+              127,
+              127,
+              23
+            ],
+            "FRAGMENT_SHADER.HIGH_FLOAT": [
+              127,
+              127,
+              23
+            ],
+            "FRAGMENT_SHADER.LOW_INT": [
+              31,
+              30,
+              0
+            ],
+            "FRAGMENT_SHADER.MEDIUM_INT": [
+              31,
+              30,
+              0
+            ],
+            "FRAGMENT_SHADER.HIGH_INT": [
+              31,
+              30,
+              0
+            ]
+          },
+          "contextAttributes": {
+            "alpha": true,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "default",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "renderbufferSampleCounts": {
+            "RGBA8": [
+              8,
+              4,
+              2,
+              1
+            ],
+            "SRGB8_ALPHA8": [
+              8,
+              4,
+              2,
+              1
+            ],
+            "RGB565": [
+              8,
+              4,
+              2,
+              1
+            ],
+            "RGBA4": [
+              8,
+              4,
+              2,
+              1
+            ],
+            "RGB10_A2": [
+              8,
+              4,
+              2,
+              1
+            ],
+            "R8": [
+              8,
+              4,
+              2,
+              1
+            ],
+            "RG8": [
+              8,
+              4,
+              2,
+              1
+            ],
+            "RGBA16F": [
+              8,
+              4,
+              2,
+              1
+            ],
+            "RGBA32F": [
+              8,
+              4,
+              2,
+              1
+            ],
+            "R11F_G11F_B10F": [
+              8,
+              4,
+              2,
+              1
+            ],
+            "DEPTH_COMPONENT16": [
+              8,
+              4,
+              2,
+              1
+            ],
+            "DEPTH_COMPONENT24": [
+              8,
+              4,
+              2,
+              1
+            ],
+            "DEPTH_COMPONENT32F": [
+              8,
+              4,
+              2,
+              1
+            ],
+            "DEPTH24_STENCIL8": [
+              8,
+              4,
+              2,
+              1
+            ],
+            "DEPTH32F_STENCIL8": [
+              8,
+              4,
+              2,
+              1
+            ],
+            "RGBA8UI": []
+          }
+        },
+        "webgl1": {
+          "available": true,
+          "vendor": "WebKit",
+          "renderer": "WebKit WebGL",
+          "unmaskedVendor": "Google Inc. (NVIDIA)",
+          "unmaskedRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+          "shadingLanguageVersion": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+          "extensions": [
+            "ANGLE_instanced_arrays",
+            "EXT_blend_minmax",
+            "EXT_clip_control",
+            "EXT_color_buffer_half_float",
+            "EXT_depth_clamp",
+            "EXT_disjoint_timer_query",
+            "EXT_float_blend",
+            "EXT_frag_depth",
+            "EXT_polygon_offset_clamp",
+            "EXT_shader_texture_lod",
+            "EXT_texture_compression_bptc",
+            "EXT_texture_compression_rgtc",
+            "EXT_texture_filter_anisotropic",
+            "EXT_texture_mirror_clamp_to_edge",
+            "EXT_sRGB",
+            "KHR_parallel_shader_compile",
+            "OES_element_index_uint",
+            "OES_fbo_render_mipmap",
+            "OES_standard_derivatives",
+            "OES_texture_float",
+            "OES_texture_float_linear",
+            "OES_texture_half_float",
+            "OES_texture_half_float_linear",
+            "OES_vertex_array_object",
+            "WEBGL_blend_func_extended",
+            "WEBGL_color_buffer_float",
+            "WEBGL_compressed_texture_s3tc",
+            "WEBGL_compressed_texture_s3tc_srgb",
+            "WEBGL_debug_renderer_info",
+            "WEBGL_debug_shaders",
+            "WEBGL_depth_texture",
+            "WEBGL_draw_buffers",
+            "WEBGL_lose_context",
+            "WEBGL_multi_draw",
+            "WEBGL_polygon_mode"
+          ],
+          "params": {
+            "MAX_TEXTURE_SIZE": 16384,
+            "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+            "MAX_RENDERBUFFER_SIZE": 16384,
+            "MAX_VIEWPORT_DIMS": [
+              32767,
+              32767
+            ],
+            "MAX_TEXTURE_IMAGE_UNITS": 16,
+            "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 32,
+            "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 16,
+            "MAX_VERTEX_ATTRIBS": 16,
+            "MAX_VERTEX_UNIFORM_VECTORS": 4095,
+            "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+            "MAX_VARYING_VECTORS": 30,
+            "ALIASED_LINE_WIDTH_RANGE": [
+              1,
+              1
+            ],
+            "ALIASED_POINT_SIZE_RANGE": [
+              1,
+              1024
+            ],
+            "SUBPIXEL_BITS": 4,
+            "RED_BITS": 8,
+            "GREEN_BITS": 8,
+            "BLUE_BITS": 8,
+            "ALPHA_BITS": 8,
+            "DEPTH_BITS": 24,
+            "STENCIL_BITS": 0,
+            "SAMPLES": 4,
+            "SAMPLE_BUFFERS": 1,
+            "IMPLEMENTATION_COLOR_READ_FORMAT": 6408,
+            "IMPLEMENTATION_COLOR_READ_TYPE": 5121,
+            "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+            "MAX_DRAW_BUFFERS_WEBGL": 8,
+            "QUERY_COUNTER_BITS_TIME_ELAPSED": 64
+          },
+          "precision": {
+            "VERTEX_SHADER.LOW_FLOAT": [
+              127,
+              127,
+              23
+            ],
+            "VERTEX_SHADER.MEDIUM_FLOAT": [
+              127,
+              127,
+              23
+            ],
+            "VERTEX_SHADER.HIGH_FLOAT": [
+              127,
+              127,
+              23
+            ],
+            "VERTEX_SHADER.LOW_INT": [
+              31,
+              30,
+              0
+            ],
+            "VERTEX_SHADER.MEDIUM_INT": [
+              31,
+              30,
+              0
+            ],
+            "VERTEX_SHADER.HIGH_INT": [
+              31,
+              30,
+              0
+            ],
+            "FRAGMENT_SHADER.LOW_FLOAT": [
+              127,
+              127,
+              23
+            ],
+            "FRAGMENT_SHADER.MEDIUM_FLOAT": [
+              127,
+              127,
+              23
+            ],
+            "FRAGMENT_SHADER.HIGH_FLOAT": [
+              127,
+              127,
+              23
+            ],
+            "FRAGMENT_SHADER.LOW_INT": [
+              31,
+              30,
+              0
+            ],
+            "FRAGMENT_SHADER.MEDIUM_INT": [
+              31,
+              30,
+              0
+            ],
+            "FRAGMENT_SHADER.HIGH_INT": [
+              31,
+              30,
+              0
+            ]
+          },
+          "contextAttributes": {
+            "alpha": true,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "default",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          }
+        },
+        "webgpu": {
+          "default": {
+            "available": true,
+            "requested": {},
+            "info": {
+              "vendor": "nvidia",
+              "architecture": "blackwell",
+              "device": "",
+              "description": "",
+              "subgroupMinSize": 32,
+              "subgroupMaxSize": 32,
+              "isFallbackAdapter": false
+            },
+            "features": [
+              "atomic-vec2u-min-max",
+              "bgra8unorm-storage",
+              "clip-distances",
+              "core-features-and-limits",
+              "depth-clip-control",
+              "depth32float-stencil8",
+              "dual-source-blending",
+              "float32-blendable",
+              "float32-filterable",
+              "indirect-first-instance",
+              "primitive-index",
+              "rg11b10ufloat-renderable",
+              "shader-f16",
+              "subgroup-size-control",
+              "subgroups",
+              "texture-component-swizzle",
+              "texture-compression-bc",
+              "texture-compression-bc-sliced-3d",
+              "texture-compression-unaligned",
+              "texture-formats-tier1",
+              "texture-formats-tier2",
+              "timestamp-query"
+            ],
+            "limits": {
+              "maxTextureDimension1D": 16384,
+              "maxTextureDimension2D": 16384,
+              "maxTextureDimension3D": 2048,
+              "maxTextureArrayLayers": 2048,
+              "maxBindGroups": 4,
+              "maxBindGroupsPlusVertexBuffers": 24,
+              "maxBindingsPerBindGroup": 1000,
+              "maxDynamicUniformBuffersPerPipelineLayout": 10,
+              "maxDynamicStorageBuffersPerPipelineLayout": 8,
+              "maxSampledTexturesPerShaderStage": 48,
+              "maxSamplersPerShaderStage": 16,
+              "maxStorageBuffersPerShaderStage": 16,
+              "maxStorageTexturesPerShaderStage": 8,
+              "maxUniformBuffersPerShaderStage": 12,
+              "maxUniformBufferBindingSize": 65536,
+              "maxStorageBufferBindingSize": 2147483644,
+              "minUniformBufferOffsetAlignment": 256,
+              "minStorageBufferOffsetAlignment": 256,
+              "maxVertexBuffers": 8,
+              "maxBufferSize": 2147483648,
+              "maxVertexAttributes": 30,
+              "maxVertexBufferArrayStride": 2048,
+              "maxInterStageShaderVariables": 28,
+              "maxColorAttachments": 8,
+              "maxColorAttachmentBytesPerSample": 128,
+              "maxComputeWorkgroupStorageSize": 32768,
+              "maxComputeInvocationsPerWorkgroup": 1024,
+              "maxComputeWorkgroupSizeX": 1024,
+              "maxComputeWorkgroupSizeY": 1024,
+              "maxComputeWorkgroupSizeZ": 64,
+              "maxComputeWorkgroupsPerDimension": 65535,
+              "maxImmediateSize": 64,
+              "maxStorageBuffersInFragmentStage": 16,
+              "maxStorageTexturesInFragmentStage": 8,
+              "maxStorageBuffersInVertexStage": 16,
+              "maxStorageTexturesInVertexStage": 8
+            }
+          },
+          "lowPower": {
+            "available": true,
+            "requested": {
+              "powerPreference": "low-power"
+            },
+            "info": {
+              "vendor": "nvidia",
+              "architecture": "blackwell",
+              "device": "",
+              "description": "",
+              "subgroupMinSize": 32,
+              "subgroupMaxSize": 32,
+              "isFallbackAdapter": false
+            },
+            "features": [
+              "atomic-vec2u-min-max",
+              "bgra8unorm-storage",
+              "clip-distances",
+              "core-features-and-limits",
+              "depth-clip-control",
+              "depth32float-stencil8",
+              "dual-source-blending",
+              "float32-blendable",
+              "float32-filterable",
+              "indirect-first-instance",
+              "primitive-index",
+              "rg11b10ufloat-renderable",
+              "shader-f16",
+              "subgroup-size-control",
+              "subgroups",
+              "texture-component-swizzle",
+              "texture-compression-bc",
+              "texture-compression-bc-sliced-3d",
+              "texture-compression-unaligned",
+              "texture-formats-tier1",
+              "texture-formats-tier2",
+              "timestamp-query"
+            ],
+            "limits": {
+              "maxTextureDimension1D": 16384,
+              "maxTextureDimension2D": 16384,
+              "maxTextureDimension3D": 2048,
+              "maxTextureArrayLayers": 2048,
+              "maxBindGroups": 4,
+              "maxBindGroupsPlusVertexBuffers": 24,
+              "maxBindingsPerBindGroup": 1000,
+              "maxDynamicUniformBuffersPerPipelineLayout": 10,
+              "maxDynamicStorageBuffersPerPipelineLayout": 8,
+              "maxSampledTexturesPerShaderStage": 48,
+              "maxSamplersPerShaderStage": 16,
+              "maxStorageBuffersPerShaderStage": 16,
+              "maxStorageTexturesPerShaderStage": 8,
+              "maxUniformBuffersPerShaderStage": 12,
+              "maxUniformBufferBindingSize": 65536,
+              "maxStorageBufferBindingSize": 2147483644,
+              "minUniformBufferOffsetAlignment": 256,
+              "minStorageBufferOffsetAlignment": 256,
+              "maxVertexBuffers": 8,
+              "maxBufferSize": 2147483648,
+              "maxVertexAttributes": 30,
+              "maxVertexBufferArrayStride": 2048,
+              "maxInterStageShaderVariables": 28,
+              "maxColorAttachments": 8,
+              "maxColorAttachmentBytesPerSample": 128,
+              "maxComputeWorkgroupStorageSize": 32768,
+              "maxComputeInvocationsPerWorkgroup": 1024,
+              "maxComputeWorkgroupSizeX": 1024,
+              "maxComputeWorkgroupSizeY": 1024,
+              "maxComputeWorkgroupSizeZ": 64,
+              "maxComputeWorkgroupsPerDimension": 65535,
+              "maxImmediateSize": 64,
+              "maxStorageBuffersInFragmentStage": 16,
+              "maxStorageTexturesInFragmentStage": 8,
+              "maxStorageBuffersInVertexStage": 16,
+              "maxStorageTexturesInVertexStage": 8
+            }
+          },
+          "highPerformance": {
+            "available": true,
+            "requested": {
+              "powerPreference": "high-performance"
+            },
+            "info": {
+              "vendor": "nvidia",
+              "architecture": "blackwell",
+              "device": "",
+              "description": "",
+              "subgroupMinSize": 32,
+              "subgroupMaxSize": 32,
+              "isFallbackAdapter": false
+            },
+            "features": [
+              "atomic-vec2u-min-max",
+              "bgra8unorm-storage",
+              "clip-distances",
+              "core-features-and-limits",
+              "depth-clip-control",
+              "depth32float-stencil8",
+              "dual-source-blending",
+              "float32-blendable",
+              "float32-filterable",
+              "indirect-first-instance",
+              "primitive-index",
+              "rg11b10ufloat-renderable",
+              "shader-f16",
+              "subgroup-size-control",
+              "subgroups",
+              "texture-component-swizzle",
+              "texture-compression-bc",
+              "texture-compression-bc-sliced-3d",
+              "texture-compression-unaligned",
+              "texture-formats-tier1",
+              "texture-formats-tier2",
+              "timestamp-query"
+            ],
+            "limits": {
+              "maxTextureDimension1D": 16384,
+              "maxTextureDimension2D": 16384,
+              "maxTextureDimension3D": 2048,
+              "maxTextureArrayLayers": 2048,
+              "maxBindGroups": 4,
+              "maxBindGroupsPlusVertexBuffers": 24,
+              "maxBindingsPerBindGroup": 1000,
+              "maxDynamicUniformBuffersPerPipelineLayout": 10,
+              "maxDynamicStorageBuffersPerPipelineLayout": 8,
+              "maxSampledTexturesPerShaderStage": 48,
+              "maxSamplersPerShaderStage": 16,
+              "maxStorageBuffersPerShaderStage": 16,
+              "maxStorageTexturesPerShaderStage": 8,
+              "maxUniformBuffersPerShaderStage": 12,
+              "maxUniformBufferBindingSize": 65536,
+              "maxStorageBufferBindingSize": 2147483644,
+              "minUniformBufferOffsetAlignment": 256,
+              "minStorageBufferOffsetAlignment": 256,
+              "maxVertexBuffers": 8,
+              "maxBufferSize": 2147483648,
+              "maxVertexAttributes": 30,
+              "maxVertexBufferArrayStride": 2048,
+              "maxInterStageShaderVariables": 28,
+              "maxColorAttachments": 8,
+              "maxColorAttachmentBytesPerSample": 128,
+              "maxComputeWorkgroupStorageSize": 32768,
+              "maxComputeInvocationsPerWorkgroup": 1024,
+              "maxComputeWorkgroupSizeX": 1024,
+              "maxComputeWorkgroupSizeY": 1024,
+              "maxComputeWorkgroupSizeZ": 64,
+              "maxComputeWorkgroupsPerDimension": 65535,
+              "maxImmediateSize": 64,
+              "maxStorageBuffersInFragmentStage": 16,
+              "maxStorageTexturesInFragmentStage": 8,
+              "maxStorageBuffersInVertexStage": 16,
+              "maxStorageTexturesInVertexStage": 8
+            }
+          },
+          "compatibility": {
+            "available": true,
+            "requested": {
+              "featureLevel": "compatibility"
+            },
+            "info": {
+              "vendor": "nvidia",
+              "architecture": "blackwell",
+              "device": "",
+              "description": "",
+              "subgroupMinSize": 32,
+              "subgroupMaxSize": 32,
+              "isFallbackAdapter": false
+            },
+            "features": [
+              "atomic-vec2u-min-max",
+              "bgra8unorm-storage",
+              "clip-distances",
+              "core-features-and-limits",
+              "depth-clip-control",
+              "depth32float-stencil8",
+              "dual-source-blending",
+              "float32-blendable",
+              "float32-filterable",
+              "indirect-first-instance",
+              "primitive-index",
+              "rg11b10ufloat-renderable",
+              "shader-f16",
+              "subgroup-size-control",
+              "subgroups",
+              "texture-component-swizzle",
+              "texture-compression-bc",
+              "texture-compression-bc-sliced-3d",
+              "texture-compression-unaligned",
+              "texture-formats-tier1",
+              "texture-formats-tier2",
+              "timestamp-query"
+            ],
+            "limits": {
+              "maxTextureDimension1D": 16384,
+              "maxTextureDimension2D": 16384,
+              "maxTextureDimension3D": 2048,
+              "maxTextureArrayLayers": 2048,
+              "maxBindGroups": 4,
+              "maxBindGroupsPlusVertexBuffers": 24,
+              "maxBindingsPerBindGroup": 1000,
+              "maxDynamicUniformBuffersPerPipelineLayout": 10,
+              "maxDynamicStorageBuffersPerPipelineLayout": 8,
+              "maxSampledTexturesPerShaderStage": 48,
+              "maxSamplersPerShaderStage": 16,
+              "maxStorageBuffersPerShaderStage": 16,
+              "maxStorageTexturesPerShaderStage": 8,
+              "maxUniformBuffersPerShaderStage": 12,
+              "maxUniformBufferBindingSize": 65536,
+              "maxStorageBufferBindingSize": 2147483644,
+              "minUniformBufferOffsetAlignment": 256,
+              "minStorageBufferOffsetAlignment": 256,
+              "maxVertexBuffers": 8,
+              "maxBufferSize": 2147483648,
+              "maxVertexAttributes": 30,
+              "maxVertexBufferArrayStride": 2048,
+              "maxInterStageShaderVariables": 28,
+              "maxColorAttachments": 8,
+              "maxColorAttachmentBytesPerSample": 128,
+              "maxComputeWorkgroupStorageSize": 32768,
+              "maxComputeInvocationsPerWorkgroup": 1024,
+              "maxComputeWorkgroupSizeX": 1024,
+              "maxComputeWorkgroupSizeY": 1024,
+              "maxComputeWorkgroupSizeZ": 64,
+              "maxComputeWorkgroupsPerDimension": 65535,
+              "maxImmediateSize": 64,
+              "maxStorageBuffersInFragmentStage": 16,
+              "maxStorageTexturesInFragmentStage": 8,
+              "maxStorageBuffersInVertexStage": 16,
+              "maxStorageTexturesInVertexStage": 8
+            }
+          },
+          "wgslLanguageFeatures": [
+            "buffer_view",
+            "immediate_address_space",
+            "linear_indexing",
+            "packed_4x8_integer_dot_product",
+            "pointer_composite_access",
+            "readonly_and_readwrite_storage_textures",
+            "subgroup_id",
+            "subgroup_uniformity",
+            "swizzle_assignment",
+            "texture_and_sampler_let",
+            "texture_formats_tier1",
+            "uniform_buffer_standard_layout",
+            "unrestricted_pointer_parameters"
+          ],
+          "preferredCanvasFormat": "bgra8unorm"
+        }
+      },
+      "B": {
+        "webgpu": {
+          "stage": "compute",
+          "inputs": 65536,
+          "inputsSha256": "3a4f627bce2d5c7f51827c06bb1c47f34c18fec194d4c4a6626611b1209e31b7",
+          "functions": [
+            {
+              "function": "sin",
+              "domain": "normal fp32 inputs in the function domain",
+              "inDomain": 33942,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 4284,
+              "nanInDomain": 0,
+              "metric": "abs",
+              "maxUlp": null,
+              "meanUlp": null,
+              "maxAbsError": 3.2240367676961146e-7,
+              "outputSha256": "846d65a6a7aa28f076adccd1a61299485b2a7e7b80edea701ee64f64f0c28ad8"
+            },
+            {
+              "function": "cos",
+              "domain": "normal fp32 inputs in the function domain",
+              "inDomain": 33942,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 13189,
+              "nanInDomain": 0,
+              "metric": "abs",
+              "maxUlp": null,
+              "meanUlp": null,
+              "maxAbsError": 3.8022887333122313e-7,
+              "outputSha256": "f9e78b4e55d791d463cdbbcf2c61224666fa75f970cd2f21a8ad7a5b6dbd75a6"
+            },
+            {
+              "function": "tan",
+              "domain": "normal fp32 inputs in the function domain",
+              "inDomain": 24568,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 969,
+              "nanInDomain": 0,
+              "metric": "ulp",
+              "maxUlp": 876954855,
+              "meanUlp": 118833572.2909,
+              "maxAbsError": null,
+              "outputSha256": "753fa06132b6b4df85ef3cf94af4f7a42606ac703142e2b32c2e8d8de0fb30bc"
+            },
+            {
+              "function": "exp",
+              "domain": "normal fp32 inputs in the function domain",
+              "inDomain": 48759,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 24198,
+              "nanInDomain": 0,
+              "metric": "ulp",
+              "maxUlp": 59,
+              "meanUlp": 3.4828,
+              "maxAbsError": null,
+              "outputSha256": "88034d7df4f2a8103494856070d97d96dce9b98badcd06491327560f021042cb"
+            },
+            {
+              "function": "exp2",
+              "domain": "normal fp32 inputs in the function domain",
+              "inDomain": 52307,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 33047,
+              "nanInDomain": 0,
+              "metric": "ulp",
+              "maxUlp": 2,
+              "meanUlp": 0.3722,
+              "maxAbsError": null,
+              "outputSha256": "1758bfeb70573ee1a8baac05105dec627ceee0cdd4603394466fdbbab7db0ad0"
+            },
+            {
+              "function": "log",
+              "domain": "normal fp32 inputs in the function domain",
+              "inDomain": 40908,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 20611,
+              "nanInDomain": 0,
+              "metric": "ulp",
+              "maxUlp": 40432,
+              "meanUlp": 2.0888,
+              "maxAbsError": null,
+              "outputSha256": "031378f947592aebfcfc19d443edaabe44b2680ad14d20a7d9ac206a4f6f8862"
+            },
+            {
+              "function": "log2",
+              "domain": "normal fp32 inputs in the function domain",
+              "inDomain": 40908,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 20402,
+              "nanInDomain": 0,
+              "metric": "ulp",
+              "maxUlp": 29166,
+              "meanUlp": 1.7534,
+              "maxAbsError": null,
+              "outputSha256": "6c387ce43616825be20d95ba63d36f6b0aed9832f5f14b01648dd7b19649b42e"
+            },
+            {
+              "function": "sqrt",
+              "domain": "normal fp32 inputs in the function domain",
+              "inDomain": 40908,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 34088,
+              "nanInDomain": 0,
+              "metric": "ulp",
+              "maxUlp": 1,
+              "meanUlp": 0.1667,
+              "maxAbsError": null,
+              "outputSha256": "574384d2980ff2483883f31b5b75eada95ecadff82f0baa00689a4ccf489fefe"
+            },
+            {
+              "function": "inverseSqrt",
+              "domain": "normal fp32 inputs in the function domain",
+              "inDomain": 40908,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 31682,
+              "nanInDomain": 0,
+              "metric": "ulp",
+              "maxUlp": 1,
+              "meanUlp": 0.2255,
+              "maxAbsError": null,
+              "outputSha256": "29be1cf4f2527fe2cad527f6827643e9130848e4d109bafd792c4a256e0bc48b"
+            },
+            {
+              "function": "atan",
+              "domain": "normal fp32 inputs in the function domain",
+              "inDomain": 65489,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 61616,
+              "nanInDomain": 0,
+              "metric": "ulp",
+              "maxUlp": 1,
+              "meanUlp": 0.0591,
+              "maxAbsError": null,
+              "outputSha256": "2c8f25c8d3981a9a148edeb20e965db46f8aa6a25588bc3e1b0395433250f21b"
+            }
+          ],
+          "special": {
+            "fmaContraction": "0x00000000",
+            "denormalInputTimesOne": "0x00000000",
+            "denormalProduct": "0x00000000",
+            "zeroDivZero": "0x7fffffff",
+            "oneDivThree": "0x3eaaaaab",
+            "sqrt2": "0x3fb504f3",
+            "overflowProduct": "0x7f800000",
+            "minNaN1": "0x3f800000",
+            "interpretation": {
+              "fmaContracted": false,
+              "denormalInputFlushed": true,
+              "denormalOutputFlushed": true,
+              "divisionCorrectlyRounded": true,
+              "sqrtCorrectlyRounded": true
+            }
+          }
+        },
+        "webgpuFilterWeights": {
+          "positions": 257,
+          "distinctWeights": 257,
+          "impliedSubtexelBits": 8,
+          "weights": [
+            0,
+            0.003906309604644775,
+            0.00781261920928955,
+            0.011718928813934326,
+            0.0156252384185791,
+            0.019531548023223877,
+            0.023437857627868652,
+            0.027344167232513428,
+            0.0312504768371582,
+            0.03515678644180298,
+            0.039063096046447754,
+            0.04296940565109253,
+            0.046875715255737305,
+            0.05078202486038208,
+            0.054688334465026855,
+            0.05859464406967163,
+            0.0625009536743164,
+            0.06640726327896118,
+            0.07031357288360596,
+            0.07421988248825073,
+            0.07812619209289551,
+            0.08203250169754028,
+            0.08593881130218506,
+            0.08984512090682983,
+            0.09375143051147461,
+            0.09765774011611938,
+            0.10156404972076416,
+            0.10547035932540894,
+            0.10937666893005371,
+            0.11328297853469849,
+            0.11718928813934326,
+            0.12109559774398804,
+            0.1250019073486328,
+            0.1289082169532776,
+            0.13281452655792236,
+            0.13672083616256714,
+            0.14062714576721191,
+            0.1445334553718567,
+            0.14843976497650146,
+            0.15234607458114624,
+            0.15625238418579102,
+            0.1601586937904358,
+            0.16406500339508057,
+            0.16797131299972534,
+            0.17187762260437012,
+            0.1757839322090149,
+            0.17969024181365967,
+            0.18359655141830444,
+            0.18750286102294922,
+            0.191409170627594,
+            0.19531548023223877,
+            0.19922178983688354,
+            0.20312809944152832,
+            0.2070344090461731,
+            0.21094071865081787,
+            0.21484702825546265,
+            0.21875333786010742,
+            0.2226596474647522,
+            0.22656595706939697,
+            0.23047226667404175,
+            0.23437857627868652,
+            0.2382848858833313,
+            0.24219119548797607,
+            0.24609750509262085,
+            0.2500038146972656,
+            0.2539101243019104,
+            0.2578164339065552,
+            0.26172274351119995,
+            0.2656290531158447,
+            0.2695353627204895,
+            0.2734416723251343,
+            0.27734798192977905,
+            0.28125429153442383,
+            0.2851606011390686,
+            0.2890669107437134,
+            0.29297322034835815,
+            0.29687952995300293,
+            0.3007858395576477,
+            0.3046921491622925,
+            0.30859845876693726,
+            0.31250476837158203,
+            0.3164110779762268,
+            0.3203173875808716,
+            0.32422369718551636,
+            0.32813000679016113,
+            0.3320363163948059,
+            0.3359426259994507,
+            0.33984893560409546,
+            0.34375524520874023,
+            0.347661554813385,
+            0.3515678644180298,
+            0.35547417402267456,
+            0.35938048362731934,
+            0.3632867932319641,
+            0.3671931028366089,
+            0.37109941244125366,
+            0.37500572204589844,
+            0.3789120316505432,
+            0.382818341255188,
+            0.38672465085983276,
+            0.39063096046447754,
+            0.3945372700691223,
+            0.3984435796737671,
+            0.40234988927841187,
+            0.40625619888305664,
+            0.4101625084877014,
+            0.4140688180923462,
+            0.41797512769699097,
+            0.42188143730163574,
+            0.4257877469062805,
+            0.4296940565109253,
+            0.43360036611557007,
+            0.43750667572021484,
+            0.4414129853248596,
+            0.4453192949295044,
+            0.44922560453414917,
+            0.45313191413879395,
+            0.4570382237434387,
+            0.4609445333480835,
+            0.46485084295272827,
+            0.46875715255737305,
+            0.4726634621620178,
+            0.4765697717666626,
+            0.4804760813713074,
+            0.48438239097595215,
+            0.4882887005805969,
+            0.4921950101852417,
+            0.4961013197898865,
+            0.5000076293945312,
+            0.5038986802101135,
+            0.5078049898147583,
+            0.5117112994194031,
+            0.5156176090240479,
+            0.5195239186286926,
+            0.5234302282333374,
+            0.5273365378379822,
+            0.531242847442627,
+            0.5351491570472717,
+            0.5390554666519165,
+            0.5429617762565613,
+            0.546868085861206,
+            0.5507743954658508,
+            0.5546807050704956,
+            0.5585870146751404,
+            0.5624933242797852,
+            0.5663996338844299,
+            0.5703059434890747,
+            0.5742122530937195,
+            0.5781185626983643,
+            0.582024872303009,
+            0.5859311819076538,
+            0.5898374915122986,
+            0.5937438011169434,
+            0.5976501107215881,
+            0.6015564203262329,
+            0.6054627299308777,
+            0.6093690395355225,
+            0.6132753491401672,
+            0.617181658744812,
+            0.6210879683494568,
+            0.6249942779541016,
+            0.6289005875587463,
+            0.6328068971633911,
+            0.6367132067680359,
+            0.6406195163726807,
+            0.6445258259773254,
+            0.6484321355819702,
+            0.652338445186615,
+            0.6562447547912598,
+            0.6601510643959045,
+            0.6640573740005493,
+            0.6679636836051941,
+            0.6718699932098389,
+            0.6757763028144836,
+            0.6796826124191284,
+            0.6835889220237732,
+            0.687495231628418,
+            0.6914015412330627,
+            0.6953078508377075,
+            0.6992141604423523,
+            0.7031204700469971,
+            0.7070267796516418,
+            0.7109330892562866,
+            0.7148393988609314,
+            0.7187457084655762,
+            0.722652018070221,
+            0.7265583276748657,
+            0.7304646372795105,
+            0.7343709468841553,
+            0.7382772564888,
+            0.7421835660934448,
+            0.7460898756980896,
+            0.7499961853027344,
+            0.7539024949073792,
+            0.7578088045120239,
+            0.7617151141166687,
+            0.7656214237213135,
+            0.7695277333259583,
+            0.773434042930603,
+            0.7773403525352478,
+            0.7812466621398926,
+            0.7851529717445374,
+            0.7890592813491821,
+            0.7929655909538269,
+            0.7968719005584717,
+            0.8007782101631165,
+            0.8046845197677612,
+            0.808590829372406,
+            0.8124971389770508,
+            0.8164034485816956,
+            0.8203097581863403,
+            0.8242160677909851,
+            0.8281223773956299,
+            0.8320286870002747,
+            0.8359349966049194,
+            0.8398413062095642,
+            0.843747615814209,
+            0.8476539254188538,
+            0.8515602350234985,
+            0.8554665446281433,
+            0.8593728542327881,
+            0.8632791638374329,
+            0.8671854734420776,
+            0.8710917830467224,
+            0.8749980926513672,
+            0.878904402256012,
+            0.8828107118606567,
+            0.8867170214653015,
+            0.8906233310699463,
+            0.8945296406745911,
+            0.8984359502792358,
+            0.9023422598838806,
+            0.9062485694885254,
+            0.9101548790931702,
+            0.9140611886978149,
+            0.9179674983024597,
+            0.9218738079071045,
+            0.9257801175117493,
+            0.929686427116394,
+            0.9335927367210388,
+            0.9374990463256836,
+            0.9414053559303284,
+            0.9453116655349731,
+            0.9492179751396179,
+            0.9531242847442627,
+            0.9570305943489075,
+            0.9609369039535522,
+            0.964843213558197,
+            0.9687495231628418,
+            0.9726558327674866,
+            0.9765621423721313,
+            0.9804684519767761,
+            0.9843747615814209,
+            0.9882810711860657,
+            0.9921873807907104,
+            0.9960936903953552,
+            1
+          ]
+        },
+        "webgl": {
+          "stage": "vertex (transform feedback)",
+          "inputs": 65536,
+          "functions": [
+            {
+              "function": "sin",
+              "domain": "normal fp32 inputs in the function domain",
+              "inDomain": 33942,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 4284,
+              "nanInDomain": 0,
+              "metric": "abs",
+              "maxUlp": null,
+              "meanUlp": null,
+              "maxAbsError": 3.2240367676961146e-7,
+              "outputSha256": "846d65a6a7aa28f076adccd1a61299485b2a7e7b80edea701ee64f64f0c28ad8"
+            },
+            {
+              "function": "cos",
+              "domain": "normal fp32 inputs in the function domain",
+              "inDomain": 33942,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 13189,
+              "nanInDomain": 0,
+              "metric": "abs",
+              "maxUlp": null,
+              "meanUlp": null,
+              "maxAbsError": 3.8022887333122313e-7,
+              "outputSha256": "f9e78b4e55d791d463cdbbcf2c61224666fa75f970cd2f21a8ad7a5b6dbd75a6"
+            },
+            {
+              "function": "tan",
+              "domain": "normal fp32 inputs in the function domain",
+              "inDomain": 24568,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 969,
+              "nanInDomain": 0,
+              "metric": "ulp",
+              "maxUlp": 876954855,
+              "meanUlp": 118833572.2909,
+              "maxAbsError": null,
+              "outputSha256": "753fa06132b6b4df85ef3cf94af4f7a42606ac703142e2b32c2e8d8de0fb30bc"
+            },
+            {
+              "function": "exp",
+              "domain": "normal fp32 inputs in the function domain",
+              "inDomain": 48759,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 24198,
+              "nanInDomain": 0,
+              "metric": "ulp",
+              "maxUlp": 59,
+              "meanUlp": 3.4828,
+              "maxAbsError": null,
+              "outputSha256": "88034d7df4f2a8103494856070d97d96dce9b98badcd06491327560f021042cb"
+            },
+            {
+              "function": "exp2",
+              "domain": "normal fp32 inputs in the function domain",
+              "inDomain": 52307,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 33047,
+              "nanInDomain": 0,
+              "metric": "ulp",
+              "maxUlp": 2,
+              "meanUlp": 0.3722,
+              "maxAbsError": null,
+              "outputSha256": "1758bfeb70573ee1a8baac05105dec627ceee0cdd4603394466fdbbab7db0ad0"
+            },
+            {
+              "function": "log",
+              "domain": "normal fp32 inputs in the function domain",
+              "inDomain": 40908,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 20611,
+              "nanInDomain": 0,
+              "metric": "ulp",
+              "maxUlp": 40432,
+              "meanUlp": 2.0888,
+              "maxAbsError": null,
+              "outputSha256": "031378f947592aebfcfc19d443edaabe44b2680ad14d20a7d9ac206a4f6f8862"
+            },
+            {
+              "function": "log2",
+              "domain": "normal fp32 inputs in the function domain",
+              "inDomain": 40908,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 20402,
+              "nanInDomain": 0,
+              "metric": "ulp",
+              "maxUlp": 29166,
+              "meanUlp": 1.7534,
+              "maxAbsError": null,
+              "outputSha256": "6c387ce43616825be20d95ba63d36f6b0aed9832f5f14b01648dd7b19649b42e"
+            },
+            {
+              "function": "sqrt",
+              "domain": "normal fp32 inputs in the function domain",
+              "inDomain": 40908,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 34088,
+              "nanInDomain": 0,
+              "metric": "ulp",
+              "maxUlp": 1,
+              "meanUlp": 0.1667,
+              "maxAbsError": null,
+              "outputSha256": "574384d2980ff2483883f31b5b75eada95ecadff82f0baa00689a4ccf489fefe"
+            },
+            {
+              "function": "inverseSqrt",
+              "domain": "normal fp32 inputs in the function domain",
+              "inDomain": 40908,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 31682,
+              "nanInDomain": 0,
+              "metric": "ulp",
+              "maxUlp": 1,
+              "meanUlp": 0.2255,
+              "maxAbsError": null,
+              "outputSha256": "29be1cf4f2527fe2cad527f6827643e9130848e4d109bafd792c4a256e0bc48b"
+            },
+            {
+              "function": "atan",
+              "domain": "normal fp32 inputs in the function domain",
+              "inDomain": 65489,
+              "denormalInputs": 47,
+              "denormalInputsActingAsZero": 47,
+              "bitExactVsCorrectlyRounded": 9194,
+              "nanInDomain": 0,
+              "metric": "ulp",
+              "maxUlp": 2248,
+              "meanUlp": 434.1727,
+              "maxAbsError": null,
+              "outputSha256": "587f6cc7eb9c3b87704543343c2749b71e7fa4010161733fbbe26b425f48e212"
+            }
+          ],
+          "special": {
+            "fmaContraction": "0x33800000",
+            "denormalInputTimesOne": "0x00000000",
+            "denormalProduct": "0x00000000",
+            "zeroDivZero": "0x7fffffff",
+            "oneDivThree": "0x3eaaaaab",
+            "sqrt2": "0x3fb504f3",
+            "overflowProduct": "0x7f800000",
+            "minNaN1": "0x3f800000",
+            "interpretation": {
+              "fmaContracted": true,
+              "denormalInputFlushed": true,
+              "denormalOutputFlushed": true,
+              "divisionCorrectlyRounded": true,
+              "sqrtCorrectlyRounded": true
+            }
+          }
+        }
+      },
+      "pixels": {
+        "scenes": [
+          {
+            "scene": "webgl-triangles-msaa",
+            "variant": "kit-v0: 48 thin triangles, explicit 4x MSAA renderbuffer resolved by blit",
+            "width": 256,
+            "height": 256,
+            "rgbaSha256": "dfaae919639f867540efc2ebd1c7a7610233b17d8686306d3e8faa5197fb0c96",
+            "png": "cap-2026-12-20-nvidia-2c05-edge159-d3d11-011906/webgl-triangles-msaa.png"
+          },
+          {
+            "scene": "webgl-precision",
+            "variant": "kit-v0: full-screen highp transcendental/fract hash shader",
+            "width": 256,
+            "height": 256,
+            "rgbaSha256": "0cc86cd3389db90ab278475368269a011f01e2e3fb99c6902ccbc653739872cc",
+            "png": "cap-2026-12-20-nvidia-2c05-edge159-d3d11-011906/webgl-precision.png"
+          },
+          {
+            "scene": "webgl-texture-filtering",
+            "variant": "kit-v0: receding checkerboard, trilinear + 16x anisotropic",
+            "width": 256,
+            "height": 256,
+            "rgbaSha256": "952de90c2d6a80ac1196b4aae57ad88b6a623ebe1656cbdff89437afcce01499",
+            "png": "cap-2026-12-20-nvidia-2c05-edge159-d3d11-011906/webgl-texture-filtering.png"
+          },
+          {
+            "scene": "webgpu-basic",
+            "variant": "kit-v0: vertex-colour triangle, 4x MSAA resolve, rgba8unorm",
+            "width": 256,
+            "height": 256,
+            "rgbaSha256": "4c8c615dc99b835fa7c48faaeae935c8db9ce5a48be68c46a98b39c817d9d57c",
+            "png": "cap-2026-12-20-nvidia-2c05-edge159-d3d11-011906/webgpu-basic.png"
+          },
+          {
+            "scene": "canvas2d-paths",
+            "variant": "kit-v0: gradient, arc, bezier, shadowed rect (no text)",
+            "width": 300,
+            "height": 150,
+            "rgbaSha256": "75057e01b312c54b80c06be642588acfb80a4f6d699f995afae8bca65592f539",
+            "png": "cap-2026-12-20-nvidia-2c05-edge159-d3d11-011906/canvas2d-paths.png"
+          }
+        ]
+      },
+      "D": {
+        "webgpu": {
+          "fmaThroughput": {
+            "unit": "GFLOP/s",
+            "wallMs": 29.899999991059303,
+            "gflopsWall": 9193.2,
+            "timestampMs": 28.114944,
+            "gflopsTimestamp": 9776.9,
+            "repeats": 5
+          },
+          "copyBandwidth": {
+            "unit": "GB/s (bytes read + written)",
+            "wallMs": 10.100000008940697,
+            "gbps": 637.9,
+            "repeats": 5
+          }
+        },
+        "webgl": {
+          "blendFillRate": {
+            "unit": "Gpixel/s",
+            "wallMs": 8.700000002980232,
+            "gpixps": 246.84,
+            "repeats": 5
+          },
+          "drawCallOverhead": {
+            "unit": "microseconds per draw",
+            "wallMs": 2.7999999970197678,
+            "usPerDraw": 0.14,
+            "repeats": 5
+          },
+          "shaderCompileLink": {
+            "unit": "ms per program (compile, link, first draw)",
+            "medianMs": 4.8,
+            "firstMs": 5.3,
+            "programs": 12
+          }
+        },
+        "timestampQueryAvailable": true,
+        "timerResolutionMs": 0.1,
+        "crossOriginIsolated": false
+      },
+      "E": {
+        "decodingInfo": {
+          "h264-high@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "h264-high@2160p60": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "hevc-main@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "hevc-main@2160p60": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "hevc-main10@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "hevc-main10@2160p60": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "vp9-p0@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "vp9-p0@2160p60": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "vp9-p2-10bit@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "vp9-p2-10bit@2160p60": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "av1-main-8bit@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "av1-main-8bit@2160p60": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "av1-main-10bit@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          },
+          "av1-main-10bit@2160p60": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": true
+          }
+        },
+        "encodingInfo": {
+          "webrtc:h264@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": false
+          },
+          "webrtc:vp8@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": false
+          },
+          "webrtc:vp9@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": false
+          },
+          "webrtc:av1@1080p30": {
+            "supported": true,
+            "smooth": true,
+            "powerEfficient": false
+          },
+          "webrtc:hevc@1080p30": {
+            "supported": false,
+            "smooth": false,
+            "powerEfficient": false
+          },
+          "record:vp9@1080p30": {
+            "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+          },
+          "record:h264@1080p30": {
+            "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+          },
+          "record:av1@1080p30": {
+            "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+          }
+        },
+        "videoDecoderConfig": {
+          "h264:prefer-hardware": true,
+          "h264:prefer-software": true,
+          "hevc:prefer-hardware": true,
+          "hevc:prefer-software": false,
+          "vp9:prefer-hardware": true,
+          "vp9:prefer-software": true,
+          "av1:prefer-hardware": true,
+          "av1:prefer-software": true
+        },
+        "videoEncoderConfig": {
+          "h264:prefer-hardware": true,
+          "h264:prefer-software": true,
+          "hevc:prefer-hardware": false,
+          "hevc:prefer-software": false,
+          "vp9:prefer-hardware": false,
+          "vp9:prefer-software": true,
+          "av1:prefer-hardware": true,
+          "av1:prefer-software": true
+        }
+      }
+    },
+    "timingsMs": {
+      "webgl2": 228.6,
+      "webgl1": 9.8,
+      "webgpu-adapter": 78.5,
+      "webgpu-adapter-low-power": 6.3,
+      "webgpu-adapter-high-performance": 0.2,
+      "webgpu-adapter-compat": 0.1,
+      "webgpu-device": 23.2,
+      "numerics-webgpu": 462.3,
+      "filter-weights-webgpu": 18,
+      "numerics-webgl": 44.2,
+      "scene-webgl-triangles-msaa": 14.6,
+      "scene-webgl-precision": 9.9,
+      "scene-webgl-texture-filtering": 9.5,
+      "scene-webgpu-basic": 23.7,
+      "scene-canvas2d-paths": 69.7,
+      "bench-webgpu": 277.1,
+      "bench-webgl": 136.9,
+      "media": 497.2
+    },
+    "totalMs": 2253.6,
+    "errors": {}
+  },
+  "pageError": null,
+  "systemInfo": {
+    "devices": [
+      {
+        "vendorId": 4318,
+        "deviceId": 11269,
+        "subSysId": 2314473539,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 5070 Ti",
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.16.2147"
+      },
+      {
+        "vendorId": 5140,
+        "deviceId": 140,
+        "subSysId": 0,
+        "revision": 0,
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver",
+        "driverVendor": "Microsoft",
+        "driverVersion": "10.0.26100.10248"
+      }
+    ],
+    "featureStatus": {
+      "2d_canvas": "enabled",
+      "direct_rendering_display_compositor": "disabled_off_ok",
+      "gpu_compositing": "enabled",
+      "multiple_raster_threads": "enabled_on",
+      "opengl": "enabled_on",
+      "rasterization": "enabled",
+      "skia_graphite": "enabled_on",
+      "trees_in_viz": "disabled_off",
+      "video_decode": "enabled",
+      "video_encode": "enabled",
+      "webgl": "enabled",
+      "webgpu": "enabled",
+      "webnn": "disabled_off"
+    },
+    "driverBugWorkarounds": [
+      "disable_d3d11_vp9_ksvc_decoding",
+      "disable_graphite_d3d11_delay_flush",
+      "disabled_extension_GL_KHR_blend_equation_advanced",
+      "disabled_extension_GL_KHR_blend_equation_advanced_coherent",
+      "enable_webgl_timer_query_extensions",
+      "exit_on_context_lost",
+      "use_g22_topleft_color_space_for_yuv_vp"
+    ],
+    "auxAttributes": {
+      "glImplementationParts": "(gl=egl-angle,angle=d3d11)",
+      "glVendor": "Google Inc. (NVIDIA)",
+      "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2147)",
+      "glVersion": "OpenGL ES 3.0 (ANGLE 2.1.49393 git hash: f009ba7e446e)",
+      "directRenderingVersion": "",
+      "inProcessGpu": false,
+      "passthroughCmdDecoder": true,
+      "canSupportThreadedTextureMailbox": false,
+      "sandboxed": true,
+      "optimus": false,
+      "amdSwitchable": false,
+      "displayType": "ANGLE_D3D11",
+      "skiaBackendType": "GraphiteDawnD3D11",
+      "targetCpuBits": 64,
+      "directMLFeatureLevel": "Not supported",
+      "dx12FeatureLevel": "Not supported",
+      "vulkanVersion": "Not supported"
+    },
+    "videoDecoding": [],
+    "videoEncoding": [],
+    "imageDecoding": null
+  },
+  "native": {
+    "tools": {
+      "nvidiaSmi": {
+        "name": "NVIDIA GeForce RTX 5070 Ti",
+        "driverVersion": "621.47",
+        "memoryTotalMiB": 16303,
+        "maxGraphicsClockMHz": 3090,
+        "maxMemoryClockMHz": 14001,
+        "pcieGenMax": 5,
+        "pcieWidthMax": 16,
+        "powerLimitW": 300
+      },
+      "vulkaninfo": {
+        "instanceVersion": "1.4.357",
+        "devices": [
+          {
+            "apiVersion": "1.4.357",
+            "driverVersion": "621.47.0.0",
+            "vendorID": "0x10de",
+            "deviceID": "0x2c05",
+            "deviceType": "PHYSICAL_DEVICE_TYPE_DISCRETE_GPU",
+            "deviceName": "NVIDIA GeForce RTX 5070 Ti",
+            "driverID": "DRIVER_ID_NVIDIA_PROPRIETARY",
+            "driverName": "NVIDIA",
+            "driverInfo": "621.47",
+            "conformanceVersion": "1.4.3.3"
+          }
+        ],
+        "excluded": [
+          "deviceUUID",
+          "driverUUID",
+          "deviceLUID"
+        ]
+      }
+    },
+    "planned": [
+      "D3D11 feature level and CheckFormatSupport table (native helper, not in v0.1.0)",
+      "D3D12 options (CheckFeatureSupport) for Dawn",
+      "full vulkaninfo --json minus identifiers"
+    ]
+  },
+  "sources": [
+    {
+      "kind": "probe",
+      "run": "research/gpu-dataset/pilot/captures/cap-2026-12-20-nvidia-2c05-edge159-d3d11-011906.json",
+      "host": "dev-win11-local"
+    }
+  ],
+  "review": "draft",
+  "privacy": {
+    "excluded": [
+      "command line and user-data-dir path",
+      "machine and user names",
+      "adapter LUIDs",
+      "PCI instance path and GPU serial/UUID",
+      "Vulkan deviceUUID/driverUUID/deviceLUID",
+      "IP address (nothing is uploaded)"
+    ]
+  }
+}

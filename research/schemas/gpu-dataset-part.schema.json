@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/gpu-dataset-part.schema.json",
+  "title": "Preview GPU part generated from GPU dataset records (plans/03-profiles-and-data.md section 2 format)",
+  "description": "One file per card under research/gpu-dataset/parts/gpu/<id>.json, written by tools/collectors/gpu-dataset/build-parts.mjs from research/gpu-dataset/records/*.json. kind/id/version/data/provenance follow the plans/03 part format. Every value in data comes from one record field; the provenance map gives, per JSON path, the record, the field, the field's provenance label (measured, public or inferred, copied unchanged from the record, never upgraded), its confidence, and for inferred values the rule id and status. A path without an entry inherits its nearest ancestor's entry (plans/03). meta carries the preview status and the record context; it is not profile data.",
+  "type": "object",
+  "required": ["kind", "id", "version", "data", "provenance", "meta"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "kind": { "const": "gpu" },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]{3,120}$" },
+    "version": { "type": "integer", "minimum": 1, "description": "Increments whenever data, provenance or meta change (plans/03 section 2); unchanged re-runs keep it" },
+    "data": { "$ref": "#/$defs/data" },
+    "provenance": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^data(\\.[A-Za-z0-9_+@-]+)+$" },
+      "additionalProperties": { "$ref": "#/$defs/provenanceEntry" }
+    },
+    "meta": { "$ref": "#/$defs/meta" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "meta": { "properties": { "recordClass": { "const": "inferred" } } } } },
+      "then": {
+        "properties": {
+          "meta": { "properties": { "reference": { "const": false } } },
+          "provenance": { "additionalProperties": { "properties": { "provenance": { "enum": ["public", "inferred"] } } } }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "hexId": { "type": "string", "pattern": "^0x[0-9a-f]{4}$" },
+    "backend": { "enum": ["d3d11", "d3d12", "metal", "vulkan", "opengl", "gles"] },
+    "family": { "enum": ["chromium", "gecko", "webkit"] },
+    "provenanceEntry": {
+      "type": "object",
+      "required": ["record", "field", "provenance", "confidence"],
+      "additionalProperties": false,
+      "properties": {
+        "record": { "type": "string", "pattern": "^research/gpu-dataset/records/[a-z0-9-]+\\.json#gpurec-[a-z0-9-]+$", "description": "Record file and record id" },
+        "field": { "type": "string", "pattern": "^[A-Za-z0-9_.:@+-]+$", "description": "Field key in the record's fields map" },
+        "provenance": { "$ref": "gpu-dataset-record.schema.json#/$defs/provenance" },
+        "confidence": { "$ref": "gpu-dataset-record.schema.json#/$defs/confidence" },
+        "method": { "type": "string", "pattern": "^R-[A-Z0-9-]+$", "description": "Inference rule id (phase0-plan.md section 3), inferred values only" },
+        "status": { "enum": ["unverified", "needs-probe", "needs-device", "blocked-licence"] },
+        "validFor": { "$ref": "gpu-dataset-record.schema.json#/$defs/validFor" }
+      },
+      "allOf": [
+        { "if": { "properties": { "provenance": { "const": "inferred" } } }, "then": { "required": ["method", "status"], "properties": { "confidence": { "properties": { "score": { "maximum": 0.9 } } } } } },
+        { "if": { "properties": { "provenance": { "enum": ["measured", "public"] } } }, "then": { "not": { "required": ["method"] } } }
+      ]
+    },
+    "webglBackend": {
+      "type": "object",
+      "description": "WebGL parameters (upper-case GL enum names, as in the plans/03 example) plus extensions, precision formats, context attributes, version strings and (WebGL 2) renderbuffer sample counts",
+      "propertyNames": { "anyOf": [{ "pattern": "^[A-Z][A-Z0-9_]*$" }, { "enum": ["extensions", "precision", "contextAttributes", "version", "renderbufferSampleCounts"] }] },
+      "properties": {
+        "extensions": { "type": "array", "items": { "type": "string" } },
+        "precision": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "integer" }, "minItems": 3, "maxItems": 3 } },
+        "contextAttributes": { "type": "object" },
+        "version": { "type": "object", "required": ["version", "shadingLanguageVersion"], "additionalProperties": false, "properties": { "version": { "type": "string" }, "shadingLanguageVersion": { "type": "string" } } },
+        "renderbufferSampleCounts": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "integer" } } }
+      }
+    },
+    "data": {
+      "type": "object",
+      "required": ["pci"],
+      "additionalProperties": false,
+      "properties": {
+        "pci": {
+          "type": "object",
+          "required": ["vendor", "device"],
+          "additionalProperties": false,
+          "properties": { "vendor": { "$ref": "#/$defs/hexId" }, "device": { "$ref": "#/$defs/hexId" } }
+        },
+        "identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "webgl": {
+              "type": "object",
+              "propertyNames": { "$ref": "#/$defs/family" },
+              "additionalProperties": {
+                "type": "object",
+                "propertyNames": { "$ref": "#/$defs/backend" },
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": { "unmaskedVendor": { "type": "string" }, "unmaskedRenderer": { "type": "string" }, "vendor": { "type": "string" }, "renderer": { "type": "string" } }
+                }
+              }
+            }
+          }
+        },
+        "webgl": { "type": "object", "propertyNames": { "$ref": "#/$defs/backend" }, "additionalProperties": { "$ref": "#/$defs/webglBackend" } },
+        "webgl2": { "type": "object", "propertyNames": { "$ref": "#/$defs/backend" }, "additionalProperties": { "$ref": "#/$defs/webglBackend" } },
+        "webgpu": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/family" },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "adapterInfo": { "type": "object" },
+              "limits": { "type": "object", "additionalProperties": { "type": "number" } },
+              "features": { "type": "array", "items": { "type": "string" } },
+              "wgslLanguageFeatures": { "type": "array", "items": { "type": "string" } },
+              "preferredCanvasFormat": { "type": "string" },
+              "compatibilityAdapter": { "type": "object" },
+              "powerPreferenceSameAdapter": { "type": "boolean" }
+            }
+          }
+        },
+        "decisions": {
+          "type": "object",
+          "description": "Chromium GPU decisions per ANGLE backend (plans/06 Part B2): driver-bug workaround names, chrome://gpu feature status, GL implementation, Skia backend",
+          "propertyNames": { "$ref": "#/$defs/backend" },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "driverBugWorkarounds": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9_]+$|^disabled_(webgl_)?extension_[A-Za-z0-9_]+$" } },
+              "featureStatus": { "type": "object", "additionalProperties": { "type": "string" } },
+              "glImplementationParts": { "type": "string" },
+              "nonWebglRendererString": { "type": "string" },
+              "skiaBackend": { "type": "string" }
+            }
+          }
+        },
+        "video": {
+          "type": "object",
+          "description": "WebCodecs and MediaCapabilities answers; a value that differs per browser is keyed by browser name",
+          "additionalProperties": true
+        },
+        "specs": {
+          "type": "object",
+          "description": "Spec-sheet facts (units are part of the key name)",
+          "additionalProperties": { "type": ["number", "string", "boolean"] }
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "required": ["status", "generator", "generated", "recordFile", "recordId", "recordClass", "reference", "label", "context", "counts", "contentSha256"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "const": "preview", "description": "Preview parts are generated from dataset records and are not merged into profiles/parts until review" },
+        "generator": { "type": "string" },
+        "generated": { "$ref": "common.schema.json#/$defs/date", "description": "The record file's generated date (not the run date, so re-runs are byte-identical)" },
+        "recordFile": { "type": "string" },
+        "recordId": { "type": "string", "pattern": "^gpurec-[a-z0-9-]+$" },
+        "recordClass": { "enum": ["measured-pilot", "measured-reference", "inferred", "community-submitted", "community-accepted"] },
+        "anchor": { "type": "string", "pattern": "^gpurec-" },
+        "reference": { "type": "boolean" },
+        "label": { "type": "string" },
+        "name": { "type": "string" },
+        "pciDeviceAlternates": { "type": "array", "items": { "$ref": "#/$defs/hexId" }, "description": "Unverified alternate PCI device ids from the record subject; not profile data" },
+        "context": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "browsers": { "type": "array", "items": { "type": "string" } },
+            "os": { "type": "array", "items": { "type": "string" } },
+            "backends": { "type": "object", "additionalProperties": { "type": "string" } },
+            "driverBranch": { "type": "string" }
+          }
+        },
+        "counts": {
+          "type": "object",
+          "required": ["measured", "public", "inferred"],
+          "additionalProperties": false,
+          "properties": {
+            "measured": { "type": "integer", "minimum": 0 },
+            "public": { "type": "integer", "minimum": 0 },
+            "inferred": { "type": "integer", "minimum": 0 },
+            "omittedFields": { "type": "object", "additionalProperties": { "type": "integer" }, "description": "Record fields not carried into the part (numerics, perf, render, native), counted by field prefix" }
+          }
+        },
+        "contentSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 of the stable JSON of data and provenance" },
+        "licence": { "type": "string" },
+        "attribution": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

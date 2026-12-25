@@ -1,0 +1,381 @@
+[
+  {
+    "id": "X10.1",
+    "question": "Chromium MSE SourceBuffer memory limits per stream (desktop default and low-end)",
+    "answer": {
+      "audioDefault": "12 MiB",
+      "videoDefault": "150 MiB",
+      "audioLowEnd": "2 MiB",
+      "videoLowEnd": "30 MiB",
+      "medium": {
+        "audio": "5 MiB",
+        "video": "80 MiB"
+      },
+      "rule": "default build (demuxer_memory_limit_default.cc) picks Low when base::SysInfo::IsLowEndDevice(), else Default; Medium/VeryLow are used only by other platform variants"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "media/base/demuxer_memory_limit.h",
+        "revision": "159.0.8154.112",
+        "lines": "38-62",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "media/base/demuxer_memory_limit_default.cc",
+        "revision": "159.0.8154.112",
+        "lines": "11-29",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X10.2",
+    "question": "Firefox MSE eviction thresholds (defaults when the prefs are unset)",
+    "answer": {
+      "video": "150 MiB (media.mediasource.eviction_threshold.video, 150*1024*1024)",
+      "audio": "20 MiB (media.mediasource.eviction_threshold.audio, 20*1024*1024)",
+      "note": "prefs are not in StaticPrefList.yaml or all.js; defaults are hard-coded in TrackBuffersManager"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "dom/media/mediasource/TrackBuffersManager.cpp",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "96-99",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X10.3",
+    "question": "Which Chromium builds have proprietary codecs (H.264, AAC) compiled in",
+    "answer": {
+      "proprietary_codecs": "is_chrome_branded || is_castos || is_cast_android || is_chrome_for_testing_branded",
+      "implication": "Chrome and Chrome for Testing: yes; an unbranded Chromium build: no unless the GN arg is overridden. Phase-1 text also said Edge and Brave set it in their own builds; that clause was unsourced in phase 1 (see addendum)."
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "build/config/features.gni",
+        "revision": "159.0.8154.112",
+        "lines": "31-32",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "brave/brave-core",
+        "path": "build/args/blink_platform_defaults.gni",
+        "revision": "v1.101.67",
+        "lines": "12-23",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "brave/brave-core",
+        "path": "build/commands/lib/buildArgs.ts",
+        "revision": "v1.101.67",
+        "lines": "63-64",
+        "checked": "2026-12-20"
+      }
+    ],
+    "addendum": {
+      "added": "2026-12-20, during phase 2, to source the Brave clause of the phase-1 answer",
+      "brave": {
+        "proprietary_codecs": true,
+        "ffmpeg_branding": "Chrome",
+        "enable_widevine": true,
+        "enable_platform_hevc": true,
+        "enable_hevc_parser_and_hw_decoder": true,
+        "how": "build/args/blink_platform_defaults.gni, imported by build/commands/lib/buildArgs.ts for every non-iOS target"
+      },
+      "edge": "closed source; not settled"
+    }
+  },
+  {
+    "id": "X10.4",
+    "question": "Chromium HEVC: build flags on Windows and Linux; who decides decode support",
+    "answer": {
+      "enable_hevc_parser_and_hw_decoder": "proprietary_codecs && (use_fuzzing_engine || is_win || is_apple || is_android || is_linux)",
+      "enable_platform_hevc": "proprietary_codecs && (enable_hevc_parser_and_hw_decoder || is_cast_media_device)",
+      "windows": true,
+      "linux": true,
+      "decode": "host-dependent: no software HEVC decoder, hardware decoder (D3D11/MF on Windows, VA-API on Linux) must report the profile"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "media/media_options.gni",
+        "revision": "159.0.8154.112",
+        "lines": "127-132,160-165",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X10.5",
+    "question": "Chromium Clear Key (org.w3.clearkey) capabilities",
+    "answer": {
+      "keySystem": "org.w3.clearkey",
+      "initDataTypes": [
+        "cenc",
+        "webm",
+        "keyids"
+      ],
+      "encryptionSchemes": [
+        "cenc",
+        "cbcs"
+      ],
+      "robustness": [
+        ""
+      ],
+      "sessionTypes": [
+        "temporary"
+      ],
+      "persistentState": "not-supported",
+      "distinctiveIdentifier": "not-supported",
+      "decryptor": "AesDecryptor in the renderer (no CDM)"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "media/base/key_systems_impl.cc",
+        "revision": "159.0.8154.112",
+        "lines": "139-192",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "spec",
+        "url": "https://w3c.github.io/encrypted-media/#clear-key",
+        "section": "9.1",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X10.6",
+    "question": "Firefox Clear Key persistent-license session support by default",
+    "answer": {
+      "persistentLicense": false,
+      "pref": "media.clearkey.persistent-license.enabled = false",
+      "sessionTypes": [
+        "temporary"
+      ]
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "modules/libpref/init/StaticPrefList.yaml",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "12903-12906",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X10.7",
+    "question": "Widevine key system string and robustness strings accepted by Chromium",
+    "answer": {
+      "keySystem": "com.widevine.alpha",
+      "robustness": [
+        "",
+        "SW_SECURE_CRYPTO",
+        "SW_SECURE_DECODE",
+        "HW_SECURE_CRYPTO",
+        "HW_SECURE_DECODE",
+        "HW_SECURE_ALL"
+      ],
+      "hwSecureFrom": "HW_SECURE_CRYPTO and above require hardware secure codecs on desktop"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "third_party/widevine/cdm/widevine_cdm_common.h",
+        "revision": "159.0.8154.112",
+        "lines": "17",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "components/cdm/renderer/widevine_key_system_info.cc",
+        "revision": "159.0.8154.112",
+        "lines": "35-44,201-205",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X10.8",
+    "question": "PlayReady key system strings for Edge on Windows and their security levels",
+    "answer": {
+      "com.microsoft.playready.recommendation": "supported, Security Level 2000",
+      "com.microsoft.playready.recommendation.3000": "supported on devices with required hardware, Security Level 3000",
+      "com.microsoft.playready": "deprecated, non-compliant with EME, to be removed",
+      "others": "undefined"
+    },
+    "sources": [
+      {
+        "kind": "vendor-doc",
+        "url": "https://learn.microsoft.com/en-us/playready/overview/key-system-strings",
+        "retrieved": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X10.9",
+    "question": "FairPlay key system strings and init data types in WebKit modern EME",
+    "answer": {
+      "keySystems": "exactly \"com.apple.fps\" or any string starting with \"com.apple.fps.\" (case-sensitive)",
+      "initDataTypes": [
+        "sinf",
+        "skd",
+        "cenc (if HAVE(FAIRPLAYSTREAMING_CENC_INITDATA))",
+        "mpts (if HAVE(FAIRPLAYSTREAMING_MTPS_INITDATA))"
+      ]
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "WebKit/WebKit",
+        "path": "Source/WebCore/platform/graphics/avfoundation/CDMFairPlayStreaming.cpp",
+        "revision": "WebKit-7625.2.8.18.3",
+        "lines": "259-272,306-311",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X10.10",
+    "question": "Is EME enabled by default in Firefox on Linux and on Windows",
+    "answer": {
+      "linux": false,
+      "windows": true,
+      "pref": "media.eme.enabled (false on XP_LINUX non-Android: user is prompted and the Widevine plugin is downloaded on first use)"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "modules/libpref/init/StaticPrefList.yaml",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "12832-12845",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X10.11",
+    "question": "Web Audio 1.1 defaults: render quantum size, renderSizeHint, latencyHint",
+    "answer": {
+      "renderQuantumDefault": 128,
+      "renderSizeHintDefault": "default",
+      "renderSizeHintHardware": "UA picks hardware size (slot 0 until resource acquisition)",
+      "latencyHintDefault": "interactive"
+    },
+    "sources": [
+      {
+        "kind": "spec",
+        "url": "https://webaudio.github.io/web-audio-api/#AudioContextOptions",
+        "section": "1.2.6",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "spec",
+        "url": "https://webaudio.github.io/web-audio-api/#AudioContextRenderSizeCategory",
+        "section": "1.2",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X10.12",
+    "question": "Supported AudioContext / AudioBuffer sample rate range (spec, Chromium, Firefox)",
+    "answer": {
+      "spec": [
+        3000,
+        768000
+      ],
+      "chromium": [
+        3000,
+        768000
+      ],
+      "firefox": [
+        3000,
+        768000
+      ]
+    },
+    "sources": [
+      {
+        "kind": "spec",
+        "url": "https://webaudio.github.io/web-audio-api/#BaseAudioContext",
+        "section": "1.1 (sampleRate); change log 'Require implementations support sample rate range [3000, 768000] Hz'",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "media/base/limits.h",
+        "revision": "159.0.8154.112",
+        "lines": "41-42",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "dom/media/webaudio/WebAudioUtils.h",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "35-36",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X10.13",
+    "question": "Chromium default autoplay policy on desktop",
+    "answer": {
+      "policy": "document-user-activation-required",
+      "why": "kUnifiedAutoplay is FEATURE_ENABLED_BY_DEFAULT and overrides the platform default (no-user-gesture-required on desktop); --autoplay-policy switch wins over both",
+      "audioContextInitialState": "suspended until the document has user activation (Blink autoplay check)"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "media/base/media_switches.cc",
+        "revision": "159.0.8154.112",
+        "lines": "988,1802-1818",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X10.14",
+    "question": "Firefox default autoplay policy",
+    "answer": {
+      "media.autoplay.default": 1,
+      "meaning": "Blocked (audible autoplay blocked; 0=Allowed, 5=All Blocked)",
+      "media.autoplay.blocking_policy": 0,
+      "blockingPolicyMeaning": "sticky activation"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "modules/libpref/init/StaticPrefList.yaml",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "12575-12600",
+        "checked": "2026-12-20"
+      }
+    ]
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "benchmark scores",
+        "basis": "throughput only",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "benchmark scores",
+        "basis": "throughput only",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "perf-shaping",
+  "doctor": "powercfg /query shows the scheme values; admin rights",
+  "id": "processor-power-settings-windows",
+  "limitations": [
+    {
+      "note": "Silicon vendors tune PPM settings; Microsoft advises consulting the vendor before modifying them, and firmware may override.",
+      "status": "documented"
+    }
+  ],
+  "mechanism": "processor-power-settings",
+  "needs": [
+    {
+      "kind": "privilege",
+      "status": "unverified",
+      "value": "Administrator to change scheme values (powercfg)"
+    },
+    {
+      "kind": "configuration",
+      "status": "unverified",
+      "value": "PROCTHROTTLEMAX1/PROCFREQMAX1 apply to the second (efficiency) processor class on hybrid CPUs"
+    }
+  ],
+  "os": "windows",
+  "poc": {
+    "plan": "Sweep PROCFREQMAX on a Windows grid host; fit Speedometer 3 scores; compare with job-object hard caps.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "performance.cpuThrottle"
+  ],
+  "review": "draft",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/customize/power-settings/options-for-perf-state-engine-maxperformance"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/customize/power-settings/options-for-perf-state-engine-maxfrequency"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/customize/power-settings/configure-processor-power-management-options"
+    }
+  ],
+  "summary": "Processor power management settings in the active power scheme: Maximum processor state (PowerCfg alias PROCTHROTTLEMAX/PROCTHROTTLEMAX1, percent) and Maximum processor frequency (PROCFREQMAX/PROCFREQMAX1, MHz), set with powercfg /setacvalueindex + /setactive.",
+  "test": "infra-tests/perf-powercfg.spec.ts"
+}

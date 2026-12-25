@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/hsts-preload-summary.schema.json",
+  "title": "R8 HSTS preload-list summary (hsts-preload.json)",
+  "description": "Counts, entry schema, a SHA-256 over the normalised sorted entry list and TLD-level entries per browser list; full lists stay in the source cache.",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "const": "hsts-preload"
+    },
+    "revision": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "browser",
+        "revision",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "browser": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "entries": {
+          "type": "integer"
+        },
+        "sha256SortedEntries": {
+          "type": "string"
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      }
+    }
+  }
+}

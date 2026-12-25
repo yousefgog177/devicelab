@@ -1,0 +1,14 @@
+[
+  {
+    "id": "R10.1",
+    "status": "partial",
+    "evidence": "research/media/codec-matrix.json; research/media/chrome-windows.json; research/media/chrome-linux.json; research/media/chrome-macos.json; research/media/edge-windows.json; research/media/brave-windows.json; research/media/firefox-windows.json; research/media/firefox-linux.json; research/media/firefox-macos.json; research/media/safari-macos.json; research/media/source-tables.json; tools/collectors/media-types/; tools/collectors/media-types/probe/codec-probe.html",
+    "reason": "Desk portion done: 636-configuration matrix; per browser and OS records with source-derived expected answers (about half of each Chromium/Gecko file is decided by source, the rest is platform-dependent or not modelled); probe page and merge tool written. No captured answers: the probe must run on the M1 reference hosts (Windows 11 26100/26200 with Chrome, Edge and Brave on three GPU classes; Ubuntu 24.04 with Chrome and Firefox on iGPU and dGPU), which are not available. The optional local run on this Windows host was skipped."
+  },
+  {
+    "id": "R10.2",
+    "status": "partial",
+    "evidence": "research/media/key-systems.json; research/schemas/key-system-recipe.schema.json; research/media.md section 7; eme-* records in research/media/<browser>-<os>.json",
+    "reason": "A recipe exists for Clear Key, Widevine, PlayReady and FairPlay, with per-browser availability from pinned source and vendor documents, full-mode steps, lite-mode path and a planned test. Not yet proven: the planned tests (infra-tests/eme-*.spec.ts) need reference hosts (PlayReady SL3000 hardware, a macOS host for FairPlay). Two lite-mode paths are blocked by licensing (Widevine, FairPlay) and need a decision in research/decisions.md."
+  }
+]

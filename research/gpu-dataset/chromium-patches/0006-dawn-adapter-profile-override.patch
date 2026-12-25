@@ -1,0 +1,319 @@
+DRAFT - not applied, not compiled. devicelab native-tier GPU hooks for Chromium 159.0.8154.112
+(src 320e043c27115e490236803d38a3bac84239eff5, ANGLE a7c669049dfa4981aa817c3132148d7e765645e2,
+Dawn 0538bada48babf48af3401c0a34706536fd46a3d). See PLAN.md in this folder.
+Repo: third_party/dawn (apply with git -C third_party/dawn apply).
+0006 (layer A, enforced): dawn::native::AdapterProfileOverride and
+Adapter::SetProfileOverride: adapter info identity, limits clamped after tiering,
+web features hidden from the adapter and rejected in requiredFeatures. Inert until 0007.
+
+diff --git a/include/dawn/native/DawnNative.h b/include/dawn/native/DawnNative.h
+index 1c4ac19..5f28f55 100644
+--- a/include/dawn/native/DawnNative.h
++++ b/include/dawn/native/DawnNative.h
+@@ -30,8 +30,10 @@
+ 
+ #include <webgpu/webgpu_cpp.h>
+ 
++#include <cstdint>
+ #include <string>
+ #include <string_view>
++#include <utility>
+ #include <vector>
+ 
+ #include "dawn/dawn_proc_table.h"
+@@ -77,6 +79,36 @@ struct FeatureInfo {
+     FeatureState featureState;
+ };
+ 
++// devicelab ("native tier"): a device profile applied to one adapter by the
++// embedder. Lower-only: limits move toward the profile only when that makes
++// them stricter, and features can only be hidden, never added, so every value
++// the adapter reports is also what Dawn validates against.
++struct DAWN_NATIVE_EXPORT AdapterProfileOverride {
++    AdapterProfileOverride();
++    AdapterProfileOverride(const AdapterProfileOverride&);
++    AdapterProfileOverride& operator=(const AdapterProfileOverride&);
++    ~AdapterProfileOverride();
++
++    // AdapterInfo strings and IDs. Empty / 0 keeps the physical device's value.
++    // Identity only: Dawn's toggles stay keyed on the real device.
++    std::string vendor;
++    std::string architecture;
++    std::string device;
++    std::string description;
++    uint32_t vendorID = 0;
++    uint32_t deviceID = 0;
++
++    // WebGPU limit name (e.g. "maxTextureDimension2D") and profile value.
++    // Applied after tiering. Unknown names are ignored with a warning.
++    std::vector<std::pair<std::string, uint64_t>> limits;
++
++    // Web-exposed features the profile does not list. Removed from the adapter
++    // and rejected in requiredFeatures. The embedder computes this list so
++    // that internal features (DawnInternalUsages, SharedTextureMemory*, ...)
++    // are never touched.
++    std::vector<wgpu::FeatureName> hiddenFeatures;
++};
++
+ // An adapter is an object that represent on possibility of creating devices in the system.
+ // Most of the time it will represent a combination of a physical GPU and an API. Not that the
+ // same GPU can be represented by multiple adapters but on different APIs.
+@@ -94,6 +126,10 @@ class DAWN_NATIVE_EXPORT Adapter {
+ 
+     void SetUseTieredLimits(bool useTieredLimits);
+ 
++    // devicelab: apply a profile to this adapter (see AdapterProfileOverride).
++    // Call after SetUseTieredLimits(); limits are recomputed.
++    void SetProfileOverride(const AdapterProfileOverride& profile);
++
+     // Check that the Adapter is able to support importing external images. This is necessary
+     // to implement the swapchain and interop APIs in Chromium.
+     bool SupportsExternalImages() const;
+diff --git a/src/dawn/native/Adapter.cpp b/src/dawn/native/Adapter.cpp
+index 4617ad7..9188098 100644
+--- a/src/dawn/native/Adapter.cpp
++++ b/src/dawn/native/Adapter.cpp
+@@ -41,6 +41,7 @@
+ #include "src/dawn/native/ChainUtils.h"
+ #include "src/dawn/native/Device.h"
+ #include "src/dawn/native/Error.h"
++#include "src/dawn/native/Features.h"
+ #include "src/dawn/native/Instance.h"
+ #include "src/dawn/native/PhysicalDevice.h"
+ #include "src/utils/compiler.h"
+@@ -78,6 +79,20 @@ void AdapterBase::SetUseTieredLimits(bool useTieredLimits) {
+     UpdateLimits();
+ }
+ 
++void AdapterBase::SetProfileOverride(const AdapterProfileOverride& profile) {
++    mProfileOverride = profile;
++    // Lower-only: start again from the physical device's features and hide the
++    // web-exposed ones the profile does not list.
++    mSupportedFeatures = mPhysicalDevice->GetSupportedFeatures(mTogglesState);
++    for (wgpu::FeatureName feature : mProfileOverride->hiddenFeatures) {
++        Feature f = FromCppAPI(feature);
++        if (f != Feature::InvalidEnum) {
++            mSupportedFeatures.featuresBitSet.reset(f);
++        }
++    }
++    UpdateLimits();
++}
++
+ PhysicalDeviceBase* AdapterBase::GetPhysicalDevice() {
+     return mPhysicalDevice.Get();
+ }
+@@ -109,6 +124,12 @@ void AdapterBase::UpdateLimits() {
+     if (mTogglesState.IsEnabled(Toggle::GLLimitTextureImageUnitsTo13)) {
+         LimitGLTextureImageUnits(&mLimits);
+     }
++
++    // devicelab: the profile's limits, applied after tiering (the profile values
++    // were captured with tiering on) and only where they are stricter.
++    if (mProfileOverride) {
++        ApplyLimitProfile(&mLimits, mProfileOverride->limits);
++    }
+ }
+ 
+ const CombinedLimits& AdapterBase::GetLimits() const {
+@@ -141,14 +162,34 @@ wgpu::Status AdapterBase::APIGetInfo(AdapterInfo* info) const {
+         return {copy.data(), copy.size()};
+     };
+ 
+-    info->vendor = AllocateStringView(mPhysicalDevice->GetVendorName());
+-    info->architecture = AllocateStringView(mPhysicalDevice->GetArchitectureName());
+-    info->device = AllocateStringView(mPhysicalDevice->GetName());
+-    info->description = AllocateStringView(mPhysicalDevice->GetDriverDescription());
++    // devicelab: profile identity where set. Chromium's WebGPU adapter blocklist
++    // (IsWebGPUAdapterBlocklisted) reads this info too, so it evaluates the
++    // profile GPU, like the GPU lists do in the GPU process.
++    auto Pick = [&](const std::string& real, std::string AdapterProfileOverride::* field) {
++        if (mProfileOverride && !((*mProfileOverride).*field).empty()) {
++            return (*mProfileOverride).*field;
++        }
++        return real;
++    };
++    info->vendor =
++        AllocateStringView(Pick(mPhysicalDevice->GetVendorName(), &AdapterProfileOverride::vendor));
++    info->architecture = AllocateStringView(
++        Pick(mPhysicalDevice->GetArchitectureName(), &AdapterProfileOverride::architecture));
++    info->device =
++        AllocateStringView(Pick(mPhysicalDevice->GetName(), &AdapterProfileOverride::device));
++    info->description = AllocateStringView(
++        Pick(mPhysicalDevice->GetDriverDescription(), &AdapterProfileOverride::description));
+     info->backendType = mPhysicalDevice->GetBackendType();
+     info->adapterType = mPhysicalDevice->GetAdapterType();
+-    info->vendorID = mPhysicalDevice->GetVendorId();
+-    info->deviceID = mPhysicalDevice->GetDeviceId();
++    info->vendorID = (mProfileOverride && mProfileOverride->vendorID != 0)
++                         ? mProfileOverride->vendorID
++                         : mPhysicalDevice->GetVendorId();
++    info->deviceID = (mProfileOverride && mProfileOverride->deviceID != 0)
++                         ? mProfileOverride->deviceID
++                         : mPhysicalDevice->GetDeviceId();
++    // TODO(devicelab): subgroupMinSize/subgroupMaxSize describe how shaders
++    // really execute on this device; they are deliberately not overridden. A
++    // profile whose sizes differ from the host's is reported as host-limited.
+     info->subgroupMinSize = mPhysicalDevice->GetSubgroupMinSize();
+     info->subgroupMaxSize = mPhysicalDevice->GetSubgroupMaxSize();
+ 
+@@ -298,6 +339,16 @@ ResultOrUnknownError<Ref<DeviceBase>> AdapterBase::CreateDeviceInternal(
+                         result.errorMessage.c_str());
+     }
+ 
++    // devicelab: features hidden by the profile cannot be required either
++    // (Blink already checks the adapter's features; this keeps the GPU process
++    // consistent if a request bypasses that check).
++    if (mProfileOverride) {
++        for (wgpu::FeatureName hidden : mProfileOverride->hiddenFeatures) {
++            DAWN_INVALID_IF(requiredFeatureSet.contains(hidden),
++                            "Feature %s is not available on this adapter.", hidden);
++        }
++    }
++
+     if (descriptor->requiredLimits != nullptr) {
+         CombinedLimits requiredLimits;
+         DAWN_TRY_CONTEXT(ValidateAndUnpackLimitsIn(descriptor->requiredLimits, requiredFeatureSet,
+diff --git a/src/dawn/native/Adapter.h b/src/dawn/native/Adapter.h
+index 684b10c..fdefbef 100644
+--- a/src/dawn/native/Adapter.h
++++ b/src/dawn/native/Adapter.h
+@@ -28,6 +28,7 @@
+ #ifndef SRC_DAWN_NATIVE_ADAPTER_H_
+ #define SRC_DAWN_NATIVE_ADAPTER_H_
+ 
++#include <optional>
+ #include <string>
+ #include <utility>
+ #include <vector>
+@@ -75,6 +76,8 @@ class AdapterBase : public RefCounted, public WeakRefSupport<AdapterBase> {
+     const CombinedLimits& GetLimits() const;
+     // Set if the adapter uses tiered limits, may result in a change in the adapter's limits.
+     void SetUseTieredLimits(bool useTieredLimits);
++    // devicelab: see dawn::native::AdapterProfileOverride.
++    void SetProfileOverride(const AdapterProfileOverride& profile);
+ 
+     // Return the underlying PhysicalDevice.
+     PhysicalDeviceBase* GetPhysicalDevice();
+@@ -124,6 +127,9 @@ class AdapterBase : public RefCounted, public WeakRefSupport<AdapterBase> {
+     // Supported features under adapter toggles.
+     FeaturesSet mSupportedFeatures;
+ 
++    // devicelab: profile applied by the embedder, if any.
++    std::optional<AdapterProfileOverride> mProfileOverride;
++
+     // Adapter toggles state.
+     TogglesState mTogglesState;
+ 
+diff --git a/src/dawn/native/DawnNative.cpp b/src/dawn/native/DawnNative.cpp
+index 358cdfa..aa3d1ac 100644
+--- a/src/dawn/native/DawnNative.cpp
++++ b/src/dawn/native/DawnNative.cpp
+@@ -108,6 +108,15 @@ void Adapter::SetUseTieredLimits(bool useTieredLimits) {
+     mImpl->SetUseTieredLimits(useTieredLimits);
+ }
+ 
++AdapterProfileOverride::AdapterProfileOverride() = default;
++AdapterProfileOverride::AdapterProfileOverride(const AdapterProfileOverride&) = default;
++AdapterProfileOverride& AdapterProfileOverride::operator=(const AdapterProfileOverride&) = default;
++AdapterProfileOverride::~AdapterProfileOverride() = default;
++
++void Adapter::SetProfileOverride(const AdapterProfileOverride& profile) {
++    mImpl->SetProfileOverride(profile);
++}
++
+ bool Adapter::SupportsExternalImages() const {
+     return mImpl->GetPhysicalDevice()->SupportsExternalImages();
+ }
+diff --git a/src/dawn/native/Limits.cpp b/src/dawn/native/Limits.cpp
+index b435250..7b01697 100644
+--- a/src/dawn/native/Limits.cpp
++++ b/src/dawn/native/Limits.cpp
+@@ -29,6 +29,10 @@
+ 
+ #include <algorithm>
+ #include <array>
++#include <limits>
++#include <string>
++#include <utility>
++#include <vector>
+ 
+ #include "src/dawn/common/Constants.h"
+ #include "src/dawn/common/Math.h"
+@@ -349,6 +353,48 @@ LimitsForShaderModuleParseRequest LimitsForShaderModuleParseRequest::Create(cons
+ #undef DAWN_INTERNAL_LIMITS_FOREACH_MEMBER_ASSIGNMENT
+ #undef DAWN_INTERNAL_LIMITS_MEMBER_ASSIGNMENT
+ 
++namespace {
++
++template <detail::LimitClass C, typename T>
++void LowerLimitToProfile(T* current, uint64_t value) {
++    if (value > std::numeric_limits<T>::max()) {
++        return;
++    }
++    const T profileValue = static_cast<T>(value);
++    // Only move if the current (host) value is better than the profile's.
++    if (!detail::CheckLimit<C>::IsBetter(*current, profileValue)) {
++        return;
++    }
++    if constexpr (C == detail::LimitClass::Alignment) {
++        if (!IsPowerOfTwo(profileValue) || *current == 0 || profileValue % *current != 0) {
++            return;
++        }
++    }
++    *current = profileValue;
++}
++
++}  // anonymous namespace
++
++void ApplyLimitProfile(CombinedLimits* limits,
++                       const std::vector<std::pair<std::string, uint64_t>>& profile) {
++    for (const auto& [name, value] : profile) {
++        bool known = false;
++#define X(Scope, Class, limitName, ...)                                                       \
++    if (!known && name == #limitName) {                                                       \
++        LowerLimitToProfile<detail::LimitClass::Class>(&limits->Scope.limitName, value); \
++        known = true;                                                                         \
++    }
++        LIMITS(X)
++#undef X
++        if (!known) {
++            // TODO(devicelab): limits outside LIMITS() (for example
++            // DawnTexelCopyBufferRowAlignmentLimits) are not web-exposed and
++            // are not expected in a profile.
++            dawn::WarningLog() << "devicelab: unknown limit in profile: " << name;
++        }
++    }
++}
++
+ void LimitGLTextureImageUnits(CombinedLimits* limits) {
+     limits->v1.maxSampledTexturesPerShaderStage =
+         std::min(limits->v1.maxSampledTexturesPerShaderStage, kLimitedGLTextureImageUnits);
+diff --git a/src/dawn/native/Limits.h b/src/dawn/native/Limits.h
+index f0c8d8f..99d7a36 100644
+--- a/src/dawn/native/Limits.h
++++ b/src/dawn/native/Limits.h
+@@ -28,7 +28,10 @@
+ #ifndef SRC_DAWN_NATIVE_LIMITS_H_
+ #define SRC_DAWN_NATIVE_LIMITS_H_
+ 
++#include <string>
+ #include <unordered_set>
++#include <utility>
++#include <vector>
+ 
+ #include "src/dawn/native/ChainUtils.h"
+ #include "src/dawn/native/Error.h"
+@@ -134,6 +137,13 @@ void UnpackLimitsIn(const Limits* chainedLimits, CombinedLimits* out);
+ // Apply limit tiers to |limits|
+ void ApplyLimitTiers(CombinedLimits* limits);
+ 
++// devicelab: lower |limits| toward the profile values (WebGPU limit names).
++// A value is applied only if it is stricter than the current one; for
++// alignments it must also be a power of two and a multiple of the current
++// value. Unknown names are ignored with a warning.
++void ApplyLimitProfile(CombinedLimits* limits,
++                       const std::vector<std::pair<std::string, uint64_t>>& profile);
++
+ // The number of texture image units allowed by Toggle::GLLimitTextureImageUnitsTo13.
+ inline constexpr uint32_t kLimitedGLTextureImageUnits = 13;
+ 

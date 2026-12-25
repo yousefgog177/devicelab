@@ -1,0 +1,161 @@
+{
+  "collector": "manual (R3 first pass; vendor product pages read with WebFetch)",
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "architecture": "x86-64",
+      "assumed": true,
+      "basePowerW": 28,
+      "benchmarks": {
+        "probe": "Run Speedometer 3, JetStream and MotionMark on the device-farm unit in each M1 browser (plans/01-research.md R3/R11); no published score is recorded in this pass",
+        "scores": {},
+        "status": "needs-device"
+      },
+      "cacheMB": {
+        "smartCache": 24
+      },
+      "clocksGHz": {
+        "efficientBase": 0.9,
+        "efficientMaxTurbo": 3.8,
+        "maxTurbo": 4.8,
+        "performanceBase": 1.4,
+        "performanceMaxTurbo": 4.8
+      },
+      "cores": 16,
+      "cpu": "intel-core-ultra-7-155h",
+      "hardwareConcurrency": {
+        "note": "navigator.hardwareConcurrency reports logical processors (threads); confirm on the device",
+        "status": "derived",
+        "value": 22
+      },
+      "hybrid": {
+        "efficient": 8,
+        "lowPowerEfficient": 2,
+        "performance": 6
+      },
+      "integratedGpu": "Intel Arc graphics",
+      "isa": [
+        "SSE4.1",
+        "SSE4.2",
+        "AVX2"
+      ],
+      "kind": "cpu",
+      "launch": "Q4 2023",
+      "model": "Intel Core Ultra 7 processor 155H",
+      "pairsWithGpu": "intel-arc-graphics-mtl",
+      "review": "draft",
+      "role": "Windows laptop with Intel integrated GPU (alternative 2)",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://www.intel.com/content/www/us/en/products/sku/236847/intel-core-ultra-7-processor-155h-24m-cache-up-to-4-80-ghz/specifications.html"
+        }
+      ],
+      "threads": 22,
+      "vendor": "Intel"
+    },
+    {
+      "architecture": "x86-64",
+      "assumed": true,
+      "benchmarks": {
+        "probe": "Run Speedometer 3, JetStream and MotionMark on the device-farm unit in each M1 browser (plans/01-research.md R3/R11); no published score is recorded in this pass",
+        "scores": {},
+        "status": "needs-device"
+      },
+      "cacheMB": {
+        "smartCache": 12
+      },
+      "clocksGHz": {
+        "configurableTdpUpBase": 2.8,
+        "maxTurbo": 4.7
+      },
+      "configurableTdpW": {
+        "down": 12,
+        "up": 28
+      },
+      "cores": 4,
+      "cpu": "intel-core-i7-1165g7",
+      "hardwareConcurrency": {
+        "note": "logical processors; confirm on the device",
+        "status": "derived",
+        "value": 8
+      },
+      "hybrid": null,
+      "integratedGpu": "Intel Iris Xe Graphics",
+      "integratedGpuDeviceId": "0x9a49",
+      "isa": [
+        "SSE4.1",
+        "SSE4.2",
+        "AVX2",
+        "AVX-512"
+      ],
+      "kind": "cpu",
+      "launch": "Q3 2020",
+      "model": "Intel Core i7-1165G7 processor",
+      "pairsWithGpu": "intel-iris-xe-tgl-gt2",
+      "review": "draft",
+      "role": "Windows laptop with Intel integrated GPU (alternative 1)",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://www.intel.com/content/www/us/en/products/sku/208662/intel-core-i71165g7-processor-12m-cache-up-to-4-70-ghz/specifications.html"
+        }
+      ],
+      "threads": 8,
+      "vendor": "Intel"
+    },
+    {
+      "assumed": true,
+      "cpu": "m1-nvidia-desktop-cpu",
+      "kind": "cpu",
+      "note": "PLAN.md leaves the model open; no spec values are recorded until the device-farm unit is chosen. Source: the vendor product page (Intel ARK or AMD product page) of the chosen model.",
+      "pairsWithGpu": "nvidia-geforce-rtx-4060",
+      "review": "draft",
+      "role": "CPU of the NVIDIA mid-range desktop",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://www.intel.com/content/www/us/en/ark.html"
+        }
+      ],
+      "status": "needs-decision"
+    },
+    {
+      "assumed": true,
+      "cpu": "m1-amd-desktop-cpu",
+      "kind": "cpu",
+      "note": "Model open. The AMD product site did not answer within 30 s on 2026-12-20; retry in the next pass.",
+      "pairsWithGpu": "amd-radeon-rx-7600",
+      "review": "draft",
+      "role": "CPU of the AMD desktop",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://www.amd.com/en/products/specifications/processors.html"
+        }
+      ],
+      "status": "needs-decision"
+    },
+    {
+      "assumed": true,
+      "cpu": "m1-linux-cpus",
+      "kind": "cpu",
+      "note": "Model open.",
+      "review": "draft",
+      "role": "CPUs of the Ubuntu integrated-GPU and discrete-GPU hosts",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://www.intel.com/content/www/us/en/ark.html"
+        }
+      ],
+      "status": "needs-decision"
+    }
+  ],
+  "revision": "vendor pages retrieved 2026-12-20"
+}

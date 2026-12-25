@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/resource-control.schema.json",
+  "title": "Host-OS resource controls per session",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "required": [
+        "control",
+        "id",
+        "knob",
+        "os",
+        "profileFields",
+        "review",
+        "scope",
+        "sources",
+        "verification"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "os": {
+          "enum": [
+            "linux",
+            "windows",
+            "macos"
+          ]
+        },
+        "control": {
+          "type": "string"
+        },
+        "profileFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "knob": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "live": {
+          "type": "boolean"
+        },
+        "verification": {
+          "enum": [
+            "anchors-found",
+            "partial",
+            "not-found"
+          ]
+        },
+        "anchors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "found"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "pattern": {
+                "type": "string"
+              },
+              "found": {
+                "type": "boolean"
+              },
+              "line": {
+                "type": "integer"
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "binaryMB": null,
+  "binding": "mozjs crate (Rust) out of process",
+  "bindingBasis": "design (plans/01-research.md R7, plans/05-lite-engine.md); not yet validated by a spike",
+  "build": {
+    "plannedSpike": "CI build on win-x64/arm64, mac-x64/arm64, linux-x64/arm64 (glibc and musl) at each versionMap revision; record recipe, buildMinutes, binaryMB, linkMode and binding surface.",
+    "recipe": null,
+    "status": "needs-build"
+  },
+  "buildMinutes": null,
+  "component": "spidermonkey",
+  "families": [
+    "gecko"
+  ],
+  "licence": {
+    "note": "Firefox tree licence",
+    "spdx": "MPL-2.0"
+  },
+  "linkMode": null,
+  "platforms": {
+    "linux-arm64": "needs-build",
+    "linux-arm64-musl": "needs-build",
+    "linux-x64": "needs-build",
+    "linux-x64-musl": "needs-build",
+    "mac-arm64": "needs-build",
+    "mac-x64": "needs-build",
+    "win-arm64": "needs-build",
+    "win-x64": "needs-build"
+  },
+  "prebuiltUpstream": {
+    "matches": "Firefox ESR 153.9 only (mozjs-sys version 153.9.0-0); Firefox 162 needs a build from the FIREFOX_162_0_1_RELEASE tree",
+    "project": "servo/mozjs",
+    "release": "mozjs-sys-v153.9.0-0",
+    "targets": {
+      "linux-arm64": "aarch64-unknown-linux-gnu",
+      "linux-x64": "x86_64-unknown-linux-gnu",
+      "mac-arm64": "aarch64-apple-darwin",
+      "mac-x64": "x86_64-apple-darwin",
+      "win-arm64": "aarch64-pc-windows-msvc",
+      "win-x64": "x86_64-pc-windows-msvc"
+    },
+    "url": "https://github.com/servo/mozjs/releases/expanded_assets/mozjs-sys-v153.9.0-0"
+  },
+  "review": "draft",
+  "role": "JavaScript engine",
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "js/src/moz.build",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://github.com/servo/mozjs/releases/expanded_assets/mozjs-sys-v153.9.0-0"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "mozjs-sys/Cargo.toml",
+      "repo": "servo/mozjs",
+      "revision": "5aac663ffd4df18d61f4b2cb9f9b19552d58eb0e"
+    }
+  ],
+  "versionMap": {
+    "firefox-162": {
+      "engineTag": "FIREFOX_162_0_1_RELEASE",
+      "revision": "FIREFOX_162_0_1_RELEASE",
+      "version": "162.0.1"
+    }
+  }
+}

@@ -1,0 +1,1488 @@
+{
+  "collector": "media-types",
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "engine": "chromium",
+      "id": "chromium-codec-string-map",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-104",
+          "path": "media/base/mime_util_internal.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "table": "kStringToCodecMap",
+      "value": {
+        "1": "PCM",
+        "Opus": "OPUS",
+        "ac-3": "AC3",
+        "ac-4": "AC4",
+        "dtsc": "DTS",
+        "dtse": "DTSE",
+        "dtsx": "DTSXP2",
+        "ec-3": "EAC3",
+        "fLaC": "FLAC",
+        "flac": "FLAC",
+        "mp3": "MP3",
+        "mp4a.40.02": "MPEG4_AAC",
+        "mp4a.40.05": "MPEG4_AAC",
+        "mp4a.40.2": "MPEG4_AAC",
+        "mp4a.40.29": "MPEG4_AAC",
+        "mp4a.40.42": "MPEG4_XHE_AAC",
+        "mp4a.40.5": "MPEG4_AAC",
+        "mp4a.66": "MPEG2_AAC",
+        "mp4a.67": "MPEG2_AAC",
+        "mp4a.68": "MPEG2_AAC",
+        "mp4a.69": "MP3",
+        "mp4a.6B": "MP3",
+        "mp4a.A5": "AC3",
+        "mp4a.A6": "EAC3",
+        "mp4a.A9": "DTS",
+        "mp4a.AC": "DTSE",
+        "mp4a.AE": "AC4",
+        "mp4a.B2": "DTSXP2",
+        "mp4a.a5": "AC3",
+        "mp4a.a6": "EAC3",
+        "mp4a.a9": "DTS",
+        "mp4a.ac": "DTSE",
+        "mp4a.ae": "AC4",
+        "mp4a.b2": "DTSXP2",
+        "opus": "OPUS",
+        "theora": "THEORA",
+        "vorbis": "VORBIS",
+        "vp8": "VP8",
+        "vp8.0": "VP8"
+      }
+    },
+    {
+      "buildFlags": {
+        "ENABLE_AV1_DECODER": true,
+        "ENABLE_DAV2D_DECODER": false,
+        "ENABLE_FFMPEG_VIDEO_DECODERS": true,
+        "ENABLE_HLS_DEMUXER": true,
+        "ENABLE_IAMF_TOOLS": true,
+        "ENABLE_PLATFORM_AC3_EAC3_AUDIO": false,
+        "ENABLE_PLATFORM_AC4_AUDIO": false,
+        "ENABLE_PLATFORM_DOLBY_VISION": true,
+        "ENABLE_PLATFORM_DTS_AUDIO": false,
+        "ENABLE_PLATFORM_HEVC": true,
+        "ENABLE_PLATFORM_IAMF_AUDIO": false,
+        "ENABLE_PLATFORM_MPEG_H_AUDIO": false,
+        "USE_PROPRIETARY_CODECS": true
+      },
+      "engine": "chromium",
+      "id": "chromium-media-format-map-windows",
+      "os": "windows",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "293-448",
+          "path": "media/base/mime_util_internal.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "media/media_options.gni",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "31",
+          "path": "build/config/features.gni",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "table": "AddSupportedMediaFormats (Chrome-branded build flags)",
+      "value": {
+        "application/ogg": [
+          "FLAC",
+          "OPUS",
+          "VORBIS",
+          "VP8"
+        ],
+        "application/vnd.apple.mpegurl": [
+          "H264",
+          "MP3",
+          "MPEG4_AAC"
+        ],
+        "application/x-mpegurl": [
+          "H264",
+          "MP3",
+          "MPEG4_AAC"
+        ],
+        "audio/aac": [],
+        "audio/flac": [],
+        "audio/matroska": [
+          "FLAC",
+          "MP3",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC",
+          "OPUS",
+          "PCM",
+          "VORBIS"
+        ],
+        "audio/mp3": [],
+        "audio/mp4": [
+          "FLAC",
+          "IAMF",
+          "MP3",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC",
+          "OPUS"
+        ],
+        "audio/mpeg": [
+          "MP3"
+        ],
+        "audio/mpegurl": [
+          "H264",
+          "MP3",
+          "MPEG4_AAC"
+        ],
+        "audio/ogg": [
+          "FLAC",
+          "OPUS",
+          "VORBIS"
+        ],
+        "audio/wav": [
+          "PCM"
+        ],
+        "audio/webm": [
+          "OPUS",
+          "VORBIS"
+        ],
+        "audio/x-m4a": [
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC"
+        ],
+        "audio/x-matroska": [
+          "FLAC",
+          "MP3",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC",
+          "OPUS",
+          "PCM",
+          "VORBIS"
+        ],
+        "audio/x-mp3": [],
+        "audio/x-mpegurl": [
+          "H264",
+          "MP3",
+          "MPEG4_AAC"
+        ],
+        "audio/x-wav": [
+          "PCM"
+        ],
+        "video/3gpp": [
+          "H264",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC"
+        ],
+        "video/matroska": [
+          "AV1",
+          "DOLBY_VISION",
+          "FLAC",
+          "H264",
+          "HEVC",
+          "MP3",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC",
+          "OPUS",
+          "PCM",
+          "VORBIS",
+          "VP8",
+          "VP9"
+        ],
+        "video/mp4": [
+          "AV1",
+          "DOLBY_VISION",
+          "FLAC",
+          "H264",
+          "HEVC",
+          "IAMF",
+          "MP3",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC",
+          "OPUS",
+          "VP9"
+        ],
+        "video/ogg": [
+          "FLAC",
+          "OPUS",
+          "VORBIS",
+          "VP8"
+        ],
+        "video/webm": [
+          "AV1",
+          "OPUS",
+          "VORBIS",
+          "VP8",
+          "VP9"
+        ],
+        "video/x-m4v": [
+          "H264",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC"
+        ],
+        "video/x-matroska": [
+          "AV1",
+          "DOLBY_VISION",
+          "FLAC",
+          "H264",
+          "HEVC",
+          "MP3",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC",
+          "OPUS",
+          "PCM",
+          "VORBIS",
+          "VP8",
+          "VP9"
+        ]
+      }
+    },
+    {
+      "buildFlags": {
+        "ENABLE_AV1_DECODER": true,
+        "ENABLE_DAV2D_DECODER": false,
+        "ENABLE_FFMPEG_VIDEO_DECODERS": true,
+        "ENABLE_HLS_DEMUXER": true,
+        "ENABLE_IAMF_TOOLS": true,
+        "ENABLE_PLATFORM_AC3_EAC3_AUDIO": false,
+        "ENABLE_PLATFORM_AC4_AUDIO": false,
+        "ENABLE_PLATFORM_DOLBY_VISION": false,
+        "ENABLE_PLATFORM_DTS_AUDIO": false,
+        "ENABLE_PLATFORM_HEVC": true,
+        "ENABLE_PLATFORM_IAMF_AUDIO": false,
+        "ENABLE_PLATFORM_MPEG_H_AUDIO": false,
+        "USE_PROPRIETARY_CODECS": true
+      },
+      "engine": "chromium",
+      "id": "chromium-media-format-map-linux",
+      "os": "linux",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "293-448",
+          "path": "media/base/mime_util_internal.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "media/media_options.gni",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "31",
+          "path": "build/config/features.gni",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "table": "AddSupportedMediaFormats (Chrome-branded build flags)",
+      "value": {
+        "application/ogg": [
+          "FLAC",
+          "OPUS",
+          "VORBIS",
+          "VP8"
+        ],
+        "application/vnd.apple.mpegurl": [
+          "H264",
+          "MP3",
+          "MPEG4_AAC"
+        ],
+        "application/x-mpegurl": [
+          "H264",
+          "MP3",
+          "MPEG4_AAC"
+        ],
+        "audio/aac": [],
+        "audio/flac": [],
+        "audio/matroska": [
+          "FLAC",
+          "MP3",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC",
+          "OPUS",
+          "PCM",
+          "VORBIS"
+        ],
+        "audio/mp3": [],
+        "audio/mp4": [
+          "FLAC",
+          "IAMF",
+          "MP3",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC",
+          "OPUS"
+        ],
+        "audio/mpeg": [
+          "MP3"
+        ],
+        "audio/mpegurl": [
+          "H264",
+          "MP3",
+          "MPEG4_AAC"
+        ],
+        "audio/ogg": [
+          "FLAC",
+          "OPUS",
+          "VORBIS"
+        ],
+        "audio/wav": [
+          "PCM"
+        ],
+        "audio/webm": [
+          "OPUS",
+          "VORBIS"
+        ],
+        "audio/x-m4a": [
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC"
+        ],
+        "audio/x-matroska": [
+          "FLAC",
+          "MP3",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC",
+          "OPUS",
+          "PCM",
+          "VORBIS"
+        ],
+        "audio/x-mp3": [],
+        "audio/x-mpegurl": [
+          "H264",
+          "MP3",
+          "MPEG4_AAC"
+        ],
+        "audio/x-wav": [
+          "PCM"
+        ],
+        "video/3gpp": [
+          "H264",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC"
+        ],
+        "video/matroska": [
+          "AV1",
+          "FLAC",
+          "H264",
+          "HEVC",
+          "MP3",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC",
+          "OPUS",
+          "PCM",
+          "VORBIS",
+          "VP8",
+          "VP9"
+        ],
+        "video/mp4": [
+          "AV1",
+          "FLAC",
+          "H264",
+          "HEVC",
+          "IAMF",
+          "MP3",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC",
+          "OPUS",
+          "VP9"
+        ],
+        "video/ogg": [
+          "FLAC",
+          "OPUS",
+          "VORBIS",
+          "VP8"
+        ],
+        "video/webm": [
+          "AV1",
+          "OPUS",
+          "VORBIS",
+          "VP8",
+          "VP9"
+        ],
+        "video/x-m4v": [
+          "H264",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC"
+        ],
+        "video/x-matroska": [
+          "AV1",
+          "FLAC",
+          "H264",
+          "HEVC",
+          "MP3",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC",
+          "OPUS",
+          "PCM",
+          "VORBIS",
+          "VP8",
+          "VP9"
+        ]
+      }
+    },
+    {
+      "buildFlags": {
+        "ENABLE_AV1_DECODER": true,
+        "ENABLE_DAV2D_DECODER": false,
+        "ENABLE_FFMPEG_VIDEO_DECODERS": true,
+        "ENABLE_HLS_DEMUXER": true,
+        "ENABLE_IAMF_TOOLS": true,
+        "ENABLE_PLATFORM_AC3_EAC3_AUDIO": false,
+        "ENABLE_PLATFORM_AC4_AUDIO": false,
+        "ENABLE_PLATFORM_DOLBY_VISION": false,
+        "ENABLE_PLATFORM_DTS_AUDIO": false,
+        "ENABLE_PLATFORM_HEVC": true,
+        "ENABLE_PLATFORM_IAMF_AUDIO": false,
+        "ENABLE_PLATFORM_MPEG_H_AUDIO": false,
+        "USE_PROPRIETARY_CODECS": true
+      },
+      "engine": "chromium",
+      "id": "chromium-media-format-map-macos",
+      "os": "macos",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "293-448",
+          "path": "media/base/mime_util_internal.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "media/media_options.gni",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "31",
+          "path": "build/config/features.gni",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "table": "AddSupportedMediaFormats (Chrome-branded build flags)",
+      "value": {
+        "application/ogg": [
+          "FLAC",
+          "OPUS",
+          "VORBIS",
+          "VP8"
+        ],
+        "application/vnd.apple.mpegurl": [
+          "H264",
+          "MP3",
+          "MPEG4_AAC"
+        ],
+        "application/x-mpegurl": [
+          "H264",
+          "MP3",
+          "MPEG4_AAC"
+        ],
+        "audio/aac": [],
+        "audio/flac": [],
+        "audio/matroska": [
+          "FLAC",
+          "MP3",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC",
+          "OPUS",
+          "PCM",
+          "VORBIS"
+        ],
+        "audio/mp3": [],
+        "audio/mp4": [
+          "FLAC",
+          "IAMF",
+          "MP3",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC",
+          "OPUS"
+        ],
+        "audio/mpeg": [
+          "MP3"
+        ],
+        "audio/mpegurl": [
+          "H264",
+          "MP3",
+          "MPEG4_AAC"
+        ],
+        "audio/ogg": [
+          "FLAC",
+          "OPUS",
+          "VORBIS"
+        ],
+        "audio/wav": [
+          "PCM"
+        ],
+        "audio/webm": [
+          "OPUS",
+          "VORBIS"
+        ],
+        "audio/x-m4a": [
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC"
+        ],
+        "audio/x-matroska": [
+          "FLAC",
+          "MP3",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC",
+          "OPUS",
+          "PCM",
+          "VORBIS"
+        ],
+        "audio/x-mp3": [],
+        "audio/x-mpegurl": [
+          "H264",
+          "MP3",
+          "MPEG4_AAC"
+        ],
+        "audio/x-wav": [
+          "PCM"
+        ],
+        "video/3gpp": [
+          "H264",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC"
+        ],
+        "video/matroska": [
+          "AV1",
+          "FLAC",
+          "H264",
+          "HEVC",
+          "MP3",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC",
+          "OPUS",
+          "PCM",
+          "VORBIS",
+          "VP8",
+          "VP9"
+        ],
+        "video/mp4": [
+          "AV1",
+          "FLAC",
+          "H264",
+          "HEVC",
+          "IAMF",
+          "MP3",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC",
+          "OPUS",
+          "VP9"
+        ],
+        "video/ogg": [
+          "FLAC",
+          "OPUS",
+          "VORBIS",
+          "VP8"
+        ],
+        "video/webm": [
+          "AV1",
+          "OPUS",
+          "VORBIS",
+          "VP8",
+          "VP9"
+        ],
+        "video/x-m4v": [
+          "H264",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC"
+        ],
+        "video/x-matroska": [
+          "AV1",
+          "FLAC",
+          "H264",
+          "HEVC",
+          "MP3",
+          "MPEG2_AAC",
+          "MPEG4_AAC",
+          "MPEG4_XHE_AAC",
+          "OPUS",
+          "PCM",
+          "VORBIS",
+          "VP8",
+          "VP9"
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "chromium-gn-media-defaults",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "media/media_options.gni",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "31",
+          "path": "build/config/features.gni",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "table": "media/media_options.gni defaults (unevaluated GN expressions)",
+      "value": {
+        "enable_dav1d_decoder": "use_blink",
+        "enable_hevc_parser_and_hw_decoder": "proprietary_codecs && (use_fuzzing_engine || is_win || is_apple || is_android || is_linux)",
+        "enable_hls_demuxer": "proprietary_codecs",
+        "enable_platform_ac3_eac3_audio": "proprietary_codecs && (is_cast_media_device || (is_ios && target_platform == \"tvos\"))",
+        "enable_platform_dolby_vision": "proprietary_codecs && (is_cast_media_device || is_win)",
+        "enable_platform_dts_audio": "false",
+        "enable_platform_hevc": "proprietary_codecs && (enable_hevc_parser_and_hw_decoder || is_cast_media_device)",
+        "media_use_openh264": "true if (is_ios || (is_android && current_cpu == \"arm\") || !proprietary_codecs) {",
+        "platform_has_optional_hevc_decode_support": "enable_platform_hevc && (is_win || is_chromeos || is_linux || is_apple || is_android)",
+        "platform_has_optional_hevc_encode_support": "enable_platform_hevc && (is_win || is_apple || is_android)"
+      }
+    },
+    {
+      "componentId": "oimompecagnajdejgnnjijobebaeigek",
+      "engine": "chromium",
+      "id": "chromium-widevine-build",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "third_party/widevine/cdm/widevine.gni",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "61",
+          "path": "chrome/browser/component_updater/widevine_cdm_component_installer.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "table": "third_party/widevine/cdm/widevine.gni",
+      "value": {
+        "bundle_widevine_cdm": "enable_library_widevine_cdm && (is_chrome_branded || is_chrome_for_testing_branded)",
+        "enable_widevine": "((is_chrome_branded || is_chrome_for_testing_branded) && !is_fuchsia) || is_android"
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "chromium-key-system-names",
+      "playreadyBuildDefault": "is_win && is_chrome_branded",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "18",
+          "path": "media/cdm/clear_key_cdm_common.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "17",
+          "path": "third_party/widevine/cdm/widevine_cdm_common.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "35-38",
+          "path": "components/cdm/common/playready_cdm_common.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "components/cdm/common/playready.gni",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "table": "key system strings",
+      "value": {
+        "clearKey": "org.w3.clearkey",
+        "playReady": "com.microsoft.playready.recommendation",
+        "playReadyHw": "com.microsoft.playready.recommendation.3000",
+        "widevine": "com.widevine.alpha"
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "chromium-mse-demuxer-memory-limits",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "media/base/demuxer_memory_limit.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "table": "DemuxerStream memory limits (MiB)",
+      "value": {
+        "kDemuxerStreamAudioMemoryLimitDefault": 12,
+        "kDemuxerStreamAudioMemoryLimitLow": 2,
+        "kDemuxerStreamAudioMemoryLimitMedium": 5,
+        "kDemuxerStreamAudioMemoryLimitVeryLow": 1,
+        "kDemuxerStreamVideoMemoryLimitDefault": 150,
+        "kDemuxerStreamVideoMemoryLimitLow": 30,
+        "kDemuxerStreamVideoMemoryLimitMedium": 80,
+        "kDemuxerStreamVideoMemoryLimitVeryLow": 15
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "chromium-webaudio-constants",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "88-92",
+          "path": "third_party/blink/renderer/modules/webaudio/audio_context.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "693-700",
+          "path": "third_party/blink/renderer/modules/webaudio/audio_context.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "51-94",
+          "path": "media/base/audio_latency.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "table": "AudioContext latency constants",
+      "value": {
+        "baseLatencyFormula": "max(framesPerBuffer, renderQuantumSize) / sampleRate",
+        "defaultLatencyHint": "interactive",
+        "outputLatencyMaxPrecisionSeconds": 0.001,
+        "outputLatencyQuantizingFactorSeconds": 0.008
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-container-lists",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "22-31",
+          "path": "dom/media/mp4/MP4Decoder.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1196-1205",
+          "path": "dom/media/VideoUtils.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "15-41",
+          "path": "dom/media/ogg/OggDecoder.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13-29",
+          "path": "dom/media/wave/WaveDecoder.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "21-76",
+          "path": "dom/media/webm/WebMDecoder.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "18-25",
+          "path": "dom/media/mp3/MP3Decoder.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "18-27",
+          "path": "dom/media/ADTSDecoder.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "16-21",
+          "path": "dom/media/flac/FlacDecoder.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "121-218",
+          "path": "netwerk/mime/nsMimeTypes.h",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "container MIME types and codec strings recognised by DecoderTraits",
+      "value": {
+        "aac": [
+          "mp4a.40.2",
+          "mp4a.40.02",
+          "mp4a.40.5",
+          "mp4a.40.05",
+          "mp4a.67",
+          "mp4a.40.29"
+        ],
+        "adts": [
+          "audio/aac",
+          "audio/aacp",
+          "audio/x-aac"
+        ],
+        "flac": [
+          "audio/flac",
+          "audio/x-flac",
+          "application/x-flac"
+        ],
+        "mkv": [
+          "video/matroska",
+          "video/x-matroska",
+          "audio/matroska",
+          "audio/x-matroska"
+        ],
+        "mp3": [
+          "audio/mp3",
+          "audio/mpeg"
+        ],
+        "mp4": [
+          "audio/mp4",
+          "audio/x-m4a",
+          "video/mp4",
+          "video/quicktime",
+          "video/x-m4v"
+        ],
+        "ogg": [
+          "audio/ogg",
+          "application/ogg"
+        ],
+        "oggCodecs": [
+          "opus",
+          "vorbis",
+          "flac"
+        ],
+        "wave": [
+          "audio/wave",
+          "audio/x-wav",
+          "audio/wav",
+          "audio/x-pn-wav"
+        ],
+        "waveCodecs": [
+          "1",
+          "3",
+          "6",
+          "7"
+        ],
+        "webm": [
+          "video/webm",
+          "audio/webm"
+        ]
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-pref-media.mp4.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13963-13966",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "StaticPrefList default",
+      "value": {
+        "default": "true",
+        "name": "media.mp4.enabled"
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-pref-media.webm.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13911-13914",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "StaticPrefList default",
+      "value": {
+        "default": "true",
+        "name": "media.webm.enabled"
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-pref-media.av1.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13917-13920",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "StaticPrefList default",
+      "value": {
+        "default": "true",
+        "name": "media.av1.enabled"
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-pref-media.hevc.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13568-13571",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "StaticPrefList default",
+      "value": {
+        "default": "true",
+        "name": "media.hevc.enabled"
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-pref-media.mkv.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13923-13926",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "StaticPrefList default",
+      "value": {
+        "default": "true",
+        "name": "media.mkv.enabled"
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-pref-media.ogg.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13905-13908",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "StaticPrefList default",
+      "value": {
+        "default": "true",
+        "name": "media.ogg.enabled"
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-pref-media.wave.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13899-13902",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "StaticPrefList default",
+      "value": {
+        "default": "true",
+        "name": "media.wave.enabled"
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-pref-media.flac.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13943-13946",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "StaticPrefList default",
+      "value": {
+        "default": "true",
+        "name": "media.flac.enabled"
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-pref-media.hls.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13949-13952",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "StaticPrefList default",
+      "value": {
+        "default": "@IS_ANDROID@",
+        "name": "media.hls.enabled"
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-pref-media.eme.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "12832-12845",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "StaticPrefList default",
+      "value": {
+        "default": "#if defined(XP_LINUX) && !defined(MOZ_WIDGET_ANDROID) false #else true #endif",
+        "name": "media.eme.enabled"
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-pref-media.clearkey.persistent-license.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "12903-12906",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "StaticPrefList default",
+      "value": {
+        "default": "false",
+        "name": "media.clearkey.persistent-license.enabled"
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-pref-media.eme.playready.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13542-13545",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "StaticPrefList default",
+      "value": {
+        "default": "true",
+        "name": "media.eme.playready.enabled"
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-pref-media.eme.widevine.experiment.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13548-13551",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "StaticPrefList default",
+      "value": {
+        "default": "false",
+        "name": "media.eme.widevine.experiment.enabled"
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-pref-media.wmf.media-engine.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13468-13471",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "StaticPrefList default",
+      "value": {
+        "default": "2",
+        "name": "media.wmf.media-engine.enabled"
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-pref-media.eme.mfcdm.origin-filter.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13557-13564",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "StaticPrefList default",
+      "value": {
+        "default": "#ifdef NIGHTLY_BUILD 3 #else 4 #endif",
+        "name": "media.eme.mfcdm.origin-filter.enabled"
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-pref-media.autoplay.default",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "12597-12600",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "StaticPrefList default",
+      "value": {
+        "default": "1",
+        "name": "media.autoplay.default"
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-pref-media.hardware-video-decoding.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13578-13581",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "StaticPrefList default",
+      "value": {
+        "default": "true",
+        "name": "media.hardware-video-decoding.enabled"
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-pref-media.mediacapabilities.from-database",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "12711-12714",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "StaticPrefList default",
+      "value": {
+        "default": "@IS_NIGHTLY_BUILD@",
+        "name": "media.mediacapabilities.from-database"
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-pref-media.av1.use-dav1d",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13928-13931",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "StaticPrefList default",
+      "value": {
+        "default": "true",
+        "name": "media.av1.use-dav1d"
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-key-system-names",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "18-37",
+          "path": "dom/media/eme/KeySystemNames.h",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "key system strings",
+      "value": {
+        "clearKey": "org.w3.clearkey",
+        "playReady": "com.microsoft.playready.recommendation",
+        "playReadyHw": "com.microsoft.playready.recommendation.3000",
+        "widevine": "com.widevine.alpha"
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-widevine-gmp-prefs",
+      "note": "Values inside #ifdef MOZ_WIDEVINE_EME; the -l1 entries are under MOZ_WMF_CDM && _M_AMD64 and differ between nightly and release (the later value is the release one)",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2670-2694",
+          "path": "browser/app/profile/firefox.js",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "browser/app/profile/firefox.js Widevine GMP prefs",
+      "value": {
+        "media.gmp-widevinecdm-l1.allow-chromium-update": "true",
+        "media.gmp-widevinecdm-l1.chromium-guid": "neifaoindggfcjicffkgpmnlppeffabd",
+        "media.gmp-widevinecdm-l1.enabled": "false",
+        "media.gmp-widevinecdm-l1.force-chromium-beta": "false",
+        "media.gmp-widevinecdm-l1.force-chromium-update": "false",
+        "media.gmp-widevinecdm-l1.forceInstall": "false",
+        "media.gmp-widevinecdm-l1.visible": "false",
+        "media.gmp-widevinecdm.allow-chromium-update": "true",
+        "media.gmp-widevinecdm.chromium-guid": "oimompecagnajdejgnnjijobebaeigek",
+        "media.gmp-widevinecdm.enabled": "true",
+        "media.gmp-widevinecdm.force-chromium-beta": "false",
+        "media.gmp-widevinecdm.force-chromium-update": "false",
+        "media.gmp-widevinecdm.visible": "true"
+      }
+    },
+    {
+      "engine": "gecko",
+      "id": "gecko-webaudio-constants",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "489-502",
+          "path": "dom/media/CubebUtils.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "560-581",
+          "path": "dom/media/webaudio/AudioContext.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "718-725",
+          "path": "dom/media/webaudio/AudioContext.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "table": "AudioContext under resistFingerprinting",
+      "value": {
+        "fallbackSampleRate": 44100,
+        "rfpMaxChannelCount": 2,
+        "rfpOutputLatencySeconds": {
+          "android": 0.02,
+          "macos": "512 / sampleRate",
+          "other": 0.025,
+          "windows": 0.04
+        },
+        "rfpSampleRate": 44100
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "webkit-key-systems",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "310",
+          "path": "Source/WebCore/platform/graphics/avfoundation/CDMFairPlayStreaming.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "273",
+          "path": "Source/WebCore/platform/encryptedmedia/clearkey/CDMClearKey.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "table": "CDM factories at the proxy WebKit tag",
+      "value": {
+        "clearKey": "org.w3.clearkey (WebKit CDMClearKey; whether Safari registers it is needs-probe)",
+        "fairPlay": "com.apple.fps and com.apple.fps.*",
+        "fairPlayInitDataTypes": [
+          "sinf",
+          "skd",
+          "cenc"
+        ]
+      }
+    }
+  ],
+  "revision": "chromium@159.0.8154.112+gecko@FIREFOX_162_0_1_RELEASE+webkit@WebKit-7625.2.8.18.3"
+}

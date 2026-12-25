@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/chromium-policy.schema.json",
+  "title": "Chromium enterprise policies (detailed subset)",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "index": {
+      "type": "array"
+    },
+    "missingFromChromium": {
+      "type": "array"
+    }
+  },
+  "$defs": {
+    "record": {
+      "required": [
+        "dynamicRefresh",
+        "group",
+        "id",
+        "perProfile",
+        "review",
+        "scope",
+        "sources",
+        "supportedAtPinnedTag",
+        "supportedOn"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "policyId": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "group": {
+          "type": "string"
+        },
+        "relevance": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "supportedOn": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "platform": {
+                "type": "string"
+              },
+              "since": {
+                "type": "string"
+              },
+              "until": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "supportedAtPinnedTag": {
+          "type": "boolean"
+        },
+        "deprecated": {
+          "type": "boolean"
+        },
+        "perProfile": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "dynamicRefresh": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "profile",
+            "browser",
+            "unknown"
+          ]
+        },
+        "features": {
+          "type": "object"
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

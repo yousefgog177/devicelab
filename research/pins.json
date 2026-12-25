@@ -1,0 +1,64 @@
+{
+  "$comment": "Pinned revisions for the first research pass. Every collector and every source citation uses these unless a record states otherwise. Versions were read from the vendors' release endpoints on 2026-12-20.",
+  "checked": "2026-12-20",
+  "browsers": {
+    "chrome": {
+      "stable": "159.0.8154.112",
+      "beta": "161.0.8219.4",
+      "sourceRepo": "chromium/src (GitHub mirror chromium/chromium)",
+      "sourceTag": "159.0.8154.112",
+      "endpoint": "https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json"
+    },
+    "edge": {
+      "stable": "159.0.4402.72",
+      "beta": "160.0.4443.27",
+      "endpoint": "https://edgeupdates.microsoft.com/api/products"
+    },
+    "brave": {
+      "stable": "1.101.67",
+      "sourceRepo": "brave/brave-core",
+      "sourceTag": "v1.101.67",
+      "endpoint": "https://api.github.com/repos/brave/brave-browser/releases/latest"
+    },
+    "firefox": {
+      "stable": "162.0.1",
+      "esr": "153.9.0esr",
+      "beta": "163.0b6",
+      "sourceRepo": "mozilla-firefox/firefox",
+      "sourceTag": "FIREFOX_162_0_1_RELEASE",
+      "endpoint": "https://product-details.mozilla.org/1.0/firefox_versions.json"
+    },
+    "safari": {
+      "stable": "27.3",
+      "engineVersion": "626.1.17 (per @mdn/browser-compat-data 8.1.14)",
+      "sourceRepo": "WebKit/WebKit",
+      "sourceTag": "WebKit-7625.2.8.18.3",
+      "$comment": "Resolved by the R2 pass. The tag for 27.3 (WebKit-7626.1.17) was not published on 2026-12-20, so the newest published Safari-branch tag (27.2 branch) is used and claims from it are marked unverified for 27.3."
+    }
+  },
+  "frameworks": {
+    "playwright-core": "1.66.1",
+    "puppeteer": "26.3.0"
+  },
+  "datasets": {
+    "devtools-protocol": "0.0.1778351",
+    "@mdn/browser-compat-data": "8.1.14",
+    "@webref/idl": "3.88.3",
+    "@webref/css": "8.8.4",
+    "w3c/webref": "d6710620",
+    "web-platform-tests": "merge_pr_66954 (59538cb1)",
+    "gpuweb/gpuweb": "e4de6b20",
+    "gpuweb/cts": "4bb3570b",
+    "KhronosGroup/WebGL": "39443210",
+    "tc39/test262": "2d7b22ad",
+    "pciutils/pciids": "7ee17872000bb86239b3ab1cf980c4399a330907 (Version 2026.12.19)",
+    "$comment": "Dataset commits added by the coordinator from research/notes/R1-notes.md and R3-notes.md."
+  },
+  "assumedM1ProfileSet": {
+    "$comment": "From plans/03-profiles-and-data.md section 8: 20 Windows 11 desktop profiles (Chrome, Edge, Brave; Intel integrated-GPU laptop, NVIDIA mid-range desktop, AMD desktop; 1080p 100%, 1440p 125%, 4K 150%) and 4 Ubuntu LTS profiles (Chrome, Firefox; integrated and discrete GPU). Exact devices and versions are an open decision in PLAN.md; research assumes current stable of each browser and the models below.",
+    "browsers": ["chrome-159", "edge-159", "brave-1.101 (Chromium 159)", "firefox-162"],
+    "os": ["windows-11-26100", "windows-11-26200", "ubuntu-24.04"],
+    "gpus": ["intel-arc-graphics-or-iris-xe (laptop iGPU)", "nvidia-geforce-rtx-4060 (mid-range desktop)", "amd-radeon-rx-7600 (desktop)", "intel-uhd-or-amd-igpu (Linux integrated)"],
+    "displays": ["1920x1080@1", "2560x1440@1.25", "3840x2160@1.5"]
+  }
+}

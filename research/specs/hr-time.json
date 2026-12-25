@@ -1,0 +1,523 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "hr-time",
+  "profileFields": [
+    "performance.clock",
+    "performance.refreshRate"
+  ],
+  "records": [
+    {
+      "api": "performance.now()",
+      "bcd": {
+        "key": "api.Performance.now",
+        "support": {
+          "chrome": {
+            "versionAdded": "24"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "notes": [
+              "In Firefox 57.0.4 the accuracy was reduced to 20 microseconds.",
+              "In Firefox 59 the accuracy was reduced to 2 milliseconds.",
+              "In Firefox 60 the accuracy was increased to 1 millisecond."
+            ],
+            "versionAdded": "15"
+          },
+          "safari": {
+            "versionAdded": "8"
+          }
+        }
+      },
+      "definedOn": "Performance",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "hr-time",
+      "hosts": [
+        "Performance"
+      ],
+      "interface": "Performance",
+      "kind": "idl-operation",
+      "member": "now",
+      "profileFields": [
+        "performance.clock",
+        "performance.refreshRate"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "now()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/hr-time/#dom-performance-now"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/hr-time/#dfn-coarsen-time"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Performance.now)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/hr-time/#dom-performance-now",
+        "anchorVerified": "verified",
+        "crawled": "6 November 2026",
+        "shortname": "hr-time-3",
+        "specRevision": "76c362ed3194d99d8563608be0bb6a73e06935b8",
+        "status": "Working Draft",
+        "title": "High Resolution Time",
+        "trUrl": "https://www.w3.org/TR/hr-time-3/",
+        "url": "https://w3c.github.io/hr-time/"
+      },
+      "type": "DOMHighResTimeStamp",
+      "valueRules": {
+        "derivedFrom": "performance.clock",
+        "finite": true,
+        "jitterAllowed": true,
+        "resolution": {
+          "crossOriginIsolated": "<= 5 microseconds granularity (coarser allowed)",
+          "default": "<= 100 microseconds granularity (coarser allowed)"
+        },
+        "status": "spec-rule",
+        "type": "number",
+        "unit": "ms"
+      },
+      "wpt": [
+        "hr-time/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "hr-time/audioworklet-cross-origin-isolated.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "hr-time/audioworklet-timing-attack.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "hr-time/audioworklet.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "hr-time/basic.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "hr-time/cross-origin-isolated-audioworklet-timing-attack.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "hr-time/cross-origin-isolated-timing-attack-frames.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "hr-time/cross-origin-isolated-timing-attack.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "hr-time/idlharness.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "hr-time/monotonic-clock.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "hr-time/navigation-start-post-before-unload.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "hr-time/test_cross_frame_start.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "hr-time/timeOrigin.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "hr-time/timing-attack.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "hr-time/unload-manual.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "hr-time/window-worker-timeOrigin.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/animation-frames/cancel-handle-manual.html"
+        }
+      ]
+    },
+    {
+      "api": "performance.timeOrigin",
+      "bcd": {
+        "key": "api.Performance.timeOrigin",
+        "support": {
+          "chrome": {
+            "versionAdded": "62"
+          },
+          "edge": {
+            "versionAdded": "16"
+          },
+          "firefox": {
+            "versionAdded": "53"
+          },
+          "safari": {
+            "versionAdded": "15"
+          }
+        }
+      },
+      "definedOn": "Performance",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "hr-time",
+      "hosts": [
+        "Performance"
+      ],
+      "interface": "Performance",
+      "kind": "idl-attribute",
+      "member": "timeOrigin",
+      "profileFields": [
+        "performance.clock",
+        "performance.refreshRate"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/hr-time/#dom-performance-timeorigin"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Performance.timeOrigin)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/hr-time/#dom-performance-timeorigin",
+        "anchorVerified": "verified",
+        "crawled": "6 November 2026",
+        "shortname": "hr-time-3",
+        "specRevision": "76c362ed3194d99d8563608be0bb6a73e06935b8",
+        "status": "Working Draft",
+        "title": "High Resolution Time",
+        "trUrl": "https://www.w3.org/TR/hr-time-3/",
+        "url": "https://w3c.github.io/hr-time/"
+      },
+      "type": "DOMHighResTimeStamp",
+      "valueRules": {
+        "coarsened": true,
+        "finite": true,
+        "status": "spec-rule",
+        "type": "number",
+        "unit": "ms since Unix epoch"
+      },
+      "wpt": [
+        "hr-time/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "hr-time/audioworklet.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "hr-time/clamped-time-origin-isolated.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "hr-time/clamped-time-origin.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "hr-time/idlharness.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "hr-time/navigation-start-post-before-unload.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "hr-time/performance-tojson.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "hr-time/timeOrigin.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "hr-time/window-worker-timeOrigin.window.js"
+        }
+      ]
+    },
+    {
+      "api": "window.requestAnimationFrame()",
+      "bcd": {
+        "key": "api.Window.requestAnimationFrame",
+        "support": {
+          "chrome": {
+            "versionAdded": "24"
+          },
+          "edge": {
+            "notes": [
+              "Before version 17, Edge does not reliably fire <code>requestAnimationFrame</code> before the paint cycle."
+            ],
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "notes": [
+              "Callback parameter is a <code>DOMHighResTimestamp</code>. This means ten microsecond precision and zero time as <code>performance.now()</code>."
+            ],
+            "versionAdded": "23"
+          },
+          "safari": {
+            "versionAdded": "7"
+          }
+        }
+      },
+      "definedOn": "AnimationFrameProvider (mixin)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "hr-time",
+      "hosts": [
+        "Window"
+      ],
+      "interface": "Window",
+      "kind": "idl-operation",
+      "member": "requestAnimationFrame",
+      "profileFields": [
+        "performance.clock",
+        "performance.refreshRate"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "requestAnimationFrame(FrameRequestCallback callback)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#dom-animationframeprovider-requestanimationframe"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Window.requestAnimationFrame)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#dom-animationframeprovider-requestanimationframe",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "unsigned long",
+      "valueRules": {
+        "range": {
+          "max": 4294967295,
+          "min": 0
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "wpt": [
+        "hr-time/",
+        "html/dom/",
+        "html/webappapis/animation-frames/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "hr-time/raf-coarsened-time.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/animation-frames/callback-cross-realm-report-exception.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/animation-frames/callback-exception.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/animation-frames/callback-handle.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/animation-frames/callback-invoked.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/animation-frames/callback-multicalls.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/animation-frames/callback-timestamp.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/animation-frames/cancel-handle-manual.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/animation-frames/cancel-pending.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/animation-frames/nested-raf-not-sync.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/animation-frames/no-interference-timers.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/animation-frames/same-dispatch-time.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/animation-frames/spurious-frame-callbacks-optimization.html"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "summary": "performance.now() and timeOrigin are coarsened: resolution at most 100 microseconds by default and 5 microseconds when the settings object has cross-origin isolated capability (implementations may choose coarser values and may jitter). requestAnimationFrame callbacks receive the frame timestamp of 'update the rendering', so their cadence follows the profile's refresh rate.",
+  "title": "Clocks and frame timing (High Resolution Time, requestAnimationFrame)"
+}

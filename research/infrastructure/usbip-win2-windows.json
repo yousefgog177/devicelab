@@ -1,0 +1,114 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "WebUSB",
+        "basis": "usb_service_win.cc enumerates GUID_DEVINTERFACE_USB_DEVICE and only opens functions whose driver is winusb (or composite children under usbccgp)",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "WebUSB",
+        "basis": "@mdn/browser-compat-data 8.1.14 api.USB: firefox version_added false",
+        "value": false
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "virtual-device",
+  "doctor": "usbip.exe present and `usbip.exe port` works; driver package installed; testsigning state matches the driver signature type",
+  "id": "usbip-win2-windows",
+  "limitations": [
+    {
+      "note": "The README warns: do not disable test-signing while test-signed USBip drivers are installed, or all connected USB devices stop working; create a restore point before installing.",
+      "status": "documented"
+    },
+    {
+      "note": "Documented as compatible with Linux USB/IP servers for kernels 4.19 to 7.0; compatibility with devicelab's own server implementation is what the PoC checks.",
+      "status": "documented"
+    }
+  ],
+  "mechanism": "usbip-win2",
+  "needs": [
+    {
+      "kind": "os-version",
+      "status": "documented",
+      "value": "Windows 10 x64 1903 (build 18362) or later; Windows 11 ARM64"
+    },
+    {
+      "kind": "driver",
+      "status": "documented",
+      "value": "usbip-win2 UDE driver + usbip2_filter (release installer)"
+    },
+    {
+      "kind": "signing",
+      "status": "documented",
+      "value": "release drivers are WHLK-certified or attestation-signed; self-built drivers need test-signing (bcdedit /set testsigning on + reboot)"
+    },
+    {
+      "kind": "privilege",
+      "status": "documented",
+      "value": "Administrator to install; installation restarts all USB 3.0 hubs"
+    },
+    {
+      "kind": "driver",
+      "status": "documented",
+      "value": "for WebUSB the attached device must bind WinUSB (e.g. via Microsoft OS 2.0 descriptors with compatible ID WINUSB)"
+    }
+  ],
+  "os": "windows",
+  "poc": {
+    "plan": "Install the signed usbip-win2 release on a Windows 11 26100 grid host, attach a WinUSB-descriptor device from the device emulator, check navigator.usb in Chrome and Edge 159.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "devices.usb",
+    "devices.serial"
+  ],
+  "review": "cross-checked",
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "8-22,107-140",
+      "path": "README.md",
+      "repo": "vadimgrn/usbip-win2",
+      "revision": "77a781eaedc7f6b6cb171a92d378dee408ad7408"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://docs.kernel.org/usb/usbip_protocol.html"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "294,373,457-466",
+      "path": "services/device/usb/usb_service_win.cc",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/the-testsigning-boot-configuration-option"
+    },
+    {
+      "kind": "dataset",
+      "name": "@mdn/browser-compat-data api.USB",
+      "retrieved": "2026-12-20",
+      "url": "https://github.com/mdn/browser-compat-data/blob/v8.1.14/api/USB.json",
+      "version": "8.1.14"
+    }
+  ],
+  "summary": "usbip-win2 is a USB/IP client for Windows built on the UDE (USB device emulation) framework with a companion upper filter driver (usbip2_filter); usbip.exe attach -r <server> -b <busid> attaches a device exported by devicelab's device emulator.",
+  "test": "infra-tests/webusb-usbip-win.spec.ts"
+}

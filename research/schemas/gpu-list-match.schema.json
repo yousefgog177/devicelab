@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/gpu-list-match.schema.json",
+  "title": "research/hardware/gpu-lists.json: Chromium GPU blocklist and driver-bug entries matched to GPU subjects (collector gpu-lists)",
+  "type": "object",
+  "required": ["collector", "revision", "generated", "counts", "records"],
+  "properties": {
+    "collector": { "const": "gpu-lists" },
+    "revision": { "type": "string" },
+    "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "method": { "type": "string" },
+    "sources": { "$ref": "common.schema.json#/$defs/sources" },
+    "counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "required": ["entries", "byOs", "maxId"],
+        "properties": { "entries": { "type": "integer" }, "maxId": { "type": "integer" }, "byOs": { "type": "object", "additionalProperties": { "type": "integer" } } }
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["subject", "matches", "summary", "status", "sources", "review"],
+        "properties": {
+          "subject": {
+            "type": "object", "required": ["gpu", "vendor", "device", "os", "backend"],
+            "properties": {
+              "gpu": { "type": "string" }, "vendor": { "type": "string", "pattern": "^0x[0-9a-f]{4}$" }, "device": { "type": "string", "pattern": "^0x[0-9a-f]{4}$" },
+              "os": { "type": "string" }, "backend": { "enum": ["d3d11", "d3d12", "metal", "vulkan", "opengl", "gles"] }, "intelSeries": { "type": "string" }
+            }
+          },
+          "matches": {
+            "type": "array",
+            "items": {
+              "type": "object", "required": ["list", "id", "description", "match", "line"],
+              "properties": {
+                "list": { "enum": ["software-rendering-list", "gpu-driver-bug-list"] },
+                "id": { "type": "integer" }, "description": { "type": "string" },
+                "match": { "enum": ["definite", "conditional"] },
+                "openConditions": { "type": "array", "items": { "type": "string" } },
+                "exceptionNotes": { "type": "array", "items": { "type": "string" } },
+                "features": { "type": "array", "items": { "type": "string" } },
+                "disabledExtensions": { "type": "array", "items": { "type": "string" } },
+                "disabledWebglExtensions": { "type": "array", "items": { "type": "string" } },
+                "line": { "type": "integer", "minimum": 1 }
+              }
+            }
+          },
+          "summary": { "type": "object", "required": ["definite", "conditional"] },
+          "status": { "enum": ["resolved-static", "needs-probe"] },
+          "sources": { "$ref": "common.schema.json#/$defs/sources" },
+          "review": { "$ref": "common.schema.json#/$defs/review" }
+        }
+      }
+    }
+  }
+}

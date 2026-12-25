@@ -1,0 +1,76 @@
+{
+  "binaryMB": null,
+  "binding": "ICD loaded by ANGLE/Dawn",
+  "bindingBasis": "design (plans/01-research.md R7, plans/05-lite-engine.md); not yet validated by a spike",
+  "build": {
+    "plannedSpike": "CI build on win-x64/arm64, mac-x64/arm64, linux-x64/arm64 (glibc and musl) at each versionMap revision; record recipe, buildMinutes, binaryMB, linkMode and binding surface.",
+    "recipe": null,
+    "status": "needs-build"
+  },
+  "buildMinutes": null,
+  "component": "swiftshader",
+  "families": [
+    "chromium"
+  ],
+  "licence": {
+    "file": "LICENSE.txt",
+    "spdx": "Apache-2.0"
+  },
+  "linkMode": null,
+  "platforms": {
+    "linux-arm64": "needs-build",
+    "linux-arm64-musl": "needs-build",
+    "linux-x64": "needs-build",
+    "linux-x64-musl": "needs-build",
+    "mac-arm64": "needs-build",
+    "mac-x64": "needs-build",
+    "win-arm64": "needs-build",
+    "win-x64": "needs-build"
+  },
+  "prebuiltUpstream": null,
+  "review": "draft",
+  "role": "Software Vulkan for headless WebGL/WebGPU fallback",
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "3115",
+      "path": "DEPS",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "package.json",
+      "repo": "brave/brave-core",
+      "revision": "v1.101.67"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "LICENSE.txt",
+      "repo": "swiftshader.googlesource.com/SwiftShader",
+      "revision": "cddb5c91b23ff70a1f607ea31610aa0d7f4b5ad5"
+    }
+  ],
+  "versionMap": {
+    "brave-1.101": {
+      "engineTag": "159.0.8154.113",
+      "revision": "cddb5c91b23ff70a1f607ea31610aa0d7f4b5ad5",
+      "version": null
+    },
+    "chrome-159": {
+      "engineTag": "159.0.8154.112",
+      "revision": "cddb5c91b23ff70a1f607ea31610aa0d7f4b5ad5",
+      "version": null
+    },
+    "edge-159": {
+      "engineTag": "159.0.8154.112",
+      "note": "Edge does not publish its Chromium build; assumed Chromium 159 at the Chrome pin",
+      "revision": "cddb5c91b23ff70a1f607ea31610aa0d7f4b5ad5",
+      "status": "unverified",
+      "version": null
+    }
+  }
+}

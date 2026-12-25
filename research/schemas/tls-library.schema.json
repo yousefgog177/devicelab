@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/tls-library.schema.json",
+  "title": "R8 TLS-library table (research/network/tls-libraries.json)",
+  "description": "One record per TLS library and version; one cell per question in plans/01-research.md R8 \"Questions: TLS-library internals\". Every cell carries sources or a needs-probe status.",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "const": "manual-R8-tls-libraries"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "cell": {
+      "type": "object",
+      "required": [
+        "value",
+        "status",
+        "sources"
+      ],
+      "properties": {
+        "value": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "needs-probe",
+            "unverified"
+          ]
+        },
+        "probe": {
+          "type": "string"
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "library",
+        "version",
+        "cells",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "library": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "cells": {
+          "type": "object",
+          "required": [
+            "linkedBy",
+            "apiModel",
+            "quicIntegration",
+            "keyExchange",
+            "ech",
+            "certCompression",
+            "configSurface",
+            "verification",
+            "legacyRange"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/cell"
+          }
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      }
+    }
+  }
+}

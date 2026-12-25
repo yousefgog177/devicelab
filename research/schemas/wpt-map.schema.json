@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/wpt-map.schema.json",
+  "title": "Output of tools/collectors/wpt-map (research/specs/_generated/wpt-map.json)",
+  "type": "object",
+  "required": ["collector", "revision", "generated", "manifest", "suites", "method", "records"],
+  "properties": {
+    "collector": { "const": "wpt-map" },
+    "revision": { "type": "string" },
+    "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "manifest": { "type": "object", "required": ["release", "sha"] },
+    "suites": { "type": "object" },
+    "method": { "type": "string" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "group", "spec", "wptDirs", "files", "otherSuites", "sources", "review"],
+        "properties": {
+          "id": { "type": "string" },
+          "wptDirs": { "type": "array", "items": { "type": "string" } },
+          "missingDirs": { "type": "array", "items": { "type": "string" } },
+          "files": { "type": "array" },
+          "textSearched": { "type": "array", "items": { "type": "string" } },
+          "otherSuites": { "type": "array" },
+          "sources": { "$ref": "common.schema.json#/$defs/sources" },
+          "review": { "$ref": "common.schema.json#/$defs/review" }
+        }
+      }
+    }
+  }
+}

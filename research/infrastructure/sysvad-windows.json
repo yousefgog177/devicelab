@@ -1,0 +1,98 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "getUserMedia / enumerateDevices (audioinput, audiooutput)",
+        "basis": "WASAPI endpoints enumerate as ordinary devices (Chromium Windows audio not source-read in this pass)",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "getUserMedia / enumerateDevices (audioinput, audiooutput)",
+        "basis": "cubeb WASAPI backend",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "virtual-device",
+  "doctor": "driver package present; endpoints listed by the MMDevice API",
+  "id": "sysvad-windows",
+  "limitations": [
+    {
+      "note": "SysVAD is a sample, not a production driver; the data path from user space into the kernel driver (shared buffer/IOCTL) is devicelab's own work.",
+      "status": "unverified"
+    }
+  ],
+  "mechanism": "sysvad",
+  "needs": [
+    {
+      "kind": "driver",
+      "status": "documented",
+      "value": "devicelab audio driver built from Windows-driver-samples audio/sysvad (TabletAudioSample endpoints)"
+    },
+    {
+      "kind": "signing",
+      "status": "documented",
+      "value": "test-signing + test certificate on grid hosts (the sample's deployment steps), or attestation signing"
+    },
+    {
+      "kind": "privilege",
+      "status": "documented",
+      "value": "Administrator; devcon install from the WDK Tools folder"
+    },
+    {
+      "kind": "reboot",
+      "status": "documented",
+      "value": "reboot after enabling test-signing"
+    }
+  ],
+  "os": "windows",
+  "poc": {
+    "plan": "Build SysVAD from the pinned Windows-driver-samples commit, add a file-fed capture path, install on Windows 11 26100 with test signing, check labels, content and setSinkId in Chrome, Edge, Firefox.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "devices.microphones",
+    "devices.speakers"
+  ],
+  "review": "draft",
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "audio/sysvad/README.md",
+      "repo": "microsoft/Windows-driver-samples",
+      "revision": "bc620750290b6bd463a8168ade5e54255ab9cac7"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/sample-audio-drivers"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/the-testsigning-boot-configuration-option"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "158-176",
+      "path": "media/libcubeb/src/cubeb.c",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    }
+  ],
+  "summary": "A virtual audio driver derived from Microsoft's SysVAD WDM/WaveRT sample exposes render and capture endpoints; devicelab feeds capture endpoints from media files and drains render endpoints.",
+  "test": "infra-tests/gum-sysvad.spec.ts"
+}

@@ -1,0 +1,56 @@
+{
+  "binaryMB": null,
+  "binding": "C library used by neqo and the Necko-equivalent fetch path",
+  "bindingBasis": "design (plans/01-research.md R7, plans/05-lite-engine.md); not yet validated by a spike",
+  "build": {
+    "plannedSpike": "CI build on win-x64/arm64, mac-x64/arm64, linux-x64/arm64 (glibc and musl) at each versionMap revision; record recipe, buildMinutes, binaryMB, linkMode and binding surface.",
+    "recipe": null,
+    "status": "needs-build"
+  },
+  "buildMinutes": null,
+  "component": "nss",
+  "families": [
+    "gecko"
+  ],
+  "licence": {
+    "note": "from moz.yaml at FIREFOX_162_0_1_RELEASE",
+    "spdx": "MPL-2.0"
+  },
+  "linkMode": null,
+  "platforms": {
+    "linux-arm64": "needs-build",
+    "linux-arm64-musl": "needs-build",
+    "linux-x64": "needs-build",
+    "linux-x64-musl": "needs-build",
+    "mac-arm64": "needs-build",
+    "mac-x64": "needs-build",
+    "win-arm64": "needs-build",
+    "win-x64": "needs-build"
+  },
+  "prebuiltUpstream": null,
+  "review": "draft",
+  "role": "TLS and certificates for Firefox profiles",
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "security/nss/TAG-INFO",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "security/nss/lib/nss/nss.h",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    }
+  ],
+  "versionMap": {
+    "firefox-162": {
+      "engineTag": "FIREFOX_162_0_1_RELEASE",
+      "revision": "NSS_3_134_RTM",
+      "version": "3.134"
+    }
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/indicator-matrix.schema.json",
+  "title": "navigator.webdriver value per realm and automation indicators per browser × version × automation mode",
+  "type": "object",
+  "required": [
+    "records"
+  ],
+  "properties": {
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "realms": {
+      "type": "array"
+    },
+    "values": {
+      "type": "string"
+    },
+    "spec": {
+      "type": "string"
+    },
+    "specSources": {
+      "$ref": "common.schema.json#/$defs/sources"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "browser",
+        "version",
+        "mode",
+        "webdriverActive",
+        "basis",
+        "indicators",
+        "status",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "browser": {
+          "enum": [
+            "chrome",
+            "edge",
+            "brave",
+            "firefox",
+            "safari"
+          ]
+        },
+        "version": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "launchedBy": {
+          "type": "string"
+        },
+        "switches": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "webdriverActive": {
+          "type": "object",
+          "required": [
+            "window",
+            "sameOriginIframe",
+            "crossOriginIframe",
+            "dedicatedWorker",
+            "sharedWorker",
+            "serviceWorker"
+          ],
+          "properties": {
+            "window": {
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "enum": [
+                    "not-exposed",
+                    "needs-probe"
+                  ]
+                }
+              ]
+            },
+            "sameOriginIframe": {
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "enum": [
+                    "not-exposed",
+                    "needs-probe"
+                  ]
+                }
+              ]
+            },
+            "crossOriginIframe": {
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "enum": [
+                    "not-exposed",
+                    "needs-probe"
+                  ]
+                }
+              ]
+            },
+            "dedicatedWorker": {
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "enum": [
+                    "not-exposed",
+                    "needs-probe"
+                  ]
+                }
+              ]
+            },
+            "sharedWorker": {
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "enum": [
+                    "not-exposed",
+                    "needs-probe"
+                  ]
+                }
+              ]
+            },
+            "serviceWorker": {
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "enum": [
+                    "not-exposed",
+                    "needs-probe"
+                  ]
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "basis": {
+          "type": "object",
+          "required": [
+            "window",
+            "sameOriginIframe",
+            "crossOriginIframe",
+            "dedicatedWorker",
+            "sharedWorker",
+            "serviceWorker"
+          ],
+          "properties": {
+            "window": {
+              "enum": [
+                "source",
+                "needs-probe",
+                "inferred-from-chromium-source",
+                "mixed"
+              ]
+            },
+            "sameOriginIframe": {
+              "enum": [
+                "source",
+                "needs-probe",
+                "inferred-from-chromium-source",
+                "mixed"
+              ]
+            },
+            "crossOriginIframe": {
+              "enum": [
+                "source",
+                "needs-probe",
+                "inferred-from-chromium-source",
+                "mixed"
+              ]
+            },
+            "dedicatedWorker": {
+              "enum": [
+                "source",
+                "needs-probe",
+                "inferred-from-chromium-source",
+                "mixed"
+              ]
+            },
+            "sharedWorker": {
+              "enum": [
+                "source",
+                "needs-probe",
+                "inferred-from-chromium-source",
+                "mixed"
+              ]
+            },
+            "serviceWorker": {
+              "enum": [
+                "source",
+                "needs-probe",
+                "inferred-from-chromium-source",
+                "mixed"
+              ]
+            }
+          }
+        },
+        "indicators": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "kind",
+              "present",
+              "sources"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "page-visible",
+                  "browser-ui",
+                  "launch-side"
+                ]
+              },
+              "present": {
+                "oneOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "enum": [
+                      "needs-probe",
+                      "build-dependent"
+                    ]
+                  }
+                ]
+              },
+              "condition": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              },
+              "sources": {
+                "$ref": "common.schema.json#/$defs/sources"
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "enum": [
+            "source-derived",
+            "needs-probe"
+          ]
+        },
+        "probe": {
+          "const": "webdriver-active"
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      }
+    }
+  }
+}

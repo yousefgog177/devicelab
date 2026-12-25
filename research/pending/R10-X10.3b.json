@@ -1,0 +1,96 @@
+{
+  "id": "R10-X10.3b",
+  "track": "R10",
+  "created": "2026-12-20",
+  "recordRef": "research/media/brave-windows.json#/note and #brave-windows-ctp-0036 (representative of every inherited Chrome answer)",
+  "fileNote": "Brave 1.101.67 is built on Chromium 159; whether Brave builds with proprietary_codecs=true is unverified (brave-core build/args/brave_defaults.gni does not set it), so Chromium baseline answers are unverified for Brave",
+  "record": {
+    "api": "canPlayType",
+    "browser": "brave",
+    "browserVersion": "1.101.67",
+    "captured": {
+      "probe": "tools/collectors/media-types/probe/codec-probe.html",
+      "status": "needs-probe"
+    },
+    "config": "ctp-0036",
+    "expected": {
+      "basis": "source-model",
+      "confidence": "unverified",
+      "inheritedFrom": "chrome",
+      "rule": "codecs parsed",
+      "value": "probably"
+    },
+    "id": "brave-windows-ctp-0036",
+    "os": "windows",
+    "query": "video/mp4; codecs=\"avc1.42E01E\"",
+    "review": "draft",
+    "sources": [
+      {
+        "checked": "2026-12-20",
+        "kind": "source",
+        "lines": "216-284",
+        "path": "media/base/mime_util_internal.cc",
+        "repo": "chromium/src",
+        "revision": "159.0.8154.112"
+      },
+      {
+        "checked": "2026-12-20",
+        "kind": "source",
+        "lines": "915-997",
+        "path": "media/base/mime_util_internal.cc",
+        "repo": "chromium/src",
+        "revision": "159.0.8154.112"
+      },
+      {
+        "checked": "2026-12-20",
+        "kind": "source",
+        "lines": "463-543",
+        "path": "media/base/supported_types.cc",
+        "repo": "chromium/src",
+        "revision": "159.0.8154.112"
+      }
+    ],
+    "status": "needs-probe"
+  },
+  "firstPass": {
+    "value": "Brave proprietary_codecs unverified (brave_defaults.gni does not set it)",
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "brave/brave-core",
+        "path": "build/args/brave_defaults.gni",
+        "revision": "v1.101.67",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  "crossCheck": {
+    "value": {
+      "proprietary_codecs": true,
+      "ffmpeg_branding": "Chrome",
+      "enable_widevine": true,
+      "enable_platform_hevc": true,
+      "enable_hevc_parser_and_hw_decoder": true
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "brave/brave-core",
+        "path": "build/args/blink_platform_defaults.gni",
+        "revision": "v1.101.67",
+        "lines": "12-23",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "brave/brave-core",
+        "path": "build/commands/lib/buildArgs.ts",
+        "revision": "v1.101.67",
+        "lines": "63-64",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  "resolutionHint": "If accepted: drop the unverified note in brave-windows.json for proprietary codecs (collector change in tools/collectors/media-types), keep Edge unverified; also Brave HEVC flags are forced on (matters for a future Brave-on-Linux profile).",
+  "note": "Collector-generated file; review field not edited."
+}

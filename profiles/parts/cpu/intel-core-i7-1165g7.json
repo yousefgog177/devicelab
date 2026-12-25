@@ -1,0 +1,183 @@
+{
+  "$schema": "../../../packages/schema/json-schema/part.schema.json",
+  "kind": "cpu",
+  "id": "intel-core-i7-1165g7",
+  "version": 1,
+  "data": {
+    "arch": "x64",
+    "boostClockGHz": 4.7,
+    "cacheKB": {
+      "l3": 12288
+    },
+    "cores": 4,
+    "isaExtensions": [
+      "SSE4.1",
+      "SSE4.2",
+      "AVX2",
+      "AVX-512"
+    ],
+    "model": "Intel Core i7-1165G7 processor",
+    "threads": 8,
+    "vendor": "Intel"
+  },
+  "provenance": {
+    "data.arch": {
+      "confidence": {
+        "band": "high",
+        "basis": "S10: vendor product specification",
+        "score": 0.9
+      },
+      "field": "architecture",
+      "provenance": "public",
+      "record": "research/hardware/cpu.json#intel-core-i7-1165g7"
+    },
+    "data.boostClockGHz": {
+      "confidence": {
+        "band": "high",
+        "basis": "S10: vendor product specification",
+        "score": 0.9
+      },
+      "field": "clocksGHz.maxTurbo",
+      "note": "max turbo frequency",
+      "provenance": "public",
+      "record": "research/hardware/cpu.json#intel-core-i7-1165g7"
+    },
+    "data.cacheKB.l3": {
+      "confidence": {
+        "band": "high",
+        "basis": "S10: vendor product specification",
+        "score": 0.9
+      },
+      "field": "cacheMB.smartCache",
+      "note": "Intel Smart Cache 12 MB (shared last-level cache) x 1024",
+      "provenance": "public",
+      "record": "research/hardware/cpu.json#intel-core-i7-1165g7"
+    },
+    "data.cores": {
+      "confidence": {
+        "band": "high",
+        "basis": "S10: vendor product specification",
+        "score": 0.9
+      },
+      "field": "cores",
+      "provenance": "public",
+      "record": "research/hardware/cpu.json#intel-core-i7-1165g7"
+    },
+    "data.isaExtensions": {
+      "confidence": {
+        "band": "high",
+        "basis": "S10: vendor product specification",
+        "score": 0.9
+      },
+      "field": "isa",
+      "provenance": "public",
+      "record": "research/hardware/cpu.json#intel-core-i7-1165g7"
+    },
+    "data.model": {
+      "confidence": {
+        "band": "high",
+        "basis": "S10: vendor product specification",
+        "score": 0.9
+      },
+      "field": "model",
+      "provenance": "public",
+      "record": "research/hardware/cpu.json#intel-core-i7-1165g7"
+    },
+    "data.threads": {
+      "confidence": {
+        "band": "high",
+        "basis": "S10: vendor product specification",
+        "score": 0.9
+      },
+      "field": "threads",
+      "provenance": "public",
+      "record": "research/hardware/cpu.json#intel-core-i7-1165g7"
+    },
+    "data.vendor": {
+      "confidence": {
+        "band": "high",
+        "basis": "S10: vendor product specification",
+        "score": 0.9
+      },
+      "field": "vendor",
+      "provenance": "public",
+      "record": "research/hardware/cpu.json#intel-core-i7-1165g7"
+    }
+  },
+  "meta": {
+    "assumedModel": true,
+    "contentSha256": "1d0a6c89c53a2c33e8b05e35b5c5e4695d216fbdc8356791909fc0f02a45ee30",
+    "counts": {
+      "inferred": 0,
+      "measured": 0,
+      "missing": 6,
+      "public": 8,
+      "unlabelled": 0
+    },
+    "crossChecks": {
+      "single-source": 8
+    },
+    "generated": "2026-12-20",
+    "generator": "packages/data-pipeline (generateParts)",
+    "hybrid": "none (research: not a hybrid design)",
+    "integratedGpuCheck": {
+      "note": "vendor page device id 0x9a49 is \"11th Gen Core Processor GT2 [Iris Xe Graphics]\" in research/hardware/pci-ids.json",
+      "verdict": "agree"
+    },
+    "label": "Intel Core i7-1165G7 processor (vendor specification)",
+    "missing": {
+      "data.baseClockGHz": {
+        "field": "clocksGHz",
+        "reason": "research records no base frequency (clocksGHz has configurableTdpUpBase, maxTurbo); a configurable-TDP frequency is not the base frequency",
+        "record": "research/hardware/cpu.json#intel-core-i7-1165g7",
+        "status": "not-in-research"
+      },
+      "data.benchmarks": {
+        "field": "benchmarks",
+        "probe": "Run Speedometer 3, JetStream and MotionMark on the device-farm unit in each M1 browser (plans/01-research.md R3/R11); no published score is recorded in this pass",
+        "reason": "no benchmark score is recorded in research",
+        "record": "research/hardware/cpu.json#intel-core-i7-1165g7",
+        "status": "needs-device"
+      },
+      "data.cacheKB.l1d": {
+        "field": "cacheMB",
+        "reason": "research records no L1D cache size",
+        "record": "research/hardware/cpu.json#intel-core-i7-1165g7",
+        "status": "not-in-research"
+      },
+      "data.cacheKB.l1i": {
+        "field": "cacheMB",
+        "reason": "research records no L1I cache size",
+        "record": "research/hardware/cpu.json#intel-core-i7-1165g7",
+        "status": "not-in-research"
+      },
+      "data.cacheKB.l2": {
+        "field": "cacheMB",
+        "reason": "research records no L2 cache size",
+        "record": "research/hardware/cpu.json#intel-core-i7-1165g7",
+        "status": "not-in-research"
+      },
+      "data.microarchitecture": {
+        "field": "microarchitecture",
+        "reason": "research records no microarchitecture name",
+        "record": "research/hardware/cpu.json#intel-core-i7-1165g7",
+        "status": "not-in-research"
+      }
+    },
+    "note": "Generated from research by @devicelab/data-pipeline; values are vendor-stated (public), not measured on the device.",
+    "pairsWithGpu": "intel-iris-xe-tgl-gt2",
+    "reference": false,
+    "review": {
+      "draft": 8
+    },
+    "role": "Windows laptop with Intel integrated GPU (alternative 1)",
+    "sources": [
+      "S10"
+    ],
+    "status": "preview",
+    "subject": {
+      "file": "research/hardware/cpu.json",
+      "id": "intel-core-i7-1165g7"
+    }
+  }
+}

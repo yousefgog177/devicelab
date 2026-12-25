@@ -1,0 +1,459 @@
+{
+  "collector": "rendering-sources/compose-records",
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "denominator": 64,
+      "engine": "blink",
+      "kind": "layout-units",
+      "observed": {
+        "analysis": {
+          "allPercentsMultipleOf1_60": false,
+          "allPercentsMultipleOf1_64": true,
+          "allWidthsMultipleOf1_60": false,
+          "allWidthsMultipleOf1_64": true
+        },
+        "engineBuild": "Edge 159.0.4402.55 (Blink, pinned major)",
+        "nested": {
+          "inner": 11.15625,
+          "mid": 33.484375,
+          "outer": 100.5
+        },
+        "percent33_3333of100": 33.328125,
+        "widths": {
+          "0.01": 0,
+          "0.02": 0.015625,
+          "10.01": 10,
+          "10.3": 10.296875,
+          "99.99": 99.984375
+        }
+      },
+      "review": "draft",
+      "rules": {
+        "floorCeil": {
+          "rule": "Floor() is an arithmetic shift of the raw value; Ceil() rounds positive values up and truncates negative ones",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "299-305",
+              "path": "third_party/blink/renderer/platform/geometry/layout_unit.h",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "285-293",
+              "path": "third_party/blink/renderer/platform/geometry/layout_unit.h",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        "fromFloat": {
+          "rule": "The float constructor multiplies by 64 and saturates to int32, truncating toward zero (comment: \"truncated to a multiple of Epsilon() near 0\"); CSS lengths reach layout this way, so 10.3px stores 659/64 = 10.296875",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "127-128",
+              "path": "third_party/blink/renderer/platform/geometry/layout_unit.h",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "91",
+              "path": "third_party/blink/renderer/platform/geometry/layout_unit.h",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "473-475",
+              "path": "third_party/blink/renderer/platform/geometry/layout_unit.h",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        "fromFloatRoundCeilFloor": {
+          "rule": "FromFloatRound/Ceil/Floor apply roundf/ceilf/floorf to value*64 and clamp",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "146-148",
+              "path": "third_party/blink/renderer/platform/geometry/layout_unit.h",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "134-136",
+              "path": "third_party/blink/renderer/platform/geometry/layout_unit.h",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "140-142",
+              "path": "third_party/blink/renderer/platform/geometry/layout_unit.h",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        "pixelSnapping": {
+          "rule": "SnapSizeToPixel(size, location) = Round(Fraction(location) + size) - Round(Fraction(location)); a non-zero result is forced when |size| > 4/64 px, so thin boxes never snap to 0",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "805-813",
+              "path": "third_party/blink/renderer/platform/geometry/layout_unit.h",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        },
+        "round": {
+          "rule": "Round() = ToInt() + ((Fraction().raw + 32) >> 6), with Fraction keeping the sign: halves round toward +infinity (2.5 -> 3, -2.5 -> -2)",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "294-297",
+              "path": "third_party/blink/renderer/platform/geometry/layout_unit.h",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "329-333",
+              "path": "third_party/blink/renderer/platform/geometry/layout_unit.h",
+              "repo": "chromium/src",
+              "revision": "159.0.8154.112"
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "473-475",
+          "path": "third_party/blink/renderer/platform/geometry/layout_unit.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/notes/R4-probes/layout-units-blink.json"
+        }
+      ],
+      "storage": "int32 (LayoutUnit = FixedPoint<6, int32_t>); inline layout uses FixedPoint<16, int32/int64> (1/65536 px)",
+      "unit": "1/64 px"
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "denominator": 64,
+      "engine": "webkit",
+      "kind": "layout-units",
+      "observed": {
+        "analysis": {
+          "allPercentsMultipleOf1_60": false,
+          "allPercentsMultipleOf1_64": true,
+          "allWidthsMultipleOf1_60": false,
+          "allWidthsMultipleOf1_64": true
+        },
+        "engineBuild": "Playwright WebKit build webkit-2370 on Windows (Safari mapping unknown)",
+        "nested": {
+          "inner": 11.15625,
+          "mid": 33.484375,
+          "outer": 100.5
+        },
+        "percent33_3333of100": 33.328125,
+        "widths": {
+          "0.01": 0,
+          "0.02": 0.015625,
+          "10.01": 10,
+          "10.3": 10.296875,
+          "99.99": 99.984375
+        }
+      },
+      "review": "draft",
+      "rules": {
+        "fromFloat": {
+          "rule": "LayoutUnit(float/double) stores clampTo<int>(value*64): truncation toward zero, as in Blink",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "83-85",
+              "path": "Source/WebCore/platform/LayoutUnit.h",
+              "repo": "WebKit/WebKit",
+              "revision": "WebKit-7625.2.8.18.3"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "63-64",
+              "path": "Source/WebCore/platform/LayoutUnit.h",
+              "repo": "WebKit/WebKit",
+              "revision": "WebKit-7625.2.8.18.3"
+            }
+          ]
+        },
+        "fromFloatRound": {
+          "rule": "fromFloatRound adds (positive) or subtracts (negative) epsilon/2 (1/128 px) and then truncates: halves round away from zero, matching Blink FromFloatRound (roundf on value*64) up to float precision",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "103-107",
+              "path": "Source/WebCore/platform/LayoutUnit.h",
+              "repo": "WebKit/WebKit",
+              "revision": "WebKit-7625.2.8.18.3"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "93-95",
+              "path": "Source/WebCore/platform/LayoutUnit.h",
+              "repo": "WebKit/WebKit",
+              "revision": "WebKit-7625.2.8.18.3"
+            }
+          ]
+        },
+        "pixelSnapping": {
+          "rule": "Painting snaps to device pixels, not CSS pixels: roundToDevicePixel(value, deviceScaleFactor) rounds value*dsf (negative halves translated so they round the same direction as positive), floor/ceilToDevicePixel use raw*dsf/64; snappedIntRect and snapRectToDevicePixels apply these to rects",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "636-650",
+              "path": "Source/WebCore/platform/LayoutUnit.h",
+              "repo": "WebKit/WebKit",
+              "revision": "WebKit-7625.2.8.18.3"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "652-655",
+              "path": "Source/WebCore/platform/LayoutUnit.h",
+              "repo": "WebKit/WebKit",
+              "revision": "WebKit-7625.2.8.18.3"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "266-270",
+              "path": "Source/WebCore/platform/graphics/LayoutRect.h",
+              "repo": "WebKit/WebKit",
+              "revision": "WebKit-7625.2.8.18.3"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "285-289",
+              "path": "Source/WebCore/platform/graphics/LayoutRect.h",
+              "repo": "WebKit/WebKit",
+              "revision": "WebKit-7625.2.8.18.3"
+            }
+          ]
+        },
+        "round": {
+          "rule": "round() = toInt() + ((fraction().raw + 32) >> 6): same formula as Blink",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "155-157",
+              "path": "Source/WebCore/platform/LayoutUnit.h",
+              "repo": "WebKit/WebKit",
+              "revision": "WebKit-7625.2.8.18.3"
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "63-64",
+          "path": "Source/WebCore/platform/LayoutUnit.h",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        },
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/notes/R4-probes/layout-units-webkit.json"
+        }
+      ],
+      "storage": "int (kLayoutUnitFractionalBits = 6)",
+      "unit": "1/64 px"
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "denominator": 60,
+      "engine": "gecko",
+      "kind": "layout-units",
+      "observed": {
+        "analysis": {
+          "allPercentsMultipleOf1_60": true,
+          "allPercentsMultipleOf1_64": false,
+          "allWidthsMultipleOf1_60": true,
+          "allWidthsMultipleOf1_64": false
+        },
+        "engineBuild": "Firefox 157.0 Playwright build (not the pinned 162)",
+        "nested": {
+          "inner": 11.149993896484375,
+          "mid": 33.48333740234375,
+          "outer": 100.5
+        },
+        "percent33_3333of100": 33.31666564941406,
+        "widths": {
+          "0.01": 0.01666259765625,
+          "0.02": 0.01666259765625,
+          "10.01": 10.01666259765625,
+          "10.3": 10.300003051757812,
+          "99.99": 99.98333740234375
+        }
+      },
+      "review": "draft",
+      "rules": {
+        "devicePixels": {
+          "rule": "App units per device pixel = max(1, lround(60 / devicePixelsPerCSSPixel)); full zoom re-rounds: APD = max(1, round(APD_unzoomed / zoom)) and the effective zoom becomes APD_unzoomed / APD, so devicePixelRatio is always 60/integer (1.25 -> 48, 1.5 -> 40; 110% zoom at 1x -> 55, i.e. 1.0909)",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "54",
+              "path": "gfx/src/nsDeviceContext.cpp",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "62",
+              "path": "gfx/src/nsDeviceContext.cpp",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "411-416",
+              "path": "gfx/src/nsDeviceContext.cpp",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            }
+          ]
+        },
+        "fromFloat": {
+          "rule": "CSS pixel values convert with NSToCoordRoundWithClamp(px * 60) = floor(x + 0.5): round half toward +infinity (10.01px -> 601/60; 0.01px -> 1/60)",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "11",
+              "path": "gfx/src/AppUnits.h",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "307-309",
+              "path": "gfx/src/nsCoord.h",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "99-101",
+              "path": "gfx/src/nsCoord.h",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "107-116",
+              "path": "gfx/src/nsCoord.h",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "27-29",
+              "path": "gfx/src/nsCoord.h",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            }
+          ]
+        },
+        "pixelSnapping": {
+          "rule": "Rect snapping rounds each edge independently: ScaleToNearestPixels computes floor(edge / APD * scale + 0.5) for x, y, xMost and yMost, so width = round(xMost) - round(x)",
+          "sources": [
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "227-266",
+              "path": "gfx/src/nsRect.h",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            },
+            {
+              "checked": "2026-12-20",
+              "kind": "source",
+              "lines": "334-337",
+              "path": "gfx/src/nsCoord.h",
+              "repo": "mozilla-firefox/firefox",
+              "revision": "FIREFOX_162_0_1_RELEASE"
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "11",
+          "path": "gfx/src/AppUnits.h",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        },
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/notes/R4-probes/layout-units-gecko.json"
+        }
+      ],
+      "storage": "nscoord = int32, limited to +/-((1 << 30) - 1)",
+      "unit": "1/60 px (app unit)"
+    }
+  ],
+  "revision": "{\"chromium\":\"159.0.8154.112\",\"firefox\":\"FIREFOX_162_0_1_RELEASE\",\"webkit\":\"WebKit-7625.2.8.18.3\"}"
+}

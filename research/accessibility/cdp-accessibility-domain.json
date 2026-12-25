@@ -1,0 +1,574 @@
+{
+  "collector": "a11y-roles",
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "description": "A node in the accessibility tree.",
+      "domain": "Accessibility",
+      "id": "cdp:Accessibility.AXNode",
+      "kind": "type",
+      "name": "AXNode",
+      "properties": [
+        "nodeId",
+        "ignored",
+        "ignoredReasons?",
+        "role?",
+        "chromeRole?",
+        "name?",
+        "description?",
+        "value?",
+        "properties?",
+        "parentId?",
+        "childIds?",
+        "backendDOMNodeId?",
+        "frameId?"
+      ],
+      "protocol": "cdp",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ]
+    },
+    {
+      "description": "Unique accessibility node identifier.",
+      "domain": "Accessibility",
+      "id": "cdp:Accessibility.AXNodeId",
+      "kind": "type",
+      "name": "AXNodeId",
+      "protocol": "cdp",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ]
+    },
+    {
+      "description": "",
+      "domain": "Accessibility",
+      "id": "cdp:Accessibility.AXProperty",
+      "kind": "type",
+      "name": "AXProperty",
+      "properties": [
+        "name",
+        "value"
+      ],
+      "protocol": "cdp",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ]
+    },
+    {
+      "description": "Values of AXProperty name: - from 'busy' to 'roledescription': states which apply to every AX node - from 'live' to 'root': attributes which apply to nodes in live regions - from 'autocomplete' to 'valuetext': attributes which apply to widgets - from 'checked' to 'selected': states which apply to widgets - from 'activedescendant' to 'owns': relationships between elements other than parent/child/sibling - from 'activeFullscreenElement' to 'uninteresting': reasons why this noode is hidden",
+      "domain": "Accessibility",
+      "enum": [
+        "actions",
+        "busy",
+        "disabled",
+        "editable",
+        "focusable",
+        "focused",
+        "hidden",
+        "hiddenRoot",
+        "invalid",
+        "keyshortcuts",
+        "settable",
+        "roledescription",
+        "live",
+        "atomic",
+        "relevant",
+        "root",
+        "autocomplete",
+        "hasPopup",
+        "level",
+        "multiselectable",
+        "orientation",
+        "multiline",
+        "readonly",
+        "required",
+        "valuemin",
+        "valuemax",
+        "valuetext",
+        "checked",
+        "expanded",
+        "modal",
+        "pressed",
+        "selected",
+        "activedescendant",
+        "controls",
+        "describedby",
+        "details",
+        "errormessage",
+        "flowto",
+        "labelledby",
+        "owns",
+        "url",
+        "activeFullscreenElement",
+        "activeModalDialog",
+        "activeAriaModalDialog",
+        "ariaHiddenElement",
+        "ariaHiddenSubtree",
+        "emptyAlt",
+        "emptyText",
+        "inertElement",
+        "inertSubtree",
+        "labelContainer",
+        "labelFor",
+        "notRendered",
+        "notVisible",
+        "presentationalRole",
+        "probablyPresentational",
+        "inactiveCarouselTabContent",
+        "uninteresting"
+      ],
+      "id": "cdp:Accessibility.AXPropertyName",
+      "kind": "type",
+      "name": "AXPropertyName",
+      "protocol": "cdp",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ]
+    },
+    {
+      "description": "",
+      "domain": "Accessibility",
+      "id": "cdp:Accessibility.AXRelatedNode",
+      "kind": "type",
+      "name": "AXRelatedNode",
+      "properties": [
+        "backendDOMNodeId",
+        "idref?",
+        "text?"
+      ],
+      "protocol": "cdp",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ]
+    },
+    {
+      "description": "A single computed AX property.",
+      "domain": "Accessibility",
+      "id": "cdp:Accessibility.AXValue",
+      "kind": "type",
+      "name": "AXValue",
+      "properties": [
+        "type",
+        "value?",
+        "relatedNodes?",
+        "sources?"
+      ],
+      "protocol": "cdp",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ]
+    },
+    {
+      "description": "Enum of possible native property sources (as a subtype of a particular AXValueSourceType).",
+      "domain": "Accessibility",
+      "enum": [
+        "description",
+        "figcaption",
+        "label",
+        "labelfor",
+        "labelwrapped",
+        "legend",
+        "rubyannotation",
+        "tablecaption",
+        "title",
+        "other"
+      ],
+      "id": "cdp:Accessibility.AXValueNativeSourceType",
+      "kind": "type",
+      "name": "AXValueNativeSourceType",
+      "protocol": "cdp",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ]
+    },
+    {
+      "description": "A single source for a computed AX property.",
+      "domain": "Accessibility",
+      "id": "cdp:Accessibility.AXValueSource",
+      "kind": "type",
+      "name": "AXValueSource",
+      "properties": [
+        "type",
+        "value?",
+        "attribute?",
+        "attributeValue?",
+        "superseded?",
+        "nativeSource?",
+        "nativeSourceValue?",
+        "invalid?",
+        "invalidReason?"
+      ],
+      "protocol": "cdp",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ]
+    },
+    {
+      "description": "Enum of possible property sources.",
+      "domain": "Accessibility",
+      "enum": [
+        "attribute",
+        "implicit",
+        "style",
+        "contents",
+        "placeholder",
+        "relatedElement"
+      ],
+      "id": "cdp:Accessibility.AXValueSourceType",
+      "kind": "type",
+      "name": "AXValueSourceType",
+      "protocol": "cdp",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ]
+    },
+    {
+      "description": "Enum of possible property types.",
+      "domain": "Accessibility",
+      "enum": [
+        "boolean",
+        "tristate",
+        "booleanOrUndefined",
+        "idref",
+        "idrefList",
+        "integer",
+        "node",
+        "nodeList",
+        "number",
+        "string",
+        "computedString",
+        "token",
+        "tokenList",
+        "domRelation",
+        "role",
+        "internalRole",
+        "valueUndefined"
+      ],
+      "id": "cdp:Accessibility.AXValueType",
+      "kind": "type",
+      "name": "AXValueType",
+      "protocol": "cdp",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ]
+    },
+    {
+      "description": "Disables the accessibility domain.",
+      "domain": "Accessibility",
+      "experimental": true,
+      "id": "cdp:Accessibility.disable",
+      "kind": "command",
+      "name": "disable",
+      "parameters": [],
+      "protocol": "cdp",
+      "returns": [],
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ]
+    },
+    {
+      "description": "Enables the accessibility domain which causes `AXNodeId`s to remain consistent between method calls. This turns on accessibility for the page, which can impact performance until accessibility is disabled.",
+      "domain": "Accessibility",
+      "experimental": true,
+      "id": "cdp:Accessibility.enable",
+      "kind": "command",
+      "name": "enable",
+      "parameters": [],
+      "protocol": "cdp",
+      "returns": [],
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ]
+    },
+    {
+      "description": "Fetches a node and all ancestors up to and including the root. Requires `enable()` to have been called previously.",
+      "domain": "Accessibility",
+      "experimental": true,
+      "id": "cdp:Accessibility.getAXNodeAndAncestors",
+      "kind": "command",
+      "name": "getAXNodeAndAncestors",
+      "parameters": [
+        "nodeId",
+        "backendNodeId",
+        "objectId"
+      ],
+      "protocol": "cdp",
+      "returns": [
+        "nodes"
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ]
+    },
+    {
+      "description": "Fetches a particular accessibility node by AXNodeId. Requires `enable()` to have been called previously.",
+      "domain": "Accessibility",
+      "experimental": true,
+      "id": "cdp:Accessibility.getChildAXNodes",
+      "kind": "command",
+      "name": "getChildAXNodes",
+      "parameters": [
+        "id",
+        "frameId"
+      ],
+      "protocol": "cdp",
+      "returns": [
+        "nodes"
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ]
+    },
+    {
+      "description": "Fetches the entire accessibility tree for the root Document",
+      "domain": "Accessibility",
+      "experimental": true,
+      "id": "cdp:Accessibility.getFullAXTree",
+      "kind": "command",
+      "name": "getFullAXTree",
+      "parameters": [
+        "depth",
+        "frameId"
+      ],
+      "protocol": "cdp",
+      "returns": [
+        "nodes"
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ]
+    },
+    {
+      "description": "Fetches the accessibility node and partial accessibility tree for this DOM node, if it exists.",
+      "domain": "Accessibility",
+      "experimental": true,
+      "id": "cdp:Accessibility.getPartialAXTree",
+      "kind": "command",
+      "name": "getPartialAXTree",
+      "parameters": [
+        "nodeId",
+        "backendNodeId",
+        "objectId",
+        "fetchRelatives"
+      ],
+      "protocol": "cdp",
+      "returns": [
+        "nodes"
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ]
+    },
+    {
+      "description": "Fetches the root node. Requires `enable()` to have been called previously.",
+      "domain": "Accessibility",
+      "experimental": true,
+      "id": "cdp:Accessibility.getRootAXNode",
+      "kind": "command",
+      "name": "getRootAXNode",
+      "parameters": [
+        "frameId"
+      ],
+      "protocol": "cdp",
+      "returns": [
+        "node"
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ]
+    },
+    {
+      "description": "The loadComplete event mirrors the load complete event sent by the browser to assistive technology when the web page has finished loading.",
+      "domain": "Accessibility",
+      "experimental": true,
+      "id": "cdp:Accessibility.loadComplete",
+      "kind": "event",
+      "name": "loadComplete",
+      "parameters": [
+        "root"
+      ],
+      "protocol": "cdp",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ]
+    },
+    {
+      "description": "The nodesUpdated event is sent every time a previously requested node has changed the in tree.",
+      "domain": "Accessibility",
+      "experimental": true,
+      "id": "cdp:Accessibility.nodesUpdated",
+      "kind": "event",
+      "name": "nodesUpdated",
+      "parameters": [
+        "nodes"
+      ],
+      "protocol": "cdp",
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ]
+    },
+    {
+      "description": "Query a DOM node's accessibility subtree for accessible name and role. This command computes the name and role for all nodes in the subtree, including those that are ignored for accessibility, and returns those that match the specified name and role. If no DOM node is specified, or the DOM node does not exist, the command returns an error. If neither `accessibleName` or `role` is specified, it returns all the accessibility nodes in the subtree.",
+      "domain": "Accessibility",
+      "experimental": true,
+      "id": "cdp:Accessibility.queryAXTree",
+      "kind": "command",
+      "name": "queryAXTree",
+      "parameters": [
+        "nodeId",
+        "backendNodeId",
+        "objectId",
+        "accessibleName",
+        "role"
+      ],
+      "protocol": "cdp",
+      "returns": [
+        "nodes"
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "kind": "dataset",
+          "name": "devtools-protocol",
+          "retrieved": "2026-12-20",
+          "url": "https://www.npmjs.com/package/devtools-protocol",
+          "version": "0.0.1778351"
+        }
+      ]
+    }
+  ],
+  "revision": "devtools-protocol 0.0.1778351"
+}

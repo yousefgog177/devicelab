@@ -1,0 +1,90 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "getUserMedia / enumerateDevices (videoinput)",
+        "basis": "Chromium macOS capture uses AVFoundation (not source-read in this pass); camera extensions are AVFoundation devices",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "getUserMedia / enumerateDevices (videoinput)",
+        "basis": "not source-read",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "getUserMedia / enumerateDevices (videoinput)",
+        "basis": "not source-read",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ]
+  },
+  "category": "virtual-device",
+  "doctor": "systemextensionsctl list shows the camera extension activated",
+  "id": "cmio-camera-extension-macos",
+  "limitations": [
+    {
+      "note": "macOS is outside the M1 profile set.",
+      "status": "documented"
+    }
+  ],
+  "mechanism": "cmio-camera-extension",
+  "needs": [
+    {
+      "kind": "os-version",
+      "status": "documented",
+      "value": "macOS 12.3 or later"
+    },
+    {
+      "kind": "entitlement",
+      "status": "documented",
+      "value": "host app: System Extension and App Groups capabilities"
+    },
+    {
+      "kind": "user-approval",
+      "status": "documented",
+      "value": "app must run from /Applications to activate; an admin allows the extension in System Settings (Privacy & Security), or MDM policy"
+    },
+    {
+      "kind": "signing",
+      "status": "unverified",
+      "value": "Developer ID signing and notarization for distribution"
+    }
+  ],
+  "os": "macos",
+  "poc": {
+    "plan": "macOS 14 host; Xcode Camera Extension template adapted to read frames from a shared app-group buffer; check Chrome, Firefox, Safari.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "devices.cameras"
+  ],
+  "review": "draft",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://developer.apple.com/documentation/coremediaio/creating-a-camera-extension-with-core-media-i-o"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://developer.apple.com/documentation/systemextensions"
+    },
+    {
+      "kind": "dataset",
+      "name": "@mdn/browser-compat-data api.MediaDevices.getUserMedia",
+      "retrieved": "2026-12-20",
+      "url": "https://github.com/mdn/browser-compat-data/blob/v8.1.14/api/MediaDevices.json",
+      "version": "8.1.14"
+    }
+  ],
+  "summary": "Core Media I/O camera extension (macOS 12.3+): a system extension packaged in an app provides a virtual camera device and stream; frames come from devicelab's media file feed.",
+  "test": "infra-tests/gum-cmio.spec.ts"
+}

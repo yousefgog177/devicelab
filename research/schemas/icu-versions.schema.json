@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/icu-versions.schema.json",
+  "title": "research/os/icu-versions.json: ICU, CLDR and tzdata per browser version",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "type": "string"
+    },
+    "revision": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "family",
+          "browsers",
+          "icu",
+          "cldr",
+          "tzdata",
+          "sources",
+          "review"
+        ],
+        "properties": {
+          "family": {
+            "enum": [
+              "chromium",
+              "gecko",
+              "webkit"
+            ]
+          },
+          "browsers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "engineTag": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "icu": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dataVersion": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cldr": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tzdata": {
+            "type": "object",
+            "required": [
+              "version"
+            ],
+            "properties": {
+              "version": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "dataFile": {
+            "type": "object"
+          },
+          "status": {
+            "enum": [
+              "unverified",
+              "needs-probe"
+            ]
+          },
+          "sources": {
+            "$ref": "common.schema.json#/$defs/sources"
+          },
+          "review": {
+            "$ref": "common.schema.json#/$defs/review"
+          }
+        }
+      }
+    }
+  }
+}

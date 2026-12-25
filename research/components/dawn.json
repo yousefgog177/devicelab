@@ -1,0 +1,92 @@
+{
+  "binaryMB": null,
+  "binding": "webgpu.h C API in process; dawn_wire to the render farm",
+  "bindingBasis": "design (plans/01-research.md R7, plans/05-lite-engine.md); not yet validated by a spike",
+  "build": {
+    "plannedSpike": "CI build on win-x64/arm64, mac-x64/arm64, linux-x64/arm64 (glibc and musl) at each versionMap revision; record recipe, buildMinutes, binaryMB, linkMode and binding surface.",
+    "recipe": null,
+    "status": "needs-build"
+  },
+  "buildMinutes": null,
+  "component": "dawn",
+  "families": [
+    "chromium"
+  ],
+  "licence": {
+    "file": "LICENSE",
+    "spdx": "Apache-2.0 AND BSD-3-Clause"
+  },
+  "linkMode": null,
+  "platforms": {
+    "linux-arm64": "needs-build",
+    "linux-arm64-musl": "needs-build",
+    "linux-x64": "needs-build",
+    "linux-x64-musl": "needs-build",
+    "mac-arm64": "needs-build",
+    "mac-x64": "needs-build",
+    "win-arm64": "needs-build",
+    "win-x64": "needs-build"
+  },
+  "prebuiltUpstream": {
+    "matches": "Dawn tip 3ccc7b5f11c6c27abf73da9740ee0e2210f41c84, not the Chromium 159 DEPS revision; useful for the M0 spike only",
+    "project": "google/dawn",
+    "release": "v20261218.113410",
+    "targets": {
+      "linux-x64": "ubuntu-latest",
+      "mac-arm64": "macos-latest",
+      "mac-x64": "macos-15-intel",
+      "win-x64": "windows-latest"
+    },
+    "url": "https://github.com/google/dawn/releases/expanded_assets/v20261218.113410"
+  },
+  "review": "draft",
+  "role": "WebGPU for Chromium profiles",
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "2122",
+      "path": "DEPS",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "package.json",
+      "repo": "brave/brave-core",
+      "revision": "v1.101.67"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "LICENSE",
+      "repo": "dawn.googlesource.com/dawn",
+      "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://github.com/google/dawn/releases/expanded_assets/v20261218.113410"
+    }
+  ],
+  "versionMap": {
+    "brave-1.101": {
+      "engineTag": "159.0.8154.113",
+      "revision": "0538bada48babf48af3401c0a34706536fd46a3d",
+      "version": null
+    },
+    "chrome-159": {
+      "engineTag": "159.0.8154.112",
+      "revision": "0538bada48babf48af3401c0a34706536fd46a3d",
+      "version": null
+    },
+    "edge-159": {
+      "engineTag": "159.0.8154.112",
+      "note": "Edge does not publish its Chromium build; assumed Chromium 159 at the Chrome pin",
+      "revision": "0538bada48babf48af3401c0a34706536fd46a3d",
+      "status": "unverified",
+      "version": null
+    }
+  }
+}

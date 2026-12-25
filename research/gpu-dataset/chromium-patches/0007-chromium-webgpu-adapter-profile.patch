@@ -1,0 +1,159 @@
+DRAFT - not applied, not compiled. devicelab native-tier GPU hooks for Chromium 159.0.8154.112
+(src 320e043c27115e490236803d38a3bac84239eff5, ANGLE a7c669049dfa4981aa817c3132148d7e765645e2,
+Dawn 0538bada48babf48af3401c0a34706536fd46a3d). See PLAN.md in this folder.
+Repo: chromium/src (apply from src/). Requires 0001 and Dawn 0006.
+0007: WebGPUDecoderImpl builds the AdapterProfileOverride from the profile and applies it
+to enumerated (non-fallback) adapters before CanUseAdapter().
+diff --git a/gpu/command_buffer/service/webgpu_decoder_impl.cc b/gpu/command_buffer/service/webgpu_decoder_impl.cc
+index 6d94a4f..99767bc 100644
+--- a/gpu/command_buffer/service/webgpu_decoder_impl.cc
++++ b/gpu/command_buffer/service/webgpu_decoder_impl.cc
+@@ -23,7 +23,10 @@
+ #include "base/notreached.h"
+ #include "base/numerics/checked_math.h"
+ #include "base/power_monitor/power_monitor.h"
++#include "base/no_destructor.h"
++#include "base/strings/string_number_conversions.h"
+ #include "base/strings/string_split.h"
++#include "base/strings/string_util.h"
+ #include "base/task/bind_post_task.h"
+ #include "base/task/single_thread_task_runner.h"
+ #include "base/trace_event/trace_event.h"
+@@ -50,6 +53,7 @@
+ #include "gpu/command_buffer/service/shared_image/shared_image_representation.h"
+ #include "gpu/command_buffer/service/skia_utils.h"
+ #include "gpu/command_buffer/service/webgpu_decoder.h"
++#include "gpu/config/devicelab_gpu_profile.h"
+ #include "gpu/config/gpu_feature_info.h"
+ #include "gpu/config/gpu_finch_features.h"
+ #include "gpu/config/gpu_preferences.h"
+@@ -83,6 +87,115 @@ namespace webgpu {
+ 
+ namespace {
+ 
++// devicelab: web-exposed WebGPU feature names at this Dawn revision (the
++// untagged values of "feature name" in third_party/dawn/src/dawn/dawn.json).
++// Only these can be hidden by a profile; Dawn/Chromium-internal features are
++// never touched.
++// TODO(devicelab): regenerate from dawn.json per milestone (rebase hot spot).
++struct DeviceLabFeatureName {
++  std::string_view name;
++  wgpu::FeatureName feature;
++};
++constexpr DeviceLabFeatureName kDeviceLabWebGPUFeatures[] = {
++    {"core-features-and-limits", wgpu::FeatureName::CoreFeaturesAndLimits},
++    {"depth-clip-control", wgpu::FeatureName::DepthClipControl},
++    {"depth32float-stencil8", wgpu::FeatureName::Depth32FloatStencil8},
++    {"texture-compression-bc", wgpu::FeatureName::TextureCompressionBC},
++    {"texture-compression-bc-sliced-3d",
++     wgpu::FeatureName::TextureCompressionBCSliced3D},
++    {"texture-compression-etc2", wgpu::FeatureName::TextureCompressionETC2},
++    {"texture-compression-astc", wgpu::FeatureName::TextureCompressionASTC},
++    {"texture-compression-astc-sliced-3d",
++     wgpu::FeatureName::TextureCompressionASTCSliced3D},
++    {"timestamp-query", wgpu::FeatureName::TimestampQuery},
++    {"indirect-first-instance", wgpu::FeatureName::IndirectFirstInstance},
++    {"shader-f16", wgpu::FeatureName::ShaderF16},
++    {"rg11b10ufloat-renderable", wgpu::FeatureName::RG11B10UfloatRenderable},
++    {"bgra8unorm-storage", wgpu::FeatureName::BGRA8UnormStorage},
++    {"float32-filterable", wgpu::FeatureName::Float32Filterable},
++    {"float32-blendable", wgpu::FeatureName::Float32Blendable},
++    {"clip-distances", wgpu::FeatureName::ClipDistances},
++    {"dual-source-blending", wgpu::FeatureName::DualSourceBlending},
++    {"subgroups", wgpu::FeatureName::Subgroups},
++    {"texture-formats-tier1", wgpu::FeatureName::TextureFormatsTier1},
++    {"texture-formats-tier2", wgpu::FeatureName::TextureFormatsTier2},
++    {"primitive-index", wgpu::FeatureName::PrimitiveIndex},
++    {"texture-component-swizzle", wgpu::FeatureName::TextureComponentSwizzle},
++    {"subgroup-size-control", wgpu::FeatureName::SubgroupSizeControl},
++    {"texture-compression-unaligned",
++     wgpu::FeatureName::TextureCompressionUnaligned},
++    {"atomic-vec2u-min-max", wgpu::FeatureName::AtomicVec2uMinMax},
++};
++
++// devicelab: the profile's WebGPU adapter values, built once per process from
++// --devicelab-gpu-profile. nullopt when no profile is active.
++const std::optional<dawn::native::AdapterProfileOverride>&
++GetDeviceLabAdapterProfile() {
++  static const base::NoDestructor<
++      std::optional<dawn::native::AdapterProfileOverride>>
++      cached([]() -> std::optional<dawn::native::AdapterProfileOverride> {
++        const DeviceLabGpuProfile* profile =
++            DeviceLabGpuProfile::GetForCurrentProcess();
++        if (!profile) {
++          return std::nullopt;
++        }
++        dawn::native::AdapterProfileOverride out;
++        auto copy_string = [&](std::string_view path, std::string* field) {
++          const std::string* value = profile->FindString(path);
++          if (value && !value->empty()) {
++            *field = *value;
++          }
++        };
++        copy_string("webgpu.adapterInfo.vendor", &out.vendor);
++        copy_string("webgpu.adapterInfo.architecture", &out.architecture);
++        // "device"/"description" are empty in captures without
++        // WebGPUDeveloperFeatures; empty keeps the real value, which Blink
++        // hides in that configuration anyway.
++        copy_string("webgpu.adapterInfo.device", &out.device);
++        copy_string("webgpu.adapterInfo.description", &out.description);
++        if (const base::DictValue* pci = profile->FindDict("identity.pci")) {
++          const std::string* vendor = pci->FindString("vendor");
++          const std::string* device = pci->FindString("device");
++          if (vendor) {
++            base::HexStringToUInt(*vendor, &out.vendorID);
++          }
++          if (device) {
++            base::HexStringToUInt(*device, &out.deviceID);
++          }
++        }
++        constexpr std::string_view kLimitPrefix = "webgpu.limits.";
++        for (auto [path, value] : profile->fields()) {
++          if (!base::StartsWith(path, kLimitPrefix)) {
++            continue;
++          }
++          std::optional<double> number = value.GetIfDouble();
++          if (!number || *number < 0) {
++            continue;
++          }
++          out.limits.emplace_back(path.substr(kLimitPrefix.size()),
++                                  static_cast<uint64_t>(*number));
++        }
++        if (const base::ListValue* features =
++                profile->FindList("webgpu.features")) {
++          for (const DeviceLabFeatureName& known : kDeviceLabWebGPUFeatures) {
++            bool listed = false;
++            for (const base::Value& feature : *features) {
++              const std::string* name = feature.GetIfString();
++              listed |= name && *name == known.name;
++            }
++            if (!listed) {
++              out.hiddenFeatures.push_back(known.feature);
++            }
++          }
++        }
++        // TODO(devicelab): compare profile->webgpu_backend() with the adapter's
++        // backendType and report a mismatch; limits/features stay safe to
++        // apply (lower only), identity does not depend on the backend.
++        return out;
++      }());
++  return *cached;
++}
++
+ constexpr wgpu::TextureUsage kAllowedWritableMailboxTextureUsages =
+     wgpu::TextureUsage::CopyDst | wgpu::TextureUsage::RenderAttachment |
+     wgpu::TextureUsage::StorageBinding;
+@@ -1907,6 +2020,13 @@ wgpu::Adapter WebGPUDecoderImpl::CreatePreferredAdapter(
+     for (dawn::native::Adapter& native_adapter :
+          dawn_instance_->EnumerateAdapters(&adapter_options)) {
+       native_adapter.SetUseTieredLimits(tiered_adapter_limits_);
++      // devicelab: profile identity, limits and features (lower only). Applied
++      // before CanUseAdapter() so the WebGPU adapter blocklist evaluates the
++      // profile GPU. Not applied to the fallback adapter below: a fallback
++      // adapter is never the profile's GPU.
++      if (const auto& devicelab_profile = GetDeviceLabAdapterProfile()) {
++        native_adapter.SetProfileOverride(*devicelab_profile);
++      }
+ 
+       if (!CanUseAdapter(native_adapter)) {
+         continue;

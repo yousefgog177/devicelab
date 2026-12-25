@@ -1,0 +1,70 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "Pointer Events / Touch Events / KeyboardEvent (isTrusted true), matchMedia(pointer, hover), navigator.maxTouchPoints",
+        "basis": "events arrive through the display server like hardware input",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "same",
+        "basis": "same",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "input-injection",
+  "doctor": "test -w /dev/uinput for the input service user",
+  "id": "uinput-linux",
+  "limitations": [
+    {
+      "note": "Touchscreen coordinates map to a screen through the compositor's output mapping; multi-monitor hosts need explicit mapping.",
+      "status": "unverified"
+    }
+  ],
+  "mechanism": "uinput",
+  "needs": [
+    {
+      "kind": "kernel-module",
+      "status": "documented",
+      "value": "uinput (CONFIG_INPUT_UINPUT)"
+    },
+    {
+      "kind": "privilege",
+      "status": "unverified",
+      "value": "write access to /dev/uinput (root by default; udev rule/group for the input service)"
+    }
+  ],
+  "os": "linux",
+  "poc": {
+    "plan": "Create keyboard, mouse, 10-slot touchscreen and pen devices; drive a page that logs pointerType, pressure, tiltX, isTrusted, coalesced events; check (pointer: coarse) and maxTouchPoints change when the touchscreen exists, on X11 and Wayland.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "input.touch",
+    "input.pointer",
+    "input.pen",
+    "input.keyboardLayout"
+  ],
+  "review": "cross-checked",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://docs.kernel.org/input/uinput.html"
+    }
+  ],
+  "summary": "uinput kernel module: user space opens /dev/uinput, declares capabilities (UI_SET_EVBIT/KEYBIT/ABSBIT), UI_DEV_SETUP, UI_DEV_CREATE, and writes input_event structs; the device is a real evdev device for libinput/X/Wayland, so browsers receive trusted OS input (keyboard, mouse, multi-touch type-B, pen).",
+  "test": "infra-tests/input-uinput.spec.ts"
+}

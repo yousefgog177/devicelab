@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/layout-units.schema.json",
+  "title": "research/rendering/layout-units.json: fixed-point layout arithmetic per engine (R4)",
+  "type": "object",
+  "required": ["collector", "revision", "generated", "records"],
+  "properties": {
+    "collector": { "type": "string" }, "revision": { "type": "string" }, "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "engine", "browsers", "unit", "denominator", "storage", "rules", "observed", "sources", "review"],
+        "properties": {
+          "kind": { "const": "layout-units" }, "engine": { "enum": ["blink", "gecko", "webkit"] },
+          "browsers": { "type": "array", "items": { "type": "string" } }, "unit": { "type": "string" },
+          "denominator": { "enum": [60, 64] }, "storage": { "type": "string" },
+          "rules": { "type": "object", "additionalProperties": { "type": "object", "required": ["rule", "sources"], "properties": { "rule": { "type": "string" }, "sources": { "$ref": "common.schema.json#/$defs/sources" } } } },
+          "observed": { "type": "object", "required": ["engineBuild", "widths", "analysis"] },
+          "sources": { "$ref": "common.schema.json#/$defs/sources" }, "review": { "$ref": "common.schema.json#/$defs/review" }
+        }
+      }
+    }
+  }
+}

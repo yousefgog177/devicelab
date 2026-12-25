@@ -1,0 +1,82 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "WebGL/WebGPU frame times",
+        "basis": "throughput only",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "same",
+        "basis": "same",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "perf-shaping",
+  "doctor": "amd-smi or rocm-smi present; perf level settable",
+  "id": "amd-smi-clock-lock-linux",
+  "limitations": [
+    {
+      "note": "No documented equivalent CLI for clock locking on Windows AMD drivers was found; Windows AMD hosts run unlocked (gpuClock: locked rejected by doctor).",
+      "status": "unverified"
+    }
+  ],
+  "mechanism": "amd-smi-clock-lock",
+  "needs": [
+    {
+      "kind": "driver",
+      "status": "documented",
+      "value": "amdgpu kernel driver + ROCm SMI / AMD SMI tools"
+    },
+    {
+      "kind": "privilege",
+      "status": "documented",
+      "value": "sudo for set operations"
+    },
+    {
+      "kind": "hardware",
+      "status": "needs-probe",
+      "value": "GPU supported by ROCm SMI/AMD SMI (consumer Radeon support varies)"
+    }
+  ],
+  "os": "linux",
+  "poc": {
+    "plan": "On an RX 7600 Linux host set perf-level manual and a fixed SCLK; compare MotionMark variance.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "performance.gpuClock"
+  ],
+  "review": "draft",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://rocm.docs.amd.com/projects/rocm_smi_lib/en/latest/"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://github.com/ROCm/rocm_smi_lib/blob/develop/python_smi_tools/README.md"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://rocm.docs.amd.com/projects/amdsmi/en/latest/how-to/amdsmi-cli-tool.html"
+    }
+  ],
+  "summary": "rocm-smi --setperflevel manual with --setsclk/--setsrange/--setextremum, or --setperfdeterminism SCLK; AMD now documents rocm-smi as deprecated in favour of amd-smi (set --perf-level, --perf-determinism SCLKMAX).",
+  "test": "infra-tests/perf-gpu-lock-amd.spec.ts"
+}

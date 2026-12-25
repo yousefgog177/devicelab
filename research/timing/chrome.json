@@ -1,0 +1,682 @@
+{
+  "browser": "chrome",
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "behaviour": "automation-defaults",
+      "condition": "Chromium launched by playwright-core 1.66.1 with its default switches",
+      "constants": [
+        "playwright.chromium-switch.disable-background-timer-throttling",
+        "playwright.chromium-switch.disable-backgrounding-occluded-windows",
+        "playwright.chromium-switch.disable-renderer-backgrounding",
+        "chromium.switch.disable-background-timer-throttling.effect"
+      ],
+      "expected": {
+        "backgroundThrottling": false,
+        "bfcache": false,
+        "intensiveThrottling": false,
+        "occludedWindowsBackgrounded": false
+      },
+      "id": "chromium.automation-defaults.playwright",
+      "probe": {
+        "description": "Run T1-T9 twice per host: ordinary launch (devicelab sessionBehaviour=ordinary) and the framework default launch; diff every measurement",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T10-automation-diff"
+      },
+      "review": "cross-checked",
+      "session": "automation-defaults",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "67-118",
+          "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "339-346",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "90-97",
+          "path": "content/public/common/content_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "240-243",
+          "path": "content/public/common/content_switches.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1103-1110",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/frame_scheduler_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "Playwright passes --disable-background-timer-throttling (turns off TimerThrottlingForBackgroundTabs, so neither 1 s nor intensive throttling applies), --disable-backgrounding-occluded-windows, --disable-renderer-backgrounding, --disable-ipc-flooding-protection, --disable-back-forward-cache and --disable-hang-monitor. It does not pass --enable-automation."
+    },
+    {
+      "behaviour": "automation-defaults",
+      "condition": "Chrome launched by puppeteer 26.3.0 with its default arguments",
+      "constants": [
+        "puppeteer.chromium-switch.disable-background-timer-throttling",
+        "puppeteer.chromium-switch.enable-automation"
+      ],
+      "expected": {
+        "backgroundThrottling": false,
+        "bfcache": true,
+        "intensiveThrottling": false,
+        "occludedWindowsBackgrounded": false
+      },
+      "id": "chromium.automation-defaults.puppeteer",
+      "probe": {
+        "description": "As for Playwright, with the Puppeteer default launch",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T10-automation-diff"
+      },
+      "review": "cross-checked",
+      "session": "automation-defaults",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "218-247",
+          "path": "packages/puppeteer-core/src/node/ChromeLauncher.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "339-346",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "Puppeteer passes the same timer-related switches as Playwright (--disable-background-timer-throttling, --disable-backgrounding-occluded-windows, --disable-renderer-backgrounding, --disable-ipc-flooding-protection, --disable-hang-monitor) plus --enable-automation; it does not disable the back/forward cache."
+    },
+    {
+      "behaviour": "background-throttling",
+      "condition": "Page hidden (or a hidden cross-origin frame), no audio in the last 30 s, RuntimeEnabledFeature TimerThrottlingForBackgroundTabs on",
+      "constants": [
+        "chromium.page-scheduler.throttled-wakeup-interval",
+        "chromium.page-scheduler.throttled-wakeup-duration",
+        "chromium.page-scheduler.recent-audio-delay"
+      ],
+      "expected": {
+        "audioGraceS": 30,
+        "wakeUpDurationMs": 3,
+        "wakeUpIntervalMs": 1000
+      },
+      "id": "chromium.background-throttling.hidden",
+      "probe": {
+        "description": "Open the probe page, then hide it (new foreground tab, minimise, and occluding window as separate variants); a setTimeout(f,100) loop and a setInterval(f,50) log wall-clock firings for 12 min; report the interval histogram per minute since hidden",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T4-background"
+      },
+      "review": "cross-checked",
+      "session": "ordinary",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "50-56",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/page_scheduler_impl.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "58-59",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/page_scheduler_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1086-1128",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/frame_scheduler_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "493-506",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/frame_scheduler_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.chrome.com/blog/timer-throttling-in-chrome-88"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "Throttleable timer queues of a hidden page join the hidden wake-up budget pool: wake-ups are aligned to 1 s (kDefaultThrottledWakeUpInterval), each lasting about 3 ms. Pages that played audio within kRecentAudioDelay (30 s) are not throttled. Immediate (zero-delay, low-nesting) timers use a non-throttleable queue."
+    },
+    {
+      "behaviour": "clock-resolution",
+      "condition": "performance.now() and other DOMHighResTimeStamp values",
+      "constants": [
+        "chromium.time-clamper.coarse-us",
+        "chromium.time-clamper.fine-us",
+        "chromium.time-clamper.jitter"
+      ],
+      "expected": {
+        "jitter": true,
+        "resolutionUs": {
+          "crossOriginIsolated": 5,
+          "notIsolated": 100
+        }
+      },
+      "id": "chromium.clock-resolution.performance-now",
+      "probe": {
+        "description": "Spin on performance.now() for 200 ms collecting distinct values; report the minimum non-zero step and the step histogram, in a normal page and in a COOP/COEP cross-origin-isolated page",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T8-clock"
+      },
+      "review": "cross-checked",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "19-40",
+          "path": "third_party/blink/renderer/core/timing/time_clamper.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "22-71",
+          "path": "third_party/blink/renderer/core/timing/time_clamper.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "coarsen time (Editor's Draft 2026-11-06: 100 us, 5 us when cross-origin isolated)",
+          "url": "https://w3c.github.io/hr-time/#dfn-coarsen-time"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "TimeClamper coarsens to 100 us when the context is not cross-origin isolated and 5 us when it is, with a per-interval pseudorandom rounding threshold (MurmurHash3 of the clamped time xor a per-process secret), matching the hr-time minimums."
+    },
+    {
+      "behaviour": "cpu-budget-throttling",
+      "condition": "Page hidden for 10 s and not opted out of aggressive throttling",
+      "constants": [
+        "chromium.page-scheduler.cpu-budget-fraction",
+        "chromium.page-scheduler.cpu-budget-initial",
+        "chromium.page-scheduler.cpu-budget-max-level",
+        "chromium.page-scheduler.cpu-throttling-delay"
+      ],
+      "expected": {
+        "cpuFraction": 0.01,
+        "delayAfterHiddenS": 10,
+        "initialBudgetS": 1,
+        "maxBudgetS": 3
+      },
+      "id": "chromium.cpu-budget-throttling",
+      "probe": {
+        "description": "Hidden page runs a setTimeout-chained busy loop of 50 ms per callback; report achieved CPU share per 10 s window",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T5-background-cpu"
+      },
+      "review": "cross-checked",
+      "session": "ordinary",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "43-50",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/page_scheduler_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "98-121",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/page_scheduler_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "598-622",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/page_scheduler_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "A CPU-time budget pool (field-trial name \"ExpensiveBackgroundTimerThrottling\") recovers at 1% of wall time, starts with 1 s of budget and caps at 3 s; throttling is enabled 10 s after the page is hidden."
+    },
+    {
+      "behaviour": "energy-saver",
+      "condition": "Energy Saver active (setting, or on battery when configured)",
+      "constants": [
+        "chromium.feature.ThrottleFullscreenVideoActiveTab",
+        "chromium.feature.BatterySaverModeAlignWakeUps"
+      ],
+      "expected": {
+        "alignWakeUps": false,
+        "fullscreenVideoTimerThrottling": false
+      },
+      "id": "chromium.energy-saver",
+      "probe": {
+        "description": "Toggle battery saver via chrome://discards (\"Toggle battery saver mode\", flag battery-saver-mode-available); measure rAF intervals, timer lateness and a CSS animation frame count, saver off vs on",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T7-energy-saver"
+      },
+      "review": "draft",
+      "session": "ordinary",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.chrome.com/blog/memory-and-energy-saver-mode"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1111-1121",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/frame_scheduler_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2296-2301",
+          "path": "third_party/blink/common/features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "211-212",
+          "path": "content/public/common/content_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "Chrome documents that Energy Saver reduces the display refresh rate, affecting scrolling, animation and video frame rates. In Blink, energy saver only gates ThrottleFullscreenVideoActiveTab (disabled by default); kBatterySaverModeAlignWakeUps is also disabled by default. The rAF rate under energy saver is not stated in the fetched sources."
+    },
+    {
+      "behaviour": "intensive-throttling",
+      "condition": "Page hidden past the grace period, silent (no audio in 30 s), timer at high nesting (chain depth past the spec level-5 threshold), IntensiveWakeUpThrottling enabled (default; enterprise policy can force on or off)",
+      "conflict": "The Chrome 88 blog post, MDN and the Edge policy page describe a 5-minute hidden period; Chromium source at 159.0.8154.112 uses 60 s for pages that finished loading (GetIntensiveWakeUpThrottlingGracePeriod). The probe settles which applies to Chrome stable (field trials may override).",
+      "constants": [
+        "chromium.feature.IntensiveWakeUpThrottling",
+        "chromium.page-scheduler.intensive-wakeup-interval",
+        "chromium.intensive.grace-period-loaded",
+        "chromium.intensive.grace-period-loading",
+        "chromium.intensive.loaded-uses-short-grace",
+        "chromium.page-scheduler.title-favicon-inhibit"
+      ],
+      "expected": {
+        "gracePeriodLoadedS": 60,
+        "gracePeriodLoadingS": 300,
+        "titleFaviconInhibitS": 3,
+        "wakeUpIntervalMs": 60000
+      },
+      "id": "chromium.intensive-throttling",
+      "probe": {
+        "description": "Same run as T4; report the time after hiding at which chained-timer firings drop to 1/min, for a fully loaded page and for a page with a never-ending load",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T4-background"
+      },
+      "review": "cross-checked",
+      "session": "ordinary",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "25-45",
+          "path": "third_party/blink/renderer/platform/scheduler/common/features.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "66-85",
+          "path": "third_party/blink/renderer/platform/scheduler/common/features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "624-675",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/page_scheduler_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "710-750",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/page_scheduler_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "922-929",
+          "path": "third_party/blink/common/features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.chrome.com/blog/timer-throttling-in-chrome-88"
+        },
+        {
+          "kind": "article",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "High-nesting timers and timed-out idle tasks become intensively throttleable; after the grace period their wake-ups are aligned to 1 per minute. Grace period at this tag: 60 s when the page had finished loading when hidden, 300 s (feature param grace_period_seconds) while still loading. Same-origin frames may still wake at 1 s alignment when there was no recent wake-up, and a title or favicon change lifts intensive throttling for same-origin frames for 3 s."
+    },
+    {
+      "behaviour": "interval-clamp",
+      "condition": "setInterval with interval < 4 ms",
+      "constants": [
+        "chromium.feature.SetIntervalWithoutClamp",
+        "chromium.dom-timer.setinterval-1ms-clamp-gate"
+      ],
+      "expected": {
+        "clampMs": 4,
+        "firstClampedRepetition": 7,
+        "minIntervalMs": 0
+      },
+      "id": "chromium.interval-clamp.setinterval",
+      "probe": {
+        "description": "setInterval(f,0) for 50 iterations in a visible tab; record per-iteration deltas and the first iteration >= 3.5 ms",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T2-setinterval"
+      },
+      "review": "cross-checked",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "368-371",
+          "path": "third_party/blink/renderer/core/scheduler/dom_timer.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "446-470",
+          "path": "third_party/blink/renderer/core/scheduler/dom_timer.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2053",
+          "path": "third_party/blink/common/features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "timer initialization steps 5, 7, 11, 12.1; run steps after a timeout 4.3",
+          "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timer-initialisation-steps"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "The historical 1 ms minimum for setInterval is skipped because kSetIntervalWithoutClamp is enabled by default; each repetition increments the nesting counter and, when it reaches 7 with an interval below 4 ms, the repeat interval is raised to 4 ms."
+    },
+    {
+      "behaviour": "nested-clamp",
+      "condition": "Chained setTimeout with timeout < 4 ms",
+      "constants": [
+        "chromium.dom-timer.max-nesting-level",
+        "chromium.dom-timer.minimum-interval"
+      ],
+      "expected": {
+        "clampMs": 4,
+        "firstClampedChainIndex": 7,
+        "specNestingThreshold": 5
+      },
+      "id": "chromium.nested-clamp.settimeout",
+      "probe": {
+        "description": "Chain 20 setTimeout(f,0) calls in a visible tab, record performance.now() deltas; report the first chain index whose delay is >= 3.5 ms",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T1-nested-settimeout"
+      },
+      "review": "cross-checked",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "57-64",
+          "path": "third_party/blink/renderer/core/scheduler/dom_timer.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "337-366",
+          "path": "third_party/blink/renderer/core/scheduler/dom_timer.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "timer initialization steps 5, 7, 11, 12.1; run steps after a timeout 4.3",
+          "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timer-initialisation-steps"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "DOMTimer increments its nesting counter before use (first timer = 1) and clamps timeout to 4 ms when the counter exceeds 6, which equals the spec rule \"nesting level > 5\". Derived from the code: timers 1-6 of a chain keep their requested delay, timer 7 onward is at least 4 ms. Timers at that depth move to the throttleable kJavascriptTimerDelayedHighNesting queue; zero-delay timers below it use the non-throttled kJavascriptTimerImmediate queue."
+    },
+    {
+      "behaviour": "page-freezing",
+      "condition": "Desktop builds",
+      "constants": [
+        "chromium.feature.StopInBackground.desktop",
+        "chromium.page-scheduler.freeze-delay"
+      ],
+      "expected": {
+        "freezeDelayMinWhenEnabled": 1,
+        "stopInBackgroundDesktop": false
+      },
+      "id": "chromium.page-freezing.background",
+      "probe": {
+        "description": "Hidden page records document freeze/resume events and timer gaps for 60 min, with energy saver off and on",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T6-freeze"
+      },
+      "review": "draft",
+      "session": "ordinary",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2235-2246",
+          "path": "third_party/blink/common/features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "52-56",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/page_scheduler_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "The renderer-side \"stop-in-background\" freezing (freeze after 1 min hidden) is enabled by default only on Android; on desktop it is off at this tag. Browser-side freezing policies (performance manager, energy saver) are not covered by this source read."
+    },
+    {
+      "behaviour": "raf-hidden",
+      "condition": "Document visibilityState \"hidden\"",
+      "expected": {
+        "rafRunsWhenHidden": false
+      },
+      "id": "chromium.raf-hidden",
+      "review": "draft",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "event loop processing model: rendering opportunity; update the rendering (filter non-renderable documents removes hidden documents)",
+          "url": "https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering"
+        }
+      ],
+      "status": "spec-derived",
+      "summary": "Hidden documents are removed from the update-the-rendering list, so rAF callbacks do not run while hidden."
+    },
+    {
+      "behaviour": "raf-pacing",
+      "condition": "Visible page; display refresh rate 60, 90, 120 or 144 Hz",
+      "expected": {
+        "intervalMs": {
+          "60": 16.67,
+          "90": 11.11,
+          "120": 8.33,
+          "144": 6.94
+        }
+      },
+      "id": "chromium.raf-pacing",
+      "probe": {
+        "description": "Record 600 rAF timestamps on displays set to 60/90/120/144 Hz (and headless); report median and p95 interval and dropped-frame count",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T9-raf"
+      },
+      "review": "draft",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "event loop processing model: rendering opportunity; update the rendering (filter non-renderable documents removes hidden documents)",
+          "url": "https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "HTML leaves rendering opportunities to the hardware refresh rate and UA throttling. Chromium is expected to run rAF at the display rate (about 16.67, 11.11, 8.33 and 6.94 ms); this has to be measured per host and display."
+    },
+    {
+      "behaviour": "tab-discard",
+      "condition": "Memory Saver on",
+      "expected": {
+        "wasDiscardedAfterReload": true
+      },
+      "id": "chromium.tab-discard.memory-saver",
+      "review": "draft",
+      "session": "ordinary",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://developer.chrome.com/blog/memory-and-energy-saver-mode"
+        }
+      ],
+      "status": "vendor-doc",
+      "summary": "Chrome proactively discards background tabs unused for some time; no event fires at discard; on return the page reloads and document.wasDiscarded is true."
+    },
+    {
+      "behaviour": "timer-alignment",
+      "condition": "Visible page; DOM timers with timeout >= 32 ms (GetMaxHighResolutionInterval) use a non-precise delay policy",
+      "constants": [
+        "chromium.dom-timer.max-high-resolution-interval",
+        "chromium.base.leeway.windows",
+        "chromium.base.leeway.other",
+        "chromium.feature.AlignWakeUps"
+      ],
+      "expected": {
+        "alignWakeUps": false,
+        "leewayMs": {
+          "other": 8,
+          "windows": 16
+        },
+        "preciseBelowMs": 32
+      },
+      "id": "chromium.timer-alignment.leeway",
+      "probe": {
+        "description": "setTimeout(f,d) for d in {1,4,10,16,31,32,50,100,1000} x 50 runs in a visible tab; record lateness distribution per d",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T3-timer-lateness"
+      },
+      "review": "cross-checked",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "66-72",
+          "path": "third_party/blink/renderer/core/scheduler/dom_timer.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "24-40",
+          "path": "base/task/task_features.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "30-43",
+          "path": "base/task/task_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "Timers shorter than 32 ms request precise wake-ups; longer ones may run late by the task leeway, 16 ms on Windows and 8 ms elsewhere (kAddTaskLeewayFeature enabled by default). kAlignWakeUps (8 ms wake-up alignment) is disabled by default."
+    }
+  ],
+  "sourceRevision": "chromium/src@159.0.8154.112",
+  "version": "159.0.8154.112"
+}

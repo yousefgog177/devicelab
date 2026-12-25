@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/edge-policy.schema.json",
+  "title": "Microsoft Edge policies and whether Chromium has them",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "const": "edge-policies"
+    },
+    "revision": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object"
+        }
+      ]
+    },
+    "generated": {
+      "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "name",
+        "edgeOnly",
+        "chromiumName",
+        "category",
+        "supportedOn",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "edgeOnly": {
+          "type": "boolean"
+        },
+        "chromiumName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "chromiumId": {
+          "type": "integer"
+        },
+        "category": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "supportedOn": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "windowsSince": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sources": {
+          "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/review"
+        }
+      }
+    }
+  }
+}

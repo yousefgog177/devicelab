@@ -1,0 +1,30 @@
+{
+  "name": "@devicelab/data-pipeline",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Research ingestion, normalisation, cross-checking, review queue and part generation (plans/03 section 5)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --noEmit false",
+    "test": "vitest run",
+    "pipeline": "node dist/cli.js",
+    "generate-parts": "node dist/cli.js generate",
+    "check-parts": "node dist/cli.js check"
+  },
+  "dependencies": {
+    "@devicelab/schema": "workspace:*"
+  }
+}

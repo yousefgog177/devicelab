@@ -1,0 +1,67 @@
+{
+  "binaryMB": null,
+  "binding": "wgpu-core/wgpu-native C API",
+  "bindingBasis": "design (plans/01-research.md R7, plans/05-lite-engine.md); not yet validated by a spike",
+  "build": {
+    "plannedSpike": "CI build on win-x64/arm64, mac-x64/arm64, linux-x64/arm64 (glibc and musl) at each versionMap revision; record recipe, buildMinutes, binaryMB, linkMode and binding surface.",
+    "recipe": null,
+    "status": "needs-build"
+  },
+  "buildMinutes": null,
+  "component": "wgpu",
+  "families": [
+    "gecko"
+  ],
+  "licence": {
+    "note": "from moz.yaml at FIREFOX_162_0_1_RELEASE",
+    "spdx": "MIT, Apache-2.0"
+  },
+  "linkMode": null,
+  "platforms": {
+    "linux-arm64": "needs-build",
+    "linux-arm64-musl": "needs-build",
+    "linux-x64": "needs-build",
+    "linux-x64-musl": "needs-build",
+    "mac-arm64": "needs-build",
+    "mac-x64": "needs-build",
+    "win-arm64": "needs-build",
+    "win-x64": "needs-build"
+  },
+  "prebuiltUpstream": {
+    "matches": "wgpu 29.x; Firefox 162 vendors wgpu-core 30.0.0 (Cargo.lock), so it needs a build of wgpu-native or Firefox's wgpu_bindings at the moz.yaml revision",
+    "project": "gfx-rs/wgpu-native",
+    "release": "v29.0.1.1",
+    "targets": {
+      "linux-arm64": "linux-aarch64",
+      "linux-x64": "linux-x86_64",
+      "mac-arm64": "macos-aarch64",
+      "mac-x64": "macos-x86_64",
+      "win-arm64": "windows-aarch64-msvc",
+      "win-x64": "windows-x86_64-msvc"
+    },
+    "url": "https://github.com/gfx-rs/wgpu-native/releases/expanded_assets/v29.0.1.1"
+  },
+  "review": "draft",
+  "role": "WebGPU for Firefox profiles",
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "gfx/wgpu_bindings/moz.yaml",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://github.com/gfx-rs/wgpu-native/releases/expanded_assets/v29.0.1.1"
+    }
+  ],
+  "versionMap": {
+    "firefox-162": {
+      "engineTag": "FIREFOX_162_0_1_RELEASE",
+      "revision": "4fe54b0207a2ec7e0d65af900b1218b3c1529699",
+      "version": null
+    }
+  }
+}

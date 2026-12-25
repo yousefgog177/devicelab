@@ -1,0 +1,83 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "compositionstart/update/end, beforeinput/input with isComposing, KeyboardEvent key \"Process\"/keyCode 229",
+        "basis": "Chromium Windows IME integration not source-read in this pass",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "same",
+        "basis": "Firefox Windows IME integration not source-read in this pass",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "ime",
+  "doctor": "TIP CLSID registered; profile enabled for the session user",
+  "id": "tsf-tip-windows",
+  "limitations": [
+    {
+      "note": "IMM32-based IMEs are blocked for modern apps; TSF is the only path.",
+      "status": "documented"
+    }
+  ],
+  "mechanism": "tsf-tip",
+  "needs": [
+    {
+      "kind": "privilege",
+      "status": "unverified",
+      "value": "Administrator to register the COM server and profile machine-wide (HKLM); per-user registration possible"
+    },
+    {
+      "kind": "configuration",
+      "status": "documented",
+      "value": "language profile registered for every language it serves; selected as the active input method for the session user"
+    },
+    {
+      "kind": "configuration",
+      "status": "documented",
+      "value": "a loaded IME is subject to the host app's app-container restrictions: no assumed network access, dictionaries under Program Files or Windows"
+    }
+  ],
+  "os": "windows",
+  "poc": {
+    "plan": "Implement a minimal TIP that accepts composition scripts over a named pipe (preedit, candidate selection, commit); compare the event sequences in Chrome, Edge and Firefox with the Microsoft Japanese IME driven by SendInput.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "input.keyboardLayout",
+    "locale"
+  ],
+  "review": "draft",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/tsf/text-service-registration"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/msctf/nf-msctf-itfinputprocessorprofilemgr-registerprofile"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows/apps/design/input/input-method-editor-requirements"
+    }
+  ],
+  "summary": "devicelab scriptable IME as a Text Services Framework text input processor: an in-proc COM DLL registered with ITfInputProcessorProfiles/ITfInputProcessorProfileMgr::RegisterProfile and ITfCategoryMgr, loaded into the focused app, driven by devicelab over IPC to produce compositions.",
+  "test": "infra-tests/ime-tsf.spec.ts"
+}

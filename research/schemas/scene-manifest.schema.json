@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/scene-manifest.schema.json",
+  "title": "reference/scenes/manifest.json: reference render scenes and their captures (R4)",
+  "type": "object",
+  "required": ["manifestVersion", "generated", "scenes", "sources", "review"],
+  "properties": {
+    "$schema": { "type": "string" }, "manifestVersion": { "const": 1 }, "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "note": { "type": "string" }, "captureRecord": { "type": "object" },
+    "sources": { "$ref": "common.schema.json#/$defs/sources" }, "review": { "$ref": "common.schema.json#/$defs/review" },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scene", "category", "description", "viewport", "dpr", "gpuPaths", "factors", "captures", "status"],
+        "properties": {
+          "scene": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "category": { "enum": ["text", "layout", "canvas2d", "webgl", "webgpu", "color", "images", "compositing", "svg", "native-theme"] },
+          "description": { "type": "string" },
+          "viewport": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+          "dpr": { "type": "array", "items": { "type": "number" } },
+          "gpuPaths": { "type": "array", "items": { "enum": ["hardware", "software"] } },
+          "factors": { "type": "array", "items": { "type": "string" } },
+          "switchSweeps": { "type": "array", "items": { "type": "string" } },
+          "readBack": { "type": "string" },
+          "status": { "enum": ["needs-device", "partial", "captured"] },
+          "captures": {
+            "type": "array",
+            "items": {
+              "type": "object", "required": ["device", "browser", "path", "gpuPath", "dpr"],
+              "properties": { "device": { "type": "string" }, "os": { "type": "string" }, "browser": { "type": "string" }, "gpu": { "type": "string" }, "driver": { "type": "string" }, "gpuPath": { "enum": ["hardware", "software"] }, "dpr": { "type": "number" }, "colorProfile": { "type": "string" }, "switches": { "type": "array", "items": { "type": "string" } }, "path": { "type": "string" }, "sha256": { "type": "string" }, "capturedAt": { "type": "string" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

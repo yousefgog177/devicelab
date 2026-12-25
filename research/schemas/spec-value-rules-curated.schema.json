@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/spec-value-rules-curated.schema.json",
+  "title": "Hand-curated value rules for R1 (research/specs/value-rules.curated.json)",
+  "type": "object",
+  "required": ["checked", "groups", "records"],
+  "properties": {
+    "checked": { "$ref": "common.schema.json#/$defs/date" },
+    "groups": {
+      "type": "object",
+      "additionalProperties": { "type": "object", "required": ["summary", "sources"], "properties": { "summary": { "type": "string" }, "sources": { "$ref": "common.schema.json#/$defs/sources" } } }
+    },
+    "records": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["valueRules", "sources"],
+        "properties": {
+          "specAnchor": { "type": "string" },
+          "valueRules": { "type": "object" },
+          "sources": { "$ref": "common.schema.json#/$defs/sources" }
+        }
+      }
+    }
+  }
+}

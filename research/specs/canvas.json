@@ -1,0 +1,1851 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "canvas",
+  "profileFields": [
+    "gpu.ref",
+    "gpu.backend",
+    "fonts.ref",
+    "os.name"
+  ],
+  "records": [
+    {
+      "api": "CanvasRenderingContext2D.getImageData()",
+      "bcd": {
+        "key": "api.CanvasRenderingContext2D.getImageData",
+        "support": {
+          "chrome": {
+            "versionAdded": "2"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "notes": [
+              "Since Firefox 5, <code>getImageData</code> now correctly accepts rectangles that extend beyond the bounds of the canvas; pixels outside the canvas are returned as transparent black and now also returns at least one pixel's worth of image data if a rectangle smaller than one pixel is specified."
+            ],
+            "versionAdded": "2"
+          },
+          "safari": {
+            "versionAdded": "4"
+          }
+        }
+      },
+      "definedOn": "CanvasImageData (mixin)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "canvas",
+      "hosts": [
+        "CanvasRenderingContext2D"
+      ],
+      "interface": "CanvasRenderingContext2D",
+      "kind": "idl-operation",
+      "member": "getImageData",
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "fonts.ref",
+        "os.name"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "getImageData(long sx, long sy, long sw, long sh, optional ImageDataSettings settings)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/canvas.html#dom-context-2d-getimagedata"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.CanvasRenderingContext2D.getImageData)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/canvas.html#dom-context-2d-getimagedata",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "ImageData",
+      "valueRules": {
+        "interface": "ImageData",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "html/",
+        "html/canvas/element/manual/draw-element-image/",
+        "html/canvas/element/pixel-manipulation/",
+        "html/canvas/element/wide-gamut-canvas/",
+        "html/canvas/offscreen/pixel-manipulation/",
+        "html/canvas/offscreen/wide-gamut-canvas/",
+        "html/dom/",
+        "imagebitmap-renderingcontext/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/canvas/element/manual/draw-element-image/draw-element-image-get-image-data.tentative.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/canvas/element/wide-gamut-canvas/2d.color.space.getImageData.convert.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/canvas/offscreen/wide-gamut-canvas/2d.color.space.getImageData.convert.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/canvas/offscreen/wide-gamut-canvas/2d.color.space.getImageData.convert.worker.js"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/bitmaprenderer-as-imagesource.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/context-creation-offscreen-with-alpha.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/context-creation-with-alpha.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/transferFromImageBitmap-exif-orientation.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/transferFromImageBitmap-null-offscreen.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/transferFromImageBitmap-null.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/transferFromImageBitmap-ToBlob-offscreen.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/transferFromImageBitmap-ToBlob-transferControlToOffscreen.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/transferFromImageBitmap-TransferToImageBitmap-offscreen.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/transferFromImageBitmap-TransferToImageBitmap-transferControlToOffscreen.html"
+        }
+      ]
+    },
+    {
+      "api": "CanvasRenderingContext2D.measureText()",
+      "bcd": {
+        "key": "api.CanvasRenderingContext2D.measureText",
+        "support": {
+          "chrome": {
+            "versionAdded": "2"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "3.5"
+          },
+          "safari": {
+            "versionAdded": "4"
+          }
+        }
+      },
+      "definedOn": "CanvasText (mixin)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "canvas",
+      "hosts": [
+        "CanvasRenderingContext2D"
+      ],
+      "interface": "CanvasRenderingContext2D",
+      "kind": "idl-operation",
+      "member": "measureText",
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "fonts.ref",
+        "os.name"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "measureText(DOMString text)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/canvas.html#dom-context-2d-measuretext"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.CanvasRenderingContext2D.measureText)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/canvas.html#dom-context-2d-measuretext",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "TextMetrics",
+      "valueRules": {
+        "interface": "TextMetrics",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "html/canvas/element/text/",
+        "html/canvas/offscreen/text/",
+        "html/dom/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        }
+      ]
+    },
+    {
+      "api": "HTMLCanvasElement.toBlob()",
+      "bcd": {
+        "key": "api.HTMLCanvasElement.toBlob",
+        "support": {
+          "chrome": {
+            "versionAdded": "50"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "18"
+          },
+          "safari": {
+            "versionAdded": "11"
+          }
+        }
+      },
+      "definedOn": "HTMLCanvasElement",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "canvas",
+      "hosts": [
+        "HTMLCanvasElement"
+      ],
+      "interface": "HTMLCanvasElement",
+      "kind": "idl-operation",
+      "member": "toBlob",
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "fonts.ref",
+        "os.name"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "toBlob(BlobCallback callback, optional DOMString type, optional any quality)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/canvas.html#dom-canvas-toblob"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.HTMLCanvasElement.toBlob)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/canvas.html#dom-canvas-toblob",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "undefined",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "undefined"
+      },
+      "wpt": [
+        "html/dom/",
+        "html/semantics/embedded-content/the-canvas-element/",
+        "imagebitmap-renderingcontext/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/transferFromImageBitmap-exif-orientation.sub.html"
+        }
+      ]
+    },
+    {
+      "api": "HTMLCanvasElement.toDataURL()",
+      "bcd": {
+        "key": "api.HTMLCanvasElement.toDataURL",
+        "support": {
+          "chrome": {
+            "versionAdded": "2"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "2"
+          },
+          "safari": {
+            "versionAdded": "4"
+          }
+        }
+      },
+      "definedOn": "HTMLCanvasElement",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "canvas",
+      "hosts": [
+        "HTMLCanvasElement"
+      ],
+      "interface": "HTMLCanvasElement",
+      "kind": "idl-operation",
+      "member": "toDataURL",
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "fonts.ref",
+        "os.name"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "toDataURL(optional DOMString type, optional any quality)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/canvas.html#dom-canvas-todataurl"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.HTMLCanvasElement.toDataURL)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/canvas.html#dom-canvas-todataurl",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "USVString",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "string"
+      },
+      "wpt": [
+        "html/",
+        "html/canvas/element/wide-gamut-canvas/",
+        "html/canvas/offscreen/wide-gamut-canvas/",
+        "html/dom/",
+        "html/semantics/embedded-content/the-canvas-element/",
+        "imagebitmap-renderingcontext/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/canvas/element/wide-gamut-canvas/2d.color.space.toBlob.toDataURL.jpeg.linear.float.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/canvas/element/wide-gamut-canvas/2d.color.space.toBlob.toDataURL.png.linear.float.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/canvas/element/wide-gamut-canvas/2d.color.space.toDataURL.convert.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/canvas/offscreen/wide-gamut-canvas/2d.color.space.toBlob.toDataURL.jpeg.linear.float.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/canvas/offscreen/wide-gamut-canvas/2d.color.space.toBlob.toDataURL.png.linear.float.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/the-canvas-element/toDataURL.arguments.1.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/the-canvas-element/toDataURL.arguments.2.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/the-canvas-element/toDataURL.arguments.3.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/the-canvas-element/toDataURL.bogustype.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/the-canvas-element/toDataURL.default.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/the-canvas-element/toDataURL.jpeg.alpha.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/the-canvas-element/toDataURL.jpeg.primarycolours.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/the-canvas-element/toDataURL.jpeg.quality.basic.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/the-canvas-element/toDataURL.jpeg.quality.notnumber.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/the-canvas-element/toDataURL.jpeg.quality.outsiderange.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/the-canvas-element/toDataURL.jpg.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/the-canvas-element/toDataURL.lowercase.ascii.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/the-canvas-element/toDataURL.lowercase.unicode.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/the-canvas-element/toDataURL.nocontext.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/the-canvas-element/toDataURL.png.complexcolours.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/the-canvas-element/toDataURL.png.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/the-canvas-element/toDataURL.png.primarycolours.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/the-canvas-element/toDataURL.unrecognised.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/the-canvas-element/toDataURL.zeroheight.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/the-canvas-element/toDataURL.zerosize.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "html/semantics/embedded-content/the-canvas-element/toDataURL.zerowidth.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/transferFromImageBitmap-exif-orientation.sub.html"
+        }
+      ]
+    },
+    {
+      "api": "TextMetrics.actualBoundingBoxAscent",
+      "bcd": {
+        "key": "api.TextMetrics.actualBoundingBoxAscent",
+        "support": {
+          "chrome": {
+            "versionAdded": "77"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "74"
+          },
+          "safari": {
+            "versionAdded": "11.1"
+          }
+        }
+      },
+      "definedOn": "TextMetrics",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "canvas",
+      "hosts": [
+        "TextMetrics"
+      ],
+      "interface": "TextMetrics",
+      "kind": "idl-attribute",
+      "member": "actualBoundingBoxAscent",
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "fonts.ref",
+        "os.name"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-actualboundingboxascent"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.TextMetrics.actualBoundingBoxAscent)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-actualboundingboxascent",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "double",
+      "valueRules": {
+        "finite": true,
+        "status": "idl-only",
+        "type": "number"
+      },
+      "via": "CanvasRenderingContext2D.measureText()",
+      "wpt": [
+        "html/canvas/element/text/",
+        "html/canvas/offscreen/text/",
+        "html/dom/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        }
+      ]
+    },
+    {
+      "api": "TextMetrics.actualBoundingBoxDescent",
+      "bcd": {
+        "key": "api.TextMetrics.actualBoundingBoxDescent",
+        "support": {
+          "chrome": {
+            "versionAdded": "77"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "74"
+          },
+          "safari": {
+            "versionAdded": "11.1"
+          }
+        }
+      },
+      "definedOn": "TextMetrics",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "canvas",
+      "hosts": [
+        "TextMetrics"
+      ],
+      "interface": "TextMetrics",
+      "kind": "idl-attribute",
+      "member": "actualBoundingBoxDescent",
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "fonts.ref",
+        "os.name"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-actualboundingboxdescent"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.TextMetrics.actualBoundingBoxDescent)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-actualboundingboxdescent",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "double",
+      "valueRules": {
+        "finite": true,
+        "status": "idl-only",
+        "type": "number"
+      },
+      "via": "CanvasRenderingContext2D.measureText()",
+      "wpt": [
+        "html/canvas/element/text/",
+        "html/canvas/offscreen/text/",
+        "html/dom/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        }
+      ]
+    },
+    {
+      "api": "TextMetrics.actualBoundingBoxLeft",
+      "bcd": {
+        "key": "api.TextMetrics.actualBoundingBoxLeft",
+        "support": {
+          "chrome": {
+            "versionAdded": "77"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "74"
+          },
+          "safari": {
+            "versionAdded": "11.1"
+          }
+        }
+      },
+      "definedOn": "TextMetrics",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "canvas",
+      "hosts": [
+        "TextMetrics"
+      ],
+      "interface": "TextMetrics",
+      "kind": "idl-attribute",
+      "member": "actualBoundingBoxLeft",
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "fonts.ref",
+        "os.name"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-actualboundingboxleft"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.TextMetrics.actualBoundingBoxLeft)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-actualboundingboxleft",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "double",
+      "valueRules": {
+        "finite": true,
+        "status": "idl-only",
+        "type": "number"
+      },
+      "via": "CanvasRenderingContext2D.measureText()",
+      "wpt": [
+        "html/canvas/element/text/",
+        "html/canvas/offscreen/text/",
+        "html/dom/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        }
+      ]
+    },
+    {
+      "api": "TextMetrics.actualBoundingBoxRight",
+      "bcd": {
+        "key": "api.TextMetrics.actualBoundingBoxRight",
+        "support": {
+          "chrome": {
+            "versionAdded": "77"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "74"
+          },
+          "safari": {
+            "versionAdded": "11.1"
+          }
+        }
+      },
+      "definedOn": "TextMetrics",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "canvas",
+      "hosts": [
+        "TextMetrics"
+      ],
+      "interface": "TextMetrics",
+      "kind": "idl-attribute",
+      "member": "actualBoundingBoxRight",
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "fonts.ref",
+        "os.name"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-actualboundingboxright"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.TextMetrics.actualBoundingBoxRight)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-actualboundingboxright",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "double",
+      "valueRules": {
+        "finite": true,
+        "status": "idl-only",
+        "type": "number"
+      },
+      "via": "CanvasRenderingContext2D.measureText()",
+      "wpt": [
+        "html/canvas/element/text/",
+        "html/canvas/offscreen/text/",
+        "html/dom/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        }
+      ]
+    },
+    {
+      "api": "TextMetrics.alphabeticBaseline",
+      "bcd": {
+        "key": "api.TextMetrics.alphabeticBaseline",
+        "support": {
+          "chrome": {
+            "versionAdded": "118"
+          },
+          "edge": {
+            "versionAdded": "118"
+          },
+          "firefox": {
+            "versionAdded": "116"
+          },
+          "safari": {
+            "versionAdded": "11.1"
+          }
+        }
+      },
+      "definedOn": "TextMetrics",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "canvas",
+      "hosts": [
+        "TextMetrics"
+      ],
+      "interface": "TextMetrics",
+      "kind": "idl-attribute",
+      "member": "alphabeticBaseline",
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "fonts.ref",
+        "os.name"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-alphabeticbaseline"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.TextMetrics.alphabeticBaseline)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-alphabeticbaseline",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "double",
+      "valueRules": {
+        "finite": true,
+        "status": "idl-only",
+        "type": "number"
+      },
+      "via": "CanvasRenderingContext2D.measureText()",
+      "wpt": [
+        "html/canvas/element/text/",
+        "html/canvas/offscreen/text/",
+        "html/dom/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        }
+      ]
+    },
+    {
+      "api": "TextMetrics.emHeightAscent",
+      "bcd": {
+        "key": "api.TextMetrics.emHeightAscent",
+        "support": {
+          "chrome": {
+            "flagged": true,
+            "versionAdded": "77"
+          },
+          "edge": {
+            "flagged": true,
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "118"
+          },
+          "safari": {
+            "versionAdded": "11.1"
+          }
+        }
+      },
+      "definedOn": "TextMetrics",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "canvas",
+      "hosts": [
+        "TextMetrics"
+      ],
+      "interface": "TextMetrics",
+      "kind": "idl-attribute",
+      "member": "emHeightAscent",
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "fonts.ref",
+        "os.name"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-emheightascent"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.TextMetrics.emHeightAscent)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-emheightascent",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "double",
+      "valueRules": {
+        "finite": true,
+        "status": "idl-only",
+        "type": "number"
+      },
+      "via": "CanvasRenderingContext2D.measureText()",
+      "wpt": [
+        "html/canvas/element/text/",
+        "html/canvas/offscreen/text/",
+        "html/dom/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        }
+      ]
+    },
+    {
+      "api": "TextMetrics.emHeightDescent",
+      "bcd": {
+        "key": "api.TextMetrics.emHeightDescent",
+        "support": {
+          "chrome": {
+            "flagged": true,
+            "versionAdded": "77"
+          },
+          "edge": {
+            "flagged": true,
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "118"
+          },
+          "safari": {
+            "versionAdded": "11.1"
+          }
+        }
+      },
+      "definedOn": "TextMetrics",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "canvas",
+      "hosts": [
+        "TextMetrics"
+      ],
+      "interface": "TextMetrics",
+      "kind": "idl-attribute",
+      "member": "emHeightDescent",
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "fonts.ref",
+        "os.name"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-emheightdescent"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.TextMetrics.emHeightDescent)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-emheightdescent",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "double",
+      "valueRules": {
+        "finite": true,
+        "status": "idl-only",
+        "type": "number"
+      },
+      "via": "CanvasRenderingContext2D.measureText()",
+      "wpt": [
+        "html/canvas/element/text/",
+        "html/canvas/offscreen/text/",
+        "html/dom/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        }
+      ]
+    },
+    {
+      "api": "TextMetrics.fontBoundingBoxAscent",
+      "bcd": {
+        "key": "api.TextMetrics.fontBoundingBoxAscent",
+        "support": {
+          "chrome": {
+            "versionAdded": "87"
+          },
+          "edge": {
+            "versionAdded": "87"
+          },
+          "firefox": {
+            "versionAdded": "116"
+          },
+          "safari": {
+            "versionAdded": "11.1"
+          }
+        }
+      },
+      "definedOn": "TextMetrics",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "canvas",
+      "hosts": [
+        "TextMetrics"
+      ],
+      "interface": "TextMetrics",
+      "kind": "idl-attribute",
+      "member": "fontBoundingBoxAscent",
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "fonts.ref",
+        "os.name"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-fontboundingboxascent"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.TextMetrics.fontBoundingBoxAscent)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-fontboundingboxascent",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "double",
+      "valueRules": {
+        "finite": true,
+        "status": "idl-only",
+        "type": "number"
+      },
+      "via": "CanvasRenderingContext2D.measureText()",
+      "wpt": [
+        "html/canvas/element/text/",
+        "html/canvas/offscreen/text/",
+        "html/dom/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        }
+      ]
+    },
+    {
+      "api": "TextMetrics.fontBoundingBoxDescent",
+      "bcd": {
+        "key": "api.TextMetrics.fontBoundingBoxDescent",
+        "support": {
+          "chrome": {
+            "versionAdded": "87"
+          },
+          "edge": {
+            "versionAdded": "87"
+          },
+          "firefox": {
+            "versionAdded": "116"
+          },
+          "safari": {
+            "versionAdded": "11.1"
+          }
+        }
+      },
+      "definedOn": "TextMetrics",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "canvas",
+      "hosts": [
+        "TextMetrics"
+      ],
+      "interface": "TextMetrics",
+      "kind": "idl-attribute",
+      "member": "fontBoundingBoxDescent",
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "fonts.ref",
+        "os.name"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-fontboundingboxdescent"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.TextMetrics.fontBoundingBoxDescent)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-fontboundingboxdescent",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "double",
+      "valueRules": {
+        "finite": true,
+        "status": "idl-only",
+        "type": "number"
+      },
+      "via": "CanvasRenderingContext2D.measureText()",
+      "wpt": [
+        "html/canvas/element/text/",
+        "html/canvas/offscreen/text/",
+        "html/dom/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        }
+      ]
+    },
+    {
+      "api": "TextMetrics.hangingBaseline",
+      "bcd": {
+        "key": "api.TextMetrics.hangingBaseline",
+        "support": {
+          "chrome": {
+            "versionAdded": "118"
+          },
+          "edge": {
+            "versionAdded": "118"
+          },
+          "firefox": {
+            "versionAdded": "116"
+          },
+          "safari": {
+            "versionAdded": "11.1"
+          }
+        }
+      },
+      "definedOn": "TextMetrics",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "canvas",
+      "hosts": [
+        "TextMetrics"
+      ],
+      "interface": "TextMetrics",
+      "kind": "idl-attribute",
+      "member": "hangingBaseline",
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "fonts.ref",
+        "os.name"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-hangingbaseline"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.TextMetrics.hangingBaseline)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-hangingbaseline",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "double",
+      "valueRules": {
+        "finite": true,
+        "status": "idl-only",
+        "type": "number"
+      },
+      "via": "CanvasRenderingContext2D.measureText()",
+      "wpt": [
+        "html/canvas/element/text/",
+        "html/canvas/offscreen/text/",
+        "html/dom/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        }
+      ]
+    },
+    {
+      "api": "TextMetrics.ideographicBaseline",
+      "bcd": {
+        "key": "api.TextMetrics.ideographicBaseline",
+        "support": {
+          "chrome": {
+            "versionAdded": "118"
+          },
+          "edge": {
+            "versionAdded": "118"
+          },
+          "firefox": {
+            "versionAdded": "116"
+          },
+          "safari": {
+            "versionAdded": "11.1"
+          }
+        }
+      },
+      "definedOn": "TextMetrics",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "canvas",
+      "hosts": [
+        "TextMetrics"
+      ],
+      "interface": "TextMetrics",
+      "kind": "idl-attribute",
+      "member": "ideographicBaseline",
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "fonts.ref",
+        "os.name"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-ideographicbaseline"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.TextMetrics.ideographicBaseline)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-ideographicbaseline",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "double",
+      "valueRules": {
+        "finite": true,
+        "status": "idl-only",
+        "type": "number"
+      },
+      "via": "CanvasRenderingContext2D.measureText()",
+      "wpt": [
+        "html/canvas/element/text/",
+        "html/canvas/offscreen/text/",
+        "html/dom/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        }
+      ]
+    },
+    {
+      "api": "TextMetrics.width",
+      "bcd": {
+        "key": "api.TextMetrics.width",
+        "support": {
+          "chrome": {
+            "versionAdded": "2"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "1.5"
+          },
+          "safari": {
+            "versionAdded": "4"
+          }
+        }
+      },
+      "definedOn": "TextMetrics",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "canvas",
+      "hosts": [
+        "TextMetrics"
+      ],
+      "interface": "TextMetrics",
+      "kind": "idl-attribute",
+      "member": "width",
+      "profileFields": [
+        "gpu.ref",
+        "gpu.backend",
+        "fonts.ref",
+        "os.name"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-width"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.TextMetrics.width)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/canvas.html#dom-textmetrics-width",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "double",
+      "valueRules": {
+        "finite": true,
+        "status": "idl-only",
+        "type": "number"
+      },
+      "via": "CanvasRenderingContext2D.measureText()",
+      "wpt": [
+        "html/canvas/element/text/",
+        "html/canvas/offscreen/text/",
+        "html/dom/",
+        "imagebitmap-renderingcontext/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/bitmaprenderer-as-imagesource.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/context-creation-offscreen-with-alpha.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/context-creation-offscreen.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/context-creation-with-alpha.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/context-creation.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/context-preserves-canvas.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/toBlob-origin-clean-offscreen.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/transferFromImageBitmap-detached.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/transferFromImageBitmap-exif-orientation.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/transferFromImageBitmap-null-offscreen.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/transferFromImageBitmap-null.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/transferFromImageBitmap-ToBlob-offscreen.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/transferFromImageBitmap-ToBlob-transferControlToOffscreen.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/transferFromImageBitmap-TransferToImageBitmap-offscreen.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "imagebitmap-renderingcontext/transferFromImageBitmap-TransferToImageBitmap-transferControlToOffscreen.html"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "title": "Canvas 2D readback and text metrics (rasterisation-dependent values)"
+}

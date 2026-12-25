@@ -1,0 +1,346 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "web-nfc",
+  "profileFields": [
+    "devices.nfc",
+    "permissions"
+  ],
+  "records": [
+    {
+      "api": "NDEFReader.makeReadOnly()",
+      "bcd": {
+        "key": "api.NDEFReader.makeReadOnly",
+        "support": {
+          "chrome": {
+            "versionAdded": false
+          },
+          "edge": {
+            "versionAdded": false
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "NDEFReader",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "web-nfc",
+      "hosts": [
+        "NDEFReader"
+      ],
+      "interface": "NDEFReader",
+      "kind": "idl-operation",
+      "member": "makeReadOnly",
+      "profileFields": [
+        "devices.nfc",
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "makeReadOnly(optional NDEFMakeReadOnlyOptions options)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c-cg.github.io/web-nfc/#dom-ndefreader-makereadonly"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.NDEFReader.makeReadOnly)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c-cg.github.io/web-nfc/#dom-ndefreader-makereadonly",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "web-nfc",
+        "status": "Draft Community Group Report",
+        "title": "Web NFC",
+        "url": "https://w3c-cg.github.io/web-nfc/"
+      },
+      "type": "Promise<undefined>",
+      "valueRules": {
+        "promise": true,
+        "status": "idl-only",
+        "type": "undefined"
+      },
+      "wpt": [
+        "web-nfc/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "web-nfc/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "web-nfc/NDEFReader_make-read-only.https.window.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "web-nfc/NDEFReader-make-read-only-document-hidden-manual.https.html"
+        }
+      ]
+    },
+    {
+      "api": "NDEFReader.scan()",
+      "bcd": {
+        "key": "api.NDEFReader.scan",
+        "support": {
+          "chrome": {
+            "versionAdded": false
+          },
+          "edge": {
+            "versionAdded": false
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "NDEFReader",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "web-nfc",
+      "hosts": [
+        "NDEFReader"
+      ],
+      "interface": "NDEFReader",
+      "kind": "idl-operation",
+      "member": "scan",
+      "profileFields": [
+        "devices.nfc",
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "scan(optional NDEFScanOptions options)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c-cg.github.io/web-nfc/#dom-ndefreader-scan"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.NDEFReader.scan)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c-cg.github.io/web-nfc/#dom-ndefreader-scan",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "web-nfc",
+        "status": "Draft Community Group Report",
+        "title": "Web NFC",
+        "url": "https://w3c-cg.github.io/web-nfc/"
+      },
+      "type": "Promise<undefined>",
+      "valueRules": {
+        "promise": true,
+        "status": "idl-only",
+        "type": "undefined"
+      },
+      "wpt": [
+        "web-nfc/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "web-nfc/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "web-nfc/NDEFReader_make-read-only.https.window.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "web-nfc/NDEFReader_scan_iframe.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "web-nfc/NDEFReader_scan.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "web-nfc/NDEFReader_write.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "web-nfc/NDEFReader-read-document-hidden-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "web-nfc/nfc-prompt-manual.https.html"
+        }
+      ]
+    },
+    {
+      "api": "NDEFReader.write()",
+      "bcd": {
+        "key": "api.NDEFReader.write",
+        "support": {
+          "chrome": {
+            "versionAdded": false
+          },
+          "edge": {
+            "versionAdded": false
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "NDEFReader",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "web-nfc",
+      "hosts": [
+        "NDEFReader"
+      ],
+      "interface": "NDEFReader",
+      "kind": "idl-operation",
+      "member": "write",
+      "profileFields": [
+        "devices.nfc",
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "write(NDEFMessageSource message, optional NDEFWriteOptions options)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c-cg.github.io/web-nfc/#dom-ndefreader-write"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.NDEFReader.write)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c-cg.github.io/web-nfc/#dom-ndefreader-write",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "web-nfc",
+        "status": "Draft Community Group Report",
+        "title": "Web NFC",
+        "url": "https://w3c-cg.github.io/web-nfc/"
+      },
+      "type": "Promise<undefined>",
+      "valueRules": {
+        "promise": true,
+        "status": "idl-only",
+        "type": "undefined"
+      },
+      "wpt": [
+        "web-nfc/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "web-nfc/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "web-nfc/NDEFReader_make-read-only.https.window.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "web-nfc/NDEFReader_write.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "web-nfc/NDEFReader-write-document-hidden-manual.https.html"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "title": "Web NFC (NDEFReader)"
+}

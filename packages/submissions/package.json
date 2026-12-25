@@ -1,0 +1,32 @@
+{
+  "name": "@devicelab/submissions",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Community submission service for GPU captures: consented ingestion, signed kit allow-list, consensus and promotion through the review queue, retention (research/gpu-dataset/phase0-plan.md section 5)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "serve": "node dist/cli.js serve",
+    "consensus": "node dist/cli.js consensus",
+    "retention": "node dist/cli.js retention"
+  },
+  "dependencies": {
+    "@devicelab/data-pipeline": "workspace:*",
+    "@devicelab/schema": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}

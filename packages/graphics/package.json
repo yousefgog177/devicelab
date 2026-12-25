@@ -1,0 +1,28 @@
+{
+  "name": "@devicelab/graphics",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Canvas, WebGL and WebGPU capability data and logic: identity templates, WebGPU tiers, GPU decision tables (plans/06 Part B)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "bundle-data": "node scripts/bundle-data.mjs",
+    "build": "node scripts/bundle-data.mjs && tsc -b",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@devicelab/schema": "workspace:*"
+  }
+}

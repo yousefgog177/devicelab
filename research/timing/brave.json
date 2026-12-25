@@ -1,0 +1,73 @@
+{
+  "browser": "brave",
+  "generated": "2026-12-20",
+  "inherits": "research/timing/chrome.json",
+  "records": [
+    {
+      "behaviour": "clock-resolution",
+      "condition": "Feature kBraveRoundTimeStamps enabled (disabled by default at v1.101.67)",
+      "constants": [
+        "brave.feature.BraveRoundTimeStamps",
+        "brave.time-clamper.round-us"
+      ],
+      "expected": {
+        "defaultEnabled": false,
+        "resolutionUsWhenEnabled": 1000
+      },
+      "id": "brave.clock-resolution.round-timestamps",
+      "probe": {
+        "description": "Brave stable with default field trials; check brave://version variations and measure the performance.now() step",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T8-clock"
+      },
+      "review": "draft",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "20-56",
+          "path": "chromium_src/third_party/blink/renderer/core/timing/time_clamper.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "31-32",
+          "path": "chromium_src/third_party/blink/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "When enabled, both coarse and fine resolutions become 1000 us and timestamps are rounded to whole milliseconds; otherwise Chromium's 100 us / 5 us apply. Whether Brave's server-side field trials enable it on stable is unknown."
+    },
+    {
+      "behaviour": "inheritance",
+      "condition": "Brave 1.101.67 is built on Chromium 159",
+      "id": "brave.inheritance",
+      "probe": {
+        "description": "Full timing probe run in Brave stable with Shields default and with strict fingerprinting protection",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T1-T11"
+      },
+      "review": "draft",
+      "session": "both",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1-56",
+          "path": "chromium_src/third_party/blink/renderer/core/timing/time_clamper.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "All records in chrome.json apply unless overridden here. brave-core overrides time_clamper; under chromium_src/third_party/blink/renderer/core/scheduler only scheduled_action is overridden (no dom_timer override)."
+    }
+  ],
+  "sourceRevision": "brave/brave-core@v1.101.67 on chromium/src@159.0.8154.112",
+  "version": "1.101.67"
+}

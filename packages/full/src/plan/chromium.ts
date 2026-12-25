@@ -1,0 +1,1259 @@
+/**
+ * Launch configuration for Chromium-family browsers (plans/04 §4): every requested profile field becomes exactly
+ * one mechanism (switch, policy, preference, CDP command) or an explicit `unsupported` entry with its reason.
+ *
+ * Mechanism choices follow research/emulation-support.json (chromium family, pinned 159.0.8154.112). Where that
+ * record names the devicelab Chromium build (`devicelab-build`), the stock-browser fallback from plans/04 §4.1/§4.5 is
+ * used and the entry says so. Automation-hiding mechanisms from plans/04 (keeping `navigator.webdriver` or the
+ * automation infobar from the page, `automation.sessionBehaviour: ordinary`, `Emulation.setAutomationOverride`)
+ * are deliberately not implemented; the browser's own automation indicators stay as the browser sets them.
+ */
+import type { FullProfile, HostInfo, PlanEntry, Reason, ReasonCode } from '../types.js';
+import type { PlanBuilder } from './builder.js';
+
+const ZOOM_STEPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5];
+
+/** Chromium 159 TLS defaults: //net refuses versions below TLS 1.2 and negotiates up to 1.3 (D-007). */
+const TLS_DEFAULT = { minVersion: '1.2', maxVersion: '1.3' } as const;
+
+const D007 = 'research/decisions.md#d-007';
+const POLICIES_JSON = 'research/emulation/chromium-policies.json';
+
+export function navigatorPlatform(os: FullProfile['os']): string {
+  switch (os.name) {
+    case 'windows':
+      return 'Win32';
+    case 'macos':
+      return 'MacIntel';
+    case 'android':
+      return os.arch === 'x64' ? 'Linux x86_64' : 'Linux armv81';
+    default:
+      return os.arch === 'arm64' ? 'Linux aarch64' : 'Linux x86_64';
+  }
+}
+
+/** Device Memory spec rounding plus the Chromium 159 clamp (desktop 2–32 GiB, Android 1–8 GiB; D-009). */
+export function chromiumDeviceMemory(gb: number, os: FullProfile['os']['name']): number {
+  const p = 2 ** Math.round(Math.log2(Math.max(gb, 0.25)));
+  const [lo, hi] = os === 'android' ? [1, 8] : [2, 32];
+  return Math.min(hi, Math.max(lo, p));
+}
+
+const why = (code: ReasonCode, detail?: string): Reason => (detail ? { code, detail } : { code });
+
+function snapZoom(z: number): number {
+  return ZOOM_STEPS.reduce((best, s) => (Math.abs(s - z) < Math.abs(best - z) ? s : best), 1);
+}
+
+interface Ctx {
+  b: PlanBuilder;
+  profile: FullProfile;
+  host: HostInfo;
+  browserName: string;
+}
+
+function unsupported(
+  ctx: Ctx,
+  field: string,
+  requested: unknown,
+  via: string,
+  detail: string,
+  sources: string[] = [],
+  code: ReasonCode = 'no-mechanism',
+) {
+  const d = ctx.b.data(field);
+  ctx.b.entry({
+    field,
+    requested,
+    mechanism: 'none',
+    via,
+    expected: 'unsupported',
+    reason: why(code, detail),
+    dataStatus: d.dataStatus,
+    sources: [...d.sources, ...sources],
+  });
+}
+
+function pref(
+  ctx: Ctx,
+  field: string,
+  key: string,
+  requested: unknown,
+  value: unknown,
+  extra: Partial<PlanEntry> = {},
+) {
+  const d = ctx.b.data(field);
+  ctx.b.setPreference(key, value);
+  ctx.b.entry({
+    field,
+    requested,
+    ...(value !== requested ? { applied: value } : {}),
+    mechanism: 'preference',
+    via: `preference:${key}`,
+    expected: 'exact',
+    dataStatus: d.dataStatus,
+    sources: d.sources,
+    ...extra,
+  });
+}
+
+function policy(
+  ctx: Ctx,
+  field: string,
+  name: string,
+  requested: unknown,
+  value: unknown,
+  extra: Partial<PlanEntry> = {},
+) {
+  const d = ctx.b.data(field);
+  const r = ctx.b.addPolicy(name, value, field);
+  if (!r.ok) {
+    unsupported(ctx, field, requested, `policy:${name}`, r.reason, [POLICIES_JSON]);
+    return;
+  }
+  ctx.b.entry({
+    field,
+    requested,
+    ...(value !== requested ? { applied: value } : {}),
+    mechanism: 'policy',
+    via: `policy:${name}`,
+    expected: 'exact',
+    dataStatus: d.dataStatus,
+    sources: [...d.sources, POLICIES_JSON],
+    ...extra,
+  });
+}
+
+function browserDefault(ctx: Ctx, field: string, requested: unknown, note?: string) {
+  ctx.b.entry({
+    field,
+    requested,
+    mechanism: 'browser-default',
+    via: 'browser-default',
+    expected: 'exact',
+    ...(note ? { note } : {}),
+  });
+}
+
+function delegated(
+  ctx: Ctx,
+  field: string,
+  requested: unknown,
+  mechanism: 'host' | 'os-user' | 'resource-control' | 'grid',
+  delegatedTo: string,
+  via: string,
+  expected: PlanEntry['expected'] = 'exact',
+  detail?: string,
+) {
+  const d = ctx.b.data(field);
+  const caveat =
+    expected === 'approximate' || expected === 'unsupported'
+      ? { reason: why('mechanism-limited', detail) }
+      : detail
+        ? { note: detail }
+        : {};
+  ctx.b.entry({
+    field,
+    requested,
+    mechanism,
+    via,
+    expected,
+    delegatedTo,
+    ...caveat,
+    dataStatus: d.dataStatus,
+    sources: d.sources,
+  });
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+
+/** `browser.userAgent` is planned by plan/user-agent.ts (called from planLaunch before these fields). */
+function planIdentity(ctx: Ctx) {
+  const { b, profile } = ctx;
+  const hc = profile.cpu?.hardwareConcurrency;
+  if (hc !== undefined) {
+    b.addCdp({
+      method: 'Emulation.setHardwareConcurrencyOverride',
+      params: { hardwareConcurrency: hc },
+      target: 'page',
+      fields: ['cpu.hardwareConcurrency'],
+      phase: 'launch',
+    });
+    const d = b.data('cpu.hardwareConcurrency');
+    b.entry({
+      field: 'cpu.hardwareConcurrency',
+      requested: hc,
+      mechanism: 'cdp',
+      via: 'cdp:Emulation.setHardwareConcurrencyOverride',
+      expected: 'exact',
+      dataStatus: d.dataStatus,
+      sources: d.sources,
+      note: 'research names the devicelab Chromium build; stock browsers use the experimental CDP override per target (workers need-probe)',
+    });
+  }
+
+  const dm = profile.memory?.deviceMemoryGB;
+  if (dm !== undefined) {
+    const applied = chromiumDeviceMemory(dm, profile.os.name);
+    b.scriptOverlay.push({ field: 'memory.deviceMemoryGB', value: applied });
+    const d = b.data('memory.deviceMemoryGB');
+    b.entry({
+      field: 'memory.deviceMemoryGB',
+      requested: dm,
+      ...(applied !== dm ? { applied } : {}),
+      mechanism: 'script-override',
+      via: 'script-override:navigator.deviceMemory',
+      expected: applied === dm ? 'reported' : 'approximate',
+      delegatedTo: '@devicelab/instrumentation',
+      ...(applied === dm
+        ? {
+            note: 'no stock mechanism; navigator.deviceMemory is set in every realm by the instrumentation layer (plans/04 §4.5)',
+          }
+        : {
+            reason: why(
+              'mechanism-limited',
+              `Chromium 159 rounds and clamps navigator.deviceMemory to ${applied} (D-009)`,
+            ),
+          }),
+      dataStatus: d.dataStatus,
+      sources: [...d.sources, 'research/decisions.md#d-009'],
+    });
+  }
+}
+
+function planDisplay(ctx: Ctx) {
+  const { b, profile } = ctx;
+  const disp = profile.display;
+  if (!disp) return;
+  const hasScreen = disp.width !== undefined && disp.height !== undefined;
+  const metricsFields: string[] = [];
+  const params: Record<string, unknown> = {
+    width: disp.viewport?.width ?? 0,
+    height: disp.viewport?.height ?? 0,
+    deviceScaleFactor: disp.scaleFactor ?? 0,
+    mobile: disp.mobile ?? false,
+  };
+  const via = 'cdp:Emulation.setDeviceMetricsOverride';
+  const add = (field: string, requested: unknown) => {
+    metricsFields.push(field);
+    const d = b.data(field);
+    b.entry({
+      field,
+      requested,
+      mechanism: 'cdp',
+      via,
+      expected: 'exact',
+      dataStatus: d.dataStatus,
+      sources: d.sources,
+    });
+  };
+  if (disp.viewport) add('display.viewport', disp.viewport);
+  if (hasScreen) {
+    params.screenWidth = disp.width;
+    params.screenHeight = disp.height;
+    add('display.screen', { width: disp.width, height: disp.height });
+  }
+  if (disp.scaleFactor !== undefined) add('display.scaleFactor', disp.scaleFactor);
+  if (disp.orientation) {
+    const angle = {
+      'portrait-primary': 0,
+      'landscape-primary': 90,
+      'portrait-secondary': 180,
+      'landscape-secondary': 270,
+    }[disp.orientation];
+    params.screenOrientation = { type: cdpOrientation(disp.orientation), angle };
+    add('display.orientation', disp.orientation);
+  }
+  if (metricsFields.length > 0) {
+    b.addCdp({
+      method: 'Emulation.setDeviceMetricsOverride',
+      params,
+      target: 'page',
+      fields: metricsFields,
+      phase: 'launch',
+    });
+  }
+
+  const avail = {
+    availWidth: disp.availWidth,
+    availHeight: disp.availHeight,
+    availLeft: disp.availLeft,
+    availTop: disp.availTop,
+  };
+  if (Object.values(avail).some((v) => v !== undefined)) {
+    b.scriptOverlay.push({ field: 'display.availableArea', value: avail });
+    b.entry({
+      field: 'display.availableArea',
+      requested: avail,
+      mechanism: 'script-override',
+      via: 'script-override:screen.avail*',
+      expected: 'reported',
+      delegatedTo: '@devicelab/instrumentation',
+      note: 'no stock mechanism sets the available screen area; set in every realm (plans/04 §4.5)',
+    });
+  }
+  if (disp.colorDepth !== undefined) {
+    unsupported(
+      ctx,
+      'display.colorDepth',
+      disp.colorDepth,
+      'none',
+      'no switch, policy or CDP command sets screen.colorDepth on a stock browser; the devicelab Chromium build display hook does (plans/04 §5.2)',
+    );
+  }
+  const gamut = disp.colorProfile ?? disp.gamut;
+  if (gamut !== undefined) {
+    const map: Record<string, [string, boolean, string?]> = {
+      srgb: ['srgb', true],
+      p3: ['display-p3-d65', true],
+      rec2020: [
+        'hdr10',
+        false,
+        'hdr10 has Rec. 2020 primaries with a PQ transfer: colour gamut matches, dynamic range differs',
+      ],
+    };
+    const [value, exact, reason] = map[gamut] ?? [gamut, true];
+    b.addSwitch({ name: 'force-color-profile', value, fields: ['display.gamut'] });
+    b.entry({
+      field: 'display.gamut',
+      requested: gamut,
+      applied: value,
+      mechanism: 'switch',
+      via: 'switch:--force-color-profile',
+      expected: exact ? 'exact' : 'approximate',
+      ...(exact ? {} : { reason: why('mechanism-limited', reason) }),
+      dataStatus: 'documented',
+      sources: ['research/emulation/chromium-switches.json#force-color-profile'],
+    });
+  }
+  if (disp.screens !== undefined && disp.screens > 1) {
+    const w = disp.width ?? 1920;
+    const h = disp.height ?? 1080;
+    for (let i = 1; i < disp.screens; i++) {
+      b.addCdp({
+        method: 'Emulation.addScreen',
+        params: { left: w * i, top: 0, width: w, height: h, devicePixelRatio: disp.scaleFactor ?? 1 },
+        target: 'browser',
+        fields: ['display.screens'],
+        phase: 'launch',
+      });
+    }
+    const d = b.data('display.screens');
+    b.entry({
+      field: 'display.screens',
+      requested: disp.screens,
+      mechanism: 'cdp',
+      via: 'cdp:Emulation.addScreen',
+      expected: 'approximate',
+      reason: why(
+        'mechanism-limited',
+        'additional screens copy the primary size, placed side by side; Emulation.addScreen is experimental (needs-probe)',
+      ),
+      dataStatus: d.dataStatus,
+      sources: d.sources,
+    });
+  }
+}
+
+function cdpOrientation(o: string): string {
+  return (
+    {
+      'portrait-primary': 'portraitPrimary',
+      'portrait-secondary': 'portraitSecondary',
+      'landscape-primary': 'landscapePrimary',
+      'landscape-secondary': 'landscapeSecondary',
+    }[o] ?? o
+  );
+}
+
+function planLocale(ctx: Ctx) {
+  const { b, profile } = ctx;
+  if (profile.locale !== undefined) {
+    b.addCdp({
+      method: 'Emulation.setLocaleOverride',
+      params: { locale: profile.locale },
+      target: 'page',
+      fields: ['locale'],
+      phase: 'launch',
+    });
+    b.addSwitch({ name: 'lang', value: profile.locale, fields: ['locale'] });
+    const d = b.data('locale');
+    b.entry({
+      field: 'locale',
+      requested: profile.locale,
+      mechanism: 'cdp',
+      via: 'cdp:Emulation.setLocaleOverride',
+      expected: 'exact',
+      note: '--lang sets the browser UI language to the same locale',
+      dataStatus: d.dataStatus,
+      sources: d.sources,
+    });
+  }
+  if (profile.timezone !== undefined) {
+    b.addCdp({
+      method: 'Emulation.setTimezoneOverride',
+      params: { timezoneId: profile.timezone },
+      target: 'page',
+      fields: ['timezone'],
+      phase: 'launch',
+    });
+    const d = b.data('timezone');
+    b.entry({
+      field: 'timezone',
+      requested: profile.timezone,
+      mechanism: 'cdp',
+      via: 'cdp:Emulation.setTimezoneOverride',
+      expected: 'exact',
+      dataStatus: d.dataStatus,
+      sources: d.sources,
+    });
+  }
+  if (profile.regional !== undefined) {
+    delegated(ctx, 'regional', profile.regional, 'os-user', 'os-user provisioning', 'os-user:regional-settings');
+  }
+}
+
+function planMedia(ctx: Ctx) {
+  const { b, profile } = ctx;
+  const features: { name: string; value: string }[] = [];
+  const fields: string[] = [];
+  const media = (field: string, requested: unknown, name: string, value: string) => {
+    features.push({ name, value });
+    fields.push(field);
+    const d = b.data(field);
+    b.entry({
+      field,
+      requested,
+      ...(value !== requested ? { applied: `${name}: ${value}` } : {}),
+      mechanism: 'cdp',
+      via: 'cdp:Emulation.setEmulatedMedia',
+      expected: 'exact',
+      dataStatus: d.dataStatus,
+      sources: d.sources,
+    });
+  };
+  const t = profile.theme;
+  if (t?.colorScheme) media('theme.colorScheme', t.colorScheme, 'prefers-color-scheme', t.colorScheme);
+  if (t?.contrast) media('theme.contrast', t.contrast, 'prefers-contrast', t.contrast);
+  if (t?.reducedMotion !== undefined) {
+    media(
+      'theme.reducedMotion',
+      t.reducedMotion,
+      'prefers-reduced-motion',
+      t.reducedMotion ? 'reduce' : 'no-preference',
+    );
+  }
+  if (t?.reducedTransparency !== undefined) {
+    media(
+      'theme.reducedTransparency',
+      t.reducedTransparency,
+      'prefers-reduced-transparency',
+      t.reducedTransparency ? 'reduce' : 'no-preference',
+    );
+  }
+  const i = profile.input;
+  if (i?.pointer) {
+    media('input.pointer', i.pointer, 'pointer', i.pointer);
+    features.push({ name: 'any-pointer', value: i.pointer });
+  }
+  if (i?.hover !== undefined) {
+    media('input.hover', i.hover, 'hover', i.hover ? 'hover' : 'none');
+    features.push({ name: 'any-hover', value: i.hover ? 'hover' : 'none' });
+  }
+  if (features.length > 0) {
+    b.addCdp({ method: 'Emulation.setEmulatedMedia', params: { features }, target: 'page', fields, phase: 'launch' });
+  }
+
+  if (t?.forcedColors !== undefined) {
+    if (t.forcedColors === 'none') browserDefault(ctx, 'theme.forcedColors', 'none');
+    else {
+      delegated(
+        ctx,
+        'theme.forcedColors',
+        t.forcedColors,
+        'os-user',
+        'os-user provisioning',
+        'os-user:contrast-theme',
+        'exact',
+        "forced colours come from the session OS user's contrast theme, so system colours match too",
+      );
+    }
+  }
+  if (t?.contrastTheme !== undefined) {
+    delegated(ctx, 'theme.contrastTheme', t.contrastTheme, 'os-user', 'os-user provisioning', 'os-user:contrast-theme');
+  }
+  if (t?.accentColor !== undefined) {
+    delegated(ctx, 'theme.accentColor', t.accentColor, 'os-user', 'os-user provisioning', 'os-user:accent-color');
+  }
+  if (t?.ref !== undefined) delegated(ctx, 'theme.ref', t.ref, 'host', '@devicelab/grid', 'host:native-theme');
+  if (t?.invertedColors !== undefined) {
+    if (!t.invertedColors) browserDefault(ctx, 'theme.invertedColors', false);
+    else {
+      unsupported(
+        ctx,
+        'theme.invertedColors',
+        true,
+        'none',
+        'Chromium 159 does not expose the inverted-colors media feature',
+      );
+    }
+  }
+}
+
+function planInput(ctx: Ctx) {
+  const { b, profile } = ctx;
+  const i = profile.input;
+  if (!i) return;
+  if (i.touch !== undefined) {
+    const points = i.touch === false ? 0 : i.touch;
+    b.addCdp({
+      method: 'Emulation.setTouchEmulationEnabled',
+      params: points > 0 ? { enabled: true, maxTouchPoints: points } : { enabled: false },
+      target: 'page',
+      fields: ['input.touch'],
+      phase: 'launch',
+    });
+    const d = b.data('input.touch');
+    b.entry({
+      field: 'input.touch',
+      requested: i.touch,
+      ...(typeof i.touch === 'boolean' ? { applied: points } : {}),
+      mechanism: 'cdp',
+      via: 'cdp:Emulation.setTouchEmulationEnabled',
+      expected: 'exact',
+      dataStatus: d.dataStatus,
+      sources: d.sources,
+      ...(points === 0
+        ? { note: 'touch emulation off: maxTouchPoints is the host value (0 on desktop hosts without touch)' }
+        : {}),
+    });
+  }
+  if (i.pen) {
+    b.addCdp({
+      method: 'Input.dispatchMouseEvent',
+      params: { pointerType: 'pen' },
+      target: 'page',
+      fields: ['input.pen'],
+      phase: 'runtime',
+    });
+    const d = b.data('input.pen');
+    b.entry({
+      field: 'input.pen',
+      requested: true,
+      mechanism: 'cdp',
+      via: 'cdp:Input.dispatchMouseEvent(pointerType: pen)',
+      expected: 'exact',
+      note: 'applied when the test dispatches pointer input',
+      dataStatus: d.dataStatus,
+      sources: d.sources,
+    });
+  }
+  if (i.keyboardLayout !== undefined) {
+    delegated(
+      ctx,
+      'input.keyboardLayout',
+      i.keyboardLayout,
+      'os-user',
+      'os-user provisioning',
+      'os-user:keyboard-layout',
+    );
+  }
+}
+
+function planSettings(ctx: Ctx) {
+  const { b, profile, browserName } = ctx;
+  const s = profile.browser.settings;
+  if (!s) return;
+  if (s.languages) pref(ctx, 'browser.settings.languages', 'intl.accept_languages', s.languages, s.languages.join(','));
+  if (s.spellcheckLanguages) {
+    pref(
+      ctx,
+      'browser.settings.spellcheckLanguages',
+      'spellcheck.dictionaries',
+      s.spellcheckLanguages,
+      s.spellcheckLanguages,
+    );
+  }
+  if (s.defaultFontSize !== undefined) {
+    pref(
+      ctx,
+      'browser.settings.defaultFontSize',
+      'webkit.webprefs.default_font_size',
+      s.defaultFontSize,
+      s.defaultFontSize,
+    );
+  }
+  if (s.minimumFontSize !== undefined) {
+    pref(
+      ctx,
+      'browser.settings.minimumFontSize',
+      'webkit.webprefs.minimum_font_size',
+      s.minimumFontSize,
+      s.minimumFontSize,
+    );
+  }
+  if (s.defaultEncoding !== undefined) {
+    pref(ctx, 'browser.settings.defaultEncoding', 'intl.charset_default', s.defaultEncoding, s.defaultEncoding);
+  }
+  if (s.doNotTrack !== undefined)
+    pref(ctx, 'browser.settings.doNotTrack', 'enable_do_not_track', s.doNotTrack, s.doNotTrack);
+  if (s.zoom !== undefined) {
+    const snapped = snapZoom(s.zoom);
+    const level = Math.log(snapped) / Math.log(1.2);
+    pref(
+      ctx,
+      'browser.settings.zoom',
+      'partition.default_zoom_level',
+      s.zoom,
+      { x: level },
+      {
+        ...(snapped !== s.zoom
+          ? {
+              expected: 'approximate' as const,
+              reason: why('mechanism-limited', `snapped to the zoom step ${snapped}`),
+            }
+          : {}),
+        note: 'stored as log base 1.2 of the factor under the default partition key "x" (key needs-probe)',
+      },
+    );
+  }
+  const saver = (field: string, key: string, v: 'off' | 'on' | 'on-battery' | undefined) => {
+    if (v === undefined) return;
+    const value = { off: 0, 'on-battery': 1, on: 2 }[v];
+    pref(ctx, field, key, v, value, { note: `value encoding of ${key} is not in the research data (needs-probe)` });
+  };
+  saver('browser.settings.energySaver', 'performance_tuning.battery_saver_mode.state', s.energySaver);
+  saver('browser.settings.memorySaver', 'performance_tuning.high_efficiency_mode.state', s.memorySaver);
+
+  if (s.popups) policy(ctx, 'browser.settings.popups', 'DefaultPopupsSetting', s.popups, s.popups === 'allow' ? 1 : 2);
+  if (s.thirdPartyCookies) {
+    const v = s.thirdPartyCookies;
+    if (v === 'block' || v === 'allow')
+      policy(ctx, 'browser.settings.thirdPartyCookies', 'BlockThirdPartyCookies', v, v === 'block');
+    else if (v === 'default') browserDefault(ctx, 'browser.settings.thirdPartyCookies', v);
+    else {
+      b.entry({
+        field: 'browser.settings.thirdPartyCookies',
+        requested: v,
+        mechanism: 'browser-default',
+        via: 'browser-default',
+        expected: 'approximate',
+        reason: why(
+          'no-mechanism',
+          'no BlockThirdPartyCookies value selects incognito-only blocking; the browser default applies',
+        ),
+      });
+    }
+  }
+  if (s.trackingPrevention) {
+    const levels: Record<string, number> = { off: 0, basic: 1, balanced: 2, strict: 3 };
+    const level = levels[s.trackingPrevention];
+    if (browserName !== 'edge') {
+      unsupported(
+        ctx,
+        'browser.settings.trackingPrevention',
+        s.trackingPrevention,
+        'policy:TrackingPrevention',
+        `TrackingPrevention is an Edge-only policy; ${browserName} has no tracking-prevention setting`,
+        ['research/browsers/edge-policies.json'],
+      );
+    } else if (level === undefined) {
+      unsupported(
+        ctx,
+        'browser.settings.trackingPrevention',
+        s.trackingPrevention,
+        'policy:TrackingPrevention',
+        `Edge has no "${s.trackingPrevention}" level (off, basic, balanced, strict)`,
+      );
+    } else {
+      policy(ctx, 'browser.settings.trackingPrevention', 'TrackingPrevention', s.trackingPrevention, level, {
+        sources: [
+          'research/emulation-support.json#chromium/browser.settings.trackingPrevention',
+          'research/browsers/edge-policies.json',
+        ],
+      });
+    }
+  }
+  if (s.shields !== undefined) {
+    unsupported(
+      ctx,
+      'browser.settings.shields',
+      s.shields,
+      'preference:brave-shields',
+      browserName === 'brave'
+        ? 'Brave Shields preference keys are not in the research data at brave-core v1.101.67 (unverified)'
+        : 'Shields exist only in Brave',
+    );
+  }
+  if (s.autoplay) {
+    const map: Record<string, [string | undefined, PlanEntry['expected'], string?]> = {
+      default: [undefined, 'exact'],
+      allow: ['no-user-gesture-required', 'exact'],
+      'block-audible': ['document-user-activation-required', 'exact'],
+      'block-all': [
+        'user-gesture-required',
+        'approximate',
+        'Chromium always allows muted autoplay; audible autoplay needs a gesture',
+      ],
+    };
+    const [value, status, reason] = map[s.autoplay] ?? [undefined, 'exact'];
+    if (value === undefined) browserDefault(ctx, 'browser.settings.autoplay', s.autoplay);
+    else {
+      b.addSwitch({ name: 'autoplay-policy', value, fields: ['browser.settings.autoplay'] });
+      const d = b.data('browser.settings.autoplay');
+      b.entry({
+        field: 'browser.settings.autoplay',
+        requested: s.autoplay,
+        applied: value,
+        mechanism: 'switch',
+        via: 'switch:--autoplay-policy',
+        expected: status,
+        ...(status === 'approximate' ? { reason: why('mechanism-limited', reason) } : {}),
+        dataStatus: d.dataStatus,
+        sources: d.sources,
+      });
+    }
+  }
+  if (s.globalPrivacyControl !== undefined) {
+    b.addCdp({
+      method: 'Browser.setGlobalPrivacyControl',
+      params: { gpc: s.globalPrivacyControl },
+      target: 'browser',
+      fields: ['browser.settings.globalPrivacyControl'],
+      phase: 'launch',
+    });
+    const d = b.data('browser.settings.globalPrivacyControl');
+    b.entry({
+      field: 'browser.settings.globalPrivacyControl',
+      requested: s.globalPrivacyControl,
+      mechanism: 'cdp',
+      via: 'cdp:Browser.setGlobalPrivacyControl',
+      expected: 'exact',
+      dataStatus: d.dataStatus,
+      sources: [...d.sources, 'research/emulation/cdp-protocol.json#Browser.setGlobalPrivacyControl'],
+      note: 'emulation-support.json records no mechanism (unverified), but devtools-protocol 0.0.1778351 has Browser.setGlobalPrivacyControl (experimental; needs-probe)',
+    });
+  }
+}
+
+function planNetwork(ctx: Ctx) {
+  const { b, profile } = ctx;
+  const n = profile.network;
+  if (!n) return;
+  const p = n.protocols;
+  if (p?.http2 !== undefined) {
+    if (p.http2) browserDefault(ctx, 'network.protocols.http2', true);
+    else {
+      b.addSwitch({ name: 'disable-http2', fields: ['network.protocols.http2'] });
+      const d = b.data('network.protocols.http2');
+      b.entry({
+        field: 'network.protocols.http2',
+        requested: false,
+        mechanism: 'switch',
+        via: 'switch:--disable-http2',
+        expected: 'exact',
+        dataStatus: d.dataStatus,
+        sources: d.sources,
+      });
+    }
+  }
+  if (p?.http3 !== undefined) {
+    if (p.http3 === 'auto') browserDefault(ctx, 'network.protocols.http3', 'auto');
+    else if (p.http3 === 'off') policy(ctx, 'network.protocols.http3', 'QuicAllowed', 'off', false);
+    else {
+      b.addSwitch({ name: 'enable-quic', fields: ['network.protocols.http3'] });
+      const hosts = p.forceQuicOn ?? [];
+      b.entry({
+        field: 'network.protocols.http3',
+        requested: 'force',
+        mechanism: 'switch',
+        via: 'switch:--enable-quic',
+        expected: hosts.length > 0 ? 'exact' : 'approximate',
+        ...(hosts.length > 0
+          ? {}
+          : {
+              reason: why(
+                'mechanism-limited',
+                'QUIC is enabled but only origins in network.protocols.forceQuicOn skip Alt-Svc discovery',
+              ),
+            }),
+      });
+    }
+  }
+  if (p?.forceQuicOn?.length) {
+    b.addSwitch({
+      name: 'origin-to-force-quic-on',
+      value: p.forceQuicOn.join(','),
+      fields: ['network.protocols.forceQuicOn'],
+    });
+    const d = b.data('network.protocols.forceQuicOn');
+    b.entry({
+      field: 'network.protocols.forceQuicOn',
+      requested: p.forceQuicOn,
+      mechanism: 'switch',
+      via: 'switch:--origin-to-force-quic-on',
+      expected: 'exact',
+      dataStatus: d.dataStatus,
+      sources: d.sources,
+    });
+  }
+
+  const tls = n.tls;
+  const tlsVersion = (field: 'minVersion' | 'maxVersion', policyName: string) => {
+    const v = tls?.[field];
+    if (v === undefined) return;
+    const path = `network.tls.${field}`;
+    const a = b.addPolicy(policyName, v === '1.0' ? 'tls1' : `tls${v}`, path);
+    if (a.ok) {
+      b.entry({ field: path, requested: v, mechanism: 'policy', via: `policy:${policyName}`, expected: 'exact' });
+      return;
+    }
+    if (v === TLS_DEFAULT[field]) {
+      b.entry({
+        field: path,
+        requested: v,
+        mechanism: 'browser-default',
+        via: 'browser-default',
+        expected: 'exact',
+        note: `no mechanism exists at this version (${a.reason}); TLS ${v} is already Chromium's ${field === 'minVersion' ? 'minimum' : 'maximum'}`,
+        sources: [D007],
+      });
+      return;
+    }
+    unsupported(
+      ctx,
+      path,
+      v,
+      `policy:${policyName}`,
+      `${a.reason}; Chromium ${ctx.b.ctx.major} has no TLS version mechanism (D-007)`,
+      [D007, POLICIES_JSON],
+    );
+  };
+  tlsVersion('minVersion', 'SSLVersionMin');
+  tlsVersion('maxVersion', 'SSLVersionMax');
+  const pq = tls?.postQuantumKeyAgreement;
+  if (pq !== undefined) {
+    const a =
+      pq === 'default'
+        ? ({ ok: true } as const)
+        : b.addPolicy('PostQuantumKeyAgreementEnabled', pq === 'on', 'network.tls.postQuantumKeyAgreement');
+    if (pq === 'default') browserDefault(ctx, 'network.tls.postQuantumKeyAgreement', pq);
+    else if (a.ok) {
+      b.entry({
+        field: 'network.tls.postQuantumKeyAgreement',
+        requested: pq,
+        mechanism: 'policy',
+        via: 'policy:PostQuantumKeyAgreementEnabled',
+        expected: 'exact',
+      });
+    } else if (pq === 'on') {
+      browserDefault(
+        ctx,
+        'network.tls.postQuantumKeyAgreement',
+        pq,
+        `no policy at this version (${a.reason}); post-quantum key agreement is on by default in current Chromium (needs-probe)`,
+      );
+    } else {
+      unsupported(
+        ctx,
+        'network.tls.postQuantumKeyAgreement',
+        pq,
+        'policy:PostQuantumKeyAgreementEnabled',
+        `${a.reason} (D-007)`,
+        [D007, POLICIES_JSON],
+      );
+    }
+  }
+  const ech = tls?.encryptedClientHello;
+  if (ech !== undefined) {
+    if (ech === 'default') browserDefault(ctx, 'network.tls.encryptedClientHello', ech);
+    else policy(ctx, 'network.tls.encryptedClientHello', 'EncryptedClientHelloEnabled', ech, ech === 'on');
+  }
+  if (tls?.cipherSuites?.disable?.length) {
+    unsupported(
+      ctx,
+      'network.tls.cipherSuites',
+      tls.cipherSuites,
+      'none',
+      'Chromium has no user or policy control over individual cipher suites at this version',
+    );
+  }
+
+  const dns = n.dns;
+  if (dns?.map && Object.keys(dns.map).length > 0) {
+    const rules = Object.entries(dns.map)
+      .map(([host, ip]) => `MAP ${host} ${ip}`)
+      .join(',');
+    b.addSwitch({ name: 'host-resolver-rules', value: rules, fields: ['network.dns.map'] });
+    const d = b.data('network.dns.map');
+    b.entry({
+      field: 'network.dns.map',
+      requested: dns.map,
+      applied: rules,
+      mechanism: 'switch',
+      via: 'switch:--host-resolver-rules',
+      expected: 'exact',
+      dataStatus: d.dataStatus,
+      sources: d.sources,
+    });
+  }
+  if (dns?.dnsOverHttps !== undefined) {
+    const v = dns.dnsOverHttps;
+    if (typeof v === 'string') policy(ctx, 'network.dns.dnsOverHttps', 'DnsOverHttpsMode', v, v);
+    else {
+      policy(ctx, 'network.dns.dnsOverHttps', 'DnsOverHttpsMode', v, 'secure');
+      b.addPolicy('DnsOverHttpsTemplates', v.template, 'network.dns.dnsOverHttps');
+    }
+  }
+  if (dns?.httpsRecords !== undefined) {
+    delegated(ctx, 'network.dns.httpsRecords', dns.httpsRecords, 'host', '@devicelab/netlab', 'netlab:resolver');
+  }
+
+  const proxy = n.proxy;
+  if (proxy) {
+    const parts: string[] = [];
+    if (proxy.server) {
+      b.addSwitch({ name: 'proxy-server', value: proxy.server, fields: ['network.proxy'] });
+      parts.push('--proxy-server');
+    }
+    if (proxy.bypass) {
+      const v = Array.isArray(proxy.bypass) ? proxy.bypass.join(';') : proxy.bypass;
+      b.addSwitch({ name: 'proxy-bypass-list', value: v, fields: ['network.proxy'] });
+      parts.push('--proxy-bypass-list');
+    }
+    if (proxy.pac) {
+      b.addSwitch({ name: 'proxy-pac-url', value: proxy.pac, fields: ['network.proxy'] });
+      parts.push('--proxy-pac-url');
+    }
+    const d = b.data('network.proxy');
+    b.entry({
+      field: 'network.proxy',
+      requested: proxy,
+      mechanism: 'switch',
+      via: `switch:${parts.join(' ')}`,
+      expected: 'exact',
+      dataStatus: d.dataStatus,
+      sources: d.sources,
+    });
+  }
+
+  const trust = n.trust;
+  if (trust?.treatAsSecure?.length) {
+    b.addSwitch({
+      name: 'unsafely-treat-insecure-origin-as-secure',
+      value: trust.treatAsSecure.join(','),
+      fields: ['network.trust.treatAsSecure'],
+    });
+    const d = b.data('network.trust.treatAsSecure');
+    b.entry({
+      field: 'network.trust.treatAsSecure',
+      requested: trust.treatAsSecure,
+      mechanism: 'switch',
+      via: 'switch:--unsafely-treat-insecure-origin-as-secure',
+      expected: 'exact',
+      dataStatus: d.dataStatus,
+      sources: d.sources,
+    });
+  }
+  if (trust?.extraRoots?.length) {
+    delegated(
+      ctx,
+      'network.trust.extraRoots',
+      trust.extraRoots,
+      'os-user',
+      '@devicelab/netlab',
+      'os-user:certificate-store',
+    );
+  }
+  if (trust?.clientCertificates?.length) {
+    const patterns = trust.clientCertificates.map((c) => JSON.stringify({ pattern: c.origin, filter: {} }));
+    policy(
+      ctx,
+      'network.trust.clientCertificates',
+      'AutoSelectCertificateForUrls',
+      trust.clientCertificates,
+      patterns,
+      {
+        delegatedTo: '@devicelab/netlab',
+        note: "the certificates themselves are imported into the session OS user's store by the network lab",
+      },
+    );
+  }
+  if (n.shaping !== undefined) {
+    delegated(ctx, 'network.shaping', n.shaping, 'host', '@devicelab/perf', 'host:packet-shaping');
+  }
+}
+
+function planPermissions(ctx: Ctx) {
+  const { b, profile } = ctx;
+  const perms = profile.permissions;
+  if (!perms) return;
+  for (const [name, setting] of Object.entries(perms)) {
+    if (name === 'prompts') {
+      if (setting === 'manual') browserDefault(ctx, 'permissions.prompts', setting);
+      else {
+        delegated(
+          ctx,
+          'permissions.prompts',
+          setting,
+          'host',
+          '@devicelab/instrumentation',
+          'instrumentation:prompt-handler',
+          'exact',
+          'prompts are answered as they open (needs-probe)',
+        );
+      }
+      continue;
+    }
+    const field = `permissions.${name}`;
+    if (setting !== 'granted' && setting !== 'denied' && setting !== 'prompt') {
+      unsupported(ctx, field, setting, 'cdp:Browser.setPermission', `"${setting}" is not a permission state`);
+      continue;
+    }
+    b.addCdp({
+      method: 'Browser.setPermission',
+      params: { permission: { name }, setting },
+      target: 'browser',
+      fields: [field],
+      phase: 'launch',
+    });
+    const d = b.data('permissions.<name>');
+    b.entry({
+      field,
+      requested: setting,
+      mechanism: 'cdp',
+      via: 'cdp:Browser.setPermission',
+      expected: 'exact',
+      dataStatus: d.dataStatus,
+      sources: d.sources,
+    });
+  }
+}
+
+function planDevices(ctx: Ctx) {
+  const { b, profile } = ctx;
+  const dv = profile.devices;
+  if (!dv) return;
+  const cdpEntry = (field: string, requested: unknown, via: string, extra: Partial<PlanEntry> = {}) => {
+    const d = b.data(field);
+    b.entry({
+      field,
+      requested,
+      mechanism: 'cdp',
+      via,
+      expected: 'exact',
+      dataStatus: d.dataStatus,
+      sources: d.sources,
+      ...extra,
+    });
+  };
+  if (dv.geolocation) {
+    const g = dv.geolocation;
+    b.addCdp({
+      method: 'Emulation.setGeolocationOverride',
+      params: { latitude: g.latitude, longitude: g.longitude, accuracy: g.accuracy ?? 50 },
+      target: 'page',
+      fields: ['devices.geolocation'],
+      phase: 'launch',
+    });
+    cdpEntry('devices.geolocation', g, 'cdp:Emulation.setGeolocationOverride');
+  }
+  if (dv.authenticators?.length) {
+    b.addCdp({
+      method: 'WebAuthn.enable',
+      params: {},
+      target: 'page',
+      fields: ['devices.authenticators'],
+      phase: 'launch',
+    });
+    for (const options of dv.authenticators) {
+      b.addCdp({
+        method: 'WebAuthn.addVirtualAuthenticator',
+        params: { options },
+        target: 'page',
+        fields: ['devices.authenticators'],
+        phase: 'launch',
+      });
+    }
+    cdpEntry('devices.authenticators', dv.authenticators, 'cdp:WebAuthn.addVirtualAuthenticator');
+  }
+  if (dv.sensors) {
+    for (const [type, s] of Object.entries(dv.sensors)) {
+      b.addCdp({
+        method: 'Emulation.setSensorOverrideEnabled',
+        params: { enabled: s.available !== false, type },
+        target: 'page',
+        fields: ['devices.sensors'],
+        phase: 'launch',
+      });
+      const r = s.readings;
+      if (r && s.available !== false) {
+        const reading =
+          'w' in r
+            ? { quaternion: { x: r.x ?? 0, y: r.y ?? 0, z: r.z ?? 0, w: r.w ?? 0 } }
+            : 'x' in r
+              ? { xyz: { x: r.x ?? 0, y: r.y ?? 0, z: r.z ?? 0 } }
+              : { single: { value: r.value ?? Object.values(r)[0] ?? 0 } };
+        b.addCdp({
+          method: 'Emulation.setSensorOverrideReadings',
+          params: { type, reading },
+          target: 'page',
+          fields: ['devices.sensors'],
+          phase: 'launch',
+        });
+      }
+    }
+    cdpEntry('devices.sensors', dv.sensors, 'cdp:Emulation.setSensorOverrideEnabled');
+  }
+  if (dv.battery !== undefined) {
+    unsupported(
+      ctx,
+      'devices.battery',
+      dv.battery,
+      'none',
+      'no stock-browser mechanism sets the Battery Status API; the devicelab Chromium build battery source does',
+    );
+  }
+  if (dv.bluetooth?.length) {
+    delegated(
+      ctx,
+      'devices.bluetooth',
+      dv.bluetooth,
+      'host',
+      '@devicelab/instrumentation',
+      'bidi:bluetooth.simulateAdapter',
+    );
+  }
+  for (const k of ['cameras', 'microphones', 'speakers', 'gamepads', 'hid', 'usb', 'serial', 'xr'] as const) {
+    const v = dv[k];
+    if (v?.length) delegated(ctx, `devices.${k}`, v, 'host', '@devicelab/vdev', 'host:virtual-device');
+  }
+  if (dv.nfc?.length) unsupported(ctx, 'devices.nfc', dv.nfc, 'none', 'Web NFC needs Chrome on an Android device');
+}
+
+function planPerformanceAndHost(ctx: Ctx) {
+  const { b, profile, host } = ctx;
+  const perf = profile.performance;
+  if (perf?.clock !== undefined) {
+    if (perf.clock === 'real') browserDefault(ctx, 'performance.clock', 'real');
+    else if (perf.clock === 'virtual') {
+      b.addCdp({
+        method: 'Emulation.setVirtualTimePolicy',
+        params: { policy: 'pauseIfNetworkFetchesPending' },
+        target: 'page',
+        fields: ['performance.clock'],
+        phase: 'launch',
+      });
+      const d = b.data('performance.clock');
+      b.entry({
+        field: 'performance.clock',
+        requested: 'virtual',
+        mechanism: 'cdp',
+        via: 'cdp:Emulation.setVirtualTimePolicy',
+        expected: 'exact',
+        dataStatus: d.dataStatus,
+        sources: d.sources,
+      });
+    } else
+      delegated(
+        ctx,
+        'performance.clock',
+        perf.clock,
+        'resource-control',
+        '@devicelab/perf',
+        'resource-control:cpu-quota',
+      );
+  }
+  if (perf?.cpuThrottle !== undefined) {
+    const t = perf.cpuThrottle;
+    if (t === 'none') browserDefault(ctx, 'performance.cpuThrottle', t);
+    else if (typeof t === 'number') {
+      b.addCdp({
+        method: 'Emulation.setCPUThrottlingRate',
+        params: { rate: t },
+        target: 'page',
+        fields: ['performance.cpuThrottle'],
+        phase: 'launch',
+      });
+      b.entry({
+        field: 'performance.cpuThrottle',
+        requested: t,
+        mechanism: 'cdp',
+        via: 'cdp:Emulation.setCPUThrottlingRate',
+        expected: 'approximate',
+        reason: why(
+          'mechanism-limited',
+          'throttles renderer main threads only; the calibrated container (@devicelab/perf) throttles every process',
+        ),
+      });
+    } else {
+      delegated(
+        ctx,
+        'performance.cpuThrottle',
+        t,
+        'resource-control',
+        '@devicelab/perf',
+        'resource-control:calibrated-cpu',
+        'approximate',
+        'calibrated against the target CPU benchmarks',
+      );
+    }
+  }
+  if (perf?.refreshRate !== undefined)
+    delegated(ctx, 'performance.refreshRate', perf.refreshRate, 'host', '@devicelab/grid', 'host:display');
+  if (perf?.gpuClock !== undefined)
+    delegated(ctx, 'performance.gpuClock', perf.gpuClock, 'host', '@devicelab/perf', 'host:gpu-clock');
+  if (profile.cpu?.enforceCores !== undefined) {
+    delegated(
+      ctx,
+      'cpu.enforceCores',
+      profile.cpu.enforceCores,
+      'resource-control',
+      '@devicelab/perf',
+      'resource-control:affinity',
+    );
+  }
+  if (profile.memory?.enforceGB !== undefined) {
+    delegated(
+      ctx,
+      'memory.enforceGB',
+      profile.memory.enforceGB,
+      'resource-control',
+      '@devicelab/perf',
+      'resource-control:memory-limit',
+    );
+  }
+  if (profile.memory?.diskGB !== undefined)
+    delegated(ctx, 'memory.diskGB', profile.memory.diskGB, 'host', '@devicelab/perf', 'host:storage-volume');
+
+  // OS: the browser reports the host OS; a mismatch needs grid placement.
+  const os = profile.os;
+  const osEntry = (field: string, requested: unknown, matches: boolean | undefined) => {
+    if (matches) b.entry({ field, requested, mechanism: 'host', via: 'host:os', expected: 'exact' });
+    else delegated(ctx, field, requested, 'grid', '@devicelab/grid', 'grid:host-os');
+  };
+  osEntry('os.name', os.name, host.os === os.name);
+  osEntry('os.version', os.version, undefined);
+  if (os.build !== undefined) osEntry('os.build', os.build, undefined);
+  if (os.arch !== undefined) osEntry('os.arch', os.arch, host.os === os.name && host.arch === os.arch);
+
+  const f = profile.fonts;
+  if (f?.ref !== undefined) delegated(ctx, 'fonts.ref', f.ref, 'host', '@devicelab/grid', 'host:os-fonts');
+  if (f?.addOns?.length) delegated(ctx, 'fonts.addOns', f.addOns, 'host', '@devicelab/grid', 'host:font-addons');
+  if (f?.extra?.length) delegated(ctx, 'fonts.extra', f.extra, 'os-user', 'os-user provisioning', 'os-user:fonts');
+}
+
+/** Applies every requested profile field to the builder. GPU fields are handled by the caller (graphics). */
+export function planChromiumFields(b: PlanBuilder, profile: FullProfile, host: HostInfo): void {
+  const ctx: Ctx = { b, profile, host, browserName: profile.browser.name };
+  planIdentity(ctx);
+  planDisplay(ctx);
+  planLocale(ctx);
+  planMedia(ctx);
+  planInput(ctx);
+  planSettings(ctx);
+  planNetwork(ctx);
+  planPermissions(ctx);
+  planDevices(ctx);
+  planPerformanceAndHost(ctx);
+}

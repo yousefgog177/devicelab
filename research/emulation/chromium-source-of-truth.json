@@ -1,0 +1,1817 @@
+{
+  "byField": {
+    "browser.settings.languages": [
+      "exposure:blink.languages",
+      "origin:locale.app"
+    ],
+    "browser.userAgent": [
+      "origin:ua.metadata",
+      "origin:ua.oscpu"
+    ],
+    "cpu.hardwareConcurrency": [
+      "exposure:blink.hardwareConcurrency",
+      "origin:sysinfo.processors.posix",
+      "origin:sysinfo.processors.win"
+    ],
+    "devices.battery": [
+      "origin:battery.linux",
+      "origin:battery.mac",
+      "transport:battery.service",
+      "origin:battery.win",
+      "exposure:blink.battery"
+    ],
+    "display.orientation": [
+      "exposure:blink.screen"
+    ],
+    "display.ref": [
+      "exposure:blink.screen",
+      "origin:display.mac",
+      "transport:display.screeninfo",
+      "origin:display.wayland",
+      "origin:display.win",
+      "origin:display.x11"
+    ],
+    "display.screens": [
+      "origin:display.mac",
+      "origin:display.wayland",
+      "origin:display.win",
+      "origin:display.x11"
+    ],
+    "fonts.extra": [
+      "origin:fonts.dwrite.proxy",
+      "origin:fonts.localfontaccess.win"
+    ],
+    "fonts.ref": [
+      "transport:fonts.cache.linux",
+      "transport:fonts.cache.win",
+      "origin:fonts.dwrite.proxy",
+      "origin:fonts.localfontaccess.linux",
+      "origin:fonts.localfontaccess.mac",
+      "origin:fonts.localfontaccess.win"
+    ],
+    "gpu.backend": [
+      "origin:angle.backend",
+      "transport:gpu.blocklist"
+    ],
+    "gpu.ref": [
+      "transport:gpu.blocklist",
+      "origin:gpu.collector",
+      "origin:gpu.collector.linux",
+      "origin:gpu.collector.mac",
+      "origin:gpu.collector.win",
+      "transport:gpu.info",
+      "exposure:webgl.unmasked",
+      "exposure:webgpu.adapterinfo"
+    ],
+    "gpu.secondary": [
+      "origin:gpu.collector.win"
+    ],
+    "input.hover": [
+      "origin:input.pointer.win",
+      "exposure:blink.mediavalues"
+    ],
+    "input.pointer": [
+      "origin:input.pointer.win",
+      "exposure:blink.mediavalues"
+    ],
+    "input.touch": [
+      "origin:input.pointer.win"
+    ],
+    "locale": [
+      "origin:locale.app"
+    ],
+    "memory.deviceMemoryGB": [
+      "exposure:blink.deviceMemory",
+      "transport:blink.deviceMemory.approx",
+      "origin:sysinfo.memory.linux"
+    ],
+    "os.arch": [
+      "origin:ua.metadata",
+      "origin:ua.oscpu"
+    ],
+    "os.version": [
+      "origin:ua.metadata"
+    ],
+    "theme.accentColor": [
+      "transport:theme.os-settings",
+      "origin:theme.os-settings.mac",
+      "origin:theme.os-settings.win",
+      "transport:theme.win"
+    ],
+    "theme.colorScheme": [
+      "exposure:blink.mediavalues",
+      "transport:theme.common",
+      "transport:theme.os-settings",
+      "origin:theme.os-settings.mac",
+      "transport:theme.win"
+    ],
+    "theme.contrast": [
+      "exposure:blink.mediavalues",
+      "transport:theme.common",
+      "transport:theme.os-settings",
+      "origin:theme.os-settings.mac"
+    ],
+    "theme.contrastTheme": [
+      "transport:theme.win"
+    ],
+    "theme.forcedColors": [
+      "exposure:blink.mediavalues",
+      "transport:theme.common",
+      "transport:theme.os-settings",
+      "transport:theme.win"
+    ],
+    "theme.reducedMotion": [
+      "exposure:blink.mediavalues",
+      "origin:theme.os-settings.mac",
+      "origin:theme.os-settings.win"
+    ],
+    "theme.reducedTransparency": [
+      "origin:theme.os-settings.win",
+      "transport:theme.win"
+    ],
+    "timezone": [
+      "exposure:timezone.blink",
+      "origin:timezone.monitor.win"
+    ]
+  },
+  "collector": "chromium-source-of-truth",
+  "generated": "2026-12-20",
+  "note": "role origin = where Chromium reads the value from the OS or hardware (the place an devicelab config-file read replaces it); transport = the struct or service that carries it; exposure = the Blink code returning it to pages. status verified = file present and every anchor found. Descriptions are from reading the matched lines; the call graph between the locations is not machine-verified in this pass.",
+  "records": [
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "UPower",
+          "line": 42,
+          "pattern": "/UPower|upower/",
+          "text": "kUPowerDeviceInterfaceName,"
+        }
+      ],
+      "category": "battery",
+      "fields": [
+        "devices.battery"
+      ],
+      "file": "services/device/battery/battery_status_manager_linux.cc",
+      "fileFound": true,
+      "id": "battery.linux",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "42",
+          "path": "services/device/battery/battery_status_manager_linux.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "IOPowerSources",
+          "line": 8,
+          "pattern": "/IOPS|IOPowerSources/",
+          "text": "#include <IOKit/ps/IOPSKeys.h>"
+        }
+      ],
+      "category": "battery",
+      "fields": [
+        "devices.battery"
+      ],
+      "file": "services/device/battery/battery_status_manager_mac.cc",
+      "fileFound": true,
+      "id": "battery.mac",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "8",
+          "path": "services/device/battery/battery_status_manager_mac.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "NotifyConsumers",
+          "line": 23,
+          "pattern": "/NotifyConsumers/",
+          "text": "base::BindRepeating(&BatteryStatusService::NotifyConsumers,"
+        }
+      ],
+      "category": "battery",
+      "fields": [
+        "devices.battery"
+      ],
+      "file": "services/device/battery/battery_status_service.cc",
+      "fileFound": true,
+      "id": "battery.service",
+      "review": "draft",
+      "role": "transport",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "23",
+          "path": "services/device/battery/battery_status_service.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "GetSystemPowerStatus / power notifications",
+          "line": 60,
+          "pattern": "/GetSystemPowerStatus|RegisterPowerSettingNotification|SYSTEM_POWER_STATUS/",
+          "text": "SYSTEM_POWER_STATUS win_status;"
+        }
+      ],
+      "category": "battery",
+      "fields": [
+        "devices.battery"
+      ],
+      "file": "services/device/battery/battery_status_manager_win.cc",
+      "fileFound": true,
+      "id": "battery.win",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "60",
+          "path": "services/device/battery/battery_status_manager_win.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "BatteryManager::level",
+          "line": 94,
+          "pattern": "/BatteryManager::level/",
+          "text": "double BatteryManager::level() {"
+        },
+        {
+          "found": true,
+          "label": "charging",
+          "line": 82,
+          "pattern": "/BatteryManager::charging/",
+          "text": "bool BatteryManager::charging() {"
+        }
+      ],
+      "category": "battery",
+      "fields": [
+        "devices.battery"
+      ],
+      "file": "third_party/blink/renderer/modules/battery/battery_manager.cc",
+      "fileFound": true,
+      "id": "blink.battery",
+      "review": "draft",
+      "role": "exposure",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "94,82",
+          "path": "third_party/blink/renderer/modules/battery/battery_manager.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "Screen::width",
+          "line": 96,
+          "pattern": "/Screen::width\\(/",
+          "text": "int Screen::width() const {"
+        },
+        {
+          "found": true,
+          "label": "colorDepth",
+          "line": 102,
+          "pattern": "/Screen::colorDepth\\(/",
+          "text": "unsigned Screen::colorDepth() const {"
+        },
+        {
+          "found": true,
+          "label": "availWidth",
+          "line": 139,
+          "pattern": "/Screen::availWidth\\(/",
+          "text": "int Screen::availWidth() const {"
+        }
+      ],
+      "category": "display",
+      "fields": [
+        "display.ref",
+        "display.orientation"
+      ],
+      "file": "third_party/blink/renderer/core/frame/screen.cc",
+      "fileFound": true,
+      "id": "blink.screen",
+      "review": "draft",
+      "role": "exposure",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "96,102,139",
+          "path": "third_party/blink/renderer/core/frame/screen.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "BuildDisplayForScreen",
+          "line": 84,
+          "pattern": "/BuildDisplayForScreen/",
+          "text": "DisplayMac BuildDisplayForScreen(NSScreen* screen) {"
+        },
+        {
+          "found": true,
+          "label": "NSScreen",
+          "line": 51,
+          "pattern": "/NSScreen/",
+          "text": "NSScreen* const __weak ns_screen;"
+        }
+      ],
+      "category": "display",
+      "fields": [
+        "display.ref",
+        "display.screens"
+      ],
+      "file": "ui/display/mac/screen_mac.mm",
+      "fileFound": true,
+      "id": "display.mac",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "84,51",
+          "path": "ui/display/mac/screen_mac.mm",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "struct ScreenInfo",
+          "line": 21,
+          "pattern": "/struct DISPLAY_EXPORT ScreenInfo|struct ScreenInfo/",
+          "text": "struct DISPLAY_EXPORT ScreenInfo {"
+        },
+        {
+          "found": true,
+          "label": "device_scale_factor",
+          "line": 24,
+          "pattern": "/device_scale_factor/",
+          "text": "float device_scale_factor = 1.f;"
+        },
+        {
+          "found": true,
+          "label": "depth",
+          "line": 47,
+          "pattern": "/\\bdepth\\b/",
+          "text": "int depth = 0;"
+        }
+      ],
+      "category": "display",
+      "fields": [
+        "display.ref"
+      ],
+      "file": "ui/display/screen_info.h",
+      "fileFound": true,
+      "id": "display.screeninfo",
+      "review": "draft",
+      "role": "transport",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "21,24,47",
+          "path": "ui/display/screen_info.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "AddOrUpdateDisplay",
+          "line": 146,
+          "pattern": "/AddOrUpdateDisplay/",
+          "text": "AddOrUpdateDisplay(copy);"
+        }
+      ],
+      "category": "display",
+      "fields": [
+        "display.ref",
+        "display.screens"
+      ],
+      "file": "ui/ozone/platform/wayland/host/wayland_screen.cc",
+      "fileFound": true,
+      "id": "display.wayland",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "146",
+          "path": "ui/ozone/platform/wayland/host/wayland_screen.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "EnumDisplayMonitors",
+          "line": 493,
+          "pattern": "/EnumDisplayMonitors/",
+          "text": "::EnumDisplayMonitors("
+        },
+        {
+          "found": true,
+          "label": "GetDisplays",
+          "line": 957,
+          "pattern": "/ScreenWin::GetAllDisplays|GetDisplays\\(/",
+          "text": "const std::vector<Display>& ScreenWin::GetAllDisplays() const {"
+        },
+        {
+          "found": true,
+          "label": "scale factor",
+          "line": 78,
+          "pattern": "/GetScaleFactorForHWND|scale_factor|ScaleFactor/",
+          "text": "struct ScaleFactors {"
+        }
+      ],
+      "category": "display",
+      "fields": [
+        "display.ref",
+        "display.screens"
+      ],
+      "file": "ui/display/win/screen_win.cc",
+      "fileFound": true,
+      "id": "display.win",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "493,957,78",
+          "path": "ui/display/win/screen_win.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "BuildDisplaysFromXRandRInfo",
+          "line": 321,
+          "pattern": "/BuildDisplaysFromXRandRInfo/",
+          "text": "std::vector<display::Display> BuildDisplaysFromXRandRInfo("
+        }
+      ],
+      "category": "display",
+      "fields": [
+        "display.ref",
+        "display.screens"
+      ],
+      "file": "ui/base/x/x11_display_util.cc",
+      "fileFound": true,
+      "id": "display.x11",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "321",
+          "path": "ui/base/x/x11_display_util.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "GetFontForCharacter",
+          "line": 55,
+          "pattern": "/GetFontForCharacter/",
+          "text": "bool FontCache::GetFontForCharacter(UChar32 c,"
+        }
+      ],
+      "category": "fonts",
+      "fields": [
+        "fonts.ref"
+      ],
+      "file": "third_party/blink/renderer/platform/fonts/linux/font_cache_linux.cc",
+      "fileFound": true,
+      "id": "fonts.cache.linux",
+      "review": "draft",
+      "role": "transport",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "55",
+          "path": "third_party/blink/renderer/platform/fonts/linux/font_cache_linux.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "CreateFontPlatformData",
+          "line": 406,
+          "pattern": "/FontCache::CreateFontPlatformData/",
+          "text": "const FontPlatformData* FontCache::CreateFontPlatformData("
+        }
+      ],
+      "category": "fonts",
+      "fields": [
+        "fonts.ref"
+      ],
+      "file": "third_party/blink/renderer/platform/fonts/win/font_cache_skia_win.cc",
+      "fileFound": true,
+      "id": "fonts.cache.win",
+      "review": "draft",
+      "role": "transport",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "406",
+          "path": "third_party/blink/renderer/platform/fonts/win/font_cache_skia_win.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "system font collection",
+          "line": 130,
+          "pattern": "/GetSystemFontCollection/",
+          "text": "return factory->GetSystemFontCollection(collection);"
+        },
+        {
+          "found": true,
+          "label": "FindFamily",
+          "line": 50,
+          "pattern": "/FindFamily/",
+          "text": "kFindFamily = 0,"
+        }
+      ],
+      "category": "fonts",
+      "fields": [
+        "fonts.ref",
+        "fonts.extra"
+      ],
+      "file": "content/browser/renderer_host/dwrite_font_proxy_impl_win.cc",
+      "fileFound": true,
+      "id": "fonts.dwrite.proxy",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "130,50",
+          "path": "content/browser/renderer_host/dwrite_font_proxy_impl_win.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "GetFonts",
+          "line": 70,
+          "pattern": "/GetFonts\\(/",
+          "text": "blink::FontEnumerationTable FontEnumerationDataSourceLinux::GetFonts("
+        },
+        {
+          "found": true,
+          "label": "fontconfig",
+          "line": 27,
+          "pattern": "/FcFontList|Fc[A-Z]/",
+          "text": "std::unique_ptr<FcPattern, decltype(&FcPatternDestroy)> CreateFormatPattern("
+        }
+      ],
+      "category": "fonts",
+      "fields": [
+        "fonts.ref"
+      ],
+      "file": "content/browser/font_access/font_enumeration_data_source_linux.cc",
+      "fileFound": true,
+      "id": "fonts.localfontaccess.linux",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "70,27",
+          "path": "content/browser/font_access/font_enumeration_data_source_linux.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "GetFonts",
+          "line": 71,
+          "pattern": "/GetFonts\\(/",
+          "text": "blink::FontEnumerationTable FontEnumerationDataSourceMac::GetFonts("
+        }
+      ],
+      "category": "fonts",
+      "fields": [
+        "fonts.ref"
+      ],
+      "file": "content/browser/font_access/font_enumeration_data_source_mac.mm",
+      "fileFound": true,
+      "id": "fonts.localfontaccess.mac",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "71",
+          "path": "content/browser/font_access/font_enumeration_data_source_mac.mm",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "GetFonts",
+          "line": 182,
+          "pattern": "/GetFonts\\(/",
+          "text": "blink::FontEnumerationTable FontEnumerationDataSourceWin::GetFonts("
+        },
+        {
+          "found": true,
+          "label": "DirectWrite",
+          "line": 32,
+          "pattern": "/IDWriteFont/",
+          "text": "Microsoft::WRL::ComPtr<IDWriteFontCollection> GetSystemFonts() {"
+        }
+      ],
+      "category": "fonts",
+      "fields": [
+        "fonts.ref",
+        "fonts.extra"
+      ],
+      "file": "content/browser/font_access/font_enumeration_data_source_win.cc",
+      "fileFound": true,
+      "id": "fonts.localfontaccess.win",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "182,32",
+          "path": "content/browser/font_access/font_enumeration_data_source_win.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "use-angle handling",
+          "line": 267,
+          "pattern": "/kUseANGLE|use-angle|ANGLEImplementation/",
+          "text": "ANGLEImplementation GetANGLEImplementationFromDisplayType("
+        }
+      ],
+      "category": "gpu-info",
+      "fields": [
+        "gpu.backend"
+      ],
+      "file": "ui/gl/gl_display.cc",
+      "fileFound": true,
+      "id": "angle.backend",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "267",
+          "path": "ui/gl/gl_display.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "ComputeGpuFeatureInfo",
+          "line": 615,
+          "pattern": "/ComputeGpuFeatureInfo\\(/",
+          "text": "GpuFeatureInfo ComputeGpuFeatureInfo(const GPUInfo& gpu_info,"
+        },
+        {
+          "found": true,
+          "label": "blocklist",
+          "line": 43,
+          "pattern": "/[Bb]locklist/",
+          "text": "#include \"gpu/config/gpu_blocklist.h\""
+        }
+      ],
+      "category": "gpu-info",
+      "fields": [
+        "gpu.ref",
+        "gpu.backend"
+      ],
+      "file": "gpu/config/gpu_util.cc",
+      "fileFound": true,
+      "id": "gpu.blocklist",
+      "review": "draft",
+      "role": "transport",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "615,43",
+          "path": "gpu/config/gpu_util.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "CollectGraphicsInfoGL",
+          "line": 653,
+          "pattern": "/CollectGraphicsInfoGL\\(/",
+          "text": "bool CollectGraphicsInfoGL(GPUInfo* gpu_info, gl::GLDisplay* display) {"
+        },
+        {
+          "found": true,
+          "label": "GL_RENDERER read",
+          "line": 624,
+          "pattern": "/GL_RENDERER/",
+          "text": "eglQueryString(egl_display_handle, EGL_RENDERER_STRING_ANGLE);"
+        },
+        {
+          "found": true,
+          "label": "GL_VENDOR read",
+          "line": 675,
+          "pattern": "/GL_VENDOR/",
+          "text": "gpu_info->gl_vendor = GetGLString(GL_VENDOR);"
+        }
+      ],
+      "category": "gpu-info",
+      "fields": [
+        "gpu.ref"
+      ],
+      "file": "gpu/config/gpu_info_collector.cc",
+      "fileFound": true,
+      "id": "gpu.collector",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "653,624,675",
+          "path": "gpu/config/gpu_info_collector.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "CollectBasicGraphicsInfo",
+          "line": 30,
+          "pattern": "/CollectBasicGraphicsInfo\\(/",
+          "text": "bool CollectBasicGraphicsInfo(GPUInfo* gpu_info) {"
+        }
+      ],
+      "category": "gpu-info",
+      "fields": [
+        "gpu.ref"
+      ],
+      "file": "gpu/config/gpu_info_collector_linux.cc",
+      "fileFound": true,
+      "id": "gpu.collector.linux",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "30",
+          "path": "gpu/config/gpu_info_collector_linux.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "CollectBasicGraphicsInfo",
+          "line": 184,
+          "pattern": "/CollectBasicGraphicsInfo\\(/",
+          "text": "bool CollectBasicGraphicsInfo(GPUInfo* gpu_info) {"
+        }
+      ],
+      "category": "gpu-info",
+      "fields": [
+        "gpu.ref"
+      ],
+      "file": "gpu/config/gpu_info_collector_mac.mm",
+      "fileFound": true,
+      "id": "gpu.collector.mac",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "184",
+          "path": "gpu/config/gpu_info_collector_mac.mm",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "CollectBasicGraphicsInfo",
+          "line": 823,
+          "pattern": "/CollectBasicGraphicsInfo\\(/",
+          "text": "bool CollectBasicGraphicsInfo(GPUInfo* gpu_info) {"
+        },
+        {
+          "found": true,
+          "label": "DXGI adapter enumeration",
+          "line": 464,
+          "pattern": "/EnumAdapters/",
+          "text": "for (i = 0; SUCCEEDED(dxgi_factory->EnumAdapters(i, &dxgi_adapter)); i++) {"
+        },
+        {
+          "found": true,
+          "label": "vendor_id",
+          "line": 139,
+          "pattern": "/vendor_id/",
+          "text": "std::string DriverVendorStringFromVendorId(uint32_t vendor_id) {"
+        },
+        {
+          "found": true,
+          "label": "driver version",
+          "line": 312,
+          "pattern": "/driver_version/",
+          "text": "std::string DriverVersionToString(LARGE_INTEGER driver_version) {"
+        }
+      ],
+      "category": "gpu-info",
+      "fields": [
+        "gpu.ref",
+        "gpu.secondary"
+      ],
+      "file": "gpu/config/gpu_info_collector_win.cc",
+      "fileFound": true,
+      "id": "gpu.collector.win",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "823,464,139,312",
+          "path": "gpu/config/gpu_info_collector_win.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "struct GPUInfo",
+          "line": 234,
+          "pattern": "/struct \\w+ GPUInfo \\{/",
+          "text": "struct GPU_CONFIG_EXPORT GPUInfo {"
+        },
+        {
+          "found": true,
+          "label": "GPUDevice",
+          "line": 235,
+          "pattern": "/struct \\w+ GPUDevice \\{/",
+          "text": "struct GPU_CONFIG_EXPORT GPUDevice {"
+        }
+      ],
+      "category": "gpu-info",
+      "fields": [
+        "gpu.ref"
+      ],
+      "file": "gpu/config/gpu_info.h",
+      "fileFound": true,
+      "id": "gpu.info",
+      "review": "draft",
+      "role": "transport",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "234,235",
+          "path": "gpu/config/gpu_info.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "UNMASKED_RENDERER_WEBGL",
+          "line": 4356,
+          "pattern": "/kUnmaskedRendererWebgl/",
+          "text": "case WebGLDebugRendererInfo::kUnmaskedRendererWebgl:"
+        },
+        {
+          "found": true,
+          "label": "UNMASKED_VENDOR_WEBGL",
+          "line": 4365,
+          "pattern": "/kUnmaskedVendorWebgl/",
+          "text": "case WebGLDebugRendererInfo::kUnmaskedVendorWebgl:"
+        }
+      ],
+      "category": "gpu-info",
+      "fields": [
+        "gpu.ref"
+      ],
+      "file": "third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc",
+      "fileFound": true,
+      "id": "webgl.unmasked",
+      "review": "draft",
+      "role": "exposure",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4356,4365",
+          "path": "third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "GPUAdapterInfo construction",
+          "line": 126,
+          "pattern": "/GPUAdapterInfo/",
+          "text": "GPUAdapterInfo* GPUAdapter::CreateAdapterInfoForAdapter() {"
+        }
+      ],
+      "category": "gpu-info",
+      "fields": [
+        "gpu.ref"
+      ],
+      "file": "third_party/blink/renderer/modules/webgpu/gpu_adapter.cc",
+      "fileFound": true,
+      "id": "webgpu.adapterinfo",
+      "review": "draft",
+      "role": "exposure",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "126",
+          "path": "third_party/blink/renderer/modules/webgpu/gpu_adapter.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "GetAvailablePointerTypes",
+          "line": 50,
+          "pattern": "/GetAvailablePointerTypes|GetAvailablePointerAndHoverTypes/",
+          "text": "std::pair<int, int> GetAvailablePointerAndHoverTypesImpl() {"
+        },
+        {
+          "found": true,
+          "label": "MaxTouchPoints",
+          "line": 75,
+          "pattern": "/MaxTouchPoints|SM_MAXIMUMTOUCHES/",
+          "text": "int MaxTouchPoints() {"
+        }
+      ],
+      "category": "input",
+      "fields": [
+        "input.pointer",
+        "input.hover",
+        "input.touch"
+      ],
+      "file": "ui/base/pointer/pointer_device_win.cc",
+      "fileFound": true,
+      "id": "input.pointer.win",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "50,75",
+          "path": "ui/base/pointer/pointer_device_win.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "languages()",
+          "line": 39,
+          "pattern": "/NavigatorLanguage::languages/",
+          "text": "const Vector<String>& NavigatorLanguage::languages() {"
+        }
+      ],
+      "category": "locale",
+      "fields": [
+        "browser.settings.languages"
+      ],
+      "file": "third_party/blink/renderer/core/frame/navigator_language.cc",
+      "fileFound": true,
+      "id": "blink.languages",
+      "review": "draft",
+      "role": "exposure",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "39",
+          "path": "third_party/blink/renderer/core/frame/navigator_language.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "GetApplicationLocale",
+          "line": 244,
+          "pattern": "/GetApplicationLocale\\(/",
+          "text": "std::string GetApplicationLocale(std::string_view pref_locale,"
+        }
+      ],
+      "category": "locale",
+      "fields": [
+        "locale",
+        "browser.settings.languages"
+      ],
+      "file": "ui/base/l10n/l10n_util.cc",
+      "fileFound": true,
+      "id": "locale.app",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "244",
+          "path": "ui/base/l10n/l10n_util.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "SetTimeZoneOverride",
+          "line": 149,
+          "pattern": "/SetTimeZoneOverride/",
+          "text": "TimeZoneController::SetTimeZoneOverride(const String& timezone_id) {"
+        },
+        {
+          "found": true,
+          "label": "OnTimeZoneChange",
+          "line": 251,
+          "pattern": "/OnTimeZoneChange/",
+          "text": "void TimeZoneController::OnTimeZoneChange(const String& timezone_id) {"
+        }
+      ],
+      "category": "locale",
+      "fields": [
+        "timezone"
+      ],
+      "file": "third_party/blink/renderer/core/timezone/timezone_controller.cc",
+      "fileFound": true,
+      "id": "timezone.blink",
+      "review": "draft",
+      "role": "exposure",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "149,251",
+          "path": "third_party/blink/renderer/core/timezone/timezone_controller.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "WM_TIMECHANGE / settings change",
+          "line": 28,
+          "pattern": "/WM_TIMECHANGE|TimeZone/",
+          "text": "std::string GetPlatformTimeZone() {"
+        }
+      ],
+      "category": "locale",
+      "fields": [
+        "timezone"
+      ],
+      "file": "services/device/time_zone_monitor/time_zone_monitor_win.cc",
+      "fileFound": true,
+      "id": "timezone.monitor.win",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "28",
+          "path": "services/device/time_zone_monitor/time_zone_monitor_win.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "CalculatePreferredColorScheme",
+          "line": 396,
+          "pattern": "/CalculatePreferredColorScheme/",
+          "text": "mojom::blink::PreferredColorScheme MediaValues::CalculatePreferredColorScheme("
+        },
+        {
+          "found": true,
+          "label": "CalculateForcedColors",
+          "line": 502,
+          "pattern": "/CalculateForcedColors/",
+          "text": "ForcedColors MediaValues::CalculateForcedColors(LocalFrame* frame) {"
+        },
+        {
+          "found": true,
+          "label": "CalculatePrefersReducedMotion",
+          "line": 441,
+          "pattern": "/CalculatePrefersReducedMotion/",
+          "text": "bool MediaValues::CalculatePrefersReducedMotion(LocalFrame* frame) {"
+        },
+        {
+          "found": true,
+          "label": "CalculatePrimaryPointerType",
+          "line": 352,
+          "pattern": "/CalculatePrimaryPointerType/",
+          "text": "mojom::blink::PointerType MediaValues::CalculatePrimaryPointerType("
+        }
+      ],
+      "category": "native-theme",
+      "fields": [
+        "theme.colorScheme",
+        "theme.contrast",
+        "theme.forcedColors",
+        "theme.reducedMotion",
+        "input.pointer",
+        "input.hover"
+      ],
+      "file": "third_party/blink/renderer/core/css/media_values.cc",
+      "fileFound": true,
+      "id": "blink.mediavalues",
+      "review": "draft",
+      "role": "exposure",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "396,502,441,352",
+          "path": "third_party/blink/renderer/core/css/media_values.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "PreferredColorScheme",
+          "line": 67,
+          "pattern": "/PreferredColorScheme/",
+          "text": "std::optional<NativeTheme::PreferredColorScheme>&"
+        },
+        {
+          "found": true,
+          "label": "PreferredContrast",
+          "line": 342,
+          "pattern": "/PreferredContrast/",
+          "text": "PreferredContrast contrast,"
+        }
+      ],
+      "category": "native-theme",
+      "fields": [
+        "theme.colorScheme",
+        "theme.contrast",
+        "theme.forcedColors"
+      ],
+      "file": "ui/native_theme/native_theme.cc",
+      "fileFound": true,
+      "id": "theme.common",
+      "review": "draft",
+      "role": "transport",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "67,342",
+          "path": "ui/native_theme/native_theme.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "OsSettingsProvider::Get",
+          "line": 102,
+          "pattern": "/OsSettingsProvider::Get\\(/",
+          "text": "OsSettingsProvider& OsSettingsProvider::Get() {"
+        }
+      ],
+      "category": "native-theme",
+      "fields": [
+        "theme.colorScheme",
+        "theme.contrast",
+        "theme.forcedColors",
+        "theme.accentColor"
+      ],
+      "file": "ui/native_theme/os_settings_provider.cc",
+      "fileFound": true,
+      "id": "theme.os-settings",
+      "review": "draft",
+      "role": "transport",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "102",
+          "path": "ui/native_theme/os_settings_provider.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "dark appearance",
+          "line": 132,
+          "pattern": "/DarkAqua|Dark/",
+          "text": "NSAppearanceNameAqua, NSAppearanceNameDarkAqua"
+        },
+        {
+          "found": true,
+          "label": "increase contrast",
+          "line": 141,
+          "pattern": "/IncreaseContrast|ShouldIncreaseContrast/",
+          "text": "return NSWorkspace.sharedWorkspace.accessibilityDisplayShouldIncreaseContrast"
+        }
+      ],
+      "category": "native-theme",
+      "fields": [
+        "theme.colorScheme",
+        "theme.contrast",
+        "theme.reducedMotion",
+        "theme.accentColor"
+      ],
+      "file": "ui/native_theme/os_settings_provider_mac.mm",
+      "fileFound": true,
+      "id": "theme.os-settings.mac",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "132,141",
+          "path": "ui/native_theme/os_settings_provider_mac.mm",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "accent colour",
+          "line": 22,
+          "pattern": "/AccentColor|accent_color|DwmGetColorizationColor/",
+          "text": "#include \"ui/color/win/accent_color_observer.h\""
+        },
+        {
+          "found": true,
+          "label": "transparency",
+          "line": 121,
+          "pattern": "/EnableTransparency|Transparency/",
+          "text": "bool OsSettingsProviderWin::PrefersReducedTransparency() const {"
+        }
+      ],
+      "category": "native-theme",
+      "fields": [
+        "theme.accentColor",
+        "theme.reducedMotion",
+        "theme.reducedTransparency"
+      ],
+      "file": "ui/native_theme/os_settings_provider_win.cc",
+      "fileFound": true,
+      "id": "theme.os-settings.win",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "22,121",
+          "path": "ui/native_theme/os_settings_provider_win.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "reads OsSettingsProvider",
+          "line": 81,
+          "pattern": "/OsSettingsProvider::Get\\(\\)/",
+          "text": "const auto& os_settings_provider = OsSettingsProvider::Get();"
+        },
+        {
+          "found": true,
+          "label": "contrast parameter",
+          "line": 1194,
+          "pattern": "/PreferredContrast contrast/",
+          "text": "PreferredContrast contrast,"
+        }
+      ],
+      "category": "native-theme",
+      "fields": [
+        "theme.colorScheme",
+        "theme.forcedColors",
+        "theme.contrastTheme",
+        "theme.accentColor",
+        "theme.reducedTransparency"
+      ],
+      "file": "ui/native_theme/native_theme_win.cc",
+      "fileFound": true,
+      "id": "theme.win",
+      "review": "draft",
+      "role": "transport",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "81,1194",
+          "path": "ui/native_theme/native_theme_win.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "deviceMemory()",
+          "line": 14,
+          "pattern": "/deviceMemory\\(/",
+          "text": "float NavigatorDeviceMemory::deviceMemory() const {"
+        }
+      ],
+      "category": "system-info",
+      "fields": [
+        "memory.deviceMemoryGB"
+      ],
+      "file": "third_party/blink/renderer/core/frame/navigator_device_memory.cc",
+      "fileFound": true,
+      "id": "blink.deviceMemory",
+      "review": "draft",
+      "role": "exposure",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "14",
+          "path": "third_party/blink/renderer/core/frame/navigator_device_memory.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "Initialize",
+          "line": 20,
+          "pattern": "/ApproximatedDeviceMemory::Initialize/",
+          "text": "void ApproximatedDeviceMemory::Initialize() {"
+        },
+        {
+          "found": true,
+          "label": "physical memory read",
+          "line": 24,
+          "pattern": "/AmountOfTotalPhysicalMemory/",
+          "text": "physical_memory_mb_ = ::base::SysInfo::AmountOfTotalPhysicalMemory().InMiB();"
+        }
+      ],
+      "category": "system-info",
+      "fields": [
+        "memory.deviceMemoryGB"
+      ],
+      "file": "third_party/blink/common/device_memory/approximated_device_memory.cc",
+      "fileFound": true,
+      "id": "blink.deviceMemory.approx",
+      "review": "draft",
+      "role": "transport",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "20,24",
+          "path": "third_party/blink/common/device_memory/approximated_device_memory.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "hardwareConcurrency()",
+          "line": 11,
+          "pattern": "/hardwareConcurrency\\(/",
+          "text": "unsigned NavigatorConcurrentHardware::hardwareConcurrency() const {"
+        },
+        {
+          "found": true,
+          "label": "NumberOfProcessors call",
+          "line": 12,
+          "pattern": "/NumberOfProcessors/",
+          "text": "return static_cast<unsigned>(base::SysInfo::NumberOfProcessors());"
+        }
+      ],
+      "category": "system-info",
+      "fields": [
+        "cpu.hardwareConcurrency"
+      ],
+      "file": "third_party/blink/renderer/core/frame/navigator_concurrent_hardware.cc",
+      "fileFound": true,
+      "id": "blink.hardwareConcurrency",
+      "review": "draft",
+      "role": "exposure",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "11,12",
+          "path": "third_party/blink/renderer/core/frame/navigator_concurrent_hardware.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "AmountOfPhysicalMemory",
+          "line": 37,
+          "pattern": "/AmountOfPhysicalMemory/",
+          "text": "base::ByteSize AmountOfPhysicalMemory() {"
+        }
+      ],
+      "category": "system-info",
+      "fields": [
+        "memory.deviceMemoryGB"
+      ],
+      "file": "base/system/sys_info_linux.cc",
+      "fileFound": true,
+      "id": "sysinfo.memory.linux",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "37",
+          "path": "base/system/sys_info_linux.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "NumberOfProcessors impl",
+          "line": 115,
+          "pattern": "/NumberOfProcessors/",
+          "text": "int SysInfo::NumberOfProcessors() {"
+        }
+      ],
+      "category": "system-info",
+      "fields": [
+        "cpu.hardwareConcurrency"
+      ],
+      "file": "base/system/sys_info_posix.cc",
+      "fileFound": true,
+      "id": "sysinfo.processors.posix",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "115",
+          "path": "base/system/sys_info_posix.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "SysInfo::NumberOfProcessors",
+          "line": 129,
+          "pattern": "/SysInfo::NumberOfProcessors\\(\\)/",
+          "text": "int SysInfo::NumberOfProcessors() {"
+        },
+        {
+          "found": true,
+          "label": "AmountOfTotalPhysicalMemoryImpl",
+          "line": 163,
+          "pattern": "/AmountOfTotalPhysicalMemoryImpl/",
+          "text": "ByteSize SysInfo::AmountOfTotalPhysicalMemoryImpl() {"
+        }
+      ],
+      "category": "system-info",
+      "fields": [
+        "cpu.hardwareConcurrency"
+      ],
+      "file": "base/system/sys_info_win.cc",
+      "fileFound": true,
+      "id": "sysinfo.processors.win",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "129,163",
+          "path": "base/system/sys_info_win.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "GetUserAgentMetadata",
+          "line": 635,
+          "pattern": "/GetUserAgentMetadata\\(/",
+          "text": "blink::UserAgentMetadata GetUserAgentMetadata(bool only_low_entropy_ch) {"
+        },
+        {
+          "found": true,
+          "label": "platform version",
+          "line": 572,
+          "pattern": "/GetPlatformVersion|platform_version/",
+          "text": "std::string GetPlatformVersion() {"
+        },
+        {
+          "found": true,
+          "label": "architecture",
+          "line": 331,
+          "pattern": "/GetCpuArchitecture|architecture/",
+          "text": "base::win::OSInfo::WindowsArchitecture windows_architecture ="
+        }
+      ],
+      "category": "system-info",
+      "fields": [
+        "browser.userAgent",
+        "os.version",
+        "os.arch"
+      ],
+      "file": "components/embedder_support/user_agent_utils.cc",
+      "fileFound": true,
+      "id": "ua.metadata",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "635,572,331",
+          "path": "components/embedder_support/user_agent_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "BuildOSCpuInfo",
+          "line": 428,
+          "pattern": "/^std::string BuildOSCpuInfo\\(/",
+          "text": "std::string BuildOSCpuInfo("
+        },
+        {
+          "found": true,
+          "label": "GetCpuArchitecture",
+          "line": 701,
+          "pattern": "/^std::string GetCpuArchitecture\\(/",
+          "text": "std::string GetCpuArchitecture() {"
+        },
+        {
+          "found": true,
+          "label": "GetCpuBitness",
+          "line": 750,
+          "pattern": "/^std::string GetCpuBitness\\(/",
+          "text": "std::string GetCpuBitness() {"
+        }
+      ],
+      "category": "system-info",
+      "fields": [
+        "browser.userAgent",
+        "os.arch"
+      ],
+      "file": "components/embedder_support/user_agent_utils.cc",
+      "fileFound": true,
+      "id": "ua.oscpu",
+      "review": "draft",
+      "role": "origin",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "428,701,750",
+          "path": "components/embedder_support/user_agent_utils.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "verified"
+    }
+  ],
+  "revision": "159.0.8154.112"
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/ct-log.schema.json",
+  "title": "R8 certificate-transparency log (ct-logs.json)",
+  "description": "One record per log per list: Chromium in-tree list, Google live v3 list, Firefox CTKnownLogs.h.",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "const": "ct-logs"
+    },
+    "revision": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "list",
+        "operator",
+        "description",
+        "logId",
+        "state",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "list": {
+          "enum": [
+            "chromium-in-tree",
+            "google-live-v3",
+            "firefox-ctknownlogs"
+          ]
+        },
+        "operator": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "logId": {
+          "type": "string"
+        },
+        "keyDerBase64": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "stateTimestamp": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1067 @@
+{
+  "collector": "processing-models",
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "algorithms": [
+        {
+          "anchor": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop-processing-model",
+          "anchorVerified": true,
+          "intro": "An event loop must continually run through the following steps for as long as it exists:",
+          "name": "event loop processing model",
+          "source": {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "path": "ed/algorithms/html.json",
+            "repo": "w3c/webref",
+            "revision": "d6710620eff8d1e783500c0592c596caefe93d44"
+          },
+          "spec": "html",
+          "specCrawl": {
+            "date": "16 December 2026",
+            "url": "https://html.spec.whatwg.org/multipage/"
+          },
+          "steps": [
+            {
+              "n": "1",
+              "text": "Let oldestTask and taskStartTime be null."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop",
+                  "text": "event loop"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#task-queue",
+                  "text": "task queue"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-task-runnable",
+                  "text": "runnable"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-task",
+                  "text": "task"
+                }
+              ],
+              "n": "2",
+              "steps": [
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#task-queue",
+                      "text": "task queue"
+                    },
+                    {
+                      "href": "https://infra.spec.whatwg.org/#implementation-defined",
+                      "text": "implementation-defined"
+                    }
+                  ],
+                  "n": "2.1",
+                  "text": "Let taskQueue be one such task queue, chosen in an implementation-defined manner."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://w3c.github.io/hr-time/#dfn-unsafe-shared-current-time",
+                      "text": "unsafe shared current time"
+                    }
+                  ],
+                  "n": "2.2",
+                  "text": "Set taskStartTime to the unsafe shared current time."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-task-runnable",
+                      "text": "runnable"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-task",
+                      "text": "task"
+                    },
+                    {
+                      "href": "https://infra.spec.whatwg.org/#list-remove",
+                      "text": "remove"
+                    }
+                  ],
+                  "n": "2.3",
+                  "text": "Set oldestTask to the first runnable task in taskQueue, and remove it from taskQueue."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-task-document",
+                      "text": "document"
+                    },
+                    {
+                      "href": "https://w3c.github.io/long-animation-frames/#record-task-start-time",
+                      "text": "record task start time"
+                    }
+                  ],
+                  "n": "2.4",
+                  "text": "If oldestTask's document is not null, then record task start time given taskStartTime and oldestTask's document."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop",
+                      "text": "event loop"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#currently-running-task",
+                      "text": "currently running task"
+                    }
+                  ],
+                  "n": "2.5",
+                  "text": "Set the event loop's currently running task to oldestTask."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-task-steps",
+                      "text": "steps"
+                    }
+                  ],
+                  "n": "2.6",
+                  "text": "Perform oldestTask's steps."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop",
+                      "text": "event loop"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#currently-running-task",
+                      "text": "currently running task"
+                    }
+                  ],
+                  "n": "2.7",
+                  "text": "Set the event loop's currently running task back to null."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#perform-a-microtask-checkpoint",
+                      "text": "Perform a microtask checkpoint"
+                    }
+                  ],
+                  "n": "2.8",
+                  "text": "Perform a microtask checkpoint."
+                }
+              ],
+              "text": "If the event loop has a task queue with at least one runnable task:"
+            },
+            {
+              "links": [
+                {
+                  "href": "https://w3c.github.io/hr-time/#dfn-unsafe-shared-current-time",
+                  "text": "unsafe shared current time"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/references.html#refsHRT",
+                  "text": "[HRT]"
+                }
+              ],
+              "n": "3",
+              "text": "Let taskEndTime be the unsafe shared current time. [HRT]"
+            },
+            {
+              "n": "4",
+              "steps": [
+                {
+                  "links": [
+                    {
+                      "href": "https://infra.spec.whatwg.org/#ordered-set",
+                      "text": "set"
+                    }
+                  ],
+                  "n": "4.1",
+                  "text": "Let top-level browsing contexts be an empty set."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#environment-settings-object",
+                      "text": "environment settings object"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#script-evaluation-environment-settings-object-set",
+                      "text": "script evaluation environment settings object set"
+                    }
+                  ],
+                  "n": "4.2",
+                  "steps": [
+                    {
+                      "links": [
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-settings-object-global",
+                          "text": "global object"
+                        }
+                      ],
+                      "n": "4.2.1",
+                      "text": "Let global be settings's global object."
+                    },
+                    {
+                      "links": [
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/nav-history-apis.html#window",
+                          "text": "Window"
+                        },
+                        {
+                          "href": "https://infra.spec.whatwg.org/#iteration-continue",
+                          "text": "continue"
+                        }
+                      ],
+                      "n": "4.2.2",
+                      "text": "If global is not a Window object, then continue."
+                    },
+                    {
+                      "links": [
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/nav-history-apis.html#window-bc",
+                          "text": "browsing context"
+                        },
+                        {
+                          "href": "https://infra.spec.whatwg.org/#iteration-continue",
+                          "text": "continue"
+                        }
+                      ],
+                      "n": "4.2.3",
+                      "text": "If global's browsing context is null, then continue."
+                    },
+                    {
+                      "links": [
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/nav-history-apis.html#window-bc",
+                          "text": "browsing context"
+                        },
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#bc-tlbc",
+                          "text": "top-level browsing context"
+                        }
+                      ],
+                      "n": "4.2.4",
+                      "text": "Let tlbc be global's browsing context's top-level browsing context."
+                    },
+                    {
+                      "links": [
+                        {
+                          "href": "https://infra.spec.whatwg.org/#set-append",
+                          "text": "append"
+                        }
+                      ],
+                      "n": "4.2.5",
+                      "text": "If tlbc is not null, then append it to top-level browsing contexts."
+                    }
+                  ],
+                  "text": "For each environment settings object settings of oldestTask's script evaluation environment settings object set:"
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://w3c.github.io/longtasks/#report-long-tasks",
+                      "text": "Report long tasks"
+                    }
+                  ],
+                  "n": "4.3",
+                  "text": "Report long tasks, passing in taskStartTime, taskEndTime, top-level browsing contexts, and oldestTask."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-task-document",
+                      "text": "document"
+                    },
+                    {
+                      "href": "https://w3c.github.io/long-animation-frames/#record-task-end-time",
+                      "text": "record task end time"
+                    }
+                  ],
+                  "n": "4.4",
+                  "text": "If oldestTask's document is not null, then record task end time given taskEndTime and oldestTask's document."
+                }
+              ],
+              "text": "If oldestTask is not null:"
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#window-event-loop",
+                  "text": "window event loop"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-task-runnable",
+                  "text": "runnable"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-task",
+                  "text": "task"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop",
+                  "text": "event loop"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#task-queue",
+                  "text": "task queues"
+                }
+              ],
+              "n": "5",
+              "steps": [
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop",
+                      "text": "event loop"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#last-idle-period-start-time",
+                      "text": "last idle period start time"
+                    },
+                    {
+                      "href": "https://w3c.github.io/hr-time/#dfn-unsafe-shared-current-time",
+                      "text": "unsafe shared current time"
+                    }
+                  ],
+                  "n": "5.1",
+                  "text": "Set this event loop's last idle period start time to the unsafe shared current time."
+                },
+                {
+                  "n": "5.2",
+                  "steps": [
+                    {
+                      "links": [
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop",
+                          "text": "event loop"
+                        },
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/webappapis.html#last-idle-period-start-time",
+                          "text": "last idle period start time"
+                        }
+                      ],
+                      "n": "5.2.1",
+                      "text": "Let deadline be this event loop's last idle period start time plus 50."
+                    },
+                    {
+                      "n": "5.2.2",
+                      "text": "Let hasPendingRenders be false."
+                    },
+                    {
+                      "links": [
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/webappapis.html#same-loop-windows",
+                          "text": "same-loop windows"
+                        },
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop",
+                          "text": "event loop"
+                        }
+                      ],
+                      "n": "5.2.3",
+                      "steps": [
+                        {
+                          "links": [
+                            {
+                              "href": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#list-of-animation-frame-callbacks",
+                              "text": "map of animation frame callbacks"
+                            },
+                            {
+                              "href": "https://infra.spec.whatwg.org/#map-is-empty",
+                              "text": "empty"
+                            }
+                          ],
+                          "n": "5.2.3.1",
+                          "text": "If windowInSameLoop's map of animation frame callbacks is not empty, or if the user agent believes that the windowInSameLoop might have pending rendering updates, set hasPendingRenders to true."
+                        },
+                        {
+                          "links": [
+                            {
+                              "href": "https://infra.spec.whatwg.org/#map-getting-the-values",
+                              "text": "getting the values"
+                            },
+                            {
+                              "href": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#map-of-active-timers",
+                              "text": "map of active timers"
+                            }
+                          ],
+                          "n": "5.2.3.2",
+                          "text": "Let timerCallbackEstimates be the result of getting the values of windowInSameLoop's map of active timers."
+                        },
+                        {
+                          "n": "5.2.3.3",
+                          "text": "For each timeoutDeadline of timerCallbackEstimates, if timeoutDeadline is less than deadline, set deadline to timeoutDeadline."
+                        }
+                      ],
+                      "text": "For each windowInSameLoop of the same-loop windows for this event loop:"
+                    },
+                    {
+                      "n": "5.2.4",
+                      "steps": [
+                        {
+                          "links": [
+                            {
+                              "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop",
+                              "text": "event loop"
+                            },
+                            {
+                              "href": "https://html.spec.whatwg.org/multipage/webappapis.html#last-render-opportunity-time",
+                              "text": "last render opportunity time"
+                            }
+                          ],
+                          "n": "5.2.4.1",
+                          "text": "Let nextRenderDeadline be this event loop's last render opportunity time plus (1000 divided by the current refresh rate). The refresh rate can be hardware- or implementation-specific. For a refresh rate of 60Hz, the nextRenderDeadline would be about 16.67ms after the last render opportunity time."
+                        },
+                        {
+                          "n": "5.2.4.2",
+                          "text": "If nextRenderDeadline is less than deadline, then return nextRenderDeadline."
+                        }
+                      ],
+                      "text": "If hasPendingRenders is true:"
+                    },
+                    {
+                      "n": "5.2.5",
+                      "text": "Return deadline."
+                    }
+                  ],
+                  "text": "Let computeDeadline be the following steps:"
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#same-loop-windows",
+                      "text": "same-loop windows"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop",
+                      "text": "event loop"
+                    },
+                    {
+                      "href": "https://w3c.github.io/requestidlecallback/#start-an-idle-period-algorithm",
+                      "text": "start an idle period algorithm"
+                    },
+                    {
+                      "href": "https://w3c.github.io/hr-time/#dfn-coarsen-time",
+                      "text": "coarsened"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#relevant-settings-object",
+                      "text": "relevant settings object"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-settings-object-cross-origin-isolated-capability",
+                      "text": "cross-origin isolated capability"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/references.html#refsREQUESTIDLECALLBACK",
+                      "text": "[REQUESTIDLECALLBACK]"
+                    }
+                  ],
+                  "n": "5.3",
+                  "text": "For each win of the same-loop windows for this event loop, perform the start an idle period algorithm for win with the following step: return the result of calling computeDeadline, coarsened given win's relevant settings object's cross-origin isolated capability. [REQUESTIDLECALLBACK]"
+                }
+              ],
+              "text": "If this is a window event loop that has no runnable task in this event loop's task queues:"
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#worker-event-loop-2",
+                  "text": "worker event loop"
+                }
+              ],
+              "n": "6",
+              "steps": [
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop",
+                      "text": "event loop"
+                    },
+                    {
+                      "href": "https://tc39.es/ecma262/#sec-agents",
+                      "text": "agent"
+                    },
+                    {
+                      "href": "https://tc39.es/ecma262/#sec-code-realms",
+                      "text": "realm"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-realm-global",
+                      "text": "global object"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#concept-animationframeprovider-supported",
+                      "text": "supported"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/workers.html#dedicatedworkerglobalscope",
+                      "text": "DedicatedWorkerGlobalScope"
+                    }
+                  ],
+                  "n": "6.1",
+                  "steps": [
+                    {
+                      "links": [
+                        {
+                          "href": "https://w3c.github.io/hr-time/#dfn-current-high-resolution-time",
+                          "text": "current high resolution time"
+                        },
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/workers.html#dedicatedworkerglobalscope",
+                          "text": "DedicatedWorkerGlobalScope"
+                        },
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/references.html#refsHRT",
+                          "text": "[HRT]"
+                        }
+                      ],
+                      "n": "6.1.1",
+                      "text": "Let now be the current high resolution time given the DedicatedWorkerGlobalScope. [HRT]"
+                    },
+                    {
+                      "links": [
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#run-the-animation-frame-callbacks",
+                          "text": "Run the animation frame callbacks"
+                        },
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/workers.html#dedicatedworkerglobalscope",
+                          "text": "DedicatedWorkerGlobalScope"
+                        }
+                      ],
+                      "n": "6.1.2",
+                      "text": "Run the animation frame callbacks for that DedicatedWorkerGlobalScope, passing in now as the timestamp."
+                    },
+                    {
+                      "n": "6.1.3",
+                      "text": "Update the rendering of that dedicated worker to reflect the current state."
+                    }
+                  ],
+                  "text": "If this event loop's agent's single realm's global object is a supported DedicatedWorkerGlobalScope and the user agent believes that it would benefit from having its rendering updated at this time:"
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-task",
+                      "text": "tasks"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop",
+                      "text": "event loop"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#task-queue",
+                      "text": "task queues"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/workers.html#workerglobalscope",
+                      "text": "WorkerGlobalScope"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/workers.html#dom-workerglobalscope-closing",
+                      "text": "closing"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/workers.html#run-a-worker",
+                      "text": "run a worker"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/workers.html#workers",
+                      "text": "Web workers"
+                    }
+                  ],
+                  "n": "6.2",
+                  "text": "If there are no tasks in the event loop's task queues and the WorkerGlobalScope object's closing flag is true, then destroy the event loop, aborting these steps, resuming the run a worker steps described in the Web workers section below."
+                }
+              ],
+              "text": "If this is a worker event loop:"
+            }
+          ]
+        },
+        {
+          "anchor": "https://html.spec.whatwg.org/multipage/webappapis.html#perform-a-microtask-checkpoint",
+          "anchorVerified": true,
+          "intro": "When a user agent is to perform a microtask checkpoint:",
+          "name": "perform a microtask checkpoint",
+          "source": {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "path": "ed/algorithms/html.json",
+            "repo": "w3c/webref",
+            "revision": "d6710620eff8d1e783500c0592c596caefe93d44"
+          },
+          "spec": "html",
+          "specCrawl": {
+            "date": "16 December 2026",
+            "url": "https://html.spec.whatwg.org/multipage/"
+          },
+          "steps": [
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop",
+                  "text": "event loop"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#performing-a-microtask-checkpoint",
+                  "text": "performing a microtask checkpoint"
+                }
+              ],
+              "n": "1",
+              "text": "If the event loop's performing a microtask checkpoint is true, then return."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop",
+                  "text": "event loop"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#performing-a-microtask-checkpoint",
+                  "text": "performing a microtask checkpoint"
+                }
+              ],
+              "n": "2",
+              "text": "Set the event loop's performing a microtask checkpoint to true."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop",
+                  "text": "event loop"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#microtask-queue",
+                  "text": "microtask queue"
+                },
+                {
+                  "href": "https://infra.spec.whatwg.org/#list-is-empty",
+                  "text": "empty"
+                }
+              ],
+              "n": "3",
+              "steps": [
+                {
+                  "links": [
+                    {
+                      "href": "https://infra.spec.whatwg.org/#queue-dequeue",
+                      "text": "dequeuing"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop",
+                      "text": "event loop"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#microtask-queue",
+                      "text": "microtask queue"
+                    }
+                  ],
+                  "n": "3.1",
+                  "text": "Let oldestMicrotask be the result of dequeuing from the event loop's microtask queue."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop",
+                      "text": "event loop"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#currently-running-task",
+                      "text": "currently running task"
+                    }
+                  ],
+                  "n": "3.2",
+                  "text": "Set the event loop's currently running task to oldestMicrotask."
+                },
+                {
+                  "n": "3.3",
+                  "text": "Run oldestMicrotask."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop",
+                      "text": "event loop"
+                    },
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#currently-running-task",
+                      "text": "currently running task"
+                    }
+                  ],
+                  "n": "3.4",
+                  "text": "Set the event loop's currently running task back to null."
+                }
+              ],
+              "text": "While the event loop's microtask queue is not empty:"
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#environment-settings-object",
+                  "text": "environment settings object"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#responsible-event-loop",
+                  "text": "responsible event loop"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop",
+                  "text": "event loop"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#notify-about-rejected-promises",
+                  "text": "notify about rejected promises"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-settings-object-global",
+                  "text": "global object"
+                }
+              ],
+              "n": "4",
+              "text": "For each environment settings object settingsObject whose responsible event loop is this event loop, notify about rejected promises given settingsObject's global object."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://w3c.github.io/IndexedDB/#cleanup-indexed-database-transactions",
+                  "text": "Cleanup Indexed Database transactions"
+                }
+              ],
+              "n": "5",
+              "text": "Cleanup Indexed Database transactions."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://tc39.es/ecma262/#sec-clear-kept-objects",
+                  "text": "ClearKeptObjects"
+                }
+              ],
+              "n": "6",
+              "text": "Perform ClearKeptObjects()."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop",
+                  "text": "event loop"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#performing-a-microtask-checkpoint",
+                  "text": "performing a microtask checkpoint"
+                }
+              ],
+              "n": "7",
+              "text": "Set the event loop's performing a microtask checkpoint to false."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://w3c.github.io/long-animation-frames/#record-timing-info-for-microtask-checkpoint",
+                  "text": "Record timing info for microtask checkpoint"
+                }
+              ],
+              "n": "8",
+              "text": "Record timing info for microtask checkpoint."
+            }
+          ]
+        },
+        {
+          "anchor": "https://html.spec.whatwg.org/multipage/webappapis.html#queue-a-microtask",
+          "anchorVerified": true,
+          "intro": "To queue a microtask which performs a series of steps steps, optionally given a document document:",
+          "name": "queue a microtask",
+          "source": {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "path": "ed/algorithms/html.json",
+            "repo": "w3c/webref",
+            "revision": "d6710620eff8d1e783500c0592c596caefe93d44"
+          },
+          "spec": "html",
+          "specCrawl": {
+            "date": "16 December 2026",
+            "url": "https://html.spec.whatwg.org/multipage/"
+          },
+          "steps": [
+            {
+              "links": [
+                {
+                  "href": "https://infra.spec.whatwg.org/#assert",
+                  "text": "Assert"
+                },
+                {
+                  "href": "https://tc39.es/ecma262/#surrounding-agent",
+                  "text": "surrounding agent"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/infrastructure.html#in-parallel",
+                  "text": "in parallel"
+                }
+              ],
+              "n": "1",
+              "text": "Assert: there is a surrounding agent. I.e., this algorithm is not called while in parallel."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://tc39.es/ecma262/#surrounding-agent",
+                  "text": "surrounding agent"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-agent-event-loop",
+                  "text": "event loop"
+                }
+              ],
+              "n": "2",
+              "text": "Let eventLoop be the surrounding agent's event loop."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#implied-document",
+                  "text": "implied document"
+                }
+              ],
+              "n": "3",
+              "text": "If document was not given, set document to the implied document."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-task",
+                  "text": "task"
+                }
+              ],
+              "n": "4",
+              "text": "Let microtask be a new task."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-task-steps",
+                  "text": "steps"
+                }
+              ],
+              "n": "5",
+              "text": "Set microtask's steps to steps."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-task-source",
+                  "text": "source"
+                }
+              ],
+              "n": "6",
+              "text": "Set microtask's source to the microtask task source."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-task-document",
+                  "text": "document"
+                }
+              ],
+              "n": "7",
+              "text": "Set microtask's document to document."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#script-evaluation-environment-settings-object-set",
+                  "text": "script evaluation environment settings object set"
+                },
+                {
+                  "href": "https://infra.spec.whatwg.org/#ordered-set",
+                  "text": "set"
+                }
+              ],
+              "n": "8",
+              "text": "Set microtask's script evaluation environment settings object set to an empty set."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://infra.spec.whatwg.org/#queue-enqueue",
+                  "text": "Enqueue"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#microtask-queue",
+                  "text": "microtask queue"
+                }
+              ],
+              "n": "9",
+              "text": "Enqueue microtask on eventLoop's microtask queue."
+            }
+          ]
+        },
+        {
+          "anchor": "https://html.spec.whatwg.org/multipage/webappapis.html#spin-the-event-loop",
+          "anchorVerified": true,
+          "intro": "Algorithm steps that say to spin the event loop until a condition goal is met are equivalent to substituting in the following algorithm steps:",
+          "name": "spin the event loop",
+          "source": {
+            "checked": "2026-12-20",
+            "kind": "source",
+            "path": "ed/algorithms/html.json",
+            "repo": "w3c/webref",
+            "revision": "d6710620eff8d1e783500c0592c596caefe93d44"
+          },
+          "spec": "html",
+          "specCrawl": {
+            "date": "16 December 2026",
+            "url": "https://html.spec.whatwg.org/multipage/"
+          },
+          "steps": [
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop",
+                  "text": "event loop"
+                },
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#currently-running-task",
+                  "text": "currently running task"
+                }
+              ],
+              "n": "1",
+              "text": "Let task be the event loop's currently running task."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-task-source",
+                  "text": "source"
+                }
+              ],
+              "n": "2",
+              "text": "Let task source be task's source."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://tc39.es/ecma262/#execution-context-stack",
+                  "text": "JavaScript execution context stack"
+                }
+              ],
+              "n": "3",
+              "text": "Let old stack be a copy of the JavaScript execution context stack."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://tc39.es/ecma262/#execution-context-stack",
+                  "text": "JavaScript execution context stack"
+                }
+              ],
+              "n": "4",
+              "text": "Empty the JavaScript execution context stack."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#perform-a-microtask-checkpoint",
+                  "text": "Perform a microtask checkpoint"
+                }
+              ],
+              "n": "5",
+              "text": "Perform a microtask checkpoint."
+            },
+            {
+              "links": [
+                {
+                  "href": "https://html.spec.whatwg.org/multipage/infrastructure.html#in-parallel",
+                  "text": "In parallel"
+                }
+              ],
+              "n": "6",
+              "steps": [
+                {
+                  "n": "6.1",
+                  "text": "Wait until the condition goal is met."
+                },
+                {
+                  "links": [
+                    {
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#queue-a-task",
+                      "text": "Queue a task"
+                    }
+                  ],
+                  "n": "6.2",
+                  "steps": [
+                    {
+                      "links": [
+                        {
+                          "href": "https://tc39.es/ecma262/#execution-context-stack",
+                          "text": "JavaScript execution context stack"
+                        }
+                      ],
+                      "n": "6.2.1",
+                      "text": "Replace the JavaScript execution context stack with old stack."
+                    },
+                    {
+                      "links": [
+                        {
+                          "href": "https://html.spec.whatwg.org/multipage/webappapis.html#spin-the-event-loop",
+                          "text": "spin the event loop"
+                        }
+                      ],
+                      "n": "6.2.2",
+                      "text": "Perform any steps that appear after this spin the event loop instance in the original algorithm."
+                    }
+                  ],
+                  "text": "Queue a task on task source to:"
+                }
+              ],
+              "text": "In parallel:"
+            },
+            {
+              "n": "7",
+              "text": "Stop task, allowing whatever algorithm that invoked it to resume."
+            }
+          ]
+        }
+      ],
+      "liteSection": "plans/05-lite-engine.md \"The event loop and the frame loop\"",
+      "model": "event-loop",
+      "problems": [],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "ed/algorithms/html.json",
+          "repo": "w3c/webref",
+          "revision": "d6710620eff8d1e783500c0592c596caefe93d44"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop-processing-model"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/webappapis.html#perform-a-microtask-checkpoint"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/webappapis.html#queue-a-microtask"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/webappapis.html#spin-the-event-loop"
+        }
+      ],
+      "title": "Event loop processing model, microtask checkpoints"
+    }
+  ],
+  "revision": "w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 w3c/csswg-drafts@11f4e10fa4ef5de6b627a24d29a1571425b64f7e"
+}

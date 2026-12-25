@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/key-system-recipe.schema.json",
+  "title": "R10.2 integration recipe per EME key system (research/media/key-systems.json)",
+  "type": "object",
+  "required": ["records"],
+  "properties": {
+    "$comment": { "type": "string" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "keySystems", "vendor", "capabilities", "perBrowser", "fullMode", "liteMode", "test", "status", "sources", "review"],
+        "properties": {
+          "id": { "enum": ["clearkey", "widevine", "playready", "fairplay"] },
+          "keySystems": { "type": "array", "items": { "type": "string" } },
+          "vendor": { "type": "string" },
+          "capabilities": {
+            "type": "object",
+            "properties": {
+              "initDataTypes": { "type": "array", "items": { "type": "string" } },
+              "encryptionSchemes": { "type": "array", "items": { "type": "string" } },
+              "robustness": { "type": "array", "items": { "type": "string" } },
+              "sessionTypes": { "type": "array", "items": { "type": "string" } },
+              "distinctiveIdentifier": { "type": "string" },
+              "persistentState": { "type": "string" }
+            }
+          },
+          "perBrowser": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["available", "how"],
+              "properties": {
+                "available": { "enum": ["yes", "no", "conditional", "needs-probe", "unverified"] },
+                "how": { "type": "string" }
+              }
+            }
+          },
+          "fullMode": { "type": "array", "items": { "type": "string" }, "description": "steps to make the key system work in a full-mode (real browser) session" },
+          "liteMode": { "type": "array", "items": { "type": "string" }, "description": "what lite mode can do and the constraint that limits it" },
+          "licensing": { "type": "string" },
+          "test": { "type": "string" },
+          "status": { "enum": ["desk-research", "needs-probe", "blocked"] },
+          "sources": { "$ref": "common.schema.json#/$defs/sources" },
+          "review": { "$ref": "common.schema.json#/$defs/review" }
+        }
+      }
+    }
+  }
+}

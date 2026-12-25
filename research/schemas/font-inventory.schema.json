@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/font-inventory.schema.json",
+  "title": "research/os/fonts/<host>.json: installed font files on one host",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "type": "string"
+    },
+    "revision": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "host": {
+      "type": "string"
+    },
+    "referenceHost": {
+      "type": "boolean"
+    },
+    "os": {
+      "type": "object"
+    },
+    "summary": {
+      "type": "object"
+    },
+    "families": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/sources"
+    },
+    "review": {
+      "$ref": "common.schema.json#/$defs/review"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "file",
+          "dir",
+          "sha256",
+          "bytes",
+          "format",
+          "faces"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "dir": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer"
+          },
+          "format": {
+            "type": "string"
+          },
+          "registry": {
+            "type": "array"
+          },
+          "faces": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "index",
+                "family",
+                "subfamily",
+                "version",
+                "tables"
+              ],
+              "properties": {
+                "family": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "subfamily": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "fullName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "version": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "postscriptName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "weightClass": {
+                  "type": "integer"
+                },
+                "tables": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

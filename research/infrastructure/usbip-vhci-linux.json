@@ -1,0 +1,111 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "WebUSB",
+        "basis": "usb_service_linux.cc enumerates the udev usb subsystem and opens the devnode; vhci-hcd devices are ordinary udev usb devices",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "WebUSB",
+        "basis": "@mdn/browser-compat-data 8.1.14 api.USB: firefox version_added false",
+        "value": false
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "virtual-device",
+  "doctor": "lsmod shows vhci_hcd (or modprobe succeeds); usbip binary present; udev rule for /dev/bus/usb installed",
+  "id": "usbip-vhci-linux",
+  "limitations": [
+    {
+      "note": "USB/IP adds network round-trips per URB; isochronous and high-rate interrupt endpoints may not keep real-device timing.",
+      "status": "unverified"
+    },
+    {
+      "note": "The device sits behind a vhci root hub, so its bus/port topology differs from a physically attached device (not page-visible through WebUSB).",
+      "status": "unverified"
+    }
+  ],
+  "mechanism": "usbip-vhci",
+  "needs": [
+    {
+      "kind": "kernel-module",
+      "status": "documented",
+      "value": "usbip-core and vhci-hcd (CONFIG_USBIP_CORE, CONFIG_USBIP_VHCI_HCD)"
+    },
+    {
+      "kind": "package",
+      "status": "documented",
+      "value": "usbip user-space tool (Ubuntu: linux-tools-generic)"
+    },
+    {
+      "kind": "privilege",
+      "status": "unverified",
+      "value": "root (or CAP_SYS_ADMIN) to modprobe vhci-hcd and to attach via sysfs"
+    },
+    {
+      "kind": "privilege",
+      "status": "unverified",
+      "value": "browser user needs access to /dev/bus/usb/<bus>/<dev> for WebUSB (udev rule)"
+    }
+  ],
+  "os": "linux",
+  "poc": {
+    "plan": "Run the device emulator exporting a WebUSB-descriptor device (BOS + WebUSB platform capability) on 127.0.0.1:3240, usbip attach -r 127.0.0.1 -b <busid> on an Ubuntu 24.04 host, then navigator.usb.requestDevice and a control transfer round-trip in Chrome 159.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "devices.usb",
+    "devices.serial"
+  ],
+  "review": "conflict",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://docs.kernel.org/usb/usbip_protocol.html"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "drivers/usb/usbip/Kconfig",
+      "repo": "torvalds/linux",
+      "revision": "v6.12"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "8-22,107-140",
+      "path": "README.md",
+      "repo": "vadimgrn/usbip-win2",
+      "revision": "77a781eaedc7f6b6cb171a92d378dee408ad7408"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "36,151,217",
+      "path": "services/device/usb/usb_service_linux.cc",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "kind": "dataset",
+      "name": "@mdn/browser-compat-data api.USB",
+      "retrieved": "2026-12-20",
+      "url": "https://github.com/mdn/browser-compat-data/blob/v8.1.14/api/USB.json",
+      "version": "8.1.14"
+    }
+  ],
+  "summary": "devicelab's device emulator acts as a USB/IP server (protocol v1.1.1: OP_REQ_DEVLIST, OP_REQ_IMPORT, then USBIP_CMD_SUBMIT/RET_SUBMIT URBs); the host attaches it with the kernel client vhci-hcd (usbip attach), so the device appears on a virtual host controller as real USB hardware.",
+  "test": "infra-tests/webusb-usbip.spec.ts"
+}

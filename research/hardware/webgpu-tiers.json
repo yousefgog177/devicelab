@@ -1,0 +1,856 @@
+{
+  "collector": "webgpu-tiers",
+  "dawnRevision": "0538bada48babf48af3401c0a34706536fd46a3d",
+  "dawnRevisionSource": {
+    "checked": "2026-12-20",
+    "kind": "source",
+    "lines": "443",
+    "path": "DEPS",
+    "repo": "chromium/src",
+    "revision": "159.0.8154.112"
+  },
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "group": "LIMITS_WORKGROUP_STORAGE_SIZE",
+      "kind": "limit-group",
+      "limits": [
+        {
+          "class": "Maximum",
+          "name": "maxComputeWorkgroupStorageSize",
+          "scope": "v1",
+          "values": {
+            "compat": 16384,
+            "tier0": 16384,
+            "tier1": 32768,
+            "tier2": 49152,
+            "tier3": 65536
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "43-44",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ],
+      "tiers": [
+        "compat",
+        "tier0",
+        "tier1",
+        "tier2",
+        "tier3"
+      ]
+    },
+    {
+      "group": "LIMITS_WORKGROUP_SIZE",
+      "kind": "limit-group",
+      "limits": [
+        {
+          "class": "Maximum",
+          "name": "maxComputeInvocationsPerWorkgroup",
+          "scope": "v1",
+          "values": {
+            "compat": 128,
+            "tier0": 256,
+            "tier1": 1024
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxComputeWorkgroupSizeX",
+          "scope": "v1",
+          "values": {
+            "compat": 128,
+            "tier0": 256,
+            "tier1": 1024
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxComputeWorkgroupSizeY",
+          "scope": "v1",
+          "values": {
+            "compat": 128,
+            "tier0": 256,
+            "tier1": 1024
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxComputeWorkgroupSizeZ",
+          "scope": "v1",
+          "values": {
+            "compat": 64,
+            "tier0": 64,
+            "tier1": 64
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxComputeWorkgroupsPerDimension",
+          "scope": "v1",
+          "values": {
+            "compat": 65535,
+            "tier0": 65535,
+            "tier1": 65535
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "50-55",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ],
+      "tiers": [
+        "compat",
+        "tier0",
+        "tier1"
+      ]
+    },
+    {
+      "group": "LIMITS_STORAGE_BUFFER_BINDING_SIZE",
+      "kind": "limit-group",
+      "limits": [
+        {
+          "class": "Maximum",
+          "name": "maxStorageBufferBindingSize",
+          "scope": "v1",
+          "values": {
+            "compat": 134217728,
+            "tier0": 134217728,
+            "tier1": 268435456,
+            "tier2": 536870912,
+            "tier3": 1073741824,
+            "tier4": 2147483644,
+            "tier5": 4294967292
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "61-62",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ],
+      "tiers": [
+        "compat",
+        "tier0",
+        "tier1",
+        "tier2",
+        "tier3",
+        "tier4",
+        "tier5"
+      ]
+    },
+    {
+      "group": "LIMITS_MAX_BUFFER_SIZE",
+      "kind": "limit-group",
+      "limits": [
+        {
+          "class": "Maximum",
+          "name": "maxBufferSize",
+          "scope": "v1",
+          "values": {
+            "compat": 268435456,
+            "tier0": 268435456,
+            "tier1": 1073741824,
+            "tier2": 2147483648,
+            "tier3": 4294967292
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "65-66",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ],
+      "tiers": [
+        "compat",
+        "tier0",
+        "tier1",
+        "tier2",
+        "tier3"
+      ]
+    },
+    {
+      "group": "LIMITS_RESOURCE_BINDINGS",
+      "kind": "limit-group",
+      "limits": [
+        {
+          "class": "Maximum",
+          "name": "maxDynamicUniformBuffersPerPipelineLayout",
+          "scope": "v1",
+          "values": {
+            "compat": 8,
+            "tier0": 8,
+            "tier1": 10,
+            "tier2": 10
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxDynamicStorageBuffersPerPipelineLayout",
+          "scope": "v1",
+          "values": {
+            "compat": 4,
+            "tier0": 4,
+            "tier1": 8,
+            "tier2": 8
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxSampledTexturesPerShaderStage",
+          "scope": "v1",
+          "values": {
+            "compat": 16,
+            "tier0": 16,
+            "tier1": 16,
+            "tier2": 48
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxSamplersPerShaderStage",
+          "scope": "v1",
+          "values": {
+            "compat": 16,
+            "tier0": 16,
+            "tier1": 16,
+            "tier2": 16
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxStorageTexturesPerShaderStage",
+          "scope": "v1",
+          "values": {
+            "compat": 4,
+            "tier0": 4,
+            "tier1": 8,
+            "tier2": 8
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxStorageTexturesInFragmentStage",
+          "scope": "compat",
+          "values": {
+            "compat": 4,
+            "tier0": 4,
+            "tier1": 8,
+            "tier2": 8
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxStorageTexturesInVertexStage",
+          "scope": "compat",
+          "values": {
+            "compat": 0,
+            "tier0": 4,
+            "tier1": 8,
+            "tier2": 8
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxUniformBuffersPerShaderStage",
+          "scope": "v1",
+          "values": {
+            "compat": 12,
+            "tier0": 12,
+            "tier1": 12,
+            "tier2": 12
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "73-81",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ],
+      "tiers": [
+        "compat",
+        "tier0",
+        "tier1",
+        "tier2"
+      ]
+    },
+    {
+      "group": "LIMITS_STORAGE_BUFFER_BINDINGS",
+      "kind": "limit-group",
+      "limits": [
+        {
+          "class": "Maximum",
+          "name": "maxStorageBuffersPerShaderStage",
+          "scope": "v1",
+          "values": {
+            "compat": 8,
+            "tier0": 8,
+            "tier1": 10,
+            "tier2": 16
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxStorageBuffersInFragmentStage",
+          "scope": "compat",
+          "values": {
+            "compat": 4,
+            "tier0": 8,
+            "tier1": 10,
+            "tier2": 16
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxStorageBuffersInVertexStage",
+          "scope": "compat",
+          "values": {
+            "compat": 0,
+            "tier0": 8,
+            "tier1": 10,
+            "tier2": 16
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "93-96",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ],
+      "tiers": [
+        "compat",
+        "tier0",
+        "tier1",
+        "tier2"
+      ]
+    },
+    {
+      "group": "LIMITS_ATTACHMENTS",
+      "kind": "limit-group",
+      "limits": [
+        {
+          "class": "Maximum",
+          "name": "maxColorAttachmentBytesPerSample",
+          "scope": "v1",
+          "values": {
+            "compat": 32,
+            "tier0": 32,
+            "tier1": 64,
+            "tier2": 128
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "103-104",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ],
+      "tiers": [
+        "compat",
+        "tier0",
+        "tier1",
+        "tier2"
+      ]
+    },
+    {
+      "group": "LIMITS_INTER_STAGE_SHADER_VARIABLES",
+      "kind": "limit-group",
+      "limits": [
+        {
+          "class": "Maximum",
+          "name": "maxInterStageShaderVariables",
+          "scope": "v1",
+          "values": {
+            "compat": 15,
+            "tier0": 16,
+            "tier1": 28
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "108-109",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ],
+      "tiers": [
+        "compat",
+        "tier0",
+        "tier1"
+      ]
+    },
+    {
+      "group": "LIMITS_TEXTURE_DIMENSIONS",
+      "kind": "limit-group",
+      "limits": [
+        {
+          "class": "Maximum",
+          "name": "maxTextureDimension1D",
+          "scope": "v1",
+          "values": {
+            "compat": 4096,
+            "tier0": 8192,
+            "tier1": 16384
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxTextureDimension2D",
+          "scope": "v1",
+          "values": {
+            "compat": 4096,
+            "tier0": 8192,
+            "tier1": 16384
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxTextureDimension3D",
+          "scope": "v1",
+          "values": {
+            "compat": 2048,
+            "tier0": 2048,
+            "tier1": 2048
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxTextureArrayLayers",
+          "scope": "v1",
+          "values": {
+            "compat": 256,
+            "tier0": 256,
+            "tier1": 2048
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "115-119",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ],
+      "tiers": [
+        "compat",
+        "tier0",
+        "tier1"
+      ]
+    },
+    {
+      "group": "LIMITS_IMMEDIATE_SIZE",
+      "kind": "limit-group",
+      "limits": [
+        {
+          "class": "Maximum",
+          "name": "maxImmediateSize",
+          "scope": "v1",
+          "values": {
+            "compat": 64,
+            "tier0": {
+              "symbolic": "kMaxImmediateDataBytes"
+            }
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "123-124",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ],
+      "tiers": [
+        "compat",
+        "tier0"
+      ]
+    },
+    {
+      "group": "LIMITS_OTHER",
+      "kind": "limit-group",
+      "limits": [
+        {
+          "class": "Maximum",
+          "name": "maxBindGroups",
+          "scope": "v1",
+          "values": {
+            "compat": 4,
+            "tier0": 4,
+            "tier1": 4
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxBindGroupsPlusVertexBuffers",
+          "scope": "v1",
+          "values": {
+            "compat": 24,
+            "tier0": 24,
+            "tier1": 24
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxBindingsPerBindGroup",
+          "scope": "v1",
+          "values": {
+            "compat": 1000,
+            "tier0": 1000,
+            "tier1": 1000
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxUniformBufferBindingSize",
+          "scope": "v1",
+          "values": {
+            "compat": 16384,
+            "tier0": 65536,
+            "tier1": 65536
+          }
+        },
+        {
+          "class": "Alignment",
+          "name": "minUniformBufferOffsetAlignment",
+          "scope": "v1",
+          "values": {
+            "compat": 256,
+            "tier0": 256,
+            "tier1": 256
+          }
+        },
+        {
+          "class": "Alignment",
+          "name": "minStorageBufferOffsetAlignment",
+          "scope": "v1",
+          "values": {
+            "compat": 256,
+            "tier0": 256,
+            "tier1": 256
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxVertexBuffers",
+          "scope": "v1",
+          "values": {
+            "compat": 8,
+            "tier0": 8,
+            "tier1": 8
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxVertexAttributes",
+          "scope": "v1",
+          "values": {
+            "compat": 16,
+            "tier0": 16,
+            "tier1": 30
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxVertexBufferArrayStride",
+          "scope": "v1",
+          "values": {
+            "compat": 2048,
+            "tier0": 2048,
+            "tier1": 2048
+          }
+        },
+        {
+          "class": "Maximum",
+          "name": "maxColorAttachments",
+          "scope": "v1",
+          "values": {
+            "compat": 4,
+            "tier0": 8,
+            "tier1": 8
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "130-140",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ],
+      "tiers": [
+        "compat",
+        "tier0",
+        "tier1"
+      ]
+    },
+    {
+      "consequence": "Web-exposed GPUSupportedLimits in Chromium take only the tier values listed in the limit-group records, so a profile's WebGPU limits are fully determined by which tier each group lands in for the GPU and backend; the harvest probe records the tier per group.",
+      "kind": "tiering-rule",
+      "review": "draft",
+      "rule": "For each limit group, Dawn walks tiers from the highest down and picks the highest tier whose every value the adapter meets or beats (Maximum: >=, Alignment: <=); every limit in the group is then clamped to that tier value. NormalizeLimits runs afterwards (for example keeping maxStorageBufferBindingSize <= maxBufferSize). Chromium enables tiering for every adapter unless the \"tiered_adapter_limits\" toggle is explicitly disabled (enable-dawn-features / disable-dawn-features switches).",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "285-325",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "100-113",
+          "path": "src/dawn/native/Adapter.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "1177-1180",
+          "path": "gpu/command_buffer/service/webgpu_decoder_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "host": "dev-win11-local",
+          "kind": "probe",
+          "run": "research/notes/R3-probes/dev-host-edge159-angle-backends.json"
+        }
+      ]
+    },
+    {
+      "adapterInfo": {
+        "architecture": "gen-12lp",
+        "description": "",
+        "device": "",
+        "vendor": "intel"
+      },
+      "dawnArchitecture": "Gen 12 LP",
+      "dawnVendor": "Intel",
+      "device": "0x9a49",
+      "gpu": "intel-iris-xe-tgl-gt2",
+      "kind": "adapter-info",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "src/dawn/gpu_info.json",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "72-78",
+          "path": "generator/dawn_gpu_info_generator.py",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ],
+      "status": "needs-probe",
+      "statusNote": "vendor/architecture derived from gpu_info.json and the generator's js_enum_case; empty device/description observed on the dev host (Edge 159, ordinary session) and to be confirmed per GPU. Tier per limit group needs the harvest probe.",
+      "vendor": "0x8086"
+    },
+    {
+      "adapterInfo": {
+        "architecture": "xe-lpg",
+        "description": "",
+        "device": "",
+        "vendor": "intel"
+      },
+      "dawnArchitecture": "Xe LPG",
+      "dawnVendor": "Intel",
+      "device": "0x7d55",
+      "gpu": "intel-arc-graphics-mtl",
+      "kind": "adapter-info",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "src/dawn/gpu_info.json",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "72-78",
+          "path": "generator/dawn_gpu_info_generator.py",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ],
+      "status": "needs-probe",
+      "statusNote": "vendor/architecture derived from gpu_info.json and the generator's js_enum_case; empty device/description observed on the dev host (Edge 159, ordinary session) and to be confirmed per GPU. Tier per limit group needs the harvest probe.",
+      "vendor": "0x8086"
+    },
+    {
+      "adapterInfo": {
+        "architecture": "lovelace",
+        "description": "",
+        "device": "",
+        "vendor": "nvidia"
+      },
+      "dawnArchitecture": "Lovelace",
+      "dawnVendor": "Nvidia",
+      "device": "0x2882",
+      "gpu": "nvidia-geforce-rtx-4060",
+      "kind": "adapter-info",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "src/dawn/gpu_info.json",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "72-78",
+          "path": "generator/dawn_gpu_info_generator.py",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ],
+      "status": "needs-probe",
+      "statusNote": "vendor/architecture derived from gpu_info.json and the generator's js_enum_case; empty device/description observed on the dev host (Edge 159, ordinary session) and to be confirmed per GPU. Tier per limit group needs the harvest probe.",
+      "vendor": "0x10de"
+    },
+    {
+      "adapterInfo": {
+        "architecture": "rdna-3",
+        "description": "",
+        "device": "",
+        "vendor": "amd"
+      },
+      "dawnArchitecture": "RDNA 3",
+      "dawnVendor": "AMD",
+      "device": "0x7480",
+      "gpu": "amd-radeon-rx-7600",
+      "kind": "adapter-info",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "src/dawn/gpu_info.json",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "72-78",
+          "path": "generator/dawn_gpu_info_generator.py",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ],
+      "status": "needs-probe",
+      "statusNote": "vendor/architecture derived from gpu_info.json and the generator's js_enum_case; empty device/description observed on the dev host (Edge 159, ordinary session) and to be confirmed per GPU. Tier per limit group needs the harvest probe.",
+      "vendor": "0x1002"
+    },
+    {
+      "adapterInfo": {
+        "architecture": "gen-12lp",
+        "description": "",
+        "device": "",
+        "vendor": "intel"
+      },
+      "dawnArchitecture": "Gen 12 LP",
+      "dawnVendor": "Intel",
+      "device": "0x4680",
+      "gpu": "intel-uhd-770-adl-s",
+      "kind": "adapter-info",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "src/dawn/gpu_info.json",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "72-78",
+          "path": "generator/dawn_gpu_info_generator.py",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ],
+      "status": "needs-probe",
+      "statusNote": "vendor/architecture derived from gpu_info.json and the generator's js_enum_case; empty device/description observed on the dev host (Edge 159, ordinary session) and to be confirmed per GPU. Tier per limit group needs the harvest probe.",
+      "vendor": "0x8086"
+    }
+  ],
+  "revision": "chromium 159.0.8154.112; dawn 0538bada48babf48af3401c0a34706536fd46a3d"
+}

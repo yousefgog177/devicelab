@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/spec-values-generated.schema.json",
+  "title": "Intermediate output of tools/collectors/spec-values (research/specs/_generated/spec-values.json)",
+  "type": "object",
+  "required": ["collector", "revision", "generated", "records"],
+  "properties": {
+    "collector": { "const": "spec-values" },
+    "revision": { "type": "string" },
+    "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "globals": { "type": "array" },
+    "problems": { "type": "array", "items": { "type": "string" } },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "group", "kind", "spec", "exposure", "sources", "review"],
+        "properties": {
+          "id": { "type": "string" },
+          "group": { "type": "string" },
+          "kind": { "type": "string" },
+          "idlType": { "type": ["string", "null"] },
+          "exposure": { "type": "array", "items": { "type": "string" } },
+          "secureContext": { "type": ["boolean", "null"] },
+          "spec": { "type": "object", "required": ["anchor"] },
+          "enumValues": { "type": "array" },
+          "webgpuLimit": { "type": "object", "required": ["limitClass", "default", "compatibilityDefault"] },
+          "sources": { "$ref": "common.schema.json#/$defs/sources" },
+          "review": { "$ref": "common.schema.json#/$defs/review" }
+        }
+      }
+    }
+  }
+}

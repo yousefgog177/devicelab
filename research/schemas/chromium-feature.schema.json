@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/chromium-feature.schema.json",
+  "title": "Chromium BASE_FEATURE defaults (documented subset of files)",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "const": "chromium-features"
+    },
+    "revision": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object"
+        }
+      ]
+    },
+    "generated": {
+      "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/date"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "name",
+        "file",
+        "defaultByPlatform",
+        "alternatives",
+        "conditions",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "ident": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "defaultByPlatform": {
+          "type": "object",
+          "required": [
+            "win",
+            "linux",
+            "mac"
+          ],
+          "additionalProperties": {
+            "enum": [
+              "enabled",
+              "disabled",
+              "not-built",
+              null
+            ]
+          }
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "conditions",
+              "enabled"
+            ],
+            "properties": {
+              "conditions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "enabled": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defaultExpr": {
+          "type": "string"
+        },
+        "sources": {
+          "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/review"
+        }
+      }
+    }
+  }
+}

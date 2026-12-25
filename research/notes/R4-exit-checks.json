@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R4.1",
+    "status": "partial",
+    "evidence": "research/rendering/rasterizer-params.json; research/rendering.md#4-text-rasterizers-per-os; research/notes/R4-probes/dev-host-text-display.json; research/notes/R4-source-anchors.json",
+    "reason": "Parameter rules from source exist for Chromium on Windows (DirectWrite) and Linux (FreeType/fontconfig), and for Firefox on Linux and Windows, with a dev-host Windows sample. Still missing: Ubuntu 24.04 default font settings (needs a Linux reference host), Core Text / Safari and macOS Chromium smoothing (not read), and glyph-corpus renders on each M1 OS (needs devices)."
+  },
+  {
+    "id": "R4.2",
+    "status": "partial",
+    "evidence": "research/rendering/layout-units.json; research/rendering.md#5-layout-arithmetic; research/notes/R4-probes/layout-units-blink.json; research/notes/R4-probes/layout-units-gecko.json; research/notes/R4-probes/layout-units-webkit.json; tools/collectors/rendering-sources/probe/layout-units.html",
+    "reason": "Rules are documented with source citations for Blink, WebKit and Gecko, and confirmed by test pages in all three engines, but only on the dev host at DPR 1 with unpinned Gecko (Firefox 157 Playwright build) and WebKit (Playwright build) binaries. Runs with Firefox 162 and a known Safari, at DPR 1.25/1.5 and with zoom, on reference hosts are still to do."
+  },
+  {
+    "id": "R4.3",
+    "status": "blocked",
+    "evidence": "reference/scenes/manifest.json",
+    "reason": "Needs M1 devices in the device farm or reference host pool. 32 starter scenes are defined (target 100), each with DPRs, GPU paths and switch sweeps; all captures are empty with status needs-device."
+  }
+]

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/gecko-policy.schema.json",
+  "title": "Firefox enterprise policies (policies-schema.json)",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "preferencesPolicy": {
+      "type": "object",
+      "required": [
+        "allowedPrefixes",
+        "allowedSecurityPrefs",
+        "blockedPrefs",
+        "sources"
+      ],
+      "properties": {
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "required": [
+        "compatibility",
+        "id",
+        "review",
+        "sources",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "type": [
+            "string",
+            "array"
+          ]
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "category": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "restartRequired": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "compatibility": {
+          "type": "object"
+        },
+        "since": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

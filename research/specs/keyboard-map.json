@@ -1,0 +1,368 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "keyboard-map",
+  "profileFields": [
+    "input.keyboardLayout"
+  ],
+  "records": [
+    {
+      "api": "Keyboard.getLayoutMap()",
+      "bcd": {
+        "key": "api.Keyboard.getLayoutMap",
+        "support": {
+          "chrome": {
+            "versionAdded": "69"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "Keyboard (partial)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "keyboard-map",
+      "hosts": [
+        "Keyboard"
+      ],
+      "interface": "Keyboard",
+      "kind": "idl-operation",
+      "member": "getLayoutMap",
+      "profileFields": [
+        "input.keyboardLayout"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "getLayoutMap()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/keyboard-map/#dom-keyboard-getlayoutmap"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Keyboard.getLayoutMap)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/keyboard-map/#dom-keyboard-getlayoutmap",
+        "anchorVerified": "verified",
+        "crawled": "17 June 2022",
+        "shortname": "keyboard-map",
+        "status": "Draft Community Group Report",
+        "title": "Keyboard Map",
+        "url": "https://wicg.github.io/keyboard-map/"
+      },
+      "type": "Promise<KeyboardLayoutMap>",
+      "valueRules": {
+        "interface": "KeyboardLayoutMap",
+        "promise": true,
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "keyboard-map/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "keyboard-map/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "keyboard-map/navigator-keyboard-map-allowed-from-cross-origin-iframe.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "keyboard-map/navigator-keyboard-map-allowed-from-iframe.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "keyboard-map/navigator-keyboard-map-blocked-from-cross-origin-iframe.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "keyboard-map/navigator-keyboard-map-blocked-from-iframe.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "keyboard-map/navigator-keyboard-map-two-parallel-requests.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "keyboard-map/navigator-keyboard-map-two-sequential-requests.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "keyboard-map/navigator-keyboard-map.https.html"
+        }
+      ]
+    },
+    {
+      "api": "KeyboardLayoutMap",
+      "bcd": {
+        "key": "api.KeyboardLayoutMap",
+        "support": {
+          "chrome": {
+            "versionAdded": "69"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "KeyboardLayoutMap",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "Exposed=Window"
+      ],
+      "group": "keyboard-map",
+      "hosts": [
+        "KeyboardLayoutMap"
+      ],
+      "interface": "KeyboardLayoutMap",
+      "kind": "idl-interface",
+      "member": null,
+      "profileFields": [
+        "input.keyboardLayout"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/keyboard-map/#keyboardlayoutmap"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.KeyboardLayoutMap)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/keyboard-map/#keyboardlayoutmap",
+        "anchorVerified": "verified",
+        "crawled": "17 June 2022",
+        "shortname": "keyboard-map",
+        "status": "Draft Community Group Report",
+        "title": "Keyboard Map",
+        "url": "https://wicg.github.io/keyboard-map/"
+      },
+      "type": "KeyboardLayoutMap",
+      "valueRules": {
+        "interface": "KeyboardLayoutMap",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "keyboard-map/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "keyboard-map/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "keyboard-map/navigator-keyboard-map.https.html"
+        }
+      ]
+    },
+    {
+      "api": "navigator.keyboard",
+      "bcd": {
+        "key": "api.Navigator.keyboard",
+        "support": {
+          "chrome": {
+            "versionAdded": "68"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "Navigator (partial)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "SameObject",
+        "SecureContext"
+      ],
+      "group": "keyboard-map",
+      "hosts": [
+        "Navigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "keyboard",
+      "profileFields": [
+        "input.keyboardLayout"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": true,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/keyboard-lock/#dom-navigator-keyboard"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.keyboard)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/keyboard-lock/#dom-navigator-keyboard",
+        "anchorVerified": "verified",
+        "crawled": "6 October 2021",
+        "shortname": "keyboard-lock",
+        "specRevision": "17ec6f65673c69b0fdc7d49d16224762619ed77e",
+        "status": "Draft Community Group Report",
+        "title": "Keyboard Lock",
+        "url": "https://wicg.github.io/keyboard-lock/"
+      },
+      "type": "Keyboard",
+      "valueRules": {
+        "interface": "Keyboard",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "keyboard-lock/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "keyboard-lock/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "keyboard-lock/navigator-keyboard-lock-blocked-from-cross-origin-iframe.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "keyboard-lock/navigator-keyboard-lock-blocked-from-iframe.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "keyboard-lock/navigator-keyboard-lock-two-parallel-requests.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "keyboard-lock/navigator-keyboard-lock-two-sequential-requests.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "keyboard-lock/navigator-keyboard-lock.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "keyboard-lock/navigator-keyboard-unlock.https.html"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "title": "Keyboard Map"
+}

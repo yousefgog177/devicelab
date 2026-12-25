@@ -1,0 +1,76 @@
+{
+  "binaryMB": null,
+  "binding": "linked into Cronet",
+  "bindingBasis": "design (plans/01-research.md R7, plans/05-lite-engine.md); not yet validated by a spike",
+  "build": {
+    "plannedSpike": "CI build on win-x64/arm64, mac-x64/arm64, linux-x64/arm64 (glibc and musl) at each versionMap revision; record recipe, buildMinutes, binaryMB, linkMode and binding surface.",
+    "recipe": null,
+    "status": "needs-build"
+  },
+  "buildMinutes": null,
+  "component": "quiche",
+  "families": [
+    "chromium"
+  ],
+  "licence": {
+    "file": "LICENSE",
+    "spdx": "BSD-3-Clause"
+  },
+  "linkMode": null,
+  "platforms": {
+    "linux-arm64": "needs-build",
+    "linux-arm64-musl": "needs-build",
+    "linux-x64": "needs-build",
+    "linux-x64-musl": "needs-build",
+    "mac-arm64": "needs-build",
+    "mac-x64": "needs-build",
+    "win-arm64": "needs-build",
+    "win-x64": "needs-build"
+  },
+  "prebuiltUpstream": null,
+  "review": "draft",
+  "role": "QUIC/HTTP3 for Chromium profiles (inside Cronet)",
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "1808",
+      "path": "DEPS",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "package.json",
+      "repo": "brave/brave-core",
+      "revision": "v1.101.67"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "LICENSE",
+      "repo": "quiche.googlesource.com/quiche",
+      "revision": "ac027f3065b8dcdf268386040785a5dc759f79a9"
+    }
+  ],
+  "versionMap": {
+    "brave-1.101": {
+      "engineTag": "159.0.8154.113",
+      "revision": "ac027f3065b8dcdf268386040785a5dc759f79a9",
+      "version": null
+    },
+    "chrome-159": {
+      "engineTag": "159.0.8154.112",
+      "revision": "ac027f3065b8dcdf268386040785a5dc759f79a9",
+      "version": null
+    },
+    "edge-159": {
+      "engineTag": "159.0.8154.112",
+      "note": "Edge does not publish its Chromium build; assumed Chromium 159 at the Chrome pin",
+      "revision": "ac027f3065b8dcdf268386040785a5dc759f79a9",
+      "status": "unverified",
+      "version": null
+    }
+  }
+}

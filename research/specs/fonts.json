@@ -1,0 +1,966 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "fonts",
+  "profileFields": [
+    "fonts.ref",
+    "fonts.addOns",
+    "fonts.extra"
+  ],
+  "records": [
+    {
+      "api": "FontData.blob()",
+      "bcd": {
+        "key": "api.FontData.blob",
+        "support": {
+          "chrome": {
+            "versionAdded": "103"
+          },
+          "edge": {
+            "versionAdded": "103"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "FontData",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "fonts",
+      "hosts": [
+        "FontData"
+      ],
+      "interface": "FontData",
+      "kind": "idl-operation",
+      "member": "blob",
+      "profileFields": [
+        "fonts.ref",
+        "fonts.addOns",
+        "fonts.extra"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "blob()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/local-font-access/#dom-fontdata-blob"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.FontData.blob)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/local-font-access/#dom-fontdata-blob",
+        "anchorVerified": "verified",
+        "crawled": "7 June 2024",
+        "shortname": "local-font-access",
+        "specRevision": "f54b2b7b7e560d1f12220495b115abec39ccba53",
+        "status": "Draft Community Group Report",
+        "title": "Local Font Access API",
+        "url": "https://wicg.github.io/local-font-access/"
+      },
+      "type": "Promise<Blob>",
+      "valueRules": {
+        "interface": "Blob",
+        "promise": true,
+        "status": "idl-only",
+        "type": "object"
+      },
+      "via": "window.queryLocalFonts()",
+      "wpt": [
+        "font-access/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "font-access/font_access_blob.tentative.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "font-access/font_access_detached_iframe.tentative.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "FontData.family",
+      "bcd": {
+        "key": "api.FontData.family",
+        "support": {
+          "chrome": {
+            "versionAdded": "103"
+          },
+          "edge": {
+            "versionAdded": "103"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "FontData",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "fonts",
+      "hosts": [
+        "FontData"
+      ],
+      "interface": "FontData",
+      "kind": "idl-attribute",
+      "member": "family",
+      "profileFields": [
+        "fonts.ref",
+        "fonts.addOns",
+        "fonts.extra"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/local-font-access/#dom-fontdata-family"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.FontData.family)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/local-font-access/#dom-fontdata-family",
+        "anchorVerified": "verified",
+        "crawled": "7 June 2024",
+        "shortname": "local-font-access",
+        "specRevision": "f54b2b7b7e560d1f12220495b115abec39ccba53",
+        "status": "Draft Community Group Report",
+        "title": "Local Font Access API",
+        "url": "https://wicg.github.io/local-font-access/"
+      },
+      "type": "USVString",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "string"
+      },
+      "via": "window.queryLocalFonts()",
+      "wpt": [
+        "font-access/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "font-access/font_access_basic.tentative.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "FontData.fullName",
+      "bcd": {
+        "key": "api.FontData.fullName",
+        "support": {
+          "chrome": {
+            "versionAdded": "103"
+          },
+          "edge": {
+            "versionAdded": "103"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "FontData",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "fonts",
+      "hosts": [
+        "FontData"
+      ],
+      "interface": "FontData",
+      "kind": "idl-attribute",
+      "member": "fullName",
+      "profileFields": [
+        "fonts.ref",
+        "fonts.addOns",
+        "fonts.extra"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/local-font-access/#dom-fontdata-fullname"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.FontData.fullName)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/local-font-access/#dom-fontdata-fullname",
+        "anchorVerified": "verified",
+        "crawled": "7 June 2024",
+        "shortname": "local-font-access",
+        "specRevision": "f54b2b7b7e560d1f12220495b115abec39ccba53",
+        "status": "Draft Community Group Report",
+        "title": "Local Font Access API",
+        "url": "https://wicg.github.io/local-font-access/"
+      },
+      "type": "USVString",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "string"
+      },
+      "via": "window.queryLocalFonts()",
+      "wpt": [
+        "font-access/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "font-access/font_access_basic.tentative.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "FontData.postscriptName",
+      "bcd": {
+        "key": "api.FontData.postscriptName",
+        "support": {
+          "chrome": {
+            "versionAdded": "103"
+          },
+          "edge": {
+            "versionAdded": "103"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "FontData",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "fonts",
+      "hosts": [
+        "FontData"
+      ],
+      "interface": "FontData",
+      "kind": "idl-attribute",
+      "member": "postscriptName",
+      "profileFields": [
+        "fonts.ref",
+        "fonts.addOns",
+        "fonts.extra"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/local-font-access/#dom-fontdata-postscriptname"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.FontData.postscriptName)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/local-font-access/#dom-fontdata-postscriptname",
+        "anchorVerified": "verified",
+        "crawled": "7 June 2024",
+        "shortname": "local-font-access",
+        "specRevision": "f54b2b7b7e560d1f12220495b115abec39ccba53",
+        "status": "Draft Community Group Report",
+        "title": "Local Font Access API",
+        "url": "https://wicg.github.io/local-font-access/"
+      },
+      "type": "USVString",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "string"
+      },
+      "via": "window.queryLocalFonts()",
+      "wpt": [
+        "font-access/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "font-access/font_access_basic.tentative.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "font-access/font_access_blob.tentative.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "font-access/font_access_query_select.tentative.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "font-access/font_access_sorted.tentative.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "FontData.style",
+      "bcd": {
+        "key": "api.FontData.style",
+        "support": {
+          "chrome": {
+            "versionAdded": "103"
+          },
+          "edge": {
+            "versionAdded": "103"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "FontData",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "fonts",
+      "hosts": [
+        "FontData"
+      ],
+      "interface": "FontData",
+      "kind": "idl-attribute",
+      "member": "style",
+      "profileFields": [
+        "fonts.ref",
+        "fonts.addOns",
+        "fonts.extra"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/local-font-access/#dom-fontdata-style"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.FontData.style)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/local-font-access/#dom-fontdata-style",
+        "anchorVerified": "verified",
+        "crawled": "7 June 2024",
+        "shortname": "local-font-access",
+        "specRevision": "f54b2b7b7e560d1f12220495b115abec39ccba53",
+        "status": "Draft Community Group Report",
+        "title": "Local Font Access API",
+        "url": "https://wicg.github.io/local-font-access/"
+      },
+      "type": "USVString",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "string"
+      },
+      "via": "window.queryLocalFonts()",
+      "wpt": [
+        "font-access/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "font-access/font_access_basic.tentative.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "FontFaceSet.check()",
+      "bcd": {
+        "key": "api.FontFaceSet.check",
+        "support": {
+          "chrome": {
+            "versionAdded": "120"
+          },
+          "edge": {
+            "versionAdded": "120"
+          },
+          "firefox": {
+            "versionAdded": "41"
+          },
+          "safari": {
+            "versionAdded": "10"
+          }
+        }
+      },
+      "definedOn": "FontFaceSet",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "fonts",
+      "hosts": [
+        "FontFaceSet"
+      ],
+      "interface": "FontFaceSet",
+      "kind": "idl-operation",
+      "member": "check",
+      "profileFields": [
+        "fonts.ref",
+        "fonts.addOns",
+        "fonts.extra"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "check(CSSOMString font, optional CSSOMString text)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/css-font-loading-3/#dom-fontfaceset-check"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.FontFaceSet.check)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://drafts.csswg.org/css-font-loading-3/#dom-fontfaceset-check",
+        "anchorVerified": "verified",
+        "crawled": "22 October 2026",
+        "shortname": "css-font-loading-3",
+        "specRevision": "11f4e10fa4ef5de6b627a24d29a1571425b64f7e",
+        "status": "Working Draft",
+        "title": "CSS Font Loading Module Level 3",
+        "trUrl": "https://www.w3.org/TR/css-font-loading-3/",
+        "url": "https://drafts.csswg.org/css-font-loading-3/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "wpt": [
+        "css/css-font-loading/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "css/css-font-loading/fontfaceset-check-error-status.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "css/css-font-loading/idlharness.https.html"
+        }
+      ]
+    },
+    {
+      "api": "FontFaceSet.load()",
+      "bcd": {
+        "key": "api.FontFaceSet.load",
+        "support": {
+          "chrome": {
+            "versionAdded": "35"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "41"
+          },
+          "safari": {
+            "versionAdded": "10"
+          }
+        }
+      },
+      "definedOn": "FontFaceSet",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "fonts",
+      "hosts": [
+        "FontFaceSet"
+      ],
+      "interface": "FontFaceSet",
+      "kind": "idl-operation",
+      "member": "load",
+      "profileFields": [
+        "fonts.ref",
+        "fonts.addOns",
+        "fonts.extra"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "load(CSSOMString font, optional CSSOMString text)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/css-font-loading-3/#dom-fontfaceset-load"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.FontFaceSet.load)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://drafts.csswg.org/css-font-loading-3/#dom-fontfaceset-load",
+        "anchorVerified": "verified",
+        "crawled": "22 October 2026",
+        "shortname": "css-font-loading-3",
+        "specRevision": "11f4e10fa4ef5de6b627a24d29a1571425b64f7e",
+        "status": "Working Draft",
+        "title": "CSS Font Loading Module Level 3",
+        "trUrl": "https://www.w3.org/TR/css-font-loading-3/",
+        "url": "https://drafts.csswg.org/css-font-loading-3/"
+      },
+      "type": "Promise<sequence<FontFace>>",
+      "valueRules": {
+        "items": "FontFace",
+        "promise": true,
+        "status": "idl-only",
+        "type": "array"
+      },
+      "wpt": [
+        "css/css-font-loading/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "css/css-font-loading/fontfaceset-load-css-connected.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "css/css-font-loading/fontfaceset-load-css-wide-keywords.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "css/css-font-loading/fontfaceset-load-var.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "css/css-font-loading/fontfaceset-loading-worker-crash.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "css/css-font-loading/fontfaceset-loadingdone-css-connected.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "css/css-font-loading/fontfaceset-loadingdone-event.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "css/css-font-loading/fontfaceset-loadingerror-css-connected.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "css/css-font-loading/fontfaceset-loadingerror-event.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "css/css-font-loading/fontfacesetloadevent-constructor.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "css/css-font-loading/idlharness.https.html"
+        }
+      ]
+    },
+    {
+      "api": "FontFaceSet.status",
+      "bcd": {
+        "key": "api.FontFaceSet.status",
+        "support": {
+          "chrome": {
+            "versionAdded": "35"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "41"
+          },
+          "safari": {
+            "versionAdded": "10"
+          }
+        }
+      },
+      "definedOn": "FontFaceSet",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "fonts",
+      "hosts": [
+        "FontFaceSet"
+      ],
+      "interface": "FontFaceSet",
+      "kind": "idl-attribute",
+      "member": "status",
+      "profileFields": [
+        "fonts.ref",
+        "fonts.addOns",
+        "fonts.extra"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://drafts.csswg.org/css-font-loading-3/#dom-fontfaceset-status"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.FontFaceSet.status)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://drafts.csswg.org/css-font-loading-3/#dom-fontfaceset-status",
+        "anchorVerified": "verified",
+        "crawled": "22 October 2026",
+        "shortname": "css-font-loading-3",
+        "specRevision": "11f4e10fa4ef5de6b627a24d29a1571425b64f7e",
+        "status": "Working Draft",
+        "title": "CSS Font Loading Module Level 3",
+        "trUrl": "https://www.w3.org/TR/css-font-loading-3/",
+        "url": "https://drafts.csswg.org/css-font-loading-3/"
+      },
+      "type": "FontFaceSetLoadStatus",
+      "valueRules": {
+        "enum": [
+          "loading",
+          "loaded"
+        ],
+        "enumName": "FontFaceSetLoadStatus",
+        "status": "idl-enum",
+        "type": "enum"
+      },
+      "wpt": [
+        "css/css-font-loading/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "css/css-font-loading/fontfaceset-check-error-status.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "css/css-font-loading/idlharness.https.html"
+        }
+      ]
+    },
+    {
+      "api": "window.queryLocalFonts()",
+      "bcd": {
+        "key": "api.Window.queryLocalFonts",
+        "support": {
+          "chrome": {
+            "versionAdded": "103"
+          },
+          "edge": {
+            "versionAdded": "103"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "Window (partial)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "fonts",
+      "hosts": [
+        "Window"
+      ],
+      "interface": "Window",
+      "kind": "idl-operation",
+      "member": "queryLocalFonts",
+      "profileFields": [
+        "fonts.ref",
+        "fonts.addOns",
+        "fonts.extra"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "queryLocalFonts(optional QueryOptions options)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://wicg.github.io/local-font-access/#dom-window-querylocalfonts"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Window.queryLocalFonts)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://wicg.github.io/local-font-access/#dom-window-querylocalfonts",
+        "anchorVerified": "verified",
+        "crawled": "7 June 2024",
+        "shortname": "local-font-access",
+        "specRevision": "f54b2b7b7e560d1f12220495b115abec39ccba53",
+        "status": "Draft Community Group Report",
+        "title": "Local Font Access API",
+        "url": "https://wicg.github.io/local-font-access/"
+      },
+      "type": "Promise<sequence<FontData>>",
+      "valueRules": {
+        "items": "FontData",
+        "promise": true,
+        "status": "idl-only",
+        "type": "array"
+      },
+      "wpt": [
+        "font-access/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "font-access/font_access_basic.tentative.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "font-access/font_access_blob.tentative.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "font-access/font_access_detached_iframe.tentative.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "font-access/font_access_permission.tentative.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "font-access/font_access_query_select.tentative.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "font-access/font_access_sorted.tentative.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "font-access/permissions-policy/local-fonts-allowed-by-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "font-access/permissions-policy/local-fonts-default-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "font-access/permissions-policy/local-fonts-disabled-by-permissions-policy.https.sub.html"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "title": "Font availability: FontFaceSet.check() and Local Font Access"
+}

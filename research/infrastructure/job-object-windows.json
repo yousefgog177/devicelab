@@ -1,0 +1,77 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "benchmark scores; navigator.hardwareConcurrency under affinity",
+        "basis": "whether Chromium's processor count honours job affinity needs probing",
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "same",
+        "basis": "same",
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "perf-shaping",
+  "doctor": "launcher can create jobs (not already inside a non-nestable job)",
+  "id": "job-object-windows",
+  "limitations": [
+    {
+      "note": "Chromium already places child processes in its own jobs; the outer job must allow nesting/breakaway rules compatible with the browser sandbox.",
+      "status": "unverified"
+    }
+  ],
+  "mechanism": "job-object",
+  "needs": [
+    {
+      "kind": "os-version",
+      "status": "documented",
+      "value": "Windows 8 or later for CPU rate control and nested jobs"
+    },
+    {
+      "kind": "privilege",
+      "status": "unverified",
+      "value": "the launcher creating the job and assigning the browser process (no admin needed for own processes)"
+    }
+  ],
+  "os": "windows",
+  "poc": {
+    "plan": "Launch Chrome inside a job with HARD_CAP at 50 % and affinity to 4 cores; record Speedometer 3, hardwareConcurrency and long-task distribution.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "performance.cpuThrottle",
+    "cpu.enforceCores",
+    "memory.enforceGB"
+  ],
+  "review": "draft",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_cpu_rate_control_information"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_extended_limit_information"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects"
+    }
+  ],
+  "summary": "Windows job objects applied to the browser process tree: CPU rate control (JOBOBJECT_CPU_RATE_CONTROL_INFORMATION with HARD_CAP, CpuRate = percent x 100, i.e. cycles per 10,000), affinity (enforceCores), and JobMemoryLimit/ProcessMemoryLimit (enforceGB). Nested jobs are supported from Windows 8.",
+  "test": "infra-tests/perf-jobobject.spec.ts"
+}

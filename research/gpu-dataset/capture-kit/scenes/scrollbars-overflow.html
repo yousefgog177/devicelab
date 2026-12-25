@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devicelab scene: scrollbars-overflow</title>
+<!-- devicelab capture kit DOM scene (kit 0.3.0): overflowing boxes with overflow scroll / auto, scrollbar-width auto /
+     thin / none, scrollbar-color, scrollbar-gutter, light and dark color-scheme, and fixed scroll offsets set from
+     script. Whether the platform draws classic or overlay scrollbars is a browser setting (feature flags, OS theme),
+     not CSS: the measured gutter widths are recorded so the two can be told apart. The page itself does not scroll. -->
+<style>
+html, body { margin: 0; padding: 0; width: 800px; height: 600px; overflow: hidden; background: #fff; }
+.b { position: absolute; width: 180px; height: 130px; border: 1px solid #000; background: #fff; }
+.b .c { width: 360px; height: 400px; background: repeating-linear-gradient(45deg, #eee 0 10px, #cde 10px 20px); }
+.dark { color-scheme: dark; background: #222; }
+.dark .c { background: repeating-linear-gradient(45deg, #333 0 10px, #456 10px 20px); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const CASES = [
+  ['overflow:scroll', 0, 0], ['overflow:auto', 0, 0], ['overflow:scroll;scrollbar-width:thin', 0, 0], ['overflow:scroll;scrollbar-width:none', 0, 0],
+  ['overflow:scroll;scrollbar-color:#c00 #fdd', 0, 0], ['overflow:scroll;scrollbar-color:#06c transparent;scrollbar-width:thin', 0, 0], ['overflow-y:scroll;overflow-x:hidden', 0, 0], ['overflow:auto;scrollbar-gutter:stable', 0, 0],
+  ['overflow:scroll', 100, 60], ['overflow:auto', 180, 270], ['overflow:scroll;dark', 0, 0], ['overflow:scroll;dark;scrollbar-width:thin', 50, 50],
+];
+const root = document.getElementById('root'); const boxes = [];
+CASES.forEach(([css, sx, sy], i) => {
+  const b = document.createElement('div'); b.className = 'b'; b.style.left = `${8 + (i % 4) * 196}px`; b.style.top = `${8 + Math.floor(i / 4) * 196}px`;
+  b.style.cssText += css.replace(';dark', ''); if (css.includes('dark')) b.classList.add('dark');
+  const c = document.createElement('div'); c.className = 'c';
+  if (css.includes('gutter')) c.style.height = '100px'; // no overflow: the gutter is reserved anyway
+  b.append(c); root.append(b); boxes.push([css, b, sx, sy]);
+});
+window.__devicelabScene = { scene: 'scrollbars-overflow', version: 1, ready: (async () => {
+  for (const [, b, sx, sy] of boxes) { b.scrollLeft = sx; b.scrollTop = sy; }
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  return { boxes: boxes.map(([css, b]) => ({ css, verticalGutter: b.offsetWidth - b.clientWidth - 2, horizontalGutter: b.offsetHeight - b.clientHeight - 2, scroll: [b.scrollLeft, b.scrollTop] })) };
+})() };
+</script>
+</body>
+</html>

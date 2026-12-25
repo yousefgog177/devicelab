@@ -1,0 +1,477 @@
+[
+  {
+    "id": "X3.1",
+    "question": "How many entries does gpu/config/software_rendering_list.json contain at Chromium 159.0.8154.112?",
+    "answer": {
+      "entries": 82,
+      "minId": 3,
+      "maxId": 189
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "gpu/config/software_rendering_list.json",
+        "revision": "159.0.8154.112",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X3.2",
+    "question": "How many entries does gpu/config/gpu_driver_bug_list.json contain at Chromium 159.0.8154.112?",
+    "answer": {
+      "entries": 236,
+      "minId": 17,
+      "maxId": 515
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "gpu/config/gpu_driver_bug_list.json",
+        "revision": "159.0.8154.112",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X3.3",
+    "question": "Which GPU-list entries name an M1 GPU device id explicitly, and is the match definite or conditional?",
+    "answer": {
+      "software_rendering_list": [],
+      "gpu_driver_bug_list": [
+        {
+          "id": 465,
+          "device": "0x9a49",
+          "os": "win",
+          "vendor_id": "0x8086",
+          "condition": "driver_version = 27.20.100.8439",
+          "features": [
+            "disable_d3d11_video_decoder"
+          ],
+          "classification": "conditional (driver version)"
+        }
+      ],
+      "note": "No entry names 0x2882, 0x7480, 0x4680 or 0x7d55. Vendor-wide and generic entries not counted here."
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "gpu/config/gpu_driver_bug_list.json",
+        "revision": "159.0.8154.112",
+        "lines": "2991-3007",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "gpu/config/software_rendering_list.json",
+        "revision": "159.0.8154.112",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X3.4",
+    "question": "pci.ids name for NVIDIA RTX 4060 (10de:2882)?",
+    "answer": {
+      "vendor": "0x10de",
+      "vendorName": "NVIDIA Corporation",
+      "device": "0x2882",
+      "name": "AD107 [GeForce RTX 4060]"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "pciutils/pciids",
+        "path": "pci.ids",
+        "revision": "7ee17872000bb86239b3ab1cf980c4399a330907 (Version 2026.12.19)",
+        "lines": "10401, 13768",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X3.5",
+    "question": "pci.ids name for AMD RX 7600 (1002:7480)?",
+    "answer": {
+      "vendor": "0x1002",
+      "vendorName": "Advanced Micro Devices, Inc. [AMD/ATI]",
+      "device": "0x7480",
+      "name": "Navi 33 [Radeon RX 7600/7600 XT/7600M XT/7600S/7700S / PRO W7600]"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "pciutils/pciids",
+        "path": "pci.ids",
+        "revision": "7ee17872000bb86239b3ab1cf980c4399a330907 (Version 2026.12.19)",
+        "lines": "1352, 4243",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X3.6",
+    "question": "pci.ids names for the Intel M1 iGPUs (8086:4680, 8086:9a49, 8086:7d55)?",
+    "answer": {
+      "vendor": "0x8086",
+      "vendorName": "Intel Corporation",
+      "devices": {
+        "0x4680": "Alder Lake-S GT1 [UHD Graphics 770]",
+        "0x9a49": "11th Gen Core Processor GT2 [Iris Xe Graphics]",
+        "0x7d55": "Meteor Lake-P [Intel Arc Graphics]"
+      }
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "pciutils/pciids",
+        "path": "pci.ids",
+        "revision": "7ee17872000bb86239b3ab1cf980c4399a330907 (Version 2026.12.19)",
+        "lines": "32012, 39474, 40625, 41185",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X3.7",
+    "question": "Exact format of the ANGLE D3D11 / D3D11on12 renderer string as exposed to WebGL (UNMASKED_RENDERER_WEBGL in Chromium)?",
+    "answer": {
+      "format": "ANGLE (<vendor>, <DXGI adapter description> (0x<DeviceId as 8 uppercase hex digits>) Direct3D11 vs_<maj>_<min> ps_<maj>_<min>, D3D11)",
+      "d3d11on12": "\"Direct3D11\" becomes \"Direct3D11on12\" when the D3D12 module is loaded; version part stays \"D3D11\"",
+      "rules": [
+        "commas removed from each element",
+        "driver version appended to version part (D3D11-<driver>) only when includeFullVersion, which is false for WebGL contexts",
+        "vendor string from vendor id (e.g. NVIDIA, AMD, Intel)"
+      ],
+      "example": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "driverProvided": [
+        "adapter description",
+        "shader model (from feature level)"
+      ]
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "angle/angle (github mirror google/angle)",
+        "path": "src/libANGLE/Display.cpp",
+        "revision": "a7c669049dfa4981aa817c3132148d7e765645e2",
+        "lines": "2784-2812",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "angle/angle (github mirror google/angle)",
+        "path": "src/libANGLE/Context.cpp",
+        "revision": "a7c669049dfa4981aa817c3132148d7e765645e2",
+        "lines": "3675-3678",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "angle/angle (github mirror google/angle)",
+        "path": "src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp",
+        "revision": "a7c669049dfa4981aa817c3132148d7e765645e2",
+        "lines": "2360-2373",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "angle/angle (github mirror google/angle)",
+        "path": "src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp",
+        "revision": "a7c669049dfa4981aa817c3132148d7e765645e2",
+        "lines": "4380-4389",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "angle/angle (github mirror google/angle)",
+        "path": "src/common/log_utils.h",
+        "revision": "a7c669049dfa4981aa817c3132148d7e765645e2",
+        "lines": "94-121",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X3.8",
+    "question": "Format of the renderer-description part for the ANGLE Vulkan backend?",
+    "answer": {
+      "format": "Vulkan <apiMajor>.<apiMinor>.<apiPatch> ([NVIDIA ]<VkPhysicalDeviceProperties.deviceName> (0x<deviceID 8 uppercase hex>))",
+      "note": "\"NVIDIA \" is prefixed only when vendorID is NVIDIA; wrapped by Display as ANGLE (<vendor>, <description>, <version>)",
+      "driverProvided": [
+        "apiVersion",
+        "deviceName"
+      ]
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "angle/angle (github mirror google/angle)",
+        "path": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "revision": "a7c669049dfa4981aa817c3132148d7e765645e2",
+        "lines": "5365-5388",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "angle/angle (github mirror google/angle)",
+        "path": "src/libANGLE/Display.cpp",
+        "revision": "a7c669049dfa4981aa817c3132148d7e765645e2",
+        "lines": "2784-2812",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X3.9",
+    "question": "What do Chromium WebGL RENDERER, VENDOR, UNMASKED_RENDERER_WEBGL and UNMASKED_VENDOR_WEBGL return?",
+    "answer": {
+      "RENDERER": "WebKit WebGL",
+      "VENDOR": "WebKit",
+      "UNMASKED_RENDERER_WEBGL": "GL_RENDERER of the underlying (ANGLE) context",
+      "UNMASKED_VENDOR_WEBGL": "GL_VENDOR of the underlying context"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc",
+        "revision": "159.0.8154.112",
+        "lines": "4261-4262",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc",
+        "revision": "159.0.8154.112",
+        "lines": "4339-4340",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc",
+        "revision": "159.0.8154.112",
+        "lines": "4356-4368",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X3.10",
+    "question": "What do Firefox 162 WebGL RENDERER, VENDOR, UNMASKED_RENDERER_WEBGL and UNMASKED_VENDOR_WEBGL return (no RFP)?",
+    "answer": {
+      "VENDOR": "Mozilla",
+      "RENDERER": "SanitizeRenderer(unmasked renderer) when webgl.enable-renderer-query (default true), else \"Mozilla\"",
+      "UNMASKED_RENDERER_WEBGL": "webgl.override-unmasked-renderer or GL_RENDERER, passed through SanitizeRenderer when webgl.sanitize-unmasked-renderer (default true)",
+      "UNMASKED_VENDOR_WEBGL": "webgl.override-unmasked-vendor or GL_VENDOR (unsanitized unless RFP WebGLVendorSanitize)",
+      "RFP": "\"Mozilla\" (renderer); vendor \"Mozilla\" or \"Mozilla <base64>\" depending on RFP target"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "dom/canvas/ClientWebGLContext.cpp",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "2507-2610",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "modules/libpref/init/StaticPrefList.yaml",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "21007-21010",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "modules/libpref/init/StaticPrefList.yaml",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "21196-21199",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X3.11",
+    "question": "Default ANGLE backend per browser on Windows 11 and Ubuntu 24.04?",
+    "answer": {
+      "chromium": {
+        "windows": "d3d11 (ANGLE_D3D11 unless disable_d3d11 workaround)",
+        "linux": "opengl (ANGLE_OPENGL, then ANGLE_OPENGLES); vulkan only if DefaultANGLEVulkan (disabled by default) and Skia uses Vulkan"
+      },
+      "firefox": {
+        "windows": "ANGLE d3d11 (webgl.angle.try-d3d11 = true on XP_WIN)",
+        "linux": "no ANGLE: native GL (webgl.disable-angle = true on non-Windows/macOS)"
+      }
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "ui/gl/init/gl_display_initializer.cc",
+        "revision": "159.0.8154.112",
+        "lines": "29-163",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "ui/gl/gl_switches.cc",
+        "revision": "159.0.8154.112",
+        "lines": "411-412",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "ui/gl/gl_switches.cc",
+        "revision": "159.0.8154.112",
+        "lines": "442-605",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "modules/libpref/init/StaticPrefList.yaml",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "20892-20899",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "mozilla-firefox/firefox",
+        "path": "modules/libpref/init/StaticPrefList.yaml",
+        "revision": "FIREFOX_162_0_1_RELEASE",
+        "lines": "20941-20947",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X3.12",
+    "question": "GPUAdapterInfo vendor and architecture per M1 GPU (Dawn gpu_info.json)?",
+    "answer": {
+      "10de:2882": {
+        "vendor": "nvidia",
+        "architecture": "lovelace"
+      },
+      "1002:7480": {
+        "vendor": "amd",
+        "architecture": "rdna-3"
+      },
+      "8086:4680": {
+        "vendor": "intel",
+        "architecture": "gen-12lp"
+      },
+      "8086:9a49": {
+        "vendor": "intel",
+        "architecture": "gen-12lp"
+      },
+      "8086:7d55": {
+        "vendor": "intel",
+        "architecture": "xe-lpg"
+      }
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "dawn/dawn (dawn.googlesource.com)",
+        "path": "src/dawn/gpu_info.json",
+        "revision": "0538bada48babf48af3401c0a34706536fd46a3d",
+        "lines": "105, 204, 206, 247",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "dawn/dawn (dawn.googlesource.com)",
+        "path": "generator/dawn_gpu_info_generator.py",
+        "revision": "0538bada48babf48af3401c0a34706536fd46a3d",
+        "lines": "72-78",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X3.13",
+    "question": "Does Chromium report tiered WebGPU adapter limits, and what is the tiering rule?",
+    "answer": {
+      "chromiumDefault": "tiered (tiered_adapter_limits_ true unless the \"tiered_adapter_limits\" toggle is in require_disabled_toggles)",
+      "rule": "Per limit group, walk tiers from best to worst; take the best tier whose every value the adapter meets and clamp each limit in the group down to it; afterwards NormalizeLimits clamps maxStorageBufferBindingSize to maxBufferSize",
+      "maxBufferSizeTiers": [
+        "256 MiB (compat)",
+        "256 MiB",
+        "1 GiB",
+        "2 GiB",
+        "4 GiB - 4"
+      ],
+      "maxStorageBufferBindingSizeTiers": [
+        "128 MiB (compat)",
+        "128 MiB",
+        "256 MiB",
+        "512 MiB",
+        "1 GiB",
+        "2 GiB - 4",
+        "4 GiB - 4"
+      ]
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "chromium/src",
+        "path": "gpu/command_buffer/service/webgpu_decoder_impl.cc",
+        "revision": "159.0.8154.112",
+        "lines": "1177-1180",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "dawn/dawn (dawn.googlesource.com)",
+        "path": "src/dawn/native/Adapter.cpp",
+        "revision": "0538bada48babf48af3401c0a34706536fd46a3d",
+        "lines": "76-106",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "dawn/dawn (dawn.googlesource.com)",
+        "path": "src/dawn/native/Limits.cpp",
+        "revision": "0538bada48babf48af3401c0a34706536fd46a3d",
+        "lines": "59-66",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "source",
+        "repo": "dawn/dawn (dawn.googlesource.com)",
+        "path": "src/dawn/native/Limits.cpp",
+        "revision": "0538bada48babf48af3401c0a34706536fd46a3d",
+        "lines": "285-322",
+        "checked": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "X3.14",
+    "question": "CSS screen size for the three M1 displays, and the range of Windows custom scaling?",
+    "answer": {
+      "1920x1080@1": "1920x1080",
+      "2560x1440@1.25": "2048x1152",
+      "3840x2160@1.5": "2560x1440",
+      "windowsCustomScaling": "100%-500% (LogPixels; presets 100/125/150/200 listed in doc)"
+    },
+    "sources": [
+      {
+        "kind": "vendor-doc",
+        "url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/dpi-related-apis-and-registry-settings?view=windows-11",
+        "retrieved": "2026-12-20"
+      }
+    ]
+  }
+]

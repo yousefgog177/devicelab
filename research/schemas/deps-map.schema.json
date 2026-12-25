@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/deps-map.schema.json",
+  "title": "research/components/deps-map.json: component revisions per browser version",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "type": "string"
+    },
+    "revision": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "browser",
+          "family",
+          "engineTag",
+          "component",
+          "version",
+          "sources",
+          "review"
+        ],
+        "properties": {
+          "browser": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "family": {
+            "enum": [
+              "chromium",
+              "gecko",
+              "webkit"
+            ]
+          },
+          "engineTag": {
+            "type": "string"
+          },
+          "component": {
+            "type": "string"
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "repo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "licence": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "readme": {
+            "type": "object"
+          },
+          "cargo": {
+            "type": "array"
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "note": {
+            "type": "string"
+          },
+          "sources": {
+            "$ref": "common.schema.json#/$defs/sources"
+          },
+          "review": {
+            "$ref": "common.schema.json#/$defs/review"
+          }
+        }
+      }
+    }
+  }
+}

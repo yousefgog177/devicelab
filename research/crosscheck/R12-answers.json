@@ -1,0 +1,103 @@
+[
+  {
+    "id": "X12.1",
+    "question": "HTML-AAM: implicit role of <section>",
+    "answer": { "named": "region", "unnamed": "generic" },
+    "sources": [ { "kind": "spec", "url": "https://w3c.github.io/html-aam/#el-section", "section": "3.5.114", "checked": "2026-12-20" } ]
+  },
+  {
+    "id": "X12.2",
+    "question": "HTML-AAM: implicit role of <header> by scope",
+    "answer": { "scopedToBody": "banner", "scopedToMainOrSectioningContent": "sectionheader (UIA Group, localized type \"header\"; ATK ATK_ROLE_HEADER; may be omitted when unnamed, unfocusable and without global ARIA attributes)" },
+    "sources": [ { "kind": "spec", "url": "https://w3c.github.io/html-aam/#el-header", "section": "3.5.49-3.5.50 (Editor's Draft)", "checked": "2026-12-20" } ]
+  },
+  {
+    "id": "X12.3",
+    "question": "HTML-AAM: implicit roles of input types search, number, range, and text-like inputs with a list attribute",
+    "answer": { "search (no list)": "searchbox", "number": "spinbutton (or textbox if implemented as a text input)", "range": "slider", "text/search/tel/url/email with list": "combobox (aria-controls = list)" },
+    "sources": [ { "kind": "spec", "url": "https://w3c.github.io/html-aam/#el-input-search", "section": "3.5.68, 3.5.71, 3.5.73, 3.5.77", "checked": "2026-12-20" } ]
+  },
+  {
+    "id": "X12.4",
+    "question": "HTML-AAM: role of <img> with and without empty alt",
+    "answer": { "img": "image (ARIA 1.3 synonym; img in ARIA 1.2); expected computed role for named img is \"image\"", "img alt=\"\" (trimmed empty)": "none / presentation" },
+    "sources": [ { "kind": "spec", "url": "https://w3c.github.io/html-aam/#el-img", "section": "3.5.56-3.5.57", "checked": "2026-12-20" } ]
+  },
+  {
+    "id": "X12.5",
+    "question": "Core-AAM: platform mapping of ARIA role button (default aria-pressed and aria-haspopup)",
+    "answer": { "msaa": "ROLE_SYSTEM_PUSHBUTTON", "uia": "Button", "atk": "ROLE_PUSH_BUTTON", "axapi": "AXButton (no subrole)", "variants": { "aria-haspopup": "MSAA ROLE_SYSTEM_BUTTONMENU; AX AXPopUpButton" } },
+    "sources": [ { "kind": "spec", "url": "https://w3c.github.io/core-aam/#role-map-button", "section": "3.4.3.7-3.4.3.8", "checked": "2026-12-20" } ]
+  },
+  {
+    "id": "X12.6",
+    "question": "Core-AAM: platform mapping of ARIA roles heading and checkbox",
+    "answer": { "heading": { "msaaIa2": "IA2_ROLE_HEADING, xml-roles:heading", "uia": "Text, localized control type \"heading\"", "atk": "ROLE_HEADING", "axapi": "AXHeading" }, "checkbox": { "msaa": "ROLE_SYSTEM_CHECKBUTTON", "uia": "CheckBox", "atk": "ROLE_CHECK_BOX", "axapi": "AXCheckBox" } },
+    "sources": [ { "kind": "spec", "url": "https://w3c.github.io/core-aam/#role-map-heading", "section": "3.4.3.12, 3.4.3.33", "checked": "2026-12-20" } ]
+  },
+  {
+    "id": "X12.7",
+    "question": "Chromium 159 native (internal) roles for form controls",
+    "answer": { "input[type=checkbox]": "kCheckBox (kSwitch with the switch attribute)", "input[type=number]": "kSpinButton", "input[type=range]": "kSlider", "input[type=search]": "kSearchBox", "input[type=file]": "kButton", "input[type=color]": "kColorWell", "input[type=date]": "kDate", "input[type=time]": "kInputTime", "select (menu list)": "kComboBoxSelect", "select (list box)": "kListBox", "header": "kHeader (native, before landmark mapping)", "section": "kSection (kRegion when named)" },
+    "sources": [ { "kind": "source", "repo": "chromium/src", "path": "third_party/blink/renderer/modules/accessibility/ax_node_object.cc", "revision": "159.0.8154.112", "lines": "2556-2599,2859-2882,1197", "checked": "2026-12-20" } ]
+  },
+  {
+    "id": "X12.8",
+    "question": "Gecko 162 native roles for HTML form controls",
+    "answer": { "button": "roles::PUSHBUTTON", "input[type=file]": "roles::PUSHBUTTON", "text input with list": "roles::EDITCOMBOBOX", "input[type=search]": "roles::SEARCHBOX", "other text inputs": "roles::ENTRY", "input[type=number]": "roles::SPINBUTTON", "input[type=range]": "roles::SLIDER" },
+    "sources": [ { "kind": "source", "repo": "mozilla-firefox/firefox", "path": "accessible/html/HTMLFormControlAccessible.cpp", "revision": "FIREFOX_162_0_1_RELEASE", "lines": "219,286-301,481,542,591", "checked": "2026-12-20" } ]
+  },
+  {
+    "id": "X12.9",
+    "question": "CDP Accessibility domain at Chromium 159: commands, events, experimental flags",
+    "answer": { "domainExperimental": true, "commands": { "disable": "stable", "enable": "stable", "getPartialAXTree": "experimental", "getFullAXTree": "experimental", "getRootAXNode": "experimental", "getAXNodeAndAncestors": "experimental", "getChildAXNodes": "experimental", "queryAXTree": "experimental" }, "events": { "loadComplete": "experimental", "nodesUpdated": "experimental" } },
+    "sources": [ { "kind": "source", "repo": "chromium/src", "path": "third_party/blink/public/devtools_protocol/domains/Accessibility.pdl", "revision": "159.0.8154.112", "lines": "7,209-310", "checked": "2026-12-20" } ]
+  },
+  {
+    "id": "X12.10",
+    "question": "CDP AXNode fields (role vs Chrome raw role)",
+    "answer": { "fields": ["nodeId", "ignored", "ignoredReasons", "role", "chromeRole", "name", "description", "value", "properties", "parentId", "childIds", "backendDOMNodeId", "frameId"], "role": "explicit or implicit (ARIA-style) role", "chromeRole": "Chrome raw (internal) role" },
+    "sources": [ { "kind": "source", "repo": "chromium/src", "path": "third_party/blink/public/devtools_protocol/domains/Accessibility.pdl", "revision": "159.0.8154.112", "lines": "179-206", "checked": "2026-12-20" } ]
+  },
+  {
+    "id": "X12.11",
+    "question": "WebDriver classic computed role / label endpoints",
+    "answer": { "Get Computed Role": "GET /session/{session id}/element/{element id}/computedrole", "Get Computed Label": "GET /session/{session id}/element/{element id}/computedlabel" },
+    "sources": [ { "kind": "spec", "url": "https://w3c.github.io/webdriver/#get-computed-role", "section": "12.4.9-12.4.10 and endpoint table", "checked": "2026-12-20" } ]
+  },
+  {
+    "id": "X12.12",
+    "question": "WebDriver BiDi accessibility locator for browsingContext.locateNodes",
+    "answer": { "type": "accessibility", "value": { "name": "optional text", "role": "optional text" }, "otherLocators": ["css", "context", "innerText", "xpath"] },
+    "sources": [ { "kind": "spec", "url": "https://w3c.github.io/webdriver-bidi/#type-browsingContext-Locator", "section": "browsingContext.Locator CDDL", "checked": "2026-12-20" } ]
+  },
+  {
+    "id": "X12.13",
+    "question": "Playwright 1.66.1 getByRole: does it read the browser tree; includeHidden and name matching defaults",
+    "answer": { "readsBrowserTree": false, "computedBy": "injected script (roleUtils.getAriaRole / getElementAccessibleNameText) over the DOM", "includeHiddenDefault": false, "nameDefault": "case-insensitive substring after whitespace normalisation (internal:role turns [name=..i] into *=)", "exactTrue": "case-sensitive full match" },
+    "sources": [
+      { "kind": "source", "repo": "microsoft/playwright", "path": "packages/injected/src/roleSelectorEngine.ts", "revision": "v1.66.1", "lines": "20,109-117,146-174", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "microsoft/playwright", "path": "packages/isomorphic/locatorUtils.ts", "revision": "v1.66.1", "lines": "69-90", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "microsoft/playwright", "path": "packages/injected/src/selectorUtils.ts", "revision": "v1.66.1", "lines": "32-57", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X12.14",
+    "question": "Puppeteer 26.3.0 aria/ selector: mechanism and supported attributes",
+    "answer": { "mechanism": "CDP Accessibility.queryAXTree(objectId, accessibleName, role); ignored nodes and nodes without a role are filtered out", "attributes": ["name", "role"], "readsBrowserTree": true },
+    "sources": [
+      { "kind": "source", "repo": "puppeteer/puppeteer", "path": "packages/puppeteer-core/src/common/AriaQueryHandler.ts", "revision": "puppeteer-v26.3.0", "lines": "16-78", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "puppeteer/puppeteer", "path": "packages/puppeteer-core/src/cdp/ElementHandle.ts", "revision": "puppeteer-v26.3.0", "lines": "180-196", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X12.15",
+    "question": "CDP input, dialog, file chooser and download commands at Chromium 159",
+    "answer": { "Input.dispatchMouseEvent.type": ["mousePressed", "mouseReleased", "mouseMoved", "mouseWheel"], "experimentalInput": ["dispatchDragEvent", "insertText", "imeSetComposition", "emulateTouchFromMouseEvent", "setInterceptDrags", "synthesizePinchGesture", "synthesizeScrollGesture", "synthesizeTapGesture"], "Page.handleJavaScriptDialog": { "accept": "boolean", "promptText": "optional string" }, "Page.setInterceptFileChooserDialog": { "enabled": "boolean", "cancel": "experimental optional boolean" }, "Browser.setDownloadBehavior": { "experimental": true, "behavior": ["deny", "allow", "allowAndName", "default"] } },
+    "sources": [
+      { "kind": "source", "repo": "chromium/src", "path": "third_party/blink/public/devtools_protocol/domains/Input.pdl", "revision": "159.0.8154.112", "lines": "78-334", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "chromium/src", "path": "third_party/blink/public/devtools_protocol/domains/Page.pdl", "revision": "159.0.8154.112", "lines": "914-920,1325-1331", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "chromium/src", "path": "third_party/blink/public/devtools_protocol/domains/Browser.pdl", "revision": "159.0.8154.112", "lines": "140-152", "checked": "2026-12-20" }
+    ]
+  }
+]

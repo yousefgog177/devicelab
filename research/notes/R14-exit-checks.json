@@ -1,0 +1,26 @@
+[
+  {
+    "id": "R14.1",
+    "status": "pass",
+    "evidence": "research/automation/framework-defaults.json (header.unclassified is empty; 1,729 records across Playwright 1.66.1/1.65.2/1.64.1/1.60.0/1.59.0, Puppeteer 26.3.0/26.2.0/26.1.0/25.19.0, ChromeDriver 159); tools/collectors/automation-defaults/",
+    "reason": "Every default switch, feature, argument, env var and pref is classified. Caveats for review: 7 Chromium switches and 23 features have no Chromium definition found (effect taken from chrome-flags-for-tools.md or framework comments), and Firefox prefs are classified by prefix rules."
+  },
+  {
+    "id": "R14.2",
+    "status": "partial",
+    "evidence": "research/automation/indicator-matrix.json (31 rows: chrome-159 ×9 modes, edge-159 ×7, brave-1.101 ×7, firefox-162 ×5, safari-27.3 ×3; six realms each); research/automation/probes.json#webdriver-active",
+    "reason": "The matrix covers every browser in the profile set (plus Safari), every automation mode identified and every realm type. Cells derived from source are filled. Edge/Brave rows, Chrome new-headless, the CDP override in iframes, Playwright Juggler/WebKit and safaridriver cells are needs-probe pending runs on reference hosts."
+  },
+  {
+    "id": "R14.3",
+    "status": "partial",
+    "evidence": "research/automation/ordinary-vs-automated.json (183 differences for chrome-159, edge-159, brave-1.101, firefox-162, each with pageVisibleEffect); research/automation/probes.json#ordinary-vs-automated, #variations-capture",
+    "reason": "The difference list exists for every M1 browser version, with a page-visible effect from source or docs for each item. No item has been observed on a reference host yet (observed: needs-probe), and variations seed captures need ordinary branded installs."
+  },
+  {
+    "id": "R14.4",
+    "status": "blocked",
+    "evidence": "research/automation/facts.json (agent-signing:*), research/automation/probes.json#signature-interop",
+    "reason": "devicelab's signer does not exist yet. The requirements from RFC 9421 and draft-ietf-webbotauth-httpsig-protocol-01 and three independent verifier libraries (cloudflare/web-bot-auth, pyauth http-message-signatures, yaronf/httpsign) are recorded for the interop run."
+  }
+]

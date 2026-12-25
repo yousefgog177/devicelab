@@ -1,0 +1,40 @@
+{
+  "os": "dev-win11-local",
+  "fontSet": "fonts/dev-win11-local",
+  "defaults": {
+    "chromium": {
+      "standard": "Times New Roman",
+      "serif": "Times New Roman",
+      "sans-serif": "Arial",
+      "monospace": "Consolas",
+      "cursive": "Comic Sans MS",
+      "fantasy": "Impact",
+      "math": "Cambria Math",
+      "monospaceWithoutClearType": "Courier New",
+      "monospaceAssumes": "ClearType font smoothing on (needs-probe on each reference image)",
+      "monospaceRule": "If the default fixed font starts with \"Courier\" and SPI_GETFONTSMOOTHINGTYPE is FE_FONTSMOOTHINGCLEARTYPE, Chromium uses IDS_FIXED_FONT_FAMILY_ALT_WIN (prefs_tab_helper.cc ShouldUseAlternateDefaultFixedFont). Per-UI-locale overrides live in the .xtb files under chrome/app/resources/platform_locale_settings/ (not collected)."
+    },
+    "gecko": {
+      "serif": "Times New Roman",
+      "sans-serif": "Arial",
+      "monospace": "Consolas",
+      "cursive": "Comic Sans MS",
+      "emoji": "Segoe UI Emoji, Twemoji Mozilla",
+      "defaultGeneric": "serif"
+    }
+  },
+  "sources": [
+    {
+      "kind": "probe",
+      "run": "research/os/fonts/dev-win11-local.json",
+      "host": "dev-win11-local"
+    }
+  ],
+  "review": "cross-checked",
+  "files": 545,
+  "manifest": "research/os/fonts/dev-win11-local.json",
+  "status": "observed",
+  "referenceHost": false,
+  "osBuild": "Microsoft Windows [Version 10.0.26300.10251]",
+  "note": "Development host (Windows 11 Pro, build 26300.10251, 26H2); not a reference host and not an M1 OS build. Useful to test the collector and as a sample of a Windows 11 font set."
+}

@@ -1,0 +1,32 @@
+{
+  "name": "@devicelab/full",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "The real-browser runtime for stock browsers: acquisition, version pinning, launch configuration (plans/04)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@devicelab/schema": "workspace:*",
+    "@devicelab/graphics": "workspace:*",
+    "@devicelab/instrumentation": "workspace:*"
+  },
+  "devDependencies": {
+    "@devicelab/profiles": "workspace:*"
+  }
+}

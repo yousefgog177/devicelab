@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/a11y-role-mapping.schema.json",
+  "title": "R12 role-mapping record file (collector a11y-roles)",
+  "description": "Files research/accessibility/{playwright-role-engine,chromium-ax-roles,gecko-roles,aam-mappings,role-comparison}.json. One record per role table entry: an implicit HTML role in a locator engine, a native element role in a browser engine, an ARIA role mapping, a platform role mapping (MSAA/IA2, UIA, ATK, AX API), an HTML-AAM/Core-AAM mapping, or a derived cross-engine comparison.",
+  "type": "object",
+  "required": ["collector", "revision", "generated", "records"],
+  "properties": {
+    "collector": { "const": "a11y-roles" },
+    "revision": { "type": "string" },
+    "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "records": { "type": "array", "items": { "$ref": "#/$defs/record" } }
+  },
+  "$defs": {
+    "roleArray": { "type": "array", "items": { "type": "string" } },
+    "record": {
+      "type": "object",
+      "required": ["id", "kind", "engine", "sources", "review"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z-]+:" },
+        "kind": {
+          "enum": ["implicit-role", "role-list", "attribute-list", "element-list", "locator-rule", "aria-role", "role-enum",
+                   "native-role", "platform-role", "accessible-class", "aam-element", "aam-role", "element-comparison"]
+        },
+        "engine": { "enum": ["playwright", "chromium", "gecko", "webkit", "spec", "cross"] },
+        "element": { "type": "string", "description": "HTML tag, input[type=x], svg:x or math:x" },
+        "ariaRole": { "type": ["string", "null"] },
+        "roles": { "$ref": "#/$defs/roleArray", "description": "ARIA roles the locator engine can compute" },
+        "internalRoles": { "$ref": "#/$defs/roleArray", "description": "Engine-internal roles (ax::mojom::Role without k, Gecko roles::X), or fn:<function> where the role is computed by a helper" },
+        "conditional": { "type": "boolean", "description": "Role depends on attributes, context or layout" },
+        "mayBeNone": { "type": "boolean" },
+        "rule": { "type": "string" },
+        "platform": {
+          "type": "object",
+          "properties": {
+            "atk": { "type": "string" }, "macRole": { "type": "string" }, "macSubrole": { "type": ["string", "null"] },
+            "msaa": { "type": "string" }, "ia2": { "type": "string" }, "uia": { "type": "string" }, "android": { "type": "string" }, "iosIsElement": { "type": "string" }
+          }
+        },
+        "mapping": { "type": "object", "additionalProperties": { "type": "string" } },
+        "ariaRoles": { "$ref": "#/$defs/roleArray" },
+        "sources": { "$ref": "common.schema.json#/$defs/sources" },
+        "review": { "$ref": "common.schema.json#/$defs/review" }
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "source": ["research/specs/value-rules.curated.json", "research/specs/device-memory.json"],
+  "generated": "2026-12-20",
+  "rounding": "nearest-power-of-two-ties-lower",
+  "spec": "https://wicg.github.io/device-memory/#computing-device-memory",
+  "sources": [
+    {
+      "kind": "spec",
+      "url": "https://wicg.github.io/device-memory/#computing-device-memory",
+      "section": "2",
+      "checked": "2026-12-20"
+    },
+    {
+      "kind": "source",
+      "repo": "chromium/src",
+      "path": "third_party/blink/common/device_memory/approximated_device_memory.cc",
+      "revision": "159.0.8154.112",
+      "lines": "53-79",
+      "checked": "2026-12-20"
+    }
+  ],
+  "ranges": [
+    {
+      "browser": "chrome",
+      "platform": "android",
+      "fromMajor": 159,
+      "untilMajor": null,
+      "values": [1, 2, 4, 8],
+      "basis": "Chromium 159 source (chromium-159-android)"
+    },
+    {
+      "browser": "chrome",
+      "platform": "desktop",
+      "fromMajor": 63,
+      "untilMajor": 146,
+      "values": [0.25, 0.5, 1, 2, 4, 8],
+      "basis": "BCD api.Navigator.deviceMemory: \"Before Chrome 147, reported values were 0.25, 0.5, 1, 2, 4, and 8.\""
+    },
+    {
+      "browser": "chrome",
+      "platform": "desktop",
+      "fromMajor": 147,
+      "untilMajor": null,
+      "values": [2, 4, 8, 16, 32],
+      "basis": "BCD api.Navigator.deviceMemory: \"From Chrome 147, reported values are 2, 4, 8, 16, and 32.\"; Chromium 159 source (chromium-159-desktop)"
+    },
+    {
+      "browser": "edge",
+      "platform": "android",
+      "fromMajor": 159,
+      "untilMajor": null,
+      "values": [1, 2, 4, 8],
+      "basis": "Chromium 159 source (chromium-159-android)"
+    },
+    {
+      "browser": "edge",
+      "platform": "desktop",
+      "fromMajor": 79,
+      "untilMajor": 146,
+      "values": [0.25, 0.5, 1, 2, 4, 8],
+      "basis": "BCD api.Navigator.deviceMemory: \"Before Edge 147, reported values were 0.25, 0.5, 1, 2, 4, and 8.\""
+    },
+    {
+      "browser": "edge",
+      "platform": "desktop",
+      "fromMajor": 147,
+      "untilMajor": null,
+      "values": [2, 4, 8, 16, 32],
+      "basis": "BCD api.Navigator.deviceMemory: \"From Edge 147, reported values are 2, 4, 8, 16, and 32.\"; Chromium 159 source (chromium-159-desktop)"
+    }
+  ],
+  "unsupported": ["firefox", "safari"]
+}

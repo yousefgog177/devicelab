@@ -1,0 +1,105 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "getScreenDetails, screen.*",
+        "basis": "x11_display_util.cc builds displays from RandR GetScreenResourcesCurrent and GetMonitors, mapping outputs to monitors",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "getScreenDetails (Window Management)",
+        "basis": "@mdn/browser-compat-data 8.1.14 api.Window.getScreenDetails: firefox version_added false",
+        "value": false
+      },
+      {
+        "api": "screen.*",
+        "basis": "Firefox GTK reads GdkMonitor (ScreenHelperGTK.cpp)",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "virtual-device",
+  "doctor": "DISPLAY session is X11; xrandr --listmonitors works",
+  "id": "xrandr-linux",
+  "limitations": [
+    {
+      "note": "Monitors defined with --setmonitor carry geometry but a virtual output has no real EDID/refresh; refresh-rate-dependent behaviour needs a real or dummy output mode.",
+      "status": "needs-probe"
+    },
+    {
+      "note": "Ubuntu 24.04 defaults to Wayland; grid hosts must pin X11 sessions (or use a compositor's headless virtual monitors) for this mechanism.",
+      "status": "unverified"
+    }
+  ],
+  "mechanism": "xrandr",
+  "needs": [
+    {
+      "kind": "service",
+      "status": "unverified",
+      "value": "X11 session (Xorg with a driver offering spare outputs, or Xvfb/Xdummy) for the browser"
+    },
+    {
+      "kind": "package",
+      "status": "documented",
+      "value": "x11-xserver-utils (xrandr) with RandR 1.5 monitor support (--setmonitor)"
+    },
+    {
+      "kind": "privilege",
+      "status": "unverified",
+      "value": "access to the X display (session user)"
+    }
+  ],
+  "os": "linux",
+  "poc": {
+    "plan": "On Xorg with the dummy driver, define two monitors with --setmonitor, check Chrome getScreenDetails() and Firefox screen geometry; repeat on GNOME Wayland to record what fails.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "display.screens",
+    "display.ref"
+  ],
+  "review": "cross-checked",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://manpages.ubuntu.com/manpages/noble/man1/xrandr.1.html"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "335-360",
+      "path": "ui/base/x/x11_display_util.cc",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "53-56",
+      "path": "widget/gtk/ScreenHelperGTK.cpp",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    },
+    {
+      "kind": "dataset",
+      "name": "@mdn/browser-compat-data api.Window.getScreenDetails",
+      "retrieved": "2026-12-20",
+      "url": "https://github.com/mdn/browser-compat-data/blob/v8.1.14/api/Window.json",
+      "version": "8.1.14"
+    }
+  ],
+  "summary": "On X11, xrandr --newmode/--addmode add modes and --setmonitor defines RandR monitors over (parts of) outputs or none, giving multi-screen geometry without physical displays; under Wayland, xrandr does not control the compositor and a compositor-specific virtual monitor is needed.",
+  "test": "infra-tests/screens-xrandr.spec.ts"
+}

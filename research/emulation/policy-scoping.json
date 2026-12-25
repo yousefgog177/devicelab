@@ -1,0 +1,313 @@
+{
+  "collector": "os-controls",
+  "generated": "2026-12-20",
+  "note": "Where each browser reads enterprise policy on each OS and how devicelab scopes it to one session. status needs-probe: the scope test (apply at the scope, read back from a second session) has not run.",
+  "records": [
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "managed dir",
+          "line": 34,
+          "pattern": "/FILE_PATH_LITERAL\\(\"managed\"\\)/",
+          "text": "FILE_PATH_LITERAL(\"managed\");"
+        },
+        {
+          "found": true,
+          "label": "recommended dir",
+          "line": 36,
+          "pattern": "/FILE_PATH_LITERAL\\(\"recommended\"\\)/",
+          "text": "FILE_PATH_LITERAL(\"recommended\");"
+        },
+        {
+          "found": true,
+          "label": "chrome path",
+          "line": 17,
+          "pattern": "/\"\\/etc\\/opt\\/chrome\\/policies\"/",
+          "text": "const char kPolicyPath[] = \"/etc/opt/chrome/policies\";"
+        },
+        {
+          "found": true,
+          "label": "chromium path",
+          "line": 21,
+          "pattern": "/\"\\/etc\\/chromium\\/policies\"/",
+          "text": "const char kPolicyPath[] = \"/etc/chromium/policies\";"
+        },
+        {
+          "found": true,
+          "label": "cft path",
+          "line": 19,
+          "pattern": "/\"\\/etc\\/opt\\/chrome_for_testing\\/policies\"/",
+          "text": "const char kPolicyPath[] = \"/etc/opt/chrome_for_testing/policies\";"
+        },
+        {
+          "found": true,
+          "label": "DIR_POLICY_FILES",
+          "line": 419,
+          "pattern": "/case chrome::DIR_POLICY_FILES/",
+          "text": "case chrome::DIR_POLICY_FILES: {"
+        },
+        {
+          "found": true,
+          "label": "/etc/opt/chrome/policies/managed",
+          "line": 110,
+          "pattern": "/\\/etc\\/opt\\/chrome\\/policies\\/managed/",
+          "text": "<span class=\"hljs-built_in\">mkdir</span> /etc/opt/chrome/policies/managed"
+        },
+        {
+          "found": true,
+          "label": "CLONE_NEWNS",
+          "line": 86,
+          "pattern": "/CLONE_NEWNS/",
+          "text": "<a href=\"../man2/unshare.2.html\">unshare(2)</a> with the <b>CLONE_NEWNS </b>flag.  When a new mount namespace"
+        },
+        {
+          "found": true,
+          "label": "unshare",
+          "line": 86,
+          "pattern": "/unshare/",
+          "text": "<a href=\"../man2/unshare.2.html\">unshare(2)</a> with the <b>CLONE_NEWNS </b>flag.  When a new mount namespace"
+        }
+      ],
+      "browser": "chromium",
+      "id": "chromium.linux.config-dir",
+      "mechanism": "JSON files in <policy dir>/managed (mandatory) and /recommended; policy dir is /etc/opt/chrome/policies (Chrome), /etc/chromium/policies (Chromium), /etc/opt/chrome_for_testing/policies (CfT). No per-user location",
+      "os": "linux",
+      "perSession": "Per-session mount namespace that bind-mounts a session-specific directory over the policy dir before the browser starts",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "34,36",
+          "path": "components/policy/core/common/config_dir_policy_loader.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "17,21,19",
+          "path": "components/policy/core/common/policy_paths.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "419",
+          "path": "chrome/common/chrome_paths.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://www.chromium.org/administrators/linux-quick-start/"
+        },
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://man7.org/linux/man-pages/man7/mount_namespaces.7.html"
+        }
+      ],
+      "status": "needs-probe",
+      "verification": "anchors-found"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "AppValueIsForced",
+          "line": 127,
+          "pattern": "/AppValueIsForced/",
+          "text": "preferences_->AppValueIsForced(name.get(), application_id_.get());"
+        },
+        {
+          "found": true,
+          "label": "machine-scope test",
+          "line": 132,
+          "pattern": "/IsManagedPolicyAvailableForMachineScope/",
+          "text": "scope = preferences_->IsManagedPolicyAvailableForMachineScope(name.get())"
+        },
+        {
+          "found": true,
+          "label": "default user scope",
+          "line": 130,
+          "pattern": "/PolicyScope scope = POLICY_SCOPE_USER;/",
+          "text": "PolicyScope scope = POLICY_SCOPE_USER;"
+        }
+      ],
+      "browser": "chromium",
+      "id": "chromium.macos.managed-prefs",
+      "mechanism": "CFPreferences: forced (managed) values are mandatory; scope is machine if the managed value is available for machine scope, otherwise user",
+      "os": "macos",
+      "perSession": "One macOS user per session with a user-scoped configuration profile (managed preferences for that user only) for the browser bundle id",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "127,132,130",
+          "path": "components/policy/core/common/policy_loader_mac.mm",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "verification": "anchors-found"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "machine scope = HKLM",
+          "line": 321,
+          "pattern": "/POLICY_SCOPE_MACHINE, HKEY_LOCAL_MACHINE/",
+          "text": "{POLICY_SCOPE_MACHINE, HKEY_LOCAL_MACHINE},"
+        },
+        {
+          "found": true,
+          "label": "user scope = HKCU",
+          "line": 322,
+          "pattern": "/POLICY_SCOPE_USER, HKEY_CURRENT_USER/",
+          "text": "{POLICY_SCOPE_USER, HKEY_CURRENT_USER},"
+        }
+      ],
+      "browser": "chromium",
+      "id": "chromium.windows.registry",
+      "mechanism": "Registry policies, HKLM = machine scope, HKCU = user scope",
+      "os": "windows",
+      "perSession": "One OS user account per session; write the session's policies under that user's HKCU\\Software\\Policies\\<vendor>\\<product> (HKCU read is unconditional in the loader; precedence and any domain-join restriction on HKCU values need a probe)",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "321,322",
+          "path": "components/policy/core/common/policy_loader_win.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "status": "needs-probe",
+      "verification": "anchors-found"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "POLICIES_FILENAME",
+          "line": 22,
+          "pattern": "/const POLICIES_FILENAME = \"policies.json\"/",
+          "text": "const POLICIES_FILENAME = \"policies.json\";"
+        },
+        {
+          "found": true,
+          "label": "SysConfD",
+          "line": 775,
+          "pattern": "/Services\\.dirsvc\\.get\\(\"SysConfD\"/",
+          "text": "let systemConfigFile = Services.dirsvc.get(\"SysConfD\", Ci.nsIFile);"
+        },
+        {
+          "found": true,
+          "label": "XREAppDist",
+          "line": 791,
+          "pattern": "/Services\\.dirsvc\\.get\\(\"XREAppDist\"/",
+          "text": "configFile = Services.dirsvc.get(\"XREAppDist\", Ci.nsIFile);"
+        }
+      ],
+      "browser": "firefox",
+      "id": "firefox.json-file",
+      "mechanism": "policies.json: on Linux (MOZ_SYSTEM_POLICIES builds) SysConfD/policies/policies.json (/etc/firefox/policies); otherwise <install>/distribution/policies.json",
+      "os": "all",
+      "perSession": "Linux: per-session mount namespace over /etc/firefox/policies, or a per-session install copy with its own distribution/policies.json (works on every OS)",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "22,775,791",
+          "path": "toolkit/components/enterprisepolicies/EnterprisePoliciesParent.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "status": "needs-probe",
+      "verification": "anchors-found"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "macOSPoliciesProvider",
+          "line": 198,
+          "pattern": "/new macOSPoliciesProvider\\(\\)/",
+          "text": "provider.push(new macOSPoliciesProvider());"
+        }
+      ],
+      "browser": "firefox",
+      "id": "firefox.macos.prefs",
+      "mechanism": "macOS managed preferences read by macOSPoliciesParser",
+      "os": "macos",
+      "perSession": "One macOS user per session with a user-scoped configuration profile for org.mozilla.firefox",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "198",
+          "path": "toolkit/components/enterprisepolicies/EnterprisePoliciesParent.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "status": "needs-probe",
+      "verification": "anchors-found"
+    },
+    {
+      "anchors": [
+        {
+          "found": true,
+          "label": "WindowsGPOPoliciesProvider",
+          "line": 875,
+          "pattern": "/class WindowsGPOPoliciesProvider/",
+          "text": "class WindowsGPOPoliciesProvider extends PoliciesProvider {"
+        },
+        {
+          "found": true,
+          "label": "HKLM read (overrides HKCU)",
+          "line": 888,
+          "pattern": "/ROOT_KEY_LOCAL_MACHINE/",
+          "text": "this._readData(wrk, wrk.ROOT_KEY_LOCAL_MACHINE);"
+        },
+        {
+          "found": true,
+          "label": "HKCU read",
+          "line": 885,
+          "pattern": "/ROOT_KEY_CURRENT_USER/",
+          "text": "this._readData(wrk, wrk.ROOT_KEY_CURRENT_USER);"
+        }
+      ],
+      "browser": "firefox",
+      "id": "firefox.windows.gpo",
+      "mechanism": "Registry policies: HKCU read first, then HKLM overrides it",
+      "os": "windows",
+      "perSession": "One OS user per session; HKCU\\Software\\Policies\\Mozilla\\Firefox for that user",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "875,888,885",
+          "path": "toolkit/components/enterprisepolicies/EnterprisePoliciesParent.sys.mjs",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "status": "needs-probe",
+      "verification": "anchors-found"
+    }
+  ],
+  "revision": "chromium 159.0.8154.112; firefox FIREFOX_162_0_1_RELEASE"
+}

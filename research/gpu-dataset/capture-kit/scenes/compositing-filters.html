@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devicelab scene: compositing-filters</title>
+<!-- devicelab capture kit DOM scene (kit 0.3.0): CSS filter (blur, drop-shadow, contrast, saturate, hue-rotate,
+     grayscale, sepia, invert, brightness, chains, an SVG filter reference) and backdrop-filter over a fixed pattern. -->
+<style>
+html, body { margin: 0; padding: 0; width: 800px; height: 600px; overflow: hidden; background: #fff; }
+.s { position: absolute; width: 80px; height: 80px; }
+.pic { width: 80px; height: 80px; background: conic-gradient(from 45deg, #e33, #fc3, #3c6, #39f, #93f, #e33); }
+.pic::after { content: ''; position: absolute; left: 28px; top: 28px; width: 24px; height: 24px; background: #000; border: 2px solid #fff; box-sizing: border-box; }
+.bg { position: absolute; left: 8px; top: 300px; width: 784px; height: 290px; background: repeating-linear-gradient(0deg, #000 0 4px, #fff 4px 8px), #fff; }
+.bg2 { position: absolute; left: 8px; top: 300px; width: 784px; height: 290px; background: repeating-linear-gradient(90deg, rgba(255,0,0,.8) 0 10px, rgba(0,0,255,.8) 10px 20px); }
+.bd { position: absolute; top: 320px; width: 120px; height: 120px; border: 1px solid #000; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="turb-free" x="0" y="0" width="1" height="1"><feColorMatrix type="matrix" values="0 0 1 0 0  0 1 0 0 0  1 0 0 0 0  0 0 0 1 0"/><feGaussianBlur stdDeviation="1.5"/></filter>
+  <filter id="morph"><feMorphology operator="dilate" radius="2"/></filter>
+</svg>
+<div class="bg"></div><div class="bg2"></div>
+<div id="root"></div>
+<script>
+const FILTERS = ['none', 'blur(1px)', 'blur(2.5px)', 'blur(6px)', 'drop-shadow(4px 4px 0 #000)', 'drop-shadow(3px 3px 4px rgba(0,0,0,.7))', 'contrast(150%)', 'contrast(40%)',
+  'saturate(300%)', 'saturate(20%)', 'hue-rotate(90deg)', 'grayscale(100%)', 'sepia(100%)', 'invert(100%)', 'brightness(150%)', 'opacity(40%)',
+  'contrast(130%) saturate(150%) hue-rotate(-30deg)', 'grayscale(1) brightness(1.2) blur(1px)', 'url(#turb-free)', 'url(#morph)'];
+const BACKDROP = ['blur(4px)', 'blur(1.5px)', 'grayscale(1)', 'invert(1)', 'contrast(200%) blur(2px)', 'saturate(0) brightness(1.5)'];
+const root = document.getElementById('root');
+FILTERS.forEach((f, i) => { const s = document.createElement('div'); s.className = 's'; s.style.left = `${8 + (i % 10) * 79}px`; s.style.top = `${8 + Math.floor(i / 10) * 140}px`; const p = document.createElement('div'); p.className = 'pic'; p.style.filter = f; s.append(p); root.append(s); });
+BACKDROP.forEach((f, i) => { const b = document.createElement('div'); b.className = 'bd'; b.style.left = `${24 + i * 128}px`; b.style.backdropFilter = f; root.append(b); });
+window.__devicelabScene = { scene: 'compositing-filters', version: 1, ready: (async () => ({ filters: FILTERS, backdropFilters: BACKDROP, backdropFilterSupported: CSS.supports('backdrop-filter', 'blur(1px)') }))() };
+</script>
+</body>
+</html>

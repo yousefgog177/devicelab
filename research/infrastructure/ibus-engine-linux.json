@@ -1,0 +1,67 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "composition events",
+        "basis": "Chromium Linux IME via GTK IM module or Wayland text-input (not source-read)",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "composition events",
+        "basis": "Firefox GTK IM context (not source-read)",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "ime",
+  "doctor": "ibus list-engine includes devicelab",
+  "id": "ibus-engine-linux",
+  "limitations": [],
+  "mechanism": "ibus-engine",
+  "needs": [
+    {
+      "kind": "package",
+      "status": "unverified",
+      "value": "ibus daemon in the session; component XML installed (system component directory, admin) and cache refreshed"
+    },
+    {
+      "kind": "configuration",
+      "status": "unverified",
+      "value": "session uses IBus as input method framework (GTK_IM_MODULE / Wayland text-input via the compositor)"
+    }
+  ],
+  "os": "linux",
+  "poc": {
+    "plan": "Ubuntu 24.04 X11 and Wayland sessions; compare event sequences with ibus-mozc.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "input.keyboardLayout"
+  ],
+  "review": "draft",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://ibus.github.io/docs/ibus-1.5/IBusEngine.html"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://ibus.github.io/docs/ibus-1.5/IBusComponent.html"
+    }
+  ],
+  "summary": "devicelab scriptable IBus engine (IBusEngine subclass handling process-key-event, emitting preedit/commit) described by an IBusComponent XML file, driven over D-Bus/IPC.",
+  "test": "infra-tests/ime-ibus.spec.ts"
+}

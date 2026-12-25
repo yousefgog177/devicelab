@@ -1,0 +1,1107 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "gamepad",
+  "profileFields": [
+    "devices.gamepads"
+  ],
+  "records": [
+    {
+      "api": "Gamepad.axes",
+      "bcd": {
+        "key": "api.Gamepad.axes",
+        "support": {
+          "chrome": {
+            "versionAdded": "21"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "29"
+          },
+          "safari": {
+            "versionAdded": "10.1"
+          }
+        }
+      },
+      "definedOn": "Gamepad",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "gamepad",
+      "hosts": [
+        "Gamepad"
+      ],
+      "interface": "Gamepad",
+      "kind": "idl-attribute",
+      "member": "axes",
+      "profileFields": [
+        "devices.gamepads"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/gamepad/#dom-gamepad-axes"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Gamepad.axes)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/gamepad/#dom-gamepad-axes",
+        "anchorVerified": "verified",
+        "crawled": "19 November 2026",
+        "shortname": "gamepad",
+        "status": "Working Draft",
+        "title": "Gamepad",
+        "trUrl": "https://www.w3.org/TR/gamepad/",
+        "url": "https://w3c.github.io/gamepad/"
+      },
+      "type": "FrozenArray<double>",
+      "valueRules": {
+        "items": "double",
+        "status": "idl-only",
+        "type": "array"
+      },
+      "via": "navigator.getGamepads()",
+      "wpt": [
+        "gamepad/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "gamepad/idlharness-manual.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "gamepad/idlharness.window.js"
+        }
+      ]
+    },
+    {
+      "api": "Gamepad.buttons",
+      "bcd": {
+        "key": "api.Gamepad.buttons",
+        "support": {
+          "chrome": {
+            "versionAdded": "21"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "29"
+          },
+          "safari": {
+            "versionAdded": "10.1"
+          }
+        }
+      },
+      "definedOn": "Gamepad",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "gamepad",
+      "hosts": [
+        "Gamepad"
+      ],
+      "interface": "Gamepad",
+      "kind": "idl-attribute",
+      "member": "buttons",
+      "profileFields": [
+        "devices.gamepads"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/gamepad/#dom-gamepad-buttons"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Gamepad.buttons)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/gamepad/#dom-gamepad-buttons",
+        "anchorVerified": "verified",
+        "crawled": "19 November 2026",
+        "shortname": "gamepad",
+        "status": "Working Draft",
+        "title": "Gamepad",
+        "trUrl": "https://www.w3.org/TR/gamepad/",
+        "url": "https://w3c.github.io/gamepad/"
+      },
+      "type": "FrozenArray<GamepadButton>",
+      "valueRules": {
+        "items": "GamepadButton",
+        "status": "idl-only",
+        "type": "array"
+      },
+      "via": "navigator.getGamepads()",
+      "wpt": [
+        "gamepad/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/gamepad-grants-user-activation-manual.tentative.html"
+        },
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "gamepad/idlharness-manual.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "gamepad/idlharness.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/timestamp-manual.html"
+        }
+      ]
+    },
+    {
+      "api": "Gamepad.connected",
+      "bcd": {
+        "key": "api.Gamepad.connected",
+        "support": {
+          "chrome": {
+            "versionAdded": "25"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "29"
+          },
+          "safari": {
+            "versionAdded": "10.1"
+          }
+        }
+      },
+      "definedOn": "Gamepad",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "gamepad",
+      "hosts": [
+        "Gamepad"
+      ],
+      "interface": "Gamepad",
+      "kind": "idl-attribute",
+      "member": "connected",
+      "profileFields": [
+        "devices.gamepads"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/gamepad/#dom-gamepad-connected"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Gamepad.connected)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/gamepad/#dom-gamepad-connected",
+        "anchorVerified": "verified",
+        "crawled": "19 November 2026",
+        "shortname": "gamepad",
+        "status": "Working Draft",
+        "title": "Gamepad",
+        "trUrl": "https://www.w3.org/TR/gamepad/",
+        "url": "https://w3c.github.io/gamepad/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "via": "navigator.getGamepads()",
+      "wpt": [
+        "gamepad/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/events-manual.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/gamepad-dual-rumble-effect-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/gamepad-grants-user-activation-manual.tentative.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/gamepad-trigger-rumble-effect-manual.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "gamepad/idlharness-manual.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "gamepad/idlharness.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/timestamp-manual.html"
+        }
+      ]
+    },
+    {
+      "api": "Gamepad.id",
+      "bcd": {
+        "key": "api.Gamepad.id",
+        "support": {
+          "chrome": {
+            "versionAdded": "21"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "29"
+          },
+          "safari": {
+            "versionAdded": "10.1"
+          }
+        }
+      },
+      "definedOn": "Gamepad",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "gamepad",
+      "hosts": [
+        "Gamepad"
+      ],
+      "interface": "Gamepad",
+      "kind": "idl-attribute",
+      "member": "id",
+      "profileFields": [
+        "devices.gamepads"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/gamepad/#dom-gamepad-id"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Gamepad.id)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/gamepad/#dom-gamepad-id",
+        "anchorVerified": "verified",
+        "crawled": "19 November 2026",
+        "shortname": "gamepad",
+        "status": "Working Draft",
+        "title": "Gamepad",
+        "trUrl": "https://www.w3.org/TR/gamepad/",
+        "url": "https://w3c.github.io/gamepad/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "string"
+      },
+      "via": "navigator.getGamepads()",
+      "wpt": [
+        "gamepad/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/events-manual.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/gamepad-dual-rumble-effect-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/gamepad-grants-user-activation-manual.tentative.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/gamepad-trigger-rumble-effect-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/getgamepads-polling-manual.html"
+        },
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "gamepad/idlharness-manual.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "gamepad/idlharness.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/timestamp-manual.html"
+        }
+      ]
+    },
+    {
+      "api": "Gamepad.index",
+      "bcd": {
+        "key": "api.Gamepad.index",
+        "support": {
+          "chrome": {
+            "versionAdded": "21"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "29"
+          },
+          "safari": {
+            "versionAdded": "10.1"
+          }
+        }
+      },
+      "definedOn": "Gamepad",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "gamepad",
+      "hosts": [
+        "Gamepad"
+      ],
+      "interface": "Gamepad",
+      "kind": "idl-attribute",
+      "member": "index",
+      "profileFields": [
+        "devices.gamepads"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/gamepad/#dom-gamepad-index"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Gamepad.index)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/gamepad/#dom-gamepad-index",
+        "anchorVerified": "verified",
+        "crawled": "19 November 2026",
+        "shortname": "gamepad",
+        "status": "Working Draft",
+        "title": "Gamepad",
+        "trUrl": "https://www.w3.org/TR/gamepad/",
+        "url": "https://w3c.github.io/gamepad/"
+      },
+      "type": "long",
+      "valueRules": {
+        "range": {
+          "max": 2147483647,
+          "min": -2147483648
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "via": "navigator.getGamepads()",
+      "wpt": [
+        "gamepad/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/events-manual.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/gamepad-dual-rumble-effect-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/gamepad-grants-user-activation-manual.tentative.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/gamepad-trigger-rumble-effect-manual.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "gamepad/idlharness-manual.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "gamepad/idlharness.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/timestamp-manual.html"
+        }
+      ]
+    },
+    {
+      "api": "Gamepad.mapping",
+      "bcd": {
+        "key": "api.Gamepad.mapping",
+        "support": {
+          "chrome": {
+            "versionAdded": "21"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "29"
+          },
+          "safari": {
+            "versionAdded": "10.1"
+          }
+        }
+      },
+      "definedOn": "Gamepad",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "gamepad",
+      "hosts": [
+        "Gamepad"
+      ],
+      "interface": "Gamepad",
+      "kind": "idl-attribute",
+      "member": "mapping",
+      "profileFields": [
+        "devices.gamepads"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/gamepad/#dom-gamepad-mapping"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Gamepad.mapping)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/gamepad/#dom-gamepad-mapping",
+        "anchorVerified": "verified",
+        "crawled": "19 November 2026",
+        "shortname": "gamepad",
+        "status": "Working Draft",
+        "title": "Gamepad",
+        "trUrl": "https://www.w3.org/TR/gamepad/",
+        "url": "https://w3c.github.io/gamepad/"
+      },
+      "type": "GamepadMappingType",
+      "valueRules": {
+        "enum": [
+          "",
+          "standard",
+          "xr-standard"
+        ],
+        "enumName": "GamepadMappingType",
+        "status": "idl-enum",
+        "type": "enum"
+      },
+      "via": "navigator.getGamepads()",
+      "wpt": [
+        "gamepad/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "gamepad/idlharness-manual.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "gamepad/idlharness.window.js"
+        }
+      ]
+    },
+    {
+      "api": "Gamepad.timestamp",
+      "bcd": {
+        "key": "api.Gamepad.timestamp",
+        "support": {
+          "chrome": {
+            "versionAdded": "21"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "29"
+          },
+          "safari": {
+            "versionAdded": "10.1"
+          }
+        }
+      },
+      "definedOn": "Gamepad",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "gamepad",
+      "hosts": [
+        "Gamepad"
+      ],
+      "interface": "Gamepad",
+      "kind": "idl-attribute",
+      "member": "timestamp",
+      "profileFields": [
+        "devices.gamepads"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/gamepad/#dom-gamepad-timestamp"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Gamepad.timestamp)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/gamepad/#dom-gamepad-timestamp",
+        "anchorVerified": "verified",
+        "crawled": "19 November 2026",
+        "shortname": "gamepad",
+        "status": "Working Draft",
+        "title": "Gamepad",
+        "trUrl": "https://www.w3.org/TR/gamepad/",
+        "url": "https://w3c.github.io/gamepad/"
+      },
+      "type": "DOMHighResTimeStamp",
+      "valueRules": {
+        "finite": true,
+        "status": "idl-only",
+        "type": "number"
+      },
+      "via": "navigator.getGamepads()",
+      "wpt": [
+        "gamepad/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "gamepad/idlharness-manual.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "gamepad/idlharness.window.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "gamepad/timestamp-manual.html"
+        }
+      ]
+    },
+    {
+      "api": "Gamepad.touches",
+      "definedOn": "Gamepad",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "gamepad",
+      "hosts": [
+        "Gamepad"
+      ],
+      "interface": "Gamepad",
+      "kind": "idl-attribute",
+      "member": "touches",
+      "profileFields": [
+        "devices.gamepads"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/gamepad/#dom-gamepad-touches"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/gamepad/#dom-gamepad-touches",
+        "anchorVerified": "verified",
+        "crawled": "19 November 2026",
+        "shortname": "gamepad",
+        "status": "Working Draft",
+        "title": "Gamepad",
+        "trUrl": "https://www.w3.org/TR/gamepad/",
+        "url": "https://w3c.github.io/gamepad/"
+      },
+      "type": "FrozenArray<GamepadTouch>",
+      "valueRules": {
+        "items": "GamepadTouch",
+        "status": "idl-only",
+        "type": "array"
+      },
+      "via": "navigator.getGamepads()",
+      "wpt": [
+        "gamepad/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "gamepad/idlharness-manual.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "gamepad/idlharness.window.js"
+        }
+      ]
+    },
+    {
+      "api": "Gamepad.vibrationActuator",
+      "bcd": {
+        "key": "api.Gamepad.vibrationActuator",
+        "support": {
+          "chrome": {
+            "versionAdded": "68"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": "16.4"
+          }
+        }
+      },
+      "definedOn": "Gamepad",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "SameObject"
+      ],
+      "group": "gamepad",
+      "hosts": [
+        "Gamepad"
+      ],
+      "interface": "Gamepad",
+      "kind": "idl-attribute",
+      "member": "vibrationActuator",
+      "profileFields": [
+        "devices.gamepads"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": true,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/gamepad/#dom-gamepad-vibrationactuator"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Gamepad.vibrationActuator)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/gamepad/#dom-gamepad-vibrationactuator",
+        "anchorVerified": "verified",
+        "crawled": "19 November 2026",
+        "shortname": "gamepad",
+        "status": "Working Draft",
+        "title": "Gamepad",
+        "trUrl": "https://www.w3.org/TR/gamepad/",
+        "url": "https://w3c.github.io/gamepad/"
+      },
+      "type": "GamepadHapticActuator",
+      "valueRules": {
+        "interface": "GamepadHapticActuator",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "via": "navigator.getGamepads()",
+      "wpt": [
+        "gamepad/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/gamepad-dual-rumble-effect-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/gamepad-trigger-rumble-effect-manual.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "gamepad/idlharness-manual.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "gamepad/idlharness.window.js"
+        }
+      ]
+    },
+    {
+      "api": "navigator.getGamepads()",
+      "bcd": {
+        "key": "api.Navigator.getGamepads",
+        "support": {
+          "chrome": {
+            "versionAdded": "35"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "29"
+          },
+          "safari": {
+            "versionAdded": "10.1"
+          }
+        }
+      },
+      "definedOn": "Navigator (partial)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "gamepad",
+      "hosts": [
+        "Navigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-operation",
+      "member": "getGamepads",
+      "profileFields": [
+        "devices.gamepads"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "getGamepads()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/gamepad/#dom-navigator-getgamepads"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.getGamepads)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/gamepad/#dom-navigator-getgamepads",
+        "anchorVerified": "verified",
+        "crawled": "19 November 2026",
+        "shortname": "gamepad",
+        "status": "Working Draft",
+        "title": "Gamepad",
+        "trUrl": "https://www.w3.org/TR/gamepad/",
+        "url": "https://w3c.github.io/gamepad/"
+      },
+      "type": "sequence<Gamepad?>",
+      "valueRules": {
+        "items": "Gamepad?",
+        "status": "idl-only",
+        "type": "array"
+      },
+      "wpt": [
+        "gamepad/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/gamepad-default-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/gamepad-dual-rumble-effect-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/gamepad-grants-user-activation-manual.tentative.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/gamepad-trigger-rumble-effect-manual.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "gamepad/getgamepads-polling-manual.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "gamepad/idlharness-manual.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "gamepad/idlharness.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/not-fully-active.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "gamepad/timestamp-manual.html"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "title": "Gamepad"
+}

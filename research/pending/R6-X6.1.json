@@ -1,0 +1,108 @@
+{
+  "track": "R6",
+  "crossCheckId": "X6.1",
+  "recordRef": "research/components/prior-art.json#/records/0",
+  "recordFileKind": "collector-generated (prior-art); record not edited",
+  "record": {
+    "id": "jsdom",
+    "licence": {
+      "declared": "MIT",
+      "detected": [
+        "MIT"
+      ],
+      "files": [
+        {
+          "detected": [
+            "MIT"
+          ],
+          "path": "LICENSE.txt",
+          "sha256": "61ea682a12fd21cda9f0faf9186b15e99de01aa921cc0d529789762946423eab"
+        }
+      ],
+      "status": "found"
+    },
+    "repo": "https://github.com/jsdom/jsdom",
+    "review": "draft",
+    "revision": {
+      "commit": "9ee247c02ae693a29eff4ecd1f610b313d62790b",
+      "kind": "release-tag",
+      "tag": "v31.3.0"
+    },
+    "sources": [
+      {
+        "checked": "2026-12-20",
+        "kind": "source",
+        "path": "LICENSE.txt",
+        "repo": "jsdom/jsdom",
+        "revision": "9ee247c02ae693a29eff4ecd1f610b313d62790b"
+      },
+      {
+        "checked": "2026-12-20",
+        "kind": "source",
+        "path": "package.json",
+        "repo": "jsdom/jsdom",
+        "revision": "9ee247c02ae693a29eff4ecd1f610b313d62790b"
+      }
+    ],
+    "takes": "DOM foundation (living-standard DOM/HTML implementation in JS)"
+  },
+  "firstPass": {
+    "value": {
+      "declared": "MIT",
+      "detected": [
+        "MIT"
+      ],
+      "status": "found"
+    },
+    "sources": [
+      {
+        "checked": "2026-12-20",
+        "kind": "source",
+        "path": "LICENSE.txt",
+        "repo": "jsdom/jsdom",
+        "revision": "9ee247c02ae693a29eff4ecd1f610b313d62790b"
+      },
+      {
+        "checked": "2026-12-20",
+        "kind": "source",
+        "path": "package.json",
+        "repo": "jsdom/jsdom",
+        "revision": "9ee247c02ae693a29eff4ecd1f610b313d62790b"
+      }
+    ]
+  },
+  "crossCheck": {
+    "value": {
+      "declared": "MIT",
+      "fileLicences": [
+        "MIT",
+        "W3C Software and Document License (2023), for CSS Color 4 conversions.js",
+        "Unicode-3.0 (UNICODE LICENSE V3), for bidi character data"
+      ],
+      "githubDetector": "NOASSERTION",
+      "sameFileSha256": "61ea682a12fd21cda9f0faf9186b15e99de01aa921cc0d529789762946423eab"
+    },
+    "sources": [
+      {
+        "kind": "source",
+        "repo": "jsdom/jsdom",
+        "path": "LICENSE.txt",
+        "revision": "9ee247c02ae693a29eff4ecd1f610b313d62790b",
+        "checked": "2026-12-20"
+      },
+      {
+        "kind": "dataset",
+        "name": "GitHub REST /repos/jsdom/jsdom/license",
+        "url": "https://api.github.com/repos/jsdom/jsdom/license",
+        "retrieved": "2026-12-20"
+      },
+      {
+        "kind": "dataset",
+        "name": "npm registry jsdom/latest",
+        "url": "https://registry.npmjs.org/jsdom/latest",
+        "retrieved": "2026-12-20"
+      }
+    ]
+  },
+  "issue": "The collector detects only MIT in LICENSE.txt, but the file also carries W3C and Unicode-3.0 licence texts; licence.detected should list all three (or status should flag a multi-licence file) so attribution covers them."
+}

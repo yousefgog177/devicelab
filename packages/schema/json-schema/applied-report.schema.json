@@ -1,0 +1,469 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/schema/applied-report.json",
+  "$ref": "#/$defs/AppliedReport",
+  "$defs": {
+    "AppliedReport": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "session": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "profile": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "engine": {
+          "$ref": "#/$defs/__schema3"
+        },
+        "entries": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "evidence": {
+          "$ref": "#/$defs/__schema27"
+        },
+        "summary": {
+          "$ref": "#/$defs/__schema38"
+        },
+        "warnings": {
+          "$ref": "#/$defs/__schema39"
+        }
+      },
+      "required": ["schemaVersion", "session", "profile", "engine", "entries", "evidence", "summary", "warnings"],
+      "additionalProperties": {
+        "$ref": "#/$defs/__schema40"
+      }
+    },
+    "__schema0": {
+      "type": "string",
+      "const": "1"
+    },
+    "__schema1": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": ["string", "null"]
+        },
+        "startedAt": {
+          "type": "string"
+        },
+        "endedAt": {
+          "type": "string"
+        },
+        "host": {
+          "type": "object",
+          "properties": {
+            "os": {
+              "type": "string"
+            },
+            "arch": {
+              "type": "string"
+            }
+          },
+          "required": ["os", "arch"],
+          "additionalProperties": {}
+        }
+      },
+      "required": ["id", "host"],
+      "additionalProperties": {}
+    },
+    "__schema2": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "hash": {
+          "type": "string"
+        }
+      },
+      "required": ["id"],
+      "additionalProperties": {}
+    },
+    "__schema3": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["full", "lite"]
+        },
+        "browser": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          },
+          "required": ["name", "version"],
+          "additionalProperties": {}
+        },
+        "gpu": {
+          "type": "object",
+          "properties": {
+            "tier": {
+              "type": "string"
+            }
+          },
+          "required": ["tier"],
+          "additionalProperties": {}
+        }
+      },
+      "required": ["kind"],
+      "additionalProperties": {}
+    },
+    "__schema4": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/ReportEntry"
+      }
+    },
+    "ReportEntry": {
+      "type": "object",
+      "properties": {
+        "requested": {
+          "$ref": "#/$defs/__schema5"
+        },
+        "applied": {
+          "$ref": "#/$defs/__schema6"
+        },
+        "observed": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "expected": {
+          "$ref": "#/$defs/ReportStatus"
+        },
+        "status": {
+          "$ref": "#/$defs/ReportStatus"
+        },
+        "mechanism": {
+          "$ref": "#/$defs/ReportMechanism"
+        },
+        "mechanismDetail": {
+          "$ref": "#/$defs/__schema8"
+        },
+        "verifiedBy": {
+          "$ref": "#/$defs/__schema9"
+        },
+        "evidence": {
+          "$ref": "#/$defs/__schema10"
+        },
+        "sources": {
+          "$ref": "#/$defs/__schema12"
+        },
+        "basis": {
+          "$ref": "#/$defs/Basis"
+        },
+        "fidelity": {
+          "$ref": "#/$defs/Fidelity"
+        },
+        "measurements": {
+          "$ref": "#/$defs/__schema13"
+        },
+        "deviation": {
+          "$ref": "#/$defs/__schema18"
+        },
+        "reason": {
+          "$ref": "#/$defs/__schema19"
+        },
+        "realms": {
+          "$ref": "#/$defs/__schema21"
+        },
+        "dataStatus": {
+          "$ref": "#/$defs/__schema22"
+        },
+        "note": {
+          "$ref": "#/$defs/__schema23"
+        },
+        "delegatedTo": {
+          "$ref": "#/$defs/__schema24"
+        },
+        "source": {
+          "$ref": "#/$defs/__schema25"
+        },
+        "simulatedBy": {
+          "$ref": "#/$defs/__schema26"
+        }
+      },
+      "required": ["requested", "expected", "status", "mechanism", "mechanismDetail", "basis", "fidelity"],
+      "additionalProperties": false
+    },
+    "__schema5": {},
+    "__schema6": {},
+    "__schema7": {},
+    "ReportStatus": {
+      "type": "string",
+      "enum": ["exact", "close", "reported", "approximate", "simulated", "unsupported"],
+      "description": "Does the session deliver the profile value? exact needs current evidence (ADR 0010 section 2)"
+    },
+    "ReportMechanism": {
+      "type": "string",
+      "enum": ["real-component", "native-hook", "data", "implementation", "script-override", "host", "none"]
+    },
+    "__schema8": {
+      "type": "string"
+    },
+    "__schema9": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/VerifiedBy"
+      }
+    },
+    "VerifiedBy": {
+      "type": "string",
+      "enum": ["probe", "wpt", "parity", "netlab", "real-device", "contract"]
+    },
+    "__schema10": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema11"
+      }
+    },
+    "__schema11": {
+      "type": "string",
+      "pattern": "^ev_[A-Za-z0-9_-]+$"
+    },
+    "__schema12": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "Basis": {
+      "type": "string",
+      "enum": ["measured", "public", "inferred", "authored", "none"],
+      "description": "ADR 0010 section 5"
+    },
+    "Fidelity": {
+      "type": "string",
+      "enum": ["exact", "close", "approximate", "predicted", "none"],
+      "description": "ADR 0010 section 5, derived"
+    },
+    "__schema13": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Measurement"
+      }
+    },
+    "Measurement": {
+      "type": "object",
+      "properties": {
+        "corpus": {
+          "$ref": "#/$defs/__schema14"
+        },
+        "metric": {
+          "$ref": "#/$defs/__schema15"
+        },
+        "bound": {
+          "$ref": "#/$defs/__schema16"
+        },
+        "value": {
+          "$ref": "#/$defs/__schema17"
+        }
+      },
+      "required": ["corpus", "metric", "bound"],
+      "additionalProperties": false
+    },
+    "__schema14": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema15": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema16": {
+      "type": "number"
+    },
+    "__schema17": {
+      "type": "number"
+    },
+    "__schema18": {
+      "type": "string"
+    },
+    "__schema19": {
+      "$ref": "#/$defs/Reason"
+    },
+    "Reason": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/ReasonCode"
+        },
+        "detail": {
+          "$ref": "#/$defs/__schema20"
+        }
+      },
+      "required": ["code"],
+      "additionalProperties": false
+    },
+    "ReasonCode": {
+      "type": "string",
+      "enum": [
+        "host-limited",
+        "readback-mismatch",
+        "version-mismatch",
+        "no-evidence",
+        "stale-evidence",
+        "data-version-mismatch",
+        "not-applied",
+        "delegate-missing",
+        "no-mechanism",
+        "mechanism-limited",
+        "unknown-input",
+        "host-workaround"
+      ],
+      "description": "ADR 0010 section 3"
+    },
+    "__schema20": {
+      "type": "string"
+    },
+    "__schema21": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "__schema22": {
+      "$ref": "#/$defs/ReportDataStatus"
+    },
+    "ReportDataStatus": {
+      "type": "string",
+      "enum": [
+        "unverified",
+        "needs-probe",
+        "needs-device",
+        "blocked-licence",
+        "documented",
+        "unsupported",
+        "not-applied",
+        "not-in-data"
+      ]
+    },
+    "__schema23": {
+      "type": "string"
+    },
+    "__schema24": {
+      "type": "string"
+    },
+    "__schema25": {
+      "type": "string"
+    },
+    "__schema26": {
+      "type": "string"
+    },
+    "__schema27": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/EvidenceRecord"
+      }
+    },
+    "EvidenceRecord": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema11"
+        },
+        "kind": {
+          "$ref": "#/$defs/VerifiedBy"
+        },
+        "subject": {
+          "$ref": "#/$defs/__schema28"
+        },
+        "profileHash": {
+          "$ref": "#/$defs/__schema29"
+        },
+        "engineConfig": {
+          "$ref": "#/$defs/__schema30"
+        },
+        "components": {
+          "$ref": "#/$defs/__schema31"
+        },
+        "realms": {
+          "$ref": "#/$defs/__schema32"
+        },
+        "expected": {
+          "$ref": "#/$defs/__schema34"
+        },
+        "observed": {
+          "$ref": "#/$defs/__schema35"
+        },
+        "match": {
+          "$ref": "#/$defs/__schema36"
+        },
+        "at": {
+          "$ref": "#/$defs/__schema37"
+        }
+      },
+      "required": ["id", "kind", "subject", "engineConfig", "realms", "expected", "observed", "match"],
+      "additionalProperties": false
+    },
+    "__schema28": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema29": {
+      "type": "string"
+    },
+    "__schema30": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "__schema31": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "__schema32": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema33"
+      }
+    },
+    "__schema33": {
+      "type": "string"
+    },
+    "__schema34": {},
+    "__schema35": {},
+    "__schema36": {
+      "type": "boolean"
+    },
+    "__schema37": {
+      "type": "string"
+    },
+    "__schema38": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/ReportStatus"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "required": ["exact", "close", "reported", "approximate", "simulated", "unsupported"]
+    },
+    "__schema39": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "__schema40": {}
+  }
+}

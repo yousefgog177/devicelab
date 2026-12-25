@@ -1,0 +1,92 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "navigator.connection, resource timing",
+        "basis": "as Linux",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "resource timing",
+        "basis": "as Linux",
+        "expected": true,
+        "value": "needs-probe"
+      },
+      {
+        "api": "navigator.connection",
+        "basis": "@mdn/browser-compat-data 8.1.14 api.NetworkInformation: firefox version_removed 32",
+        "value": false
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "network-shaping",
+  "doctor": "WinDivert DLL/driver present; agent elevated",
+  "id": "windivert-windows",
+  "limitations": [
+    {
+      "note": "WinDivert diverts and reinjects; it has no built-in shaper, so delay/rate accuracy depends on devicelab's user-mode scheduler.",
+      "status": "documented"
+    },
+    {
+      "note": "Per-session isolation is by filter (ports/process), not by namespace; concurrent sessions on one Windows host share the stack.",
+      "status": "unverified"
+    }
+  ],
+  "mechanism": "windivert",
+  "needs": [
+    {
+      "kind": "privilege",
+      "status": "documented",
+      "value": "Administrator for the calling application"
+    },
+    {
+      "kind": "driver",
+      "status": "documented",
+      "value": "WinDivert.sys (official distribution is digitally signed)"
+    }
+  ],
+  "os": "windows",
+  "poc": {
+    "plan": "Filter by the session browser's process (WinDivert flow/socket layer to learn its ports) and shape; compare with the Linux presets on the network lab.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "network.shaping.preset",
+    "network.shaping.custom",
+    "network.shaping.schedule"
+  ],
+  "review": "cross-checked",
+  "sources": [
+    {
+      "kind": "dataset",
+      "name": "@mdn/browser-compat-data api.NetworkInformation",
+      "retrieved": "2026-12-20",
+      "url": "https://github.com/mdn/browser-compat-data/blob/v8.1.14/api/NetworkInformation.json",
+      "version": "8.1.14"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "README",
+      "repo": "basil00/WinDivert",
+      "revision": "c95732e41cb8500878f7d3e0b5148214d9aac675"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://reqrypt.org/windivert-doc.html"
+    }
+  ],
+  "summary": "WinDivert 2.2: the WinDivert.sys driver below the Windows network stack diverts packets matching a filter to a user-mode process, which delays, drops, reorders or rate-limits them and reinjects with WinDivertSend; devicelab implements the netem-equivalent model in user space.",
+  "test": "infra-tests/net-windivert.spec.ts"
+}

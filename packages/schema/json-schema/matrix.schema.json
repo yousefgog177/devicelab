@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/schema/matrix.json",
+  "$ref": "#/$defs/Matrix",
+  "$defs": {
+    "Matrix": {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "matrix": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "description": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "base": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "axes": {
+          "$ref": "#/$defs/__schema3"
+        },
+        "include": {
+          "$ref": "#/$defs/__schema6"
+        },
+        "exclude": {
+          "$ref": "#/$defs/__schema8"
+        },
+        "idTemplate": {
+          "$ref": "#/$defs/__schema9"
+        },
+        "sample": {
+          "$ref": "#/$defs/__schema10"
+        }
+      },
+      "required": ["matrix", "base", "axes", "idTemplate"],
+      "additionalProperties": false,
+      "title": "devicelab profile matrix"
+    },
+    "__schema0": {
+      "type": "string"
+    },
+    "__schema1": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{3,120}$"
+    },
+    "__schema2": {
+      "type": "string"
+    },
+    "__schema3": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/__schema4"
+      },
+      "additionalProperties": {
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/__schema5"
+        }
+      }
+    },
+    "__schema4": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_-]+)*$"
+    },
+    "__schema5": {},
+    "__schema6": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema7"
+      }
+    },
+    "__schema7": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/__schema4"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/__schema5"
+      }
+    },
+    "__schema8": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema7"
+      }
+    },
+    "__schema9": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema10": {
+      "type": "object",
+      "properties": {
+        "strategy": {
+          "type": "string",
+          "const": "pairwise"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": ["strategy", "seed"],
+      "additionalProperties": false
+    }
+  }
+}

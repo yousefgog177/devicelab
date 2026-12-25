@@ -1,0 +1,688 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "audio-output",
+  "profileFields": [
+    "devices.speakers",
+    "os.name"
+  ],
+  "records": [
+    {
+      "api": "AudioContext.baseLatency",
+      "bcd": {
+        "key": "api.AudioContext.baseLatency",
+        "support": {
+          "chrome": {
+            "versionAdded": "58"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "70"
+          },
+          "safari": {
+            "versionAdded": "14.1"
+          }
+        }
+      },
+      "definedOn": "AudioContext",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "audio-output",
+      "hosts": [
+        "AudioContext"
+      ],
+      "interface": "AudioContext",
+      "kind": "idl-attribute",
+      "member": "baseLatency",
+      "profileFields": [
+        "devices.speakers",
+        "os.name"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://webaudio.github.io/web-audio-api/#dom-audiocontext-baselatency"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.AudioContext.baseLatency)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://webaudio.github.io/web-audio-api/#dom-audiocontext-baselatency",
+        "anchorVerified": "verified",
+        "crawled": "17 November 2026",
+        "shortname": "webaudio-1.1",
+        "specRevision": "42e974ad6a627b8791e75e876dd00a181929ab7f",
+        "status": "Working Draft",
+        "title": "Web Audio API 1.1",
+        "trUrl": "https://www.w3.org/TR/webaudio-1.1/",
+        "url": "https://webaudio.github.io/web-audio-api/"
+      },
+      "type": "double",
+      "valueRules": {
+        "equals": "processing latency from AudioDestinationNode to the audio subsystem",
+        "finite": true,
+        "status": "spec-rule",
+        "type": "number",
+        "unit": "s"
+      },
+      "wpt": [
+        "webaudio/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webaudio/idlharness.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "AudioContext.getOutputTimestamp()",
+      "bcd": {
+        "key": "api.AudioContext.getOutputTimestamp",
+        "support": {
+          "chrome": {
+            "versionAdded": "57"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": "70"
+          },
+          "safari": {
+            "versionAdded": "14.1"
+          }
+        }
+      },
+      "definedOn": "AudioContext",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "audio-output",
+      "hosts": [
+        "AudioContext"
+      ],
+      "interface": "AudioContext",
+      "kind": "idl-operation",
+      "member": "getOutputTimestamp",
+      "profileFields": [
+        "devices.speakers",
+        "os.name"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "getOutputTimestamp()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://webaudio.github.io/web-audio-api/#dom-audiocontext-getoutputtimestamp"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.AudioContext.getOutputTimestamp)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://webaudio.github.io/web-audio-api/#dom-audiocontext-getoutputtimestamp",
+        "anchorVerified": "verified",
+        "crawled": "17 November 2026",
+        "shortname": "webaudio-1.1",
+        "specRevision": "42e974ad6a627b8791e75e876dd00a181929ab7f",
+        "status": "Working Draft",
+        "title": "Web Audio API 1.1",
+        "trUrl": "https://www.w3.org/TR/webaudio-1.1/",
+        "url": "https://webaudio.github.io/web-audio-api/"
+      },
+      "type": "AudioTimestamp",
+      "valueRules": {
+        "interface": "AudioTimestamp",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "webaudio/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webaudio/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "webaudio/the-audio-api/the-audiocontext-interface/audiocontext-getoutputtimestamp-cross-realm.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "webaudio/the-audio-api/the-audiocontext-interface/audiocontext-getoutputtimestamp.html"
+        }
+      ]
+    },
+    {
+      "api": "AudioContext.outputLatency",
+      "bcd": {
+        "key": "api.AudioContext.outputLatency",
+        "support": {
+          "chrome": {
+            "versionAdded": "102"
+          },
+          "edge": {
+            "versionAdded": "102"
+          },
+          "firefox": {
+            "versionAdded": "70"
+          },
+          "safari": {
+            "versionAdded": "18.4"
+          }
+        }
+      },
+      "definedOn": "AudioContext",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "audio-output",
+      "hosts": [
+        "AudioContext"
+      ],
+      "interface": "AudioContext",
+      "kind": "idl-attribute",
+      "member": "outputLatency",
+      "profileFields": [
+        "devices.speakers",
+        "os.name"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://webaudio.github.io/web-audio-api/#dom-audiocontext-outputlatency"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.AudioContext.outputLatency)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://webaudio.github.io/web-audio-api/#dom-audiocontext-outputlatency",
+        "anchorVerified": "verified",
+        "crawled": "17 November 2026",
+        "shortname": "webaudio-1.1",
+        "specRevision": "42e974ad6a627b8791e75e876dd00a181929ab7f",
+        "status": "Working Draft",
+        "title": "Web Audio API 1.1",
+        "trUrl": "https://www.w3.org/TR/webaudio-1.1/",
+        "url": "https://webaudio.github.io/web-audio-api/"
+      },
+      "type": "double",
+      "valueRules": {
+        "equals": "estimated output latency; depends on platform and output device, may change while running",
+        "finite": true,
+        "status": "needs-probe",
+        "type": "number",
+        "unit": "s"
+      },
+      "wpt": [
+        "webaudio/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webaudio/idlharness.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "AudioContext.sinkId",
+      "bcd": {
+        "key": "api.AudioContext.sinkId",
+        "support": {
+          "chrome": {
+            "versionAdded": "110"
+          },
+          "edge": {
+            "versionAdded": "110"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "AudioContext",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "SecureContext"
+      ],
+      "group": "audio-output",
+      "hosts": [
+        "AudioContext"
+      ],
+      "interface": "AudioContext",
+      "kind": "idl-attribute",
+      "member": "sinkId",
+      "profileFields": [
+        "devices.speakers",
+        "os.name"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://webaudio.github.io/web-audio-api/#dom-audiocontext-sinkid"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.AudioContext.sinkId)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://webaudio.github.io/web-audio-api/#dom-audiocontext-sinkid",
+        "anchorVerified": "verified",
+        "crawled": "17 November 2026",
+        "shortname": "webaudio-1.1",
+        "specRevision": "42e974ad6a627b8791e75e876dd00a181929ab7f",
+        "status": "Working Draft",
+        "title": "Web Audio API 1.1",
+        "trUrl": "https://www.w3.org/TR/webaudio-1.1/",
+        "url": "https://webaudio.github.io/web-audio-api/"
+      },
+      "type": "(DOMString or AudioSinkInfo)",
+      "valueRules": {
+        "interface": "(DOMString or AudioSinkInfo)",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "webaudio/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webaudio/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "webaudio/the-audio-api/the-audiocontext-interface/audiocontext-sinkid-constructor.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "webaudio/the-audio-api/the-audiocontext-interface/audiocontext-sinkid-setsinkid.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "webaudio/the-audio-api/the-audiocontext-interface/audiocontext-sinkid-state-change.https.html"
+        }
+      ]
+    },
+    {
+      "api": "AudioDestinationNode.maxChannelCount",
+      "bcd": {
+        "key": "api.AudioDestinationNode.maxChannelCount",
+        "support": {
+          "chrome": {
+            "versionAdded": "27"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "25"
+          },
+          "safari": {
+            "versionAdded": "14.1"
+          }
+        }
+      },
+      "definedOn": "AudioDestinationNode",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "audio-output",
+      "hosts": [
+        "AudioDestinationNode"
+      ],
+      "interface": "AudioDestinationNode",
+      "kind": "idl-attribute",
+      "member": "maxChannelCount",
+      "profileFields": [
+        "devices.speakers",
+        "os.name"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://webaudio.github.io/web-audio-api/#dom-audiodestinationnode-maxchannelcount"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.AudioDestinationNode.maxChannelCount)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://webaudio.github.io/web-audio-api/#dom-audiodestinationnode-maxchannelcount",
+        "anchorVerified": "verified",
+        "crawled": "17 November 2026",
+        "shortname": "webaudio-1.1",
+        "specRevision": "42e974ad6a627b8791e75e876dd00a181929ab7f",
+        "status": "Working Draft",
+        "title": "Web Audio API 1.1",
+        "trUrl": "https://www.w3.org/TR/webaudio-1.1/",
+        "url": "https://webaudio.github.io/web-audio-api/"
+      },
+      "type": "unsigned long",
+      "valueRules": {
+        "range": {
+          "max": 4294967295,
+          "min": 0
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "wpt": [
+        "webaudio/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webaudio/idlharness.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "BaseAudioContext.renderQuantumSize",
+      "bcd": {
+        "key": "api.BaseAudioContext.renderQuantumSize",
+        "support": {
+          "chrome": {
+            "versionAdded": "153"
+          },
+          "edge": {
+            "versionAdded": "153"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "BaseAudioContext",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "audio-output",
+      "hosts": [
+        "BaseAudioContext"
+      ],
+      "interface": "BaseAudioContext",
+      "kind": "idl-attribute",
+      "member": "renderQuantumSize",
+      "profileFields": [
+        "devices.speakers",
+        "os.name"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://webaudio.github.io/web-audio-api/#dom-baseaudiocontext-renderquantumsize"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.BaseAudioContext.renderQuantumSize)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://webaudio.github.io/web-audio-api/#dom-baseaudiocontext-renderquantumsize",
+        "anchorVerified": "verified",
+        "crawled": "17 November 2026",
+        "shortname": "webaudio-1.1",
+        "specRevision": "42e974ad6a627b8791e75e876dd00a181929ab7f",
+        "status": "Working Draft",
+        "title": "Web Audio API 1.1",
+        "trUrl": "https://www.w3.org/TR/webaudio-1.1/",
+        "url": "https://webaudio.github.io/web-audio-api/"
+      },
+      "type": "unsigned long",
+      "valueRules": {
+        "range": {
+          "max": 4294967295,
+          "min": 0
+        },
+        "status": "idl-only",
+        "type": "integer"
+      },
+      "wpt": [
+        "webaudio/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webaudio/idlharness.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "BaseAudioContext.sampleRate",
+      "bcd": {
+        "key": "api.BaseAudioContext.sampleRate",
+        "support": {
+          "chrome": {
+            "versionAdded": "14"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "25"
+          },
+          "safari": {
+            "versionAdded": "6"
+          }
+        }
+      },
+      "definedOn": "BaseAudioContext",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "audio-output",
+      "hosts": [
+        "BaseAudioContext"
+      ],
+      "interface": "BaseAudioContext",
+      "kind": "idl-attribute",
+      "member": "sampleRate",
+      "profileFields": [
+        "devices.speakers",
+        "os.name"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://webaudio.github.io/web-audio-api/#dom-baseaudiocontext-samplerate"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.BaseAudioContext.sampleRate)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://webaudio.github.io/web-audio-api/#dom-baseaudiocontext-samplerate",
+        "anchorVerified": "verified",
+        "crawled": "17 November 2026",
+        "shortname": "webaudio-1.1",
+        "specRevision": "42e974ad6a627b8791e75e876dd00a181929ab7f",
+        "status": "Working Draft",
+        "title": "Web Audio API 1.1",
+        "trUrl": "https://www.w3.org/TR/webaudio-1.1/",
+        "url": "https://webaudio.github.io/web-audio-api/"
+      },
+      "type": "float",
+      "valueRules": {
+        "derivedFrom": "devices.speakers",
+        "equals": "context rate; by default the output device's preferred sample rate",
+        "finite": true,
+        "status": "spec-rule",
+        "type": "number",
+        "unit": "Hz"
+      },
+      "wpt": [
+        "webaudio/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "webaudio/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "webaudio/the-audio-api/the-audioworklet-interface/audioworkletglobalscope-sample-rate.https.html"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "summary": "BaseAudioContext.sampleRate is the rate the context runs at (by default the output device's preferred rate); baseLatency is the processing latency between the destination node and the audio subsystem; outputLatency estimates the time from requesting playback to the device producing the first sample and depends on the platform and connected output device.",
+  "title": "Web Audio values that depend on the output device"
+}

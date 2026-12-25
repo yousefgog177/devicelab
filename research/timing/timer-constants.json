@@ -1,0 +1,2445 @@
+{
+  "collector": "timer-constants",
+  "generated": "2026-12-20",
+  "problems": [],
+  "records": [
+    {
+      "browsers": [
+        "brave"
+      ],
+      "id": "brave.feature.BraveRoundTimeStamps",
+      "matched": "BASE_FEATURE(kBraveRoundTimeStamps, base::FEATURE_DISABLED_BY_DEFAULT);",
+      "name": "kBraveRoundTimeStamps",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "32",
+          "path": "chromium_src/third_party/blink/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "unit": "feature-default",
+      "value": "disabled"
+    },
+    {
+      "browsers": [
+        "brave"
+      ],
+      "id": "brave.time-clamper.round-us",
+      "matched": "kBraveTimerResolutionMicroseconds = 1000;",
+      "name": "kBraveTimerResolutionMicroseconds",
+      "note": "Applies to both coarse and fine resolution only when kBraveRoundTimeStamps is enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "24",
+          "path": "chromium_src/third_party/blink/renderer/core/timing/time_clamper.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "unit": "us",
+      "value": 1000
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.base.leeway.other",
+      "matched": "#else constexpr TimeDelta kDefaultLeeway = Milliseconds(8);",
+      "name": "kDefaultLeeway (non-Windows)",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "28-29",
+          "path": "base/task/task_features.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "ms",
+      "value": 8
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.base.leeway.windows",
+      "matched": "#if BUILDFLAG(IS_WIN) constexpr TimeDelta kDefaultLeeway = Milliseconds(16);",
+      "name": "kDefaultLeeway (Windows)",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "26-27",
+          "path": "base/task/task_features.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "ms",
+      "value": 16
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.base.max-precise-delay",
+      "matched": "kDefaultMaxPreciseDelay = Milliseconds(36);",
+      "name": "kDefaultMaxPreciseDelay",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "35",
+          "path": "base/task/task_features.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "ms",
+      "value": 36
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.dom-timer.max-high-resolution-interval",
+      "matched": "features::kLowerHighResolutionTimerThreshold) ? base::Milliseconds(4) : base::Milliseconds(32);",
+      "name": "GetMaxHighResolutionInterval (default branch)",
+      "note": "Timers shorter than this request a precise (high-resolution) wake-up",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "69-71",
+          "path": "third_party/blink/renderer/core/scheduler/dom_timer.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "ms",
+      "value": 32
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.dom-timer.max-nesting-level",
+      "matched": "kSpecCompliantMaxTimerNestingLevel = 6;",
+      "name": "kSpecCompliantMaxTimerNestingLevel",
+      "note": "Counter starts at 1, so clamp applies when nesting_level_ > 6, i.e. spec nesting level > 5",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "63",
+          "path": "third_party/blink/renderer/core/scheduler/dom_timer.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "count",
+      "value": 6
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.dom-timer.minimum-interval",
+      "matched": "kMinimumInterval = base::Milliseconds(4);",
+      "name": "kMinimumInterval",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "64",
+          "path": "third_party/blink/renderer/core/scheduler/dom_timer.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "ms",
+      "value": 4
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.dom-timer.setinterval-1ms-clamp-gate",
+      "matched": "if (!single_shot && !blink::features::IsSetIntervalWithoutClampEnabled()) { timeout = std::max(timeout, base::Milliseconds(1));",
+      "name": "setInterval 1 ms clamp gated by IsSetIntervalWithoutClampEnabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "369-370",
+          "path": "third_party/blink/renderer/core/scheduler/dom_timer.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "ms",
+      "value": 1
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.feature.AlignWakeUps",
+      "matched": "BASE_FEATURE(kAlignWakeUps, FEATURE_DISABLED_BY_DEFAULT);",
+      "name": "kAlignWakeUps",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "43",
+          "path": "base/task/task_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "feature-default",
+      "value": "disabled"
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.feature.BatterySaverModeAlignWakeUps",
+      "matched": "BASE_FEATURE(kBatterySaverModeAlignWakeUps, base::FEATURE_DISABLED_BY_DEFAULT);",
+      "name": "kBatterySaverModeAlignWakeUps",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "212",
+          "path": "content/public/common/content_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "feature-default",
+      "value": "disabled"
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.feature.IntensiveWakeUpThrottling",
+      "matched": "BASE_FEATURE(kIntensiveWakeUpThrottling, base::FEATURE_ENABLED_BY_DEFAULT);",
+      "name": "kIntensiveWakeUpThrottling",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "922",
+          "path": "third_party/blink/common/features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "feature-default",
+      "value": "enabled"
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.feature.LowerHighResolutionTimerThreshold",
+      "matched": "BASE_FEATURE(kLowerHighResolutionTimerThreshold, base::FEATURE_DISABLED_BY_DEFAULT);",
+      "name": "kLowerHighResolutionTimerThreshold",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "132-133",
+          "path": "third_party/blink/common/features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "feature-default",
+      "value": "disabled"
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.feature.SetIntervalWithoutClamp",
+      "matched": "BASE_FEATURE(kSetIntervalWithoutClamp, base::FEATURE_ENABLED_BY_DEFAULT);",
+      "name": "kSetIntervalWithoutClamp",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2053",
+          "path": "third_party/blink/common/features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "feature-default",
+      "value": "enabled"
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.feature.StopInBackground.desktop",
+      "matched": "BASE_FEATURE(kStopInBackground, \"stop-in-background\", // b/248036988 - Disable this for Chromecast on Android builds to prevent apps // that play audio in the background from stopping. #if BUILDFLAG(I",
+      "name": "kStopInBackground (non-Android branch)",
+      "note": "Enabled by default only on Android (non-Cast, non-desktop-Android)",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2237-2245",
+          "path": "third_party/blink/common/features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "feature-default",
+      "value": "disabled"
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.feature.ThrottleFullscreenVideoActiveTab",
+      "matched": "BASE_FEATURE(kThrottleFullscreenVideoActiveTab, base::FEATURE_DISABLED_BY_DEFAULT);",
+      "name": "kThrottleFullscreenVideoActiveTab",
+      "note": "Energy-saver gated: throttles a visible tab with fullscreen video to 1 Hz timers",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2300-2301",
+          "path": "third_party/blink/common/features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "feature-default",
+      "value": "disabled"
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.feature.ThrottleUnimportantFrameTimers",
+      "matched": "BASE_FEATURE(kThrottleUnimportantFrameTimers, base::FEATURE_DISABLED_BY_DEFAULT);",
+      "name": "kThrottleUnimportantFrameTimers",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2279-2280",
+          "path": "third_party/blink/common/features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "feature-default",
+      "value": "disabled"
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.feature.ThrottleUnimportantFrameTimers.interval",
+      "matched": "\"unimportant_frame_timers_throttled_wake_up_interval_millis\", 32);",
+      "name": "unimportant_frame_timers_throttled_wake_up_interval_millis",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2287-2288",
+          "path": "third_party/blink/common/features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "ms",
+      "value": 32
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.intensive.grace-period-loaded",
+      "matched": "kIntensiveWakeUpThrottling_GracePeriodSecondsLoaded_Default = 60;",
+      "name": "kIntensiveWakeUpThrottling_GracePeriodSecondsLoaded_Default",
+      "note": "Used once the page has finished loading (see GetIntensiveWakeUpThrottlingGracePeriod in features.cc)",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "41",
+          "path": "third_party/blink/renderer/platform/scheduler/common/features.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "s",
+      "value": 60
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.intensive.grace-period-loading",
+      "matched": "kIntensiveWakeUpThrottling_GracePeriodSeconds_Default = 5 * 60;",
+      "name": "kIntensiveWakeUpThrottling_GracePeriodSeconds_Default",
+      "note": "Used while the page is still loading (feature param grace_period_seconds)",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "40",
+          "path": "third_party/blink/renderer/platform/scheduler/common/features.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "s",
+      "value": 300
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.intensive.loaded-uses-short-grace",
+      "matched": "} else { seconds = kIntensiveWakeUpThrottling_GracePeriodSecondsLoaded_Default;",
+      "name": "non-loading pages use the Loaded grace period",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "80-81",
+          "path": "third_party/blink/renderer/platform/scheduler/common/features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "value": true
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.page-scheduler.cpu-budget-fraction",
+      "matched": "kDefaultBackgroundBudgetAsCPUFraction = .01;",
+      "name": "kDefaultBackgroundBudgetAsCPUFraction",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "43",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/page_scheduler_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "fraction",
+      "value": 0.01
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.page-scheduler.cpu-budget-initial",
+      "matched": "kDefaultInitialBackgroundBudgetInSeconds = 1;",
+      "name": "kDefaultInitialBackgroundBudgetInSeconds",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "45",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/page_scheduler_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "s",
+      "value": 1
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.page-scheduler.cpu-budget-max-level",
+      "matched": "kDefaultMaxBackgroundBudgetLevelInSeconds = 3;",
+      "name": "kDefaultMaxBackgroundBudgetLevelInSeconds",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "44",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/page_scheduler_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "s",
+      "value": 3
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.page-scheduler.cpu-throttling-delay",
+      "matched": "kThrottlingDelayAfterBackgrounding = base::Seconds(10);",
+      "name": "kThrottlingDelayAfterBackgrounding",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "49-50",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/page_scheduler_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "s",
+      "value": 10
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.page-scheduler.freeze-delay",
+      "matched": "kDefaultDelayForBackgroundTabFreezing = base::Minutes(1);",
+      "name": "kDefaultDelayForBackgroundTabFreezing",
+      "note": "Only used when kStopInBackground is enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "55-56",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/page_scheduler_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "min",
+      "value": 1
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.page-scheduler.intensive-wakeup-interval",
+      "matched": "kIntensiveThrottledWakeUpInterval = base::Minutes(1);",
+      "name": "kIntensiveThrottledWakeUpInterval",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "55-56",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/page_scheduler_impl.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "min",
+      "value": 1
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.page-scheduler.recent-audio-delay",
+      "matched": "kRecentAudioDelay = base::Seconds(30);",
+      "name": "kRecentAudioDelay",
+      "note": "A page counts as audible for this long after audio stops",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "162",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/page_scheduler_impl.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "s",
+      "value": 30
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.page-scheduler.throttled-wakeup-duration",
+      "matched": "kThrottledWakeUpDuration = base::Milliseconds(3);",
+      "name": "kThrottledWakeUpDuration",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "59",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/page_scheduler_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "ms",
+      "value": 3
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.page-scheduler.throttled-wakeup-interval",
+      "matched": "kDefaultThrottledWakeUpInterval = base::Seconds(1);",
+      "name": "kDefaultThrottledWakeUpInterval",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "51-52",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/page_scheduler_impl.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "s",
+      "value": 1
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.page-scheduler.title-favicon-inhibit",
+      "matched": "kTimeToInhibitIntensiveThrottlingOnTitleOrFaviconUpdate = base::Seconds(3);",
+      "name": "kTimeToInhibitIntensiveThrottlingOnTitleOrFaviconUpdate",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "64",
+          "path": "third_party/blink/renderer/platform/scheduler/main_thread/page_scheduler_impl.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "s",
+      "value": 3
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.switch.disable-background-timer-throttling.effect",
+      "matched": "{wrf::EnableTimerThrottlingForBackgroundTabs, switches::kDisableBackgroundTimerThrottling, false}",
+      "name": "--disable-background-timer-throttling turns off RuntimeEnabledFeature TimerThrottlingForBackgroundTabs",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "342-343",
+          "path": "content/child/runtime_features.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "value": true
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.time-clamper.coarse-us",
+      "matched": "kCoarseResolutionMicroseconds = 100;",
+      "name": "kCoarseResolutionMicroseconds",
+      "note": "performance.now() resolution when not cross-origin isolated",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "23",
+          "path": "third_party/blink/renderer/core/timing/time_clamper.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "us",
+      "value": 100
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.time-clamper.fine-us",
+      "matched": "kFineResolutionMicroseconds = 5;",
+      "name": "kFineResolutionMicroseconds",
+      "note": "performance.now() resolution when cross-origin isolated",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "24",
+          "path": "third_party/blink/renderer/core/timing/time_clamper.h",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "unit": "us",
+      "value": 5
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "chromium.time-clamper.jitter",
+      "matched": "MurmurHash3(clamped_time ^ secret_)",
+      "name": "random per-interval threshold (MurmurHash3 of clamped time xor per-process secret)",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "75",
+          "path": "third_party/blink/renderer/core/timing/time_clamper.cc",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ],
+      "value": true
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.pref.dom.clamp.timeout.nesting.level",
+      "matched": "- name: dom.clamp.timeout.nesting.level type: RelaxedAtomicUint32 value: 5",
+      "name": "dom.clamp.timeout.nesting.level",
+      "prefType": "RelaxedAtomicUint32",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2767-2770",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "pref",
+      "value": 5
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.pref.dom.min_background_timeout_value",
+      "matched": "- name: dom.min_background_timeout_value type: RelaxedAtomicInt32 value: 1000",
+      "name": "dom.min_background_timeout_value",
+      "prefType": "RelaxedAtomicInt32",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4108-4111",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "pref",
+      "value": 1000
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.pref.dom.min_background_timeout_value_without_budget_throttling",
+      "matched": "- name: dom.min_background_timeout_value_without_budget_throttling type: RelaxedAtomicInt32 value: 1000",
+      "name": "dom.min_background_timeout_value_without_budget_throttling",
+      "prefType": "RelaxedAtomicInt32",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4114-4117",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "pref",
+      "value": 1000
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.pref.dom.min_timeout_value",
+      "matched": "- name: dom.min_timeout_value type: RelaxedAtomicInt32 value: 4",
+      "name": "dom.min_timeout_value",
+      "prefType": "RelaxedAtomicInt32",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "4102-4105",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "pref",
+      "value": 4
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.pref.dom.suspend_inactive.enabled",
+      "matched": "- name: dom.suspend_inactive.enabled type: bool value: @IS_ANDROID@",
+      "name": "dom.suspend_inactive.enabled",
+      "prefType": "bool",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "6576-6579",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "pref",
+      "value": "@IS_ANDROID@"
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.pref.dom.timeout.background_budget_regeneration_rate",
+      "matched": "- name: dom.timeout.background_budget_regeneration_rate type: RelaxedAtomicInt32 value: 100",
+      "name": "dom.timeout.background_budget_regeneration_rate",
+      "prefType": "RelaxedAtomicInt32",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5755-5758",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "pref",
+      "value": 100
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.pref.dom.timeout.background_throttling_max_budget",
+      "matched": "- name: dom.timeout.background_throttling_max_budget type: RelaxedAtomicInt32 value: 50",
+      "name": "dom.timeout.background_throttling_max_budget",
+      "prefType": "RelaxedAtomicInt32",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5768-5771",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "pref",
+      "value": 50
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.pref.dom.timeout.budget_throttling_max_delay",
+      "matched": "- name: dom.timeout.budget_throttling_max_delay type: RelaxedAtomicInt32 value: 15000",
+      "name": "dom.timeout.budget_throttling_max_delay",
+      "prefType": "RelaxedAtomicInt32",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5781-5784",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "pref",
+      "value": 15000
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.pref.dom.timeout.defer_during_load",
+      "matched": "- name: dom.timeout.defer_during_load type: bool value: false",
+      "name": "dom.timeout.defer_during_load",
+      "prefType": "bool",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5796-5799",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "pref",
+      "value": false
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.pref.dom.timeout.enable_budget_timer_throttling",
+      "matched": "- name: dom.timeout.enable_budget_timer_throttling type: RelaxedAtomicBool value: true",
+      "name": "dom.timeout.enable_budget_timer_throttling",
+      "prefType": "RelaxedAtomicBool",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5787-5790",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "pref",
+      "value": true
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.pref.dom.timeout.foreground_budget_regeneration_rate",
+      "matched": "- name: dom.timeout.foreground_budget_regeneration_rate type: RelaxedAtomicInt32 value: 1",
+      "name": "dom.timeout.foreground_budget_regeneration_rate",
+      "prefType": "RelaxedAtomicInt32",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5761-5764",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "pref",
+      "value": 1
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.pref.dom.timeout.foreground_throttling_max_budget",
+      "matched": "- name: dom.timeout.foreground_throttling_max_budget type: RelaxedAtomicInt32 value: -1",
+      "name": "dom.timeout.foreground_throttling_max_budget",
+      "prefType": "RelaxedAtomicInt32",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5775-5778",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "pref",
+      "value": -1
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.pref.dom.timeout.max_consecutive_callbacks_ms",
+      "matched": "- name: dom.timeout.max_consecutive_callbacks_ms type: RelaxedAtomicUint32 value: 4",
+      "name": "dom.timeout.max_consecutive_callbacks_ms",
+      "prefType": "RelaxedAtomicUint32",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5818-5821",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "pref",
+      "value": 4
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.pref.dom.timeout.throttling_delay",
+      "matched": "- name: dom.timeout.throttling_delay type: RelaxedAtomicInt32 value: 30000",
+      "name": "dom.timeout.throttling_delay",
+      "prefType": "RelaxedAtomicInt32",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "5830-5833",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "pref",
+      "value": 30000
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.pref.layout.frame_rate",
+      "matched": "- name: layout.frame_rate type: RelaxedAtomicInt32 value: -1",
+      "name": "layout.frame_rate",
+      "prefType": "RelaxedAtomicInt32",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "11987-11990",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "pref",
+      "value": -1
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.pref.layout.throttled_frame_rate",
+      "matched": "- name: layout.throttled_frame_rate type: uint32_t value: 1",
+      "name": "layout.throttled_frame_rate",
+      "prefType": "uint32_t",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "12126-12129",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "pref",
+      "value": 1
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.pref.privacy.reduceTimerPrecision",
+      "matched": "- name: privacy.reduceTimerPrecision type: RelaxedAtomicBool value: true",
+      "name": "privacy.reduceTimerPrecision",
+      "prefType": "RelaxedAtomicBool",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "18759-18762",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "pref",
+      "value": true
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.pref.privacy.reduceTimerPrecision.unconditional",
+      "matched": "- name: privacy.reduceTimerPrecision.unconditional type: RelaxedAtomicBool value: true",
+      "name": "privacy.reduceTimerPrecision.unconditional",
+      "prefType": "RelaxedAtomicBool",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "18768-18771",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "pref",
+      "value": true
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.pref.privacy.resistFingerprinting",
+      "matched": "- name: privacy.resistFingerprinting type: RelaxedAtomicBool value: false",
+      "name": "privacy.resistFingerprinting",
+      "prefType": "RelaxedAtomicBool",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "18781-18784",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "pref",
+      "value": false
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.pref.privacy.resistFingerprinting.reduceTimerPrecision.jitter",
+      "matched": "- name: privacy.resistFingerprinting.reduceTimerPrecision.jitter type: RelaxedAtomicBool value: true",
+      "name": "privacy.resistFingerprinting.reduceTimerPrecision.jitter",
+      "prefType": "RelaxedAtomicBool",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "18849-18852",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "pref",
+      "value": true
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.pref.privacy.resistFingerprinting.reduceTimerPrecision.microseconds",
+      "matched": "- name: privacy.resistFingerprinting.reduceTimerPrecision.microseconds type: RelaxedAtomicUint32 value: 1000",
+      "name": "privacy.resistFingerprinting.reduceTimerPrecision.microseconds",
+      "prefType": "RelaxedAtomicUint32",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "18856-18859",
+          "path": "modules/libpref/init/StaticPrefList.yaml",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "pref",
+      "value": 1000
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.rfp.coi-uses-unconditional",
+      "matched": "aRTPCallerType == RTPCallerType::CrossOriginIsolated) { return UnconditionalAKAHighRes;",
+      "name": "CrossOriginIsolated callers get UnconditionalAKAHighRes",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "900-901",
+          "path": "toolkit/components/resistfingerprinting/nsRFPService.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "value": true
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.rfp.time-atom-ms",
+      "matched": "constexpr double RFP_TIME_ATOM_MS = 16.667;",
+      "name": "RFP_TIME_ATOM_MS",
+      "note": "Minimum resolution under privacy.resistFingerprinting",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "538",
+          "path": "toolkit/components/resistfingerprinting/nsRFPService.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "ms",
+      "value": 16.667
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.rfp.unconditional-us",
+      "matched": "#define RFP_TIMER_UNCONDITIONAL_VALUE 20",
+      "name": "RFP_TIMER_UNCONDITIONAL_VALUE",
+      "note": "Resolution for cross-origin-isolated callers and the unconditional clamp",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "121",
+          "path": "toolkit/components/resistfingerprinting/nsRFPService.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "unit": "us",
+      "value": 20
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.timeout.audio-exempt",
+      "matched": "if (mGlobalObject.IsPlayingAudio()) { return true;",
+      "name": "a window playing audio is active (not throttled)",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "115-116",
+          "path": "dom/base/TimeoutManager.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "value": true
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "gecko.timeout.clamp-comparison",
+      "matched": "aTimeout->mNestingLevel >= StaticPrefs::dom_clamp_timeout_nesting_level()",
+      "name": "clamp applies when mNestingLevel >= dom.clamp.timeout.nesting.level",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "330-331",
+          "path": "dom/base/TimeoutManager.cpp",
+          "repo": "mozilla-firefox/firefox",
+          "revision": "FIREFOX_162_0_1_RELEASE"
+        }
+      ],
+      "value": true
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "playwright.chromium-switch.disable-back-forward-cache",
+      "matched": "'--disable-back-forward-cache', // Avoids surprises like main request not being intercepted during page.goBack().",
+      "name": "--disable-back-forward-cache",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "72",
+          "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "unit": "default-launch-switch",
+      "value": true
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "playwright.chromium-switch.disable-background-timer-throttling",
+      "matched": "'--disable-background-timer-throttling',",
+      "name": "--disable-background-timer-throttling",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "70",
+          "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "unit": "default-launch-switch",
+      "value": true
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "playwright.chromium-switch.disable-backgrounding-occluded-windows",
+      "matched": "'--disable-backgrounding-occluded-windows',",
+      "name": "--disable-backgrounding-occluded-windows",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "71",
+          "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "unit": "default-launch-switch",
+      "value": true
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "playwright.chromium-switch.disable-hang-monitor",
+      "matched": "'--disable-hang-monitor',",
+      "name": "--disable-hang-monitor",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "84",
+          "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "unit": "default-launch-switch",
+      "value": true
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "playwright.chromium-switch.disable-ipc-flooding-protection",
+      "matched": "'--disable-ipc-flooding-protection',",
+      "name": "--disable-ipc-flooding-protection",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "85",
+          "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "unit": "default-launch-switch",
+      "value": true
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "playwright.chromium-switch.disable-renderer-backgrounding",
+      "matched": "'--disable-renderer-backgrounding',",
+      "name": "--disable-renderer-backgrounding",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "88",
+          "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "unit": "default-launch-switch",
+      "value": true
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "playwright.chromium-switch.enable-automation",
+      "matched": "absent",
+      "name": "--enable-automation",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "unit": "default-launch-switch",
+      "value": false
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "playwright.firefox-pref.dom.ipc.processPriorityManager.enabled",
+      "matched": "pref(\"dom.ipc.processPriorityManager.enabled\", false);",
+      "name": "dom.ipc.processPriorityManager.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "428",
+          "path": "browser_patches/firefox/preferences/playwright.cfg",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "unit": "default-profile-pref",
+      "value": false
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "playwright.firefox-pref.dom.min_background_timeout_value",
+      "matched": "absent",
+      "name": "dom.min_background_timeout_value",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "browser_patches/firefox/preferences/playwright.cfg",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "unit": "default-profile-pref",
+      "value": null
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "playwright.firefox-pref.dom.timeout.enable_budget_timer_throttling",
+      "matched": "absent",
+      "name": "dom.timeout.enable_budget_timer_throttling",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "browser_patches/firefox/preferences/playwright.cfg",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "unit": "default-profile-pref",
+      "value": null
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "playwright.firefox-pref.focusmanager.testmode",
+      "matched": "pref(\"focusmanager.testmode\", true);",
+      "name": "focusmanager.testmode",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "96",
+          "path": "browser_patches/firefox/preferences/playwright.cfg",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "unit": "default-profile-pref",
+      "value": true
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "playwright.firefox-pref.threads.lower_mainthread_priority_in_background.enabled",
+      "matched": "pref(\"threads.lower_mainthread_priority_in_background.enabled\", false);",
+      "name": "threads.lower_mainthread_priority_in_background.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "427",
+          "path": "browser_patches/firefox/preferences/playwright.cfg",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "unit": "default-profile-pref",
+      "value": false
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "playwright.firefox-pref.widget.windows.window_occlusion_tracking.enabled",
+      "matched": "pref(\"widget.windows.window_occlusion_tracking.enabled\", false);",
+      "name": "widget.windows.window_occlusion_tracking.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "99",
+          "path": "browser_patches/firefox/preferences/playwright.cfg",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "unit": "default-profile-pref",
+      "value": false
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "puppeteer.chromium-switch.disable-back-forward-cache",
+      "matched": "absent",
+      "name": "--disable-back-forward-cache",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "packages/puppeteer-core/src/node/ChromeLauncher.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "unit": "default-launch-switch",
+      "value": false
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "puppeteer.chromium-switch.disable-background-timer-throttling",
+      "matched": "'--disable-background-timer-throttling',",
+      "name": "--disable-background-timer-throttling",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "221",
+          "path": "packages/puppeteer-core/src/node/ChromeLauncher.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "unit": "default-launch-switch",
+      "value": true
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "puppeteer.chromium-switch.disable-backgrounding-occluded-windows",
+      "matched": "'--disable-backgrounding-occluded-windows',",
+      "name": "--disable-backgrounding-occluded-windows",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "222",
+          "path": "packages/puppeteer-core/src/node/ChromeLauncher.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "unit": "default-launch-switch",
+      "value": true
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "puppeteer.chromium-switch.disable-hang-monitor",
+      "matched": "'--disable-hang-monitor',",
+      "name": "--disable-hang-monitor",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "229",
+          "path": "packages/puppeteer-core/src/node/ChromeLauncher.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "unit": "default-launch-switch",
+      "value": true
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "puppeteer.chromium-switch.disable-ipc-flooding-protection",
+      "matched": "'--disable-ipc-flooding-protection',",
+      "name": "--disable-ipc-flooding-protection",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "231",
+          "path": "packages/puppeteer-core/src/node/ChromeLauncher.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "unit": "default-launch-switch",
+      "value": true
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "puppeteer.chromium-switch.disable-renderer-backgrounding",
+      "matched": "'--disable-renderer-backgrounding',",
+      "name": "--disable-renderer-backgrounding",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "234",
+          "path": "packages/puppeteer-core/src/node/ChromeLauncher.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "unit": "default-launch-switch",
+      "value": true
+    },
+    {
+      "browsers": [
+        "chrome",
+        "edge",
+        "brave"
+      ],
+      "id": "puppeteer.chromium-switch.enable-automation",
+      "matched": "'--enable-automation',",
+      "name": "--enable-automation",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "237",
+          "path": "packages/puppeteer-core/src/node/ChromeLauncher.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "unit": "default-launch-switch",
+      "value": true
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "puppeteer.firefox-pref.dom.ipc.processPriorityManager.enabled",
+      "matched": "absent",
+      "name": "dom.ipc.processPriorityManager.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "packages/browsers/src/browser-data/firefox.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "unit": "default-profile-pref",
+      "value": null
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "puppeteer.firefox-pref.dom.min_background_timeout_value",
+      "matched": "absent",
+      "name": "dom.min_background_timeout_value",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "packages/browsers/src/browser-data/firefox.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "unit": "default-profile-pref",
+      "value": null
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "puppeteer.firefox-pref.dom.timeout.enable_budget_timer_throttling",
+      "matched": "absent",
+      "name": "dom.timeout.enable_budget_timer_throttling",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "packages/browsers/src/browser-data/firefox.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "unit": "default-profile-pref",
+      "value": null
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "puppeteer.firefox-pref.focusmanager.testmode",
+      "matched": "'focusmanager.testmode': true,",
+      "name": "focusmanager.testmode",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "337",
+          "path": "packages/browsers/src/browser-data/firefox.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "unit": "default-profile-pref",
+      "value": true
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "puppeteer.firefox-pref.threads.lower_mainthread_priority_in_background.enabled",
+      "matched": "absent",
+      "name": "threads.lower_mainthread_priority_in_background.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "packages/browsers/src/browser-data/firefox.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "unit": "default-profile-pref",
+      "value": null
+    },
+    {
+      "browsers": [
+        "firefox"
+      ],
+      "id": "puppeteer.firefox-pref.widget.windows.window_occlusion_tracking.enabled",
+      "matched": "absent",
+      "name": "widget.windows.window_occlusion_tracking.enabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "packages/browsers/src/browser-data/firefox.ts",
+          "repo": "puppeteer/puppeteer",
+          "revision": "puppeteer-v26.3.0"
+        }
+      ],
+      "unit": "default-profile-pref",
+      "value": null
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.dom-timer.cross-origin-alignment",
+      "matched": "nonInteractedCrossOriginFrameAlignmentInterval() { return 30_ms; }",
+      "name": "nonInteractedCrossOriginFrameAlignmentInterval",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "55",
+          "path": "Source/WebCore/page/DOMTimer.h",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "ms",
+      "value": 30
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.dom-timer.default-alignment",
+      "matched": "defaultAlignmentInterval() { return 0_s; }",
+      "name": "defaultAlignmentInterval",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "53",
+          "path": "Source/WebCore/page/DOMTimer.h",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "s",
+      "value": 0
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.dom-timer.default-minimum",
+      "matched": "defaultMinimumInterval() { return 4_ms; }",
+      "name": "defaultMinimumInterval",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "51",
+          "path": "Source/WebCore/page/DOMTimer.h",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "ms",
+      "value": 4
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.dom-timer.hidden-alignment",
+      "matched": "hiddenPageAlignmentInterval() { return 1_s; }",
+      "name": "hiddenPageAlignmentInterval",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "56",
+          "path": "Source/WebCore/page/DOMTimer.h",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "s",
+      "value": 1
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.dom-timer.low-power-alignment",
+      "matched": "defaultAlignmentIntervalInLowPowerOrThermallyMitigatedMode() { return 30_ms; }",
+      "name": "defaultAlignmentIntervalInLowPowerOrThermallyMitigatedMode",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "54",
+          "path": "Source/WebCore/page/DOMTimer.h",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "ms",
+      "value": 30
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.dom-timer.max-nesting",
+      "matched": "static constexpr int maxTimerNestingLevel = 10;",
+      "name": "maxTimerNestingLevel",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "59",
+          "path": "Source/WebCore/page/DOMTimer.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "count",
+      "value": 10
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.dom-timer.max-nesting-one-shot",
+      "matched": "maxTimerNestingLevelForOneShotTimers = 10;",
+      "name": "maxTimerNestingLevelForOneShotTimers",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "60",
+          "path": "Source/WebCore/page/DOMTimer.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "count",
+      "value": 10
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.dom-timer.max-nesting-repeating",
+      "matched": "maxTimerNestingLevelForRepeatingTimers = 5;",
+      "name": "maxTimerNestingLevelForRepeatingTimers",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "61",
+          "path": "Source/WebCore/page/DOMTimer.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "count",
+      "value": 5
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.dom-timer.nested-alignment",
+      "matched": "minimumAlignmentForMaximallyNestedTimers() { return 4_ms; }",
+      "name": "minimumAlignmentForMaximallyNestedTimers",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "52",
+          "path": "Source/WebCore/page/DOMTimer.h",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "ms",
+      "value": 4
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.dom-timer.non-observable-min",
+      "matched": "minIntervalForNonUserObservableChangeTimers { 1_s }",
+      "name": "minIntervalForNonUserObservableChangeTimers",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "56",
+          "path": "Source/WebCore/page/DOMTimer.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "s",
+      "value": 1
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.dom-timer.one-shot-min",
+      "matched": "minIntervalForOneShotTimers { 0_ms }",
+      "name": "minIntervalForOneShotTimers",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "57",
+          "path": "Source/WebCore/page/DOMTimer.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "ms",
+      "value": 0
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.dom-timer.repeating-min",
+      "matched": "minIntervalForRepeatingTimers { 1_ms }",
+      "name": "minIntervalForRepeatingTimers",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "58",
+          "path": "Source/WebCore/page/DOMTimer.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "ms",
+      "value": 1
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.frame-rate.aggressive-interval",
+      "matched": "AggressiveThrottlingAnimationInterval { 10_s };",
+      "name": "AggressiveThrottlingAnimationInterval",
+      "note": "Used for OutsideViewport throttling",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "53",
+          "path": "Source/WebCore/platform/graphics/AnimationFrameRate.h",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "s",
+      "value": 10
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.frame-rate.full-speed-fps",
+      "matched": "FullSpeedFramesPerSecond = 60;",
+      "name": "FullSpeedFramesPerSecond",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "56",
+          "path": "Source/WebCore/platform/graphics/AnimationFrameRate.h",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "fps",
+      "value": 60
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.frame-rate.half-speed-fps",
+      "matched": "HalfSpeedThrottlingFramesPerSecond = 30;",
+      "name": "HalfSpeedThrottlingFramesPerSecond",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "57",
+          "path": "Source/WebCore/platform/graphics/AnimationFrameRate.h",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "fps",
+      "value": 30
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.frame-rate.half-speed-reasons",
+      "matched": "halfSpeedThrottlingReasons { ThrottlingReason::LowPowerMode, ThrottlingReason::NonInteractedCrossOriginFrame, ThrottlingReason::VisuallyIdle, ThrottlingReason::AggressiveThermalMitigation };",
+      "name": "halfSpeedThrottlingReasons",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33",
+          "path": "Source/WebCore/platform/graphics/AnimationFrameRate.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "list",
+      "value": "ThrottlingReason::LowPowerMode, ThrottlingReason::NonInteractedCrossOriginFrame, ThrottlingReason::VisuallyIdle, ThrottlingReason::AggressiveThermalMitigation"
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.performance.high-time-precision",
+      "matched": "highTimePrecision() { return Seconds::fromMicroseconds(20);",
+      "name": "Seconds::highTimePrecision (used by Performance::allowHighPrecisionTime)",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "104-106",
+          "path": "Source/WTF/wtf/Seconds.h",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "us",
+      "value": 20
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.performance.time-precision",
+      "matched": "static Seconds timePrecision { 1_ms };",
+      "name": "timePrecision (default)",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "73",
+          "path": "Source/WebCore/page/Performance.cpp",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "ms",
+      "value": 1
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.pref.DOMTimersThrottlingEnabled",
+      "matched": "defaultValue.WebKit: default: true",
+      "name": "DOMTimersThrottlingEnabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "2281-2290",
+          "path": "Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "webkit-preference-default (WebKit key)",
+      "value": {
+        "default": true
+      }
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.pref.HiddenPageCSSAnimationSuspensionEnabled",
+      "matched": "defaultValue.WebKit: \"PLATFORM(COCOA) || PLATFORM(GTK)\": true default: false",
+      "name": "HiddenPageCSSAnimationSuspensionEnabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3654-3663",
+          "path": "Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "webkit-preference-default (WebKit key)",
+      "value": {
+        "PLATFORM(COCOA) || PLATFORM(GTK)": true,
+        "default": false
+      }
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.pref.HiddenPageDOMTimerThrottlingAutoIncreases",
+      "matched": "defaultValue.WebKit: default: false",
+      "name": "HiddenPageDOMTimerThrottlingAutoIncreases",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3667-3676",
+          "path": "Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "webkit-preference-default (WebKit key)",
+      "value": {
+        "default": false
+      }
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.pref.HiddenPageDOMTimerThrottlingEnabled",
+      "matched": "defaultValue.WebKit: \"PLATFORM(COCOA) || PLATFORM(GTK)\": true default: false",
+      "name": "HiddenPageDOMTimerThrottlingEnabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "3680-3691",
+          "path": "Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "webkit-preference-default (WebKit key)",
+      "value": {
+        "PLATFORM(COCOA) || PLATFORM(GTK)": true,
+        "default": false
+      }
+    },
+    {
+      "browsers": [
+        "safari"
+      ],
+      "id": "webkit.pref.PreferPageRenderingUpdatesNear60FPSEnabled",
+      "matched": "defaultValue.WebKit: \"PLATFORM(VISION)\": false default: true",
+      "name": "PreferPageRenderingUpdatesNear60FPSEnabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "6521-6533",
+          "path": "Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+          "repo": "WebKit/WebKit",
+          "revision": "WebKit-7625.2.8.18.3"
+        }
+      ],
+      "unit": "webkit-preference-default (WebKit key)",
+      "value": {
+        "PLATFORM(VISION)": false,
+        "default": true
+      }
+    }
+  ],
+  "revision": "brave@v1.101.67 chromium@159.0.8154.112 gecko@FIREFOX_162_0_1_RELEASE playwright@v1.66.1 puppeteer@puppeteer-v26.3.0 webkit@WebKit-7625.2.8.18.3"
+}

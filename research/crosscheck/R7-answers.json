@@ -1,0 +1,135 @@
+[
+  {
+    "id": "X7.1",
+    "question": "V8 revision and version shipped by Chrome 159.0.8154.112 and by Brave 1.101.67 (Chromium 159.0.8154.113)",
+    "answer": { "chrome-159.0.8154.112": { "revision": "ac27cdef9f6b34eb0df0842974001cc4fcca4dbc", "version": "15.9.128.73" }, "brave-1.101.67": { "chromiumTag": "159.0.8154.113", "revision": "ac27cdef9f6b34eb0df0842974001cc4fcca4dbc", "version": "15.9.128.73" } },
+    "sources": [
+      { "kind": "dataset", "name": "ChromiumDash fetch_releases (hashes per release)", "url": "https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Windows&num=10", "retrieved": "2026-12-20" },
+      { "kind": "source", "repo": "v8/v8 (chromium.googlesource.com)", "path": "include/v8-version.h", "revision": "ac27cdef9f6b34eb0df0842974001cc4fcca4dbc", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "brave/brave-core", "path": "package.json (config.projects.chrome.tag)", "revision": "v1.101.67", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X7.2",
+    "question": "Skia revision and milestone for Chrome 159.0.8154.112",
+    "answer": { "revision": "9512aca3e71f1f5b9d8148e3936b43e7213d3c91", "SK_MILESTONE": 159 },
+    "sources": [
+      { "kind": "dataset", "name": "ChromiumDash fetch_releases", "url": "https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Windows&num=10", "retrieved": "2026-12-20" },
+      { "kind": "source", "repo": "skia/skia", "path": "include/core/SkMilestone.h", "revision": "9512aca3e71f1f5b9d8148e3936b43e7213d3c91", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X7.3",
+    "question": "ANGLE and Dawn revisions for Chrome 159.0.8154.112",
+    "answer": { "angle": "a7c669049dfa4981aa817c3132148d7e765645e2", "dawn": "0538bada48babf48af3401c0a34706536fd46a3d", "note": "Dawn changed between 159.0.8154.110 (0628d9c2…) and .112; .113 (Brave base) has the same Dawn as .112" },
+    "sources": [
+      { "kind": "dataset", "name": "ChromiumDash fetch_releases", "url": "https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Windows&num=10", "retrieved": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X7.4",
+    "question": "ICU revision and version in Chrome 159 (third_party/icu), and its licence",
+    "answer": { "revision": "d3c612f4414600bd06a68db89944df130b5bc248", "version": "78.2 (U_ICU_VERSION in uvernum.h; README.chromium says 78-2)", "bundledTzVersion": "2026f (source/data/misc/zoneinfo64.txt)", "licenceFile": "LICENSE (UNICODE LICENSE V3)", "spdx": "Unicode-3.0", "readmeLicenceField": "MIT, BSD-2-Clause, BSD-3-Clause, HPND-sell-variant, ICU, MIT-0, NAIST-2003, Unicode-3.0" },
+    "sources": [
+      { "kind": "source", "repo": "chromium/deps/icu", "path": "source/common/unicode/uvernum.h; source/data/misc/zoneinfo64.txt; LICENSE; README.chromium", "revision": "d3c612f4414600bd06a68db89944df130b5bc248", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X7.5",
+    "question": "HarfBuzz version in Chrome 159 and Firefox 162, and its licence",
+    "answer": { "chrome-159": { "revision": "316e8022228475d7cf35c2b08f6acd5ebf93da57", "version": "15.1.0" }, "firefox-162": { "version": "15.1.0 (gfx/harfbuzz/src/hb-version.h)" }, "licence": "\"Old MIT\" per COPYING (SPDX MIT-Modern-Variant)" },
+    "sources": [
+      { "kind": "source", "repo": "external/github.com/harfbuzz/harfbuzz", "path": "meson.build; COPYING", "revision": "316e8022228475d7cf35c2b08f6acd5ebf93da57", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "mozilla-firefox/firefox", "path": "gfx/harfbuzz/src/hb-version.h", "revision": "FIREFOX_162_0_1_RELEASE", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X7.6",
+    "question": "FreeType version in Chrome 159 and Firefox 162",
+    "answer": { "chrome-159": { "revision": "a5877f48fff8dd6cf8d53c505ce055499376aee2", "version": "2.15.0" }, "firefox-162": { "version": "2.15.0 (modules/freetype2)" }, "licence": "FTL OR GPL-2.0-or-later (LICENSE.TXT)" },
+    "sources": [
+      { "kind": "source", "repo": "chromium/src/third_party/freetype2", "path": "include/freetype/freetype.h", "revision": "a5877f48fff8dd6cf8d53c505ce055499376aee2", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "mozilla-firefox/firefox", "path": "modules/freetype2/include/freetype/freetype.h", "revision": "FIREFOX_162_0_1_RELEASE", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X7.7",
+    "question": "dav1d version in Chrome 159 and Firefox 162, and its licence",
+    "answer": { "chrome-159": { "revision": "4e3ab21fbbf84a4bd283ea27f96287fcd7c228c1", "version": "1.5.4" }, "firefox-162": { "version": "1.5.4 (third_party/dav1d/meson.build)" }, "licence": "BSD-2-Clause" },
+    "sources": [
+      { "kind": "source", "repo": "external/github.com/videolan/dav1d", "path": "meson.build; COPYING", "revision": "4e3ab21fbbf84a4bd283ea27f96287fcd7c228c1", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "mozilla-firefox/firefox", "path": "third_party/dav1d/meson.build", "revision": "FIREFOX_162_0_1_RELEASE", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X7.8",
+    "question": "libvpx and libwebp revisions and versions in Chrome 159",
+    "answer": { "libvpx": { "revision": "9b43d01d84dd08d99d9db9fcbdbe3d8095d30856", "version": "1.17.0 (latest CHANGELOG entry; the revision may be past the tag)" }, "libwebp": { "revision": "68dd1c3040d500f56fe7ffb754b1813fb64b5887", "version": "1.6.0 (configure.ac AC_INIT)" } },
+    "sources": [
+      { "kind": "source", "repo": "webm/libvpx", "path": "CHANGELOG", "revision": "9b43d01d84dd08d99d9db9fcbdbe3d8095d30856", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "webm/libwebp", "path": "configure.ac", "revision": "68dd1c3040d500f56fe7ffb754b1813fb64b5887", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X7.9",
+    "question": "BoringSSL revision in Chrome 159 and its licence",
+    "answer": { "revision": "7968531b8f882e3ab4c38fac8d8674231f40442e", "licence": "Apache-2.0 (LICENSE)" },
+    "sources": [
+      { "kind": "source", "repo": "chromium/src", "path": "DEPS (boringssl_revision)", "revision": "159.0.8154.112", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "boringssl", "path": "LICENSE", "revision": "7968531b8f882e3ab4c38fac8d8674231f40442e", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X7.10",
+    "question": "ICU, NSS and NSPR versions in Firefox 162.0.1",
+    "answer": { "icu": "78.3", "nss": "3.134 (NSS_3_134_RTM)", "nspr": "4.40" },
+    "sources": [
+      { "kind": "source", "repo": "mozilla-firefox/firefox", "path": "intl/icu/source/common/unicode/uvernum.h; security/nss/lib/nss/nss.h; security/nss/TAG-INFO; nsprpub/pr/include/prinit.h", "revision": "FIREFOX_162_0_1_RELEASE", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X7.11",
+    "question": "wgpu and neqo revisions in Firefox 162.0.1",
+    "answer": { "wgpu": { "version": "30.0.0 (wgpu-core, wgpu-hal, wgpu-types, naga)", "revision": "4fe54b0207a2ec7e0d65af900b1218b3c1529699" }, "neqo": { "version": "0.36.0", "tag": "v0.36.0", "revision": "e1666352c12a249dacb37927643985e76b7936c1" } },
+    "sources": [
+      { "kind": "source", "repo": "mozilla-firefox/firefox", "path": "Cargo.lock", "revision": "FIREFOX_162_0_1_RELEASE", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X7.12",
+    "question": "Which upstream CI prebuilt binaries exist for V8 (rusty_v8), wgpu (wgpu-native) and Cronet (Google Maven), and do they match the M1 browsers' revisions?",
+    "answer": { "rusty_v8": { "latest": "v158.1.0 (2026-12-08)", "v8": "15.8.62.23", "matchesChrome159": false }, "wgpu-native": { "latest": "v29.0.1.1 (2026-06-23)", "matchesFirefox162": false, "note": "Firefox 162 uses wgpu 30.0.0 at a git rev" }, "cronet": { "maven": "org.chromium.net cronet-embedded: newest Chromium-numbered version 143.7445.0; later releases use a 500.x scheme (500.0.1, 500.0.2, 500.1.0)", "matchesChrome159": false } },
+    "sources": [
+      { "kind": "dataset", "name": "GitHub releases denoland/rusty_v8", "url": "https://api.github.com/repos/denoland/rusty_v8/releases/latest", "retrieved": "2026-12-20" },
+      { "kind": "source", "repo": "denoland/v8 (rusty_v8 v158.1.0 submodule)", "path": "include/v8-version.h", "revision": "297f7771e10071f09a77a53b3d1955957e4ceca5", "checked": "2026-12-20" },
+      { "kind": "dataset", "name": "GitHub releases gfx-rs/wgpu-native", "url": "https://api.github.com/repos/gfx-rs/wgpu-native/releases/latest", "retrieved": "2026-12-20" },
+      { "kind": "vendor-doc", "url": "https://dl.google.com/android/maven2/org/chromium/net/group-index.xml", "retrieved": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X7.13",
+    "question": "UA stylesheet locations per engine and one shared rule",
+    "answer": { "chromium-159": { "dir": "third_party/blink/renderer/core/html/resources/", "sheets": ["android.css", "capability_element.css", "forced_colors.css", "html.css", "input_multiple_fields.css", "linux.css", "quirks.css"], "html.css sha256": "6d34730a7211efdc92f490b398f0935ccd82a371ed2958d181b390f47acfbd9a" }, "gecko-162": { "sheets": ["layout/style/res/html.css", "layout/style/res/forms.css", "layout/style/res/ua.css", "layout/style/res/quirk.css"], "html.css sha256": "39dee31445b3adc47a28d7cb2823818497174e88ecb63fddf88c7ab27f583cf3" }, "bodyRule": "body { display: block; margin: 8px } in both Blink and Gecko html.css", "markRule": "mark { background(-color): Mark; color: MarkText } in both", "webkit": "not fetched (raw.githubusercontent rate-limited)" },
+    "sources": [
+      { "kind": "source", "repo": "chromium/src (gitiles)", "path": "third_party/blink/renderer/core/html/resources/", "revision": "159.0.8154.112", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "mozilla-firefox/firefox", "path": "layout/style/res/", "revision": "FIREFOX_162_0_1_RELEASE", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X7.14",
+    "question": "CSS property table facts (Chromium 159 css_properties.json5 vs spec): accent-color, text-wrap-mode, aspect-ratio, caret-color",
+    "answer": { "spec": { "accent-color": { "initial": "auto", "inherited": true, "animation": "by computed value type" }, "caret-color": { "initial": "auto", "inherited": true, "animation": "by computed value" }, "text-wrap-mode": { "initial": "wrap", "inherited": true, "animation": "discrete" }, "aspect-ratio": { "initial": "auto", "inherited": false, "animation": "by computed value" } }, "chromium-159": { "accent-color": { "inherited": true, "interpolable": true }, "caret-color": { "inherited": true, "interpolable": true }, "text-wrap-mode": { "inherited": true, "interpolable": false }, "aspect-ratio": { "inherited": false, "interpolable": true } }, "chromiumTableSize": "836 entries in data[]; 149 with longhands (shorthands); 126 alias/surrogate entries; 561 other longhands, 32 of them -internal-" },
+    "sources": [
+      { "kind": "dataset", "name": "w3c/webref curated ed/css (css-ui.json, css-text-4.json, css-sizing-4.json)", "url": "https://github.com/w3c/webref/tree/curated/ed/css", "retrieved": "2026-12-20" },
+      { "kind": "source", "repo": "chromium/src (gitiles)", "path": "third_party/blink/renderer/core/css/css_properties.json5", "revision": "159.0.8154.112", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X7.15",
+    "question": "V8 licence at the Chrome 159 revision",
+    "answer": { "spdx": "BSD-3-Clause", "note": "V8's LICENSE lists externally maintained libraries; V8's own code is BSD-3-Clause (LICENSE.v8)" },
+    "sources": [
+      { "kind": "source", "repo": "v8/v8", "path": "LICENSE", "revision": "ac27cdef9f6b34eb0df0842974001cc4fcca4dbc", "checked": "2026-12-20" }
+    ]
+  }
+]

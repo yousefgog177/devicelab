@@ -1,0 +1,89 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "getScreenDetails, screen.*, matchMedia(resolution), rAF rate",
+        "basis": "IDD monitors are ordinary desktop monitors to user mode (Chromium Windows screen enumeration not source-read)",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "getScreenDetails (Window Management)",
+        "basis": "@mdn/browser-compat-data 8.1.14 api.Window.getScreenDetails: firefox version_added false",
+        "value": false
+      },
+      {
+        "api": "screen.* / window placement",
+        "basis": "not source-read",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "virtual-device",
+  "doctor": "IDD package installed; requested monitor count visible via EnumDisplayMonitors",
+  "id": "iddcx-windows",
+  "limitations": [
+    {
+      "note": "IDDs must not use GDI/windowing/OpenGL/Vulkan; presentation is through IddCx swap chains, so GPU composition path differs from a directly attached monitor.",
+      "status": "documented"
+    },
+    {
+      "note": "Whether VSync/rAF pacing on an IDD monitor follows the reported refresh rate needs measuring (feeds R11).",
+      "status": "needs-probe"
+    }
+  ],
+  "mechanism": "iddcx",
+  "needs": [
+    {
+      "kind": "driver",
+      "status": "documented",
+      "value": "devicelab IDD (UMDF 2, IddCx)"
+    },
+    {
+      "kind": "signing",
+      "status": "unverified",
+      "value": "driver package signing (test-signing on grid hosts)"
+    },
+    {
+      "kind": "privilege",
+      "status": "unverified",
+      "value": "Administrator to install"
+    }
+  ],
+  "os": "windows",
+  "poc": {
+    "plan": "Build from the IddCx sample, add 2 virtual monitors (2560x1440@144 at 125% and 1920x1080@60), check getScreenDetails() geometry, devicePixelRatio, isPrimary and rAF cadence when the window sits on each monitor.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "display.screens",
+    "performance.refreshRate"
+  ],
+  "review": "cross-checked",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/indirect-display-driver-model-overview"
+    },
+    {
+      "kind": "dataset",
+      "name": "@mdn/browser-compat-data api.Window.getScreenDetails",
+      "retrieved": "2026-12-20",
+      "url": "https://github.com/mdn/browser-compat-data/blob/v8.1.14/api/Window.json",
+      "version": "8.1.14"
+    }
+  ],
+  "summary": "An Indirect Display Driver (UMDF, IddCx class extension) reports virtual monitors with EDID/mode descriptions and receives desktop images as DirectX surfaces; used for multi-screen layouts and refresh rates the host lacks physically.",
+  "test": "infra-tests/screens-idd.spec.ts"
+}

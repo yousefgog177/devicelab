@@ -1,0 +1,46 @@
+{
+  "os": "ubuntu-24.04",
+  "fontSet": "fonts/ubuntu-24.04",
+  "defaults": {
+    "chromium": {
+      "standard": "Times New Roman",
+      "serif": "Times New Roman",
+      "sans-serif": "Arial",
+      "monospace": "Monospace",
+      "cursive": "Comic Sans MS",
+      "fantasy": "Impact",
+      "math": "Latin Modern Math"
+    },
+    "gecko": {
+      "serif": "serif",
+      "sans-serif": "sans-serif",
+      "monospace": "monospace",
+      "cursive": "cursive",
+      "emoji": "Noto Color Emoji, Twemoji Mozilla",
+      "defaultGeneric": "serif"
+    }
+  },
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "chrome/app/resources/locale_settings_linux.grd",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "2670-2817",
+      "path": "modules/libpref/init/all.js",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    }
+  ],
+  "review": "cross-checked",
+  "files": null,
+  "manifest": null,
+  "status": "needs-probe",
+  "referenceHost": true,
+  "probe": "Extend fonts-inventory with the Linux walk (/usr/share/fonts, /usr/local/share/fonts, ~/.local/share/fonts) plus `fc-match` for each generic family and script on a clean Ubuntu 24.04 desktop image; Chromium \"Monospace\" and Gecko \"serif\"/\"sans-serif\" resolve through fontconfig, so the effective family is only known from the probe."
+}

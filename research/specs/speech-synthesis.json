@@ -1,0 +1,821 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "speech-synthesis",
+  "profileFields": [
+    "os.name",
+    "os.version",
+    "locale"
+  ],
+  "records": [
+    {
+      "api": "SpeechSynthesis.getVoices()",
+      "bcd": {
+        "key": "api.SpeechSynthesis.getVoices",
+        "support": {
+          "chrome": {
+            "versionAdded": "33"
+          },
+          "edge": {
+            "versionAdded": "14"
+          },
+          "firefox": {
+            "versionAdded": "49"
+          },
+          "safari": {
+            "versionAdded": "7"
+          }
+        }
+      },
+      "definedOn": "SpeechSynthesis",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "speech-synthesis",
+      "hosts": [
+        "SpeechSynthesis"
+      ],
+      "interface": "SpeechSynthesis",
+      "kind": "idl-operation",
+      "member": "getVoices",
+      "profileFields": [
+        "os.name",
+        "os.version",
+        "locale"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "getVoices()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://webaudio.github.io/web-speech-api/#dom-speechsynthesis-getvoices"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.SpeechSynthesis.getVoices)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://webaudio.github.io/web-speech-api/#dom-speechsynthesis-getvoices",
+        "anchorVerified": "verified",
+        "crawled": "27 October 2026",
+        "shortname": "speech-api",
+        "specRevision": "3c9c3f88c4905ec8cb5585b2521a5879f8153ac9",
+        "status": "Draft Community Group Report",
+        "title": "Web Speech API",
+        "url": "https://webaudio.github.io/web-speech-api/"
+      },
+      "type": "sequence<SpeechSynthesisVoice>",
+      "valueRules": {
+        "items": "SpeechSynthesisVoice",
+        "status": "idl-only",
+        "type": "array"
+      },
+      "wpt": [
+        "speech-api/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "speech-api/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "speech-api/SpeechSynthesisUtterance-volume-manual.html"
+        }
+      ]
+    },
+    {
+      "api": "SpeechSynthesisVoice.default",
+      "bcd": {
+        "key": "api.SpeechSynthesisVoice.default",
+        "support": {
+          "chrome": {
+            "versionAdded": "33"
+          },
+          "edge": {
+            "versionAdded": "14"
+          },
+          "firefox": {
+            "versionAdded": "49"
+          },
+          "safari": {
+            "versionAdded": "7"
+          }
+        }
+      },
+      "definedOn": "SpeechSynthesisVoice",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "speech-synthesis",
+      "hosts": [
+        "SpeechSynthesisVoice"
+      ],
+      "interface": "SpeechSynthesisVoice",
+      "kind": "idl-attribute",
+      "member": "default",
+      "profileFields": [
+        "os.name",
+        "os.version",
+        "locale"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://webaudio.github.io/web-speech-api/#dom-speechsynthesisvoice-default"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.SpeechSynthesisVoice.default)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://webaudio.github.io/web-speech-api/#dom-speechsynthesisvoice-default",
+        "anchorVerified": "verified",
+        "crawled": "27 October 2026",
+        "shortname": "speech-api",
+        "specRevision": "3c9c3f88c4905ec8cb5585b2521a5879f8153ac9",
+        "status": "Draft Community Group Report",
+        "title": "Web Speech API",
+        "url": "https://webaudio.github.io/web-speech-api/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "via": "SpeechSynthesis.getVoices()",
+      "wpt": [
+        "speech-api/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "speech-api/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "speech-api/SpeechSynthesisUtterance-basics.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "speech-api/SpeechSynthesisUtterance-volume-manual.html"
+        }
+      ]
+    },
+    {
+      "api": "SpeechSynthesisVoice.lang",
+      "bcd": {
+        "key": "api.SpeechSynthesisVoice.lang",
+        "support": {
+          "chrome": {
+            "versionAdded": "33"
+          },
+          "edge": {
+            "versionAdded": "14"
+          },
+          "firefox": {
+            "versionAdded": "49"
+          },
+          "safari": {
+            "versionAdded": "7"
+          }
+        }
+      },
+      "definedOn": "SpeechSynthesisVoice",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "speech-synthesis",
+      "hosts": [
+        "SpeechSynthesisVoice"
+      ],
+      "interface": "SpeechSynthesisVoice",
+      "kind": "idl-attribute",
+      "member": "lang",
+      "profileFields": [
+        "os.name",
+        "os.version",
+        "locale"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://webaudio.github.io/web-speech-api/#dom-speechsynthesisvoice-lang"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.SpeechSynthesisVoice.lang)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://webaudio.github.io/web-speech-api/#dom-speechsynthesisvoice-lang",
+        "anchorVerified": "verified",
+        "crawled": "27 October 2026",
+        "shortname": "speech-api",
+        "specRevision": "3c9c3f88c4905ec8cb5585b2521a5879f8153ac9",
+        "status": "Draft Community Group Report",
+        "title": "Web Speech API",
+        "url": "https://webaudio.github.io/web-speech-api/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "string"
+      },
+      "via": "SpeechSynthesis.getVoices()",
+      "wpt": [
+        "speech-api/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "speech-api/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "speech-api/SpeechRecognition-availableOnDevice.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "speech-api/SpeechRecognition-basics.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "speech-api/SpeechRecognition-concurrentMediaStreamTrack-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "speech-api/SpeechRecognition-installOnDevice.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "speech-api/SpeechRecognition-mediaStreamTrack-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "speech-api/SpeechRecognition-onresult-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "speech-api/SpeechRecognition-phrases-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "speech-api/SpeechSynthesisUtterance-basics.https.html"
+        }
+      ]
+    },
+    {
+      "api": "SpeechSynthesisVoice.localService",
+      "bcd": {
+        "key": "api.SpeechSynthesisVoice.localService",
+        "support": {
+          "chrome": {
+            "versionAdded": "33"
+          },
+          "edge": {
+            "versionAdded": "14"
+          },
+          "firefox": {
+            "versionAdded": "49"
+          },
+          "safari": {
+            "versionAdded": "7"
+          }
+        }
+      },
+      "definedOn": "SpeechSynthesisVoice",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "speech-synthesis",
+      "hosts": [
+        "SpeechSynthesisVoice"
+      ],
+      "interface": "SpeechSynthesisVoice",
+      "kind": "idl-attribute",
+      "member": "localService",
+      "profileFields": [
+        "os.name",
+        "os.version",
+        "locale"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://webaudio.github.io/web-speech-api/#dom-speechsynthesisvoice-localservice"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.SpeechSynthesisVoice.localService)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://webaudio.github.io/web-speech-api/#dom-speechsynthesisvoice-localservice",
+        "anchorVerified": "verified",
+        "crawled": "27 October 2026",
+        "shortname": "speech-api",
+        "specRevision": "3c9c3f88c4905ec8cb5585b2521a5879f8153ac9",
+        "status": "Draft Community Group Report",
+        "title": "Web Speech API",
+        "url": "https://webaudio.github.io/web-speech-api/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "boolean"
+      },
+      "via": "SpeechSynthesis.getVoices()",
+      "wpt": [
+        "speech-api/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "speech-api/idlharness.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "SpeechSynthesisVoice.name",
+      "bcd": {
+        "key": "api.SpeechSynthesisVoice.name",
+        "support": {
+          "chrome": {
+            "versionAdded": "33"
+          },
+          "edge": {
+            "versionAdded": "14"
+          },
+          "firefox": {
+            "versionAdded": "49"
+          },
+          "safari": {
+            "versionAdded": "7"
+          }
+        }
+      },
+      "definedOn": "SpeechSynthesisVoice",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "speech-synthesis",
+      "hosts": [
+        "SpeechSynthesisVoice"
+      ],
+      "interface": "SpeechSynthesisVoice",
+      "kind": "idl-attribute",
+      "member": "name",
+      "profileFields": [
+        "os.name",
+        "os.version",
+        "locale"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://webaudio.github.io/web-speech-api/#dom-speechsynthesisvoice-name"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.SpeechSynthesisVoice.name)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://webaudio.github.io/web-speech-api/#dom-speechsynthesisvoice-name",
+        "anchorVerified": "verified",
+        "crawled": "27 October 2026",
+        "shortname": "speech-api",
+        "specRevision": "3c9c3f88c4905ec8cb5585b2521a5879f8153ac9",
+        "status": "Draft Community Group Report",
+        "title": "Web Speech API",
+        "url": "https://webaudio.github.io/web-speech-api/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "string"
+      },
+      "via": "SpeechSynthesis.getVoices()",
+      "wpt": [
+        "speech-api/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "text"
+          ],
+          "path": "speech-api/historical.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "speech-api/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "speech-api/SpeechRecognition-availableOnDevice.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "speech-api/SpeechRecognition-installOnDevice.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "speech-api/SpeechRecognition-mediaStreamTrack-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "speech-api/SpeechRecognition-non-secure-context.http.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "speech-api/SpeechRecognition-onresult-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "speech-api/SpeechRecognition-phrases-manual.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "speech-api/SpeechSynthesisErrorEvent-constructor.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "speech-api/SpeechSynthesisEvent-constructor.html"
+        }
+      ]
+    },
+    {
+      "api": "SpeechSynthesisVoice.voiceURI",
+      "bcd": {
+        "key": "api.SpeechSynthesisVoice.voiceURI",
+        "support": {
+          "chrome": {
+            "versionAdded": "33"
+          },
+          "edge": {
+            "versionAdded": "14"
+          },
+          "firefox": {
+            "versionAdded": "49"
+          },
+          "safari": {
+            "versionAdded": "7"
+          }
+        }
+      },
+      "definedOn": "SpeechSynthesisVoice",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "speech-synthesis",
+      "hosts": [
+        "SpeechSynthesisVoice"
+      ],
+      "interface": "SpeechSynthesisVoice",
+      "kind": "idl-attribute",
+      "member": "voiceURI",
+      "profileFields": [
+        "os.name",
+        "os.version",
+        "locale"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://webaudio.github.io/web-speech-api/#dom-speechsynthesisvoice-voiceuri"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.SpeechSynthesisVoice.voiceURI)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://webaudio.github.io/web-speech-api/#dom-speechsynthesisvoice-voiceuri",
+        "anchorVerified": "verified",
+        "crawled": "27 October 2026",
+        "shortname": "speech-api",
+        "specRevision": "3c9c3f88c4905ec8cb5585b2521a5879f8153ac9",
+        "status": "Draft Community Group Report",
+        "title": "Web Speech API",
+        "url": "https://webaudio.github.io/web-speech-api/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "status": "idl-only",
+        "type": "string"
+      },
+      "via": "SpeechSynthesis.getVoices()",
+      "wpt": [
+        "speech-api/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "speech-api/idlharness.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "window.speechSynthesis",
+      "bcd": {
+        "key": "api.Window.speechSynthesis",
+        "support": {
+          "chrome": {
+            "versionAdded": "33"
+          },
+          "edge": {
+            "versionAdded": "14"
+          },
+          "firefox": {
+            "versionAdded": "49"
+          },
+          "safari": {
+            "versionAdded": "7"
+          }
+        }
+      },
+      "definedOn": "Window (partial)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "SameObject"
+      ],
+      "group": "speech-synthesis",
+      "hosts": [
+        "Window"
+      ],
+      "interface": "Window",
+      "kind": "idl-attribute",
+      "member": "speechSynthesis",
+      "profileFields": [
+        "os.name",
+        "os.version",
+        "locale"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": true,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://webaudio.github.io/web-speech-api/#dom-window-speechsynthesis"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Window.speechSynthesis)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://webaudio.github.io/web-speech-api/#dom-window-speechsynthesis",
+        "anchorVerified": "verified",
+        "crawled": "27 October 2026",
+        "shortname": "speech-api",
+        "specRevision": "3c9c3f88c4905ec8cb5585b2521a5879f8153ac9",
+        "status": "Draft Community Group Report",
+        "title": "Web Speech API",
+        "url": "https://webaudio.github.io/web-speech-api/"
+      },
+      "type": "SpeechSynthesis",
+      "valueRules": {
+        "interface": "SpeechSynthesis",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "speech-api/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness",
+            "text"
+          ],
+          "path": "speech-api/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "speech-api/SpeechSynthesis-pause-resume.tentative.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "speech-api/SpeechSynthesis-speak-events.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "speech-api/SpeechSynthesis-speak-twice.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "speech-api/SpeechSynthesis-speak-without-activation-fails.tentative.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "speech-api/SpeechSynthesisErrorEvent-constructor.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "speech-api/SpeechSynthesisEvent-constructor.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "speech-api/SpeechSynthesisEvent-properties.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "speech-api/SpeechSynthesisUtterance-basics.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "speech-api/SpeechSynthesisUtterance-volume-manual.html"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "title": "Speech synthesis voices"
+}

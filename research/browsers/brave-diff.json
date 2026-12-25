@@ -1,0 +1,5184 @@
+{
+  "chromiumMajor": 159,
+  "collector": "brave-diff",
+  "files": [
+    "app/feature_defaults_unittest.cc",
+    "chromium_src/components/content_settings/core/browser/content_settings_registry.cc",
+    "components/brave_shields/core/common/features.cc",
+    "chromium_src/third_party/blink/common/features.cc",
+    "chromium_src/net/base/features.cc",
+    "chromium_src/content/public/common/content_features.cc",
+    "components/brave_shields/core/browser/brave_shields_utils.cc",
+    "components/brave_shields/core/browser/brave_shields_settings_service.cc",
+    "third_party/blink/renderer/core/farbling/brave_session_cache.cc",
+    "components/brave_shields/core/common/farbling_prng.h",
+    "third_party/blink/renderer/platform/brave_audio_farbling_helper.cc",
+    "chromium_src/third_party/blink/renderer/core/execution_context/navigator_base.cc",
+    "chromium_src/third_party/blink/renderer/core/frame/navigator_device_memory.cc",
+    "chromium_src/third_party/blink/renderer/core/frame/navigator_language.cc",
+    "chromium_src/components/embedder_support/user_agent_utils.cc",
+    "components/brave_user_agent/browser/brave_user_agent_exceptions.cc",
+    "browser/net/brave_user_agent_network_delegate_helper.cc",
+    "browser/brave_content_browser_client.cc"
+  ],
+  "generated": "2026-12-20",
+  "records": [
+    {
+      "area": "farbling",
+      "description": "Web Audio (AUDIO webcompat level not OFF): BALANCED multiplies every sample by fudge = 0.999 + (token.high / 2^64) / 1000; MAXIMUM replaces samples with LFSR noise (v / 2^64) / 10 seeded by token.low. Applies to channel data and AnalyserNode time-domain data.",
+      "id": "brave-farbling-audio",
+      "name": "audio",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "338-342",
+          "path": "third_party/blink/renderer/core/farbling/brave_session_cache.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "32-44",
+          "path": "third_party/blink/renderer/platform/brave_audio_farbling_helper.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "BALANCED: x * fudge, fudge in [0.999, 1.0); MAXIMUM: noise"
+    },
+    {
+      "area": "farbling",
+      "description": "Canvas readback (when the CANVAS webcompat level is not OFF): HMAC-SHA256(key = farbling token bytes, message = pixel data) gives 32 bytes; v = first 8 bytes; for each of the 32 bytes, 16 iterations flip the low bit of channel (v % 3) of pixel (v % pixelCount) with successive key bits, advancing v with a 64-bit LFSR (v >> 1 | ((v << 62) ^ (v << 61)) & top-two-bits mask). 512 single-bit flips, deterministic per token and canvas content.",
+      "id": "brave-farbling-canvas",
+      "name": "canvas",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "362-396",
+          "path": "third_party/blink/renderer/core/farbling/brave_session_cache.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "55-57",
+          "path": "third_party/blink/renderer/core/farbling/brave_session_cache.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "512 LSB flips per readback"
+    },
+    {
+      "area": "farbling",
+      "description": "navigator.deviceMemory over {2, 4, 8, 16, 32}: BALANCED picks uniformly from index 1 (4 GB) to the true value's index (returns 4 if the true value is 2 or 4); MAXIMUM picks any of the five.",
+      "id": "brave-farbling-device-memory",
+      "name": "device-memory",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "19-66",
+          "path": "chromium_src/third_party/blink/renderer/core/frame/navigator_device_memory.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "BALANCED: [4, true]; MAXIMUM: any of 2..32"
+    },
+    {
+      "area": "farbling",
+      "description": "No farbling for file:, chrome-extension:, chrome-untrusted: or display-isolated schemes (no content-settings client is returned).",
+      "id": "brave-farbling-excluded-schemes",
+      "name": "excluded-schemes",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "118-122",
+          "path": "third_party/blink/renderer/core/farbling/brave_session_cache.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "excluded"
+    },
+    {
+      "area": "farbling",
+      "description": "Shields fingerprinting control -> farbling level: ALLOW -> OFF, BLOCK (strict) -> MAXIMUM, DEFAULT -> BALANCED. Shields down or the BraveFarbling feature disabled -> OFF.",
+      "id": "brave-farbling-farbling-level-mapping",
+      "name": "farbling-level-mapping",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "785-807",
+          "path": "components/brave_shields/core/browser/brave_shields_utils.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "588-605",
+          "path": "components/brave_shields/core/browser/brave_shields_utils.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "standard (BRAVE_FINGERPRINTING_V2 registered CONTENT_SETTING_ASK -> ControlType::DEFAULT -> BALANCED)"
+    },
+    {
+      "area": "farbling",
+      "description": "The farbling token is a random 128-bit base::Token created per site (host pattern via content_settings::CreateHostPattern) on first use and persisted in Shields metadata (\"farbling_token\"); only http(s) URLs get one.",
+      "id": "brave-farbling-farbling-token-per-site",
+      "name": "farbling-token-per-site",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "411-441",
+          "path": "components/brave_shields/core/browser/brave_shields_settings_service.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "61-71",
+          "path": "components/brave_shields/core/browser/brave_shields_settings_service.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "151-153",
+          "path": "components/brave_shields/core/browser/brave_shields_utils.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "random per host, persisted"
+    },
+    {
+      "area": "farbling",
+      "description": "With kBraveFarblingTokenReset (enabled by default) the per-site token is XORed with a random profile-level token created once per browser session, so farbled values change across browser restarts. Container storage partitions add a further XOR with a hash of the container id.",
+      "id": "brave-farbling-farbling-token-session-reset",
+      "name": "farbling-token-session-reset",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "445-453",
+          "path": "components/brave_shields/core/browser/brave_shields_settings_service.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "434-440",
+          "path": "components/brave_shields/core/browser/brave_shields_settings_service.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "changes per browser session"
+    },
+    {
+      "area": "farbling",
+      "description": "In the renderer, when the frame StorageKey has a nonce (first-party ephemeral storage, anonymous iframes), both halves of the token are XORed with base::FastHash(nonce).",
+      "id": "brave-farbling-farbling-token-storage-key-nonce",
+      "name": "farbling-token-storage-key-nonce",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "267-278",
+          "path": "third_party/blink/renderer/core/farbling/brave_session_cache.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "XOR with FastHash(nonce)"
+    },
+    {
+      "area": "farbling",
+      "description": "Font enumeration (FONT webcompat not OFF and Reduce Language enabled): fonts allowed for the default language pass; other farbling-eligible fonts pass with probability 1/20 per family per token (prng discards hash % 16 values first); the rest are hidden.",
+      "id": "brave-farbling-fonts",
+      "name": "fonts",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "444-473",
+          "path": "third_party/blink/renderer/core/farbling/brave_session_cache.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "~5% of non-default fonts visible"
+    },
+    {
+      "area": "farbling",
+      "description": "navigator.hardwareConcurrency: true value kept if below 4. BALANCED: 4 + prng() % (true + 1 - 4). MAXIMUM: same with the true value replaced by 8.",
+      "id": "brave-farbling-hardware-concurrency",
+      "name": "hardware-concurrency",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "21-55",
+          "path": "chromium_src/third_party/blink/renderer/core/execution_context/navigator_base.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "BALANCED: [4, true]; MAXIMUM: [4, 8]"
+    },
+    {
+      "area": "farbling",
+      "description": "navigator.languages: BALANCED keeps only the first language; MAXIMUM replaces the list with [\"en-US\", \"en\"].",
+      "id": "brave-farbling-languages",
+      "name": "languages",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "28-43",
+          "path": "chromium_src/third_party/blink/renderer/core/frame/navigator_language.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "BALANCED: first only; MAXIMUM: en-US, en"
+    },
+    {
+      "area": "farbling",
+      "description": "With kBraveBlockScreenFingerprinting (enabled on desktop) and SCREEN webcompat not OFF, pointer screenX/screenY are client coordinates times zoom plus a per-key offset in [0, 8].",
+      "id": "brave-farbling-pointer-screen-coordinates",
+      "name": "pointer-screen-coordinates",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "231-250",
+          "path": "third_party/blink/renderer/core/farbling/brave_session_cache.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "client * zoom + [0, 8]"
+    },
+    {
+      "area": "farbling",
+      "description": "FarblingPRNG is absl::random_internal::randen_engine<uint64_t>, seeded with token.high ^ token.low ^ FarbleKey.",
+      "id": "brave-farbling-prng",
+      "name": "prng",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "15",
+          "path": "components/brave_shields/core/common/farbling_prng.h",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "475-481",
+          "path": "third_party/blink/renderer/core/farbling/brave_session_cache.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "randen_engine<uint64_t>(high ^ low ^ key)"
+    },
+    {
+      "area": "farbling",
+      "description": "A BLOCK (strict) fingerprinting setting is treated as DEFAULT unless the kBraveShowStrictFingerprintingMode feature is enabled.",
+      "id": "brave-farbling-strict-mode-hidden",
+      "name": "strict-mode-hidden",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "598-601",
+          "path": "components/brave_shields/core/browser/brave_shields_utils.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "strict only when kBraveShowStrictFingerprintingMode is on"
+    },
+    {
+      "area": "farbling",
+      "description": "navigator.userAgent under MAXIMUM (USER_AGENT webcompat): the real UA with 0-4 trailing spaces (prng() % 5). The HTTP header is not changed by this.",
+      "id": "brave-farbling-user-agent-strict",
+      "name": "user-agent-strict",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "71-82",
+          "path": "chromium_src/third_party/blink/renderer/core/execution_context/navigator_base.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "415-425",
+          "path": "third_party/blink/renderer/core/farbling/brave_session_cache.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "MAXIMUM only: + 0..4 spaces"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kAdblockDATCache",
+      "name": "kAdblockDATCache",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "166-168",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "conditional: #if BUILDFLAG(IS_IOS) base::FEATURE_DISABLED_BY_DEFAULT"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kAdBlockDefaultResourceUpdateInterval",
+      "name": "kAdBlockDefaultResourceUpdateInterval",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "10-11",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kAdblockOnlyMode",
+      "name": "kAdblockOnlyMode",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "108-110",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "conditional: #if BUILDFLAG(IS_IOS) || BUILDFLAG(IS_ANDROID) base::FEATURE_DISABLED_BY_DEFAULT"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kAdblockOverrideRegexDiscardPolicy",
+      "name": "kAdblockOverrideRegexDiscardPolicy",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "150-151",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBlockAllCookiesToggle",
+      "name": "kBlockAllCookiesToggle",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "94-96",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "conditional: #if BUILDFLAG(IS_IOS) base::FEATURE_ENABLED_BY_DEFAULT"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Declared in Brave's chromium_src override of net/base/features.cc.",
+      "id": "brave-feature-kBlockDeviceBoundSessionInThirdParty",
+      "name": "kBlockDeviceBoundSessionInThirdParty",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "27-28",
+          "path": "chromium_src/net/base/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveAdblockCnameUncloaking",
+      "name": "kBraveAdblockCnameUncloaking",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "20-20",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveAdblockCollapseBlockedElements",
+      "name": "kBraveAdblockCollapseBlockedElements",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "23-24",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveAdblockCookieListDefault",
+      "name": "kBraveAdblockCookieListDefault",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "27-27",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveAdblockCosmeticFiltering",
+      "name": "kBraveAdblockCosmeticFiltering",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "28-28",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveAdblockCspRules",
+      "name": "kBraveAdblockCspRules",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "35-35",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveAdblockDefault1pBlocking",
+      "name": "kBraveAdblockDefault1pBlocking",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "16-16",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveAdblockExperimentalListDefault",
+      "name": "kBraveAdblockExperimentalListDefault",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "45-46",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveAdblockMobileNotificationsListDefault",
+      "name": "kBraveAdblockMobileNotificationsListDefault",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "40-41",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveAdblockProceduralFiltering",
+      "name": "kBraveAdblockProceduralFiltering",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "31-32",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveAdblockScriptletDebugLogs",
+      "name": "kBraveAdblockScriptletDebugLogs",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "33-34",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveAdblockShowHiddenComponents",
+      "name": "kBraveAdblockShowHiddenComponents",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-37",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Declared in Brave's chromium_src override of third_party/blink/common/features.cc.",
+      "id": "brave-feature-kBraveBlockScreenFingerprinting",
+      "name": "kBraveBlockScreenFingerprinting",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "23-29",
+          "path": "chromium_src/third_party/blink/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "conditional: #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) base::FEATURE_ENABLED_BY_DEFAULT #else base::FEATURE_DISABLED_BY_DEFAULT #endif"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveDomainBlock",
+      "name": "kBraveDomainBlock",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "52-52",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveDomainBlock1PES",
+      "name": "kBraveDomainBlock1PES",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "57-57",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Declared in Brave's chromium_src override of net/base/features.cc.",
+      "id": "brave-feature-kBraveEphemeralStorageKeepAlive",
+      "name": "kBraveEphemeralStorageKeepAlive",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "12-13",
+          "path": "chromium_src/net/base/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveExtensionNetworkBlocking",
+      "name": "kBraveExtensionNetworkBlocking",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "60-60",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Declared in Brave's chromium_src override of net/base/features.cc.",
+      "id": "brave-feature-kBraveFallbackDoHProvider",
+      "name": "kBraveFallbackDoHProvider",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "45-46",
+          "path": "chromium_src/net/base/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveFarbling",
+      "name": "kBraveFarbling",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "62-62",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveFarblingTokenReset",
+      "name": "kBraveFarblingTokenReset",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "64-64",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Declared in Brave's chromium_src override of net/base/features.cc.",
+      "id": "brave-feature-kBraveFirstPartyEphemeralStorage",
+      "name": "kBraveFirstPartyEphemeralStorage",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "19-20",
+          "path": "chromium_src/net/base/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Declared in Brave's chromium_src override of net/base/features.cc.",
+      "id": "brave-feature-kBraveForgetFirstPartyStorage",
+      "name": "kBraveForgetFirstPartyStorage",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "62-63",
+          "path": "chromium_src/net/base/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Declared in Brave's chromium_src override of third_party/blink/common/features.cc.",
+      "id": "brave-feature-kBraveGlobalPrivacyControl",
+      "name": "kBraveGlobalPrivacyControl",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "40-40",
+          "path": "chromium_src/third_party/blink/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Declared in Brave's chromium_src override of net/base/features.cc.",
+      "id": "brave-feature-kBraveHttpsByDefault",
+      "name": "kBraveHttpsByDefault",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "39-41",
+          "path": "chromium_src/net/base/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveIOSDebugAdblock",
+      "name": "kBraveIOSDebugAdblock",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "83-83",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveIOSEnableFarblingPlugins",
+      "name": "kBraveIOSEnableFarblingPlugins",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "85-85",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Declared in Brave's chromium_src override of net/base/features.cc.",
+      "id": "brave-feature-kBravePartitionHSTS",
+      "name": "kBravePartitionHSTS",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "31-32",
+          "path": "chromium_src/net/base/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Declared in Brave's chromium_src override of net/base/features.cc.",
+      "id": "brave-feature-kBraveProvisionalTLDEphemeralLifetime",
+      "name": "kBraveProvisionalTLDEphemeralLifetime",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "66-67",
+          "path": "chromium_src/net/base/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveReduceLanguage",
+      "name": "kBraveReduceLanguage",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "66-66",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Declared in Brave's chromium_src override of third_party/blink/common/features.cc.",
+      "id": "brave-feature-kBraveRoundTimeStamps",
+      "name": "kBraveRoundTimeStamps",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "32-32",
+          "path": "chromium_src/third_party/blink/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveShieldsElementPicker",
+      "name": "kBraveShieldsElementPicker",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "101-103",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "conditional: #if BUILDFLAG(IS_IOS) base::FEATURE_DISABLED_BY_DEFAULT"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveShowStrictFingerprintingMode",
+      "name": "kBraveShowStrictFingerprintingMode",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "87-88",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveShredCacheData",
+      "name": "kBraveShredCacheData",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "75-77",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "conditional: #if BUILDFLAG(IS_IOS) base::FEATURE_ENABLED_BY_DEFAULT"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kBraveShredFeature",
+      "name": "kBraveShredFeature",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "68-70",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "conditional: #if BUILDFLAG(IS_IOS) || BUILDFLAG(IS_ANDROID) base::FEATURE_ENABLED_BY_DEFAULT"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Declared in Brave's chromium_src override of net/base/features.cc.",
+      "id": "brave-feature-kBraveTorWindowsHttpsOnly",
+      "name": "kBraveTorWindowsHttpsOnly",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "35-36",
+          "path": "chromium_src/net/base/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Declared in Brave's chromium_src override of third_party/blink/common/features.cc.",
+      "id": "brave-feature-kBraveWebBluetoothAPI",
+      "name": "kBraveWebBluetoothAPI",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "12-12",
+          "path": "chromium_src/third_party/blink/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kCosmeticFilteringExtraPerfMetrics",
+      "name": "kCosmeticFilteringExtraPerfMetrics",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "117-118",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kCosmeticFilteringJsPerformance",
+      "name": "kCosmeticFilteringJsPerformance",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "120-120",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kCosmeticFilteringSyncLoad",
+      "name": "kCosmeticFilteringSyncLoad",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "90-92",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Declared in Brave's chromium_src override of third_party/blink/common/features.cc.",
+      "id": "brave-feature-kFileSystemAccessAPI",
+      "name": "kFileSystemAccessAPI",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "10-10",
+          "path": "chromium_src/third_party/blink/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Declared in Brave's chromium_src override of third_party/blink/common/features.cc.",
+      "id": "brave-feature-kForceContextMenuOnShiftRightClick",
+      "name": "kForceContextMenuOnShiftRightClick",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "52-53",
+          "path": "chromium_src/third_party/blink/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Declared in Brave's chromium_src override of content/public/common/content_features.cc.",
+      "id": "brave-feature-kIdleDetection",
+      "name": "kIdleDetection",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13-13",
+          "path": "chromium_src/content/public/common/content_features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Declared in Brave's chromium_src override of third_party/blink/common/features.cc.",
+      "id": "brave-feature-kNavigatorConnectionAttribute",
+      "name": "kNavigatorConnectionAttribute",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "14-14",
+          "path": "chromium_src/third_party/blink/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Declared in Brave's chromium_src override of third_party/blink/common/features.cc.",
+      "id": "brave-feature-kPartitionBlinkMemoryCache",
+      "name": "kPartitionBlinkMemoryCache",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "17-17",
+          "path": "chromium_src/third_party/blink/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Declared in Brave's chromium_src override of third_party/blink/common/features.cc.",
+      "id": "brave-feature-kRestrictEventSourcePool",
+      "name": "kRestrictEventSourcePool",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "43-49",
+          "path": "chromium_src/third_party/blink/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "conditional: #if BUILDFLAG(IS_ANDROID) base::FEATURE_DISABLED_BY_DEFAULT #else base::FEATURE_ENABLED_BY_DEFAULT #endif"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Declared in Brave's chromium_src override of third_party/blink/common/features.cc.",
+      "id": "brave-feature-kRestrictWebSocketsPool",
+      "name": "kRestrictWebSocketsPool",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "20-20",
+          "path": "chromium_src/third_party/blink/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kShowUpdatedShieldsPanel",
+      "name": "kShowUpdatedShieldsPanel",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "161-161",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kTransitionToUpstreamHttpsUpgrades",
+      "name": "kTransitionToUpstreamHttpsUpgrades",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "130-131",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Declared in Brave's chromium_src override of third_party/blink/common/features.cc.",
+      "id": "brave-feature-kWebGLBalancedFingerprintingProtection",
+      "name": "kWebGLBalancedFingerprintingProtection",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "36-37",
+          "path": "chromium_src/third_party/blink/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kWebKitAdvancedPrivacyProtections",
+      "name": "kWebKitAdvancedPrivacyProtections",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "122-123",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "brave-feature",
+      "description": "Brave Shields feature.",
+      "id": "brave-feature-kWebKitGlobalPrivacyControl",
+      "name": "kWebKitGlobalPrivacyControl",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "127-127",
+          "path": "components/brave_shields/core/common/features.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-attribution_reporting.features.kConversionMeasurement",
+      "name": "attribution_reporting::features::kConversionMeasurement",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "136",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-autofill.features.debug.kAutofillServerCommunication",
+      "name": "autofill::features::debug::kAutofillServerCommunication",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "141",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-autofill.features.kAutofillAiServerModel",
+      "name": "autofill::features::kAutofillAiServerModel",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "137",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-autofill.features.kAutofillAiWithDataSchema",
+      "name": "autofill::features::kAutofillAiWithDataSchema",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "138",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-autofill.features.kAutofillEnableAmountExtraction",
+      "name": "autofill::features::kAutofillEnableAmountExtraction",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "139",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-autofill.features.kAutofillEnableBuyNowPayLater",
+      "name": "autofill::features::kAutofillEnableBuyNowPayLater",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "140",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this blink-runtime-feature by default (asserted by FeatureDefaultsTest.DisabledBlinkRuntimeEnabledFeatures).",
+      "id": "brave-override-blink.features.kAIDecisionModelAPI",
+      "name": "blink::features::kAIDecisionModelAPI",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "363",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this blink-runtime-feature by default (asserted by FeatureDefaultsTest.DisabledBlinkRuntimeEnabledFeatures).",
+      "id": "brave-override-blink.features.kAIDecisionModelAPIForWorkers",
+      "name": "blink::features::kAIDecisionModelAPIForWorkers",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "364",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this blink-runtime-feature by default (asserted by FeatureDefaultsTest.DisabledBlinkRuntimeEnabledFeatures).",
+      "id": "brave-override-blink.features.kAIEmbeddingsAPI",
+      "name": "blink::features::kAIEmbeddingsAPI",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "365",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this blink-runtime-feature by default (asserted by FeatureDefaultsTest.DisabledBlinkRuntimeEnabledFeatures).",
+      "id": "brave-override-blink.features.kAIPromptAPI",
+      "name": "blink::features::kAIPromptAPI",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "367",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this blink-runtime-feature by default (asserted by FeatureDefaultsTest.DisabledBlinkRuntimeEnabledFeatures).",
+      "id": "brave-override-blink.features.kAIPromptAPIMultimodalInput",
+      "name": "blink::features::kAIPromptAPIMultimodalInput",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "368",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this blink-runtime-feature by default (asserted by FeatureDefaultsTest.DisabledBlinkRuntimeEnabledFeatures).",
+      "id": "brave-override-blink.features.kAIProofreadingAPI",
+      "name": "blink::features::kAIProofreadingAPI",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "366",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this blink-runtime-feature by default (asserted by FeatureDefaultsTest.DisabledBlinkRuntimeEnabledFeatures).",
+      "id": "brave-override-blink.features.kAIRewriterAPI",
+      "name": "blink::features::kAIRewriterAPI",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "369",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this blink-runtime-feature by default (asserted by FeatureDefaultsTest.DisabledBlinkRuntimeEnabledFeatures).",
+      "id": "brave-override-blink.features.kAISummarizationAPI",
+      "name": "blink::features::kAISummarizationAPI",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "370",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this blink-runtime-feature by default (asserted by FeatureDefaultsTest.DisabledBlinkRuntimeEnabledFeatures).",
+      "id": "brave-override-blink.features.kAIWriterAPI",
+      "name": "blink::features::kAIWriterAPI",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "371",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-blink.features.kAllowURNsInIframes",
+      "name": "blink::features::kAllowURNsInIframes",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "142",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave enables this blink-runtime-feature by default (asserted by FeatureDefaultsTest.EnabledBlinkRuntimeEnabledFeatures).",
+      "id": "brave-override-blink.features.kApproximateGeolocationPermissionAccuracyMode",
+      "name": "blink::features::kApproximateGeolocationPermissionAccuracyMode",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "392",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-blink.features.kBackgroundResourceFetch",
+      "name": "blink::features::kBackgroundResourceFetch",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "143",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this blink-runtime-feature by default (asserted by FeatureDefaultsTest.DisabledBlinkRuntimeEnabledFeatures).",
+      "id": "brave-override-blink.features.kControlledFrame",
+      "name": "blink::features::kControlledFrame",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "372",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this blink-runtime-feature by default (asserted by FeatureDefaultsTest.DisabledBlinkRuntimeEnabledFeatures).",
+      "id": "brave-override-blink.features.kExtensionScriptTagging",
+      "name": "blink::features::kExtensionScriptTagging",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "373",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-blink.features.kFencedFrames",
+      "name": "blink::features::kFencedFrames",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "144",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this blink-runtime-feature by default (asserted by FeatureDefaultsTest.DisabledBlinkRuntimeEnabledFeatures).",
+      "id": "brave-override-blink.features.kFencedFramesRuntime",
+      "name": "blink::features::kFencedFramesRuntime",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "374",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this blink-runtime-feature by default (asserted by FeatureDefaultsTest.DisabledBlinkRuntimeEnabledFeatures).",
+      "id": "brave-override-blink.features.kInstallElement",
+      "name": "blink::features::kInstallElement",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "375",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this blink-runtime-feature by default (asserted by FeatureDefaultsTest.DisabledBlinkRuntimeEnabledFeatures).",
+      "id": "brave-override-blink.features.kLanguageDetectionAPI",
+      "name": "blink::features::kLanguageDetectionAPI",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "376",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave enables this base-feature by default (asserted by FeatureDefaultsTest.EnabledFeatures).",
+      "id": "brave-override-blink.features.kMixedContentAutoupgrade",
+      "name": "blink::features::kMixedContentAutoupgrade",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "332",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-blink.features.kPreloadingEagerViewportHeuristics",
+      "name": "blink::features::kPreloadingEagerViewportHeuristics",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "145",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-blink.features.kPreloadingModerateViewportHeuristics",
+      "name": "blink::features::kPreloadingModerateViewportHeuristics",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "146",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this blink-runtime-feature by default (asserted by FeatureDefaultsTest.DisabledBlinkRuntimeEnabledFeatures).",
+      "id": "brave-override-blink.features.kPrerender2",
+      "name": "blink::features::kPrerender2",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "377",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this blink-runtime-feature by default (asserted by FeatureDefaultsTest.DisabledBlinkRuntimeEnabledFeatures).",
+      "id": "brave-override-blink.features.kProfilerAPI",
+      "name": "blink::features::kProfilerAPI",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "378",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave enables this base-feature by default (asserted by FeatureDefaultsTest.EnabledFeatures).",
+      "id": "brave-override-blink.features.kReducedReferrerGranularity",
+      "name": "blink::features::kReducedReferrerGranularity",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "333",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave enables this blink-runtime-feature by default (asserted by FeatureDefaultsTest.EnabledBlinkRuntimeEnabledFeatures).",
+      "id": "brave-override-blink.features.kReduceUserAgentMinorVersion",
+      "name": "blink::features::kReduceUserAgentMinorVersion",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "393",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this blink-runtime-feature by default (asserted by FeatureDefaultsTest.DisabledBlinkRuntimeEnabledFeatures).",
+      "id": "brave-override-blink.features.kTranslationAPI",
+      "name": "blink::features::kTranslationAPI",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "379",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave enables this base-feature by default (asserted by FeatureDefaultsTest.EnabledFeatures).",
+      "id": "brave-override-blink.features.kUACHOverrideBlank",
+      "name": "blink::features::kUACHOverrideBlank",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "334",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this blink-runtime-feature by default (asserted by FeatureDefaultsTest.DisabledBlinkRuntimeEnabledFeatures).",
+      "id": "brave-override-blink.features.kUserMediaElement",
+      "name": "blink::features::kUserMediaElement",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "380",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this blink-runtime-feature by default (asserted by FeatureDefaultsTest.DisabledBlinkRuntimeEnabledFeatures).",
+      "id": "brave-override-blink.features.kWebAppInstallation",
+      "name": "blink::features::kWebAppInstallation",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "381",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-browser_actuator.kBrowserActuator",
+      "name": "browser_actuator::kBrowserActuator",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "147",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-browser_actuator.transport.kBrowserActuatorProtoStreamTransport",
+      "name": "browser_actuator::transport::kBrowserActuatorProtoStreamTransport",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "148",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "!BUILDFLAG(IS_ANDROID)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-child_module.features.kDynamicPatching",
+      "name": "child_module::features::kDynamicPatching",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "150",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(ENABLE_PDF_SAVE_TO_DRIVE)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-chrome_pdf.features.kPdfSaveToDrive",
+      "name": "chrome_pdf::features::kPdfSaveToDrive",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "153",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(ENABLE_PDF_SAVE_TO_DRIVE)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-chrome_pdf.features.kPdfSaveToDriveSurvey",
+      "name": "chrome_pdf::features::kPdfSaveToDriveSurvey",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "154",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-commerce.kCommerceAllowOnDemandBookmarkUpdates",
+      "name": "commerce::kCommerceAllowOnDemandBookmarkUpdates",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "156",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-commerce.kCommerceMerchantViewer",
+      "name": "commerce::kCommerceMerchantViewer",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "157",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-commerce.kPriceAnnotations",
+      "name": "commerce::kPriceAnnotations",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "158",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-commerce.kRetailCoupons",
+      "name": "commerce::kRetailCoupons",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "161",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-commerce.kShoppingList",
+      "name": "commerce::kShoppingList",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "159",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-commerce.kShoppingPDPMetrics",
+      "name": "commerce::kShoppingPDPMetrics",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "160",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-compose.features.kEnableCompose",
+      "name": "compose::features::kEnableCompose",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "162",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-contextual_tasks.kContextualTasks",
+      "name": "contextual_tasks::kContextualTasks",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "163",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-contextual_tasks.kContextualTasksCookiePrefetch",
+      "name": "contextual_tasks::kContextualTasksCookiePrefetch",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "164",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-critical_actions.features.kCriticalActionHistory",
+      "name": "critical_actions::features::kCriticalActionHistory",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "165",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "!BUILDFLAG(IS_ANDROID)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-default_browser.kDefaultBrowserPromptSurfaces",
+      "name": "default_browser::kDefaultBrowserPromptSurfaces",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "167",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "!BUILDFLAG(IS_ANDROID)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-enterprise_data_protection.kEnableForceDownloadToCloud",
+      "name": "enterprise_data_protection::kEnableForceDownloadToCloud",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "168",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(ENABLE_EXTENSIONS_CORE)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-extensions_features.kApiDesktopAndroidNativeMessaging",
+      "name": "extensions_features::kApiDesktopAndroidNativeMessaging",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "172",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "!BUILDFLAG(IS_ANDROID)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-extensions_features.kApiGlicPrivate",
+      "name": "extensions_features::kApiGlicPrivate",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "169",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-feature_engagement.kIPHAutofillAccountNameEmailSuggestionFeature",
+      "name": "feature_engagement::kIPHAutofillAccountNameEmailSuggestionFeature",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "175",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-feature_engagement.kIPHBookmarkBarSimplifiedFeature",
+      "name": "feature_engagement::kIPHBookmarkBarSimplifiedFeature",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "176",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-feature_engagement.kIPHDiscardRingFeature",
+      "name": "feature_engagement::kIPHDiscardRingFeature",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "177",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-feature_engagement.kIPHGMCCastStartStopFeature",
+      "name": "feature_engagement::kIPHGMCCastStartStopFeature",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "178",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-feature_engagement.kIPHPasswordsManagementBubbleAfterSaveFeature",
+      "name": "feature_engagement::kIPHPasswordsManagementBubbleAfterSaveFeature",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "179",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-feature_engagement.kIPHPdfInkSignaturesFeature",
+      "name": "feature_engagement::kIPHPdfInkSignaturesFeature",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "180",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-feature_engagement.kIPHReadingListInSidePanelFeature",
+      "name": "feature_engagement::kIPHReadingListInSidePanelFeature",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "181",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-feature_engagement.kIPHSideBySidePinnableFeature",
+      "name": "feature_engagement::kIPHSideBySidePinnableFeature",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "182",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-feature_engagement.kIPHSideBySideTabSwitchFeature",
+      "name": "feature_engagement::kIPHSideBySideTabSwitchFeature",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "183",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-feature_engagement.kIPHSplitViewHorizontalIndirectAccessFeature",
+      "name": "feature_engagement::kIPHSplitViewHorizontalIndirectAccessFeature",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "184",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-feature_engagement.kIPHTabGroupsSaveV2IntroFeature",
+      "name": "feature_engagement::kIPHTabGroupsSaveV2IntroFeature",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "185",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-feature_engagement.kIPHVerticalTabstripTutorialFeature",
+      "name": "feature_engagement::kIPHVerticalTabstripTutorialFeature",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "186",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kBookmarkTriggerForPrefetch",
+      "name": "features::kBookmarkTriggerForPrefetch",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "188",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave enables this base-feature by default (asserted by FeatureDefaultsTest.EnabledFeatures).",
+      "id": "brave-override-features.kBookmarkTriggerForPrerender2KillSwitch",
+      "name": "features::kBookmarkTriggerForPrerender2KillSwitch",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "335",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave enables this base-feature by default (asserted by FeatureDefaultsTest.EnabledFeatures).",
+      "id": "brave-override-features.kCertificateTransparencyAskBeforeEnabling",
+      "name": "features::kCertificateTransparencyAskBeforeEnabling",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "336",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kChromeStructuredMetrics",
+      "name": "features::kChromeStructuredMetrics",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "189",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave enables this base-feature by default (asserted by FeatureDefaultsTest.EnabledFeatures).",
+      "id": "brave-override-features.kDesktopPWAsTabStripSettings",
+      "name": "features::kDesktopPWAsTabStripSettings",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "337",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kDestroyProfileOnBrowserClose",
+      "name": "features::kDestroyProfileOnBrowserClose",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "190",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kDevToolsAiAssistanceContextSelectionAgent",
+      "name": "features::kDevToolsAiAssistanceContextSelectionAgent",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "191",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kDevToolsAiCodeCompletion",
+      "name": "features::kDevToolsAiCodeCompletion",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "192",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kDevToolsAiCodeGeneration",
+      "name": "features::kDevToolsAiCodeGeneration",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "193",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "!BUILDFLAG(IS_ANDROID)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kDevToolsConsoleInsights",
+      "name": "features::kDevToolsConsoleInsights",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "195",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(ENABLE_DEVTOOLS_FRONTEND)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kDevToolsNewPermissionDialog",
+      "name": "features::kDevToolsNewPermissionDialog",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "198",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kDevToolsUseGcaApi",
+      "name": "features::kDevToolsUseGcaApi",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "200",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kDigitalGoodsApi",
+      "name": "features::kDigitalGoodsApi",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "201",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kEmailVerificationProtocol",
+      "name": "features::kEmailVerificationProtocol",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "202",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kFedCm",
+      "name": "features::kFedCm",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "203",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kGeic",
+      "name": "features::kGeic",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "204",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kGlicTextSelectionContextMenu",
+      "name": "features::kGlicTextSelectionContextMenu",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "205",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kHttpsFirstBalancedMode",
+      "name": "features::kHttpsFirstBalancedMode",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "206",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kIndigo",
+      "name": "features::kIndigo",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "207",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_WIN)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kLaunchOnStartup",
+      "name": "features::kLaunchOnStartup",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "209",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "!BUILDFLAG(IS_ANDROID)"
+      ],
+      "description": "Brave enables this base-feature by default (asserted by FeatureDefaultsTest.EnabledFeatures).",
+      "id": "brave-override-features.kLocationProviderManager",
+      "name": "features::kLocationProviderManager",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "339",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kNewTabPageTriggerForPrerender2",
+      "name": "features::kNewTabPageTriggerForPrerender2",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "211",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kPdfInfoBar",
+      "name": "features::kPdfInfoBar",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "213",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kPrefetchProxy",
+      "name": "features::kPrefetchProxy",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "215",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kPrivacySandboxAdsAPIsM1Override",
+      "name": "features::kPrivacySandboxAdsAPIsM1Override",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "217",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kPrivacySandboxAdsAPIsOverride",
+      "name": "features::kPrivacySandboxAdsAPIsOverride",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "216",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "!BUILDFLAG(IS_ANDROID)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kPwaNavigationCapturing",
+      "name": "features::kPwaNavigationCapturing",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "219",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "!BUILDFLAG(IS_ANDROID)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kReadAnythingOmniboxChip",
+      "name": "features::kReadAnythingOmniboxChip",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "222",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kSCTAuditingHashdance",
+      "name": "features::kSCTAuditingHashdance",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "224",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "!BUILDFLAG(IS_ANDROID)"
+      ],
+      "description": "Brave enables this base-feature by default (asserted by FeatureDefaultsTest.EnabledFeatures).",
+      "id": "brave-override-features.kSensorsAllowAskBlockPermissionModel",
+      "name": "features::kSensorsAllowAskBlockPermissionModel",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "340",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kServiceWorkerAutoPreload",
+      "name": "features::kServiceWorkerAutoPreload",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "225",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kSkillsEnabled",
+      "name": "features::kSkillsEnabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "226",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kTabHoverCardImages",
+      "name": "features::kTabHoverCardImages",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "227",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "!BUILDFLAG(IS_ANDROID)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kTrustSafetySentimentSurvey",
+      "name": "features::kTrustSafetySentimentSurvey",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "229",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "!BUILDFLAG(IS_ANDROID)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kTrustSafetySentimentSurveyV2",
+      "name": "features::kTrustSafetySentimentSurveyV2",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "230",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kWebIdentityDigitalCredentials",
+      "name": "features::kWebIdentityDigitalCredentials",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "232",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kWebIdentityDigitalCredentialsCreation",
+      "name": "features::kWebIdentityDigitalCredentialsCreation",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "233",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-features.kWebOTP",
+      "name": "features::kWebOTP",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "234",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_ANDROID)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-feed.kAndroidOpenIncognitoAsWindow",
+      "name": "feed::kAndroidOpenIncognitoAsWindow",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "236",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_ANDROID)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-feed.kFeedContainment",
+      "name": "feed::kFeedContainment",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "237",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_ANDROID)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-feed.kInterestFeedV2",
+      "name": "feed::kInterestFeedV2",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "238",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-heap_profiling.kHeapProfilerReporting",
+      "name": "heap_profiling::kHeapProfilerReporting",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "240",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-history_clusters.features.kOnDeviceClustering",
+      "name": "history_clusters::features::kOnDeviceClustering",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "242",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-history_clusters.features.kOnDeviceClusteringKeywordFiltering",
+      "name": "history_clusters::features::kOnDeviceClusteringKeywordFiltering",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "243",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-history_clusters.internal.kHistoryClustersInternalsPage",
+      "name": "history_clusters::internal::kHistoryClustersInternalsPage",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "244",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-history_clusters.internal.kHistoryClustersNavigationContextClustering",
+      "name": "history_clusters::internal::kHistoryClustersNavigationContextClustering",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "245",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-history_clusters.internal.kJourneysImages",
+      "name": "history_clusters::internal::kJourneysImages",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "246",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-history_clusters.internal.kOmniboxHistoryClusterProvider",
+      "name": "history_clusters::internal::kOmniboxHistoryClusterProvider",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "247",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-history.kOrganicRepeatableQueries",
+      "name": "history::kOrganicRepeatableQueries",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "241",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-lens.features.kLensOverlay",
+      "name": "lens::features::kLensOverlay",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "248",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-lens.features.kLensOverlayOmniboxEntryPoint",
+      "name": "lens::features::kLensOverlayOmniboxEntryPoint",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "249",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-lens.features.kLensStandalone",
+      "name": "lens::features::kLensStandalone",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "250",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave enables this base-feature by default (asserted by FeatureDefaultsTest.EnabledFeatures).",
+      "id": "brave-override-media.kEnableTabMuting",
+      "name": "media::kEnableTabMuting",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "342",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-media.kLiveCaption",
+      "name": "media::kLiveCaption",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "251",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-metrics.features.kStructuredMetrics",
+      "name": "metrics::features::kStructuredMetrics",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "252",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-metrics.private_metrics.kPrivateMetricsFeature",
+      "name": "metrics::private_metrics::kPrivateMetricsFeature",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "253",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-metrics.structured.kPhoneHubStructuredMetrics",
+      "name": "metrics::structured::kPhoneHubStructuredMetrics",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "254",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-multistep_filter.kMultistepFilter",
+      "name": "multistep_filter::kMultistepFilter",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "255",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-net.features.kEnableWebTransportDraft07",
+      "name": "net::features::kEnableWebTransportDraft07",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "256",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave enables this base-feature by default (asserted by FeatureDefaultsTest.EnabledFeatures).",
+      "id": "brave-override-net.features.kPartitionConnectionsByNetworkIsolationKey",
+      "name": "net::features::kPartitionConnectionsByNetworkIsolationKey",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "343",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-net.features.kTLSTrustAnchorIDs",
+      "name": "net::features::kTLSTrustAnchorIDs",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "257",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-network_time.kNetworkTimeServiceQuerying",
+      "name": "network_time::kNetworkTimeServiceQuerying",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "260",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-network.features.kBrowsingTopics",
+      "name": "network::features::kBrowsingTopics",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "258",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave enables this base-feature by default (asserted by FeatureDefaultsTest.EnabledFeatures).",
+      "id": "brave-override-network.features.kLocalNetworkAccessChecksWebSockets",
+      "name": "network::features::kLocalNetworkAccessChecksWebSockets",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "352",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-network.features.kPervasiveSharedDictionaries",
+      "name": "network::features::kPervasiveSharedDictionaries",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "259",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-ntp_features.kCustomizeChromeSidePanelExtensionsCard",
+      "name": "ntp_features::kCustomizeChromeSidePanelExtensionsCard",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "261",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-ntp_features.kCustomizeChromeWallpaperSearch",
+      "name": "ntp_features::kCustomizeChromeWallpaperSearch",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "262",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-ntp_features.kNtpAlphaBackgroundCollections",
+      "name": "ntp_features::kNtpAlphaBackgroundCollections",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "263",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-ntp_features.kNtpBackgroundImageErrorDetection",
+      "name": "ntp_features::kNtpBackgroundImageErrorDetection",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "264",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-ntp_features.kNtpCalendarModule",
+      "name": "ntp_features::kNtpCalendarModule",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "265",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-ntp_features.kNtpChromeCartModule",
+      "name": "ntp_features::kNtpChromeCartModule",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "266",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-ntp_features.kNtpDriveModule",
+      "name": "ntp_features::kNtpDriveModule",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "267",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-ntp_features.kNtpDriveModuleLink",
+      "name": "ntp_features::kNtpDriveModuleLink",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "268",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave enables this base-feature by default (asserted by FeatureDefaultsTest.EnabledFeatures).",
+      "id": "brave-override-ntp_features.kNtpSimplificationBookmarkBar",
+      "name": "ntp_features::kNtpSimplificationBookmarkBar",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "348",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-ntp_tiles.kNtpMostLikelyFaviconsFromServerFeature",
+      "name": "ntp_tiles::kNtpMostLikelyFaviconsFromServerFeature",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "269",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-ntp_tiles.kPopularSitesBakedInContentFeature",
+      "name": "ntp_tiles::kPopularSitesBakedInContentFeature",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "270",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-omnibox.internal.kWebUIOmniboxAimPopup",
+      "name": "omnibox::internal::kWebUIOmniboxAimPopup",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "272",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-omnibox.internal.kWebUIOmniboxPopup",
+      "name": "omnibox::internal::kWebUIOmniboxPopup",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "271",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave enables this base-feature by default (asserted by FeatureDefaultsTest.EnabledFeatures).",
+      "id": "brave-override-omnibox.kAblateSearchProviderWarmup",
+      "name": "omnibox::kAblateSearchProviderWarmup",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "331",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-omnibox.kAimEnabled",
+      "name": "omnibox::kAimEnabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "273",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-omnibox.kMlUrlScoring",
+      "name": "omnibox::kMlUrlScoring",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "274",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_ANDROID)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-omnibox.kOmniboxMobileParityUpdateV2",
+      "name": "omnibox::kOmniboxMobileParityUpdateV2",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "276",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-omnibox.kPlatformAgnosticXGeo",
+      "name": "omnibox::kPlatformAgnosticXGeo",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "278",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-omnibox.kRichAutocompletion",
+      "name": "omnibox::kRichAutocompletion",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "279",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-omnibox.kStarterPackExpansion",
+      "name": "omnibox::kStarterPackExpansion",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "280",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-one_time_tokens.features.kGmailOtpRetrievalService",
+      "name": "one_time_tokens::features::kGmailOtpRetrievalService",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "281",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-optimization_guide.features.kOptimizationGuideFetchingForSRP",
+      "name": "optimization_guide::features::kOptimizationGuideFetchingForSRP",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "283",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-optimization_guide.features.kOptimizationGuideModelExecution",
+      "name": "optimization_guide::features::kOptimizationGuideModelExecution",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "284",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-optimization_guide.features.kOptimizationHints",
+      "name": "optimization_guide::features::kOptimizationHints",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "285",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-optimization_guide.kPredictionModelComponentDelivery",
+      "name": "optimization_guide::kPredictionModelComponentDelivery",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "282",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-passage_embeddings.kPassageEmbedder",
+      "name": "passage_embeddings::kPassageEmbedder",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "286",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_IOS) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || \\"
+      ],
+      "description": "Brave enables this base-feature by default (asserted by FeatureDefaultsTest.EnabledFeatures).",
+      "id": "brave-override-password_manager.features.kSkipUndecryptablePasswords",
+      "name": "password_manager::features::kSkipUndecryptablePasswords",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "346",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-permissions.features.kCpssUseTfliteSignatureRunner",
+      "name": "permissions::features::kCpssUseTfliteSignatureRunner",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "289",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-permissions.features.kPermissionPredictionsV2",
+      "name": "permissions::features::kPermissionPredictionsV2",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "291",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-permissions.features.kPermissionsPromptSurvey",
+      "name": "permissions::features::kPermissionsPromptSurvey",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "290",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-personal_context.features.kPersonalContext",
+      "name": "personal_context::features::kPersonalContext",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "292",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-privacy_sandbox.kEnforcePrivacySandboxAttestations",
+      "name": "privacy_sandbox::kEnforcePrivacySandboxAttestations",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "293",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "!BUILDFLAG(IS_ANDROID)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-private_ai.kPrivateAi",
+      "name": "private_ai::kPrivateAi",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "295",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-private_insights.kPrivateInsightsFeature",
+      "name": "private_insights::kPrivateInsightsFeature",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "297",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-safe_browsing.kAntivirusTelemetryForDownloads",
+      "name": "safe_browsing::kAntivirusTelemetryForDownloads",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "298",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-safe_browsing.kClientSideDetectionClipboardCopyApi",
+      "name": "safe_browsing::kClientSideDetectionClipboardCopyApi",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "299",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-safe_browsing.kGooglePlayProtectInApkTelemetry",
+      "name": "safe_browsing::kGooglePlayProtectInApkTelemetry",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "300",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-safe_browsing.kNotificationTelemetry",
+      "name": "safe_browsing::kNotificationTelemetry",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "301",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_ANDROID)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-security_interstitials.features.kHttpsFirstDialogUi",
+      "name": "security_interstitials::features::kHttpsFirstDialogUi",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "303",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-segmentation_platform.features.kAndroidTipsNotifications",
+      "name": "segmentation_platform::features::kAndroidTipsNotifications",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "305",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-segmentation_platform.features.kSegmentationPlatformDeviceTier",
+      "name": "segmentation_platform::features::kSegmentationPlatformDeviceTier",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "306",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-segmentation_platform.features.kSegmentationPlatformFeature",
+      "name": "segmentation_platform::features::kSegmentationPlatformFeature",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "307",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-segmentation_platform.features.kSegmentationPlatformTimeDelaySampling",
+      "name": "segmentation_platform::features::kSegmentationPlatformTimeDelaySampling",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "308",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "!BUILDFLAG(IS_ANDROID)"
+      ],
+      "description": "Brave enables this base-feature by default (asserted by FeatureDefaultsTest.EnabledFeatures).",
+      "id": "brave-override-sharing_hub.kDesktopScreenshots",
+      "name": "sharing_hub::kDesktopScreenshots",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "350",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "enabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-site_token_provider.features.kSiteTokenProviderEnabled",
+      "name": "site_token_provider::features::kSiteTokenProviderEnabled",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "309",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-subresource_filter.kAdTagging",
+      "name": "subresource_filter::kAdTagging",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "310",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-switches.kFirstRunDesktopRefresh",
+      "name": "switches::kFirstRunDesktopRefresh",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "312",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_ANDROID)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-switches.kProfileDiscOnAllPages",
+      "name": "switches::kProfileDiscOnAllPages",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "315",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "conditions": [
+        "BUILDFLAG(IS_ANDROID)"
+      ],
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-switches.kSigninLevelUpButton",
+      "name": "switches::kSigninLevelUpButton",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "316",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-switches.kSyncEnableBookmarksInTransportMode",
+      "name": "switches::kSyncEnableBookmarksInTransportMode",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "318",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-syncer.kSyncAutofillValuableMetadata",
+      "name": "syncer::kSyncAutofillValuableMetadata",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "319",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-ttc.kTtc",
+      "name": "ttc::kTtc",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "320",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "feature-override",
+      "description": "Brave disables this base-feature by default (asserted by FeatureDefaultsTest.DisabledFeatures).",
+      "id": "brave-override-webapps.features.kWebAppsEnableMLModelForPromotion",
+      "name": "webapps::features::kWebAppsEnableMLModelForPromotion",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "321",
+          "path": "app/feature_defaults_unittest.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "disabled"
+    },
+    {
+      "area": "shields-default",
+      "description": "Default ContentSetting registered for AUTOPLAY (preference key \"autoplay\").",
+      "id": "brave-shields-default-AUTOPLAY",
+      "name": "AUTOPLAY",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "169",
+          "path": "chromium_src/components/content_settings/core/browser/content_settings_registry.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "CONTENT_SETTING_ALLOW"
+    },
+    {
+      "area": "shields-default",
+      "description": "Default ContentSetting registered for BRAVE_ADS (preference key brave_shields::kAds).",
+      "id": "brave-shields-default-BRAVE_ADS",
+      "name": "BRAVE_ADS",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "55",
+          "path": "chromium_src/components/content_settings/core/browser/content_settings_registry.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "CONTENT_SETTING_BLOCK"
+    },
+    {
+      "area": "shields-default",
+      "description": "Default ContentSetting registered for BRAVE_CARDANO (preference key \"brave_cardano\").",
+      "id": "brave-shields-default-BRAVE_CARDANO",
+      "name": "BRAVE_CARDANO",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "205",
+          "path": "chromium_src/components/content_settings/core/browser/content_settings_registry.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "CONTENT_SETTING_ASK"
+    },
+    {
+      "area": "shields-default",
+      "description": "Default ContentSetting registered for BRAVE_COOKIES (preference key brave_shields::kCookies).",
+      "id": "brave-shields-default-BRAVE_COOKIES",
+      "name": "BRAVE_COOKIES",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "113",
+          "path": "chromium_src/components/content_settings/core/browser/content_settings_registry.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "CONTENT_SETTING_ALLOW"
+    },
+    {
+      "area": "shields-default",
+      "description": "Default ContentSetting registered for BRAVE_ETHEREUM (preference key \"brave_ethereum\").",
+      "id": "brave-shields-default-BRAVE_ETHEREUM",
+      "name": "BRAVE_ETHEREUM",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "181",
+          "path": "chromium_src/components/content_settings/core/browser/content_settings_registry.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "CONTENT_SETTING_ASK"
+    },
+    {
+      "area": "shields-default",
+      "description": "Default ContentSetting registered for BRAVE_FINGERPRINTING_V2 (preference key brave_shields::kFingerprintingV2).",
+      "id": "brave-shields-default-BRAVE_FINGERPRINTING_V2",
+      "name": "BRAVE_FINGERPRINTING_V2",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "125",
+          "path": "chromium_src/components/content_settings/core/browser/content_settings_registry.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "CONTENT_SETTING_ASK"
+    },
+    {
+      "area": "shields-default",
+      "description": "Default ContentSetting registered for BRAVE_GOOGLE_SIGN_IN (preference key \"brave_google_sign_in\").",
+      "id": "brave-shields-default-BRAVE_GOOGLE_SIGN_IN",
+      "name": "BRAVE_GOOGLE_SIGN_IN",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "233",
+          "path": "chromium_src/components/content_settings/core/browser/content_settings_registry.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "CONTENT_SETTING_ASK"
+    },
+    {
+      "area": "shields-default",
+      "description": "Default ContentSetting registered for BRAVE_HTTP_UPGRADABLE_RESOURCES (preference key brave_shields::kHTTPUpgradableResources).",
+      "id": "brave-shields-default-BRAVE_HTTP_UPGRADABLE_RESOURCES",
+      "name": "BRAVE_HTTP_UPGRADABLE_RESOURCES",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "88",
+          "path": "chromium_src/components/content_settings/core/browser/content_settings_registry.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "CONTENT_SETTING_BLOCK"
+    },
+    {
+      "area": "shields-default",
+      "description": "Default ContentSetting registered for BRAVE_HTTPS_UPGRADE (preference key brave_shields::kHTTPSUpgrades).",
+      "id": "brave-shields-default-BRAVE_HTTPS_UPGRADE",
+      "name": "BRAVE_HTTPS_UPGRADE",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "77",
+          "path": "chromium_src/components/content_settings/core/browser/content_settings_registry.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "CONTENT_SETTING_ASK"
+    },
+    {
+      "area": "shields-default",
+      "description": "Default ContentSetting registered for BRAVE_OPEN_AI_CHAT (preference key \"brave_open_ai_chat\").",
+      "id": "brave-shields-default-BRAVE_OPEN_AI_CHAT",
+      "name": "BRAVE_OPEN_AI_CHAT",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "258",
+          "path": "chromium_src/components/content_settings/core/browser/content_settings_registry.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "CONTENT_SETTING_ASK"
+    },
+    {
+      "area": "shields-default",
+      "description": "Default ContentSetting registered for BRAVE_POLKADOT (preference key \"brave_polkadot\").",
+      "id": "brave-shields-default-BRAVE_POLKADOT",
+      "name": "BRAVE_POLKADOT",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "217",
+          "path": "chromium_src/components/content_settings/core/browser/content_settings_registry.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "CONTENT_SETTING_ASK"
+    },
+    {
+      "area": "shields-default",
+      "description": "Default ContentSetting registered for BRAVE_REFERRERS (preference key brave_shields::kReferrers).",
+      "id": "brave-shields-default-BRAVE_REFERRERS",
+      "name": "BRAVE_REFERRERS",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "98",
+          "path": "chromium_src/components/content_settings/core/browser/content_settings_registry.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "CONTENT_SETTING_BLOCK"
+    },
+    {
+      "area": "shields-default",
+      "description": "Default ContentSetting registered for BRAVE_SHIELDS (preference key brave_shields::kBraveShields).",
+      "id": "brave-shields-default-BRAVE_SHIELDS",
+      "name": "BRAVE_SHIELDS",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "137",
+          "path": "chromium_src/components/content_settings/core/browser/content_settings_registry.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "CONTENT_SETTING_ALLOW"
+    },
+    {
+      "area": "shields-default",
+      "description": "Default ContentSetting registered for BRAVE_SOLANA (preference key \"brave_solana\").",
+      "id": "brave-shields-default-BRAVE_SOLANA",
+      "name": "BRAVE_SOLANA",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "193",
+          "path": "chromium_src/components/content_settings/core/browser/content_settings_registry.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "CONTENT_SETTING_ASK"
+    },
+    {
+      "area": "shields-default",
+      "description": "Default ContentSetting registered for BRAVE_TRACKERS (preference key brave_shields::kTrackers).",
+      "id": "brave-shields-default-BRAVE_TRACKERS",
+      "name": "BRAVE_TRACKERS",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "66",
+          "path": "chromium_src/components/content_settings/core/browser/content_settings_registry.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "CONTENT_SETTING_BLOCK"
+    },
+    {
+      "area": "shields-logic",
+      "description": "BRAVE_HTTPS_UPGRADE ContentSetting -> control: ALLOW = disabled (allow http), BLOCK = HTTPS-only (require https), ASK = ControlType::BLOCK_THIRD_PARTY, DEFAULT = upgrade when available. The registered default is CONTENT_SETTING_ASK.",
+      "id": "brave-shields-logic-https-upgrade-control",
+      "name": "https-upgrade-control",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "657-679",
+          "path": "components/brave_shields/core/browser/brave_shields_utils.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "registered default ASK"
+    },
+    {
+      "area": "user-agent",
+      "description": "UA-CH brand is hard-coded \"Brave\" (not the channel product name); full-version list carries <major>.0.0.0 for every non-GREASE brand.",
+      "id": "brave-user-agent-brand",
+      "name": "brand",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "13",
+          "path": "chromium_src/components/embedder_support/user_agent_utils.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "34-35",
+          "path": "chromium_src/components/embedder_support/user_agent_utils.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "Brave; full versions <major>.0.0.0"
+    },
+    {
+      "area": "user-agent",
+      "description": "For sites on the component-updated brave-checks.txt list (kUseBraveUserAgent), the \"Brave\" brand is replaced by \"Google Chrome\" in navigator.userAgentData and in the Sec-CH-UA and Sec-CH-UA-Full-Version-List headers.",
+      "id": "brave-user-agent-hide-brand-exceptions",
+      "name": "hide-brand-exceptions",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "20",
+          "path": "components/brave_user_agent/browser/brave_user_agent_exceptions.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "84",
+          "path": "components/brave_user_agent/browser/brave_user_agent_exceptions.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "20-23",
+          "path": "browser/net/brave_user_agent_network_delegate_helper.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "214-228",
+          "path": "third_party/blink/renderer/core/farbling/brave_session_cache.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "Brave -> Google Chrome on listed sites"
+    },
+    {
+      "area": "user-agent",
+      "description": "BuildModelInfo() returns \"\" (no device model in UA-CH or the Android UA).",
+      "id": "brave-user-agent-model-empty",
+      "name": "model-empty",
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "20-22",
+          "path": "chromium_src/components/embedder_support/user_agent_utils.cc",
+          "repo": "brave/brave-core",
+          "revision": "v1.101.67"
+        }
+      ],
+      "value": "\"\""
+    }
+  ],
+  "revision": "v1.101.67",
+  "summary": {
+    "brave-feature": 56,
+    "farbling": 15,
+    "feature-override": 184,
+    "shields-default": 15,
+    "shields-logic": 1,
+    "user-agent": 3
+  }
+}

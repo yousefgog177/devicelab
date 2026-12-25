@@ -1,0 +1,56 @@
+{
+  "os": "windows-11-26100",
+  "fontSet": "fonts/windows-11-26100",
+  "defaults": {
+    "chromium": {
+      "standard": "Times New Roman",
+      "serif": "Times New Roman",
+      "sans-serif": "Arial",
+      "monospace": "Consolas",
+      "cursive": "Comic Sans MS",
+      "fantasy": "Impact",
+      "math": "Cambria Math",
+      "monospaceWithoutClearType": "Courier New",
+      "monospaceAssumes": "ClearType font smoothing on (needs-probe on each reference image)",
+      "monospaceRule": "If the default fixed font starts with \"Courier\" and SPI_GETFONTSMOOTHINGTYPE is FE_FONTSMOOTHINGCLEARTYPE, Chromium uses IDS_FIXED_FONT_FAMILY_ALT_WIN (prefs_tab_helper.cc ShouldUseAlternateDefaultFixedFont). Per-UI-locale overrides live in the .xtb files under chrome/app/resources/platform_locale_settings/ (not collected)."
+    },
+    "gecko": {
+      "serif": "Times New Roman",
+      "sans-serif": "Arial",
+      "monospace": "Consolas",
+      "cursive": "Comic Sans MS",
+      "emoji": "Segoe UI Emoji, Twemoji Mozilla",
+      "defaultGeneric": "serif"
+    }
+  },
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "chrome/app/resources/locale_settings_win.grd",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "chrome/browser/ui/prefs/prefs_tab_helper.cc",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "2042-2180",
+      "path": "modules/libpref/init/all.js",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    }
+  ],
+  "review": "cross-checked",
+  "files": null,
+  "manifest": null,
+  "status": "needs-probe",
+  "referenceHost": true,
+  "probe": "Run tools/collectors/fonts-inventory on a clean windows-11-26100 reference image (no Office, no language packs), then once per add-on set (office-2021, ja-language-pack, ...). Store the output as research/os/fonts/windows-11-26100.json and the manifest under profiles/parts/fonts."
+}

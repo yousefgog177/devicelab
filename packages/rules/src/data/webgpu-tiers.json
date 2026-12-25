@@ -1,0 +1,583 @@
+{
+  "source": "research/hardware/webgpu-tiers.json",
+  "revision": "chromium 159.0.8154.112; dawn 0538bada48babf48af3401c0a34706536fd46a3d",
+  "dawnRevision": "0538bada48babf48af3401c0a34706536fd46a3d",
+  "chromiumVersion": "159.0.8154.112",
+  "chromiumMajor": 159,
+  "generated": "2026-12-20",
+  "tieringRule": {
+    "rule": "For each limit group, Dawn walks tiers from the highest down and picks the highest tier whose every value the adapter meets or beats (Maximum: >=, Alignment: <=); every limit in the group is then clamped to that tier value. NormalizeLimits runs afterwards (for example keeping maxStorageBufferBindingSize <= maxBufferSize). Chromium enables tiering for every adapter unless the \"tiered_adapter_limits\" toggle is explicitly disabled (enable-dawn-features / disable-dawn-features switches).",
+    "consequence": "Web-exposed GPUSupportedLimits in Chromium take only the tier values listed in the limit-group records, so a profile's WebGPU limits are fully determined by which tier each group lands in for the GPU and backend; the harvest probe records the tier per group.",
+    "review": "draft"
+  },
+  "groups": [
+    {
+      "group": "LIMITS_WORKGROUP_STORAGE_SIZE",
+      "tiers": ["compat", "tier0", "tier1", "tier2", "tier3"],
+      "limits": [
+        {
+          "name": "maxComputeWorkgroupStorageSize",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 16384,
+            "tier0": 16384,
+            "tier1": 32768,
+            "tier2": 49152,
+            "tier3": 65536
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "43-44",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ]
+    },
+    {
+      "group": "LIMITS_WORKGROUP_SIZE",
+      "tiers": ["compat", "tier0", "tier1"],
+      "limits": [
+        {
+          "name": "maxComputeInvocationsPerWorkgroup",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 128,
+            "tier0": 256,
+            "tier1": 1024
+          }
+        },
+        {
+          "name": "maxComputeWorkgroupSizeX",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 128,
+            "tier0": 256,
+            "tier1": 1024
+          }
+        },
+        {
+          "name": "maxComputeWorkgroupSizeY",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 128,
+            "tier0": 256,
+            "tier1": 1024
+          }
+        },
+        {
+          "name": "maxComputeWorkgroupSizeZ",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 64,
+            "tier0": 64,
+            "tier1": 64
+          }
+        },
+        {
+          "name": "maxComputeWorkgroupsPerDimension",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 65535,
+            "tier0": 65535,
+            "tier1": 65535
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "50-55",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ]
+    },
+    {
+      "group": "LIMITS_STORAGE_BUFFER_BINDING_SIZE",
+      "tiers": ["compat", "tier0", "tier1", "tier2", "tier3", "tier4", "tier5"],
+      "limits": [
+        {
+          "name": "maxStorageBufferBindingSize",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 134217728,
+            "tier0": 134217728,
+            "tier1": 268435456,
+            "tier2": 536870912,
+            "tier3": 1073741824,
+            "tier4": 2147483644,
+            "tier5": 4294967292
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "61-62",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ]
+    },
+    {
+      "group": "LIMITS_MAX_BUFFER_SIZE",
+      "tiers": ["compat", "tier0", "tier1", "tier2", "tier3"],
+      "limits": [
+        {
+          "name": "maxBufferSize",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 268435456,
+            "tier0": 268435456,
+            "tier1": 1073741824,
+            "tier2": 2147483648,
+            "tier3": 4294967292
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "65-66",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ]
+    },
+    {
+      "group": "LIMITS_RESOURCE_BINDINGS",
+      "tiers": ["compat", "tier0", "tier1", "tier2"],
+      "limits": [
+        {
+          "name": "maxDynamicUniformBuffersPerPipelineLayout",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 8,
+            "tier0": 8,
+            "tier1": 10,
+            "tier2": 10
+          }
+        },
+        {
+          "name": "maxDynamicStorageBuffersPerPipelineLayout",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 4,
+            "tier0": 4,
+            "tier1": 8,
+            "tier2": 8
+          }
+        },
+        {
+          "name": "maxSampledTexturesPerShaderStage",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 16,
+            "tier0": 16,
+            "tier1": 16,
+            "tier2": 48
+          }
+        },
+        {
+          "name": "maxSamplersPerShaderStage",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 16,
+            "tier0": 16,
+            "tier1": 16,
+            "tier2": 16
+          }
+        },
+        {
+          "name": "maxStorageTexturesPerShaderStage",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 4,
+            "tier0": 4,
+            "tier1": 8,
+            "tier2": 8
+          }
+        },
+        {
+          "name": "maxStorageTexturesInFragmentStage",
+          "class": "Maximum",
+          "scope": "compat",
+          "values": {
+            "compat": 4,
+            "tier0": 4,
+            "tier1": 8,
+            "tier2": 8
+          }
+        },
+        {
+          "name": "maxStorageTexturesInVertexStage",
+          "class": "Maximum",
+          "scope": "compat",
+          "values": {
+            "compat": 0,
+            "tier0": 4,
+            "tier1": 8,
+            "tier2": 8
+          }
+        },
+        {
+          "name": "maxUniformBuffersPerShaderStage",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 12,
+            "tier0": 12,
+            "tier1": 12,
+            "tier2": 12
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "73-81",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ]
+    },
+    {
+      "group": "LIMITS_STORAGE_BUFFER_BINDINGS",
+      "tiers": ["compat", "tier0", "tier1", "tier2"],
+      "limits": [
+        {
+          "name": "maxStorageBuffersPerShaderStage",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 8,
+            "tier0": 8,
+            "tier1": 10,
+            "tier2": 16
+          }
+        },
+        {
+          "name": "maxStorageBuffersInFragmentStage",
+          "class": "Maximum",
+          "scope": "compat",
+          "values": {
+            "compat": 4,
+            "tier0": 8,
+            "tier1": 10,
+            "tier2": 16
+          }
+        },
+        {
+          "name": "maxStorageBuffersInVertexStage",
+          "class": "Maximum",
+          "scope": "compat",
+          "values": {
+            "compat": 0,
+            "tier0": 8,
+            "tier1": 10,
+            "tier2": 16
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "93-96",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ]
+    },
+    {
+      "group": "LIMITS_ATTACHMENTS",
+      "tiers": ["compat", "tier0", "tier1", "tier2"],
+      "limits": [
+        {
+          "name": "maxColorAttachmentBytesPerSample",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 32,
+            "tier0": 32,
+            "tier1": 64,
+            "tier2": 128
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "103-104",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ]
+    },
+    {
+      "group": "LIMITS_INTER_STAGE_SHADER_VARIABLES",
+      "tiers": ["compat", "tier0", "tier1"],
+      "limits": [
+        {
+          "name": "maxInterStageShaderVariables",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 15,
+            "tier0": 16,
+            "tier1": 28
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "108-109",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ]
+    },
+    {
+      "group": "LIMITS_TEXTURE_DIMENSIONS",
+      "tiers": ["compat", "tier0", "tier1"],
+      "limits": [
+        {
+          "name": "maxTextureDimension1D",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 4096,
+            "tier0": 8192,
+            "tier1": 16384
+          }
+        },
+        {
+          "name": "maxTextureDimension2D",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 4096,
+            "tier0": 8192,
+            "tier1": 16384
+          }
+        },
+        {
+          "name": "maxTextureDimension3D",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 2048,
+            "tier0": 2048,
+            "tier1": 2048
+          }
+        },
+        {
+          "name": "maxTextureArrayLayers",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 256,
+            "tier0": 256,
+            "tier1": 2048
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "115-119",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ]
+    },
+    {
+      "group": "LIMITS_IMMEDIATE_SIZE",
+      "tiers": ["compat", "tier0"],
+      "limits": [
+        {
+          "name": "maxImmediateSize",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 64,
+            "tier0": {
+              "symbolic": "kMaxImmediateDataBytes"
+            }
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "123-124",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ]
+    },
+    {
+      "group": "LIMITS_OTHER",
+      "tiers": ["compat", "tier0", "tier1"],
+      "limits": [
+        {
+          "name": "maxBindGroups",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 4,
+            "tier0": 4,
+            "tier1": 4
+          }
+        },
+        {
+          "name": "maxBindGroupsPlusVertexBuffers",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 24,
+            "tier0": 24,
+            "tier1": 24
+          }
+        },
+        {
+          "name": "maxBindingsPerBindGroup",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 1000,
+            "tier0": 1000,
+            "tier1": 1000
+          }
+        },
+        {
+          "name": "maxUniformBufferBindingSize",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 16384,
+            "tier0": 65536,
+            "tier1": 65536
+          }
+        },
+        {
+          "name": "minUniformBufferOffsetAlignment",
+          "class": "Alignment",
+          "scope": "v1",
+          "values": {
+            "compat": 256,
+            "tier0": 256,
+            "tier1": 256
+          }
+        },
+        {
+          "name": "minStorageBufferOffsetAlignment",
+          "class": "Alignment",
+          "scope": "v1",
+          "values": {
+            "compat": 256,
+            "tier0": 256,
+            "tier1": 256
+          }
+        },
+        {
+          "name": "maxVertexBuffers",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 8,
+            "tier0": 8,
+            "tier1": 8
+          }
+        },
+        {
+          "name": "maxVertexAttributes",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 16,
+            "tier0": 16,
+            "tier1": 30
+          }
+        },
+        {
+          "name": "maxVertexBufferArrayStride",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 2048,
+            "tier0": 2048,
+            "tier1": 2048
+          }
+        },
+        {
+          "name": "maxColorAttachments",
+          "class": "Maximum",
+          "scope": "v1",
+          "values": {
+            "compat": 4,
+            "tier0": 8,
+            "tier1": 8
+          }
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "130-140",
+          "path": "src/dawn/native/Limits.cpp",
+          "repo": "dawn",
+          "revision": "0538bada48babf48af3401c0a34706536fd46a3d"
+        }
+      ]
+    }
+  ]
+}

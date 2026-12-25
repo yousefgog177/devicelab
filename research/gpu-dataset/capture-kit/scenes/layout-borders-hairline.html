@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devicelab scene: layout-borders-hairline</title>
+<!-- devicelab capture kit DOM scene (kit 0.3.0): 0.5px / 1px / 1.5px borders and outlines (Chromium snaps border widths
+     to device pixels), border-radius 0.5-10px, hairline box-shadows. Rendered at each manifest DPR by the runner. -->
+<style>
+html, body { margin: 0; padding: 0; width: 800px; height: 600px; overflow: hidden; background: #fff; }
+.b { position: absolute; width: 60px; height: 30px; box-sizing: border-box; background: #f4f4f4; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const root = document.getElementById('root');
+const widths = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3];
+const radii = [0, 0.5, 1, 2, 3, 5, 7.5, 10];
+const styles = ['solid', 'dashed', 'dotted', 'double'];
+const out = [];
+const add = (x, y, css, label) => { const d = document.createElement('div'); d.className = 'b'; d.style.cssText += `left:${x}px;top:${y}px;${css}`; root.append(d); out.push({ label, css, el: d }); };
+// rows 1-4: border width x style (solid/dashed/dotted/double)
+styles.forEach((s, j) => widths.forEach((w, i) => add(8 + i * 86, 8 + j * 40, `border:${w}px ${s} #000`, `border ${w}px ${s}`)));
+// row 5: outlines
+widths.forEach((w, i) => add(8 + i * 86, 176, `outline:${w}px solid #c00;outline-offset:2px;background:#fff`, `outline ${w}px`));
+// rows 6-7: radius with 1px and 0.5px borders
+radii.forEach((r, i) => add(8 + i * 96, 224, `border:1px solid #000;border-radius:${r}px`, `radius ${r}px border 1px`));
+radii.forEach((r, i) => add(8 + i * 96, 266, `border:0.5px solid #000;border-radius:${r}px`, `radius ${r}px border 0.5px`));
+// row 8: radius on a filled box (anti-aliased curve only)
+radii.forEach((r, i) => add(8 + i * 96, 308, `background:#06c;border-radius:${r}px`, `radius ${r}px fill`));
+// row 9: hairline box-shadow spread and inset
+[0.25, 0.5, 1, 1.5].forEach((w, i) => add(8 + i * 96, 352, `background:#fff;box-shadow:0 0 0 ${w}px #000`, `box-shadow spread ${w}px`));
+[0.25, 0.5, 1, 1.5].forEach((w, i) => add(392 + i * 96, 352, `background:#fff;box-shadow:inset 0 0 0 ${w}px #000`, `inset shadow ${w}px`));
+// row 10: per-side colours and fractional positions with 1px borders
+for (let i = 0; i < 9; i++) add(8 + i * 86 + i * 0.25, 400 + i * 0.125, 'border:1px solid;border-color:#f00 #0a0 #00f #fc0', `four colours at +${i * 0.25}px`);
+// row 11: 1px lines as thin boxes (height 0.5/1/1.5 px) and 1px borders on fractional-size boxes
+[0.5, 1, 1.5, 2].forEach((h, i) => add(8, 448 + i * 8, `width:780px;height:${h}px;background:#000`, `line height ${h}px`));
+[30.25, 30.5, 30.75, 31].forEach((h, i) => add(8 + i * 96, 488, `height:${h}px;width:${h * 2}px;border:1px solid #000`, `box ${h * 2}x${h} border 1px`));
+// row 12: table-like collapsed borders
+const t = document.createElement('table'); t.style.cssText = 'position:absolute;left:400px;top:488px;border-collapse:collapse';
+for (let r = 0; r < 3; r++) { const tr = t.insertRow(); for (let c = 0; c < 6; c++) { const td = tr.insertCell(); td.style.cssText = `border:${[0.5, 1, 1.5][r]}px solid #000;width:${20 + c * 0.25}px;height:12px;padding:0`; } }
+root.append(t);
+window.__devicelabScene = { scene: 'layout-borders-hairline', version: 1, ready: (async () => {
+  const usedBorder = out.filter((o) => o.label.startsWith('border ') && o.label.endsWith('solid')).map((o) => ({ label: o.label, computedBorderTopWidth: getComputedStyle(o.el).borderTopWidth }));
+  return { devicePixelRatio, usedBorderWidths: usedBorder, boxes: out.length };
+})() };
+</script>
+</body>
+</html>

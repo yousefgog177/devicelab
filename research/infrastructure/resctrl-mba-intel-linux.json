@@ -1,0 +1,76 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "benchmark scores (memory-bound workloads)",
+        "basis": "throughput only",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "same",
+        "basis": "same",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "perf-shaping",
+  "doctor": "grep -w mba /proc/cpuinfo; resctrl mountable; bandwidth_gran/min_bandwidth from info/MB",
+  "id": "resctrl-mba-intel-linux",
+  "limitations": [
+    {
+      "note": "Allocation is in approximate bandwidth_gran steps above min_bandwidth; percentages are relative, not absolute bandwidth (unless mba_MBps software controller is used).",
+      "status": "documented"
+    },
+    {
+      "note": "MBA availability on client CPUs in the M1 host pool (Core i7-12700H class, desktop Ryzen) is expected to be absent; this is likely a server-host-only mechanism.",
+      "status": "needs-probe"
+    }
+  ],
+  "mechanism": "resctrl-mba-intel",
+  "needs": [
+    {
+      "kind": "kernel-config",
+      "status": "documented",
+      "value": "CONFIG_X86_CPU_RESCTRL"
+    },
+    {
+      "kind": "hardware",
+      "status": "documented",
+      "value": "CPU advertising the \"mba\" flag in /proc/cpuinfo (with \"rdt_a\" for allocation)"
+    },
+    {
+      "kind": "privilege",
+      "status": "unverified",
+      "value": "root to mount resctrl and write schemata"
+    }
+  ],
+  "os": "linux",
+  "poc": {
+    "plan": "Find a grid host with the mba flag; run JetStream memory-bound subtests at several MB percentages.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "performance.cpuThrottle"
+  ],
+  "review": "cross-checked",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://docs.kernel.org/filesystems/resctrl.html"
+    }
+  ],
+  "summary": "Intel Resource Director Technology (RDT) Memory Bandwidth Allocation through the Linux resctrl filesystem: mount -t resctrl resctrl /sys/fs/resctrl, create a group, write MB:<id>=<percent or MBps with mba_MBps> to its schemata, and add the browser's tasks/cpus.",
+  "test": "infra-tests/perf-resctrl-mba.spec.ts"
+}

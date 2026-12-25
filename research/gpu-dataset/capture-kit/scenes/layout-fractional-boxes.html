@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devicelab scene: layout-fractional-boxes</title>
+<!-- devicelab capture kit DOM scene (kit 0.3.0): boxes with fractional widths and offsets, nested percentages and
+     transforms. The geometry is also read back with getBoundingClientRect (same values as
+     tools/collectors/rendering-sources/probe/layout-units.html), so layout units and pixel snapping can be told apart.
+     run-cdp.mjs also renders this page for the layout-zoom scene (page zoom emulated through the device scale factor). -->
+<style>
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #fff; }
+.row { height: 6px; background: #000; margin: 0 0 3px 4px; }
+.abs { position: absolute; height: 10px; width: 10px; background: #c00; }
+.box { width: 100px; display: flex; margin: 2px 4px; background: #eee; }
+.pc { height: 8px; background: #06c; }
+.edge { position: absolute; width: 40.5px; height: 20.25px; border: 1px solid #000; background: #9cf; box-sizing: border-box; }
+.t { position: absolute; width: 30.3px; height: 30.3px; background: rgba(0, 128, 0, .7); transform-origin: 0 0; }
+#rows, #pcs, #nest { position: absolute; }
+#rows { left: 0; top: 4px; width: 200px; } #pcs { left: 220px; top: 4px; } #nest { left: 360px; top: 4px; }
+</style>
+</head>
+<body>
+<div id="rows"></div><div id="pcs"></div><div id="nest"></div><div id="abs"></div><div id="grid"></div>
+<script>
+const W = [10.3, 10.33333, 10.015625, 10.01, 0.01, 0.02, 0.5, 1 / 3, 2 / 3, 99.99, 150.5, 150.25, 150.75];
+const L = [0.3, 0.33333, 0.01, 0.0078125, 0.5, 1.49, 2.5, 3.75];
+const P = [33.3333, 66.6667, 12.5, 14.2857, 0.1, 50.5];
+const out = { widths: [], lefts: [], percents: [], nested: null, transformed: [], edges: [] };
+const rows = document.getElementById('rows'), abs = document.getElementById('abs'), pcs = document.getElementById('pcs'), nest = document.getElementById('nest'), grid = document.getElementById('grid');
+for (const w of W) { const d = document.createElement('div'); d.className = 'row'; d.style.width = `${w}px`; rows.append(d); }
+L.forEach((l, i) => { const d = document.createElement('div'); d.className = 'abs'; d.style.left = `${10 + i * 20 + l}px`; d.style.top = `${130 + l}px`; abs.append(d); });
+for (const p of P) { const b = document.createElement('div'); b.className = 'box'; const c = document.createElement('div'); c.className = 'pc'; c.style.width = `${p}%`; b.append(c); pcs.append(b); }
+const n1 = document.createElement('div'); n1.style.cssText = 'width:100.5px;background:#fc0;padding:0'; const n2 = document.createElement('div'); n2.style.cssText = 'width:33.3333%;background:#f60;height:20px'; const n3 = document.createElement('div'); n3.style.cssText = 'width:33.3333%;height:10px;background:#000'; n2.append(n3); n1.append(n2); nest.append(n1);
+// a grid of bordered boxes at fractional positions (quarter-pixel steps)
+for (let i = 0; i < 8; i++) for (let j = 0; j < 6; j++) { const e = document.createElement('div'); e.className = 'edge'; e.style.left = `${10 + i * 48.25 + j * 0.125}px`; e.style.top = `${160 + j * 26.5 + i * 0.25}px`; grid.append(e); }
+// transforms: scale, fractional translate, rotate, skew
+const TR = ['scale(1.1)', 'translate(0.5px, 0.5px)', 'translate(0.25px, 0.75px)', 'rotate(7deg)', 'rotate(45deg)', 'skewX(10deg)', 'scale(0.333)', 'matrix(1.01, 0, 0, 0.99, 0.3, 0.3)'];
+TR.forEach((t, i) => { const e = document.createElement('div'); e.className = 't'; e.style.left = `${420 + i * 46}px`; e.style.top = `${180 + (i % 2) * 50}px`; e.style.transform = t; grid.append(e); });
+const r4 = (v) => +v.toFixed(6);
+const rect = (e) => { const r = e.getBoundingClientRect(); return [r4(r.left), r4(r.top), r4(r.width), r4(r.height)]; };
+window.__devicelabScene = { scene: 'layout-fractional-boxes', version: 1, ready: (async () => {
+  rows.querySelectorAll('.row').forEach((d, i) => out.widths.push({ specified: W[i], rect: rect(d) }));
+  abs.querySelectorAll('.abs').forEach((d, i) => out.lefts.push({ specified: L[i], rect: rect(d) }));
+  pcs.querySelectorAll('.pc').forEach((d, i) => out.percents.push({ specified: P[i], rect: rect(d) }));
+  out.nested = { outer: rect(n1), mid: rect(n2), inner: rect(n3) };
+  grid.querySelectorAll('.t').forEach((d, i) => out.transformed.push({ transform: TR[i], rect: rect(d) }));
+  out.edges = [...grid.querySelectorAll('.edge')].slice(0, 6).map(rect);
+  return { geometry: out, devicePixelRatio: devicePixelRatio, innerWidth, innerHeight };
+})() };
+</script>
+</body>
+</html>

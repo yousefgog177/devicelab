@@ -1,0 +1,106 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "getUserMedia / enumerateDevices (audioinput, audiooutput)",
+        "basis": "audio_manager_linux.cc uses PulseAudio when it initialises and falls back to ALSA; pipewire-pulse serves the PulseAudio protocol",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "getUserMedia / enumerateDevices (audioinput, audiooutput)",
+        "basis": "cubeb selects the pulse backend (pulse or pulse-rust) when available",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "virtual-device",
+  "doctor": "pactl info reports \"PulseAudio (on PipeWire\"; pw-cli present",
+  "id": "pipewire-nodes-linux",
+  "limitations": [
+    {
+      "note": "Device labels come from node descriptions (sink_properties/source_properties), so they can be set to the part's label; groupId pairing between mic and speaker of one device needs checking.",
+      "status": "needs-probe"
+    }
+  ],
+  "mechanism": "pipewire-nodes",
+  "needs": [
+    {
+      "kind": "service",
+      "status": "unverified",
+      "value": "PipeWire with pipewire-pulse (default on Ubuntu 24.04 desktop) running in the browser user's session"
+    },
+    {
+      "kind": "privilege",
+      "status": "unverified",
+      "value": "none beyond the session user (user-level daemon)"
+    }
+  ],
+  "os": "linux",
+  "poc": {
+    "plan": "Load module-pipe-source source_name=devicelab_mic rate=48000 channels=1 and module-null-sink sink_name=devicelab_spk; feed a WAV; check device labels, getUserMedia audio content (cross-correlate) and setSinkId on the null sink in Chrome 159 and Firefox 162; record AudioContext.sampleRate and baseLatency for R10.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "devices.microphones",
+    "devices.speakers"
+  ],
+  "review": "draft",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://docs.pipewire.org/page_man_pw-loopback_1.html"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://docs.pipewire.org/page_pulse_module_null_sink.html"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://docs.pipewire.org/page_pulse_module_virtual_source.html"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://docs.pipewire.org/page_pulse_module_pipe_source.html"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "14-60",
+      "path": "media/audio/linux/audio_manager_linux.cc",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "158-176",
+      "path": "media/libcubeb/src/cubeb.c",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    },
+    {
+      "kind": "dataset",
+      "name": "@mdn/browser-compat-data api.MediaDevices.enumerateDevices",
+      "retrieved": "2026-12-20",
+      "url": "https://github.com/mdn/browser-compat-data/blob/v8.1.14/api/MediaDevices.json",
+      "version": "8.1.14"
+    }
+  ],
+  "summary": "Virtual microphones and speakers as PipeWire nodes: module-null-sink (speaker), module-virtual-source or module-pipe-source (microphone fed from a FIFO), or pw-loopback nodes with chosen names, channels and latency; browsers see them through the PulseAudio API served by pipewire-pulse.",
+  "test": "infra-tests/gum-pipewire.spec.ts"
+}

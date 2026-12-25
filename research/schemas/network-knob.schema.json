@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/network-knob.schema.json",
+  "title": "R8 network knob (research/network/net-knobs.json)",
+  "description": "One record per (knob, browser family, mechanism). knob is an devicelab profile key (plans/03 section 1.11) when mapped=true, otherwise <family>.<kind>.<name>. Follows the plan sample: mechanism {kind,name,values,scope,since}, observed {run,result} once a lab sweep exists.",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "const": "net-knobs"
+    },
+    "revision": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "knob",
+        "family",
+        "mechanism",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "knob": {
+          "type": "string"
+        },
+        "family": {
+          "enum": [
+            "chromium",
+            "firefox",
+            "safari"
+          ]
+        },
+        "mapped": {
+          "type": "boolean"
+        },
+        "mechanism": {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "policy",
+                "switch",
+                "feature",
+                "pref",
+                "pref-prefix",
+                "firefox-policy",
+                "none"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "values": {},
+            "scope": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "since": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "until": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "deprecated": {
+              "type": "boolean"
+            },
+            "default": {}
+          }
+        },
+        "sinceStatus": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "unverified",
+            "needs-probe"
+          ]
+        },
+        "observed": {
+          "type": "object",
+          "properties": {
+            "run": {
+              "type": "string"
+            },
+            "result": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "needs-probe",
+                "observed"
+              ]
+            },
+            "probe": {
+              "type": "string"
+            }
+          }
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      }
+    }
+  }
+}

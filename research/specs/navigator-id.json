@@ -1,0 +1,1325 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "navigator-id",
+  "profileFields": [
+    "browser.name",
+    "browser.version",
+    "browser.userAgent",
+    "os.name",
+    "os.version",
+    "os.arch"
+  ],
+  "records": [
+    {
+      "api": "navigator.appCodeName",
+      "bcd": {
+        "key": "api.Navigator.appCodeName",
+        "support": {
+          "chrome": {
+            "versionAdded": "1"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": "1"
+          }
+        }
+      },
+      "definedOn": "NavigatorID (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "navigator-id",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "appCodeName",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent",
+        "os.name",
+        "os.version",
+        "os.arch"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-appcodename"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.appCodeName)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-appcodename",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "constant": "Mozilla",
+        "status": "spec-rule",
+        "type": "string"
+      },
+      "wpt": [
+        "html/dom/",
+        "html/webappapis/system-state-and-capabilities/",
+        "html/webappapis/system-state-and-capabilities/the-navigator-object/",
+        "workers/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/navigator.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "workers/WorkerNavigator.any.js"
+        }
+      ]
+    },
+    {
+      "api": "navigator.appName",
+      "bcd": {
+        "key": "api.Navigator.appName",
+        "support": {
+          "chrome": {
+            "versionAdded": "1"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": "1"
+          }
+        }
+      },
+      "definedOn": "NavigatorID (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "navigator-id",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "appName",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent",
+        "os.name",
+        "os.version",
+        "os.arch"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-appname"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.appName)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-appname",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "constant": "Netscape",
+        "status": "spec-rule",
+        "type": "string"
+      },
+      "wpt": [
+        "html/dom/",
+        "html/webappapis/system-state-and-capabilities/",
+        "html/webappapis/system-state-and-capabilities/the-navigator-object/",
+        "workers/",
+        "workers/interfaces/WorkerUtils/navigator/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/navigator.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "workers/interfaces/WorkerUtils/navigator/002.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "workers/WorkerNavigator_appName.htm"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "workers/WorkerNavigator.any.js"
+        }
+      ]
+    },
+    {
+      "api": "navigator.appVersion",
+      "bcd": {
+        "key": "api.Navigator.appVersion",
+        "support": {
+          "chrome": {
+            "versionAdded": "1"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": "1"
+          }
+        }
+      },
+      "definedOn": "NavigatorID (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "navigator-id",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "appVersion",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent",
+        "os.name",
+        "os.version",
+        "os.arch"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-appversion"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.appVersion)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-appversion",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "algorithm": "if userAgent does not start with 'Mozilla/5.0 (' return ''; trail = userAgent after 'Mozilla/'; Chrome/WebKit mode: trail; Gecko mode: '5.0 (Windows)' if trail starts with '5.0 (Windows', else trail up to the first ';' plus ')'",
+        "derivedFrom": "browser.userAgent.string",
+        "status": "spec-rule",
+        "type": "string"
+      },
+      "wpt": [
+        "html/dom/",
+        "html/webappapis/system-state-and-capabilities/",
+        "html/webappapis/system-state-and-capabilities/the-navigator-object/",
+        "workers/",
+        "workers/interfaces/WorkerUtils/navigator/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/navigator.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "workers/interfaces/WorkerUtils/navigator/003.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "workers/WorkerNavigator_appVersion.htm"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "workers/WorkerNavigator.any.js"
+        }
+      ]
+    },
+    {
+      "api": "navigator.oscpu",
+      "bcd": {
+        "key": "api.Navigator.oscpu",
+        "support": {
+          "chrome": {
+            "versionAdded": false
+          },
+          "edge": {
+            "versionAdded": false
+          },
+          "firefox": {
+            "notes": [
+              "The preference <code>\"general.oscpu.override\"</code> can be used to set a value to be returned instead of the true CPU description. The preference setting is ignored for calls made by privileged code, which continue to get the actual CPU description."
+            ],
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "NavigatorID (partial) (mixin)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "Exposed=Window"
+      ],
+      "group": "navigator-id",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "oscpu",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent",
+        "os.name",
+        "os.version",
+        "os.arch"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-oscpu"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.oscpu)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-oscpu",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "examples": [
+          "Windows NT 10.0; Win64; x64",
+          "Linux x86_64"
+        ],
+        "note": "empty string or the platform string",
+        "presentOnlyInCompatibilityMode": "gecko",
+        "status": "spec-rule",
+        "type": "string"
+      },
+      "wpt": [
+        "html/dom/",
+        "html/webappapis/system-state-and-capabilities/",
+        "html/webappapis/system-state-and-capabilities/the-navigator-object/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/navigator.any.js"
+        }
+      ]
+    },
+    {
+      "api": "navigator.platform",
+      "bcd": {
+        "key": "api.Navigator.platform",
+        "support": {
+          "chrome": {
+            "versionAdded": "1"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "notes": [
+              "Before Firefox 69, <code>platform</code> would report running on a 32-bit CPU if running the 32-bit version of Firefox on a 64-bit system.",
+              "You can override the value returned by <code>platform</code> by setting the preference <code>general.platform.override</code> to the string you wish to be returned instead."
+            ],
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": "1"
+          }
+        }
+      },
+      "definedOn": "NavigatorID (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "navigator-id",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "platform",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent",
+        "os.name",
+        "os.version",
+        "os.arch"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-platform"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.platform)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-platform",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "derivedFrom": "os.name, os.arch",
+        "examples": [
+          "MacIntel",
+          "Win32",
+          "Linux x86_64",
+          "Linux armv81"
+        ],
+        "note": "a string for the platform the browser runs on, or for privacy a string commonly returned on another platform",
+        "status": "spec-rule",
+        "type": "string"
+      },
+      "wpt": [
+        "html/dom/",
+        "html/webappapis/system-state-and-capabilities/",
+        "html/webappapis/system-state-and-capabilities/the-navigator-object/",
+        "workers/",
+        "workers/interfaces/WorkerUtils/navigator/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/navigator_user_agent.https.tentative.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/navigator.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "workers/interfaces/WorkerUtils/navigator/004.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "workers/WorkerNavigator_platform.htm"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "workers/WorkerNavigator_userAgentData.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "workers/WorkerNavigator.any.js"
+        }
+      ]
+    },
+    {
+      "api": "navigator.product",
+      "bcd": {
+        "key": "api.Navigator.product",
+        "support": {
+          "chrome": {
+            "versionAdded": "1"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": "1"
+          }
+        }
+      },
+      "definedOn": "NavigatorID (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "navigator-id",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "product",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent",
+        "os.name",
+        "os.version",
+        "os.arch"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-product"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.product)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-product",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "constant": "Gecko",
+        "status": "spec-rule",
+        "type": "string"
+      },
+      "wpt": [
+        "html/dom/",
+        "html/webappapis/system-state-and-capabilities/",
+        "html/webappapis/system-state-and-capabilities/the-navigator-object/",
+        "workers/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/navigator.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "workers/WorkerNavigator.any.js"
+        }
+      ]
+    },
+    {
+      "api": "navigator.productSub",
+      "bcd": {
+        "key": "api.Navigator.productSub",
+        "support": {
+          "chrome": {
+            "notes": [
+              "Always returns <code>20030107</code>."
+            ],
+            "versionAdded": "1"
+          },
+          "edge": {
+            "notes": [
+              "Always returns <code>20030107</code>."
+            ],
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "1"
+          },
+          "safari": {
+            "notes": [
+              "Always returns <code>20030107</code>."
+            ],
+            "versionAdded": "1"
+          }
+        }
+      },
+      "definedOn": "NavigatorID (mixin)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "Exposed=Window"
+      ],
+      "group": "navigator-id",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "productSub",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent",
+        "os.name",
+        "os.version",
+        "os.arch"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-productsub"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.productSub)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-productsub",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "byCompatibilityMode": {
+          "chrome": "20030107",
+          "gecko": "20100101",
+          "webkit": "20030107"
+        },
+        "status": "spec-rule",
+        "type": "string"
+      },
+      "wpt": [
+        "html/dom/",
+        "html/webappapis/system-state-and-capabilities/",
+        "html/webappapis/system-state-and-capabilities/the-navigator-object/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/navigator.any.js"
+        }
+      ]
+    },
+    {
+      "api": "navigator.taintEnabled()",
+      "bcd": {
+        "key": "api.Navigator.taintEnabled",
+        "support": {
+          "chrome": {
+            "versionAdded": false
+          },
+          "edge": {
+            "versionAdded": false
+          },
+          "firefox": {
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "NavigatorID (partial) (mixin)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "Exposed=Window"
+      ],
+      "group": "navigator-id",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-operation",
+      "member": "taintEnabled",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent",
+        "os.name",
+        "os.version",
+        "os.arch"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "signature": "taintEnabled()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-taintenabled"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.taintEnabled)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-taintenabled",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "boolean",
+      "valueRules": {
+        "constant": false,
+        "presentOnlyInCompatibilityMode": "gecko",
+        "status": "spec-rule",
+        "type": "boolean"
+      },
+      "wpt": [
+        "html/dom/",
+        "html/webappapis/system-state-and-capabilities/",
+        "html/webappapis/system-state-and-capabilities/the-navigator-object/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/navigator.any.js"
+        }
+      ]
+    },
+    {
+      "api": "navigator.userAgent",
+      "bcd": {
+        "key": "api.Navigator.userAgent",
+        "support": {
+          "chrome": {
+            "versionAdded": "1"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": "1"
+          }
+        }
+      },
+      "definedOn": "NavigatorID (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "navigator-id",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "userAgent",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent",
+        "os.name",
+        "os.version",
+        "os.arch"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-useragent"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.userAgent)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-useragent",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "derivedFrom": "browser.userAgent.string",
+        "equals": "environment default User-Agent value (the User-Agent request header)",
+        "status": "spec-rule",
+        "type": "string"
+      },
+      "wpt": [
+        "html/dom/",
+        "html/webappapis/system-state-and-capabilities/",
+        "html/webappapis/system-state-and-capabilities/the-navigator-object/",
+        "workers/",
+        "workers/interfaces/WorkerUtils/navigator/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/navigator.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "workers/interfaces/WorkerUtils/navigator/005.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "workers/WorkerNavigator_userAgent.htm"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "workers/WorkerNavigator_userAgentData.http.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "workers/WorkerNavigator_userAgentData.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "workers/WorkerNavigator.any.js"
+        }
+      ]
+    },
+    {
+      "api": "navigator.vendor",
+      "bcd": {
+        "key": "api.Navigator.vendor",
+        "support": {
+          "chrome": {
+            "versionAdded": "1"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": "1"
+          }
+        }
+      },
+      "definedOn": "NavigatorID (mixin)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "Exposed=Window"
+      ],
+      "group": "navigator-id",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "vendor",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent",
+        "os.name",
+        "os.version",
+        "os.arch"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-vendor"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.vendor)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-vendor",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "byCompatibilityMode": {
+          "chrome": "Google Inc.",
+          "gecko": "",
+          "webkit": "Apple Computer, Inc."
+        },
+        "status": "spec-rule",
+        "type": "string"
+      },
+      "wpt": [
+        "html/dom/",
+        "html/webappapis/system-state-and-capabilities/",
+        "html/webappapis/system-state-and-capabilities/the-navigator-object/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/navigator.any.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/protocol-handler-fragment-nosw.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/protocol-handler-fragment.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/protocol-handler-path.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/protocol-handler-query-nosw.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/protocol-handler-query.https.html"
+        }
+      ]
+    },
+    {
+      "api": "navigator.vendorSub",
+      "bcd": {
+        "key": "api.Navigator.vendorSub",
+        "support": {
+          "chrome": {
+            "versionAdded": "1"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "1"
+          },
+          "safari": {
+            "versionAdded": "3"
+          }
+        }
+      },
+      "definedOn": "NavigatorID (mixin)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "Exposed=Window"
+      ],
+      "group": "navigator-id",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "vendorSub",
+      "profileFields": [
+        "browser.name",
+        "browser.version",
+        "browser.userAgent",
+        "os.name",
+        "os.version",
+        "os.arch"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-vendorsub"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.vendorSub)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-vendorsub",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "constant": "",
+        "status": "spec-rule",
+        "type": "string"
+      },
+      "wpt": [
+        "html/dom/",
+        "html/webappapis/system-state-and-capabilities/",
+        "html/webappapis/system-state-and-capabilities/the-navigator-object/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "html/webappapis/system-state-and-capabilities/the-navigator-object/navigator.any.js"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "summary": "HTML's NavigatorID mixin is constrained by a 'navigator compatibility mode' (Chrome, Gecko or WebKit) that fixes the legacy constants: appCodeName 'Mozilla', appName 'Netscape', product 'Gecko', productSub '20030107' (Chrome/WebKit) or '20100101' (Gecko), vendor 'Google Inc.' (Chrome), '' (Gecko) or 'Apple Computer, Inc.' (WebKit), vendorSub ''. userAgent is the environment default User-Agent value; appVersion is derived from it. taintEnabled() and oscpu exist only in Gecko mode. productSub, vendor and vendorSub are [Exposed=Window] (absent on WorkerNavigator).",
+  "title": "NavigatorID: userAgent, appVersion, platform and the legacy constants"
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/media-answer.schema.json",
+  "title": "R10 media answer file: one record per codec-matrix configuration for one browser and OS (research/media/<browser>-<os>.json)",
+  "type": "object",
+  "required": ["collector", "revision", "generated", "browser", "browserVersion", "os", "records"],
+  "properties": {
+    "collector": { "const": "media-types" },
+    "revision": { "type": "string" },
+    "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "browser": { "enum": ["chrome", "edge", "brave", "firefox", "safari"] },
+    "browserVersion": { "type": "string" },
+    "os": { "enum": ["windows", "linux", "macos"] },
+    "note": { "type": "string" },
+    "records": { "type": "array", "items": { "$ref": "#/$defs/answer" } }
+  },
+  "$defs": {
+    "answer": {
+      "type": "object",
+      "required": ["id", "config", "api", "query", "browser", "browserVersion", "os", "expected", "captured", "status", "sources", "review"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z]+-[a-z]+-[a-z]+-\\d{4}$" },
+        "config": { "type": "string", "description": "id of the configuration in research/media/codec-matrix.json" },
+        "api": { "type": "string" },
+        "query": { "type": "string", "description": "human-readable form of the call" },
+        "browser": { "type": "string" },
+        "browserVersion": { "type": "string" },
+        "os": { "type": "string" },
+        "expected": {
+          "type": "object",
+          "required": ["value", "basis", "rule"],
+          "properties": {
+            "value": { "description": "Answer the source decides on its own; null when it depends on the host or no model exists" },
+            "basis": { "enum": ["source-model", "platform-dependent", "spec", "no-model"] },
+            "confidence": { "enum": ["derived", "unverified"] },
+            "candidates": { "type": "array", "description": "possible answers when the value depends on the host" },
+            "partial": { "type": "object", "description": "fields of an object answer that the source decides" },
+            "dependsOn": { "type": "string" },
+            "rule": { "type": "string" },
+            "inheritedFrom": { "type": "string", "description": "the browser whose model was applied (Edge and Brave use the Chrome model)" }
+          }
+        },
+        "captured": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "status": { "enum": ["needs-probe", "captured"] },
+            "probe": { "type": "string" },
+            "value": {},
+            "run": { "type": "string" },
+            "host": { "type": "string" }
+          }
+        },
+        "status": { "enum": ["needs-probe", "captured", "conflict"] },
+        "sources": { "$ref": "common.schema.json#/$defs/sources" },
+        "review": { "$ref": "common.schema.json#/$defs/review" }
+      }
+    }
+  }
+}

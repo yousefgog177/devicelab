@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/css-property.schema.json",
+  "title": "research/components/css-properties.json: CSS property tables per engine and cross-engine diffs",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "type": "string"
+    },
+    "revision": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "summary": {
+      "type": "object"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "property",
+          "presentIn",
+          "engines",
+          "diffs",
+          "sources",
+          "review"
+        ],
+        "properties": {
+          "property": {
+            "type": "string"
+          },
+          "presentIn": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "blink",
+                "gecko",
+                "webkit"
+              ]
+            }
+          },
+          "engines": {
+            "type": "object",
+            "required": [
+              "blink",
+              "gecko",
+              "webkit"
+            ],
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "inherited": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "longhands": {
+                      "type": [
+                        "array",
+                        "null"
+                      ]
+                    },
+                    "animation": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "initial": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "aliasFor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "diffs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "field",
+                "values"
+              ]
+            }
+          },
+          "sources": {
+            "$ref": "common.schema.json#/$defs/sources"
+          },
+          "review": {
+            "$ref": "common.schema.json#/$defs/review"
+          }
+        }
+      }
+    }
+  }
+}

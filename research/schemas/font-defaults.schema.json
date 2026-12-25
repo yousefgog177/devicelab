@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/font-defaults.schema.json",
+  "title": "research/os/font-defaults.json: default generic font families per engine per OS from source",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "type": "string"
+    },
+    "revision": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "engine",
+          "browsers",
+          "os",
+          "defaults",
+          "sources",
+          "review"
+        ],
+        "properties": {
+          "engine": {
+            "enum": [
+              "blink",
+              "gecko",
+              "webkit"
+            ]
+          },
+          "browsers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "os": {
+            "type": "string"
+          },
+          "defaults": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "perScript": {
+            "type": "object"
+          },
+          "prefs": {
+            "type": "object"
+          },
+          "sources": {
+            "$ref": "common.schema.json#/$defs/sources"
+          },
+          "review": {
+            "$ref": "common.schema.json#/$defs/review"
+          }
+        }
+      }
+    }
+  }
+}

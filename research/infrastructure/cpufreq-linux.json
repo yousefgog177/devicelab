@@ -1,0 +1,72 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "benchmark scores, performance.now() durations",
+        "basis": "clock limits change throughput; no API reports frequency",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "same",
+        "basis": "same",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "perf-shaping",
+  "doctor": "scaling_driver name; scaling_max_freq writable; thermal headroom",
+  "id": "cpufreq-linux",
+  "limitations": [
+    {
+      "note": "Frequency capping does not reproduce microarchitecture, cache size or memory latency differences; calibration must be per benchmark.",
+      "status": "unverified"
+    }
+  ],
+  "mechanism": "cpufreq",
+  "needs": [
+    {
+      "kind": "privilege",
+      "status": "unverified",
+      "value": "root to write scaling_max_freq"
+    },
+    {
+      "kind": "kernel-config",
+      "status": "documented",
+      "value": "a cpufreq scaling driver (intel_pstate, amd-pstate or acpi-cpufreq); with intel_pstate active mode the generic governors are bypassed but scaling_max_freq is still honoured"
+    },
+    {
+      "kind": "configuration",
+      "status": "unverified",
+      "value": "disable turbo/boost for repeatability (intel_pstate no_turbo or cpufreq boost)"
+    }
+  ],
+  "os": "linux",
+  "poc": {
+    "plan": "Run Speedometer 3 at several caps on a grid host and fit score vs. frequency for the R11 calibration tables.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "performance.cpuThrottle"
+  ],
+  "review": "draft",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://docs.kernel.org/admin-guide/pm/cpufreq.html"
+    }
+  ],
+  "summary": "CPU frequency cap through the cpufreq sysfs policy interface: write a kHz limit to /sys/devices/system/cpu/cpufreq/policy*/scaling_max_freq (and optionally pin scaling_min_freq) so the host runs at the target device's clock.",
+  "test": "infra-tests/perf-cpufreq.spec.ts"
+}

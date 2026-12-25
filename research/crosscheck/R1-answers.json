@@ -1,0 +1,105 @@
+[
+  {
+    "id": "X1.1",
+    "question": "navigator.deviceMemory: IDL type, exposure, [SecureContext]?",
+    "answer": { "type": "double", "exposure": ["Window", "Worker"], "secureContext": true, "sameObject": false, "definedOn": "interface mixin NavigatorDeviceMemory (Navigator includes, WorkerNavigator includes)" },
+    "sources": [{ "kind": "spec", "url": "https://wicg.github.io/device-memory/#sec-device-memory-js-api", "section": "4", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X1.2",
+    "question": "navigator.deviceMemory value rules: rounding and bounds (spec, and Chromium's bound where the spec leaves it implementation-defined)",
+    "answer": { "rounding": "nearest power of two of physical memory in GiB (ties go to the lower bound)", "spec": "lower and upper bounds implementation-defined", "chromium159": { "desktop": { "min": 2, "max": 32 }, "android": { "min": 1, "max": 8 } } },
+    "sources": [
+      { "kind": "spec", "url": "https://wicg.github.io/device-memory/#computing-device-memory", "section": "2", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "chromium/src", "path": "third_party/blink/common/device_memory/approximated_device_memory.cc", "revision": "159.0.8154.112", "lines": "59-78", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X1.3",
+    "question": "navigator.hardwareConcurrency: IDL type, exposure, [SecureContext], value rule",
+    "answer": { "type": "unsigned long long", "exposure": ["Window", "Worker"], "secureContext": false, "valueRule": "between 1 and the number of logical processors potentially available; 1 if it cannot be determined" },
+    "sources": [{ "kind": "spec", "url": "https://html.spec.whatwg.org/multipage/workers.html#navigator.hardwareconcurrency", "section": "10.2.7", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X1.4",
+    "question": "screen.colorDepth / screen.pixelDepth: IDL type, exposure, value rule",
+    "answer": { "type": "unsigned long", "exposure": ["Window"], "secureContext": false, "valueRule": "bits per pixel excluding alpha; at least 3x the color media feature; should return 24 when unknown or withheld for privacy; both attributes return the same value" },
+    "sources": [{ "kind": "spec", "url": "https://drafts.csswg.org/cssom-view/#dom-screen-colordepth", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X1.5",
+    "question": "window.devicePixelRatio: IDL type, extended attributes, exposure, value rule",
+    "answer": { "type": "double", "extAttrs": ["Replaceable"], "exposure": ["Window"], "secureContext": false, "valueRule": "CSS pixel size (at current page zoom, scale factor 1.0) / device pixel size; 1 if there is no output device" },
+    "sources": [{ "kind": "spec", "url": "https://drafts.csswg.org/cssom-view/#dom-window-devicepixelratio", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X1.6",
+    "question": "window.screen: type and extended attributes ([SameObject]?)",
+    "answer": { "type": "Screen", "extAttrs": ["SameObject", "Replaceable"], "sameObject": true, "exposure": ["Window"] },
+    "sources": [{ "kind": "spec", "url": "https://drafts.csswg.org/cssom-view/#dom-window-screen", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X1.7",
+    "question": "navigator.userAgentData: type, exposure, [SecureContext], [SameObject]",
+    "answer": { "type": "NavigatorUAData", "exposure": ["Window", "Worker"], "secureContext": true, "sameObject": false, "definedOn": "interface mixin NavigatorUA" },
+    "sources": [{ "kind": "spec", "url": "https://wicg.github.io/ua-client-hints/#navigatorua", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X1.8",
+    "question": "navigator.languages: type, exposure, [SecureContext]",
+    "answer": { "type": "FrozenArray<DOMString>", "exposure": ["Window", "Worker"], "secureContext": false, "sameObject": false },
+    "sources": [{ "kind": "spec", "url": "https://html.spec.whatwg.org/multipage/system-state.html#navigatorlanguage", "section": "8.10.1.2", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X1.9",
+    "question": "navigator.vendor: exposure and value rule",
+    "answer": { "type": "DOMString", "exposure": ["Window"], "valueRule": { "chrome": "Google Inc.", "gecko": "", "webkit": "Apple Computer, Inc." } },
+    "sources": [{ "kind": "spec", "url": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-vendor", "section": "8.10.1.1", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X1.10",
+    "question": "navigator.maxTouchPoints: IDL type and exposure",
+    "answer": { "type": "long", "exposure": ["Window"], "secureContext": false },
+    "sources": [{ "kind": "spec", "url": "https://w3c.github.io/pointerevents/#extensions-to-the-navigator-interface", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X1.11",
+    "question": "Media features: value syntax and type for prefers-color-scheme, color-gamut, resolution, prefers-reduced-motion, prefers-contrast",
+    "answer": {
+      "prefers-color-scheme": { "value": "light | dark", "type": "discrete" },
+      "color-gamut": { "value": "srgb | p3 | rec2020", "type": "discrete" },
+      "resolution": { "value": "<resolution> | infinite", "type": "range" },
+      "prefers-reduced-motion": { "value": "no-preference | reduce", "type": "discrete" },
+      "prefers-contrast": { "value": "no-preference | less | more | custom", "type": "discrete" }
+    },
+    "sources": [{ "kind": "spec", "url": "https://drafts.csswg.org/mediaqueries-5/", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X1.12",
+    "question": "WebGPU limits: default and compatibility-mode default for maxTextureDimension2D, maxBindGroups, maxComputeInvocationsPerWorkgroup",
+    "answer": {
+      "maxTextureDimension2D": { "class": "maximum", "default": 8192, "compatibilityDefault": 4096 },
+      "maxBindGroups": { "class": "maximum", "default": 4, "compatibilityDefault": 4 },
+      "maxComputeInvocationsPerWorkgroup": { "class": "maximum", "default": 256, "compatibilityDefault": 128 }
+    },
+    "sources": [{ "kind": "spec", "url": "https://gpuweb.github.io/gpuweb/#limits", "section": "3.6.2", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X1.13",
+    "question": "WEBGL_debug_renderer_info constants",
+    "answer": { "UNMASKED_VENDOR_WEBGL": "0x9245", "UNMASKED_RENDERER_WEBGL": "0x9246", "exposure": ["Window", "Worker"] },
+    "sources": [{ "kind": "spec", "url": "https://registry.khronos.org/webgl/extensions/WEBGL_debug_renderer_info/", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X1.14",
+    "question": "HTML timers processing model: clamping rule in the timer initialisation steps",
+    "answer": { "anchor": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timer-initialisation-steps", "rule": "if timeout < 0 set to 0; if nesting level > 5 and timeout < 4, set timeout to 4" },
+    "sources": [{ "kind": "spec", "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timer-initialisation-steps", "section": "8.6", "checked": "2026-12-20" }]
+  },
+  {
+    "id": "X1.15",
+    "question": "WPT coverage of navigator.deviceMemory at merge_pr_66954",
+    "answer": { "wptCommit": "59538cb103a2bfbd676a27ef806cc7ee7706107e", "dir": "device-memory/", "files": ["device-memory/device-memory.https.any.js", "device-memory/idlharness.https.any.js"] },
+    "sources": [{ "kind": "source", "repo": "web-platform-tests/wpt", "path": "device-memory/", "revision": "merge_pr_66954", "checked": "2026-12-20" }]
+  }
+]

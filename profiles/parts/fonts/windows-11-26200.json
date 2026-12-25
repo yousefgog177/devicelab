@@ -1,0 +1,710 @@
+{
+  "$schema": "../../../packages/schema/json-schema/part.schema.json",
+  "kind": "fonts",
+  "id": "windows-11-26200",
+  "version": 1,
+  "data": {
+    "defaultGeneric": {
+      "gecko": "serif"
+    },
+    "generics": {
+      "chromium": {
+        "cursive": [
+          "Comic Sans MS"
+        ],
+        "fantasy": [
+          "Impact"
+        ],
+        "math": [
+          "Cambria Math"
+        ],
+        "sans-serif": [
+          "Arial"
+        ],
+        "serif": [
+          "Times New Roman"
+        ],
+        "standard": [
+          "Times New Roman"
+        ]
+      },
+      "gecko": {
+        "cursive": [
+          "Comic Sans MS"
+        ],
+        "emoji": [
+          "Segoe UI Emoji",
+          "Twemoji Mozilla"
+        ],
+        "monospace": [
+          "Consolas"
+        ],
+        "sans-serif": [
+          "Arial"
+        ],
+        "serif": [
+          "Times New Roman"
+        ]
+      }
+    },
+    "os": "windows-11-26200",
+    "perScript": {
+      "chromium": {
+        "arabic": {
+          "monospace": [
+            "Courier New"
+          ],
+          "sans-serif": [
+            "Segoe UI"
+          ]
+        },
+        "arabic_nastaliq": {
+          "sans-serif": [
+            "Noto Nastaliq Urdu",
+            "Aldhabi",
+            "Urdu Typesetting",
+            "Segoe UI"
+          ],
+          "serif": [
+            "Noto Nastaliq Urdu",
+            "Aldhabi",
+            "Urdu Typesetting",
+            "Segoe UI"
+          ],
+          "standard": [
+            "Noto Nastaliq Urdu",
+            "Aldhabi",
+            "Urdu Typesetting",
+            "Segoe UI"
+          ]
+        },
+        "cyrillic": {
+          "monospace": [
+            "Courier New"
+          ],
+          "sans-serif": [
+            "Arial"
+          ],
+          "serif": [
+            "Times New Roman"
+          ],
+          "standard": [
+            "Times New Roman"
+          ]
+        },
+        "devanagari": {
+          "monospace": [
+            "Consolas"
+          ],
+          "sans-serif": [
+            "Nirmala UI"
+          ],
+          "serif": [
+            "Nirmala UI"
+          ],
+          "standard": [
+            "Nirmala UI"
+          ]
+        },
+        "greek": {
+          "monospace": [
+            "Courier New"
+          ],
+          "sans-serif": [
+            "Arial"
+          ],
+          "serif": [
+            "Times New Roman"
+          ],
+          "standard": [
+            "Times New Roman"
+          ]
+        },
+        "japanese": {
+          "monospace": [
+            "BIZ UDGothic",
+            "MS Gothic"
+          ],
+          "sans-serif": [
+            "Noto Sans JP",
+            "Noto Sans CJK JP",
+            "Meiryo",
+            "Yu Gothic"
+          ],
+          "serif": [
+            "Noto Serif JP",
+            "Noto Serif CJK JP",
+            "Yu Mincho",
+            "MS PMincho"
+          ],
+          "standard": [
+            "Noto Sans JP",
+            "Noto Sans CJK JP",
+            "Meiryo",
+            "Yu Gothic"
+          ]
+        },
+        "korean": {
+          "cursive": [
+            "Gungsuh"
+          ],
+          "monospace": [
+            "Gulimche"
+          ],
+          "sans-serif": [
+            "Noto Sans KR",
+            "Noto Sans CJK KR",
+            "Malgun Gothic"
+          ],
+          "serif": [
+            "Noto Serif KR",
+            "Noto Serif CJK KR",
+            "Batang"
+          ],
+          "standard": [
+            "Noto Sans KR",
+            "Noto Sans CJK KR",
+            "Malgun Gothic"
+          ]
+        },
+        "simplified_han": {
+          "cursive": [
+            "KaiTi"
+          ],
+          "monospace": [
+            "NSimsun"
+          ],
+          "sans-serif": [
+            "Noto Sans SC",
+            "Noto Sans CJK SC",
+            "Microsoft YaHei"
+          ],
+          "serif": [
+            "Noto Serif SC",
+            "Noto Serif CJK SC",
+            "Simsun"
+          ],
+          "standard": [
+            "Noto Sans SC",
+            "Noto Sans CJK SC",
+            "Microsoft YaHei"
+          ]
+        },
+        "traditional_han": {
+          "cursive": [
+            "DFKai-SB"
+          ],
+          "monospace": [
+            "MingLiU"
+          ],
+          "sans-serif": [
+            "Noto Sans TC",
+            "Noto Sans CJK TC",
+            "Microsoft JhengHei"
+          ],
+          "serif": [
+            "Noto Serif TC",
+            "Noto Serif CJK TC",
+            "PMingLiU"
+          ],
+          "standard": [
+            "Noto Sans TC",
+            "Noto Sans CJK TC",
+            "Microsoft JhengHei"
+          ]
+        }
+      }
+    }
+  },
+  "provenance": {
+    "data.defaultGeneric.gecko": {
+      "confidence": {
+        "band": "high",
+        "basis": "gecko source at FIREFOX_162_0_1_RELEASE",
+        "score": 0.9
+      },
+      "field": "defaults.defaultGeneric",
+      "note": "generic used when a page sets no font-family",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#gecko/windows",
+      "validFor": {
+        "browsers": [
+          "firefox-162"
+        ],
+        "os": [
+          "windows-11-26200"
+        ]
+      }
+    },
+    "data.generics.chromium.cursive": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "defaults.cursive",
+      "note": "ordered candidates, the first installed family wins; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/windows",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "windows-11-26200"
+        ]
+      }
+    },
+    "data.generics.chromium.fantasy": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "defaults.fantasy",
+      "note": "ordered candidates, the first installed family wins; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/windows",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "windows-11-26200"
+        ]
+      }
+    },
+    "data.generics.chromium.math": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "defaults.math",
+      "note": "ordered candidates, the first installed family wins; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/windows",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "windows-11-26200"
+        ]
+      }
+    },
+    "data.generics.chromium.sans-serif": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "defaults.sans-serif",
+      "note": "ordered candidates, the first installed family wins; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/windows",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "windows-11-26200"
+        ]
+      }
+    },
+    "data.generics.chromium.serif": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "defaults.serif",
+      "note": "ordered candidates, the first installed family wins; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/windows",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "windows-11-26200"
+        ]
+      }
+    },
+    "data.generics.chromium.standard": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "defaults.standard",
+      "note": "ordered candidates, the first installed family wins; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/windows",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "windows-11-26200"
+        ]
+      }
+    },
+    "data.generics.gecko.cursive": {
+      "confidence": {
+        "band": "high",
+        "basis": "gecko source at FIREFOX_162_0_1_RELEASE",
+        "score": 0.9
+      },
+      "field": "defaults.cursive",
+      "note": "ordered candidates, the first installed family wins",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#gecko/windows",
+      "validFor": {
+        "browsers": [
+          "firefox-162"
+        ],
+        "os": [
+          "windows-11-26200"
+        ]
+      }
+    },
+    "data.generics.gecko.emoji": {
+      "confidence": {
+        "band": "high",
+        "basis": "gecko source at FIREFOX_162_0_1_RELEASE",
+        "score": 0.9
+      },
+      "field": "defaults.emoji",
+      "note": "ordered candidates, the first installed family wins",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#gecko/windows",
+      "validFor": {
+        "browsers": [
+          "firefox-162"
+        ],
+        "os": [
+          "windows-11-26200"
+        ]
+      }
+    },
+    "data.generics.gecko.monospace": {
+      "confidence": {
+        "band": "high",
+        "basis": "gecko source at FIREFOX_162_0_1_RELEASE",
+        "score": 0.9
+      },
+      "field": "defaults.monospace",
+      "note": "ordered candidates, the first installed family wins",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#gecko/windows",
+      "validFor": {
+        "browsers": [
+          "firefox-162"
+        ],
+        "os": [
+          "windows-11-26200"
+        ]
+      }
+    },
+    "data.generics.gecko.sans-serif": {
+      "confidence": {
+        "band": "high",
+        "basis": "gecko source at FIREFOX_162_0_1_RELEASE",
+        "score": 0.9
+      },
+      "field": "defaults.sans-serif",
+      "note": "ordered candidates, the first installed family wins",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#gecko/windows",
+      "validFor": {
+        "browsers": [
+          "firefox-162"
+        ],
+        "os": [
+          "windows-11-26200"
+        ]
+      }
+    },
+    "data.generics.gecko.serif": {
+      "confidence": {
+        "band": "high",
+        "basis": "gecko source at FIREFOX_162_0_1_RELEASE",
+        "score": 0.9
+      },
+      "field": "defaults.serif",
+      "note": "ordered candidates, the first installed family wins",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#gecko/windows",
+      "validFor": {
+        "browsers": [
+          "firefox-162"
+        ],
+        "os": [
+          "windows-11-26200"
+        ]
+      }
+    },
+    "data.os": {
+      "field": "os",
+      "note": "subject definition: the OS build this font set is for",
+      "record": "research/os/font-sets/windows-11-26200.json#windows-11-26200"
+    },
+    "data.perScript.chromium.arabic": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "perScript.arabic",
+      "note": "per-script default family per generic (browser font settings), ordered candidates; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/windows",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "windows-11-26200"
+        ]
+      }
+    },
+    "data.perScript.chromium.arabic_nastaliq": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "perScript.arabic_nastaliq",
+      "note": "per-script default family per generic (browser font settings), ordered candidates; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/windows",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "windows-11-26200"
+        ]
+      }
+    },
+    "data.perScript.chromium.cyrillic": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "perScript.cyrillic",
+      "note": "per-script default family per generic (browser font settings), ordered candidates; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/windows",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "windows-11-26200"
+        ]
+      }
+    },
+    "data.perScript.chromium.devanagari": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "perScript.devanagari",
+      "note": "per-script default family per generic (browser font settings), ordered candidates; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/windows",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "windows-11-26200"
+        ]
+      }
+    },
+    "data.perScript.chromium.greek": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "perScript.greek",
+      "note": "per-script default family per generic (browser font settings), ordered candidates; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/windows",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "windows-11-26200"
+        ]
+      }
+    },
+    "data.perScript.chromium.japanese": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "perScript.japanese",
+      "note": "per-script default family per generic (browser font settings), ordered candidates; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/windows",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "windows-11-26200"
+        ]
+      }
+    },
+    "data.perScript.chromium.korean": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "perScript.korean",
+      "note": "per-script default family per generic (browser font settings), ordered candidates; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/windows",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "windows-11-26200"
+        ]
+      }
+    },
+    "data.perScript.chromium.simplified_han": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "perScript.simplified_han",
+      "note": "per-script default family per generic (browser font settings), ordered candidates; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/windows",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "windows-11-26200"
+        ]
+      }
+    },
+    "data.perScript.chromium.traditional_han": {
+      "confidence": {
+        "band": "high",
+        "basis": "blink source at 159.0.8154.112",
+        "score": 0.9
+      },
+      "field": "perScript.traditional_han",
+      "note": "per-script default family per generic (browser font settings), ordered candidates; edge-159 listed unverified in research (may override)",
+      "provenance": "public",
+      "record": "research/os/font-defaults.json#blink/windows",
+      "validFor": {
+        "browsers": [
+          "chrome-159",
+          "brave-1.101"
+        ],
+        "os": [
+          "windows-11-26200"
+        ]
+      }
+    }
+  },
+  "meta": {
+    "contentSha256": "1170659e0a1d40baf65d032f3d94843f8222f7a49bd61a0c8121a31973690388",
+    "counts": {
+      "inferred": 0,
+      "measured": 0,
+      "missing": 5,
+      "public": 21,
+      "unlabelled": 1
+    },
+    "crossChecks": {
+      "agree": 11,
+      "single-source": 11
+    },
+    "fontSet": "fonts/windows-11-26200",
+    "generated": "2026-12-20",
+    "generator": "packages/data-pipeline (generateParts)",
+    "label": "Fonts of windows-11-26200 (generated from research)",
+    "missing": {
+      "data.fallback": {
+        "field": "captures",
+        "probe": "Harvest probe in full mode on a windows-11-26200 reference host with chrome-159: render the control/scrollbar/colour test pages, read getComputedStyle for system colours under each colour scheme and contrast theme, enumerate speechSynthesis.getVoices(), and record fallback fonts via the DevTools CSS.getPlatformFontsForNode (Chromium) or document.fonts/inspector equivalents (Firefox).",
+        "reason": "the per-script fallback chain needs the harvest (chrome-159, edge-159, brave-1.101: needs-probe)",
+        "record": "research/os/harvest-status.json#windows-11-26200",
+        "status": "needs-probe"
+      },
+      "data.families": {
+        "field": "manifest",
+        "probe": "Run tools/collectors/fonts-inventory on a clean windows-11-26200 reference image (no Office, no language packs), then once per add-on set (office-2021, ja-language-pack, ...). Store the output as research/os/fonts/windows-11-26200.json and the manifest under profiles/parts/fonts.",
+        "reason": "research/os/font-sets/windows-11-26200.json: no font inventory for windows-11-26200 (status needs-probe)",
+        "record": "research/os/font-sets/windows-11-26200.json#windows-11-26200",
+        "status": "needs-probe"
+      },
+      "data.files": {
+        "field": "manifest",
+        "probe": "Run tools/collectors/fonts-inventory on a clean windows-11-26200 reference image (no Office, no language packs), then once per add-on set (office-2021, ja-language-pack, ...). Store the output as research/os/fonts/windows-11-26200.json and the manifest under profiles/parts/fonts.",
+        "reason": "research/os/font-sets/windows-11-26200.json: no font inventory for windows-11-26200, so no file hashes",
+        "record": "research/os/font-sets/windows-11-26200.json#windows-11-26200",
+        "status": "needs-probe"
+      },
+      "data.generics.chromium.emoji": {
+        "field": "defaults",
+        "probe": "Harvest probe in full mode on a windows-11-26200 reference host with chrome-159: render the control/scrollbar/colour test pages, read getComputedStyle for system colours under each colour scheme and contrast theme, enumerate speechSynthesis.getVoices(), and record fallback fonts via the DevTools CSS.getPlatformFontsForNode (Chromium) or document.fonts/inspector equivalents (Firefox).",
+        "reason": "Chromium sets no default emoji family; the emoji font comes from OS fallback, which the harvest probe records",
+        "record": "research/os/font-defaults.json#blink/windows",
+        "status": "needs-probe"
+      },
+      "data.generics.chromium.monospace": {
+        "field": "alternates",
+        "probe": "read SPI_GETFONTSMOOTHINGTYPE (HKCU\\Control Panel\\Desktop FontSmoothingType) on a reference image of this build",
+        "reason": "Chromium defaults to Courier New, or Consolas when ClearType is on (ShouldUseAlternateDefaultFixedFont); research has no ClearType setting for windows-11-26200",
+        "record": "research/os/font-defaults.json#blink/windows",
+        "status": "needs-probe"
+      }
+    },
+    "note": "Generated from research by @devicelab/data-pipeline. families and files are measured where an inventory exists (listed missing otherwise); generic, default-generic and per-script defaults are public (browser source), the Chromium Windows monospace default is inferred from a ClearType reading where one exists, and the per-script fallback chains need the harvest probe.",
+    "reference": false,
+    "review": {
+      "cross-checked": 11,
+      "draft": 11
+    },
+    "sources": [
+      "chromium-font-defaults",
+      "gecko-font-prefs"
+    ],
+    "status": "preview",
+    "subject": {
+      "file": "research/os/font-sets/windows-11-26200.json",
+      "id": "windows-11-26200"
+    }
+  }
+}

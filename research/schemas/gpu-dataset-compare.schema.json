@@ -1,0 +1,297 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/gpu-dataset-compare.schema.json",
+  "title": "GPU dataset compare report: does a browser session report exactly what its GPU profile says",
+  "description": "Written by tools/collectors/gpu-dataset/compare.mjs. Compares one or more capture-kit captures (gpu-dataset-capture.schema.json) with an expected value set: the fields of an devicelab profile (make-profile.mjs format) and/or the fields of a dataset record (gpu-dataset-record.schema.json). Each field is classified match, mismatch, lower (the session reports less than the profile, allowed only when the host cannot back the profile value), missing or not-comparable. Per-layer scores follow research/gpu-dataset/phase0-plan.md section 3.4: exact-match rate for layers A, C and E, Jaccard similarity for lists, hash equality for layer B and render, relative error for layer D. Fields that describe the card that really runs (D, render, B) are informational unless the host card matches the profile card (D additionally needs a reference measurement). Scope: test-emulation fidelity of device profiles. The report also carries the enforcement probe plan derived from the profile (COMPARE.md). Deterministic: no clock reads, fields sorted by path, captures sorted by capture id.",
+  "type": "object",
+  "required": ["kind", "tool", "toolVersion", "generated", "expected", "options", "captures", "aggregate", "enforcement"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "kind": { "const": "gpu-dataset-compare" },
+    "tool": { "const": "gpu-dataset/compare" },
+    "toolVersion": { "type": "string" },
+    "generated": { "$ref": "common.schema.json#/$defs/date", "description": "Date of the newest capture compared (not the run date, so the report is reproducible)" },
+    "expected": {
+      "type": "object",
+      "required": ["source", "profileGpu", "fields", "byScope", "inferredFields", "droppedLowConfidence"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "enum": ["profile", "record", "profile+record"], "description": "profile: only the profile's fields (the values the patches report or enforce). record: every field of the record. profile+record: the profile's fields plus the record's remaining fields (scope record)" },
+        "profile": {
+          "type": "object",
+          "required": ["file", "sha256", "record", "backends", "fields"],
+          "additionalProperties": false,
+          "properties": {
+            "file": { "type": ["string", "null"] },
+            "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+            "record": { "type": ["string", "null"] },
+            "backends": { "type": ["object", "null"], "additionalProperties": { "type": "string" } },
+            "fields": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "record": {
+          "type": "object",
+          "required": ["file", "id", "recordClass", "label", "subject"],
+          "additionalProperties": false,
+          "properties": {
+            "file": { "type": ["string", "null"] },
+            "id": { "type": "string", "pattern": "^gpurec-" },
+            "recordClass": { "type": "string" },
+            "label": { "type": "string" },
+            "subject": {
+              "type": "object",
+              "required": ["name", "pciVendor", "pciDevice", "architecture"],
+              "additionalProperties": false,
+              "properties": { "name": { "type": "string" }, "pciVendor": { "type": "string" }, "pciDevice": { "type": "string" }, "architecture": { "type": "string" } }
+            }
+          }
+        },
+        "profileGpu": { "$ref": "#/$defs/gpuId" },
+        "fields": { "type": "integer", "minimum": 0 },
+        "byScope": {
+          "type": "object", "required": ["profile", "record"], "additionalProperties": false,
+          "properties": { "profile": { "type": "integer", "minimum": 0 }, "record": { "type": "integer", "minimum": 0 } }
+        },
+        "inferredFields": { "type": "integer", "minimum": 0, "description": "Expected values whose record provenance is inferred: a match proves the session reports the prediction, not that the prediction is right" },
+        "droppedLowConfidence": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "options": {
+      "type": "object",
+      "required": ["profileOnly", "minConfidence", "perfTolerance", "baseline", "hostGpu"],
+      "additionalProperties": false,
+      "properties": {
+        "profileOnly": { "type": "boolean" },
+        "minConfidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "perfTolerance": { "type": "number", "minimum": 0, "description": "Relative error at or below which a layer D value counts as a match" },
+        "baseline": { "type": ["string", "null"], "description": "Capture of the same build on the same host without a profile, used to confirm host limits" },
+        "hostGpu": { "type": ["string", "null"] }
+      }
+    },
+    "captures": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/captureResult" } },
+    "aggregate": {
+      "type": "object",
+      "required": ["captures", "counts", "scores", "verdict", "failingFields", "hostLimitedFields"],
+      "additionalProperties": false,
+      "properties": {
+        "captures": { "type": "integer", "minimum": 1 },
+        "counts": { "$ref": "#/$defs/counts" },
+        "scores": { "$ref": "#/$defs/scores" },
+        "verdict": { "$ref": "#/$defs/verdict" },
+        "failingFields": { "type": "array", "items": { "type": "string" }, "description": "<captureId>#<path> of gating fields that are mismatch or missing" },
+        "hostLimitedFields": { "type": "array", "items": { "type": "string" }, "description": "<captureId>#<path> of gating fields reported lower than the profile" }
+      }
+    },
+    "enforcement": {
+      "type": "object",
+      "required": ["planned", "capturedIn", "probes"],
+      "additionalProperties": false,
+      "properties": {
+        "planned": { "type": "integer", "minimum": 0 },
+        "capturedIn": { "type": "integer", "minimum": 0, "description": "Number of captures that carry browserCapture.layers.enforcement" },
+        "probes": { "type": "array", "items": { "$ref": "#/$defs/probe" } }
+      }
+    }
+  },
+  "$defs": {
+    "status": { "enum": ["match", "mismatch", "lower", "missing", "not-comparable"] },
+    "verdict": { "enum": ["pass", "pass-host-limited", "fail"], "description": "fail: a gating field is mismatch or missing. pass-host-limited: no failure, but a gating field is lower than the profile" },
+    "gpuId": {
+      "type": "object",
+      "required": ["vendor", "device", "name", "architecture", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "vendor": { "type": ["string", "null"], "pattern": "^0x[0-9a-f]{4}$" },
+        "device": { "type": ["string", "null"], "pattern": "^0x[0-9a-f]{4}$" },
+        "name": { "type": ["string", "null"] },
+        "architecture": { "type": ["string", "null"] },
+        "source": { "type": "string", "description": "Where the identity came from. For the host this must not be a value the profile relabels" }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": ["match", "mismatch", "lower", "missing", "not-comparable"],
+      "additionalProperties": false,
+      "properties": {
+        "match": { "type": "integer", "minimum": 0 },
+        "mismatch": { "type": "integer", "minimum": 0 },
+        "lower": { "type": "integer", "minimum": 0 },
+        "missing": { "type": "integer", "minimum": 0 },
+        "not-comparable": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "rate": { "type": "number", "minimum": 0, "maximum": 1 },
+    "layerScore": {
+      "type": "object",
+      "required": ["fields", "gating", "counts"],
+      "additionalProperties": false,
+      "properties": {
+        "fields": { "type": "integer", "minimum": 0 },
+        "gating": { "type": "boolean", "description": "Whether any field of this layer decides the verdict" },
+        "counts": { "$ref": "#/$defs/counts" },
+        "compared": { "type": "integer", "minimum": 0, "description": "Fields that are not not-comparable, excluding layer D" },
+        "exactMatchRate": { "$ref": "#/$defs/rate" },
+        "matchOrLowerRate": { "$ref": "#/$defs/rate" },
+        "listFields": { "type": "integer", "minimum": 0 },
+        "jaccardMean": { "$ref": "#/$defs/rate" },
+        "jaccardMin": { "$ref": "#/$defs/rate" },
+        "hashFields": { "type": "integer", "minimum": 0 },
+        "hashEqualRate": { "$ref": "#/$defs/rate" },
+        "perfFields": { "type": "integer", "minimum": 0 },
+        "mape": { "type": "number", "minimum": 0, "description": "Mean absolute relative error over layer D fields" },
+        "worstRelativeError": { "type": "number", "minimum": 0 },
+        "worstField": { "type": "string" }
+      }
+    },
+    "scores": {
+      "type": "object",
+      "propertyNames": { "$ref": "gpu-dataset-record.schema.json#/$defs/layer" },
+      "additionalProperties": { "$ref": "#/$defs/layerScore" }
+    },
+    "precondition": {
+      "type": "object",
+      "required": ["check", "ok", "expected", "actual"],
+      "additionalProperties": false,
+      "properties": {
+        "check": { "enum": ["webgl-backend", "webgpu-backend", "profile-switch", "browser-in-record-context", "host-gpu-known"] },
+        "ok": { "type": "boolean" },
+        "expected": { "type": ["string", "null"] },
+        "actual": { "type": ["string", "null"] },
+        "note": { "type": "string" }
+      }
+    },
+    "fieldResult": {
+      "type": "object",
+      "required": ["path", "layer", "scope", "metric", "status", "gating"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string", "description": "Dataset field path, with the record's @browser scope suffix where present" },
+        "layer": { "$ref": "gpu-dataset-record.schema.json#/$defs/layer" },
+        "scope": { "enum": ["profile", "record"], "description": "profile: a value the patches report or enforce. record: a record value outside the profile (reproduced by Chromium's own logic, or a property of the card that really runs)" },
+        "metric": { "enum": ["exact", "set", "limit", "hash", "relative-error", "none"] },
+        "limitClass": { "enum": ["max", "min", "alignment"], "description": "max: larger is more capable. min and alignment: smaller is more capable. Decides the direction of lower" },
+        "status": { "$ref": "#/$defs/status" },
+        "gating": { "type": "boolean", "description": "Whether this field decides the verdict" },
+        "informational": { "type": "string", "description": "Why a comparable field does not decide the verdict" },
+        "provenance": { "$ref": "gpu-dataset-record.schema.json#/$defs/provenance" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "profileDiffersFromRecord": { "const": true },
+        "expected": { "description": "Expected value (values over 4 KiB of canonical JSON are replaced by {sha256, bytes}). Present when status is not match, or with --verbose" },
+        "actual": { "description": "Value the capture shows, same rules as expected" },
+        "expectedHash": { "type": "string" },
+        "actualHash": { "type": ["string", "null"] },
+        "jaccard": { "$ref": "#/$defs/rate" },
+        "missingItems": { "type": "array", "description": "List items the profile has and the session does not report" },
+        "extraItems": { "type": "array", "description": "List items the session reports and the profile lacks (hiding failed, or the host differs)" },
+        "orderDiffers": { "const": true },
+        "differingKeys": { "type": "array", "items": { "type": "string" } },
+        "relativeError": { "type": "number", "minimum": 0 },
+        "hostLimit": {
+          "type": "object",
+          "required": ["confirmed"],
+          "additionalProperties": false,
+          "properties": {
+            "confirmed": { "type": "boolean", "description": "true when a baseline capture of the host shows the same value, so the host cannot back the profile value" },
+            "hostValue": {}
+          }
+        },
+        "hostKept": { "const": true, "description": "The patches keep the host value for this field by design (PLAN §2.2)" },
+        "details": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": { "hostDependentDiffs": { "type": "array", "items": { "type": "string" }, "description": "Media keys whose smooth or powerEfficient answer differs; host- and history-dependent, never gating" } }
+        },
+        "reason": { "type": "string" }
+      }
+    },
+    "probeOutcome": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": { "enum": ["gl-error", "compile-or-link-fails", "links", "value", "value-at-most", "exposed", "none-exposed", "reject", "resolve", "validation-error", "no-error", "hardware-refused", "hardware-refused-software-works"] },
+        "value": {},
+        "reject": { "type": "string" }
+      }
+    },
+    "probe": {
+      "type": "object",
+      "required": ["id", "layer", "patch", "api", "call", "params", "expect", "derivedFrom"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+\\.[a-z0-9-]+(:[A-Za-z0-9_]+)?$" },
+        "layer": { "enum": ["A", "E"] },
+        "patch": { "type": "string", "description": "Patch of research/gpu-dataset/chromium-patches that enforces the value" },
+        "api": { "enum": ["webgl", "webgl2", "webgpu", "webcodecs"] },
+        "call": { "type": "string", "description": "What the kit does, in words" },
+        "params": { "type": "object", "description": "Values computed from the profile: one step past the profile value" },
+        "expect": { "$ref": "#/$defs/probeOutcome" },
+        "control": {
+          "type": "object",
+          "required": ["params", "expect"],
+          "additionalProperties": false,
+          "description": "Positive control at the profile value: must succeed, so a failure of the probe is not a general breakage",
+          "properties": { "params": { "type": "object" }, "expect": { "$ref": "#/$defs/probeOutcome" } }
+        },
+        "derivedFrom": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "applicable": { "const": false },
+        "reason": { "type": "string" }
+      }
+    },
+    "probeResult": {
+      "type": "object",
+      "required": ["id", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "status": { "enum": ["pass", "fail", "not-captured", "not-applicable"] },
+        "observed": { "type": "object" }
+      }
+    },
+    "captureResult": {
+      "type": "object",
+      "required": ["captureId", "file", "kitVersion", "browser", "backend", "reportedGpu", "hostGpu", "sameModel", "sameArchitecture", "preconditions", "counts", "scores", "verdict", "enforcement", "fields"],
+      "additionalProperties": false,
+      "properties": {
+        "captureId": { "type": "string", "pattern": "^cap-" },
+        "file": { "type": ["string", "null"] },
+        "kitVersion": { "type": ["string", "null"] },
+        "browser": {
+          "type": "object", "required": ["name", "version"], "additionalProperties": false,
+          "properties": { "name": { "type": ["string", "null"] }, "version": { "type": ["string", "null"] } }
+        },
+        "backend": {
+          "type": "object", "required": ["angle", "webgpu"], "additionalProperties": false,
+          "properties": { "angle": { "type": ["string", "null"] }, "webgpu": { "type": ["string", "null"] } }
+        },
+        "reportedGpu": {
+          "type": "object", "required": ["vendor", "device", "driverVersion"], "additionalProperties": false,
+          "description": "GPU identity the session reported (CDP SystemInfo). Relabelled by the profile in a patched session",
+          "properties": { "vendor": { "type": ["string", "null"] }, "device": { "type": ["string", "null"] }, "driverVersion": { "type": ["string", "null"] } }
+        },
+        "hostGpu": { "$ref": "#/$defs/gpuId" },
+        "sameModel": { "type": ["boolean", "null"], "description": "Host card is the profile card (null: unknown)" },
+        "sameArchitecture": { "type": ["boolean", "null"] },
+        "preconditions": { "type": "array", "items": { "$ref": "#/$defs/precondition" } },
+        "counts": { "$ref": "#/$defs/counts" },
+        "scores": { "$ref": "#/$defs/scores" },
+        "verdict": { "$ref": "#/$defs/verdict" },
+        "enforcement": {
+          "type": "object",
+          "required": ["captured", "planned"],
+          "additionalProperties": false,
+          "properties": {
+            "captured": { "type": "boolean" },
+            "planned": { "type": "integer", "minimum": 0 },
+            "pass": { "type": "integer", "minimum": 0 },
+            "fail": { "type": "integer", "minimum": 0 },
+            "notCaptured": { "type": "integer", "minimum": 0 },
+            "notApplicable": { "type": "integer", "minimum": 0 },
+            "results": { "type": "array", "items": { "$ref": "#/$defs/probeResult" } }
+          }
+        },
+        "fields": { "type": "array", "items": { "$ref": "#/$defs/fieldResult" } }
+      }
+    }
+  }
+}

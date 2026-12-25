@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/cdp-protocol-versions.schema.json",
+  "title": "CDP per-version presence table for the R5 domains",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "generated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "sampledVersions": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "record": {
+      "required": [
+        "domain",
+        "id",
+        "kind",
+        "name",
+        "presentIn",
+        "review",
+        "since",
+        "sources"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "domain": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "command",
+            "event"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "presentIn": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "firstSeen": {
+          "type": "string"
+        },
+        "since": {
+          "type": "string"
+        },
+        "removedAfter": {
+          "type": "string"
+        },
+        "experimentalIn": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "deprecatedIn": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "type",
+              "firstSeen"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "optional": {
+                "type": "boolean"
+              },
+              "firstSeen": {
+                "type": "string"
+              },
+              "lastSeen": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "common.schema.json#/$defs/review"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

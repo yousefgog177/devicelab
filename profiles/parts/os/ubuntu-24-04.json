@@ -1,0 +1,79 @@
+{
+  "$schema": "../../../packages/schema/json-schema/part.schema.json",
+  "kind": "os",
+  "id": "ubuntu-24-04",
+  "version": 1,
+  "data": {
+    "distribution": "ubuntu",
+    "name": "linux",
+    "uaPlatformVersion": "",
+    "version": "24.04"
+  },
+  "provenance": {
+    "data.distribution": {
+      "field": "ubuntu-24.04",
+      "note": "subject definition: the pinned OS build chosen for the M1 profile set, not a measured or vendor-stated value",
+      "record": "research/pins.json#assumedM1ProfileSet.os"
+    },
+    "data.name": {
+      "field": "ubuntu-24.04",
+      "note": "subject definition: the pinned OS build chosen for the M1 profile set, not a measured or vendor-stated value",
+      "record": "research/pins.json#assumedM1ProfileSet.os"
+    },
+    "data.uaPlatformVersion": {
+      "confidence": {
+        "band": "high",
+        "basis": "UA-CH spec \"get the platform version\": the empty string on Linux",
+        "score": 0.9
+      },
+      "field": "valueRules.algorithm",
+      "note": "applies to browsers that implement User-Agent Client Hints (Chromium family); Firefox exposes no navigator.userAgentData",
+      "provenance": "public",
+      "record": "research/specs/value-rules.curated.json#records.UADataValues.platformVersion"
+    },
+    "data.version": {
+      "field": "ubuntu-24.04",
+      "note": "subject definition: the pinned OS build chosen for the M1 profile set, not a measured or vendor-stated value",
+      "record": "research/pins.json#assumedM1ProfileSet.os"
+    }
+  },
+  "meta": {
+    "contentSha256": "8c39846d9899ceccd053c3969ad6a7afc3701a1d761ea003896ab2d6781cf214",
+    "counts": {
+      "inferred": 0,
+      "measured": 0,
+      "missing": 0,
+      "public": 1,
+      "unlabelled": 3
+    },
+    "crossChecks": {
+      "single-source": 4
+    },
+    "generated": "2026-12-20",
+    "generator": "packages/data-pipeline (generateParts)",
+    "harvest": {
+      "browsers": [
+        "chrome-159",
+        "firefox-162"
+      ],
+      "file": "research/os/harvest-status.json",
+      "note": "theme, system colours, fonts, voices, keyboard and wheel captures for this OS need the harvest probe on a reference host",
+      "status": "needs-probe"
+    },
+    "label": "Ubuntu 24.04 (generated from research)",
+    "note": "Generated from research by @devicelab/data-pipeline. Identity values define the pinned OS; arch comes from the cpu part.",
+    "reference": false,
+    "review": {
+      "draft": 4
+    },
+    "sources": [
+      "devicelab-pins",
+      "wicg-ua-client-hints"
+    ],
+    "status": "preview",
+    "subject": {
+      "file": "research/pins.json",
+      "id": "ubuntu-24.04"
+    }
+  }
+}

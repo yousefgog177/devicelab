@@ -1,0 +1,69 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "navigator.connection, resource timing",
+        "basis": "as Linux",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "resource timing",
+        "basis": "as Linux",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "resource timing",
+        "basis": "as Linux",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ]
+  },
+  "category": "network-shaping",
+  "doctor": "dnctl and pfctl present; agent root",
+  "id": "dummynet-pf-macos",
+  "limitations": [
+    {
+      "note": "No per-session namespace; matching by user/port. macOS outside M1.",
+      "status": "unverified"
+    }
+  ],
+  "mechanism": "dummynet-pf",
+  "needs": [
+    {
+      "kind": "privilege",
+      "status": "unverified",
+      "value": "root (dnctl and pfctl)"
+    }
+  ],
+  "os": "macos",
+  "poc": {
+    "plan": "macOS 14 host; one anchor per session matching the session user's traffic.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "network.shaping.preset",
+    "network.shaping.custom"
+  ],
+  "review": "draft",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://keith.github.io/xcode-man-pages/dnctl.8.html"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://keith.github.io/xcode-man-pages/pfctl.8.html"
+    }
+  ],
+  "summary": "dnctl configures dummynet pipes (bandwidth, propagation delay, queue size, packet loss rate) and queues; pf anchors with dummynet rules send the session's traffic through them (pfctl -E to enable with a token, -a anchor to load rules).",
+  "test": "infra-tests/net-dummynet.spec.ts"
+}

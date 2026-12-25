@@ -1,0 +1,122 @@
+[
+  {
+    "id": "X13.1",
+    "question": "Linux uhid: kernel config, module, device node and default access",
+    "answer": { "kernelConfig": "CONFIG_UHID (tristate, default n)", "module": "uhid (MODULE_ALIAS devname:uhid, auto-loads on open of /dev/uhid)", "node": "/dev/uhid (misc device, no .mode set, so 0600 root unless a udev rule widens it)", "privilege": "write access to /dev/uhid: root or a udev rule/group", "perDevice": "one open file descriptor per virtual HID device" },
+    "sources": [
+      { "kind": "source", "repo": "torvalds/linux", "path": "Documentation/hid/uhid.rst", "revision": "v6.12", "lines": "18-25", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "torvalds/linux", "path": "drivers/hid/Kconfig", "revision": "v6.12", "lines": "63-80", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "torvalds/linux", "path": "drivers/hid/uhid.c", "revision": "v6.12", "lines": "26,808-819", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X13.2",
+    "question": "Linux uinput: kernel config, module, device node and access",
+    "answer": { "kernelConfig": "CONFIG_INPUT_UINPUT", "module": "uinput (devname:uinput)", "node": "/dev/uinput or /dev/input/uinput, char 10:223; misc device without .mode, so root-only by default", "privilege": "write access to the node (root or udev rule/group)" },
+    "sources": [
+      { "kind": "source", "repo": "torvalds/linux", "path": "drivers/input/misc/Kconfig", "revision": "v6.12", "lines": "551-558", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "torvalds/linux", "path": "Documentation/input/uinput.rst", "revision": "v6.12", "lines": "9-10,66", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "torvalds/linux", "path": "drivers/input/misc/uinput.c", "revision": "v6.12", "lines": "1136-1145", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X13.3",
+    "question": "Linux USB/IP client: kernel config, module name and privilege for attach",
+    "answer": { "kernelConfig": ["CONFIG_USBIP_CORE (depends on NET)", "CONFIG_USBIP_VHCI_HCD (depends on USBIP_CORE && USB)"], "module": "vhci-hcd", "serverSide": "CONFIG_USBIP_HOST / usbip-host on the exporting machine", "attach": "sysfs attach/detach attributes are DEVICE_ATTR_WO (0200, root-owned), so attaching needs root" },
+    "sources": [
+      { "kind": "source", "repo": "torvalds/linux", "path": "drivers/usb/usbip/Kconfig", "revision": "v6.12", "lines": "3-11,21-29,52-60", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "torvalds/linux", "path": "drivers/usb/usbip/vhci_sysfs.c", "revision": "v6.12", "lines": "271,449", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X13.4",
+    "question": "usbip-win2: OS requirement and driver signing / test-signing need",
+    "answer": { "os": "Windows 10 x64 1903 (build 18362) or later; Windows 11 ARM64", "signing": "release drivers are WHLK-certified or attestation-signed; test signing (bcdedit /set testsigning on + reboot) only for drivers not signed by Microsoft", "privilege": "Administrator to install", "architecture": "UDE (emulated host controller) driver + usbip2_filter upper filter; server must support USB/IP 1.1.1" },
+    "sources": [ { "kind": "source", "repo": "vadimgrn/usbip-win2", "path": "README.md", "revision": "77a781eaedc7f6b6cb171a92d378dee408ad7408", "lines": "10-19,107-110", "checked": "2026-12-20" } ]
+  },
+  {
+    "id": "X13.5",
+    "question": "Windows: which driver binds a USB CDC-ACM device and when it loads automatically",
+    "answer": { "driver": "Usbser.sys via inbox Usbser.inf", "autoLoad": "compatible IDs USB\\Class_02 and USB\\Class_02&SubClass_02: device must declare class 02, subclass 02; other subclasses under class 02 do not auto-load Usbser.sys", "framework": "KMDF" },
+    "sources": [ { "kind": "vendor-doc", "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-driver-installation-based-on-compatible-ids", "retrieved": "2026-12-20" } ]
+  },
+  {
+    "id": "X13.6",
+    "question": "v4l2loopback: needs and Chrome visibility",
+    "answer": { "kernelModule": "v4l2loopback (out of tree; DKMS package v4l2loopback-dkms)", "privilege": "root for modprobe/DKMS", "secureBoot": "module must be signed with an enrolled key or Secure Boot disabled", "chrome": "README recommends exclusive_caps=1 for Chrome/WebRTC detection; with it the device shows CAPTURE only after a producer attaches (before that Chrome does not see it)", "label": "card_label module option sets the device name" },
+    "sources": [ { "kind": "source", "repo": "umlaeute/v4l2loopback", "path": "README.md", "revision": "10231486c47a264f850f148051bc23325034bcb7", "lines": "145-156,170-188,288-323", "checked": "2026-12-20" } ]
+  },
+  {
+    "id": "X13.7",
+    "question": "MFCreateVirtualCamera: minimum OS, privileges, and the friendly name browsers will see",
+    "answer": { "minimumClient": "Windows build 22000 (Windows 11)", "type": "only MFVirtualCameraType_SoftwareCameraSource", "lifetime": "Session (gone when object disposed) or System (persists across reboots)", "access": "CurrentUser, or AllUsers which requires administrator", "nonAdminCategories": "subset of KSCATEGORY_VIDEO_CAMERA/VIDEO/CAPTURE/SENSOR_CAMERA", "mediaSource": "a registered custom media source CLSID (sourceId) is required", "friendlyName": "the pipeline appends \"Windows Virtual Camera\" to the given name", "privacy": "subject to the webcam privacy setting (E_ACCESSDENIED)" },
+    "sources": [ { "kind": "vendor-doc", "url": "https://learn.microsoft.com/en-us/windows/win32/api/mfvirtualcamera/nf-mfvirtualcamera-mfcreatevirtualcamera", "retrieved": "2026-12-20" } ]
+  },
+  {
+    "id": "X13.8",
+    "question": "IddCx indirect display driver: driver model, session, and version per Windows release",
+    "answer": { "model": "UMDF driver using IddCx, user mode only, runs in Session 0", "firstVersion": "IddCx 1.0 in Windows 10 1607 (14393)", "windows11": { "22000": "1.8", "22621": "1.9", "22631": "1.10" }, "sample": "Windows-driver-samples video/IndirectDisplay" },
+    "sources": [
+      { "kind": "vendor-doc", "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/indirect-display-driver-model-overview", "retrieved": "2026-12-20" },
+      { "kind": "vendor-doc", "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/iddcx-versions", "retrieved": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X13.9",
+    "question": "SendInput: privilege model (UIPI) and failure signalling",
+    "answer": { "uipi": "subject to UIPI: may inject only into applications at equal or lesser integrity level", "failureSignal": "blocked by UIPI -> fails, but neither GetLastError nor the return value says it was UIPI", "minimumClient": "Windows 2000" },
+    "sources": [ { "kind": "vendor-doc", "url": "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-sendinput", "retrieved": "2026-12-20" } ]
+  },
+  {
+    "id": "X13.10",
+    "question": "Synthetic pointer API: minimum OS and contact limits",
+    "answer": { "function": "CreateSyntheticPointerDevice + InjectSyntheticPointerInput", "minimumClient": "Windows 10 version 1809", "pointerType": "PT_TOUCH or PT_PEN only", "maxCount": { "PT_TOUCH": "1..MAX_TOUCH_COUNT", "PT_PEN": 1 }, "privilege": "none documented" },
+    "sources": [ { "kind": "vendor-doc", "url": "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-createsyntheticpointerdevice", "retrieved": "2026-12-20" } ]
+  },
+  {
+    "id": "X13.11",
+    "question": "macOS CGEventPost: access gate",
+    "answer": { "CGEvent.post / CGEventPost": "macOS 10.4+", "accessGate": "CGPreflightPostEventAccess / CGRequestPostEventAccess, macOS 10.15+ (user must grant event-posting access; which System Settings pane is not stated in the Apple doc pages read)", "status": "pane name unverified" },
+    "sources": [
+      { "kind": "vendor-doc", "url": "https://developer.apple.com/documentation/coregraphics/cgrequestposteventaccess()", "retrieved": "2026-12-20" },
+      { "kind": "vendor-doc", "url": "https://developer.apple.com/documentation/coregraphics/cgpreflightposteventaccess()", "retrieved": "2026-12-20" },
+      { "kind": "vendor-doc", "url": "https://developer.apple.com/documentation/coregraphics/cgevent/post(tap:)", "retrieved": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X13.12",
+    "question": "cgroup v2 CPU/memory shaping interface files and defaults",
+    "answer": { "cpu.max": "\"$MAX $PERIOD\", default \"max 100000\", non-root cgroups only", "memory.max": "default \"max\"; hard limit, OOM killer when it cannot reclaim", "cpuset.cpus": "requested CPUs, constrained by parent", "delegation": "write access to cgroup.procs/subtree_control of the delegated subtree (or nsdelegate)" },
+    "sources": [ { "kind": "source", "repo": "torvalds/linux", "path": "Documentation/admin-guide/cgroup-v2.rst", "revision": "v6.12", "lines": "880-920,1134-1145,1296-1302,2306-2312", "checked": "2026-12-20" } ]
+  },
+  {
+    "id": "X13.13",
+    "question": "netem/tbf in a network namespace: kernel config and capability",
+    "answer": { "kernelConfig": ["CONFIG_NET_SCH_NETEM", "CONFIG_NET_SCH_TBF"], "capability": "CAP_NET_ADMIN for every non-GET rtnetlink message (qdisc add/change), checked with netlink_net_capable against the netns owner's user namespace, so a rootless user+net namespace works" },
+    "sources": [
+      { "kind": "source", "repo": "torvalds/linux", "path": "net/sched/Kconfig", "revision": "v6.12", "lines": "134,195-200", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "torvalds/linux", "path": "net/core/rtnetlink.c", "revision": "v6.12", "lines": "6590-6594", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X13.14",
+    "question": "WinDivert: privilege, signing, licence, OS",
+    "answer": { "privilege": "calling application must have Administrator privileges (ERROR_ACCESS_DENIED otherwise)", "signing": "WinDivert.sys must be digitally signed; official distribution drivers are signed", "licence": "LGPLv3 or GPLv2 (dual)", "os": "README names Windows 7, 8 and 10", "loopback": "supports loopback traffic" },
+    "sources": [
+      { "kind": "source", "repo": "basil00/WinDivert", "path": "README", "revision": "be811cf1a5cae3b5c0de9a223d1b7614e716ced5", "lines": "1-75", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "basil00/WinDivert", "path": "doc/windivert.html", "revision": "be811cf1a5cae3b5c0de9a223d1b7614e716ced5", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X13.15",
+    "question": "API availability per browser family for device APIs (BCD 8.1.14)",
+    "answer": { "WebHID (api.HID)": { "chrome": "89", "edge": "mirror", "firefox": false, "safari": false }, "WebUSB (api.USB)": { "chrome": "61", "edge": "mirror", "firefox": false, "safari": false }, "Web Serial (api.Serial)": { "chrome": "89", "edge": "mirror", "firefox": "151", "safari": false }, "getScreenDetails": { "chrome": "100", "edge": "mirror", "firefox": false, "safari": false } },
+    "sources": [ { "kind": "dataset", "name": "@mdn/browser-compat-data", "url": "https://github.com/mdn/browser-compat-data/tree/v8.1.14/api", "version": "8.1.14", "retrieved": "2026-12-20" } ]
+  },
+  {
+    "id": "X13.16",
+    "question": "resctrl memory bandwidth allocation: kernel config, CPU flag, mount",
+    "answer": { "kernelConfig": "CONFIG_X86_CPU_RESCTRL", "cpuFlag": "mba (in /proc/cpuinfo); AMD calls the feature Platform QoS", "mount": "mount -t resctrl resctrl [-o mba_MBps] /sys/fs/resctrl", "units": "percentage by default; MiBps with the mba_MBps software controller" },
+    "sources": [ { "kind": "source", "repo": "torvalds/linux", "path": "Documentation/arch/x86/resctrl.rst", "revision": "v6.12", "lines": "13-47,570-615", "checked": "2026-12-20" } ]
+  }
+]

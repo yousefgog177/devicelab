@@ -1,0 +1,120 @@
+DRAFT - not applied, not compiled. devicelab native-tier GPU hooks for Chromium 159.0.8154.112
+(src 320e043c27115e490236803d38a3bac84239eff5, ANGLE a7c669049dfa4981aa817c3132148d7e765645e2,
+Dawn 0538bada48babf48af3401c0a34706536fd46a3d). See PLAN.md in this folder.
+Repo: third_party/angle (apply with git -C third_party/angle apply).
+0003 (layer A): EGL_PLATFORM_ANGLE_DEVICELAB_PROFILE_ANGLEX display attribute, copied into
+DisplayState; Display::generateRendererString / initVendorString return the profile's
+renderer and vendor strings. Inert until 0004 passes the attribute.
+
+diff --git a/include/platform/PlatformMethods.h b/include/platform/PlatformMethods.h
+index 808826b..aa22fff 100644
+--- a/include/platform/PlatformMethods.h
++++ b/include/platform/PlatformMethods.h
+@@ -15,6 +15,22 @@
+ 
+ #define EGL_PLATFORM_ANGLE_PLATFORM_METHODS_ANGLEX 0x6AFB
+ 
++// devicelab: eglGetPlatformDisplay attribute whose value is a pointer to a
++// nullptr-terminated array of "key=value" C strings (same encoding as
++// EGL_FEATURE_OVERRIDES_ENABLED_ANGLE). ANGLE copies the strings into
++// DisplayState while eglGetPlatformDisplay runs. Keys:
++//   vendor=<GL_VENDOR / EGL_VENDOR string>
++//   renderer.webgl=<GL_RENDERER of WebGL contexts>
++//   renderer.full=<GL_RENDERER of other contexts and EGL_RENDERER_STRING_ANGLE>
++//   cap.<GL enum name>=<number>                   (clamp, lower only)
++//   samples.<GL internal format, hex>=<n,n,...>   (clamp, lower only)
++//   precision.<SHADER>.<PRECISION>_<TYPE>=<rangeMin,rangeMax,precision>
++// Unknown keys are ignored. Unknown attributes are already accepted by
++// ValidateGetPlatformDisplayCommon (default: break).
++// TODO(devicelab): 0x6AFC is not used under include/ at a7c66904; reserve it
++// properly before relying on it across ANGLE rolls.
++#define EGL_PLATFORM_ANGLE_DEVICELAB_PROFILE_ANGLEX 0x6AFC
++
+ #if !defined(ANGLE_PLATFORM_EXPORT)
+ #    if defined(_WIN32)
+ #        if !defined(LIBANGLE_IMPLEMENTATION)
+diff --git a/src/libANGLE/Display.cpp b/src/libANGLE/Display.cpp
+index aa186ca..c022b2a 100644
+--- a/src/libANGLE/Display.cpp
++++ b/src/libANGLE/Display.cpp
+@@ -1528,6 +1528,20 @@ void Display::setupDisplayPlatform(rx::DisplayImpl *impl)
+     mState.vulkanDriverUUID = EGLAttribToOptionalVulkanUUID(
+         mAttributeMap.get(EGL_PLATFORM_ANGLE_VULKAN_DRIVER_UUID_ANGLE, 0));
+ 
++    // devicelab: copy the profile strings now, like the UUIDs above; the caller
++    // may free the array after eglGetPlatformDisplay returns.
++    mState.devicelabProfile.clear();
++    for (const std::string &entry :
++         EGLStringArrayToStringVector(reinterpret_cast<const char **>(
++             mAttributeMap.get(EGL_PLATFORM_ANGLE_DEVICELAB_PROFILE_ANGLEX, 0))))
++    {
++        const size_t equals = entry.find('=');
++        if (equals != std::string::npos && equals > 0)
++        {
++            mState.devicelabProfile[entry.substr(0, equals)] = entry.substr(equals + 1);
++        }
++    }
++
+     mImplementation->addObserver(&mGPUSwitchedBinding);
+ }
+ 
+@@ -2757,6 +2771,16 @@ bool Display::isValidNativeDisplay(EGLNativeDisplayType display)
+ 
+ void Display::initVendorString()
+ {
++    // devicelab: the profile's GL_VENDOR (for example "Google Inc. (NVIDIA)").
++    // Identity only: backend features stay keyed on the real adapter, because
++    // they work around bugs of the driver that actually runs.
++    auto devicelabVendor = mState.devicelabProfile.find("vendor");
++    if (devicelabVendor != mState.devicelabProfile.end() && !devicelabVendor->second.empty())
++    {
++        mVendorString = devicelabVendor->second;
++        return;
++    }
++
+     mVendorString                = "Google Inc.";
+     std::string vendorStringImpl = mImplementation->getVendorString();
+     if (!vendorStringImpl.empty())
+@@ -2793,6 +2817,18 @@ std::string Display::generateRendererString(bool includeFullVersion) const
+         return overrideRenderer;
+     }
+ 
++    // devicelab: the profile's renderer strings, already in the backend's
++    // template. WebGL contexts get the short form (no driver version); other
++    // contexts and EGL_RENDERER_STRING_ANGLE get the full form. The embedder
++    // checks that the profile was captured on the same backend before passing
++    // them.
++    auto devicelabRenderer =
++        mState.devicelabProfile.find(includeFullVersion ? "renderer.full" : "renderer.webgl");
++    if (devicelabRenderer != mState.devicelabProfile.end() && !devicelabRenderer->second.empty())
++    {
++        return devicelabRenderer->second;
++    }
++
+     std::string vendorString(getBackendVendorString());
+     std::string rendererString(getBackendRendererDescription());
+     std::string versionString(getBackendVersionString(includeFullVersion));
+diff --git a/src/libANGLE/Display.h b/src/libANGLE/Display.h
+index d78fcca..92f0021 100644
+--- a/src/libANGLE/Display.h
++++ b/src/libANGLE/Display.h
+@@ -13,6 +13,8 @@
+ 
+ #include <array>
+ #include <atomic>
++#include <map>
++#include <string>
+ #include <mutex>
+ #include <optional>
+ #include <thread>
+@@ -107,6 +109,10 @@ struct DisplayState final : private angle::NonCopyable
+     std::optional<VulkanUUID> vulkanDeviceUUID;
+     std::optional<VulkanUUID> vulkanDriverUUID;
+ 
++    // devicelab: EGL_PLATFORM_ANGLE_DEVICELAB_PROFILE_ANGLEX, copied by value.
++    // Empty when the attribute is absent (stock behaviour).
++    std::map<std::string, std::string> devicelabProfile;
++
+     // Single-threaded and multithread pools for use by various parts of ANGLE, such as shader
+     // compilation.  These pools are internally synchronized.
+     std::shared_ptr<angle::WorkerThreadPool> singleThreadPool;

@@ -1,0 +1,1226 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "media-devices",
+  "profileFields": [
+    "devices.cameras",
+    "devices.microphones",
+    "devices.speakers",
+    "permissions"
+  ],
+  "records": [
+    {
+      "api": "InputDeviceInfo.getCapabilities()",
+      "bcd": {
+        "key": "api.InputDeviceInfo.getCapabilities",
+        "support": {
+          "chrome": {
+            "versionAdded": "67"
+          },
+          "edge": {
+            "versionAdded": "79"
+          },
+          "firefox": {
+            "versionAdded": false
+          },
+          "safari": {
+            "versionAdded": "17"
+          }
+        }
+      },
+      "definedOn": "InputDeviceInfo",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "media-devices",
+      "hosts": [
+        "InputDeviceInfo"
+      ],
+      "interface": "InputDeviceInfo",
+      "kind": "idl-operation",
+      "member": "getCapabilities",
+      "profileFields": [
+        "devices.cameras",
+        "devices.microphones",
+        "devices.speakers",
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "getCapabilities()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/mediacapture-main/#dom-inputdeviceinfo-getcapabilities"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.InputDeviceInfo.getCapabilities)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/mediacapture-main/#dom-inputdeviceinfo-getcapabilities",
+        "anchorVerified": "verified",
+        "crawled": "10 December 2026",
+        "shortname": "mediacapture-streams",
+        "status": "Candidate Recommendation Draft",
+        "title": "Media Capture and Streams",
+        "trUrl": "https://www.w3.org/TR/mediacapture-streams/",
+        "url": "https://w3c.github.io/mediacapture-main/"
+      },
+      "type": "MediaTrackCapabilities",
+      "valueRules": {
+        "interface": "MediaTrackCapabilities",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "via": "MediaDevices.enumerateDevices()",
+      "wpt": [
+        "mediacapture-streams/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "mediacapture-streams/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "mediacapture-streams/MediaStreamTrack-getCapabilities.https.html"
+        }
+      ]
+    },
+    {
+      "api": "MediaDeviceInfo.deviceId",
+      "bcd": {
+        "key": "api.MediaDeviceInfo.deviceId",
+        "support": {
+          "chrome": {
+            "versionAdded": "47"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "39"
+          },
+          "safari": {
+            "versionAdded": "11"
+          }
+        }
+      },
+      "definedOn": "MediaDeviceInfo",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "media-devices",
+      "hosts": [
+        "MediaDeviceInfo"
+      ],
+      "interface": "MediaDeviceInfo",
+      "kind": "idl-attribute",
+      "member": "deviceId",
+      "profileFields": [
+        "devices.cameras",
+        "devices.microphones",
+        "devices.speakers",
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/mediacapture-main/#dom-mediadeviceinfo-deviceid"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/mediacapture-main/#dom-mediadevices-enumeratedevices"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.MediaDeviceInfo.deviceId)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/mediacapture-main/#dom-mediadeviceinfo-deviceid",
+        "anchorVerified": "verified",
+        "crawled": "10 December 2026",
+        "shortname": "mediacapture-streams",
+        "status": "Candidate Recommendation Draft",
+        "title": "Media Capture and Streams",
+        "trUrl": "https://www.w3.org/TR/mediacapture-streams/",
+        "url": "https://w3c.github.io/mediacapture-main/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "defaultOutputId": "default",
+        "emptyUntilExposed": true,
+        "note": "newly generated unique identifier unless a stored id exists",
+        "status": "spec-rule",
+        "type": "string"
+      },
+      "via": "MediaDevices.enumerateDevices()",
+      "wpt": [
+        "mediacapture-streams/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "mediacapture-streams/idlharness.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "MediaDeviceInfo.groupId",
+      "bcd": {
+        "key": "api.MediaDeviceInfo.groupId",
+        "support": {
+          "chrome": {
+            "versionAdded": "47"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "notes": [
+              "Before Firefox 67, related devices are not actually grouped together by <code>groupId</code>."
+            ],
+            "versionAdded": "39"
+          },
+          "safari": {
+            "versionAdded": "11"
+          }
+        }
+      },
+      "definedOn": "MediaDeviceInfo",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "media-devices",
+      "hosts": [
+        "MediaDeviceInfo"
+      ],
+      "interface": "MediaDeviceInfo",
+      "kind": "idl-attribute",
+      "member": "groupId",
+      "profileFields": [
+        "devices.cameras",
+        "devices.microphones",
+        "devices.speakers",
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/mediacapture-main/#dom-mediadeviceinfo-groupid"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/mediacapture-main/#dom-mediadevices-enumeratedevices"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.MediaDeviceInfo.groupId)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/mediacapture-main/#dom-mediadeviceinfo-groupid",
+        "anchorVerified": "verified",
+        "crawled": "10 December 2026",
+        "shortname": "mediacapture-streams",
+        "status": "Candidate Recommendation Draft",
+        "title": "Media Capture and Streams",
+        "trUrl": "https://www.w3.org/TR/mediacapture-streams/",
+        "url": "https://w3c.github.io/mediacapture-main/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "emptyUntilExposed": true,
+        "rule": "devices on the same physical device share a groupId",
+        "status": "spec-rule",
+        "type": "string"
+      },
+      "via": "MediaDevices.enumerateDevices()",
+      "wpt": [
+        "mediacapture-streams/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "mediacapture-streams/idlharness.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "MediaDeviceInfo.kind",
+      "bcd": {
+        "key": "api.MediaDeviceInfo.kind",
+        "support": {
+          "chrome": {
+            "versionAdded": "47"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "39"
+          },
+          "safari": {
+            "versionAdded": "11"
+          }
+        }
+      },
+      "definedOn": "MediaDeviceInfo",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "media-devices",
+      "hosts": [
+        "MediaDeviceInfo"
+      ],
+      "interface": "MediaDeviceInfo",
+      "kind": "idl-attribute",
+      "member": "kind",
+      "profileFields": [
+        "devices.cameras",
+        "devices.microphones",
+        "devices.speakers",
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/mediacapture-main/#dom-mediadeviceinfo-kind"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.MediaDeviceInfo.kind)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/mediacapture-main/#dom-mediadeviceinfo-kind",
+        "anchorVerified": "verified",
+        "crawled": "10 December 2026",
+        "shortname": "mediacapture-streams",
+        "status": "Candidate Recommendation Draft",
+        "title": "Media Capture and Streams",
+        "trUrl": "https://www.w3.org/TR/mediacapture-streams/",
+        "url": "https://w3c.github.io/mediacapture-main/"
+      },
+      "type": "MediaDeviceKind",
+      "valueRules": {
+        "enum": [
+          "audioinput",
+          "audiooutput",
+          "videoinput"
+        ],
+        "enumName": "MediaDeviceKind",
+        "status": "idl-enum",
+        "type": "enum"
+      },
+      "via": "MediaDevices.enumerateDevices()",
+      "wpt": [
+        "mediacapture-streams/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "mediacapture-streams/idlharness.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "MediaDeviceInfo.label",
+      "bcd": {
+        "key": "api.MediaDeviceInfo.label",
+        "support": {
+          "chrome": {
+            "versionAdded": "47"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "39"
+          },
+          "safari": {
+            "versionAdded": "11"
+          }
+        }
+      },
+      "definedOn": "MediaDeviceInfo",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "media-devices",
+      "hosts": [
+        "MediaDeviceInfo"
+      ],
+      "interface": "MediaDeviceInfo",
+      "kind": "idl-attribute",
+      "member": "label",
+      "profileFields": [
+        "devices.cameras",
+        "devices.microphones",
+        "devices.speakers",
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/mediacapture-main/#dom-mediadeviceinfo-label"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/mediacapture-main/#dom-mediadevices-enumeratedevices"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.MediaDeviceInfo.label)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/mediacapture-main/#dom-mediadeviceinfo-label",
+        "anchorVerified": "verified",
+        "crawled": "10 December 2026",
+        "shortname": "mediacapture-streams",
+        "status": "Candidate Recommendation Draft",
+        "title": "Media Capture and Streams",
+        "trUrl": "https://www.w3.org/TR/mediacapture-streams/",
+        "url": "https://w3c.github.io/mediacapture-main/"
+      },
+      "type": "DOMString",
+      "valueRules": {
+        "emptyUntilExposed": true,
+        "status": "spec-rule",
+        "type": "string"
+      },
+      "via": "MediaDevices.enumerateDevices()",
+      "wpt": [
+        "mediacapture-streams/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "mediacapture-streams/idlharness.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "MediaDeviceInfo.toJSON()",
+      "bcd": {
+        "key": "api.MediaDeviceInfo.toJSON",
+        "support": {
+          "chrome": {
+            "versionAdded": "47"
+          },
+          "edge": {
+            "versionAdded": "18"
+          },
+          "firefox": {
+            "versionAdded": "42"
+          },
+          "safari": {
+            "versionAdded": "11"
+          }
+        }
+      },
+      "definedOn": "MediaDeviceInfo",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "Default"
+      ],
+      "group": "media-devices",
+      "hosts": [
+        "MediaDeviceInfo"
+      ],
+      "interface": "MediaDeviceInfo",
+      "kind": "idl-operation",
+      "member": "toJSON",
+      "profileFields": [
+        "devices.cameras",
+        "devices.microphones",
+        "devices.speakers",
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "toJSON()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/mediacapture-main/#dom-mediadeviceinfo-tojson"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.MediaDeviceInfo.toJSON)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/mediacapture-main/#dom-mediadeviceinfo-tojson",
+        "anchorVerified": "verified",
+        "crawled": "10 December 2026",
+        "shortname": "mediacapture-streams",
+        "status": "Candidate Recommendation Draft",
+        "title": "Media Capture and Streams",
+        "trUrl": "https://www.w3.org/TR/mediacapture-streams/",
+        "url": "https://w3c.github.io/mediacapture-main/"
+      },
+      "type": "object",
+      "valueRules": {
+        "interface": "object",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "via": "MediaDevices.enumerateDevices()",
+      "wpt": [
+        "mediacapture-streams/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "mediacapture-streams/idlharness.https.window.js"
+        }
+      ]
+    },
+    {
+      "api": "MediaDevices.enumerateDevices()",
+      "bcd": {
+        "key": "api.MediaDevices.enumerateDevices",
+        "support": {
+          "chrome": {
+            "versionAdded": "47"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "notes": [
+              "<code>enumerateDevices()</code> enumerates both input and output devices. Previously only input devices were returned.",
+              "The promise returned by <code>enumerateDevices()</code> only resolves when the document has focus. See <a href=\"https://bugzil.la/1818588\">bug 1818588</a>."
+            ],
+            "versionAdded": "116"
+          },
+          "safari": {
+            "versionAdded": "11"
+          }
+        }
+      },
+      "definedOn": "MediaDevices",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "media-devices",
+      "hosts": [
+        "MediaDevices"
+      ],
+      "interface": "MediaDevices",
+      "kind": "idl-operation",
+      "member": "enumerateDevices",
+      "profileFields": [
+        "devices.cameras",
+        "devices.microphones",
+        "devices.speakers",
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "enumerateDevices()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/mediacapture-main/#dom-mediadevices-enumeratedevices"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.MediaDevices.enumerateDevices)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/mediacapture-main/#dom-mediadevices-enumeratedevices",
+        "anchorVerified": "verified",
+        "crawled": "10 December 2026",
+        "shortname": "mediacapture-streams",
+        "status": "Candidate Recommendation Draft",
+        "title": "Media Capture and Streams",
+        "trUrl": "https://www.w3.org/TR/mediacapture-streams/",
+        "url": "https://w3c.github.io/mediacapture-main/"
+      },
+      "type": "Promise<sequence<MediaDeviceInfo>>",
+      "valueRules": {
+        "beforeExposure": "audioinput and videoinput lists truncated to their first entry, each with only kind set",
+        "derivedFrom": "devices.cameras, devices.microphones, devices.speakers, permissions.camera, permissions.microphone",
+        "items": "MediaDeviceInfo",
+        "order": [
+          "audioinput (system default first)",
+          "videoinput (system default first)",
+          "other devices: audiooutput, with a prepended 'default' entry for the system default output"
+        ],
+        "promise": true,
+        "status": "spec-rule",
+        "type": "promise<array>"
+      },
+      "wpt": [
+        "mediacapture-streams/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "mediacapture-streams/crashtests/enumerateDevices-after-discard-1.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "mediacapture-streams/enumerateDevices-with-navigation.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "mediacapture-streams/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "mediacapture-streams/MediaDevices-enumerateDevices-not-allowed-camera.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "mediacapture-streams/MediaDevices-enumerateDevices-not-allowed-mic.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "mediacapture-streams/MediaDevices-enumerateDevices-per-origin-ids.sub.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "mediacapture-streams/MediaDevices-enumerateDevices-persistent-permission.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "mediacapture-streams/MediaDevices-enumerateDevices-returned-objects.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "mediacapture-streams/MediaDevices-enumerateDevices.https.html"
+        }
+      ]
+    },
+    {
+      "api": "MediaDevices.getSupportedConstraints()",
+      "bcd": {
+        "key": "api.MediaDevices.getSupportedConstraints",
+        "support": {
+          "chrome": {
+            "versionAdded": "53"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "44"
+          },
+          "safari": {
+            "versionAdded": "11"
+          }
+        }
+      },
+      "definedOn": "MediaDevices (partial)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "media-devices",
+      "hosts": [
+        "MediaDevices"
+      ],
+      "interface": "MediaDevices",
+      "kind": "idl-operation",
+      "member": "getSupportedConstraints",
+      "profileFields": [
+        "devices.cameras",
+        "devices.microphones",
+        "devices.speakers",
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "getSupportedConstraints()",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/mediacapture-main/#dom-mediadevices-getsupportedconstraints"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.MediaDevices.getSupportedConstraints)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/mediacapture-main/#dom-mediadevices-getsupportedconstraints",
+        "anchorVerified": "verified",
+        "crawled": "10 December 2026",
+        "shortname": "mediacapture-streams",
+        "status": "Candidate Recommendation Draft",
+        "title": "Media Capture and Streams",
+        "trUrl": "https://www.w3.org/TR/mediacapture-streams/",
+        "url": "https://w3c.github.io/mediacapture-main/"
+      },
+      "type": "MediaTrackSupportedConstraints",
+      "valueRules": {
+        "interface": "MediaTrackSupportedConstraints",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "mediacapture-streams/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "mediacapture-streams/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "mediacapture-streams/MediaDevices-getSupportedConstraints.https.html"
+        }
+      ]
+    },
+    {
+      "api": "MediaDevices.getUserMedia()",
+      "bcd": {
+        "key": "api.MediaDevices.getUserMedia",
+        "support": {
+          "chrome": {
+            "notes": [
+              "If you need this capability before version 53, refer to <code>navigator.webkitGetUserMedia</code>, a prefixed form of the deprecated <a href=\"https://developer.mozilla.org/docs/Web/API/Navigator/getUserMedia\"><code>navigator.getUserMedia</code></a> API."
+            ],
+            "versionAdded": "53"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "notes": [
+              "If you need this capability before version 36, refer to <code>navigator.mozGetUserMedia</code>, a prefixed form of the deprecated <a href=\"https://developer.mozilla.org/docs/Web/API/Navigator/getUserMedia\"><code>navigator.getUserMedia</code></a> API.",
+              "Before Firefox 55, <code>getUserMedia()</code> incorrectly returns <code>NotSupportedError</code> when the list of constraints specified is empty, or has all constraints set to <code>false</code>. Starting in Firefox 55, this situation now correctly calls the failure handler with a <code>TypeError</code>.",
+              "When using the Firefox-specific <code>video</code> constraint called <code>mediaSource</code> to request display capture, Firefox 66 and later consider values of <code>screen</code> and <code>window</code> to both cause a list of screens <em>and</em> windows to be shown.",
+              "Starting in Firefox 66, <code>getUserMedia()</code> can no longer be used in sandboxed <code>&lt;iframe&gt;</code>s or <code>data</code> URLs entered in the address bar by the user."
+            ],
+            "versionAdded": "36"
+          },
+          "safari": {
+            "versionAdded": "11"
+          }
+        }
+      },
+      "definedOn": "MediaDevices (partial)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "media-devices",
+      "hosts": [
+        "MediaDevices"
+      ],
+      "interface": "MediaDevices",
+      "kind": "idl-operation",
+      "member": "getUserMedia",
+      "profileFields": [
+        "devices.cameras",
+        "devices.microphones",
+        "devices.speakers",
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "getUserMedia(optional MediaStreamConstraints constraints)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/mediacapture-main/#dom-mediadevices-getusermedia"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.MediaDevices.getUserMedia)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/mediacapture-main/#dom-mediadevices-getusermedia",
+        "anchorVerified": "verified",
+        "crawled": "10 December 2026",
+        "shortname": "mediacapture-streams",
+        "status": "Candidate Recommendation Draft",
+        "title": "Media Capture and Streams",
+        "trUrl": "https://www.w3.org/TR/mediacapture-streams/",
+        "url": "https://w3c.github.io/mediacapture-main/"
+      },
+      "type": "Promise<MediaStream>",
+      "valueRules": {
+        "interface": "MediaStream",
+        "promise": true,
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "mediacapture-streams/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "mediacapture-streams/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "mediacapture-streams/MediaDevices-getUserMedia.https.html"
+        }
+      ]
+    },
+    {
+      "api": "MediaDevices.selectAudioOutput()",
+      "bcd": {
+        "key": "api.MediaDevices.selectAudioOutput",
+        "support": {
+          "chrome": {
+            "versionAdded": false
+          },
+          "edge": {
+            "versionAdded": false
+          },
+          "firefox": {
+            "versionAdded": "116"
+          },
+          "safari": {
+            "versionAdded": false
+          }
+        }
+      },
+      "definedOn": "MediaDevices (partial)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [],
+      "group": "media-devices",
+      "hosts": [
+        "MediaDevices"
+      ],
+      "interface": "MediaDevices",
+      "kind": "idl-operation",
+      "member": "selectAudioOutput",
+      "profileFields": [
+        "devices.cameras",
+        "devices.microphones",
+        "devices.speakers",
+        "permissions"
+      ],
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": true,
+      "signature": "selectAudioOutput(optional AudioOutputOptions options)",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/mediacapture-output/#dom-mediadevices-selectaudiooutput"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.MediaDevices.selectAudioOutput)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/mediacapture-output/#dom-mediadevices-selectaudiooutput",
+        "anchorVerified": "verified",
+        "crawled": "09 October 2025",
+        "shortname": "audio-output",
+        "status": "Candidate Recommendation Draft",
+        "title": "Audio Output Devices API",
+        "trUrl": "https://www.w3.org/TR/audio-output/",
+        "url": "https://w3c.github.io/mediacapture-output/"
+      },
+      "type": "Promise<MediaDeviceInfo>",
+      "valueRules": {
+        "interface": "MediaDeviceInfo",
+        "promise": true,
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "audio-output/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "audio-output/enumerateDevices-with-selectAudioOutput.https.html"
+        },
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "audio-output/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "text"
+          ],
+          "path": "audio-output/removeTrack-after-setSinkId.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "audio-output/selectAudioOutput-permissions-policy.https.sub.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "audio-output/selectAudioOutput-sans-user-activation.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "audio-output/setSinkId-with-selectAudioOutput.https.html"
+        }
+      ]
+    },
+    {
+      "api": "navigator.mediaDevices",
+      "bcd": {
+        "key": "api.Navigator.mediaDevices",
+        "support": {
+          "chrome": {
+            "versionAdded": "47"
+          },
+          "edge": {
+            "versionAdded": "12"
+          },
+          "firefox": {
+            "versionAdded": "36"
+          },
+          "safari": {
+            "versionAdded": "11"
+          }
+        }
+      },
+      "definedOn": "Navigator (partial)",
+      "exposure": [
+        "Window"
+      ],
+      "extAttrs": [
+        "SameObject",
+        "SecureContext"
+      ],
+      "group": "media-devices",
+      "hosts": [
+        "Navigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "mediaDevices",
+      "profileFields": [
+        "devices.cameras",
+        "devices.microphones",
+        "devices.speakers",
+        "permissions"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": true,
+      "secureContext": true,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://w3c.github.io/mediacapture-main/#dom-navigator-mediadevices"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.mediaDevices)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://w3c.github.io/mediacapture-main/#dom-navigator-mediadevices",
+        "anchorVerified": "verified",
+        "crawled": "10 December 2026",
+        "shortname": "mediacapture-streams",
+        "status": "Candidate Recommendation Draft",
+        "title": "Media Capture and Streams",
+        "trUrl": "https://www.w3.org/TR/mediacapture-streams/",
+        "url": "https://w3c.github.io/mediacapture-main/"
+      },
+      "type": "MediaDevices",
+      "valueRules": {
+        "interface": "MediaDevices",
+        "status": "idl-only",
+        "type": "object"
+      },
+      "wpt": [
+        "mediacapture-streams/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "mediacapture-streams/idlharness.https.window.js"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "mediacapture-streams/MediaDevices-after-discard.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "mediacapture-streams/MediaDevices-enumerateDevices-not-allowed-camera.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "mediacapture-streams/MediaDevices-enumerateDevices-not-allowed-mic.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "mediacapture-streams/MediaDevices-enumerateDevices-per-origin-ids.sub.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "mediacapture-streams/MediaDevices-enumerateDevices-persistent-permission.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "mediacapture-streams/MediaDevices-enumerateDevices-returned-objects.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "mediacapture-streams/MediaDevices-enumerateDevices.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "mediacapture-streams/MediaDevices-getSupportedConstraints.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "mediacapture-streams/MediaDevices-getUserMedia.https.html"
+        },
+        {
+          "match": [
+            "filename"
+          ],
+          "path": "mediacapture-streams/MediaDevices-SecureContext.html"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "summary": "enumerateDevices() lists microphones, then cameras (system default first), then other devices (audio outputs, with an extra 'default' audiooutput entry for the system default). Until camera or microphone information can be exposed (capture permission or active capture), each of those lists is truncated to its first entry and that entry carries only kind (deviceId, label and groupId empty). deviceId and groupId are per-origin unique identifiers, persistent for stored ids.",
+  "title": "Media Capture device enumeration"
+}

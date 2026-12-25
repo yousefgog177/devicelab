@@ -1,0 +1,126 @@
+{
+  "collector": "spec-values/build",
+  "generated": "2026-12-20",
+  "group": "hardware-concurrency",
+  "profileFields": [
+    "cpu.hardwareConcurrency",
+    "cpu.ref"
+  ],
+  "records": [
+    {
+      "api": "navigator.hardwareConcurrency",
+      "bcd": {
+        "key": "api.Navigator.hardwareConcurrency",
+        "support": {
+          "chrome": {
+            "versionAdded": "37"
+          },
+          "edge": {
+            "versionAdded": "15"
+          },
+          "firefox": {
+            "versionAdded": "48"
+          },
+          "safari": {
+            "notes": [
+              "The value of this property is clamped to 4 or 8 cores, to prevent device fingerprinting. See <a href=\"https://webkit.org/b/233381\">bug 233381</a>."
+            ],
+            "versionAdded": "15.4"
+          }
+        }
+      },
+      "definedOn": "NavigatorConcurrentHardware (mixin)",
+      "exposure": [
+        "Window",
+        "Worker"
+      ],
+      "extAttrs": [],
+      "group": "hardware-concurrency",
+      "hosts": [
+        "Navigator",
+        "WorkerNavigator"
+      ],
+      "interface": "Navigator",
+      "kind": "idl-attribute",
+      "member": "hardwareConcurrency",
+      "profileFields": [
+        "cpu.hardwareConcurrency",
+        "cpu.ref"
+      ],
+      "readonly": true,
+      "review": "draft",
+      "sameObject": false,
+      "secureContext": false,
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "url": "https://html.spec.whatwg.org/multipage/workers.html#dom-navigator-hardwareconcurrency"
+        },
+        {
+          "checked": "2026-12-20",
+          "kind": "spec",
+          "section": "10.2.7",
+          "url": "https://html.spec.whatwg.org/multipage/workers.html#navigator.hardwareconcurrency"
+        },
+        {
+          "kind": "dataset",
+          "name": "@webref/idl",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/w3c/webref/tree/d6710620eff8d1e783500c0592c596caefe93d44",
+          "version": "3.88.3"
+        },
+        {
+          "kind": "dataset",
+          "name": "@mdn/browser-compat-data",
+          "retrieved": "2026-12-20",
+          "url": "https://github.com/mdn/browser-compat-data (api.Navigator.hardwareConcurrency)",
+          "version": "8.1.14"
+        }
+      ],
+      "spec": {
+        "anchor": "https://html.spec.whatwg.org/multipage/workers.html#dom-navigator-hardwareconcurrency",
+        "anchorVerified": "verified",
+        "crawled": "16 December 2026",
+        "shortname": "html",
+        "status": "Living Standard",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/"
+      },
+      "type": "unsigned long long",
+      "valueRules": {
+        "derivedFrom": "cpu.hardwareConcurrency",
+        "fallback": 1,
+        "range": {
+          "max": "logical processors available to the UA",
+          "min": 1
+        },
+        "status": "spec-rule",
+        "type": "integer",
+        "uaMayLower": true
+      },
+      "wpt": [
+        "html/dom/",
+        "workers/"
+      ],
+      "wptFiles": [
+        {
+          "match": [
+            "idlharness"
+          ],
+          "path": "html/dom/idlharness.https.html"
+        },
+        {
+          "match": [
+            "filename",
+            "text"
+          ],
+          "path": "workers/WorkerNavigator-hardware-concurrency.any.js"
+        }
+      ]
+    }
+  ],
+  "revision": "@webref/idl@3.88.3 @webref/css@8.8.4 w3c/webref@d6710620eff8d1e783500c0592c596caefe93d44 gpuweb/gpuweb@e4de6b203dafca1b18f0b5687481ba362d4cc4d8; web-platform-tests/wpt@59538cb103a2bfbd676a27ef806cc7ee7706107e (merge_pr_66954); @mdn/browser-compat-data@8.1.14",
+  "summary": "HTML defines navigator.hardwareConcurrency on Navigator and WorkerNavigator (NavigatorConcurrentHardware mixin), not gated on secure contexts. The getter returns a number between 1 and the number of logical processors potentially available to the user agent, 1 if unknown; UAs may report fewer to reflect UA limits or to reduce fingerprinting. The profile field cpu.hardwareConcurrency (1-256) therefore must satisfy 1 <= value <= cpu threads.",
+  "title": "navigator.hardwareConcurrency"
+}

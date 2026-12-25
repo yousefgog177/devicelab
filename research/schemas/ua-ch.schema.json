@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/ua-ch.schema.json",
+  "title": "UA-CH brand-list algorithm and per-version brand lists",
+  "type": "object",
+  "required": [
+    "collector",
+    "revision",
+    "generated",
+    "records"
+  ],
+  "properties": {
+    "collector": {
+      "const": "ua-ch"
+    },
+    "revision": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object"
+        }
+      ]
+    },
+    "generated": {
+      "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "sources",
+        "review"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "algorithm",
+            "brand-list"
+          ]
+        },
+        "product": {
+          "enum": [
+            "chromium",
+            "chrome",
+            "edge",
+            "brave"
+          ]
+        },
+        "browserVersion": {
+          "type": "string"
+        },
+        "chromiumMajor": {
+          "type": "integer"
+        },
+        "secChUa": {
+          "type": "string"
+        },
+        "secChUaFullVersionList": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "brands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "brand",
+              "version"
+            ],
+            "properties": {
+              "brand": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "fullVersionList": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "derived-from-source",
+            "needs-probe",
+            "probed"
+          ]
+        },
+        "probe": {
+          "type": "string"
+        },
+        "verification": {
+          "type": "array"
+        },
+        "constants": {
+          "type": "object"
+        },
+        "port": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "sources": {
+          "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/sources"
+        },
+        "review": {
+          "$ref": "https://devicelab.dev/research/schemas/common.schema.json#/$defs/review"
+        }
+      }
+    }
+  }
+}

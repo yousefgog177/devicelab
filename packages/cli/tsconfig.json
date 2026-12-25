@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "rootDir": "src", "outDir": "dist", "tsBuildInfoFile": "dist/.tsbuildinfo" },
+  "include": ["src"],
+  "references": [
+    { "path": "../devicelab" },
+    { "path": "../schema" },
+    { "path": "../profiles" },
+    { "path": "../rules" },
+    { "path": "../graphics" },
+    { "path": "../full" },
+    { "path": "../validate" },
+    { "path": "../perf" },
+    { "path": "../netlab" }
+  ]
+}

@@ -1,0 +1,481 @@
+{
+  "probe": "realm-reach",
+  "runner": "tools/collectors/realm-reach/index.mjs",
+  "pages": "tools/collectors/realm-reach/pages/",
+  "host": "dev-win11-local",
+  "date": "2026-12-19",
+  "headless": "new",
+  "label": "edge-159-win11",
+  "preload": "globalThis.__devicelabPreload = { t: Date.now() };",
+  "results": [
+    {
+      "variant": "baseline-no-preload",
+      "steps": [],
+      "browser": "Edg/159.0.4402.55",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "protocolVersion": "1.3",
+      "attachedTargets": [
+        {
+          "type": "page",
+          "url": "about:blank"
+        },
+        {
+          "type": "background_page",
+          "url": "chrome-extension://fikbjbembnmfhppjfnmfkahdhfohhjmg/_generated_background_page.html"
+        },
+        {
+          "type": "background_page",
+          "url": "chrome-extension://ncbjelpjchkpbikbpkcchkhkblodoama/_generated_background_page.html"
+        },
+        {
+          "type": "background_page",
+          "url": "chrome-extension://jdiccldimpdaibmpdkjnbmckianbfold/_generated_background_page.html"
+        },
+        {
+          "type": "background_page",
+          "url": "chrome-extension://ihmafllikibpmigkcoadcmckbfhibefp/_generated_background_page.html"
+        },
+        {
+          "type": "service_worker",
+          "url": "chrome-extension://admccjkmockfdflocgggjfgdacdodkdf/background.js"
+        },
+        {
+          "type": "service_worker",
+          "url": "chrome-extension://nkeimhogjdpnpccoofpliimaahmaaome/thunk.js"
+        },
+        {
+          "type": "service_worker",
+          "url": "chrome-extension://ndcpkimcihhghdcddljkfmmjccdmcmof/background.rollup.js"
+        },
+        {
+          "type": "page",
+          "url": "about:blank"
+        },
+        {
+          "type": "iframe",
+          "url": ""
+        },
+        {
+          "type": "worklet",
+          "url": "http://localhost:51898/index.html"
+        },
+        {
+          "type": "shared_worker",
+          "url": "http://localhost:51898/worker.js?realm=shared-worker"
+        },
+        {
+          "type": "worklet",
+          "url": "http://localhost:51898/index.html"
+        },
+        {
+          "type": "worklet",
+          "url": "http://localhost:51898/index.html"
+        },
+        {
+          "type": "worker",
+          "url": "http://localhost:51898/worker.js?realm=dedicated-worker&nest=1"
+        },
+        {
+          "type": "service_worker",
+          "url": "http://localhost:51898/sw.js?realm=service-worker"
+        },
+        {
+          "type": "service_worker",
+          "url": "http://localhost:51898/sw.js?realm=service-worker"
+        },
+        {
+          "type": "worker",
+          "url": "blob:http://localhost:51898/b8fd5cb8-e2af-48a3-baa4-7dff451169f2"
+        },
+        {
+          "type": "worker",
+          "url": "http://localhost:51898/worker.js?realm=nested-dedicated-worker"
+        },
+        {
+          "type": "other",
+          "url": ""
+        },
+        {
+          "type": "page",
+          "url": ""
+        },
+        {
+          "type": "service_worker",
+          "url": "http://localhost:51898/sw.js?realm=service-worker"
+        },
+        {
+          "type": "service_worker",
+          "url": "chrome-extension://hlkenndednhfkekhgcdicdfddnkalmdm/cookie-editor.js"
+        }
+      ],
+      "realms": {
+        "window": {
+          "preloadFirst": false,
+          "reports": 1
+        },
+        "iframe-same-origin": {
+          "preloadFirst": false,
+          "reports": 1
+        },
+        "iframe-cross-site": {
+          "preloadFirst": false,
+          "reports": 1
+        },
+        "iframe-srcdoc": {
+          "preloadFirst": false,
+          "reports": 1
+        },
+        "iframe-about-blank": {
+          "preloadFirst": false,
+          "reports": 1
+        },
+        "popup": {
+          "preloadFirst": false,
+          "reports": 1
+        },
+        "dedicated-worker": {
+          "preloadFirst": false,
+          "reports": 1
+        },
+        "nested-dedicated-worker": {
+          "preloadFirst": false,
+          "reports": 1
+        },
+        "blob-worker": {
+          "preloadFirst": false,
+          "reports": 1
+        },
+        "shared-worker": {
+          "preloadFirst": false,
+          "reports": 1
+        },
+        "service-worker": {
+          "preloadFirst": false,
+          "reports": 1
+        },
+        "audio-worklet": {
+          "preloadFirst": false,
+          "reports": 1
+        },
+        "paint-worklet": {
+          "pixel": [
+            255,
+            0,
+            0
+          ],
+          "preloadFirst": false
+        }
+      }
+    },
+    {
+      "variant": "cdp-autoattach-preload",
+      "steps": [
+        {
+          "type": "background_page",
+          "url": "chrome-extension://fikbjbembnmfhppjfnmfkahdhfohhjmg/_generated_background_page.html",
+          "preloadMs": 0
+        },
+        {
+          "type": "background_page",
+          "url": "chrome-extension://jdiccldimpdaibmpdkjnbmckianbfold/_generated_background_page.html",
+          "preloadMs": 0
+        },
+        {
+          "type": "background_page",
+          "url": "chrome-extension://ihmafllikibpmigkcoadcmckbfhibefp/_generated_background_page.html",
+          "preloadMs": 0
+        },
+        {
+          "type": "background_page",
+          "url": "chrome-extension://ncbjelpjchkpbikbpkcchkhkblodoama/_generated_background_page.html",
+          "preloadMs": 0
+        },
+        {
+          "type": "service_worker",
+          "url": "chrome-extension://nkeimhogjdpnpccoofpliimaahmaaome/thunk.js",
+          "preloadMs": 0
+        },
+        {
+          "type": "service_worker",
+          "url": "chrome-extension://ndcpkimcihhghdcddljkfmmjccdmcmof/background.rollup.js",
+          "preloadMs": 0
+        },
+        {
+          "type": "service_worker",
+          "url": "chrome-extension://admccjkmockfdflocgggjfgdacdodkdf/background.js",
+          "preloadMs": 0
+        },
+        {
+          "type": "service_worker",
+          "url": "chrome-extension://nkeimhogjdpnpccoofpliimaahmaaome/thunk.js",
+          "evaluateReturnedMs": 188
+        },
+        {
+          "type": "service_worker",
+          "url": "chrome-extension://ndcpkimcihhghdcddljkfmmjccdmcmof/background.rollup.js",
+          "evaluateReturnedMs": 187
+        },
+        {
+          "type": "page",
+          "url": "about:blank",
+          "preloadMs": 63
+        },
+        {
+          "type": "service_worker",
+          "url": "chrome-extension://admccjkmockfdflocgggjfgdacdodkdf/background.js",
+          "evaluateReturnedMs": 201
+        },
+        {
+          "type": "page",
+          "url": "about:blank",
+          "preloadMs": 254
+        },
+        {
+          "type": "iframe",
+          "url": "",
+          "preloadMs": 13
+        },
+        {
+          "type": "worklet",
+          "url": "http://localhost:51898/index.html",
+          "preloadMs": 5
+        },
+        {
+          "type": "service_worker",
+          "url": "http://localhost:51898/sw.js?realm=service-worker",
+          "preloadMs": 0
+        },
+        {
+          "type": "service_worker",
+          "url": "http://localhost:51898/sw.js?realm=service-worker",
+          "preloadMs": 0
+        },
+        {
+          "type": "worklet",
+          "url": "http://localhost:51898/index.html",
+          "preloadMs": 10
+        },
+        {
+          "type": "worklet",
+          "url": "http://localhost:51898/index.html",
+          "preloadMs": 10
+        },
+        {
+          "type": "worker",
+          "url": "http://localhost:51898/worker.js?realm=dedicated-worker&nest=1",
+          "preloadMs": 19
+        },
+        {
+          "type": "service_worker",
+          "url": "http://localhost:51898/sw.js?realm=service-worker",
+          "evaluateReturnedMs": 28
+        },
+        {
+          "type": "service_worker",
+          "url": "http://localhost:51898/sw.js?realm=service-worker",
+          "evaluateReturnedMs": 28
+        },
+        {
+          "type": "shared_worker",
+          "url": "http://localhost:51898/worker.js?realm=shared-worker",
+          "preloadMs": 37
+        },
+        {
+          "type": "worker",
+          "url": "blob:http://localhost:51898/ede4f06e-7d9d-4b38-a099-10b74aed7b30",
+          "preloadMs": 3
+        },
+        {
+          "type": "worker",
+          "url": "http://localhost:51898/worker.js?realm=nested-dedicated-worker",
+          "preloadMs": 3
+        },
+        {
+          "type": "other",
+          "url": "",
+          "preloadMs": 0
+        },
+        {
+          "type": "page",
+          "url": "",
+          "preloadMs": 16
+        },
+        {
+          "type": "service_worker",
+          "url": "http://localhost:51898/sw.js?realm=service-worker",
+          "preloadMs": 0
+        },
+        {
+          "type": "service_worker",
+          "url": "http://localhost:51898/sw.js?realm=service-worker",
+          "evaluateReturnedMs": 34
+        },
+        {
+          "type": "service_worker",
+          "url": "chrome-extension://hlkenndednhfkekhgcdicdfddnkalmdm/cookie-editor.js",
+          "preloadMs": 1
+        },
+        {
+          "type": "service_worker",
+          "url": "chrome-extension://hlkenndednhfkekhgcdicdfddnkalmdm/cookie-editor.js",
+          "evaluateReturnedMs": 63
+        }
+      ],
+      "browser": "Edg/159.0.4402.55",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "protocolVersion": "1.3",
+      "attachedTargets": [
+        {
+          "type": "background_page",
+          "url": "chrome-extension://fikbjbembnmfhppjfnmfkahdhfohhjmg/_generated_background_page.html"
+        },
+        {
+          "type": "background_page",
+          "url": "chrome-extension://jdiccldimpdaibmpdkjnbmckianbfold/_generated_background_page.html"
+        },
+        {
+          "type": "page",
+          "url": "about:blank"
+        },
+        {
+          "type": "background_page",
+          "url": "chrome-extension://ihmafllikibpmigkcoadcmckbfhibefp/_generated_background_page.html"
+        },
+        {
+          "type": "background_page",
+          "url": "chrome-extension://ncbjelpjchkpbikbpkcchkhkblodoama/_generated_background_page.html"
+        },
+        {
+          "type": "service_worker",
+          "url": "chrome-extension://nkeimhogjdpnpccoofpliimaahmaaome/thunk.js"
+        },
+        {
+          "type": "service_worker",
+          "url": "chrome-extension://ndcpkimcihhghdcddljkfmmjccdmcmof/background.rollup.js"
+        },
+        {
+          "type": "service_worker",
+          "url": "chrome-extension://admccjkmockfdflocgggjfgdacdodkdf/background.js"
+        },
+        {
+          "type": "page",
+          "url": "about:blank"
+        },
+        {
+          "type": "iframe",
+          "url": ""
+        },
+        {
+          "type": "shared_worker",
+          "url": "http://localhost:51898/worker.js?realm=shared-worker"
+        },
+        {
+          "type": "worklet",
+          "url": "http://localhost:51898/index.html"
+        },
+        {
+          "type": "worklet",
+          "url": "http://localhost:51898/index.html"
+        },
+        {
+          "type": "worklet",
+          "url": "http://localhost:51898/index.html"
+        },
+        {
+          "type": "service_worker",
+          "url": "http://localhost:51898/sw.js?realm=service-worker"
+        },
+        {
+          "type": "service_worker",
+          "url": "http://localhost:51898/sw.js?realm=service-worker"
+        },
+        {
+          "type": "worker",
+          "url": "http://localhost:51898/worker.js?realm=dedicated-worker&nest=1"
+        },
+        {
+          "type": "worker",
+          "url": "blob:http://localhost:51898/ede4f06e-7d9d-4b38-a099-10b74aed7b30"
+        },
+        {
+          "type": "worker",
+          "url": "http://localhost:51898/worker.js?realm=nested-dedicated-worker"
+        },
+        {
+          "type": "other",
+          "url": ""
+        },
+        {
+          "type": "page",
+          "url": ""
+        },
+        {
+          "type": "service_worker",
+          "url": "http://localhost:51898/sw.js?realm=service-worker"
+        },
+        {
+          "type": "service_worker",
+          "url": "chrome-extension://hlkenndednhfkekhgcdicdfddnkalmdm/cookie-editor.js"
+        }
+      ],
+      "realms": {
+        "window": {
+          "preloadFirst": true,
+          "reports": 1
+        },
+        "iframe-same-origin": {
+          "preloadFirst": true,
+          "reports": 1
+        },
+        "iframe-cross-site": {
+          "preloadFirst": true,
+          "reports": 1
+        },
+        "iframe-srcdoc": {
+          "preloadFirst": true,
+          "reports": 1
+        },
+        "iframe-about-blank": {
+          "preloadFirst": true,
+          "reports": 1
+        },
+        "popup": {
+          "preloadFirst": true,
+          "reports": 1
+        },
+        "dedicated-worker": {
+          "preloadFirst": true,
+          "reports": 1
+        },
+        "nested-dedicated-worker": {
+          "preloadFirst": true,
+          "reports": 1
+        },
+        "blob-worker": {
+          "preloadFirst": true,
+          "reports": 1
+        },
+        "shared-worker": {
+          "preloadFirst": true,
+          "reports": 1
+        },
+        "service-worker": {
+          "preloadFirst": true,
+          "reports": 1
+        },
+        "audio-worklet": {
+          "preloadFirst": true,
+          "reports": 1
+        },
+        "paint-worklet": {
+          "pixel": [
+            0,
+            255,
+            0
+          ],
+          "preloadFirst": true
+        }
+      }
+    }
+  ]
+}

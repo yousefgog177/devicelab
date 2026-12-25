@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devicelab scene: text-emoji</title>
+<!-- devicelab capture kit DOM scene (kit 0.3.0): colour emoji (ZWJ sequences, skin tones, flags, presentation selectors)
+     at 16, 32 and 64 px in the default sans-serif family (the platform's emoji fallback font draws them). -->
+<style>
+html, body { margin: 0; padding: 0; width: 800px; height: 600px; overflow: hidden; background: #fff; color: #000; }
+body { font-family: sans-serif; padding: 6px 10px; box-sizing: border-box; }
+div { white-space: nowrap; overflow: hidden; }
+.s16 { font-size: 16px; line-height: 22px; } .s32 { font-size: 32px; line-height: 42px; } .s64 { font-size: 64px; line-height: 78px; }
+.onDark { background: #222; color: #fff; }
+</style>
+</head>
+<body>
+<div class="s16" data-fp="emoji-16">16px: 😀 😂 🥲 👍 👍🏻 👍🏽 👍🏿 👩‍💻 👨‍👩‍👧‍👦 🧑🏿‍🚀 🏳️‍🌈 🏴‍☠️ 🇯🇵 🇺🇸 🇩🇪 🇧🇷 ❤️ ♥ ✈️ ✈ ☺️ ☺ 1️⃣ #️⃣ 🫠 🪿</div>
+<div class="s16" data-fp="emoji-16-text">16px text + emoji: Hello 👋 world 🌍, done ✅ / failed ❌.</div>
+<div class="s32" data-fp="emoji-32">32px: 😀 👍🏽 👩‍💻 👨‍👩‍👧‍👦 🏳️‍🌈 🇯🇵 ❤️ ✈️ 🫠</div>
+<div class="s32 onDark" data-fp="emoji-32-dark">32px on dark: 😀 👍🏿 🧑🏿‍🚀 🇺🇸 ❤️ ☺︎ ☺️</div>
+<div class="s64" data-fp="emoji-64">😀👍🏽👩‍💻🏳️‍🌈🇯🇵</div>
+<div class="s64" data-fp="emoji-64-family">👨‍👩‍👧‍👦🧑🏿‍🚀❤️✈️🫠</div>
+<div class="s16" data-fp="emoji-vs15">VS15 text presentation: ☺︎ ✈︎ ❤︎ ♠︎ ⚠︎ / VS16 emoji presentation: ☺️ ✈️ ❤️ ♠️ ⚠️</div>
+<script>
+window.__devicelabScene = { scene: 'text-emoji', version: 1, ready: (async () => { await document.fonts.ready; return { sizesPx: [16, 32, 64] }; })() };
+</script>
+</body>
+</html>

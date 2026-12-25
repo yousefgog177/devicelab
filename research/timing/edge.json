@@ -1,0 +1,100 @@
+{
+  "browser": "edge",
+  "generated": "2026-12-20",
+  "inherits": "research/timing/chrome.json",
+  "records": [
+    {
+      "behaviour": "automation-defaults",
+      "condition": "Edge launched by Playwright (channel msedge) or Puppeteer",
+      "id": "edge.automation-defaults",
+      "probe": {
+        "description": "As for Chromium, in Edge",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T10-automation-diff"
+      },
+      "review": "draft",
+      "session": "automation-defaults",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "lines": "20-118",
+          "path": "packages/playwright-core/src/server/chromium/chromiumSwitches.ts",
+          "repo": "microsoft/playwright",
+          "revision": "v1.66.1"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "Same Chromium switch list as chrome.json; Playwright additionally disables msForceBrowserSignIn and Edge updater helpers."
+    },
+    {
+      "behaviour": "inheritance",
+      "condition": "Edge 159 is built on Chromium 159",
+      "id": "edge.inheritance",
+      "probe": {
+        "description": "Full timing probe run in Edge stable",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T1-T11"
+      },
+      "review": "draft",
+      "session": "both",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/intensivewakeupthrottlingenabled"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "All records in chrome.json apply unless overridden here; Edge-specific scheduler patches are not public, so each inherited value needs the same probe run in Edge."
+    },
+    {
+      "behaviour": "policy-control",
+      "condition": "IntensiveWakeUpThrottlingEnabled policy (Windows/macOS >= 85)",
+      "conflict": "Same 5-minute vs 60-second question as chromium.intensive-throttling.",
+      "expected": {
+        "documentedGraceS": 300,
+        "intervalMs": 60000
+      },
+      "id": "edge.policy.intensive-wakeup-throttling",
+      "review": "draft",
+      "session": "both",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/intensivewakeupthrottlingenabled"
+        }
+      ],
+      "status": "vendor-doc",
+      "summary": "Microsoft documents that intensive wake-up throttling runs background-tab timers no more than once per minute after the page has been backgrounded for 5 minutes or more; the policy forces it on or off, read when a renderer process starts."
+    },
+    {
+      "behaviour": "page-freezing",
+      "condition": "Sleeping tabs enabled (default unless the SleepingTabsEnabled policy disables it)",
+      "expected": {
+        "defaultTimeoutS": 900,
+        "energySaverMaxSavingsS": 300
+      },
+      "id": "edge.sleeping-tabs",
+      "probe": {
+        "description": "Edge: hidden page logs freeze/resume and timer gaps for 60 min with default settings and with energy saver maximum savings",
+        "hosts": "every M1 reference host (Windows 11 26100/26200, Ubuntu 24.04) per browser; Safari on a macOS reference host",
+        "test": "T6-freeze"
+      },
+      "review": "cross-checked",
+      "session": "ordinary",
+      "sources": [
+        {
+          "kind": "vendor-doc",
+          "retrieved": "2026-12-20",
+          "url": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/sleepingtabstimeout"
+        }
+      ],
+      "status": "needs-probe",
+      "summary": "Inactive background tabs are put to sleep after SleepingTabsTimeout, 900 s by default; with energy saver active Edge uses the shorter of this and the energy-saver timeout (5 min in maximum savings mode, otherwise 30 min, or 15 min on devices with less than 6 GB memory)."
+    }
+  ],
+  "sourceRevision": "chromium/src@159.0.8154.112 (Edge source not public)",
+  "version": "159.0.4402.72"
+}

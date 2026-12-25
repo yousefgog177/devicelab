@@ -1,0 +1,93 @@
+{
+  "browserSees": {
+    "chromium": [
+      {
+        "api": "Web Serial",
+        "basis": "serial_device_enumerator_linux.cc lists tty-subsystem devices whose major/minor belong to a /proc/tty/drivers entry of type \"serial\"; the acm driver registers ttyACM as type serial",
+        "expected": true,
+        "value": "needs-probe"
+      }
+    ],
+    "firefox": [
+      {
+        "api": "Web Serial",
+        "basis": "@mdn/browser-compat-data 8.1.14 api.Serial lists firefox version_added 151; Firefox Linux enumeration not source-read in this pass",
+        "value": "needs-probe"
+      }
+    ],
+    "webkit": [
+      {
+        "api": "*",
+        "basis": "Safari ships only on macOS; WebKit on this OS is outside the profile set",
+        "value": "not-applicable"
+      }
+    ]
+  },
+  "category": "virtual-device",
+  "doctor": "cdc_acm module loadable; service user in dialout",
+  "id": "cdc-acm-usbip-linux",
+  "limitations": [
+    {
+      "note": "Baud-rate changes are SET_LINE_CODING control requests the emulator must answer; no physical timing is emulated.",
+      "status": "unverified"
+    }
+  ],
+  "mechanism": "cdc-acm-usbip",
+  "needs": [
+    {
+      "kind": "kernel-module",
+      "status": "documented",
+      "value": "vhci-hcd (see usbip-vhci-linux) and cdc_acm (CONFIG_USB_ACM)"
+    },
+    {
+      "kind": "privilege",
+      "status": "unverified",
+      "value": "browser user in the dialout group (or udev rule) to open /dev/ttyACM*"
+    }
+  ],
+  "os": "linux",
+  "poc": {
+    "plan": "Export a CDC-ACM device (class 02/subclass 02) from the device emulator, attach with vhci, open it from navigator.serial.requestPort in Chrome 159 and Firefox 162, echo bytes and check signals (DTR/RTS) and getInfo() usbVendorId/usbProductId.",
+    "status": "needs-probe"
+  },
+  "profileFields": [
+    "devices.serial"
+  ],
+  "review": "draft",
+  "sources": [
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://docs.kernel.org/usb/acm.html"
+    },
+    {
+      "kind": "vendor-doc",
+      "retrieved": "2026-12-20",
+      "url": "https://docs.kernel.org/usb/usbip_protocol.html"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "drivers/usb/usbip/Kconfig",
+      "repo": "torvalds/linux",
+      "revision": "v6.12"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "27-75,113-135",
+      "path": "services/device/serial/serial_device_enumerator_linux.cc",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "kind": "dataset",
+      "name": "@mdn/browser-compat-data api.Serial",
+      "retrieved": "2026-12-20",
+      "url": "https://github.com/mdn/browser-compat-data/blob/v8.1.14/api/Serial.json",
+      "version": "8.1.14"
+    }
+  ],
+  "summary": "Serial ports are emulated as USB CDC-ACM devices on the USB/IP path; after vhci attach the kernel cdc_acm driver binds and creates /dev/ttyACM<n>, a real tty serial device.",
+  "test": "infra-tests/webserial-usbip.spec.ts"
+}

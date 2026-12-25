@@ -1,0 +1,30 @@
+{
+  "name": "@devicelab/schema",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Profile types, the Zod schema and the exported JSON Schema (plans/02, plans/03 section 1)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./json-schema/*": "./json-schema/*"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "json-schema"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "export-json-schema": "node scripts/export-json-schema.ts && biome format --write json-schema"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

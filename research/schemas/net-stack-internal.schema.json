@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/net-stack-internal.schema.json",
+  "title": "R8 network-stack internals and stack facts (research/network/stack-internals.json)",
+  "description": "One record per fact about a network stack's internals (limits, defaults, layering, build recipes). Written by hand from pinned sources; status says whether the value is confirmed from source/docs or still needs a probe or build.",
+  "type": "object",
+  "required": ["collector", "revision", "generated", "records"],
+  "additionalProperties": false,
+  "properties": {
+    "collector": { "const": "manual-R8-stack-internals" },
+    "revision": {
+      "type": "object",
+      "description": "Revisions cited, keyed by repository",
+      "additionalProperties": { "type": "string" }
+    },
+    "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "records": { "type": "array", "items": { "$ref": "#/$defs/record" } }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "stack", "topic", "value", "status", "sources", "review"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+\\.[a-z0-9.-]+$", "description": "<stack>.<topic-slug>, unique" },
+        "stack": { "enum": ["chromium-net", "cronet", "necko-neqo", "nss", "apple-cfnetwork", "webkit-networkprocess"] },
+        "topic": { "type": "string" },
+        "layer": {
+          "description": "For layering records: where the behaviour lives",
+          "enum": ["net", "network-service", "cert-verifier-service", "browser", "component", "os", "gecko-necko", "rust-crate"]
+        },
+        "value": {
+          "description": "The fact: a number, string, list or small object",
+          "type": ["string", "number", "boolean", "array", "object"]
+        },
+        "default": { "type": ["string", "number", "boolean", "null"] },
+        "knob": { "type": "string", "description": "Pref, feature, param or API that changes the value, if any" },
+        "status": { "enum": ["verified", "needs-probe", "needs-build", "unverified"] },
+        "probe": { "type": "string", "description": "Planned probe when status is needs-probe" },
+        "recipe": { "type": "string", "description": "Build recipe drafted from upstream docs when status is needs-build" },
+        "notes": { "type": "string" },
+        "sources": { "$ref": "common.schema.json#/$defs/sources" },
+        "review": { "$ref": "common.schema.json#/$defs/review" }
+      }
+    }
+  }
+}

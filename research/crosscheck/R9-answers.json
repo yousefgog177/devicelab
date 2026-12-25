@@ -1,0 +1,111 @@
+[
+  {
+    "id": "X9.1",
+    "question": "Chrome 159.0.8154.112: ICU, CLDR and tzdata versions, and the ICU data file a realm host loads",
+    "answer": { "icuRevision": "d3c612f4414600bd06a68db89944df130b5bc248", "icu": "78.2", "cldr": "48", "tzdata": "2026f", "dataFile": "third_party/icu/common/icudtl.dat (icudtb.dat is the big-endian variant)" },
+    "sources": [
+      { "kind": "source", "repo": "chromium/deps/icu", "path": "source/data/misc/icuver.txt; source/data/misc/zoneinfo64.txt; common/", "revision": "d3c612f4414600bd06a68db89944df130b5bc248", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "chromium/src (gitiles)", "path": "DEPS ('src/third_party/icu')", "revision": "159.0.8154.112", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X9.2",
+    "question": "Brave 1.101.67 and Edge 159.0.4402.72: ICU revision",
+    "answer": { "brave-1.101": { "chromiumTag": "159.0.8154.113", "icuRevision": "d3c612f4414600bd06a68db89944df130b5bc248 (same as Chrome 159.0.8154.112)", "icu": "78.2", "tzdata": "2026f" }, "edge-159": "Chromium base not published by Microsoft; any value is an assumption from Chrome 159 and must be marked unverified" },
+    "sources": [
+      { "kind": "source", "repo": "chromium/src (gitiles)", "path": "DEPS ('src/third_party/icu')", "revision": "159.0.8154.113", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "brave/brave-core", "path": "package.json (config.projects.chrome.tag)", "revision": "v1.101.67", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X9.3",
+    "question": "Firefox 162.0.1: ICU, CLDR and tzdata versions, and the ICU data file",
+    "answer": { "icu": "78.3", "cldr": "48", "tzdata": "2026f (intl/tzdata/VERSION; GIT-INFO 'ICU-23594 TZDB 2026f'), overriding ICU's bundled zoneinfo64 2026a", "dataFile": "config/external/icu/data/icudt78l.dat (12,879,696 bytes), linked into libxul via icu_data.S" },
+    "sources": [
+      { "kind": "source", "repo": "mozilla-firefox/firefox", "path": "intl/icu/source/data/misc/icuver.txt; intl/tzdata/VERSION; intl/tzdata/GIT-INFO; intl/icu/source/data/misc/zoneinfo64.txt; config/external/icu/data/", "revision": "FIREFOX_162_0_1_RELEASE", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X9.4",
+    "question": "Chromium 159 default font families on Windows",
+    "answer": { "standard": "Times New Roman", "serif": "Times New Roman", "sans-serif": "Arial", "fixed": "Courier New, replaced by Consolas (IDS_FIXED_FONT_FAMILY_ALT_WIN) when the system font smoothing type is ClearType (ShouldUseAlternateDefaultFixedFont)", "cursive": "Comic Sans MS", "fantasy": "Impact", "math": "Cambria Math" },
+    "sources": [
+      { "kind": "source", "repo": "chromium/src (gitiles)", "path": "chrome/app/resources/locale_settings_win.grd", "revision": "159.0.8154.112", "lines": "126-137", "checked": "2026-12-20" },
+      { "kind": "source", "repo": "chromium/src (gitiles)", "path": "chrome/browser/ui/prefs/prefs_tab_helper.cc", "revision": "159.0.8154.112", "lines": "142-150, 461-466", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X9.5",
+    "question": "Chromium 159 default font families on Linux",
+    "answer": { "standard": "Times New Roman", "serif": "Times New Roman", "sans-serif": "Arial", "fixed": "Monospace", "cursive": "Comic Sans MS", "fantasy": "Impact", "math": "Latin Modern Math" },
+    "sources": [
+      { "kind": "source", "repo": "chromium/src (gitiles)", "path": "chrome/app/resources/locale_settings_linux.grd", "revision": "159.0.8154.112", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X9.6",
+    "question": "Firefox 162 default font families for x-western on Windows, and default sizes",
+    "answer": { "serif": "Times New Roman", "sans-serif": "Arial", "monospace": "Consolas", "cursive": "Comic Sans MS", "default": "serif", "size.variable": 16, "size.monospace": 13, "mechanism": "font.name-list.*.x-western under #ifdef XP_WIN; font.name.*.x-western are empty strings" },
+    "sources": [
+      { "kind": "source", "repo": "mozilla-firefox/firefox", "path": "modules/libpref/init/all.js", "revision": "FIREFOX_162_0_1_RELEASE", "lines": "1600-1603, 2013-2016, 2040, 2083-2086", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X9.7",
+    "question": "Firefox 162 default font families for x-western on Linux",
+    "answer": { "serif": "serif", "sans-serif": "sans-serif", "monospace": "monospace", "cursive": "cursive", "size.monospace": 12, "note": "Generic names resolved by fontconfig on the host (block #if !ANDROID && !XP_MACOSX && XP_UNIX)" },
+    "sources": [
+      { "kind": "source", "repo": "mozilla-firefox/firefox", "path": "modules/libpref/init/all.js", "revision": "FIREFOX_162_0_1_RELEASE", "lines": "2647, 2798-2802", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X9.8",
+    "question": "Chromium dom_code_data.inc scancode mappings for sample codes (USB, evdev, XKB, Windows, Mac)",
+    "answer": { "Backquote": ["0x070035", "0x0029", "0x0031", "0x0029", "0x0032"], "IntlBackslash": ["0x070064", "0x0056", "0x005e", "0x0056", "0x000a"], "IntlRo": ["0x070087", "0x0059", "0x0061", "0x0073", "0x005e"], "KeyY": ["0x07001c", "0x0015", "0x001d", "0x0015", "0x0010"], "rows": "318 DOM_CODE rows including the Invalid row" },
+    "sources": [
+      { "kind": "source", "repo": "chromium/src (gitiles)", "path": "ui/events/keycodes/dom/dom_code_data.inc", "revision": "159.0.8154.112", "lines": "160-315", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X9.9",
+    "question": "XKB data for ubuntu-24.04 and sample layout maps (de, fr, us)",
+    "answer": { "ubuntu-24.04 xkb-data": "2.41-2ubuntu1.1 (noble-updates; release pocket 2.41-2ubuntu1)", "latestUpstream": "xkeyboard-config-2.49 (2026-10-21)", "de basic": { "KeyY (AD06)": ["z", "Z", "leftarrow", "yen"] }, "fr basic": { "KeyQ (AD01)": ["a", "A", "ae", "AE"], "Digit1 (AE01)": ["ampersand", "1", "onesuperior", "exclamdown"] }, "us basic": { "Backquote (TLDE)": ["grave", "asciitilde"], "Digit1 (AE01)": ["1", "exclam"] } },
+    "sources": [
+      { "kind": "dataset", "name": "Launchpad getPublishedSources xkeyboard-config noble", "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=xkeyboard-config&distro_series=https://api.launchpad.net/1.0/ubuntu/noble&status=Published&exact_match=true", "retrieved": "2026-12-20" },
+      { "kind": "source", "repo": "xkeyboard-config/xkeyboard-config (gitlab.freedesktop.org)", "path": "symbols/de; symbols/fr; symbols/us", "revision": "xkeyboard-config-2.41", "checked": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X9.10",
+    "question": "CSS Color 4 system colour keywords (non-deprecated)",
+    "answer": { "count": 19, "keywords": ["AccentColor", "AccentColorText", "ActiveText", "ButtonBorder", "ButtonFace", "ButtonText", "Canvas", "CanvasText", "Field", "FieldText", "GrayText", "Highlight", "HighlightText", "LinkText", "Mark", "MarkText", "SelectedItem", "SelectedItemText", "VisitedText"] },
+    "sources": [
+      { "kind": "spec", "url": "https://drafts.csswg.org/css-color-4/#css-system-colors", "section": "6.2", "checked": "2026-12-20" },
+      { "kind": "dataset", "name": "w3c/webref curated ed/css/css-color.json (<system-color>)", "url": "https://github.com/w3c/webref/blob/curated/ed/css/css-color.json", "retrieved": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X9.11",
+    "question": "Dev host (dev-win11-local, build 26300, not a reference host) font inventory: file count and sample hashes in C:\\Windows\\Fonts",
+    "answer": { "build": "26300", "fontFiles": 545, "allFiles": 546, "sha256": { "arial.ttf": "edfbd22a3d088fc2f5d7c79b8c9c732df6dc878a60f0a80be0f92a3c7a634404", "seguiemj.ttf": "451df9bb5546055af625ff86aa72695df43e8e170b4c6c1316fe44e9c7a22f7c", "SegUIVar.ttf": "27ca1ab4bd5ad3b0404ee6a9a03b143408dbd7e5a4c9e4b2054639c03fc0f682", "consola.ttf": "cf00b507b3286870cc5064ebd0633c303f70b491a4af25eec2d32df413db0179", "times.ttf": "0bf1b21b27b370039b60eca23d532c3fe3fb308750d8f13816db70a6cb666804" } },
+    "sources": [
+      { "kind": "probe", "run": "crosscheck/2026-12-20/R9/powershell Get-FileHash C:\\Windows\\Fonts", "host": "dev-win11-local" }
+    ]
+  },
+  {
+    "id": "X9.12",
+    "question": "Windows 11 font set: emoji font and UI font present in the shipped set",
+    "answer": { "emoji": "Segoe UI Emoji (seguiemj.ttf)", "ui": "Segoe UI Variable (SegUIVar.ttf)", "note": "Microsoft's Windows 11 font list page is dated 2022-04-21 and not per build; per-build file sets for 26100/26200 need reference-host inventories" },
+    "sources": [
+      { "kind": "vendor-doc", "url": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list", "retrieved": "2026-12-20" }
+    ]
+  },
+  {
+    "id": "X9.13",
+    "question": "Native theme, system colours, voices on M1 reference hosts: status after the first pass; dev host SAPI voices for orientation",
+    "answer": { "expectedStatus": "needs-probe for every M1 OS (windows-11-26100, windows-11-26200, ubuntu-24.04) x browser (chrome-159, edge-159, brave-1.101, firefox-162) for theme, colours, voices and IME (brief method rule; no reference host has been harvested)", "devHostSapiVoices": ["Microsoft David Desktop (en-US)", "Microsoft Zira Desktop (en-US)"] },
+    "sources": [
+      { "kind": "probe", "run": "crosscheck/2026-12-20/R9/System.Speech GetInstalledVoices", "host": "dev-win11-local" }
+    ]
+  }
+]

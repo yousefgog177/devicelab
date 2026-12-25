@@ -1,0 +1,96 @@
+{
+  "binaryMB": null,
+  "binding": "C library in the media helper",
+  "bindingBasis": "design (plans/01-research.md R7, plans/05-lite-engine.md); not yet validated by a spike",
+  "build": {
+    "plannedSpike": "CI build on win-x64/arm64, mac-x64/arm64, linux-x64/arm64 (glibc and musl) at each versionMap revision; record recipe, buildMinutes, binaryMB, linkMode and binding surface.",
+    "recipe": null,
+    "status": "needs-build"
+  },
+  "buildMinutes": null,
+  "component": "dav1d",
+  "families": [
+    "chromium",
+    "gecko"
+  ],
+  "licence": {
+    "note": "from README.chromium at 159.0.8154.112",
+    "spdx": "BSD-2-Clause"
+  },
+  "linkMode": null,
+  "platforms": {
+    "linux-arm64": "needs-build",
+    "linux-arm64-musl": "needs-build",
+    "linux-x64": "needs-build",
+    "linux-x64-musl": "needs-build",
+    "mac-arm64": "needs-build",
+    "mac-x64": "needs-build",
+    "win-arm64": "needs-build",
+    "win-x64": "needs-build"
+  },
+  "prebuiltUpstream": null,
+  "review": "draft",
+  "role": "AV1 decoding",
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "2119",
+      "path": "DEPS",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "third_party/dav1d/README.chromium",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "meson.build",
+      "repo": "chromium.googlesource.com/external/github.com/videolan/dav1d",
+      "revision": "4e3ab21fbbf84a4bd283ea27f96287fcd7c228c1"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "package.json",
+      "repo": "brave/brave-core",
+      "revision": "v1.101.67"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "media/libdav1d/moz.yaml",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    }
+  ],
+  "versionMap": {
+    "brave-1.101": {
+      "engineTag": "159.0.8154.113",
+      "revision": "4e3ab21fbbf84a4bd283ea27f96287fcd7c228c1",
+      "version": "1.5.4"
+    },
+    "chrome-159": {
+      "engineTag": "159.0.8154.112",
+      "revision": "4e3ab21fbbf84a4bd283ea27f96287fcd7c228c1",
+      "version": "1.5.4"
+    },
+    "edge-159": {
+      "engineTag": "159.0.8154.112",
+      "note": "Edge does not publish its Chromium build; assumed Chromium 159 at the Chrome pin",
+      "revision": "4e3ab21fbbf84a4bd283ea27f96287fcd7c228c1",
+      "status": "unverified",
+      "version": "1.5.4"
+    },
+    "firefox-162": {
+      "engineTag": "FIREFOX_162_0_1_RELEASE",
+      "revision": "e5fd231fe9955a342c60600edb7e0b8777786a6a",
+      "version": null
+    }
+  }
+}

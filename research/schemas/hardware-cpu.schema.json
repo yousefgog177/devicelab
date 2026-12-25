@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/hardware-cpu.schema.json",
+  "title": "research/hardware/cpu.json: normalised CPU records feeding profiles/parts/cpu",
+  "type": "object",
+  "required": ["collector", "revision", "generated", "records"],
+  "properties": {
+    "collector": { "type": "string" }, "revision": { "type": "string" }, "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "cpu", "sources", "review"],
+        "properties": {
+          "kind": { "const": "cpu" }, "cpu": { "type": "string", "pattern": "^[a-z0-9-]+$" }, "assumed": { "type": "boolean" },
+          "status": { "enum": ["needs-decision", "needs-device"] }, "role": { "type": "string" }, "pairsWithGpu": { "type": "string" },
+          "vendor": { "type": "string" }, "model": { "type": "string" }, "architecture": { "enum": ["x86-64", "arm64"] },
+          "cores": { "type": "integer", "minimum": 1 }, "threads": { "type": "integer", "minimum": 1 },
+          "hybrid": { "type": ["object", "null"] }, "clocksGHz": { "type": "object", "additionalProperties": { "type": "number" } },
+          "cacheMB": { "type": "object" }, "isa": { "type": "array", "items": { "type": "string" } },
+          "hardwareConcurrency": { "type": "object", "required": ["value", "status"] },
+          "benchmarks": { "type": "object", "required": ["status"] },
+          "sources": { "$ref": "common.schema.json#/$defs/sources" }, "review": { "$ref": "common.schema.json#/$defs/review" }
+        },
+        "if": { "not": { "required": ["status"] } },
+        "then": { "required": ["vendor", "model", "cores", "threads", "clocksGHz", "isa", "hardwareConcurrency", "benchmarks"] }
+      }
+    }
+  }
+}

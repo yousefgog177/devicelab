@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devicelab.dev/research/schemas/hardware-gpu.schema.json",
+  "title": "research/hardware/gpu.json: normalised GPU records feeding profiles/parts/gpu",
+  "type": "object",
+  "required": ["collector", "revision", "generated", "records"],
+  "properties": {
+    "collector": { "type": "string" }, "revision": { "type": "string" }, "generated": { "$ref": "common.schema.json#/$defs/date" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "gpu", "pciVendor", "pciDevice", "pciName", "os", "unmasked", "webgpu", "webgl", "driver", "gpuLists", "sources", "review"],
+        "properties": {
+          "kind": { "const": "gpu" }, "gpu": { "type": "string", "pattern": "^[a-z0-9-]+$" }, "role": { "type": "string" }, "assumed": { "type": "boolean" },
+          "pciVendor": { "type": "string", "pattern": "^0x[0-9a-f]{4}$" }, "pciDevice": { "type": "string", "pattern": "^0x[0-9a-f]{4}$" },
+          "pciName": { "type": "string" }, "vendorName": { "type": "string" }, "intelSeries": { "type": ["string", "null"] },
+          "os": { "type": "array", "items": { "type": "string" } },
+          "unmasked": { "type": "object", "description": "Keyed <os>:<family>/<backend or field>; see angle-strings.schema.json subject-strings" },
+          "webgpu": { "type": "object", "required": ["adapterInfo", "limits"] },
+          "webgl": { "$ref": "#/$defs/pending" }, "driver": { "$ref": "#/$defs/pending" },
+          "gpuLists": { "type": "object", "additionalProperties": { "type": "object", "required": ["definite", "conditional"] } },
+          "sources": { "$ref": "common.schema.json#/$defs/sources" }, "review": { "$ref": "common.schema.json#/$defs/review" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "pending": { "type": "object", "required": ["status"], "properties": { "status": { "enum": ["needs-probe", "needs-device", "observed", "derived-from-source"] }, "probe": { "type": "string" }, "note": { "type": "string" } } }
+  }
+}

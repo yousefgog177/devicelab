@@ -1,0 +1,4612 @@
+{
+  "data": {
+    "decisions": {
+      "d3d11": {
+        "driverBugWorkarounds": [
+          "disable_d3d11_vp9_ksvc_decoding",
+          "disable_graphite_d3d11_delay_flush",
+          "disabled_extension_GL_KHR_blend_equation_advanced",
+          "disabled_extension_GL_KHR_blend_equation_advanced_coherent",
+          "enable_webgl_timer_query_extensions",
+          "exit_on_context_lost",
+          "use_g22_topleft_color_space_for_yuv_vp"
+        ],
+        "featureStatus": {
+          "2d_canvas": "enabled",
+          "direct_rendering_display_compositor": "disabled_off_ok",
+          "gpu_compositing": "enabled",
+          "multiple_raster_threads": "enabled_on",
+          "opengl": "enabled_on",
+          "rasterization": "enabled",
+          "skia_graphite": "enabled_on",
+          "trees_in_viz": "disabled_off",
+          "video_decode": "enabled",
+          "video_encode": "enabled",
+          "webgl": "enabled",
+          "webgpu": "enabled",
+          "webnn": "disabled_off"
+        },
+        "glImplementationParts": "(gl=egl-angle,angle=d3d11)",
+        "nonWebglRendererString": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Ti (0x00002D04) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2147)",
+        "skiaBackend": "GraphiteDawnD3D11"
+      }
+    },
+    "identity": {
+      "webgl": {
+        "chromium": {
+          "d3d11": {
+            "renderer": "WebKit WebGL",
+            "unmaskedRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Ti (0x00002D04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "unmaskedVendor": "Google Inc. (NVIDIA)",
+            "vendor": "WebKit"
+          }
+        }
+      }
+    },
+    "pci": {
+      "device": "0x2d04",
+      "vendor": "0x10de"
+    },
+    "specs": {
+      "baseClockGHz": 2.41,
+      "boostClockGHz": 2.57,
+      "busWidthBits": 128,
+      "cudaCores": 4608,
+      "die": "GB206-300",
+      "fp32Tflops": 23.7,
+      "memoryBandwidthGBs": 448,
+      "memoryGB": 16,
+      "memoryType": "GDDR7",
+      "nvdec": 1,
+      "nvdecGen": "6th Gen",
+      "nvenc": 1,
+      "nvencGen": "9th Gen",
+      "pixelFillGpixs": 123.5,
+      "rops": 48,
+      "textureFillGtexs": 370.4,
+      "tgpW": 180,
+      "tmus": 144
+    },
+    "video": {
+      "decodingInfo": {
+        "av1-main-10bit@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "av1-main-10bit@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "av1-main-8bit@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "av1-main-8bit@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "h264-high@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "h264-high@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "hevc-main10@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "hevc-main10@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "hevc-main@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "hevc-main@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "vp9-p0@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "vp9-p0@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "vp9-p2-10bit@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "vp9-p2-10bit@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        }
+      },
+      "encodingInfo": {
+        "record:av1@1080p30": {
+          "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+        },
+        "record:h264@1080p30": {
+          "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+        },
+        "record:vp9@1080p30": {
+          "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+        },
+        "webrtc:av1@1080p30": {
+          "powerEfficient": false,
+          "smooth": true,
+          "supported": true
+        },
+        "webrtc:h264@1080p30": {
+          "powerEfficient": false,
+          "smooth": true,
+          "supported": true
+        },
+        "webrtc:hevc@1080p30": {
+          "powerEfficient": false,
+          "smooth": false,
+          "supported": false
+        },
+        "webrtc:vp8@1080p30": {
+          "powerEfficient": false,
+          "smooth": true,
+          "supported": true
+        },
+        "webrtc:vp9@1080p30": {
+          "powerEfficient": false,
+          "smooth": true,
+          "supported": true
+        }
+      },
+      "systemInfoVideoDecoding": [],
+      "videoDecoderConfig": {
+        "av1:prefer-hardware": true,
+        "av1:prefer-software": true,
+        "h264:prefer-hardware": true,
+        "h264:prefer-software": true,
+        "hevc:prefer-hardware": true,
+        "hevc:prefer-software": false,
+        "vp9:prefer-hardware": true,
+        "vp9:prefer-software": true
+      },
+      "videoEncoderConfig": {
+        "av1:prefer-hardware": true,
+        "av1:prefer-software": true,
+        "h264:prefer-hardware": true,
+        "h264:prefer-software": true,
+        "hevc:prefer-hardware": false,
+        "hevc:prefer-software": false,
+        "vp9:prefer-hardware": false,
+        "vp9:prefer-software": true
+      }
+    },
+    "webgl": {
+      "d3d11": {
+        "ALIASED_LINE_WIDTH_RANGE": [
+          1,
+          1
+        ],
+        "ALIASED_POINT_SIZE_RANGE": [
+          1,
+          1024
+        ],
+        "ALPHA_BITS": 8,
+        "BLUE_BITS": 8,
+        "DEPTH_BITS": 24,
+        "GREEN_BITS": 8,
+        "IMPLEMENTATION_COLOR_READ_FORMAT": 6408,
+        "IMPLEMENTATION_COLOR_READ_TYPE": 5121,
+        "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 32,
+        "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+        "MAX_DRAW_BUFFERS_WEBGL": 8,
+        "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+        "MAX_RENDERBUFFER_SIZE": 16384,
+        "MAX_TEXTURE_IMAGE_UNITS": 16,
+        "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+        "MAX_TEXTURE_SIZE": 16384,
+        "MAX_VARYING_VECTORS": 30,
+        "MAX_VERTEX_ATTRIBS": 16,
+        "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 16,
+        "MAX_VERTEX_UNIFORM_VECTORS": 4095,
+        "MAX_VIEWPORT_DIMS": [
+          32767,
+          32767
+        ],
+        "QUERY_COUNTER_BITS_TIME_ELAPSED": 64,
+        "RED_BITS": 8,
+        "SAMPLES": 4,
+        "SAMPLE_BUFFERS": 1,
+        "STENCIL_BITS": 0,
+        "SUBPIXEL_BITS": 4,
+        "contextAttributes": {
+          "alpha": true,
+          "antialias": true,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "default",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "extensions": [
+          "ANGLE_instanced_arrays",
+          "EXT_blend_minmax",
+          "EXT_clip_control",
+          "EXT_color_buffer_half_float",
+          "EXT_depth_clamp",
+          "EXT_disjoint_timer_query",
+          "EXT_float_blend",
+          "EXT_frag_depth",
+          "EXT_polygon_offset_clamp",
+          "EXT_shader_texture_lod",
+          "EXT_texture_compression_bptc",
+          "EXT_texture_compression_rgtc",
+          "EXT_texture_filter_anisotropic",
+          "EXT_texture_mirror_clamp_to_edge",
+          "EXT_sRGB",
+          "KHR_parallel_shader_compile",
+          "OES_element_index_uint",
+          "OES_fbo_render_mipmap",
+          "OES_standard_derivatives",
+          "OES_texture_float",
+          "OES_texture_float_linear",
+          "OES_texture_half_float",
+          "OES_texture_half_float_linear",
+          "OES_vertex_array_object",
+          "WEBGL_blend_func_extended",
+          "WEBGL_color_buffer_float",
+          "WEBGL_compressed_texture_s3tc",
+          "WEBGL_compressed_texture_s3tc_srgb",
+          "WEBGL_debug_renderer_info",
+          "WEBGL_debug_shaders",
+          "WEBGL_depth_texture",
+          "WEBGL_draw_buffers",
+          "WEBGL_lose_context",
+          "WEBGL_multi_draw",
+          "WEBGL_polygon_mode"
+        ],
+        "precision": {
+          "FRAGMENT_SHADER.HIGH_FLOAT": [
+            127,
+            127,
+            23
+          ],
+          "FRAGMENT_SHADER.HIGH_INT": [
+            31,
+            30,
+            0
+          ],
+          "FRAGMENT_SHADER.LOW_FLOAT": [
+            127,
+            127,
+            23
+          ],
+          "FRAGMENT_SHADER.LOW_INT": [
+            31,
+            30,
+            0
+          ],
+          "FRAGMENT_SHADER.MEDIUM_FLOAT": [
+            127,
+            127,
+            23
+          ],
+          "FRAGMENT_SHADER.MEDIUM_INT": [
+            31,
+            30,
+            0
+          ],
+          "VERTEX_SHADER.HIGH_FLOAT": [
+            127,
+            127,
+            23
+          ],
+          "VERTEX_SHADER.HIGH_INT": [
+            31,
+            30,
+            0
+          ],
+          "VERTEX_SHADER.LOW_FLOAT": [
+            127,
+            127,
+            23
+          ],
+          "VERTEX_SHADER.LOW_INT": [
+            31,
+            30,
+            0
+          ],
+          "VERTEX_SHADER.MEDIUM_FLOAT": [
+            127,
+            127,
+            23
+          ],
+          "VERTEX_SHADER.MEDIUM_INT": [
+            31,
+            30,
+            0
+          ]
+        },
+        "version": {
+          "shadingLanguageVersion": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+          "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)"
+        }
+      }
+    },
+    "webgl2": {
+      "d3d11": {
+        "ALIASED_LINE_WIDTH_RANGE": [
+          1,
+          1
+        ],
+        "ALIASED_POINT_SIZE_RANGE": [
+          1,
+          1024
+        ],
+        "ALPHA_BITS": 8,
+        "BLUE_BITS": 8,
+        "DEPTH_BITS": 24,
+        "GREEN_BITS": 8,
+        "IMPLEMENTATION_COLOR_READ_FORMAT": 6408,
+        "IMPLEMENTATION_COLOR_READ_TYPE": 5121,
+        "MAX_3D_TEXTURE_SIZE": 2048,
+        "MAX_ARRAY_TEXTURE_LAYERS": 2048,
+        "MAX_CLIENT_WAIT_TIMEOUT_WEBGL": 0,
+        "MAX_COLOR_ATTACHMENTS": 8,
+        "MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS": 200704,
+        "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 32,
+        "MAX_COMBINED_UNIFORM_BLOCKS": 24,
+        "MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS": 212988,
+        "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+        "MAX_DRAW_BUFFERS": 8,
+        "MAX_ELEMENTS_INDICES": 2147483647,
+        "MAX_ELEMENTS_VERTICES": 2147483647,
+        "MAX_ELEMENT_INDEX": 4294967294,
+        "MAX_FRAGMENT_INPUT_COMPONENTS": 120,
+        "MAX_FRAGMENT_UNIFORM_BLOCKS": 12,
+        "MAX_FRAGMENT_UNIFORM_COMPONENTS": 4096,
+        "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+        "MAX_PROGRAM_TEXEL_OFFSET": 7,
+        "MAX_RENDERBUFFER_SIZE": 16384,
+        "MAX_SAMPLES": 8,
+        "MAX_SERVER_WAIT_TIMEOUT": 0,
+        "MAX_TEXTURE_IMAGE_UNITS": 16,
+        "MAX_TEXTURE_LOD_BIAS": 2,
+        "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+        "MAX_TEXTURE_SIZE": 16384,
+        "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS": 120,
+        "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS": 4,
+        "MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS": 4,
+        "MAX_UNIFORM_BLOCK_SIZE": 65536,
+        "MAX_UNIFORM_BUFFER_BINDINGS": 24,
+        "MAX_VARYING_COMPONENTS": 120,
+        "MAX_VARYING_VECTORS": 30,
+        "MAX_VERTEX_ATTRIBS": 16,
+        "MAX_VERTEX_OUTPUT_COMPONENTS": 120,
+        "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 16,
+        "MAX_VERTEX_UNIFORM_BLOCKS": 12,
+        "MAX_VERTEX_UNIFORM_COMPONENTS": 16380,
+        "MAX_VERTEX_UNIFORM_VECTORS": 4095,
+        "MAX_VIEWPORT_DIMS": [
+          32767,
+          32767
+        ],
+        "MIN_PROGRAM_TEXEL_OFFSET": -8,
+        "QUERY_COUNTER_BITS_TIME_ELAPSED": 64,
+        "RED_BITS": 8,
+        "SAMPLES": 4,
+        "SAMPLE_BUFFERS": 1,
+        "STENCIL_BITS": 0,
+        "SUBPIXEL_BITS": 4,
+        "UNIFORM_BUFFER_OFFSET_ALIGNMENT": 256,
+        "contextAttributes": {
+          "alpha": true,
+          "antialias": true,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "default",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "extensions": [
+          "EXT_clip_control",
+          "EXT_color_buffer_float",
+          "EXT_color_buffer_half_float",
+          "EXT_conservative_depth",
+          "EXT_depth_clamp",
+          "EXT_disjoint_timer_query_webgl2",
+          "EXT_float_blend",
+          "EXT_polygon_offset_clamp",
+          "EXT_render_snorm",
+          "EXT_texture_compression_bptc",
+          "EXT_texture_compression_rgtc",
+          "EXT_texture_filter_anisotropic",
+          "EXT_texture_mirror_clamp_to_edge",
+          "EXT_texture_norm16",
+          "KHR_parallel_shader_compile",
+          "NV_shader_noperspective_interpolation",
+          "OES_draw_buffers_indexed",
+          "OES_sample_variables",
+          "OES_shader_multisample_interpolation",
+          "OES_texture_float_linear",
+          "OVR_multiview2",
+          "WEBGL_blend_func_extended",
+          "WEBGL_clip_cull_distance",
+          "WEBGL_compressed_texture_s3tc",
+          "WEBGL_compressed_texture_s3tc_srgb",
+          "WEBGL_debug_renderer_info",
+          "WEBGL_debug_shaders",
+          "WEBGL_lose_context",
+          "WEBGL_multi_draw",
+          "WEBGL_polygon_mode",
+          "WEBGL_provoking_vertex",
+          "WEBGL_shader_pixel_local_storage",
+          "WEBGL_stencil_texturing"
+        ],
+        "precision": {
+          "FRAGMENT_SHADER.HIGH_FLOAT": [
+            127,
+            127,
+            23
+          ],
+          "FRAGMENT_SHADER.HIGH_INT": [
+            31,
+            30,
+            0
+          ],
+          "FRAGMENT_SHADER.LOW_FLOAT": [
+            127,
+            127,
+            23
+          ],
+          "FRAGMENT_SHADER.LOW_INT": [
+            31,
+            30,
+            0
+          ],
+          "FRAGMENT_SHADER.MEDIUM_FLOAT": [
+            127,
+            127,
+            23
+          ],
+          "FRAGMENT_SHADER.MEDIUM_INT": [
+            31,
+            30,
+            0
+          ],
+          "VERTEX_SHADER.HIGH_FLOAT": [
+            127,
+            127,
+            23
+          ],
+          "VERTEX_SHADER.HIGH_INT": [
+            31,
+            30,
+            0
+          ],
+          "VERTEX_SHADER.LOW_FLOAT": [
+            127,
+            127,
+            23
+          ],
+          "VERTEX_SHADER.LOW_INT": [
+            31,
+            30,
+            0
+          ],
+          "VERTEX_SHADER.MEDIUM_FLOAT": [
+            127,
+            127,
+            23
+          ],
+          "VERTEX_SHADER.MEDIUM_INT": [
+            31,
+            30,
+            0
+          ]
+        },
+        "renderbufferSampleCounts": {
+          "DEPTH24_STENCIL8": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "DEPTH32F_STENCIL8": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "DEPTH_COMPONENT16": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "DEPTH_COMPONENT24": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "DEPTH_COMPONENT32F": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "R11F_G11F_B10F": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "R8": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "RG8": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "RGB10_A2": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "RGB565": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "RGBA16F": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "RGBA32F": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "RGBA4": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "RGBA8": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "RGBA8UI": [],
+          "SRGB8_ALPHA8": [
+            8,
+            4,
+            2,
+            1
+          ]
+        },
+        "version": {
+          "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        }
+      }
+    },
+    "webgpu": {
+      "chromium": {
+        "adapterInfo": {
+          "architecture": "blackwell",
+          "description": "",
+          "device": "",
+          "isFallbackAdapter": false,
+          "subgroupMaxSize": 32,
+          "subgroupMinSize": 32,
+          "vendor": "nvidia"
+        },
+        "compatibilityAdapter": {
+          "available": true,
+          "features": 22
+        },
+        "features": [
+          "atomic-vec2u-min-max",
+          "bgra8unorm-storage",
+          "clip-distances",
+          "core-features-and-limits",
+          "depth-clip-control",
+          "depth32float-stencil8",
+          "dual-source-blending",
+          "float32-blendable",
+          "float32-filterable",
+          "indirect-first-instance",
+          "primitive-index",
+          "rg11b10ufloat-renderable",
+          "shader-f16",
+          "subgroup-size-control",
+          "subgroups",
+          "texture-component-swizzle",
+          "texture-compression-bc",
+          "texture-compression-bc-sliced-3d",
+          "texture-compression-unaligned",
+          "texture-formats-tier1",
+          "texture-formats-tier2",
+          "timestamp-query"
+        ],
+        "limits": {
+          "maxBindGroups": 4,
+          "maxBindGroupsPlusVertexBuffers": 24,
+          "maxBindingsPerBindGroup": 1000,
+          "maxBufferSize": 2147483648,
+          "maxColorAttachmentBytesPerSample": 128,
+          "maxColorAttachments": 8,
+          "maxComputeInvocationsPerWorkgroup": 1024,
+          "maxComputeWorkgroupSizeX": 1024,
+          "maxComputeWorkgroupSizeY": 1024,
+          "maxComputeWorkgroupSizeZ": 64,
+          "maxComputeWorkgroupStorageSize": 32768,
+          "maxComputeWorkgroupsPerDimension": 65535,
+          "maxDynamicStorageBuffersPerPipelineLayout": 8,
+          "maxDynamicUniformBuffersPerPipelineLayout": 10,
+          "maxImmediateSize": 64,
+          "maxInterStageShaderVariables": 28,
+          "maxSampledTexturesPerShaderStage": 48,
+          "maxSamplersPerShaderStage": 16,
+          "maxStorageBufferBindingSize": 2147483644,
+          "maxStorageBuffersInFragmentStage": 16,
+          "maxStorageBuffersInVertexStage": 16,
+          "maxStorageBuffersPerShaderStage": 16,
+          "maxStorageTexturesInFragmentStage": 8,
+          "maxStorageTexturesInVertexStage": 8,
+          "maxStorageTexturesPerShaderStage": 8,
+          "maxTextureArrayLayers": 2048,
+          "maxTextureDimension1D": 16384,
+          "maxTextureDimension2D": 16384,
+          "maxTextureDimension3D": 2048,
+          "maxUniformBufferBindingSize": 65536,
+          "maxUniformBuffersPerShaderStage": 12,
+          "maxVertexAttributes": 30,
+          "maxVertexBufferArrayStride": 2048,
+          "maxVertexBuffers": 8,
+          "minStorageBufferOffsetAlignment": 256,
+          "minUniformBufferOffsetAlignment": 256
+        },
+        "powerPreferenceSameAdapter": true,
+        "preferredCanvasFormat": "bgra8unorm",
+        "wgslLanguageFeatures": [
+          "buffer_view",
+          "immediate_address_space",
+          "linear_indexing",
+          "packed_4x8_integer_dot_product",
+          "pointer_composite_access",
+          "readonly_and_readwrite_storage_textures",
+          "subgroup_id",
+          "subgroup_uniformity",
+          "swizzle_assignment",
+          "texture_and_sampler_let",
+          "texture_formats_tier1",
+          "uniform_buffer_standard_layout",
+          "unrestricted_pointer_parameters"
+        ]
+      }
+    }
+  },
+  "id": "nvidia-rtx-5060-ti",
+  "kind": "gpu",
+  "meta": {
+    "anchor": "gpurec-nvidia-rtx-5070-ti-reference-win11",
+    "attribution": [
+      "PCI ID Repository (GPL-2.0-or-later OR BSD-3-Clause)",
+      "Dawn gpu_info.json (BSD-3-Clause)",
+      "Wikipedia \"GeForce RTX 50 series\" (CC BY-SA 4.0)"
+    ],
+    "contentSha256": "850ab1b59783bb3a9e01021f81ca5bc9b6d42c02d0637d58c22216220c90a5f6",
+    "context": {
+      "backends": {
+        "webgl": "d3d11 (ANGLE)",
+        "webgpu": "d3d12 (Dawn)"
+      },
+      "browsers": [
+        "edge-159.0.4402.78"
+      ],
+      "driverBranch": "r620 (621.47 = 32.0.16.2147)",
+      "os": [
+        "windows-11-26300"
+      ]
+    },
+    "counts": {
+      "inferred": 151,
+      "measured": 0,
+      "omittedFields": {
+        "identity": 1,
+        "numerics": 23,
+        "perf": 5,
+        "raster": 6,
+        "render": 16,
+        "webgl2": 1,
+        "webgpu": 1
+      },
+      "public": 21
+    },
+    "generated": "2026-12-25",
+    "generator": "tools/collectors/gpu-dataset/build-parts.mjs",
+    "label": "INFERRED, not measured: NVIDIA GeForce RTX 5060 Ti values derived from the NVIDIA GeForce RTX 5070 Ti measured-reference record gpurec-nvidia-rtx-5070-ti-reference-win11 and public data (convergent inference, phase0-plan.md section 3). No capture of this card exists. The anchor's 78 DOM scene render fields (render.<scene>@<dpr>x) are not inferred: no inference rule covers host-font and native-theme dependent pixels.",
+    "licence": "devicelab dataset licence (owner decision: CC0-1.0 or CDLA-Permissive-2.0); spec facts cite NVIDIA and Wikipedia (CC BY-SA 4.0) pages",
+    "name": "NVIDIA GeForce RTX 5060 Ti",
+    "recordClass": "inferred",
+    "recordFile": "research/gpu-dataset/records/nvidia-blackwell-reference.json",
+    "recordId": "gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+    "reference": false,
+    "status": "preview"
+  },
+  "provenance": {
+    "data.decisions.d3d11.driverBugWorkarounds": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-GPULIST-EVAL (settled): Chromium 159.0.8154.112 lists evaluated for the target with the GpuControlList port; anchor reproduced exactly",
+        "score": 0.9
+      },
+      "field": "decisions.driverBugWorkarounds",
+      "method": "R-GPULIST-EVAL",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.decisions.d3d11.featureStatus": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-GPULIST-EVAL (settled): Chromium 159.0.8154.112 lists evaluated for the target with the GpuControlList port; anchor reproduced exactly",
+        "score": 0.9
+      },
+      "field": "decisions.featureStatus",
+      "method": "R-GPULIST-EVAL",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.decisions.d3d11.glImplementationParts": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-GPULIST-EVAL (settled): Chromium 159.0.8154.112 lists evaluated for the target with the GpuControlList port; anchor reproduced exactly",
+        "score": 0.9
+      },
+      "field": "decisions.glImplementationParts",
+      "method": "R-GPULIST-EVAL",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.decisions.d3d11.nonWebglRendererString": {
+      "confidence": {
+        "band": "medium",
+        "basis": "R-RENDERER-TEMPLATE default: ANGLE D3D11 template (research/hardware/angle-strings.json angle-d3d11) filled with the PCI device id and the pci.ids marketing name; the driver-supplied DXGI description is unverified for this card",
+        "score": 0.75
+      },
+      "field": "decisions.nonWebglRendererString",
+      "method": "R-RENDERER-TEMPLATE",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.decisions.d3d11.skiaBackend": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-GPULIST-EVAL (settled): Chromium 159.0.8154.112 lists evaluated for the target with the GpuControlList port; anchor reproduced exactly",
+        "score": 0.9
+      },
+      "field": "decisions.skiaBackend",
+      "method": "R-GPULIST-EVAL",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.identity.webgl.chromium.d3d11.renderer": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "identity.webgl.maskedVendorRenderer",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.identity.webgl.chromium.d3d11.unmaskedRenderer": {
+      "confidence": {
+        "band": "medium",
+        "basis": "R-RENDERER-TEMPLATE default: ANGLE D3D11 template (research/hardware/angle-strings.json angle-d3d11) filled with the PCI device id and the pci.ids marketing name; the driver-supplied DXGI description is unverified for this card",
+        "score": 0.75
+      },
+      "field": "identity.webgl.unmaskedRenderer",
+      "method": "R-RENDERER-TEMPLATE",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.identity.webgl.chromium.d3d11.unmaskedVendor": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "identity.webgl.unmaskedVendor",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.identity.webgl.chromium.d3d11.vendor": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "identity.webgl.maskedVendorRenderer",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.pci": {
+      "confidence": {
+        "band": "high",
+        "basis": "vendor, dataset or source-code statement",
+        "score": 0.9
+      },
+      "field": "identity.pci",
+      "provenance": "public",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti"
+    },
+    "data.specs.baseClockGHz": {
+      "confidence": {
+        "band": "high",
+        "basis": "vendor, dataset or source-code statement",
+        "score": 0.9
+      },
+      "field": "spec.baseClockGHz",
+      "provenance": "public",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti"
+    },
+    "data.specs.boostClockGHz": {
+      "confidence": {
+        "band": "high",
+        "basis": "vendor, dataset or source-code statement",
+        "score": 0.9
+      },
+      "field": "spec.boostClockGHz",
+      "provenance": "public",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti"
+    },
+    "data.specs.busWidthBits": {
+      "confidence": {
+        "band": "high",
+        "basis": "vendor, dataset or source-code statement",
+        "score": 0.9
+      },
+      "field": "spec.busWidthBits",
+      "provenance": "public",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti"
+    },
+    "data.specs.cudaCores": {
+      "confidence": {
+        "band": "high",
+        "basis": "vendor, dataset or source-code statement",
+        "score": 0.9
+      },
+      "field": "spec.cudaCores",
+      "provenance": "public",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti"
+    },
+    "data.specs.die": {
+      "confidence": {
+        "band": "medium",
+        "basis": "secondary source (Wikipedia, CC BY-SA 4.0); cross-checked by computation where possible",
+        "score": 0.75
+      },
+      "field": "spec.die",
+      "provenance": "public",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti"
+    },
+    "data.specs.fp32Tflops": {
+      "confidence": {
+        "band": "medium",
+        "basis": "secondary source (Wikipedia, CC BY-SA 4.0); cross-checked by computation where possible",
+        "score": 0.75
+      },
+      "field": "spec.fp32Tflops",
+      "provenance": "public",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti"
+    },
+    "data.specs.memoryBandwidthGBs": {
+      "confidence": {
+        "band": "medium",
+        "basis": "secondary source (Wikipedia, CC BY-SA 4.0); cross-checked by computation where possible",
+        "score": 0.75
+      },
+      "field": "spec.memoryBandwidthGBs",
+      "provenance": "public",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti"
+    },
+    "data.specs.memoryGB": {
+      "confidence": {
+        "band": "high",
+        "basis": "vendor, dataset or source-code statement",
+        "score": 0.9
+      },
+      "field": "spec.memoryGB",
+      "provenance": "public",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti"
+    },
+    "data.specs.memoryType": {
+      "confidence": {
+        "band": "high",
+        "basis": "vendor, dataset or source-code statement",
+        "score": 0.9
+      },
+      "field": "spec.memoryType",
+      "provenance": "public",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti"
+    },
+    "data.specs.nvdec": {
+      "confidence": {
+        "band": "high",
+        "basis": "vendor, dataset or source-code statement",
+        "score": 0.9
+      },
+      "field": "spec.nvdec",
+      "provenance": "public",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti"
+    },
+    "data.specs.nvdecGen": {
+      "confidence": {
+        "band": "high",
+        "basis": "vendor, dataset or source-code statement",
+        "score": 0.9
+      },
+      "field": "spec.nvdecGen",
+      "provenance": "public",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti"
+    },
+    "data.specs.nvenc": {
+      "confidence": {
+        "band": "high",
+        "basis": "vendor, dataset or source-code statement",
+        "score": 0.9
+      },
+      "field": "spec.nvenc",
+      "provenance": "public",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti"
+    },
+    "data.specs.nvencGen": {
+      "confidence": {
+        "band": "high",
+        "basis": "vendor, dataset or source-code statement",
+        "score": 0.9
+      },
+      "field": "spec.nvencGen",
+      "provenance": "public",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti"
+    },
+    "data.specs.pixelFillGpixs": {
+      "confidence": {
+        "band": "medium",
+        "basis": "secondary source (Wikipedia, CC BY-SA 4.0); cross-checked by computation where possible",
+        "score": 0.75
+      },
+      "field": "spec.pixelFillGpixs",
+      "provenance": "public",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti"
+    },
+    "data.specs.rops": {
+      "confidence": {
+        "band": "medium",
+        "basis": "secondary source (Wikipedia, CC BY-SA 4.0); cross-checked by computation where possible",
+        "score": 0.75
+      },
+      "field": "spec.rops",
+      "provenance": "public",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti"
+    },
+    "data.specs.textureFillGtexs": {
+      "confidence": {
+        "band": "medium",
+        "basis": "secondary source (Wikipedia, CC BY-SA 4.0); cross-checked by computation where possible",
+        "score": 0.75
+      },
+      "field": "spec.textureFillGtexs",
+      "provenance": "public",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti"
+    },
+    "data.specs.tgpW": {
+      "confidence": {
+        "band": "high",
+        "basis": "vendor, dataset or source-code statement",
+        "score": 0.9
+      },
+      "field": "spec.tgpW",
+      "provenance": "public",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti"
+    },
+    "data.specs.tmus": {
+      "confidence": {
+        "band": "medium",
+        "basis": "secondary source (Wikipedia, CC BY-SA 4.0); cross-checked by computation where possible",
+        "score": 0.75
+      },
+      "field": "spec.tmus",
+      "provenance": "public",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti"
+    },
+    "data.video.decodingInfo": {
+      "confidence": {
+        "band": "medium",
+        "basis": "R-VIDEO-HOSTDEP default: smooth/powerEfficient answers also depend on the perf-history database and host; carried over from the anchor",
+        "score": 0.5
+      },
+      "field": "media.decodingInfo",
+      "method": "R-VIDEO-HOSTDEP",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.video.encodingInfo": {
+      "confidence": {
+        "band": "medium",
+        "basis": "R-VIDEO-HOSTDEP default: smooth/powerEfficient answers also depend on the perf-history database and host; carried over from the anchor",
+        "score": 0.5
+      },
+      "field": "media.encodingInfo",
+      "method": "R-VIDEO-HOSTDEP",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.video.systemInfoVideoDecoding": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-VIDEO-GEN default: same NVDEC/NVENC generation as the anchor (NVIDIA support matrix); browser answers follow the codec generation",
+        "score": 0.8
+      },
+      "field": "media.systemInfoVideoDecoding",
+      "method": "R-VIDEO-GEN",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.video.videoDecoderConfig": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-VIDEO-GEN default: same NVDEC/NVENC generation as the anchor (NVIDIA support matrix); browser answers follow the codec generation",
+        "score": 0.8
+      },
+      "field": "media.videoDecoderConfig",
+      "method": "R-VIDEO-GEN",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.video.videoEncoderConfig": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-VIDEO-GEN default: same NVDEC/NVENC generation as the anchor (NVIDIA support matrix); browser answers follow the codec generation",
+        "score": 0.8
+      },
+      "field": "media.videoEncoderConfig",
+      "method": "R-VIDEO-GEN",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.ALIASED_LINE_WIDTH_RANGE": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.ALIASED_LINE_WIDTH_RANGE",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.ALIASED_POINT_SIZE_RANGE": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.ALIASED_POINT_SIZE_RANGE",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.ALPHA_BITS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.ALPHA_BITS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.BLUE_BITS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.BLUE_BITS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.DEPTH_BITS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.DEPTH_BITS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.GREEN_BITS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.GREEN_BITS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.IMPLEMENTATION_COLOR_READ_FORMAT": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.IMPLEMENTATION_COLOR_READ_FORMAT",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.IMPLEMENTATION_COLOR_READ_TYPE": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.IMPLEMENTATION_COLOR_READ_TYPE",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.MAX_COMBINED_TEXTURE_IMAGE_UNITS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.MAX_CUBE_MAP_TEXTURE_SIZE": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.MAX_CUBE_MAP_TEXTURE_SIZE",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.MAX_DRAW_BUFFERS_WEBGL": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.MAX_DRAW_BUFFERS_WEBGL",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.MAX_FRAGMENT_UNIFORM_VECTORS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.MAX_FRAGMENT_UNIFORM_VECTORS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.MAX_RENDERBUFFER_SIZE": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.MAX_RENDERBUFFER_SIZE",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.MAX_TEXTURE_IMAGE_UNITS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.MAX_TEXTURE_IMAGE_UNITS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.MAX_TEXTURE_MAX_ANISOTROPY_EXT": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.MAX_TEXTURE_MAX_ANISOTROPY_EXT",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.MAX_TEXTURE_SIZE": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.MAX_TEXTURE_SIZE",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.MAX_VARYING_VECTORS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.MAX_VARYING_VECTORS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.MAX_VERTEX_ATTRIBS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.MAX_VERTEX_ATTRIBS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.MAX_VERTEX_TEXTURE_IMAGE_UNITS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.MAX_VERTEX_TEXTURE_IMAGE_UNITS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.MAX_VERTEX_UNIFORM_VECTORS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.MAX_VERTEX_UNIFORM_VECTORS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.MAX_VIEWPORT_DIMS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.MAX_VIEWPORT_DIMS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.QUERY_COUNTER_BITS_TIME_ELAPSED": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.QUERY_COUNTER_BITS_TIME_ELAPSED",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.RED_BITS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.RED_BITS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.SAMPLES": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.SAMPLES",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.SAMPLE_BUFFERS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.SAMPLE_BUFFERS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.STENCIL_BITS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.STENCIL_BITS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.SUBPIXEL_BITS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.params.SUBPIXEL_BITS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.contextAttributes": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.contextAttributes",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.extensions": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.extensions",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.precision": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.precision",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl.d3d11.version": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl1.version",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.ALIASED_LINE_WIDTH_RANGE": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.ALIASED_LINE_WIDTH_RANGE",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.ALIASED_POINT_SIZE_RANGE": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.ALIASED_POINT_SIZE_RANGE",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.ALPHA_BITS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.ALPHA_BITS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.BLUE_BITS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.BLUE_BITS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.DEPTH_BITS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.DEPTH_BITS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.GREEN_BITS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.GREEN_BITS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.IMPLEMENTATION_COLOR_READ_FORMAT": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.IMPLEMENTATION_COLOR_READ_FORMAT",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.IMPLEMENTATION_COLOR_READ_TYPE": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.IMPLEMENTATION_COLOR_READ_TYPE",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_3D_TEXTURE_SIZE": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_3D_TEXTURE_SIZE",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_ARRAY_TEXTURE_LAYERS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_ARRAY_TEXTURE_LAYERS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_CLIENT_WAIT_TIMEOUT_WEBGL": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_CLIENT_WAIT_TIMEOUT_WEBGL",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_COLOR_ATTACHMENTS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_COLOR_ATTACHMENTS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_COMBINED_TEXTURE_IMAGE_UNITS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_COMBINED_UNIFORM_BLOCKS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_COMBINED_UNIFORM_BLOCKS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_CUBE_MAP_TEXTURE_SIZE": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_CUBE_MAP_TEXTURE_SIZE",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_DRAW_BUFFERS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_DRAW_BUFFERS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_ELEMENTS_INDICES": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_ELEMENTS_INDICES",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_ELEMENTS_VERTICES": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_ELEMENTS_VERTICES",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_ELEMENT_INDEX": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_ELEMENT_INDEX",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_FRAGMENT_INPUT_COMPONENTS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_FRAGMENT_INPUT_COMPONENTS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_FRAGMENT_UNIFORM_BLOCKS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_FRAGMENT_UNIFORM_BLOCKS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_FRAGMENT_UNIFORM_COMPONENTS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_FRAGMENT_UNIFORM_COMPONENTS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_FRAGMENT_UNIFORM_VECTORS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_FRAGMENT_UNIFORM_VECTORS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_PROGRAM_TEXEL_OFFSET": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_PROGRAM_TEXEL_OFFSET",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_RENDERBUFFER_SIZE": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_RENDERBUFFER_SIZE",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_SAMPLES": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_SAMPLES",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_SERVER_WAIT_TIMEOUT": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_SERVER_WAIT_TIMEOUT",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_TEXTURE_IMAGE_UNITS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_TEXTURE_IMAGE_UNITS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_TEXTURE_LOD_BIAS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_TEXTURE_LOD_BIAS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_TEXTURE_MAX_ANISOTROPY_EXT": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_TEXTURE_MAX_ANISOTROPY_EXT",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_TEXTURE_SIZE": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_TEXTURE_SIZE",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_UNIFORM_BLOCK_SIZE": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_UNIFORM_BLOCK_SIZE",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_UNIFORM_BUFFER_BINDINGS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_UNIFORM_BUFFER_BINDINGS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_VARYING_COMPONENTS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_VARYING_COMPONENTS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_VARYING_VECTORS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_VARYING_VECTORS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_VERTEX_ATTRIBS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_VERTEX_ATTRIBS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_VERTEX_OUTPUT_COMPONENTS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_VERTEX_OUTPUT_COMPONENTS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_VERTEX_TEXTURE_IMAGE_UNITS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_VERTEX_TEXTURE_IMAGE_UNITS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_VERTEX_UNIFORM_BLOCKS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_VERTEX_UNIFORM_BLOCKS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_VERTEX_UNIFORM_COMPONENTS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_VERTEX_UNIFORM_COMPONENTS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_VERTEX_UNIFORM_VECTORS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_VERTEX_UNIFORM_VECTORS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MAX_VIEWPORT_DIMS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MAX_VIEWPORT_DIMS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.MIN_PROGRAM_TEXEL_OFFSET": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.MIN_PROGRAM_TEXEL_OFFSET",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.QUERY_COUNTER_BITS_TIME_ELAPSED": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.QUERY_COUNTER_BITS_TIME_ELAPSED",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.RED_BITS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.RED_BITS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.SAMPLES": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.SAMPLES",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.SAMPLE_BUFFERS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.SAMPLE_BUFFERS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.STENCIL_BITS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.STENCIL_BITS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.SUBPIXEL_BITS": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.SUBPIXEL_BITS",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.UNIFORM_BUFFER_OFFSET_ALIGNMENT": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.params.UNIFORM_BUFFER_OFFSET_ALIGNMENT",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.contextAttributes": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.contextAttributes",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.extensions": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.extensions",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.precision": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.precision",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.renderbufferSampleCounts": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.renderbufferSampleCounts",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgl2.d3d11.version": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-D3D11CAPS default: D3D11 WebGL caps are feature-level constants plus vendor-keyed ANGLE features (research/gpu-identity-options.md sections 4 and 6); same vendor, architecture, driver branch and backend as the anchor",
+        "score": 0.85
+      },
+      "field": "webgl2.version",
+      "method": "R-ARCH-INHERIT-D3D11CAPS",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.adapterInfo.architecture": {
+      "confidence": {
+        "band": "high",
+        "basis": "vendor, dataset or source-code statement",
+        "score": 0.9
+      },
+      "field": "webgpu.adapterInfo.architecture",
+      "provenance": "public",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti"
+    },
+    "data.webgpu.chromium.adapterInfo.description": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT default: architecture-level constant observed on the anchor",
+        "score": 0.85
+      },
+      "field": "webgpu.adapterInfo.description",
+      "method": "R-ARCH-INHERIT",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.adapterInfo.device": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT default: architecture-level constant observed on the anchor",
+        "score": 0.85
+      },
+      "field": "webgpu.adapterInfo.device",
+      "method": "R-ARCH-INHERIT",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.adapterInfo.isFallbackAdapter": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT default: architecture-level constant observed on the anchor",
+        "score": 0.85
+      },
+      "field": "webgpu.adapterInfo.isFallbackAdapter",
+      "method": "R-ARCH-INHERIT",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.adapterInfo.subgroupMaxSize": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT default: architecture-level constant observed on the anchor",
+        "score": 0.85
+      },
+      "field": "webgpu.adapterInfo.subgroupMaxSize",
+      "method": "R-ARCH-INHERIT",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.adapterInfo.subgroupMinSize": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT default: architecture-level constant observed on the anchor",
+        "score": 0.85
+      },
+      "field": "webgpu.adapterInfo.subgroupMinSize",
+      "method": "R-ARCH-INHERIT",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.adapterInfo.vendor": {
+      "confidence": {
+        "band": "high",
+        "basis": "vendor, dataset or source-code statement",
+        "score": 0.9
+      },
+      "field": "webgpu.adapterInfo.vendor",
+      "provenance": "public",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti"
+    },
+    "data.webgpu.chromium.compatibilityAdapter": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.compatibilityAdapter",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.features": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.features",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxBindGroups": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxBindGroups",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxBindGroupsPlusVertexBuffers": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxBindGroupsPlusVertexBuffers",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxBindingsPerBindGroup": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxBindingsPerBindGroup",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxBufferSize": {
+      "confidence": {
+        "band": "medium",
+        "basis": "R-ARCH-INHERIT-WEBGPU-MEMLIMIT default: memory-sized limit: tier inherited from the anchor, but the raw backend value can depend on VRAM size (unverified for smaller cards)",
+        "score": 0.65
+      },
+      "field": "webgpu.limits.maxBufferSize",
+      "method": "R-ARCH-INHERIT-WEBGPU-MEMLIMIT",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxColorAttachmentBytesPerSample": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxColorAttachmentBytesPerSample",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxColorAttachments": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxColorAttachments",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxComputeInvocationsPerWorkgroup": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxComputeInvocationsPerWorkgroup",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxComputeWorkgroupSizeX": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxComputeWorkgroupSizeX",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxComputeWorkgroupSizeY": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxComputeWorkgroupSizeY",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxComputeWorkgroupSizeZ": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxComputeWorkgroupSizeZ",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxComputeWorkgroupStorageSize": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxComputeWorkgroupStorageSize",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxComputeWorkgroupsPerDimension": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxComputeWorkgroupsPerDimension",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxDynamicStorageBuffersPerPipelineLayout": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxDynamicStorageBuffersPerPipelineLayout",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxDynamicUniformBuffersPerPipelineLayout": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxDynamicUniformBuffersPerPipelineLayout",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxImmediateSize": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxImmediateSize",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxInterStageShaderVariables": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxInterStageShaderVariables",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxSampledTexturesPerShaderStage": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxSampledTexturesPerShaderStage",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxSamplersPerShaderStage": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxSamplersPerShaderStage",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxStorageBufferBindingSize": {
+      "confidence": {
+        "band": "medium",
+        "basis": "R-ARCH-INHERIT-WEBGPU-MEMLIMIT default: memory-sized limit: tier inherited from the anchor, but the raw backend value can depend on VRAM size (unverified for smaller cards)",
+        "score": 0.65
+      },
+      "field": "webgpu.limits.maxStorageBufferBindingSize",
+      "method": "R-ARCH-INHERIT-WEBGPU-MEMLIMIT",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxStorageBuffersInFragmentStage": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxStorageBuffersInFragmentStage",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxStorageBuffersInVertexStage": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxStorageBuffersInVertexStage",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxStorageBuffersPerShaderStage": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxStorageBuffersPerShaderStage",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxStorageTexturesInFragmentStage": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxStorageTexturesInFragmentStage",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxStorageTexturesInVertexStage": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxStorageTexturesInVertexStage",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxStorageTexturesPerShaderStage": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxStorageTexturesPerShaderStage",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxTextureArrayLayers": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxTextureArrayLayers",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxTextureDimension1D": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxTextureDimension1D",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxTextureDimension2D": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxTextureDimension2D",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxTextureDimension3D": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxTextureDimension3D",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxUniformBufferBindingSize": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxUniformBufferBindingSize",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxUniformBuffersPerShaderStage": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxUniformBuffersPerShaderStage",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxVertexAttributes": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxVertexAttributes",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxVertexBufferArrayStride": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxVertexBufferArrayStride",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.maxVertexBuffers": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.maxVertexBuffers",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.minStorageBufferOffsetAlignment": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.minStorageBufferOffsetAlignment",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.limits.minUniformBufferOffsetAlignment": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.limits.minUniformBufferOffsetAlignment",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.powerPreferenceSameAdapter": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-ARCH-INHERIT-WEBGPU default: Dawn D3D12 features and tiered limits are architecture- and driver-determined; same architecture and driver branch as the anchor",
+        "score": 0.8
+      },
+      "field": "webgpu.powerPreferenceSameAdapter",
+      "method": "R-ARCH-INHERIT-WEBGPU",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.preferredCanvasFormat": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-BROWSER-CONST default: value fixed by the browser build, independent of the card",
+        "score": 0.9
+      },
+      "field": "webgpu.preferredCanvasFormat",
+      "method": "R-BROWSER-CONST",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    },
+    "data.webgpu.chromium.wgslLanguageFeatures": {
+      "confidence": {
+        "band": "high",
+        "basis": "R-BROWSER-CONST default: value fixed by the browser build, independent of the card",
+        "score": 0.9
+      },
+      "field": "webgpu.wgslLanguageFeatures",
+      "method": "R-BROWSER-CONST",
+      "provenance": "inferred",
+      "record": "research/gpu-dataset/records/nvidia-blackwell-reference.json#gpurec-nvidia-rtx-5060-ti-inferred-from-rtx-5070-ti",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d12"
+        ],
+        "browsers": [
+          "edge-159.0.4402.78"
+        ],
+        "driverBranch": "r620",
+        "os": [
+          "windows-11"
+        ]
+      }
+    }
+  },
+  "version": 4
+}

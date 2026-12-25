@@ -1,0 +1,88 @@
+/**
+ * devicelab: the package users install (plans/02 "Packages", plans/09 "The API").
+ *
+ * ```ts
+ * import { defineConfig, launch } from 'devicelab';
+ * const env = await launch('example-win11-edge-rtx5070ti-1440p', { dryRun: true });
+ * console.log(env.plan.args, env.report().summary());
+ * ```
+ */
+export const packageName = 'devicelab';
+
+export {
+  type CdpTransport,
+  type ClockMode,
+  CONFIG_ENV,
+  CONFIG_FILE_NAMES,
+  CONFIG_KEYS,
+  type ConfigLayer,
+  type DeviceLabConfig,
+  defineConfig,
+  type EngineChoice,
+  type FullEngineConfig,
+  findConfigFile,
+  type LiteEngineConfig,
+  type LogLevel,
+  loadConfigFile,
+  type ResolveConfigInput,
+  type ResolvedConfig,
+  type ResolvedConfigValues,
+  resolveConfig,
+} from './config.js';
+export {
+  type DeviceLabCode,
+  DeviceLabError,
+  describeError,
+  devicelabError,
+  ERROR_CODES,
+  type ErrorCode,
+  type ErrorInfo,
+  errorCode,
+  isDeviceLabError,
+} from './errors.js';
+export {
+  type DeviceLabLaunchPlan,
+  type Environment,
+  type FullEngineHooks,
+  type LaunchOptions,
+  launch,
+  type PageHandle,
+  parseHostGpu,
+  selectEngine,
+} from './launch.js';
+export {
+  type GpuPerfPrediction,
+  type PerfHostFacts,
+  type PerfHostOptions,
+  type PerformancePlan,
+  perfHostFacts,
+  perfReportEntries,
+  planPerformance,
+  profileResources,
+} from './perf.js';
+export {
+  canonicalJson,
+  closestIds,
+  editDistance,
+  type ProfileInput,
+  type ProfileRefOptions,
+  profileHash,
+  profileNotFound,
+  profileRepository,
+  resolveProfileInput,
+} from './profile-ref.js';
+export {
+  type AppliedReportDocument,
+  type AppliedReportEntry,
+  buildReportDocument,
+  type EngineSelection,
+  type EntryBasis,
+  Report,
+  type ReportDiff,
+  type ReportInput,
+  type ReportPhase,
+  type ReportSummary,
+  reasonText,
+  reportBasis,
+} from './report.js';
+export { DEVICELAB_VERSION } from './version.js';

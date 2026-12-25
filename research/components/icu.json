@@ -1,0 +1,89 @@
+{
+  "binaryMB": null,
+  "binding": "linked into each JS engine build; data file per browser version (see research/os/icu-versions.json)",
+  "bindingBasis": "design (plans/01-research.md R7, plans/05-lite-engine.md); not yet validated by a spike",
+  "build": {
+    "plannedSpike": "CI build on win-x64/arm64, mac-x64/arm64, linux-x64/arm64 (glibc and musl) at each versionMap revision; record recipe, buildMinutes, binaryMB, linkMode and binding surface.",
+    "recipe": null,
+    "status": "needs-build"
+  },
+  "buildMinutes": null,
+  "component": "icu",
+  "families": [
+    "chromium",
+    "gecko"
+  ],
+  "licence": {
+    "note": "from README.chromium at 159.0.8154.112",
+    "spdx": "MIT, BSD-2-Clause, BSD-3-Clause, HPND-sell-variant, ICU, MIT-0, NAIST-2003, Unicode-3.0"
+  },
+  "linkMode": null,
+  "platforms": {
+    "linux-arm64": "needs-build",
+    "linux-arm64-musl": "needs-build",
+    "linux-x64": "needs-build",
+    "linux-x64-musl": "needs-build",
+    "mac-arm64": "needs-build",
+    "mac-x64": "needs-build",
+    "win-arm64": "needs-build",
+    "win-x64": "needs-build"
+  },
+  "prebuiltUpstream": null,
+  "review": "draft",
+  "role": "Intl, segmentation, bidi",
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "2443",
+      "path": "DEPS",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "README.chromium",
+      "repo": "chromium.googlesource.com/chromium/deps/icu",
+      "revision": "d3c612f4414600bd06a68db89944df130b5bc248"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "package.json",
+      "repo": "brave/brave-core",
+      "revision": "v1.101.67"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "path": "intl/icu/source/common/unicode/uvernum.h",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    }
+  ],
+  "versionMap": {
+    "brave-1.101": {
+      "engineTag": "159.0.8154.113",
+      "revision": "d3c612f4414600bd06a68db89944df130b5bc248",
+      "version": "78-2"
+    },
+    "chrome-159": {
+      "engineTag": "159.0.8154.112",
+      "revision": "d3c612f4414600bd06a68db89944df130b5bc248",
+      "version": "78-2"
+    },
+    "edge-159": {
+      "engineTag": "159.0.8154.112",
+      "note": "Edge does not publish its Chromium build; assumed Chromium 159 at the Chrome pin",
+      "revision": "d3c612f4414600bd06a68db89944df130b5bc248",
+      "status": "unverified",
+      "version": "78-2"
+    },
+    "firefox-162": {
+      "engineTag": "FIREFOX_162_0_1_RELEASE",
+      "revision": "FIREFOX_162_0_1_RELEASE",
+      "version": "78.3"
+    }
+  }
+}

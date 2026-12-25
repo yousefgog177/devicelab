@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devicelab scene: text-synthetic-styles</title>
+<!-- devicelab capture kit DOM scene (kit 0.3.0): synthetic bold and oblique (font-synthesis on/off) on the platform's
+     generic families, including cursive and fantasy, whose default fonts often lack bold or italic faces; text-shadow
+     and -webkit-text-stroke. Which faces exist is recorded by the runner (CSS.getPlatformFontsForNode). -->
+<style>
+html, body { margin: 0; padding: 0; width: 800px; height: 600px; overflow: hidden; background: #fff; color: #000; }
+body { font: 20px/1.3 sans-serif; padding: 4px 8px; box-sizing: border-box; }
+.row { white-space: nowrap; overflow: hidden; }
+.row b.l { display: inline-block; width: 92px; font: 10px monospace; color: #555; }
+.nosyn { font-synthesis: none; }
+.sh1 { text-shadow: 1px 1px 0 #f00; } .sh2 { text-shadow: 0 0 3px #00f; } .sh3 { text-shadow: 2px 2px 4px rgba(0,0,0,.6), -1px -1px 0 #0a0; }
+.st05 { -webkit-text-stroke: 0.5px #c00; } .st1 { -webkit-text-stroke: 1px #c00; color: transparent; } .st2 { -webkit-text-stroke: 2px #06c; paint-order: stroke fill; }
+.big { font-size: 40px; }
+</style>
+</head>
+<body>
+<div id="syn"></div>
+<div class="row big sh1" data-fp="shadow-hard">Shadow hard</div>
+<div class="row big sh2" data-fp="shadow-blur">Shadow blur 3px</div>
+<div class="row big sh3" data-fp="shadow-multi">Two shadows</div>
+<div class="row big st05" data-fp="stroke-05">Stroke 0.5px</div>
+<div class="row big st1" data-fp="stroke-1-outline">Outline 1px</div>
+<div class="row big st2" data-fp="stroke-2-paint-order">Stroke 2px paint-order</div>
+<script>
+const FAMS = ['sans-serif', 'serif', 'monospace', 'cursive', 'fantasy', 'system-ui'];
+const syn = document.getElementById('syn');
+for (const f of FAMS) {
+  const r = document.createElement('div'); r.className = 'row'; r.style.fontFamily = f; r.dataset.fp = `synthesis-${f}`;
+  r.innerHTML = `<b class="l">${f}</b>Rg <b>Bold</b> <i>Italic</i> <b><i>BoldIt</i></b> <span style="font-weight:900">W900</span> <span class="nosyn"><b>noSynB</b> <i>noSynI</i></span>`;
+  syn.append(r);
+}
+window.__devicelabScene = { scene: 'text-synthetic-styles', version: 1, ready: (async () => { await document.fonts.ready; return { families: FAMS, fontSynthesisNoneSupported: CSS.supports('font-synthesis', 'none') }; })() };
+</script>
+</body>
+</html>

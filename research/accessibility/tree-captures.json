@@ -1,0 +1,736 @@
+{
+  "$comment": "R12 reference suite and capture plan. Schema: research/schemas/a11y-tree-capture.schema.json",
+  "records": [
+    {
+      "id": "page:forms",
+      "kind": "reference-page",
+      "path": "research/accessibility/reference-suite/forms.html",
+      "covers": [
+        "every input type",
+        "label/for, aria-label, aria-labelledby, title, placeholder naming",
+        "datalist combobox",
+        "switch attribute",
+        "select single/multiple",
+        "fieldset/legend",
+        "output/meter/progress",
+        "disabled"
+      ],
+      "elements": 40,
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/html-aam/",
+          "section": "html-element-role-mappings",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/accname/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "page:landmarks",
+      "kind": "reference-page",
+      "path": "research/accessibility/reference-suite/landmarks.html",
+      "covers": [
+        "landmark scoping of header/footer/aside",
+        "named vs unnamed section and form",
+        "a with and without href",
+        "search element",
+        "headings"
+      ],
+      "elements": 22,
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/html-aam/",
+          "section": "html-element-role-mappings",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/accname/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "page:names-and-hiding",
+      "kind": "reference-page",
+      "path": "research/accessibility/reference-suite/names-and-hiding.html",
+      "covers": [
+        "img alt variants",
+        "aria-labelledby with hidden referenced node",
+        "CSS generated content and CSS alt text in names",
+        "display:none, visibility:hidden, aria-hidden, inert, content-visibility, display:contents",
+        "presentation conflict resolution",
+        "role token fallback",
+        "inline semantics"
+      ],
+      "elements": 40,
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/html-aam/",
+          "section": "html-element-role-mappings",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/accname/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "page:shadow-svg-math",
+      "kind": "reference-page",
+      "path": "research/accessibility/reference-suite/shadow-svg-math.html",
+      "covers": [
+        "shadow DOM and slots",
+        "ElementInternals default role and label",
+        "svg root, g, a",
+        "MathML",
+        "ruby"
+      ],
+      "elements": 12,
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/html-aam/",
+          "section": "html-element-role-mappings",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/accname/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "page:tables-lists",
+      "kind": "reference-page",
+      "path": "research/accessibility/reference-suite/tables-lists.html",
+      "covers": [
+        "data vs layout table heuristic",
+        "th scope and single-th rule",
+        "role=grid cells",
+        "presentation inheritance into li",
+        "list-style:none lists",
+        "dl/dt/dd, menu, dfn"
+      ],
+      "elements": 27,
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/html-aam/",
+          "section": "html-element-role-mappings",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/accname/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "page:widgets",
+      "kind": "reference-page",
+      "path": "research/accessibility/reference-suite/widgets.html",
+      "covers": [
+        "details/summary (grouped)",
+        "dialog, popover",
+        "ARIA tabs, tree, menubar, combobox, slider, switch",
+        "live regions",
+        "contenteditable",
+        "canvas, media, iframe"
+      ],
+      "elements": 28,
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/html-aam/",
+          "section": "html-element-role-mappings",
+          "checked": "2026-12-20"
+        },
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/accname/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:chrome-159:windows-11:cdp-getFullAXTree",
+      "kind": "capture",
+      "browser": "chrome-159",
+      "os": "windows-11",
+      "method": "cdp-getFullAXTree",
+      "status": "needs-probe",
+      "notes": "Accessibility.getFullAXTree plus getPartialAXTree per [data-ax] element (tools/collectors/a11y-roles/probe-cdp-axtree.mjs), headed and headless",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:chrome-159:windows-11:playwright-ariaSnapshot",
+      "kind": "capture",
+      "browser": "chrome-159",
+      "os": "windows-11",
+      "method": "playwright-ariaSnapshot",
+      "status": "needs-probe",
+      "notes": "page.ariaSnapshot() / ariaSnapshotJSON() per page (computed in the injected script, not from the browser tree)",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:chrome-159:windows-11:playwright-getByRole",
+      "kind": "capture",
+      "browser": "chrome-159",
+      "os": "windows-11",
+      "method": "playwright-getByRole",
+      "status": "needs-probe",
+      "notes": "for every [data-ax] element: the role and name Playwright computes (getByRole round trip with exact name)",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:chrome-159:windows-11:webdriver-computed-role-label",
+      "kind": "capture",
+      "browser": "chrome-159",
+      "os": "windows-11",
+      "method": "webdriver-computed-role-label",
+      "status": "needs-probe",
+      "notes": "GET .../computedrole and .../computedlabel per element through chromedriver/msedgedriver/geckodriver",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:chrome-159:windows-11:bidi-locateNodes-accessibility",
+      "kind": "capture",
+      "browser": "chrome-159",
+      "os": "windows-11",
+      "method": "bidi-locateNodes-accessibility",
+      "status": "needs-probe",
+      "notes": "browsingContext.locateNodes with {type:\"accessibility\", value:{role,name}} for every expected (role,name) pair",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:chrome-159:windows-11:uia",
+      "kind": "capture",
+      "browser": "chrome-159",
+      "os": "windows-11",
+      "method": "uia",
+      "status": "needs-probe",
+      "notes": "UI Automation tree of the content area (ControlType, Name, LocalizedControlType, AriaRole, AriaProperties, IsOffscreen) via a .NET/PowerShell UIA walker",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:chrome-159:windows-11:msaa-ia2",
+      "kind": "capture",
+      "browser": "chrome-159",
+      "os": "windows-11",
+      "method": "msaa-ia2",
+      "status": "needs-probe",
+      "notes": "IAccessible/IAccessible2 role, name, states via an IA2 walker (NVDA-style); Chromium exposes IA2, Firefox exposes IA2",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:edge-159:windows-11:cdp-getFullAXTree",
+      "kind": "capture",
+      "browser": "edge-159",
+      "os": "windows-11",
+      "method": "cdp-getFullAXTree",
+      "status": "needs-probe",
+      "notes": "Accessibility.getFullAXTree plus getPartialAXTree per [data-ax] element (tools/collectors/a11y-roles/probe-cdp-axtree.mjs), headed and headless",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:edge-159:windows-11:playwright-ariaSnapshot",
+      "kind": "capture",
+      "browser": "edge-159",
+      "os": "windows-11",
+      "method": "playwright-ariaSnapshot",
+      "status": "needs-probe",
+      "notes": "page.ariaSnapshot() / ariaSnapshotJSON() per page (computed in the injected script, not from the browser tree)",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:edge-159:windows-11:playwright-getByRole",
+      "kind": "capture",
+      "browser": "edge-159",
+      "os": "windows-11",
+      "method": "playwright-getByRole",
+      "status": "needs-probe",
+      "notes": "for every [data-ax] element: the role and name Playwright computes (getByRole round trip with exact name)",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:edge-159:windows-11:webdriver-computed-role-label",
+      "kind": "capture",
+      "browser": "edge-159",
+      "os": "windows-11",
+      "method": "webdriver-computed-role-label",
+      "status": "needs-probe",
+      "notes": "GET .../computedrole and .../computedlabel per element through chromedriver/msedgedriver/geckodriver",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:edge-159:windows-11:bidi-locateNodes-accessibility",
+      "kind": "capture",
+      "browser": "edge-159",
+      "os": "windows-11",
+      "method": "bidi-locateNodes-accessibility",
+      "status": "needs-probe",
+      "notes": "browsingContext.locateNodes with {type:\"accessibility\", value:{role,name}} for every expected (role,name) pair",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:edge-159:windows-11:uia",
+      "kind": "capture",
+      "browser": "edge-159",
+      "os": "windows-11",
+      "method": "uia",
+      "status": "needs-probe",
+      "notes": "UI Automation tree of the content area (ControlType, Name, LocalizedControlType, AriaRole, AriaProperties, IsOffscreen) via a .NET/PowerShell UIA walker",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:edge-159:windows-11:msaa-ia2",
+      "kind": "capture",
+      "browser": "edge-159",
+      "os": "windows-11",
+      "method": "msaa-ia2",
+      "status": "needs-probe",
+      "notes": "IAccessible/IAccessible2 role, name, states via an IA2 walker (NVDA-style); Chromium exposes IA2, Firefox exposes IA2",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:brave-1.101:windows-11:cdp-getFullAXTree",
+      "kind": "capture",
+      "browser": "brave-1.101 (Chromium 159)",
+      "os": "windows-11",
+      "method": "cdp-getFullAXTree",
+      "status": "needs-probe",
+      "notes": "Accessibility.getFullAXTree plus getPartialAXTree per [data-ax] element (tools/collectors/a11y-roles/probe-cdp-axtree.mjs), headed and headless",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:brave-1.101:windows-11:playwright-ariaSnapshot",
+      "kind": "capture",
+      "browser": "brave-1.101 (Chromium 159)",
+      "os": "windows-11",
+      "method": "playwright-ariaSnapshot",
+      "status": "needs-probe",
+      "notes": "page.ariaSnapshot() / ariaSnapshotJSON() per page (computed in the injected script, not from the browser tree)",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:brave-1.101:windows-11:playwright-getByRole",
+      "kind": "capture",
+      "browser": "brave-1.101 (Chromium 159)",
+      "os": "windows-11",
+      "method": "playwright-getByRole",
+      "status": "needs-probe",
+      "notes": "for every [data-ax] element: the role and name Playwright computes (getByRole round trip with exact name)",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:brave-1.101:windows-11:webdriver-computed-role-label",
+      "kind": "capture",
+      "browser": "brave-1.101 (Chromium 159)",
+      "os": "windows-11",
+      "method": "webdriver-computed-role-label",
+      "status": "needs-probe",
+      "notes": "GET .../computedrole and .../computedlabel per element through chromedriver/msedgedriver/geckodriver",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:brave-1.101:windows-11:bidi-locateNodes-accessibility",
+      "kind": "capture",
+      "browser": "brave-1.101 (Chromium 159)",
+      "os": "windows-11",
+      "method": "bidi-locateNodes-accessibility",
+      "status": "needs-probe",
+      "notes": "browsingContext.locateNodes with {type:\"accessibility\", value:{role,name}} for every expected (role,name) pair",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:brave-1.101:windows-11:uia",
+      "kind": "capture",
+      "browser": "brave-1.101 (Chromium 159)",
+      "os": "windows-11",
+      "method": "uia",
+      "status": "needs-probe",
+      "notes": "UI Automation tree of the content area (ControlType, Name, LocalizedControlType, AriaRole, AriaProperties, IsOffscreen) via a .NET/PowerShell UIA walker",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:brave-1.101:windows-11:msaa-ia2",
+      "kind": "capture",
+      "browser": "brave-1.101 (Chromium 159)",
+      "os": "windows-11",
+      "method": "msaa-ia2",
+      "status": "needs-probe",
+      "notes": "IAccessible/IAccessible2 role, name, states via an IA2 walker (NVDA-style); Chromium exposes IA2, Firefox exposes IA2",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:chrome-159:ubuntu-24.04:cdp-getFullAXTree",
+      "kind": "capture",
+      "browser": "chrome-159",
+      "os": "ubuntu-24.04",
+      "method": "cdp-getFullAXTree",
+      "status": "needs-probe",
+      "notes": "Accessibility.getFullAXTree plus getPartialAXTree per [data-ax] element (tools/collectors/a11y-roles/probe-cdp-axtree.mjs), headed and headless",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:chrome-159:ubuntu-24.04:playwright-ariaSnapshot",
+      "kind": "capture",
+      "browser": "chrome-159",
+      "os": "ubuntu-24.04",
+      "method": "playwright-ariaSnapshot",
+      "status": "needs-probe",
+      "notes": "page.ariaSnapshot() / ariaSnapshotJSON() per page (computed in the injected script, not from the browser tree)",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:chrome-159:ubuntu-24.04:playwright-getByRole",
+      "kind": "capture",
+      "browser": "chrome-159",
+      "os": "ubuntu-24.04",
+      "method": "playwright-getByRole",
+      "status": "needs-probe",
+      "notes": "for every [data-ax] element: the role and name Playwright computes (getByRole round trip with exact name)",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:chrome-159:ubuntu-24.04:webdriver-computed-role-label",
+      "kind": "capture",
+      "browser": "chrome-159",
+      "os": "ubuntu-24.04",
+      "method": "webdriver-computed-role-label",
+      "status": "needs-probe",
+      "notes": "GET .../computedrole and .../computedlabel per element through chromedriver/msedgedriver/geckodriver",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:chrome-159:ubuntu-24.04:bidi-locateNodes-accessibility",
+      "kind": "capture",
+      "browser": "chrome-159",
+      "os": "ubuntu-24.04",
+      "method": "bidi-locateNodes-accessibility",
+      "status": "needs-probe",
+      "notes": "browsingContext.locateNodes with {type:\"accessibility\", value:{role,name}} for every expected (role,name) pair",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:chrome-159:ubuntu-24.04:at-spi",
+      "kind": "capture",
+      "browser": "chrome-159",
+      "os": "ubuntu-24.04",
+      "method": "at-spi",
+      "status": "needs-probe",
+      "notes": "AT-SPI2 tree via pyatspi (role, name, states, attributes incl. xml-roles) with the browser started with accessibility enabled",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:firefox-162:ubuntu-24.04:playwright-ariaSnapshot",
+      "kind": "capture",
+      "browser": "firefox-162",
+      "os": "ubuntu-24.04",
+      "method": "playwright-ariaSnapshot",
+      "status": "needs-probe",
+      "notes": "page.ariaSnapshot() / ariaSnapshotJSON() per page (computed in the injected script, not from the browser tree)",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:firefox-162:ubuntu-24.04:playwright-getByRole",
+      "kind": "capture",
+      "browser": "firefox-162",
+      "os": "ubuntu-24.04",
+      "method": "playwright-getByRole",
+      "status": "needs-probe",
+      "notes": "for every [data-ax] element: the role and name Playwright computes (getByRole round trip with exact name)",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:firefox-162:ubuntu-24.04:webdriver-computed-role-label",
+      "kind": "capture",
+      "browser": "firefox-162",
+      "os": "ubuntu-24.04",
+      "method": "webdriver-computed-role-label",
+      "status": "needs-probe",
+      "notes": "GET .../computedrole and .../computedlabel per element through chromedriver/msedgedriver/geckodriver",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:firefox-162:ubuntu-24.04:bidi-locateNodes-accessibility",
+      "kind": "capture",
+      "browser": "firefox-162",
+      "os": "ubuntu-24.04",
+      "method": "bidi-locateNodes-accessibility",
+      "status": "needs-probe",
+      "notes": "browsingContext.locateNodes with {type:\"accessibility\", value:{role,name}} for every expected (role,name) pair",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:firefox-162:ubuntu-24.04:at-spi",
+      "kind": "capture",
+      "browser": "firefox-162",
+      "os": "ubuntu-24.04",
+      "method": "at-spi",
+      "status": "needs-probe",
+      "notes": "AT-SPI2 tree via pyatspi (role, name, states, attributes incl. xml-roles) with the browser started with accessibility enabled",
+      "sources": [
+        {
+          "kind": "spec",
+          "url": "https://w3c.github.io/core-aam/",
+          "checked": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "capture:edge-159.0.4402.55:dev-win11-local:cdp-getPartialAXTree",
+      "kind": "capture",
+      "browser": "edge-159.0.4402.55 (local install; profile pin is 159.0.4402.72)",
+      "os": "windows-11 (dev host 10.0.26300)",
+      "method": "cdp-getPartialAXTree",
+      "status": "captured-local-prototype",
+      "run": "research/accessibility/probes/dev-win11-local/edge-159.0.4402.55/",
+      "notes": "Headless (--headless=new) prototype run of probe-cdp-axtree.mjs on all six pages; not a reference host, so it does not satisfy R12.1.",
+      "sources": [
+        {
+          "kind": "probe",
+          "run": "research/accessibility/probes/dev-win11-local/edge-159.0.4402.55/",
+          "host": "dev-win11-local"
+        }
+      ],
+      "review": "draft"
+    }
+  ]
+}

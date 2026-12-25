@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devicelab scene: compositing-transforms-3d</title>
+<!-- devicelab capture kit DOM scene (kit 0.3.0): static 3D transforms with perspective, preserve-3d, backface-visibility
+     and will-change layer promotion (no animation). Edge anti-aliasing of transformed layers is a compositor decision. -->
+<style>
+html, body { margin: 0; padding: 0; width: 800px; height: 600px; overflow: hidden; background: #f0f0f0; }
+.stage { position: absolute; width: 180px; height: 180px; perspective: 400px; background: #fff; outline: 1px solid #bbb; }
+.card { position: absolute; left: 40px; top: 40px; width: 100px; height: 100px; background: linear-gradient(135deg, #36c, #c36); border: 2px solid #000; box-sizing: border-box; }
+.cube { position: absolute; left: 50px; top: 50px; width: 80px; height: 80px; transform-style: preserve-3d; transform: rotateX(-25deg) rotateY(35deg); }
+.cube div { position: absolute; width: 80px; height: 80px; border: 1px solid #000; box-sizing: border-box; opacity: 0.85; }
+.stripes { background: repeating-linear-gradient(90deg, #000 0 1px, #fff 1px 4px); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const CASES = [
+  ['rotateY(30deg)', ''], ['rotateX(45deg)', ''], ['rotateY(60deg) rotateX(20deg)', ''], ['translateZ(-100px)', ''],
+  ['rotateY(180deg)', 'backface-visibility:hidden'], ['rotateY(180deg)', 'backface-visibility:visible'], ['rotateY(30deg)', 'will-change:transform'], ['rotate3d(1, 1, 0, 40deg)', 'will-change:transform'],
+  ['rotateZ(10deg)', ''], ['rotateZ(10deg)', 'will-change:transform'], ['rotateY(75deg)', 'stripes'], ['preserve-3d cube', 'cube'],
+];
+const root = document.getElementById('root');
+CASES.forEach(([t, extra], i) => {
+  const s = document.createElement('div'); s.className = 'stage'; s.style.left = `${8 + (i % 4) * 196}px`; s.style.top = `${8 + Math.floor(i / 4) * 196}px`;
+  if (extra === 'cube') {
+    const cube = document.createElement('div'); cube.className = 'cube';
+    [['translateZ(40px)', '#c33'], ['rotateY(180deg) translateZ(40px)', '#3c3'], ['rotateY(90deg) translateZ(40px)', '#33c'], ['rotateY(-90deg) translateZ(40px)', '#cc3'], ['rotateX(90deg) translateZ(40px)', '#3cc'], ['rotateX(-90deg) translateZ(40px)', '#c3c']]
+      .forEach(([ft, col]) => { const f = document.createElement('div'); f.style.transform = ft; f.style.background = col; cube.append(f); });
+    s.append(cube); root.append(s); return;
+  }
+  const c = document.createElement('div'); c.className = 'card' + (extra === 'stripes' ? ' stripes' : ''); c.style.transform = t; if (extra && extra !== 'stripes') c.style.cssText += extra;
+  s.append(c); root.append(s);
+});
+window.__devicelabScene = { scene: 'compositing-transforms-3d', version: 1, ready: (async () => ({ cases: CASES.map(([t, e]) => (e ? `${t}; ${e}` : t)) }))() };
+</script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+{
+  "source": "research/network/net-knobs.json",
+  "revision": "159.0.8154.112,FIREFOX_162_0_1_RELEASE",
+  "generated": "2026-12-20",
+  "chromium": {
+    "tls.minVersion": {
+      "policy": "SSLVersionMin",
+      "deprecated": true,
+      "supportedOn": {
+        "android": {
+          "since": "66",
+          "until": "97"
+        },
+        "chrome.*": {
+          "since": "66",
+          "until": "97"
+        },
+        "chrome_os": {
+          "since": "66",
+          "until": "97"
+        }
+      },
+      "values": [
+        {
+          "value": "tls1",
+          "supportedOn": {
+            "android": {
+              "since": "66",
+              "until": "90"
+            },
+            "chrome.*": {
+              "since": "66",
+              "until": "90"
+            },
+            "chrome_os": {
+              "since": "66",
+              "until": "90"
+            }
+          }
+        },
+        {
+          "value": "tls1.1",
+          "supportedOn": {
+            "android": {
+              "since": "66",
+              "until": "90"
+            },
+            "chrome.*": {
+              "since": "66",
+              "until": "90"
+            },
+            "chrome_os": {
+              "since": "66",
+              "until": "90"
+            }
+          }
+        },
+        {
+          "value": "tls1.2"
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "components/policy/resources/templates/policy_definitions/Miscellaneous/SSLVersionMin.yaml",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ]
+    },
+    "tls.maxVersion": {
+      "policy": "SSLVersionMax",
+      "deprecated": true,
+      "supportedOn": {
+        "android": {
+          "since": "58",
+          "until": "74"
+        },
+        "chrome.*": {
+          "since": "58",
+          "until": "74"
+        },
+        "chrome_os": {
+          "since": "58",
+          "until": "74"
+        }
+      },
+      "values": [
+        {
+          "value": "tls1.2"
+        },
+        {
+          "value": "tls1.3"
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "components/policy/resources/templates/policy_definitions/Miscellaneous/SSLVersionMax.yaml",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ]
+    },
+    "tls.postQuantumKeyAgreement": {
+      "policy": "PostQuantumKeyAgreementEnabled",
+      "deprecated": true,
+      "supportedOn": {
+        "android": {
+          "since": "116",
+          "until": "146"
+        },
+        "chrome.*": {
+          "since": "116",
+          "until": "146"
+        },
+        "chrome_os": {
+          "since": "116",
+          "until": "146"
+        }
+      },
+      "values": [
+        {
+          "value": null
+        },
+        {
+          "value": true
+        },
+        {
+          "value": false
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "components/policy/resources/templates/policy_definitions/Miscellaneous/PostQuantumKeyAgreementEnabled.yaml",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ]
+    },
+    "tls.encryptedClientHello": {
+      "policy": "EncryptedClientHelloEnabled",
+      "deprecated": false,
+      "supportedOn": {
+        "android": {
+          "since": "105",
+          "until": null
+        },
+        "chrome.*": {
+          "since": "105",
+          "until": null
+        },
+        "chrome_os": {
+          "since": "105",
+          "until": null
+        }
+      },
+      "values": [
+        {
+          "value": true
+        },
+        {
+          "value": false
+        }
+      ],
+      "review": "draft",
+      "sources": [
+        {
+          "checked": "2026-12-20",
+          "kind": "source",
+          "path": "components/policy/resources/templates/policy_definitions/Miscellaneous/EncryptedClientHelloEnabled.yaml",
+          "repo": "chromium/src",
+          "revision": "159.0.8154.112"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,935 @@
+{
+  "$schema": "../../research/schemas/scene-manifest.schema.json",
+  "captureRecord": {
+    "fields": [
+      "device",
+      "os",
+      "browser",
+      "gpu",
+      "driver",
+      "gpuPath",
+      "dpr",
+      "colorProfile",
+      "switches",
+      "path",
+      "sha256",
+      "capturedAt"
+    ],
+    "gpuPath": [
+      "hardware",
+      "software"
+    ],
+    "softwarePath": {
+      "chromium": {
+        "note": "Forces software raster (GetGpuRasterizationFeatureStatus); compositing may stay on the GPU. The full-software switch set (SwiftShader / software compositing) is to be confirmed from source in the next pass.",
+        "status": "partial",
+        "switch": "--disable-gpu-rasterization"
+      },
+      "firefox": {
+        "note": "Software WebRender (user force-enabled path in gfxConfigManager::ConfigureWebRender)",
+        "pref": "gfx.webrender.software=true"
+      }
+    }
+  },
+  "generated": "2026-12-20",
+  "manifestVersion": 1,
+  "note": "Starter scene list from the R4 first pass: scenes are defined, captures are empty. Each capture needs the M1 device in the device farm / reference host pool (status needs-device). The exit check R4.3 asks for the first 100 scenes; this list has 32.",
+  "review": "draft",
+  "scenes": [
+    {
+      "captures": [],
+      "category": "text",
+      "description": "Latin paragraph in the default sans-serif, serif and monospace families at 9-72px, regular/bold/italic",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "fonts",
+        "rasterizer",
+        "dpr",
+        "os"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "text-latin-sizes",
+      "status": "needs-device",
+      "switchSweeps": [],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "text",
+      "description": "Same corpus at fractional font sizes (12.5px, 13.333px, 15.75px) and letter-spacing 0.1px steps",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "rasterizer",
+        "subpixel-positioning",
+        "layout-units"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "text-latin-fractional-sizes",
+      "status": "needs-device",
+      "switchSweeps": [],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "text",
+      "description": "Chinese, Japanese and Korean paragraphs with system fallback fonts",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "fonts",
+        "fallback",
+        "rasterizer"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "text-cjk",
+      "status": "needs-device",
+      "switchSweeps": [],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "text",
+      "description": "Mixed-direction Arabic, Hebrew and Latin runs with shaping and bidi reordering",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "shaping",
+        "bidi",
+        "fonts"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "text-arabic-hebrew-bidi",
+      "status": "needs-device",
+      "switchSweeps": [],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "text",
+      "description": "Devanagari, Bengali and Tamil clusters",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "shaping",
+        "fonts"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "text-indic",
+      "status": "needs-device",
+      "switchSweeps": [],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "text",
+      "description": "Colour emoji (ZWJ sequences, skin tones, flags) at 16/32/64px",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "emoji-font",
+        "colour-glyphs"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "text-emoji",
+      "status": "needs-device",
+      "switchSweeps": [],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "text",
+      "description": "Text on opaque vs transparent vs transformed layers (LCD vs grayscale AA decision)",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "lcd-text-eligibility",
+        "compositing"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "text-on-transparent-layers",
+      "status": "needs-device",
+      "switchSweeps": [
+        "--disable-gpu-rasterization",
+        "--use-angle=d3d11",
+        "--use-angle=vulkan"
+      ],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "text",
+      "description": "Synthetic bold and oblique for fonts without those faces; text-shadow and -webkit-text-stroke",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "rasterizer",
+        "fonts"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "text-synthetic-styles",
+      "status": "needs-device",
+      "switchSweeps": [],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "layout",
+      "description": "Boxes with fractional widths/offsets, nested percentages and transforms; geometry also read back via getBoundingClientRect",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "layout-units",
+        "pixel-snapping"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "readBack": "tools/collectors/rendering-sources/probe/layout-units.html",
+      "scene": "layout-fractional-boxes",
+      "status": "needs-device",
+      "switchSweeps": [],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "layout",
+      "description": "0.5px/1px borders and outlines at each DPR, border-radius 0.5-10px",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "pixel-snapping",
+        "anti-aliasing",
+        "dpr"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "layout-borders-hairline",
+      "status": "needs-device",
+      "switchSweeps": [],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "layout",
+      "description": "Flex and grid tracks dividing 100px into 3 and 7 parts",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "layout-units",
+        "rounding"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "layout-flex-grid-rounding",
+      "status": "needs-device",
+      "switchSweeps": [],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "layout",
+      "description": "The fractional-boxes scene at browser zoom 90%, 110%, 125%",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "zoom",
+        "layout-units"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "layout-zoom",
+      "status": "needs-device",
+      "switchSweeps": [],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "canvas2d",
+      "description": "Canvas 2D strokes, fills, arcs, bezier curves, line joins/caps, dashed lines",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "anti-aliasing",
+        "gpu-path"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "canvas2d-paths",
+      "status": "needs-device",
+      "switchSweeps": [
+        "--disable-gpu-rasterization",
+        "--use-angle=d3d11",
+        "--use-angle=vulkan"
+      ],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "canvas2d",
+      "description": "fillText/strokeText with several fonts, sizes and textBaseline/textAlign values",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "rasterizer",
+        "fonts"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "canvas2d-text",
+      "status": "needs-device",
+      "switchSweeps": [
+        "--disable-gpu-rasterization",
+        "--use-angle=d3d11",
+        "--use-angle=vulkan"
+      ],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "canvas2d",
+      "description": "drawImage with smoothing on/off and quality levels; ctx.filter blur/drop-shadow",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "image-scaling",
+        "filters"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "canvas2d-images-filters",
+      "status": "needs-device",
+      "switchSweeps": [
+        "--disable-gpu-rasterization",
+        "--use-angle=d3d11",
+        "--use-angle=vulkan"
+      ],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "color",
+      "description": "Canvas with colorSpace display-p3 drawing out-of-sRGB colours; getImageData in srgb and display-p3",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "colour-management"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "canvas2d-p3",
+      "status": "needs-device",
+      "switchSweeps": [
+        "--force-color-profile=srgb",
+        "--force-color-profile=display-p3-d65"
+      ],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "webgl",
+      "description": "WebGL 1 and 2 triangles with antialias true/false, MSAA edges",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "gpu",
+        "driver",
+        "angle-backend"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "webgl-triangles-msaa",
+      "status": "needs-device",
+      "switchSweeps": [
+        "--disable-gpu-rasterization",
+        "--use-angle=d3d11",
+        "--use-angle=vulkan"
+      ],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "webgl",
+      "description": "Fragment shader precision bands (mediump vs highp), derivatives, sin/cos of large arguments",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "gpu",
+        "driver",
+        "angle-backend"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "webgl-precision",
+      "status": "needs-device",
+      "switchSweeps": [
+        "--disable-gpu-rasterization",
+        "--use-angle=d3d11",
+        "--use-angle=vulkan"
+      ],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "webgl",
+      "description": "Mipmapped and anisotropic texture filtering on a tilted plane",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "gpu",
+        "driver"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "webgl-texture-filtering",
+      "status": "needs-device",
+      "switchSweeps": [
+        "--disable-gpu-rasterization",
+        "--use-angle=d3d11",
+        "--use-angle=vulkan"
+      ],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "webgpu",
+      "description": "WebGPU render pass with MSAA 4x, sampler filtering and storage-texture write",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "gpu",
+        "dawn-backend"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "webgpu-basic",
+      "status": "needs-device",
+      "switchSweeps": [],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "color",
+      "description": "CSS color() display-p3 and rec2020 swatches, color-mix in oklch, gradients across gamut edges",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "colour-management",
+        "display-profile"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "color-css-wide-gamut",
+      "status": "needs-device",
+      "switchSweeps": [
+        "--force-color-profile=srgb",
+        "--force-color-profile=display-p3-d65"
+      ],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "color",
+      "description": "Long linear/radial/conic gradients (dithering and banding)",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "gpu-path",
+        "dithering"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "color-gradients-banding",
+      "status": "needs-device",
+      "switchSweeps": [
+        "--disable-gpu-rasterization",
+        "--use-angle=d3d11",
+        "--use-angle=vulkan"
+      ],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "images",
+      "description": "Same picture as PNG, JPEG (baseline/progressive), GIF, WebP (lossy/lossless), AVIF, JPEG XL",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "decoders",
+        "format-support"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "images-formats",
+      "status": "needs-device",
+      "switchSweeps": [],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "images",
+      "description": "JPEG/PNG with embedded sRGB, Display P3, Adobe RGB and v4 ICC profiles; untagged images",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "colour-management",
+        "decoders"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "images-icc-profiles",
+      "status": "needs-device",
+      "switchSweeps": [
+        "--force-color-profile=srgb",
+        "--force-color-profile=display-p3-d65"
+      ],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "images",
+      "description": "Up- and down-scaled images with image-rendering auto/pixelated/crisp-edges",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "image-scaling",
+        "gpu-path"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "images-scaling",
+      "status": "needs-device",
+      "switchSweeps": [],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "images",
+      "description": "Animated GIF/WebP/AVIF/APNG frozen on frame 0 and frame N via a paused timeline",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "decoders"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "images-animated-first-frame",
+      "status": "needs-device",
+      "switchSweeps": [],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "compositing",
+      "description": "mix-blend-mode and background-blend-mode, isolation, opacity groups",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "compositing",
+        "gpu-path"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "compositing-blend-modes",
+      "status": "needs-device",
+      "switchSweeps": [
+        "--disable-gpu-rasterization",
+        "--use-angle=d3d11",
+        "--use-angle=vulkan"
+      ],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "compositing",
+      "description": "CSS filter blur/drop-shadow/contrast and backdrop-filter",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "filters",
+        "gpu-path"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "compositing-filters",
+      "status": "needs-device",
+      "switchSweeps": [
+        "--disable-gpu-rasterization",
+        "--use-angle=d3d11",
+        "--use-angle=vulkan"
+      ],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "compositing",
+      "description": "3D transforms, perspective, backface-visibility, will-change layer promotion",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "compositing",
+        "anti-aliasing"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "compositing-transforms-3d",
+      "status": "needs-device",
+      "switchSweeps": [
+        "--disable-gpu-rasterization",
+        "--use-angle=d3d11",
+        "--use-angle=vulkan"
+      ],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "svg",
+      "description": "SVG shapes, strokes, markers, patterns, masks and clip paths",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "anti-aliasing",
+        "rasterizer"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "svg-basic",
+      "status": "needs-device",
+      "switchSweeps": [],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "native-theme",
+      "description": "Default buttons, inputs, selects, checkboxes, radios, ranges and scrollbars",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "native-theme",
+        "os",
+        "fonts"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "form-controls-default",
+      "status": "needs-device",
+      "switchSweeps": [],
+      "viewport": [
+        800,
+        600
+      ]
+    },
+    {
+      "captures": [],
+      "category": "native-theme",
+      "description": "Overflowing boxes with classic and overlay scrollbars, scrollbar-width/color",
+      "dpr": [
+        1,
+        1.25,
+        1.5
+      ],
+      "factors": [
+        "native-theme",
+        "os"
+      ],
+      "gpuPaths": [
+        "hardware",
+        "software"
+      ],
+      "scene": "scrollbars-overflow",
+      "status": "needs-device",
+      "switchSweeps": [],
+      "viewport": [
+        800,
+        600
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "26-30",
+      "path": "ui/display/display_switches.cc",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "9068-9071",
+      "path": "modules/libpref/init/StaticPrefList.yaml",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "160-190",
+      "path": "gpu/config/gpu_util.cc",
+      "repo": "chromium/src",
+      "revision": "159.0.8154.112"
+    },
+    {
+      "checked": "2026-12-20",
+      "kind": "source",
+      "lines": "141-210",
+      "path": "gfx/config/gfxConfigManager.cpp",
+      "repo": "mozilla-firefox/firefox",
+      "revision": "FIREFOX_162_0_1_RELEASE"
+    }
+  ]
+}
