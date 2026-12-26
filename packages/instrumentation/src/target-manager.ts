@@ -107,6 +107,7 @@ export class CdpTargetManager extends Emitter<TargetEvents> implements TargetTra
       url: info.url,
       parentId: parentTarget?.id ?? info.openerId,
       sessionId: event.sessionId,
+      ...(info.browserContextId === undefined ? {} : { browserContextId: info.browserContextId }),
       state: event.waitingForDebugger ? 'paused' : 'initialising',
       pausedOnStart: event.waitingForDebugger,
     };

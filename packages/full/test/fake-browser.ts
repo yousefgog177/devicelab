@@ -8,6 +8,11 @@
  * browser session) and one out-of-process iframe (on the page session, once the page sets auto-attach),
  * `Runtime.runIfWaitingForDebugger`, and `Page.createIsolatedWorld`. Worker sessions only know the `Runtime`,
  * `Target` and `Network` domains; anything else answers -32601 like a real worker.
+ *
+ * Browser contexts: `Target.createBrowserContext` / `disposeBrowserContext`, `Target.createTarget({ browserContextId })`
+ * (every target's `targetInfo.browserContextId`, `DEFAULT` for the default context), permissions per context
+ * (`Browser.setPermission({ browserContextId })`) and a cookie jar per context (`Network.setCookie`,
+ * `Network.getCookies`). Overrides are kept per target session, as a browser keeps them.
  */
 import { PassThrough } from 'node:stream';
 import type { BrowserLauncher, BrowserProcess, LaunchSpec } from '../src/session/process.js';
@@ -82,9 +87,18 @@ export class FakeBrowser implements BrowserProcess {
   private exit!: (v: { code: number | null; signal: string | null }) => void;
   private buf = '';
   private targetCount = 0;
-  private readonly overrides = new Map<string, Record<string, unknown>>();
+  /** Emulation overrides per target session: session -> method -> params. */
+  private readonly overrides = new Map<string, Map<string, Record<string, unknown>>>();
+  /** Browser contexts created: id -> createBrowserContext params. */
+  readonly contexts = new Map<string, Record<string, unknown>>();
+  /** Contexts disposed, in order. */
+  readonly disposed: string[] = [];
+  /** The browser context of each target session. */
+  private readonly sessionContext = new Map<string, string>();
+  /** Cookies per browser context: context -> name -> value. */
+  readonly cookies = new Map<string, Map<string, string>>();
   private readonly framed = new Set<string>();
-  /** Browser.setPermission calls: `origin|name` -> setting (`*` for every origin). */
+  /** Browser.setPermission calls: `context|origin|name` -> setting (`*` for every origin, `DEFAULT` context). */
   readonly permissions = new Map<string, string>();
   /** Per-session sensor overrides: type -> params of setSensorOverrideEnabled and the last reading. */
   private readonly sensors = new Map<string, { enabled: Record<string, unknown>; reading?: Record<string, unknown> }>();
@@ -151,11 +165,20 @@ export class FakeBrowser implements BrowserProcess {
       return;
     }
     if (m.sessionId && (m.method.startsWith('Emulation.') || m.method === 'Browser.setPermission')) {
-      this.overrides.set(m.method, m.params);
+      let own = this.overrides.get(m.sessionId);
+      if (!own) {
+        own = new Map();
+        this.overrides.set(m.sessionId, own);
+      }
+      own.set(m.method, m.params);
     }
     if (m.method === 'Browser.setPermission') {
       const name = (m.params.permission as { name: string }).name;
-      this.permissions.set(`${(m.params.origin as string | undefined) ?? '*'}|${name}`, m.params.setting as string);
+      const context = (m.params.browserContextId as string | undefined) ?? 'DEFAULT';
+      this.permissions.set(
+        `${context}|${(m.params.origin as string | undefined) ?? '*'}|${name}`,
+        m.params.setting as string,
+      );
     }
     if (m.method === 'Browser.setGlobalPrivacyControl') this.gpc = m.params.gpc as boolean;
     if (m.method === 'Page.addScriptToEvaluateOnNewDocument') {
@@ -177,14 +200,63 @@ export class FakeBrowser implements BrowserProcess {
           product: this.opts.product ?? 'Edg/159.0.4402.72',
           userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edg/159.0.4402.72',
         });
+      case 'Target.createBrowserContext': {
+        const browserContextId = `CTX${this.contexts.size + 1}`;
+        this.contexts.set(browserContextId, m.params);
+        return this.reply(m, { browserContextId });
+      }
+      case 'Target.disposeBrowserContext': {
+        const id = m.params.browserContextId as string;
+        if (!this.contexts.has(id)) {
+          return this.send({ id: m.id, error: { code: -32602, message: 'Failed to find context with id' } });
+        }
+        this.contexts.delete(id);
+        this.disposed.push(id);
+        this.cookies.delete(id);
+        for (const [session, context] of this.sessionContext) {
+          if (context !== id) continue;
+          this.sessionContext.delete(session);
+          this.send({ method: 'Target.detachedFromTarget', params: { sessionId: session } });
+        }
+        return this.reply(m);
+      }
+      case 'Target.closeTarget': {
+        const n = (m.params.targetId as string).slice(1);
+        for (const session of [`S${n}`, `W${n}`, `I${n}`]) {
+          if (!this.sessionContext.delete(session)) continue;
+          this.send({ method: 'Target.detachedFromTarget', params: { sessionId: session } });
+        }
+        return this.reply(m, { success: true });
+      }
+      case 'Network.setCookie': {
+        const context = this.sessionContext.get(m.sessionId ?? '') ?? 'DEFAULT';
+        let jar = this.cookies.get(context);
+        if (!jar) {
+          jar = new Map();
+          this.cookies.set(context, jar);
+        }
+        jar.set(m.params.name as string, m.params.value as string);
+        return this.reply(m, { success: true });
+      }
+      case 'Network.getCookies': {
+        const context = this.sessionContext.get(m.sessionId ?? '') ?? 'DEFAULT';
+        const jar = this.cookies.get(context) ?? new Map<string, string>();
+        return this.reply(m, { cookies: [...jar].map(([name, value]) => ({ name, value })) });
+      }
       case 'Target.createTarget': {
+        const browserContextId = (m.params.browserContextId as string | undefined) ?? 'DEFAULT';
+        if (browserContextId !== 'DEFAULT' && !this.contexts.has(browserContextId)) {
+          return this.send({ id: m.id, error: { code: -32602, message: 'Failed to find browser context' } });
+        }
         const targetId = `T${++this.targetCount}`;
+        const n = this.targetCount;
+        for (const session of [`S${n}`, `W${n}`, `I${n}`]) this.sessionContext.set(session, browserContextId);
         this.reply(m, { targetId });
         this.send({
           method: 'Target.attachedToTarget',
           params: {
-            sessionId: `S${this.targetCount}`,
-            targetInfo: { targetId, type: 'page', url: 'about:blank', attached: true },
+            sessionId: `S${n}`,
+            targetInfo: { targetId, type: 'page', url: 'about:blank', attached: true, browserContextId },
             waitingForDebugger: true,
           },
         });
@@ -192,8 +264,8 @@ export class FakeBrowser implements BrowserProcess {
         this.send({
           method: 'Target.attachedToTarget',
           params: {
-            sessionId: `W${this.targetCount}`,
-            targetInfo: { targetId: `WT${this.targetCount}`, type: 'worker' },
+            sessionId: `W${n}`,
+            targetInfo: { targetId: `WT${n}`, type: 'worker', browserContextId },
             waitingForDebugger: true,
           },
         });
@@ -211,7 +283,13 @@ export class FakeBrowser implements BrowserProcess {
             sessionId: sid,
             params: {
               sessionId: `I${n}`,
-              targetInfo: { targetId: `IT${n}`, type: 'iframe', url: 'https://frame.test/', attached: true },
+              targetInfo: {
+                targetId: `IT${n}`,
+                type: 'iframe',
+                url: 'https://frame.test/',
+                attached: true,
+                browserContextId: this.sessionContext.get(sid) ?? 'DEFAULT',
+              },
               waitingForDebugger: true,
             },
           });
@@ -263,10 +341,17 @@ export class FakeBrowser implements BrowserProcess {
           const origin = url.startsWith(PROBE_ORIGIN) ? PROBE_ORIGIN : 'null';
           const value =
             marker[1] === 'permissions'
-              ? { origin, permissions: this.permissionStates(origin, JSON.parse(marker[2] as string) as string[]) }
+              ? {
+                  origin,
+                  permissions: this.permissionStates(
+                    this.contextOf(m.sessionId),
+                    origin,
+                    JSON.parse(marker[2] as string) as string[],
+                  ),
+                }
               : {
                   origin,
-                  ...this.deviceValues(origin, JSON.parse(marker[2] as string)),
+                  ...this.deviceValues(m.sessionId, origin, JSON.parse(marker[2] as string)),
                   ...this.opts.deviceProbeOverride,
                 };
           return this.reply(m, { result: { type: 'object', value } });
@@ -295,11 +380,15 @@ export class FakeBrowser implements BrowserProcess {
         if (expr.startsWith('/*devicelab:site*/')) {
           const url = this.urls.get(m.sessionId ?? '') ?? 'about:blank';
           const origin = url.startsWith(PROBE_ORIGIN) ? PROBE_ORIGIN : 'null';
-          const values = { ...this.probeValues(), ...this.opts.probeOverride, ...this.opts.siteProbeOverride };
+          const values = {
+            ...this.probeValues(m.sessionId),
+            ...this.opts.probeOverride,
+            ...this.opts.siteProbeOverride,
+          };
           return this.reply(m, { result: { type: 'object', value: { origin, values } } });
         }
         return this.reply(m, {
-          result: { type: 'object', value: { ...this.probeValues(), ...this.opts.probeOverride } },
+          result: { type: 'object', value: { ...this.probeValues(m.sessionId), ...this.opts.probeOverride } },
         });
       }
       case 'Browser.close':
@@ -311,8 +400,16 @@ export class FakeBrowser implements BrowserProcess {
     }
   }
 
-  private probeValues(): Record<string, unknown> {
-    const o = (method: string) => this.overrides.get(method) ?? {};
+  private contextOf(sessionId: string | undefined): string {
+    return this.sessionContext.get(sessionId ?? '') ?? 'DEFAULT';
+  }
+
+  private override(sessionId: string | undefined, method: string): Record<string, unknown> | undefined {
+    return this.overrides.get(sessionId ?? '')?.get(method);
+  }
+
+  private probeValues(sessionId: string | undefined): Record<string, unknown> {
+    const o = (method: string) => this.override(sessionId, method) ?? {};
     const host = { hardwareConcurrency: 8, locale: 'en-US', timeZone: 'UTC', ...this.opts.host };
     const metrics = o('Emulation.setDeviceMetricsOverride');
     const media = (o('Emulation.setEmulatedMedia').features as { name: string; value: string }[] | undefined) ?? [];
@@ -350,30 +447,33 @@ export class FakeBrowser implements BrowserProcess {
     };
   }
 
-  private permissionState(origin: string, name: string): string {
+  private permissionState(context: string, origin: string, name: string): string {
     if (origin === 'null') return 'denied';
-    return this.permissions.get(`${origin}|${name}`) ?? this.permissions.get(`*|${name}`) ?? 'prompt';
+    return (
+      this.permissions.get(`${context}|${origin}|${name}`) ?? this.permissions.get(`${context}|*|${name}`) ?? 'prompt'
+    );
   }
 
-  private permissionStates(origin: string, names: string[]): Record<string, string> {
+  private permissionStates(context: string, origin: string, names: string[]): Record<string, string> {
     return Object.fromEntries(
       names.map((n) => [
         n,
-        this.opts.permissionErrors?.includes(n) ? 'error: TypeError' : this.permissionState(origin, n),
+        this.opts.permissionErrors?.includes(n) ? 'error: TypeError' : this.permissionState(context, origin, n),
       ]),
     );
   }
 
   /** What the device read-back sees on the probe origin, computed from the overrides and switches received. */
   private deviceValues(
+    sessionId: string | undefined,
     origin: string,
     spec: { geolocation: boolean; sensors: { type: string; reading: boolean }[]; media: boolean; settings: string[] },
   ): Record<string, unknown> {
     const out: Record<string, unknown> = {};
     if (spec.geolocation) {
-      const g = this.overrides.get('Emulation.setGeolocationOverride');
+      const g = this.override(sessionId, 'Emulation.setGeolocationOverride');
       out.geolocation =
-        this.permissionState(origin, 'geolocation') !== 'granted'
+        this.permissionState(this.contextOf(sessionId), origin, 'geolocation') !== 'granted'
           ? { error: 1, message: 'User denied Geolocation' }
           : g
             ? { altitude: null, altitudeAccuracy: null, heading: null, speed: null, ...g }

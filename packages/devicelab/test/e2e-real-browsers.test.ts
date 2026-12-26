@@ -163,7 +163,11 @@ function options(
 
 /** Opens the local page through the environment and reads what the page itself sees once it has loaded. */
 async function viewPage(env: Environment): Promise<PageView> {
-  const page = await env.newPage(pageUrl);
+  return viewPageOf(env, await env.newPage(pageUrl));
+}
+
+/** Evaluates in a page of the environment's browser (any of its contexts) once the local page has loaded. */
+async function pageEvaluator(env: Environment, page: { sessionId: string }) {
   const cdp = env.session?.cdp;
   if (!cdp) throw new Error('no session');
   const evaluate = async <T>(expression: string) =>
@@ -179,7 +183,11 @@ async function viewPage(env: Environment): Promise<PageView> {
     if (Date.now() > deadline) throw new Error(`${pageUrl} did not load`);
     await new Promise((r) => setTimeout(r, 100));
   }
-  return evaluate<PageView>(PAGE_PROBE);
+  return evaluate;
+}
+
+async function viewPageOf(env: Environment, page: { sessionId: string }): Promise<PageView> {
+  return (await pageEvaluator(env, page))<PageView>(PAGE_PROBE);
 }
 
 /** Closes the environment and checks the teardown: report returned, process exited, session root removed. */
@@ -327,6 +335,121 @@ describe.skipIf(!E2E || !existsSync(EDGE))('e2e: launch() on the installed Micro
       expect(doc.engine.browser.build).toBe('stock');
       expect(doc.phase).toBe('session');
       expect(doc.session.endedAt).toBeTypeOf('string');
+    },
+    TIMEOUT,
+  );
+});
+
+describe.skipIf(!E2E || !existsSync(EDGE))('e2e: two browser contexts in one installed Microsoft Edge', () => {
+  it(
+    'each context reads back its own locale, time zone and screen; cookies and storage do not leak',
+    async () => {
+      const launcher = new TrackingLauncher();
+      const env = await launch(PROFILE, options(EDGE, launcher));
+      let berlinView: PageView;
+      let tokyoView: PageView;
+      let launchView: PageView;
+      let berlinReport: Report;
+      let tokyoReport: Report;
+      let cookies: { berlin: string; tokyo: string; launch: string };
+      let storage: { berlin: string | null; tokyo: string | null };
+      try {
+        const berlin = await env.newContext({
+          locale: 'de-DE',
+          timezone: 'Europe/Berlin',
+          display: { ref: 'display/1080p-100pct' },
+        });
+        const tokyo = await env.newContext({
+          locale: 'ja-JP',
+          timezone: 'Asia/Tokyo',
+          display: { ref: 'display/4k-150pct' },
+          browser: { settings: { languages: ['ja-JP'] } },
+        });
+        expect(launcher.processes).toHaveLength(1);
+        expect(berlin.browserContextId).not.toBe(tokyo.browserContextId);
+
+        const berlinPage = await berlin.newPage(pageUrl);
+        const tokyoPage = await tokyo.newPage(pageUrl);
+        berlinView = await viewPageOf(env, berlinPage);
+        tokyoView = await viewPageOf(env, tokyoPage);
+        launchView = await viewPage(env);
+
+        // Same origin in both contexts: a cookie and localStorage written in one are not in the other.
+        const inBerlin = await pageEvaluator(env, berlinPage);
+        const inTokyo = await pageEvaluator(env, tokyoPage);
+        await inBerlin("document.cookie = 'ctx=berlin; path=/'; localStorage.setItem('ctx', 'berlin'); true");
+        await inTokyo("document.cookie = 'other=tokyo; path=/'; true");
+        const launchEval = await pageEvaluator(env, await env.newPage(pageUrl));
+        cookies = {
+          berlin: await inBerlin<string>('document.cookie'),
+          tokyo: await inTokyo<string>('document.cookie'),
+          launch: await launchEval<string>('document.cookie'),
+        };
+        storage = {
+          berlin: await inBerlin<string | null>("localStorage.getItem('ctx')"),
+          tokyo: await inTokyo<string | null>("localStorage.getItem('ctx')"),
+        };
+        berlinReport = await berlin.close();
+        tokyoReport = await tokyo.close();
+      } finally {
+        await closeAndCheck(env, launcher);
+      }
+
+      // What each context's page sees: its own profile values, in one browser.
+      expect(berlinView.locale).toBe('de-DE');
+      expect(berlinView.timeZone).toBe('Europe/Berlin');
+      expect(berlinView.screen).toEqual({ width: 1920, height: 1080 });
+      expect(berlinView.devicePixelRatio).toBe(1);
+      expect(tokyoView.locale).toBe('ja-JP');
+      expect(tokyoView.timeZone).toBe('Asia/Tokyo');
+      expect(tokyoView.screen).toEqual({ width: 2560, height: 1440 });
+      expect(tokyoView.devicePixelRatio).toBe(1.5);
+      expect(launchView.timeZone).toBe('America/New_York');
+      expect(launchView.screen).toEqual({ width: 2048, height: 1152 });
+      // The accept-language preference is browser-wide: the Tokyo context's languages stay the browser's.
+      expect(tokyoView.languages).toEqual(launchView.languages);
+      expect(cookies).toEqual({ berlin: 'ctx=berlin', tokyo: 'other=tokyo', launch: '' });
+      expect(storage).toEqual({ berlin: 'berlin', tokyo: null });
+
+      // Each context's report: its own read-back evidence, honest statuses, browser-wide values marked.
+      for (const [report, locale, timezone, screen] of [
+        [berlinReport, 'de-DE', 'Europe/Berlin', { width: 1920, height: 1080 }],
+        [tokyoReport, 'ja-JP', 'Asia/Tokyo', { width: 2560, height: 1440 }],
+      ] as const) {
+        expectHonestStatuses(report);
+        expect(report.entry('locale')).toMatchObject({ status: 'exact', observed: locale });
+        expect(report.entry('timezone')).toMatchObject({ status: 'exact', observed: timezone });
+        expect(report.entry('display.screen')).toMatchObject({ status: 'exact', observed: screen });
+        expect(report.toJSON().context).toMatchObject({ isolation: 'context', browserProfile: PROFILE });
+      }
+      const languages = tokyoReport.entry('browser.settings.languages');
+      expect(languages).toMatchObject({ status: 'approximate', reason: { code: 'mechanism-limited' } });
+      expect(languages?.reason?.detail).toMatch(/intl\.accept_languages/);
+      expect(env.report().toJSON().automation.contexts).toEqual({ isolation: 'context', count: 2 });
+      // Printed for the record of what one real Edge showed.
+      console.log(
+        JSON.stringify({
+          berlin: {
+            locale: berlinView.locale,
+            timeZone: berlinView.timeZone,
+            screen: berlinView.screen,
+            dpr: berlinView.devicePixelRatio,
+            languages: berlinView.languages,
+          },
+          tokyo: {
+            locale: tokyoView.locale,
+            timeZone: tokyoView.timeZone,
+            screen: tokyoView.screen,
+            dpr: tokyoView.devicePixelRatio,
+            languages: tokyoView.languages,
+          },
+          launch: { timeZone: launchView.timeZone, screen: launchView.screen },
+          cookies,
+          storage,
+          berlinSummary: berlinReport.summary(),
+          tokyoBrowserWide: tokyoReport.toJSON().context?.browserWide.map((d) => `${d.field} ${d.effect} ${d.via}`),
+        }),
+      );
     },
     TIMEOUT,
   );

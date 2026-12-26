@@ -144,6 +144,7 @@ export { planUserAgent, type UserAgentPlanContext, userAgentDifferences } from '
 export { cssPixels, effectiveGpuPart, fullProfileFromResolved, isResolvedProfile } from './profile.js';
 export {
   type AppliedReport,
+  type ContextReport,
   type EntriesOptions,
   entriesFromPlan,
   type ReportEntry,
@@ -160,6 +161,16 @@ export {
   type WrittenConfig,
   writeLaunchConfig,
 } from './session/config-writer.js';
+// Session
+export {
+  applyContextSplit,
+  type BrowserWideDifference,
+  CONTEXT_SCOPED_BROWSER_COMMANDS,
+  type ContextIncompatibility,
+  type ContextPlanSplit,
+  type InheritedSetting,
+  splitContextPlan,
+} from './session/contexts.js';
 export {
   applyKeyboardReadback,
   KEYBOARD_READBACK_EXPRESSION,
@@ -168,9 +179,10 @@ export {
   layoutMapDifferences,
   readKeyboardLayout,
 } from './session/keyboard-readback.js';
-// Session
 export {
   applyInitResults,
+  type ContextOptions,
+  type FullContext,
   type FullSession,
   type SessionInstrumentation,
   type SessionOptions,

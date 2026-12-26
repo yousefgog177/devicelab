@@ -227,6 +227,33 @@ describe('CdpTargetManager', () => {
     expect(errors).toEqual(['hook failed']);
   });
 
+  it('records the browser context of each target, so the apply hook can tell contexts apart', async () => {
+    const seen: [string, string | undefined][] = [];
+    const { server, manager } = await setup({
+      apply: ({ target }) => {
+        seen.push([target.id, target.browserContextId]);
+      },
+    });
+    await manager.start();
+    server.event('Target.attachedToTarget', {
+      sessionId: 'S-a',
+      targetInfo: { ...targetInfo('A', 'page'), browserContextId: 'CTX-A' },
+      waitingForDebugger: true,
+    });
+    server.event('Target.attachedToTarget', {
+      sessionId: 'S-plain',
+      targetInfo: targetInfo('P', 'page'),
+      waitingForDebugger: true,
+    });
+    await until(() => manager.targets().length === 2 && manager.targets().every((t) => t.state === 'running'));
+    expect(seen.sort()).toEqual([
+      ['A', 'CTX-A'],
+      ['P', undefined],
+    ]);
+    expect(manager.target('A')?.browserContextId).toBe('CTX-A');
+    expect(manager.target('P') && 'browserContextId' in (manager.target('P') as object)).toBe(false);
+  });
+
   it('tracks detach (rejecting that session’s commands), crashes and URL changes', async () => {
     let session: import('../src/index.js').CdpSession | undefined;
     const { server, manager, connection } = await setup({

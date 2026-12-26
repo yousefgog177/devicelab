@@ -26,6 +26,7 @@ import {
   cachePlatform,
   detectInstalledBrowsers,
   executableVersion,
+  type FullContext,
   type FullSession,
   type HostGpu,
   type HostInfo,
@@ -45,7 +46,7 @@ import {
 } from '@devicelab/full';
 import type { LiteClock, LitePage, LitePlatform, LiteSession } from '@devicelab/lite';
 import type { WindowsJobOptions } from '@devicelab/perf';
-import type { Repository, Resolution } from '@devicelab/profiles';
+import { type Repository, Resolution } from '@devicelab/profiles';
 import type { ProfileLayer } from '@devicelab/schema';
 import {
   applyCaptureEvidence,
@@ -152,6 +153,13 @@ export interface LaunchOptions {
   evidence?: EvidenceConfig;
   /** Cancels the launch, and closes the session if it already started. */
   signal?: AbortSignal;
+  /**
+   * What `env.newContext()` opens (plans/13 §5.3, full engine): `'context'` (default) a browser context in this
+   * browser (own cookies, storage, cache and permissions; DNS cache, GPU process, shader cache and network service
+   * shared); `'browser'` a browser of its own for every context (cold DNS, shader cache and network service, every
+   * profile value applied as at launch). The report's `automation.contexts` records the level.
+   */
+  isolation?: 'context' | 'browser';
   /** The configuration file layer: a path, an object, or `false` for none (default: `devicelab.config.*` in cwd). */
   config?: string | DeviceLabConfig | false;
   /** Base directory for relative paths and the configuration file search; default `process.cwd()`. */
@@ -265,9 +273,66 @@ export interface Environment extends AsyncDisposable {
    * only when every check for it matched. Throws in a dry run.
    */
   verifyNetwork(targets: readonly NetworkCheckTarget[], options?: NetworkCheckOptions): Promise<NetworkCheckResult>;
+  /**
+   * Opens an isolated session in this browser (plans/13 §5): a browser context with its own cookies, storage, cache
+   * and permissions, and its own profile where the browser allows it per context. `profileOrOverrides` is a profile
+   * (an id, a file path, or a resolved profile) or an overrides layer on the launch profile (merged over the launch
+   * overrides); without it the context has the launch profile. Per-context values (device metrics, locale, time zone,
+   * media features, touch, geolocation, permissions, user agent and client hints, network conditions, the GPU values
+   * and keyboard scripts, a proxy server) are the context's; per-process values (switches, policies, preferences,
+   * resource limits, the browser's defaults) stay the browser's, and the context's report marks every one its
+   * profile changes `approximate` (`mechanism-limited`, naming the browser-wide value). A profile for another browser,
+   * version, channel or build is refused (`EB_ENGINE_UNAVAILABLE`), as is any browser-wide difference with
+   * `browserWide: 'refuse'`. With `isolation: 'browser'` at launch, each context is a browser of its own instead.
+   * Throws in a dry run.
+   */
+  newContext(profileOrOverrides?: ContextProfile, options?: NewContextOptions): Promise<EnvironmentContext>;
   /** The applied report. */
   report(): Report;
-  /** Closes the browser and removes the session root; returns the final report. Idempotent. */
+  /** Closes the browser (and every open context) and removes the session root; returns the final report. Idempotent. */
+  close(): Promise<Report>;
+}
+
+/** A context's profile: a profile id or file path, a resolved profile, or an overrides layer on the launch profile. */
+export type ContextProfile = string | Resolution | ProfileLayer;
+
+export interface NewContextOptions {
+  /** Overrides on the profile given as `profileOrOverrides` (an id, path or profile object). */
+  overrides?: ProfileLayer;
+  /** A profile object (not an overrides layer) for the context. */
+  profile?: ProfileInput;
+  /**
+   * When the context's profile asks for per-process values other than the browser's: `'approximate'` (default)
+   * opens the context and marks them; `'refuse'` throws `EB_ENGINE_UNAVAILABLE`. Ignored with `isolation: 'browser'`.
+   */
+  browserWide?: 'approximate' | 'refuse';
+}
+
+/**
+ * An isolated session of a full-mode environment (`env.newContext()`): its own pages, cookies, storage and
+ * permissions, its own profile where the browser allows it, and its own applied report and read-back.
+ */
+export interface EnvironmentContext extends AsyncDisposable {
+  /** Context id (`<session id>-c<n>`; with `isolation: 'browser'`, the session id of its own browser). */
+  readonly id: string;
+  /** `'context'`: a browser context of the environment's browser; `'browser'`: a browser of its own. */
+  readonly isolation: 'context' | 'browser';
+  /** The CDP browser context id; undefined with `isolation: 'browser'`. */
+  readonly browserContextId: string | undefined;
+  readonly profile: Resolution;
+  readonly plan: LaunchPlan;
+  /** @devicelab/full's context (`isolation: 'context'`). */
+  readonly context: FullContext | undefined;
+  /** @devicelab/full's session of the context's own browser (`isolation: 'browser'`). */
+  readonly session: FullSession | undefined;
+  /** Opens a page in the context with its profile applied before the page runs. */
+  newPage(url?: string): Promise<FullPageHandle>;
+  /**
+   * The context's applied report: its own entries, read-back evidence and init results; `context` names the browser's
+   * launch profile, the browser-wide differences and the inherited browser-wide settings.
+   */
+  report(): Report;
+  /** Disposes the context (its pages, cookies and storage go); returns its final report. Idempotent. */
   close(): Promise<Report>;
 }
 
@@ -610,13 +675,13 @@ export async function launch(profile: ProfileInput | undefined, options: LaunchO
 
   const hooks = options.hooks ?? {};
   const found = await findBrowser(plan, config, hooks);
+  // Contexts (env.newContext) are planned with the same options as the browser they run in.
+  const runningPlanOptions: PlanOptions = { ...planOptions };
   if (found.source !== 'cache') {
     const running = await runningBrowser(plan, found, config, hooks);
-    plan = planLaunch(resolution.resolved, {
-      ...planOptions,
-      executablePath: found.executablePath,
-      ...(running ? { hostBrowser: running } : {}),
-    });
+    runningPlanOptions.executablePath = found.executablePath;
+    if (running) runningPlanOptions.hostBrowser = running;
+    plan = planLaunch(resolution.resolved, runningPlanOptions);
   }
   aborted(options.signal);
   // Opt-in: the job helper starts (and compiles) before the browser; it starts the browser inside the job.
@@ -639,6 +704,15 @@ export async function launch(profile: ProfileInput | undefined, options: LaunchO
     await executor?.container.dispose().catch(() => undefined);
     throw e;
   });
+  const { overrides: _launchOverrides, ...ownOptions } = options;
+  const contextSupport: ContextSupport = {
+    isolation: options.isolation ?? 'context',
+    resolve: (profileOrOverrides, contextOptions) =>
+      resolveContextProfile(input, options, repository, cwd, profileOrOverrides, contextOptions),
+    plan: (contextResolution) => planLaunch(contextResolution.resolved, runningPlanOptions),
+    launchOwn: (contextResolution) =>
+      launch(contextResolution, { ...ownOptions, engine: 'full', isolation: 'browser', dryRun: false }),
+  };
   return sessionEnvironment(
     resolution,
     { ...plan, performance },
@@ -648,7 +722,73 @@ export async function launch(profile: ProfileInput | undefined, options: LaunchO
     found,
     options.signal,
     executor,
+    contextSupport,
   );
+}
+
+/** What `env.newContext()` needs from `launch()`: the profile resolution and planning of the launch. */
+interface ContextSupport {
+  isolation: 'context' | 'browser';
+  resolve(profileOrOverrides: ContextProfile | undefined, options: NewContextOptions): Promise<Resolution>;
+  plan(resolution: Resolution): LaunchPlan;
+  /** `isolation: 'browser'`: a browser of the context's own. */
+  launchOwn(resolution: Resolution): Promise<Environment>;
+}
+
+/** Shallow-recursive merge of two overrides layers: objects merge key by key, anything else is replaced. */
+function mergeLayers(base: ProfileLayer | undefined, top: ProfileLayer): ProfileLayer {
+  if (base === undefined) return top;
+  const merge = (a: unknown, b: unknown): unknown => {
+    if (typeof a !== 'object' || a === null || Array.isArray(a)) return b;
+    if (typeof b !== 'object' || b === null || Array.isArray(b)) return b;
+    const out: Record<string, unknown> = { ...(a as Record<string, unknown>) };
+    for (const [k, v] of Object.entries(b as Record<string, unknown>)) out[k] = merge(out[k], v);
+    return out;
+  };
+  return merge(base, top) as ProfileLayer;
+}
+
+/**
+ * The context's resolved profile: a profile (id, path, resolved, or `options.profile`) with `options.overrides`, or
+ * the launch profile with the launch overrides and the given overrides layer on top. Rules run as at launch.
+ */
+async function resolveContextProfile(
+  launchInput: ProfileInput,
+  launchOptions: LaunchOptions,
+  repository: Repository,
+  cwd: string,
+  profileOrOverrides: ContextProfile | undefined,
+  options: NewContextOptions,
+): Promise<Resolution> {
+  const given =
+    options.profile ??
+    (typeof profileOrOverrides === 'string' || profileOrOverrides instanceof Resolution
+      ? profileOrOverrides
+      : undefined);
+  if (given !== undefined) {
+    return resolveProfileInput(given, {
+      repository,
+      cwd,
+      ...(options.overrides === undefined ? {} : { overrides: options.overrides }),
+    });
+  }
+  const layer = mergeLayers(
+    mergeLayers(launchOptions.overrides, (profileOrOverrides as ProfileLayer | undefined) ?? {}),
+    options.overrides ?? {},
+  );
+  if (launchInput instanceof Resolution) {
+    if (Object.keys(layer).length === 0) return launchInput;
+    throw devicelabError(
+      'EB_CONFIG_INVALID',
+      `the environment was launched with the resolved profile ${launchInput.id}; overrides cannot be applied to it`,
+      { fix: 'pass the context a profile id or a resolved profile instead of an overrides layer' },
+    );
+  }
+  return resolveProfileInput(launchInput, {
+    repository,
+    cwd,
+    ...(Object.keys(layer).length === 0 ? {} : { overrides: layer }),
+  });
 }
 
 function dryRunEnvironment(
@@ -682,6 +822,11 @@ function dryRunEnvironment(
         fix: 'launch without dryRun to start the browser',
       });
     },
+    newContext: async () => {
+      throw devicelabError('EB_BROWSER_LAUNCH', 'a dry-run environment has no browser to open a context in', {
+        fix: 'launch without dryRun to start the browser',
+      });
+    },
     report: () => report,
     close: async () => report,
     [Symbol.asyncDispose]: async () => undefined,
@@ -696,7 +841,8 @@ function sessionEnvironment(
   session: FullSession,
   found: FoundBrowser,
   signal: AbortSignal | undefined,
-  executor?: { applied: () => PerfApplied; verify: () => Promise<void> },
+  executor: { applied: () => PerfApplied; verify: () => Promise<void> } | undefined,
+  contextSupport: ContextSupport,
 ): Environment {
   const applied = executor?.applied();
   const warnings =
@@ -743,10 +889,110 @@ function sessionEnvironment(
   // With a store, the read-back's evidence is persisted as soon as the session has started.
   if (store) buildDocument();
   let closing: Promise<Report> | undefined;
+  // Contexts with a browser of their own (`isolation: 'browser'`) close with the environment.
+  const ownBrowsers = new Set<EnvironmentContext>();
+  let ownCount = 0;
   const close = () => {
     // perf.apply: every process of the browser's tree is checked against the job while the browser still runs.
-    closing ??= (executor ? executor.verify() : Promise.resolve()).then(() => session.close()).then(build);
+    closing ??= Promise.all([...ownBrowsers].map((c) => c.close().catch(() => undefined)))
+      .then(() => (executor ? executor.verify() : Promise.resolve()))
+      .then(() => session.close())
+      .then(build);
     return closing;
+  };
+  const fullPage = (
+    page: { targetId: string; sessionId: string },
+    keyboardOf: (sessionId: string) => SessionKeyboard,
+  ) => {
+    let keyboard: SessionKeyboard | undefined;
+    return {
+      ...page,
+      // Created on first use, so a page of a profile without layout tables opens normally.
+      get keyboard() {
+        keyboard ??= keyboardOf(page.sessionId);
+        return keyboard;
+      },
+    };
+  };
+  const newContext = async (
+    profileOrOverrides?: ContextProfile,
+    options: NewContextOptions = {},
+  ): Promise<EnvironmentContext> => {
+    if (closing) {
+      throw devicelabError('EB_BROWSER_LAUNCH', 'the session is closed', { fix: 'open contexts before close()' });
+    }
+    const contextProfile = await contextSupport.resolve(profileOrOverrides, options);
+    if (contextSupport.isolation === 'browser') {
+      const own = await contextSupport.launchOwn(contextProfile);
+      ownCount += 1;
+      const ownReport = () => {
+        const doc = own.report().toJSON();
+        doc.automation.contexts = { isolation: 'browser', count: 1 };
+        return new Report(doc);
+      };
+      let ownClosing: Promise<Report> | undefined;
+      const handle: EnvironmentContext = {
+        id: own.id ?? `${session.id}-b${ownCount}`,
+        isolation: 'browser',
+        browserContextId: undefined,
+        profile: contextProfile,
+        plan: own.plan,
+        context: undefined,
+        session: own.session,
+        newPage: (url) => own.newPage(url),
+        report: ownReport,
+        close: () => {
+          ownClosing ??= (async () => {
+            ownBrowsers.delete(handle);
+            await own.close();
+            return ownReport();
+          })();
+          return ownClosing;
+        },
+        [Symbol.asyncDispose]: async () => {
+          await handle.close();
+        },
+      };
+      ownBrowsers.add(handle);
+      return handle;
+    }
+    const contextPlan = contextSupport.plan(contextProfile);
+    const fullContext = await session.newContext(contextPlan, {
+      ...(options.browserWide === undefined ? {} : { browserWide: options.browserWide }),
+      basisOf: (field) => reportBasis(contextProfile, field).basis,
+    });
+    const buildContext = () =>
+      new Report(
+        buildReportDocument({
+          resolution: contextProfile,
+          plan: contextPlan,
+          engine,
+          config,
+          session: fullContext.report(),
+          executablePath: found.executablePath,
+          warnings,
+        }),
+      );
+    let contextClosing: Promise<Report> | undefined;
+    const handle: EnvironmentContext = {
+      id: fullContext.id,
+      isolation: 'context',
+      browserContextId: fullContext.browserContextId,
+      profile: contextProfile,
+      plan: contextPlan,
+      context: fullContext,
+      session: undefined,
+      newPage: async (url) => fullPage(await fullContext.newPage(url), (sid) => fullContext.keyboard(sid)),
+      report: buildContext,
+      close: () => {
+        contextClosing ??= fullContext.close().then(buildContext);
+        return contextClosing;
+      },
+      [Symbol.asyncDispose]: async () => {
+        await handle.close();
+      },
+    };
+    return handle;
   };
   signal?.addEventListener('abort', () => void close().catch(() => undefined), { once: true });
   return {
@@ -757,18 +1003,8 @@ function sessionEnvironment(
     plan,
     config,
     session,
-    newPage: async (url) => {
-      const page = await session.newPage(url);
-      let keyboard: SessionKeyboard | undefined;
-      return {
-        ...page,
-        // Created on first use, so a page of a profile without layout tables opens normally.
-        get keyboard() {
-          keyboard ??= session.keyboard(page.sessionId);
-          return keyboard;
-        },
-      };
-    },
+    newPage: async (url) => fullPage(await session.newPage(url), (sid) => session.keyboard(sid)),
+    newContext,
     capture: async (options = {}) => {
       if (closing) {
         throw devicelabError('EB_BROWSER_LAUNCH', 'the session is closed', { fix: 'capture before close()' });

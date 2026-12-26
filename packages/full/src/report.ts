@@ -21,6 +21,7 @@ import {
   type ReportEntry as SchemaReportEntry,
   STATUS_RANK,
 } from '@devicelab/schema';
+import type { BrowserWideDifference, InheritedSetting } from './session/contexts.js';
 import type { BrowserBuild, LaunchPlan, MechanismKind, PlanEntry } from './types.js';
 
 export type { ReportMechanism } from '@devicelab/schema';
@@ -44,11 +45,33 @@ export interface AppliedReport {
     protocol: 'cdp';
     transport: 'pipe' | 'websocket';
     launchSwitches: { switch: string; fields: string[] }[];
+    /**
+     * Browser contexts (plans/13 §5.3): `context` isolation, with the number of contexts opened in this browser (a
+     * context's own report counts itself, 1). Absent until a context is opened.
+     */
+    contexts?: { isolation: 'context' | 'browser'; count: number };
   };
+  /**
+   * A browser context's report (FullSession.newContext): the context, the profile the browser was launched with, the
+   * per-context proxy, the context profile's values that are browser-wide and differ (`approximate` or noted in
+   * `entries`), and the launch profile's browser-wide settings the context inherits.
+   */
+  context?: ContextReport;
   /** Per-command init results (@devicelab/instrumentation `InitApplier`): one per command and target. */
   init?: InitCommandResult[];
   summary: Record<ReportStatus, number>;
   warnings: string[];
+}
+
+export interface ContextReport {
+  id: string;
+  browserContextId: string;
+  isolation: 'context';
+  /** Id of the profile the shared browser was launched with: its per-process values apply to this context. */
+  browserProfile: string;
+  proxy?: { server: string; bypassList?: string };
+  browserWide: BrowserWideDifference[];
+  inherited: InheritedSetting[];
 }
 
 /** ADR 0010 section 6 mapping from the planner's mechanism kinds. */

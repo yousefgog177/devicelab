@@ -16,6 +16,7 @@
  */
 import {
   type BrowserBuild,
+  type ContextReport,
   entriesFromPlan,
   type AppliedReport as FullAppliedReport,
   type ReportEntry as FullReportEntry,
@@ -121,7 +122,17 @@ export interface AppliedReportDocument {
     protocol: 'cdp' | 'none';
     transport: 'pipe' | 'websocket' | 'in-process';
     launchSwitches: { switch: string; fields: string[] }[];
+    /**
+     * Isolation level of `env.newContext()` (plans/13 §5.3): `context` (browser contexts of one browser, with the
+     * number opened) or `browser` (a browser of the context's own). Absent until a context is opened.
+     */
+    contexts?: { isolation: 'context' | 'browser'; count: number };
   };
+  /**
+   * The report of a context (`env.newContext()`): the browser's launch profile, the context profile's browser-wide
+   * values that differ (`approximate` / `mechanism-limited`, or noted) and the browser-wide settings it inherits.
+   */
+  context?: ContextReport;
   /** Lite engine: feature gating of the probed window (counts and the ids removed and missing). */
   surface?: SurfaceReport;
   notes: string[];
@@ -260,6 +271,7 @@ export function buildReportDocument(input: ReportInput): AppliedReportDocument {
     ...(input.performance ? { performance: structuredClone(input.performance.plan) } : {}),
     ...(input.performance?.applied ? { performanceApplied: structuredClone(input.performance.applied) } : {}),
     summary: countStatuses(entries),
+    ...(session?.context ? { context: structuredClone(session.context) } : {}),
     automation: session?.automation ?? {
       protocol: 'cdp',
       transport,

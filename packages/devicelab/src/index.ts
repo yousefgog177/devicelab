@@ -87,8 +87,10 @@ export {
 } from './evidence.js';
 export {
   type AnyEnvironment,
+  type ContextProfile,
   type DeviceLabLaunchPlan,
   type Environment,
+  type EnvironmentContext,
   type FullEngineHooks,
   type FullEnvironment,
   type FullLaunchOptions,
@@ -98,6 +100,7 @@ export {
   type LiteLaunchOptions,
   type LitePageHandle,
   launch,
+  type NewContextOptions,
   type PageHandle,
   type PerfLaunchOptions,
   parseHostGpu,

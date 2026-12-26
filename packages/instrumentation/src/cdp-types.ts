@@ -49,6 +49,11 @@ export interface CdpCommands {
     params: { url: string; browserContextId?: string; newWindow?: boolean; background?: boolean };
     result: { targetId: string };
   };
+  'Target.createBrowserContext': {
+    params: { disposeOnDetach?: boolean; proxyServer?: string; proxyBypassList?: string };
+    result: { browserContextId: string };
+  };
+  'Target.disposeBrowserContext': { params: { browserContextId: string }; result: Empty };
   'Target.closeTarget': { params: { targetId: string }; result: { success: boolean } };
   'Runtime.runIfWaitingForDebugger': { params: Empty; result: Empty };
   'Runtime.enable': { params: Empty; result: Empty };

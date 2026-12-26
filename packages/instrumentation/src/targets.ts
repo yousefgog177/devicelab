@@ -10,6 +10,11 @@ export interface TrackedTarget {
   parentId: string | undefined;
   /** CDP session id; undefined for BiDi. */
   sessionId: string | undefined;
+  /**
+   * CDP browser context the target belongs to (`targetInfo.browserContextId`: the default context's id, or one made
+   * with `Target.createBrowserContext`). Undefined for BiDi targets and when the browser did not name one.
+   */
+  browserContextId?: string;
   state: TargetState;
   /** True when the target was paused before its first script and resumed by devicelab after the apply hook. */
   pausedOnStart: boolean;
