@@ -153,7 +153,14 @@ describe('fonts parts', () => {
       files: { family: string; file: string; sha256: string }[];
     };
     expect(d.os).toBe('windows-11-26300');
-    expect(d.families).toEqual(inventory.families);
+    // Limited to the families that ship with Windows (the harvest's os-font-families.json); application fonts such
+    // as Agency FB stay out.
+    const shipped = new Set(
+      readJson<{ families: string[] }>('research/os/harvest/windows-11-26300/os-font-families.json').families,
+    );
+    expect(d.families).toEqual(inventory.families.filter((f) => shipped.has(f)));
+    expect(d.families).not.toContain('Agency FB');
+    expect(d.files.some((f) => f.family === 'Agency FB')).toBe(false);
     const arial = d.files.find((f) => f.file === 'arial.ttf');
     expect(arial).toEqual({
       family: 'Arial',
