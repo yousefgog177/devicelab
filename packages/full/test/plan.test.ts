@@ -80,7 +80,6 @@ describe('planLaunch: Windows 11 Edge with the RTX 5070 Ti part', () => {
       DefaultPopupsSetting: 2,
       BlockThirdPartyCookies: true,
       TrackingPrevention: 2,
-      QuicAllowed: false,
       EncryptedClientHelloEnabled: true,
       DnsOverHttpsMode: 'off',
     });
@@ -234,12 +233,13 @@ describe('unsupported fields are reported, never dropped', () => {
     expect(entry(plan, 'network.tls.maxVersion')).toMatchObject({ expected: 'exact', mechanism: 'browser-default' });
   });
 
-  it('a maximum below TLS 1.3 is unsupported', () => {
-    const p = planLaunch(win11EdgeProfile({ network: { tls: { maxVersion: '1.2' } } }), { host: windowsHostOther });
-    expect(entry(p, 'network.tls.maxVersion')).toMatchObject({ expected: 'unsupported' });
+  it('a maximum of TLS 1.1 is unsupported: //net refuses it and the switch takes tls1.2 or tls1.3 only', () => {
+    const p = planLaunch(win11EdgeProfile({ network: { tls: { maxVersion: '1.1' } } }), { host: windowsHostOther });
+    expect(entry(p, 'network.tls.maxVersion')).toMatchObject({ expected: 'unsupported', via: 'policy:SSLVersionMax' });
     expect(entry(p, 'network.tls.maxVersion').reason?.detail).toMatch(
-      /SSLVersionMax is supported on Chromium 58–74 only/,
+      /SSLVersionMax is supported on Chromium 58–74 only.*--ssl-version-max accepts only tls1\.2 or tls1\.3/,
     );
+    expect(p.switches.map((s) => s.name)).not.toContain('ssl-version-max');
   });
 
   it('the same policy applies at a version that still has it', () => {

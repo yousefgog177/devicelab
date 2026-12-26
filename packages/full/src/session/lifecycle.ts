@@ -42,6 +42,16 @@ import type { LaunchPlan } from '../types.js';
 import { type PolicyWriter, sessionFilePolicyWriter, type WrittenConfig, writeLaunchConfig } from './config-writer.js';
 import { applyGpuReadback, type GpuReadback, readGpuValues } from './gpu-readback.js';
 import {
+  applyNetworkChecks,
+  type NetworkCheckOptions,
+  type NetworkCheckResult,
+  type NetworkCheckTarget,
+  type NetworkFieldCheck,
+  networkChecks,
+  networkConfigFromPlan,
+  observeNavigation,
+} from './network-check.js';
+import {
   compareDeviceProbe,
   compareProbe,
   compareSiteProbe,
@@ -103,6 +113,12 @@ export interface FullSession {
   report(): AppliedReport;
   /** Opens a page; overrides are applied before it runs (auto-attach with waitForDebuggerOnStart). */
   newPage(url?: string): Promise<{ targetId: string; sessionId: string }>;
+  /**
+   * Network read-back (network-check.ts): navigates a new page of the session to each target (servers whose TLS and
+   * ALPN configuration the caller knows, such as network lab servers), compares what the browser reports with what
+   * the profile's network settings predict, and records the discriminating checks as `netlab` evidence in the report.
+   */
+  verifyNetwork(targets: readonly NetworkCheckTarget[], options?: NetworkCheckOptions): Promise<NetworkCheckResult>;
   close(): Promise<AppliedReport>;
 }
 
@@ -284,10 +300,17 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
       product: version.product,
       executable: opts.executablePath,
     };
-    const record = (subject: string, realm: string, expected: unknown, observed: unknown, match: boolean) => {
+    const record = (
+      subject: string,
+      realm: string,
+      expected: unknown,
+      observed: unknown,
+      match: boolean,
+      kind: EvidenceRecord['kind'] = 'probe',
+    ) => {
       const r: EvidenceRecord = {
         id: `ev_session_${evidence.length + 1}`,
-        kind: 'probe',
+        kind,
         subject,
         engineConfig,
         realms: [realm],
@@ -461,6 +484,42 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
       ],
     };
 
+    const verifyNetwork = async (
+      targets: readonly NetworkCheckTarget[],
+      options: NetworkCheckOptions = {},
+    ): Promise<NetworkCheckResult> => {
+      if (closed) throw new DeviceLabError('EB_BROWSER_LAUNCH', 'the session is closed');
+      const networkConfig = networkConfigFromPlan(plan);
+      const planned = new Set(plan.entries.map((e) => e.field));
+      const navTimeout = options.timeoutMs ?? 15_000;
+      const observations: NetworkCheckResult['observations'][number][] = [];
+      const checks: NetworkFieldCheck[] = [];
+      if (options.ignoreCertificateErrors) {
+        await mapped(conn.send('Security.setIgnoreCertificateErrors', { ignore: true }));
+      }
+      try {
+        for (const target of targets) {
+          const page = await newPage();
+          try {
+            const observed = await observeNavigation(client, page.sessionId, target.url, navTimeout);
+            observations.push({ target: target.label ?? target.url, observed });
+            checks.push(...networkChecks(networkConfig, planned, target, observed));
+          } finally {
+            await conn.send('Target.closeTarget', { targetId: page.targetId }).catch(() => undefined);
+          }
+        }
+      } finally {
+        if (options.ignoreCertificateErrors) {
+          await conn.send('Security.setIgnoreCertificateErrors', { ignore: false }).catch(() => undefined);
+        }
+      }
+      applyNetworkChecks(entries, checks, (subject, realm, expected, observed, match) =>
+        record(subject, realm, expected, observed, match, 'netlab'),
+      );
+      report.summary = summarise(entries);
+      return { observations, checks };
+    };
+
     // 6/7. Hand over; teardown on close
     let closed: Promise<AppliedReport> | undefined;
     const session: FullSession = {
@@ -477,6 +536,7 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
       probe,
       report: () => report,
       newPage,
+      verifyNetwork,
       close: () => {
         closed ??= (async () => {
           const p = proc as BrowserProcess;

@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset=utf-8>
+<title>devicelab fixture: one pass, one fail</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script src="helper.js"></script>
+<script>
+// Markup inside a script is a string, not a reference discovery should follow.
+const _markup = '<img src="/not-checked-out/x.png">';
+test(() => { assert_equals(helperValue(), 42); }, 'helper value');
+test(() => { assert_equals(document.title, 'something else'); }, 'title mismatch');
+</script>

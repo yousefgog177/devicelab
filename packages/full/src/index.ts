@@ -97,7 +97,12 @@ export { runCli } from './cli.js';
 // Data
 export { chromiumPolicyAvailability, hasChromiumSwitch, PINNED } from './data/index.js';
 export { DeviceLabError, type DeviceLabErrorCode } from './errors.js';
-export { chromiumDeviceMemory, navigatorPlatform } from './plan/chromium.js';
+export {
+  chromiumDeviceMemory,
+  emulateNetworkConditionsParams,
+  navigatorPlatform,
+  shapingLink,
+} from './plan/chromium.js';
 export {
   FIREFOX_INSTALL_CLONE_PLACEHOLDER,
   FIREFOX_PROFILE_DIR_PLACEHOLDER,
@@ -136,6 +141,23 @@ export {
   type SessionOptions,
   startSession,
 } from './session/lifecycle.js';
+export {
+  type Alpn,
+  applyNetworkChecks,
+  type BrowserNetworkConfig,
+  effectiveTypeFor,
+  type NetworkCheckOptions,
+  type NetworkCheckResult,
+  type NetworkCheckTarget,
+  type NetworkFieldCheck,
+  type NetworkObservation,
+  networkChecks,
+  networkConfigFromPlan,
+  observeNavigation,
+  type PredictedOutcome,
+  predictHandshake,
+  type TlsBound,
+} from './session/network-check.js';
 export {
   compareProbe,
   PROBE_EXPRESSION,

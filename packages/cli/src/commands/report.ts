@@ -15,6 +15,11 @@
  *   reports when given (saved applied reports, or full-mode sessions on `--executable-path`), builds the matrix
  *   (@devicelab/validate `capabilityMatrix`) and writes `<out>/capability-matrix/capability-matrix.json`, one
  *   `profiles/<profile>.json` per profile and `README.md`. Without arguments: every profile except the base profiles.
+ * - `report wpt [<profile>] [--wpt-dir <dir>] [--include <path>...] [--filter <text>...] [--executable-path <exe>]
+ *   [--lite-only]`: runs the testharness.js tests of a web-platform-tests checkout (default `.cache/sources/wpt`,
+ *   directories `dom` and `webidl`) in a lite session and in a full-mode session of the profile (@devicelab/wpt),
+ *   and writes the agreement (plans/08, ADR 6) to `<out>/wpt/wpt-report.json`, `disagreements.json` and `README.md`.
+ *   The full-mode session gets a fresh temporary sessions directory (which holds the user-data-dir), removed afterwards.
  *
  * The files never carry machine names, user names or paths: the reports keep browser names and versions only, and
  * every string is checked (`redact`) before it is written.
@@ -41,10 +46,21 @@ import {
   parityMarkdown,
   profileMatrixDocument,
 } from '@devicelab/validate';
+import {
+  buildWptReport,
+  checkoutRevision,
+  type EngineDriver,
+  type EngineInfo,
+  openFullDriver,
+  openLiteDriver,
+  runWpt,
+  sparsePaths,
+  wptMarkdown,
+} from '@devicelab/wpt';
 import { type DeviceLabConfig, launch } from 'devicelab';
 import { type CliContext, UsageError } from '../context.js';
 import { table } from '../format.js';
-import { type Command, HOST_OPTIONS, hostFromFlags, resolveForCommand, str, type Values } from './shared.js';
+import { type Command, HOST_OPTIONS, hostFromFlags, resolveForCommand, str, strs, type Values } from './shared.js';
 
 const parityUsage =
   'devicelab report parity [<profile>...] [--browser <name>] [--out <dir>] [--label <name>] [--description <text>] [--executable-path <exe>] [--headed] [--host-gpu vendor:device[:driver]] [--json]';
@@ -52,6 +68,12 @@ const accuracyUsage =
   'devicelab report accuracy [<profile>...] [--out <dir>] [--dataset <dir>] [--include-inferred] [--json]';
 const matrixUsage =
   'devicelab report matrix [<profile>...] [--out <dir>] [--reports <dir>] [--executable-path <exe>] [--browser <name>] [--headed] [--host-gpu vendor:device[:driver]] [--json]';
+
+const wptUsage =
+  'devicelab report wpt [<profile>] [--out <dir>] [--wpt-dir <dir>] [--include <path>...] [--filter <text>...] [--executable-path <exe>] [--headed] [--lite-only] [--timeout-multiplier <n>] [--json]';
+
+/** The profile `report wpt` uses without an argument: the repository's example Edge profile. */
+export const WPT_DEFAULT_PROFILE = 'example-win11-edge-rtx5070ti-1440p';
 
 const CHROMIUM_BROWSERS = new Set(['chrome', 'chromium', 'edge', 'brave']);
 
@@ -593,6 +615,115 @@ async function matrix(ctx: CliContext, args: string[], values: Values): Promise<
   return 0;
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// web-platform-tests
+// ---------------------------------------------------------------------------------------------------------------
+
+async function wpt(ctx: CliContext, args: string[], values: Values): Promise<number> {
+  const out = path.resolve(ctx.cwd, str(values.out) ?? 'reports');
+  const root = path.resolve(ctx.cwd, str(values['wpt-dir']) ?? path.join('.cache', 'sources', 'wpt'));
+  try {
+    await readFile(path.join(root, 'resources', 'testharness.js'));
+  } catch {
+    throw new UsageError(
+      `no WPT checkout at ${path.relative(ctx.cwd, root) || root} (resources/testharness.js is missing); see packages/wpt/README.md`,
+      wptUsage,
+    );
+  }
+  const profile = args[0] ?? WPT_DEFAULT_PROFILE;
+  const include = strs(values.include);
+  const filter = strs(values.filter);
+  const multiplierText = str(values['timeout-multiplier']);
+  const timeoutMultiplier = multiplierText === undefined ? 1 : Number(multiplierText);
+  if (!(timeoutMultiplier > 0)) throw new UsageError('--timeout-multiplier must be a number > 0', wptUsage);
+  const executablePath = str(values['executable-path']);
+  const liteOnly = values['lite-only'] === true;
+  const engines: EngineInfo[] = [];
+  const opened = (d: EngineDriver) => {
+    engines.push({ engine: d.engine, label: d.label, features: [...d.features].sort() });
+    ctx.info(`wpt: ${d.engine} mode: ${d.label}`);
+    return d;
+  };
+  const openers = [
+    async () => opened(await openLiteDriver({ profile, cwd: ctx.cwd })),
+    ...(liteOnly
+      ? []
+      : [
+          async () =>
+            opened(
+              await openFullDriver({
+                profile,
+                cwd: ctx.cwd,
+                headless: values.headed !== true,
+                ...(executablePath === undefined ? {} : { executablePath }),
+              }),
+            ),
+        ]),
+  ];
+  const { tests, results } = await runWpt(
+    {
+      root,
+      include: include.length ? include : ['dom', 'webidl'],
+      ...(filter.length ? { filter } : {}),
+      timeoutMultiplier,
+      onTest: (engine, _test, _outcome, i, n) => {
+        if (i % 50 === 0 || i === n) ctx.info(`wpt: ${engine} ${i}/${n}`);
+      },
+    },
+    openers,
+  );
+  const lite = results.find((r) => r.engine === 'lite');
+  if (!lite) throw new Error('the lite run produced no results');
+  const full = results.find((r) => r.engine === 'full') ?? null;
+  const { document, disagreements } = buildWptReport({
+    generated: today(),
+    revision: checkoutRevision(root),
+    checkout: sparsePaths(root) ?? ['(full checkout)'],
+    include: include.length ? include : ['dom', 'webidl'],
+    ...(filter.length ? { filter } : {}),
+    profile,
+    tests,
+    lite,
+    full,
+    engines,
+  });
+  const dir = path.join(out, 'wpt');
+  await writeJson(path.join(dir, 'wpt-report.json'), redact(document, ctx.cwd));
+  await writeJson(path.join(dir, 'disagreements.json'), redact(disagreements, ctx.cwd));
+  await writeText(path.join(dir, 'README.md'), redact(wptMarkdown(document), ctx.cwd));
+
+  const s = document.summary;
+  if (ctx.flags.json) {
+    ctx.json({
+      revision: document.wpt.revision,
+      tests: s.tests,
+      rows: s.rows,
+      agreement: s.agreement,
+      passRates: { lite: s.passRates.lite.own.rate, full: s.passRates.full.own.rate },
+      disagreements: s.disagreements,
+    });
+  } else {
+    ctx.out(
+      table([
+        ['tests', 'compared', 'lite not run', 'full not run', 'skipped', 'rows', 'agreement', 'lite pass', 'full pass'],
+        [
+          String(s.tests.discovered),
+          String(s.tests.compared),
+          String(s.tests.liteNotRun),
+          String(s.tests.fullNotRun),
+          String(s.tests.skipped),
+          String(s.rows.compared),
+          pct(s.agreement),
+          pct(s.passRates.lite.own.rate),
+          pct(s.passRates.full.own.rate),
+        ],
+      ]),
+    );
+    ctx.info(`wrote ${path.relative(ctx.cwd, dir) || dir}`);
+  }
+  return 0;
+}
+
 const REPORT_OPTIONS = {
   out: { type: 'string' },
   description: { type: 'string' },
@@ -642,4 +773,22 @@ export const reportMatrixCommand: Command = {
     headed: { type: 'boolean' },
   },
   run: (ctx, args, values) => matrix(ctx, args, values),
+};
+
+export const reportWptCommand: Command = {
+  name: 'report wpt',
+  summary: 'Run web-platform-tests in lite and full mode and write the agreement (plans/08, ADR 6) under reports/wpt',
+  usage: wptUsage,
+  args: [0, 1],
+  options: {
+    out: { type: 'string' },
+    'wpt-dir': { type: 'string' },
+    include: { type: 'string', multiple: true },
+    filter: { type: 'string', multiple: true },
+    'executable-path': { type: 'string' },
+    headed: { type: 'boolean' },
+    'lite-only': { type: 'boolean' },
+    'timeout-multiplier': { type: 'string' },
+  },
+  run: (ctx, args, values) => wpt(ctx, args, values),
 };

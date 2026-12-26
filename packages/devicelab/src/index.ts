@@ -18,6 +18,14 @@ export {
   EvidenceStoreError,
   type StoredEvidence,
 } from '@devicelab/evidence';
+/** Network read-back types (`Environment.verifyNetwork`), from @devicelab/full. */
+export type {
+  NetworkCheckOptions,
+  NetworkCheckResult,
+  NetworkCheckTarget,
+  NetworkFieldCheck,
+  NetworkObservation,
+} from '@devicelab/full';
 export {
   applyCaptureEvidence,
   type CaptureDocument,

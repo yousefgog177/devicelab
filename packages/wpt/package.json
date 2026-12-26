@@ -1,0 +1,41 @@
+{
+  "name": "@devicelab/wpt",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "web-platform-tests runner: serves a WPT checkout on loopback, runs testharness.js tests in lite and full mode and measures lite-against-full agreement (plans/08 \"Conformance suites\", ADR 6)",
+  "homepage": "https://github.com/yousefgog177/devicelab/tree/main/packages/wpt#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yousefgog177/devicelab.git",
+    "directory": "packages/wpt"
+  },
+  "bugs": {
+    "url": "https://github.com/yousefgog177/devicelab/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "!dist/.tsbuildinfo"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit"
+  },
+  "dependencies": {
+    "devicelab": "workspace:*"
+  }
+}

@@ -49,6 +49,14 @@ export interface FakeBrowserOptions {
   permissionErrors?: string[];
   /** Host sensors present without an override (desktop default: none). */
   hostSensors?: string[];
+  /**
+   * Navigations to these URLs (network read-back): the document response (`Network.responseReceived`) or the net error
+   * `Page.navigate` answers with, and what the page then reports (the `devicelab:network` read-back).
+   */
+  navigations?: Record<
+    string,
+    { response?: Record<string, unknown>; errorText?: string; page?: Record<string, unknown> }
+  >;
 }
 
 const PROBE_ORIGIN = 'https://probe.devicelab.invalid';
@@ -210,6 +218,20 @@ export class FakeBrowser implements BrowserProcess {
         return this.reply(m);
       case 'Page.navigate': {
         const url = m.params.url as string;
+        const nav = this.opts.navigations?.[url];
+        if (nav && m.sessionId) {
+          this.urls.set(m.sessionId, url);
+          if (nav.errorText) return this.reply(m, { frameId: 'F', errorText: nav.errorText });
+          const loaderId = `L${this.received.length}`;
+          this.reply(m, { frameId: 'F', loaderId });
+          this.send({
+            method: 'Network.responseReceived',
+            sessionId: m.sessionId,
+            params: { requestId: loaderId, type: 'Document', response: { url, status: 200, ...nav.response } },
+          });
+          this.send({ method: 'Page.loadEventFired', sessionId: m.sessionId, params: {} });
+          return;
+        }
         if (m.sessionId && url.startsWith(PROBE_ORIGIN) && this.fetching.has(m.sessionId)) {
           this.send({
             method: 'Fetch.requestPaused',
@@ -235,6 +257,10 @@ export class FakeBrowser implements BrowserProcess {
                   ...this.opts.deviceProbeOverride,
                 };
           return this.reply(m, { result: { type: 'object', value } });
+        }
+        if (expr.startsWith('/*devicelab:network*/')) {
+          const nav = this.opts.navigations?.[this.urls.get(m.sessionId ?? '') ?? ''];
+          return this.reply(m, { result: { type: 'object', value: nav?.page ?? {} } });
         }
         if (expr.startsWith('/*devicelab:origin*/')) {
           const url = this.urls.get(m.sessionId ?? '') ?? 'about:blank';

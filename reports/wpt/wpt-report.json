@@ -1,0 +1,7820 @@
+{
+  "kind": "devicelab-wpt-report",
+  "version": 1,
+  "generated": "2026-12-26",
+  "wpt": {
+    "repository": "https://github.com/web-platform-tests/wpt",
+    "revision": "c154e12b61df783fb65da501f1b414c4a35db3bb",
+    "checkout": [
+      "common",
+      "dom/nodes",
+      "interfaces",
+      "resources",
+      "webidl"
+    ]
+  },
+  "subset": {
+    "include": [
+      "dom",
+      "webidl"
+    ]
+  },
+  "profile": "example-win11-edge-rtx5070ti-1440p",
+  "engines": [
+    {
+      "engine": "lite",
+      "label": "lite L1 (jsdom 31.3.0, node v24.16.0) presenting edge 159.0.4402.72",
+      "features": [
+        "iframe"
+      ]
+    },
+    {
+      "engine": "full",
+      "label": "edge (Edg/159.0.4402.78) presenting edge 159.0.4402.72",
+      "features": [
+        "fetch",
+        "iframe",
+        "window-open",
+        "worker"
+      ]
+    }
+  ],
+  "method": [
+    "Tests are found without the WPT manifest (packages/wpt/src/discover.ts): testharness.js tests only; .any.js and .window.js tests in the window scope.",
+    "The checkout is served by a static server on 127.0.0.1 (packages/wpt/src/server.ts) with no wpt serve features: no HTTPS, HTTP/2, WPT host names, .sub. substitution or Python handlers. Tests that need one are skipped in both engines.",
+    "testharnessreport.js is replaced by devicelab’s, which stores every subtest result from the completion callback; testharness.js keeps its own 10 s / 60 s timeouts and the runner adds 5 s (EXTERNAL-TIMEOUT).",
+    "A test that needs a feature an engine lacks (fetch, workers, iframes, window.open; found by a text scan of the test and its scripts) is \"not run\" in that engine, never a failure, and is left out of the agreement.",
+    "Agreement (plans/08, ADR 6): over tests that ran in both engines, the share of subtests whose normalised status (pass, fail, precondition-failed) is the same. A subtest only one engine reported counts as MISSING (fail). A file with no subtests in either engine is one row from its harness status.",
+    "One run per engine: no retries and no flake baseline yet (plans/08 asks for 2 retries and 10 full-mode runs per new test)."
+  ],
+  "summary": {
+    "tests": {
+      "discovered": 512,
+      "skipped": 40,
+      "compared": 467,
+      "liteNotRun": 5,
+      "fullNotRun": 0
+    },
+    "rows": {
+      "compared": 15855,
+      "agree": 13594,
+      "liteOnlyPass": 81,
+      "fullOnlyPass": 2180,
+      "otherDiffer": 0
+    },
+    "agreement": 0.8573951434878587,
+    "harnessAgreement": 0.9635974304068522,
+    "files": {
+      "allAgree": 343,
+      "meanAgreement": 0.7821608006096397
+    },
+    "passRates": {
+      "lite": {
+        "own": {
+          "passed": 13363,
+          "total": 15851,
+          "rate": 0.843038294113936
+        },
+        "compared": {
+          "passed": 13363,
+          "total": 15855,
+          "rate": 0.8428256070640177
+        }
+      },
+      "full": {
+        "own": {
+          "passed": 17577,
+          "total": 17993,
+          "rate": 0.9768798977380092
+        },
+        "compared": {
+          "passed": 15462,
+          "total": 15855,
+          "rate": 0.9752128666035951
+        }
+      }
+    },
+    "directories": [
+      {
+        "directory": "dom",
+        "compared": 141,
+        "agree": 137,
+        "agreement": 0.9716312056737588,
+        "litePass": 141,
+        "fullPass": 137,
+        "liteOnlyPass": 4,
+        "fullOnlyPass": 0
+      },
+      {
+        "directory": "dom/nodes",
+        "compared": 15368,
+        "agree": 13176,
+        "agreement": 0.8573659552316502,
+        "litePass": 12954,
+        "fullPass": 15010,
+        "liteOnlyPass": 68,
+        "fullOnlyPass": 2124
+      },
+      {
+        "directory": "webidl",
+        "compared": 33,
+        "agree": 15,
+        "agreement": 0.45454545454545453,
+        "litePass": 15,
+        "fullPass": 33,
+        "liteOnlyPass": 0,
+        "fullOnlyPass": 18
+      },
+      {
+        "directory": "webidl/ecmascript-binding",
+        "compared": 313,
+        "agree": 266,
+        "agreement": 0.8498402555910544,
+        "litePass": 253,
+        "fullPass": 282,
+        "liteOnlyPass": 9,
+        "fullOnlyPass": 38
+      }
+    ],
+    "disagreements": 2261
+  },
+  "causes": [
+    {
+      "cause": "FAIL: assert_equals: expected N but got N",
+      "engine": "lite",
+      "count": 1250,
+      "tests": 6,
+      "example": "/dom/nodes/Node-compareDocumentPosition.html | paras[0].compareDocumentPosition(foreignPara1)"
+    },
+    {
+      "cause": "FAIL: pi.hasAttributes is not a function",
+      "engine": "lite",
+      "count": 215,
+      "tests": 2,
+      "example": "/dom/nodes/processing-instruction-attributes.html | Processing instruction attribute parsing rejects unquoted attributes from html-dom"
+    },
+    {
+      "cause": "FAIL: pi.setAttribute is not a function",
+      "engine": "lite",
+      "count": 181,
+      "tests": 3,
+      "example": "/dom/nodes/processing-instruction-attributes.html | Valid attribute value: \"\" (source: html-dom)"
+    },
+    {
+      "cause": "FAIL: assert_throws_dom: function \"() => {",
+      "engine": "lite",
+      "count": 97,
+      "tests": 3,
+      "example": "/dom/nodes/processing-instruction-attributes.html | Invalid attribute name: \"\" (source: html-dom)"
+    },
+    {
+      "cause": "FAIL: pi.getAttributeNames is not a function",
+      "engine": "lite",
+      "count": 66,
+      "tests": 1,
+      "example": "/dom/nodes/processing-instruction-attributes-clone-and-range.html | cloneNode() preserves processing instruction attributes (source: html-dom)"
+    },
+    {
+      "cause": "FAIL: assert_equals: data is preserved verbatim expected \"…\" but got \"…\"",
+      "engine": "lite",
+      "count": 64,
+      "tests": 1,
+      "example": "/dom/nodes/processing-instruction-attributes.html | Malformed pseudo-attributes \"name=\\\"p\\\" name=\\\"q\\\"\" yield no attributes (source: html-parser)"
+    },
+    {
+      "cause": "FAIL: promise_test: Unhandled rejection with value: object \"…\"",
+      "engine": "lite",
+      "count": 35,
+      "tests": 18,
+      "example": "/dom/nodes/moveBefore/custom-element-move-reactions.html | the disconnected/connected callbacks should be called when no other callback is defined"
+    },
+    {
+      "cause": "FAIL: Failed to execute '…' on '…': The target provided ('…') is not a valid name.",
+      "engine": "full",
+      "count": 20,
+      "tests": 2,
+      "example": "/dom/nodes/Document-createProcessingInstruction-xhtml.xhtml | Should get a ProcessingInstruction for target \"A‿\" and data \"x\"."
+    },
+    {
+      "cause": "FAIL: assert_equals: expected \"…\" but got \"…\"",
+      "engine": "full",
+      "count": 17,
+      "tests": 6,
+      "example": "/dom/nodes/processing-instruction-attributes-clone-and-range.html | cloneNode() does not normalize whitespace in data (source: html-parser)"
+    },
+    {
+      "cause": "FAIL: get(...).moveBefore is not a function",
+      "engine": "lite",
+      "count": 11,
+      "tests": 2,
+      "example": "/dom/nodes/moveBefore/moveBefore-child-list-selector-invalidation.html | :has(> .marked) on the old and new parents"
+    },
+    {
+      "cause": "TIMEOUT: Test timed out",
+      "engine": "lite",
+      "count": 10,
+      "tests": 10,
+      "example": "/dom/nodes/moveBefore/continue-css-animation-left.html | Node.moveBefore should preserve CSS animation state (left)"
+    },
+    {
+      "cause": "FAIL: assert_equals: expected (string) \"…\" but got (undefined) undefined",
+      "engine": "lite",
+      "count": 9,
+      "tests": 1,
+      "example": "/dom/nodes/processing-instruction-attributes-clone-and-range.html | cloneNode() preserves processing instruction attributes (source: html-parser)"
+    },
+    {
+      "cause": "FAIL: newParent.moveBefore is not a function",
+      "engine": "lite",
+      "count": 9,
+      "tests": 4,
+      "example": "/dom/nodes/moveBefore/moveBefore-shadow-host-id-map.html | moveBefore() of a shadow host leaves the id map of its shadow tree alone"
+    },
+    {
+      "cause": "FAIL: assert_array_equals: lengths differ, expected array [\"…\", \"…\"] length N, got [\"…\"] length N",
+      "engine": "lite",
+      "count": 8,
+      "tests": 2,
+      "example": "/dom/nodes/MutationObserver-transient-registered-observers.window.html | Mutations in a removed subtree are observed until mutation observers are notified"
+    },
+    {
+      "cause": "FAIL: assert_equals: the img is associated with the form by the parser expected (object) Element node <img id=\"…\" name=\"…\"></img> but got (undefined) undefined",
+      "engine": "lite",
+      "count": 8,
+      "tests": 1,
+      "example": "/dom/nodes/moveBefore/form-owner-after-move.html | Moving a table containing both a parser-associated img and its form keeps the association"
+    },
+    {
+      "cause": "FAIL: assert_equals: the input is associated with the form by the parser expected Element node <form id=\"…\"></form> but got null",
+      "engine": "lite",
+      "count": 8,
+      "tests": 1,
+      "example": "/dom/nodes/moveBefore/form-owner-after-move.html | Moving a table containing both a parser-associated input and its form keeps the association"
+    },
+    {
+      "cause": "FAIL: assert_throws_dom: function \"function() {",
+      "engine": "full",
+      "count": 8,
+      "tests": 2,
+      "example": "/dom/nodes/Document-createProcessingInstruction-xhtml.xhtml | Should throw an INVALID_CHARACTER_ERR for target \"ª\" and data \"x\"."
+    },
+    {
+      "cause": "FAIL: shadowRoot.moveBefore is not a function",
+      "engine": "lite",
+      "count": 8,
+      "tests": 3,
+      "example": "/dom/nodes/moveBefore/moveBefore-radio-groups.html | A radio moved into a shadow root leaves the document's radio button group"
+    },
+    {
+      "cause": "FAIL: assert_throws_dom: function \"…\" threw object \"…\" that is not a DOMException HierarchyRequestError: property \"…\" is equal to undefined, expected N",
+      "engine": "lite",
+      "count": 7,
+      "tests": 1,
+      "example": "/dom/nodes/moveBefore/Node-moveBefore.html | If node is a host-including inclusive ancestor of parent, then throw a HierarchyRequestError DOMException."
+    },
+    {
+      "cause": "FAIL: assert_true: expected true got false",
+      "engine": "lite",
+      "count": 7,
+      "tests": 7,
+      "example": "/dom/nodes/Element-firstElementChild-entity-xhtml.xhtml | Entity References"
+    },
+    {
+      "cause": "FAIL: new_parent.moveBefore is not a function",
+      "engine": "lite",
+      "count": 7,
+      "tests": 5,
+      "example": "/dom/nodes/moveBefore/focus-within.html | focus-within should be updated when reparenting focused element directly"
+    },
+    {
+      "cause": "FAIL: assert_throws_js: function \"() => {",
+      "engine": "lite",
+      "count": 6,
+      "tests": 3,
+      "example": "/dom/nodes/MutationObserver-sanity.html | Should throw if none of childList, attributes, characterData are true"
+    },
+    {
+      "cause": "FAIL: assert_throws_js: function \"…\" did not throw",
+      "engine": "lite",
+      "count": 6,
+      "tests": 2,
+      "example": "/webidl/ecmascript-binding/global-object-implicit-this-value.any.html | Global object's getter throws when called on incompatible object"
+    },
+    {
+      "cause": "FAIL: Cannot read properties of null (reading '…')",
+      "engine": "lite",
+      "count": 5,
+      "tests": 2,
+      "example": "/webidl/ecmascript-binding/sequence-conversion.html | An array"
+    },
+    {
+      "cause": "FAIL: assert_false: expected false got true",
+      "engine": "full",
+      "count": 5,
+      "tests": 2,
+      "example": "/dom/historical.html | Historical DOM features must be removed: DOMError"
+    }
+  ],
+  "skipped": [
+    {
+      "reason": "dedicatedworker scope: this runner runs window tests only",
+      "tests": 14
+    },
+    {
+      "reason": "needs testdriver.js automation (wptrunner executor)",
+      "tests": 7
+    },
+    {
+      "reason": "needs HTTPS (wpt serve TLS hosts)",
+      "tests": 3
+    },
+    {
+      "reason": "needs a wpt serve Python handler (../support/contenttype_setter.py, loaded by the test's script)",
+      "tests": 3
+    },
+    {
+      "reason": "serviceworker scope: this runner runs window tests only",
+      "tests": 3
+    },
+    {
+      "reason": "sharedworker scope: this runner runs window tests only",
+      "tests": 3
+    },
+    {
+      "reason": "needs a wpt serve Python handler (encoding.py, loaded by the test's script)",
+      "tests": 2
+    },
+    {
+      "reason": "crashtest: this runner runs testharness tests only",
+      "tests": 1
+    },
+    {
+      "reason": "needs a wpt serve Python handler (/common/redirect.py, loaded by the test's script)",
+      "tests": 1
+    },
+    {
+      "reason": "needs a wpt serve Python handler (/html/infrastructure/urls/terminology-0/resources/echo-referrer-text.py, loaded by the test's script)",
+      "tests": 1
+    },
+    {
+      "reason": "needs wpt serve substitution (.sub.)",
+      "tests": 1
+    },
+    {
+      "reason": "needs wpt serve substitution (/common/get-host-info.sub.js)",
+      "tests": 1
+    }
+  ],
+  "notRun": {
+    "lite": [
+      {
+        "test": "/dom/idlharness.window.html?exclude=Node",
+        "reason": "engine lacks fetch"
+      },
+      {
+        "test": "/dom/idlharness.window.html?include=Node",
+        "reason": "engine lacks fetch"
+      },
+      {
+        "test": "/dom/nodes/Document-contentType/contentType/xhr_responseType_document.html",
+        "reason": "engine lacks window-open"
+      },
+      {
+        "test": "/dom/nodes/remove-and-adopt-thcrash.html",
+        "reason": "engine lacks window-open"
+      },
+      {
+        "test": "/webidl/idlharness.any.html",
+        "reason": "engine lacks fetch"
+      }
+    ],
+    "full": []
+  },
+  "tests": [
+    {
+      "id": "/dom/attributes-are-nodes.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 68
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/eventPathRemoved.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 35
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 52
+      }
+    },
+    {
+      "id": "/dom/historical-mutation-events.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 10,
+        "subtests": 10,
+        "ms": 125
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 10,
+        "subtests": 10,
+        "ms": 47
+      }
+    },
+    {
+      "id": "/dom/historical.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 80,
+        "subtests": 80,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 76,
+        "subtests": 80,
+        "ms": 17
+      }
+    },
+    {
+      "id": "/dom/idlharness.any.serviceworker.html",
+      "lite": {
+        "skipped": "serviceworker scope: this runner runs window tests only"
+      },
+      "full": {
+        "skipped": "serviceworker scope: this runner runs window tests only"
+      }
+    },
+    {
+      "id": "/dom/idlharness.any.sharedworker.html",
+      "lite": {
+        "skipped": "sharedworker scope: this runner runs window tests only"
+      },
+      "full": {
+        "skipped": "sharedworker scope: this runner runs window tests only"
+      }
+    },
+    {
+      "id": "/dom/idlharness.any.worker.html",
+      "lite": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      },
+      "full": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      }
+    },
+    {
+      "id": "/dom/idlharness.window.html?exclude=Node",
+      "lite": {
+        "notRun": "engine lacks fetch"
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1342,
+        "subtests": 1373,
+        "ms": 108
+      }
+    },
+    {
+      "id": "/dom/idlharness.window.html?include=Node",
+      "lite": {
+        "notRun": "engine lacks fetch"
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 613,
+        "subtests": 613,
+        "ms": 90
+      }
+    },
+    {
+      "id": "/dom/interface-objects.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 23,
+        "subtests": 23,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 23,
+        "subtests": 23,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/Attr-prefix-xhtml.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 48
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/Attr-prefix.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 18
+      }
+    },
+    {
+      "id": "/dom/nodes/CharacterData-appendChild.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 9,
+        "subtests": 9,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 9,
+        "subtests": 9,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/CharacterData-appendData.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 14,
+        "subtests": 14,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 14,
+        "subtests": 14,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/CharacterData-data.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 16,
+        "subtests": 16,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 16,
+        "subtests": 16,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/CharacterData-deleteData.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 18,
+        "subtests": 18,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 18,
+        "subtests": 18,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/CharacterData-insertData.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 18,
+        "subtests": 18,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 18,
+        "subtests": 18,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/dom/nodes/CharacterData-remove.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 12,
+        "subtests": 12,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 12,
+        "subtests": 12,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/CharacterData-replaceData.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 34,
+        "subtests": 34,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 34,
+        "subtests": 34,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/CharacterData-substringData.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 28,
+        "subtests": 28,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 28,
+        "subtests": 28,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/CharacterData-surrogates.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 8,
+        "subtests": 8,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 8,
+        "subtests": 8,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/dom/nodes/ChildNode-after.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 45,
+        "subtests": 45,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 45,
+        "subtests": 45,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/ChildNode-before.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 45,
+        "subtests": 45,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 45,
+        "subtests": 45,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/ChildNode-replaceWith.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 33,
+        "subtests": 33,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 33,
+        "subtests": 33,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Comment-constructor.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 16,
+        "subtests": 16,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 16,
+        "subtests": 16,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/Comment-in-doctype.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/DOMImplementation-createDocument-no-browsing-context.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/DOMImplementation-createDocument.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 434,
+        "subtests": 434,
+        "ms": 63
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 434,
+        "subtests": 434,
+        "ms": 60
+      }
+    },
+    {
+      "id": "/dom/nodes/DOMImplementation-createDocumentType.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 82,
+        "subtests": 82,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 82,
+        "subtests": 82,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/DOMImplementation-createHTMLDocument-with-saved-implementation.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/DOMImplementation-createHTMLDocument.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 13,
+        "subtests": 13,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 13,
+        "subtests": 13,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/dom/nodes/DOMImplementation-hasFeature.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 137,
+        "subtests": 137,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 137,
+        "subtests": 137,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-URL.html",
+      "lite": {
+        "skipped": "needs a wpt serve Python handler (/common/redirect.py, loaded by the test's script)"
+      },
+      "full": {
+        "skipped": "needs a wpt serve Python handler (/common/redirect.py, loaded by the test's script)"
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-adoptNode-DocumentFragment-with-host.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 7,
+        "subtests": 7,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 7,
+        "subtests": 7,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-adoptNode.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 7,
+        "subtests": 7,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 7,
+        "subtests": 7,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-base-url-not-live.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 56
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-characterSet-normalization-1.html",
+      "lite": {
+        "skipped": "needs a wpt serve Python handler (encoding.py, loaded by the test's script)"
+      },
+      "full": {
+        "skipped": "needs a wpt serve Python handler (encoding.py, loaded by the test's script)"
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-characterSet-normalization-2.html",
+      "lite": {
+        "skipped": "needs a wpt serve Python handler (encoding.py, loaded by the test's script)"
+      },
+      "full": {
+        "skipped": "needs a wpt serve Python handler (encoding.py, loaded by the test's script)"
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-cloneNode-about-base-url-relative.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 4,
+        "ms": 62
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-cloneNode-about-base-url.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 5,
+        "ms": 62
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-cloneNode-base-url-xml.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 3,
+        "ms": 18
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-cloneNode-base-url.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 10,
+        "subtests": 11,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 11,
+        "ms": 60
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-cloneNode-srcdoc-base-url.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 4,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 4,
+        "ms": 46
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-constructor-svg.svg",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 16
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-constructor-xml.xml",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-constructor.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-contentType/contentType/contenttype_bmp.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 51
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-contentType/contentType/contenttype_css.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 46
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-contentType/contentType/contenttype_datauri_02.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 46
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-contentType/contentType/contenttype_gif.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 44
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 61
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-contentType/contentType/contenttype_html.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 46
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-contentType/contentType/contenttype_javascripturi.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 63
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-contentType/contentType/contenttype_jpg.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 46
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-contentType/contentType/contenttype_mimeheader_01.html",
+      "lite": {
+        "skipped": "needs a wpt serve Python handler (../support/contenttype_setter.py, loaded by the test's script)"
+      },
+      "full": {
+        "skipped": "needs a wpt serve Python handler (../support/contenttype_setter.py, loaded by the test's script)"
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-contentType/contentType/contenttype_mimeheader_02.html",
+      "lite": {
+        "skipped": "needs a wpt serve Python handler (../support/contenttype_setter.py, loaded by the test's script)"
+      },
+      "full": {
+        "skipped": "needs a wpt serve Python handler (../support/contenttype_setter.py, loaded by the test's script)"
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-contentType/contentType/contenttype_mimeheader_03.html",
+      "lite": {
+        "skipped": "needs a wpt serve Python handler (../support/contenttype_setter.py, loaded by the test's script)"
+      },
+      "full": {
+        "skipped": "needs a wpt serve Python handler (../support/contenttype_setter.py, loaded by the test's script)"
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-contentType/contentType/contenttype_png.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 61
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-contentType/contentType/contenttype_txt.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 61
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-contentType/contentType/contenttype_xml.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 63
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-contentType/contentType/createDocument.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-contentType/contentType/createHTMLDocument.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-contentType/contentType/xhr_responseType_document.html",
+      "lite": {
+        "notRun": "engine lacks window-open"
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-createAttribute.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 36,
+        "subtests": 36,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 36,
+        "subtests": 36,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-createCDATASection-xhtml.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 7,
+        "subtests": 7,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 7,
+        "subtests": 7,
+        "ms": 18
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-createCDATASection.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-createComment.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-createElement-namespace.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 51,
+        "subtests": 51,
+        "ms": 217
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 51,
+        "subtests": 51,
+        "ms": 261
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-createElement.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 147,
+        "subtests": 147,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 147,
+        "subtests": 147,
+        "ms": 55
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-createElementNS.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 596,
+        "subtests": 596,
+        "ms": 64
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 596,
+        "subtests": 596,
+        "ms": 48
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-createEvent-touchevent.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 3,
+        "ms": 43
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-createEvent.https.html",
+      "lite": {
+        "skipped": "needs HTTPS (wpt serve TLS hosts)"
+      },
+      "full": {
+        "skipped": "needs HTTPS (wpt serve TLS hosts)"
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-createProcessingInstruction-xhtml.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 49,
+        "subtests": 49,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 35,
+        "subtests": 49,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-createProcessingInstruction.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 49,
+        "subtests": 49,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 35,
+        "subtests": 49,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-createTextNode.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-createTreeWalker.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-doctype.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-getElementById.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 18,
+        "subtests": 18,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 18,
+        "subtests": 18,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-getElementsByClassName.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-getElementsByTagName-xhtml.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 10,
+        "subtests": 10,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 10,
+        "subtests": 10,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-getElementsByTagName.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 18,
+        "subtests": 18,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 18,
+        "subtests": 18,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-getElementsByTagNameNS.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 14,
+        "subtests": 14,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 14,
+        "subtests": 14,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-implementation.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Document-importNode.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 7,
+        "subtests": 7,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 7,
+        "subtests": 7,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/DocumentFragment-constructor.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/DocumentFragment-getElementById.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/DocumentFragment-querySelectorAll-after-modification.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/DocumentType-literal-xhtml.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/DocumentType-literal.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/DocumentType-remove.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-childElement-null-svg.svg",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-childElement-null-xhtml.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-childElement-null.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-childElementCount-dynamic-add-svg.svg",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-childElementCount-dynamic-add-xhtml.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-childElementCount-dynamic-add.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-childElementCount-dynamic-remove-svg.svg",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-childElementCount-dynamic-remove-xhtml.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-childElementCount-dynamic-remove.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-childElementCount-nochild-svg.svg",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-childElementCount-nochild-xhtml.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-childElementCount-nochild.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-childElementCount-svg.svg",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-childElementCount-xhtml.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-childElementCount.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-children.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-classlist.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1415,
+        "subtests": 1420,
+        "ms": 76
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1420,
+        "subtests": 1420,
+        "ms": 56
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-closest-null-selectors.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-closest.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 29,
+        "subtests": 29,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 29,
+        "subtests": 29,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-firstElementChild-entity-xhtml.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-firstElementChild-entity.svg",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-firstElementChild-namespace-svg.svg",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-firstElementChild-namespace-xhtml.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-firstElementChild-namespace.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-firstElementChild-svg.svg",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-firstElementChild-xhtml.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-firstElementChild.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-getElementsByClassName.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-getElementsByTagName-change-document-HTMLNess.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 48
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-getElementsByTagName.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 19,
+        "subtests": 19,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 19,
+        "subtests": 19,
+        "ms": 18
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-getElementsByTagNameNS.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 16,
+        "subtests": 16,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 16,
+        "subtests": 16,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-hasAttribute.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-hasAttributes.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-insertAdjacentElement.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-insertAdjacentText.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 18
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-lastElementChild-svg.svg",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-lastElementChild-xhtml.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-lastElementChild.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-matches-active-pseudo-class.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-matches-complex-nth-last-of-type.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-matches-disabled-pseudo-class.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 11,
+        "subtests": 11,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 11,
+        "subtests": 11,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-matches-namespaced-elements.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 32
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-matches.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 669,
+        "subtests": 669,
+        "ms": 138
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 669,
+        "subtests": 669,
+        "ms": 51
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-nextElementSibling-svg.svg",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 18
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-nextElementSibling-xhtml.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-nextElementSibling.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-previousElementSibling-svg.svg",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-previousElementSibling-xhtml.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-previousElementSibling.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-querySelectorAll-context-element.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-remove.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-removeAttribute.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-removeAttributeNS.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-setAttribute-crbug-1138487.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 18
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-setAttribute.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 37
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-setAttributeNodeNS.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 40
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 3,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-siblingElement-null-svg.svg",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 48
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-siblingElement-null-xhtml.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 48
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-siblingElement-null.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-tagName-adopt.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-tagName.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Element-webkitMatchesSelector.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 669,
+        "subtests": 669,
+        "ms": 108
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 669,
+        "subtests": 669,
+        "ms": 64
+      }
+    },
+    {
+      "id": "/dom/nodes/MutationObserver-attributes.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 42,
+        "subtests": 42,
+        "ms": 44
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 42,
+        "subtests": 42,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/MutationObserver-callback-arguments.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/MutationObserver-callback-order.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 3,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/dom/nodes/MutationObserver-callback-tricky.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/MutationObserver-characterData.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 23,
+        "subtests": 23,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 23,
+        "subtests": 23,
+        "ms": 25
+      }
+    },
+    {
+      "id": "/dom/nodes/MutationObserver-childList.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 40,
+        "subtests": 40,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 40,
+        "subtests": 40,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/dom/nodes/MutationObserver-cross-realm-callback-report-exception.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 61
+      }
+    },
+    {
+      "id": "/dom/nodes/MutationObserver-disconnect.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 18
+      }
+    },
+    {
+      "id": "/dom/nodes/MutationObserver-document.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 4,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/MutationObserver-inner-outer.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/MutationObserver-overlapping-registrations.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/MutationObserver-sanity.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 12,
+        "subtests": 16,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 16,
+        "subtests": 16,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/MutationObserver-takeRecords.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/MutationObserver-textContent.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/MutationObserver-transient-registered-observers.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 17,
+        "ms": 95
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 17,
+        "subtests": 17,
+        "ms": 57
+      }
+    },
+    {
+      "id": "/dom/nodes/MutationObserver-xml-parser.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-appendChild-cereactions-vs-script.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-appendChild.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 11,
+        "subtests": 11,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 11,
+        "subtests": 11,
+        "ms": 53
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-baseURI.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 9,
+        "subtests": 9,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 9,
+        "subtests": 9,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-childNodes-cache-2.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-childNodes-cache.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-childNodes.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-cloneNode-XMLDocument.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-cloneNode-document-allow-declarative-shadow-roots.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-cloneNode-document-with-doctype.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-cloneNode-external-stylesheet-no-bc.sub.html",
+      "lite": {
+        "skipped": "needs wpt serve substitution (.sub.)"
+      },
+      "full": {
+        "skipped": "needs wpt serve substitution (.sub.)"
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-cloneNode-parser-created-names.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-cloneNode-svg.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-cloneNode.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 135,
+        "subtests": 135,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 135,
+        "subtests": 135,
+        "ms": 49
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-compareDocumentPosition.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 202,
+        "subtests": 1444,
+        "ms": 93
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1444,
+        "subtests": 1444,
+        "ms": 50
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-constants.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 8,
+        "subtests": 8,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 8,
+        "subtests": 8,
+        "ms": 17
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-contains-xml.xml",
+      "lite": {
+        "harness": "OK",
+        "pass": 8,
+        "subtests": 8,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 8,
+        "subtests": 8,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-contains.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1482,
+        "subtests": 1482,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1482,
+        "subtests": 1482,
+        "ms": 55
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-insertBefore.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 40,
+        "subtests": 40,
+        "ms": 44
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 40,
+        "subtests": 40,
+        "ms": 18
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-isConnected-shadow-dom.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-isConnected.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 67
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-isEqualNode-xhtml.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 14,
+        "subtests": 14,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 14,
+        "subtests": 14,
+        "ms": 47
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-isEqualNode.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 9,
+        "subtests": 9,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 9,
+        "subtests": 9,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-isSameNode.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 9,
+        "subtests": 9,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 9,
+        "subtests": 9,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-lookupNamespaceURI.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 75,
+        "subtests": 75,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 75,
+        "subtests": 75,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-lookupPrefix.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 11,
+        "subtests": 11,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 11,
+        "subtests": 11,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-mutation-adoptNode.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-nodeName-xhtml.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 7,
+        "subtests": 7,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 7,
+        "subtests": 7,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-nodeName.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-nodeValue.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 7,
+        "subtests": 7,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 7,
+        "subtests": 7,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-normalize-2.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-normalize.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 8,
+        "subtests": 8,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 8,
+        "subtests": 8,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-parentElement.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 12,
+        "subtests": 12,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 12,
+        "subtests": 12,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-parentNode.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 55
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-properties.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 726,
+        "subtests": 726,
+        "ms": 33
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 726,
+        "subtests": 726,
+        "ms": 48
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-removeChild.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 28,
+        "subtests": 28,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 28,
+        "subtests": 28,
+        "ms": 61
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-replaceChild.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 29,
+        "subtests": 29,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 29,
+        "subtests": 29,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Node-textContent.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 81,
+        "subtests": 81,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 81,
+        "subtests": 81,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/NodeList-Iterable.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 8,
+        "subtests": 8,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 8,
+        "subtests": 8,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/NodeList-live-mutations.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/dom/nodes/NodeList-static-length-getter-tampered-1.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23275
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 1233
+      }
+    },
+    {
+      "id": "/dom/nodes/NodeList-static-length-getter-tampered-2.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23219
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 1251
+      }
+    },
+    {
+      "id": "/dom/nodes/NodeList-static-length-getter-tampered-3.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23183
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 1215
+      }
+    },
+    {
+      "id": "/dom/nodes/NodeList-static-length-getter-tampered-indexOf-1.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32104
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 351
+      }
+    },
+    {
+      "id": "/dom/nodes/NodeList-static-length-getter-tampered-indexOf-2.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32552
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 379
+      }
+    },
+    {
+      "id": "/dom/nodes/NodeList-static-length-getter-tampered-indexOf-3.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32578
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 359
+      }
+    },
+    {
+      "id": "/dom/nodes/NonDocumentTypeChildNode-sibling-element.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-append.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 25,
+        "subtests": 25,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 25,
+        "subtests": 25,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-children.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-prepend.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 22,
+        "subtests": 22,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 22,
+        "subtests": 22,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-properties.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 12,
+        "subtests": 12,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 12,
+        "subtests": 12,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-All-comma-selector.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-All-multiple-not.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-All-scope.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 8,
+        "subtests": 8,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 8,
+        "subtests": 8,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-All-xht.xht",
+      "lite": {
+        "harness": "OK",
+        "pass": 1975,
+        "subtests": 1975,
+        "ms": 186
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1975,
+        "subtests": 1975,
+        "ms": 70
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-All.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1975,
+        "subtests": 1975,
+        "ms": 170
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1975,
+        "subtests": 1975,
+        "ms": 61
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-argument-stringification.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 25
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-attribute-change.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 7,
+        "subtests": 7,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 7,
+        "subtests": 7,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-basic-has.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-case-insensitive.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-class-change.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-dupe-id.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-empty-attribute-value.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-escapes.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 68,
+        "subtests": 68,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 68,
+        "subtests": 68,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-external-siblings.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-host-pseudo-class.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-hyphen-prefix.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-innerHTML.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-invalid-comment-like.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-is-nested-pseudo-class.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-is-not.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-last-child-combinator.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-matches.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-multiple-attributes-xml.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-namespace-tagname-attribute.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 8,
+        "subtests": 8,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 8,
+        "subtests": 8,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-nested-nth-child.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-nested.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-nth-of-type-complex.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-orphan-scope.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-parent-context.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-scope-in-not.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-scope-numeric-id.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-scope.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-shadowroot-nth-child.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-svg-not-root.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-tag-case.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-underscore-local-name.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelector-xml-capitalization.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelectorAll-case-insensitive-attribute-flag.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelectorAll-namespace.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 26
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelectorAll-nested-not-has.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 27
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelectorAll-not-descendant.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 25
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelectorAll-removed-elements.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 25
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelectorAll-scope-change.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelectorAll-scope-colon-id-class.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelectorAll-svg-append.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelectorAll-svg-class.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelectors-exclusive.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelectors-namespaces.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-querySelectors-space-and-dash-attribute-value.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/ParentNode-replaceChildren.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 31,
+        "subtests": 31,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 28,
+        "subtests": 31,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/ProcessingInstruction-escapes-1.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/ProcessingInstruction-in-doctype.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/ProcessingInstruction-literal-1.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/ProcessingInstruction-literal-2.xhtml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/SameObject-collections.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 7,
+        "subtests": 7,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 7,
+        "subtests": 7,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/Text-constructor.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 16,
+        "subtests": 16,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 16,
+        "subtests": 16,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/dom/nodes/Text-splitText.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/Text-wholeText.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/adoption.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/append-on-Document.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/attach-shadow-realm-after-adoption.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 5,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 5,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/attr-identity-preserved-across-gc.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 60
+      }
+    },
+    {
+      "id": "/dom/nodes/attr-realm-preserved-across-adoption.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/attributes-namednodemap-cross-document.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 26
+      }
+    },
+    {
+      "id": "/dom/nodes/attributes-namednodemap.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 8,
+        "subtests": 8,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 8,
+        "subtests": 8,
+        "ms": 25
+      }
+    },
+    {
+      "id": "/dom/nodes/attributes.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 67,
+        "subtests": 67,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 67,
+        "subtests": 67,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/case.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 285,
+        "subtests": 285,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 285,
+        "subtests": 285,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/create-element-realm-after-adoption.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 5,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementById-namespaced-id.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-01.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-02.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-03.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-04.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-05.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-06.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-07.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-08.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-09.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-10.xml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-11.xml",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-12.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-13.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-14.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-15.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-16.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 25
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-17.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-18.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-19.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-20.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-21.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-22.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-23.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-24.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 27
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-25.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-26.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-27.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-28.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-29.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-30.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 65
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-31.htm",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 48
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-32.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-empty-set.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/getElementsByClassName-whitespace-class-names.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 26,
+        "subtests": 26,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 26,
+        "subtests": 26,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/insert-adjacent.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 14,
+        "subtests": 14,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 14,
+        "subtests": 14,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/Node-append-form-and-script-from-fragment.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/Node-append-meta-referrer-and-script-from-fragment.html",
+      "lite": {
+        "skipped": "needs a wpt serve Python handler (/html/infrastructure/urls/terminology-0/resources/echo-referrer-text.py, loaded by the test's script)"
+      },
+      "full": {
+        "skipped": "needs a wpt serve Python handler (/html/infrastructure/urls/terminology-0/resources/echo-referrer-text.py, loaded by the test's script)"
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/Node-appendChild-script-and-button-from-div.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/Node-appendChild-script-and-custom-from-fragment.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/Node-appendChild-script-and-default-style-meta-from-fragment.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/Node-appendChild-script-and-div-from-fragment.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/Node-appendChild-script-and-iframe.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 59
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/Node-appendChild-script-and-source-from-fragment.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/Node-appendChild-script-and-style.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 5,
+        "ms": 25
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/Node-appendChild-script-in-script.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/Node-appendChild-script-with-mutation-observer-takeRecords.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/Node-appendChild-text-and-script-in-style.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/Node-appendChild-text-in-script.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/Node-appendChild-three-scripts-from-fragment.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/Node-appendChild-three-scripts.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/blur-event.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 2,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/change-event.window.html",
+      "lite": {
+        "skipped": "needs testdriver.js automation (wptrunner executor)"
+      },
+      "full": {
+        "skipped": "needs testdriver.js automation (wptrunner executor)"
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/frame-post-connection-steps.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 62
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 73
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/insertion-removing-steps-iframe.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 63
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 4,
+        "ms": 62
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/insertion-removing-steps-script.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/later-script-removed-by-earlier-script.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/insertion-removing-steps/script-does-not-run-on-child-removal.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/dom/nodes/live-collections-batched-mutations.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/Node-moveBefore.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 32,
+        "ms": 63
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 32,
+        "subtests": 32,
+        "ms": 56
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/active-style-update.html",
+      "lite": {
+        "skipped": "needs testdriver.js automation (wptrunner executor)"
+      },
+      "full": {
+        "skipped": "needs testdriver.js automation (wptrunner executor)"
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/child-style-preserve.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/continue-css-animation-left.html",
+      "lite": {
+        "harness": "TIMEOUT",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 10023
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 121
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/continue-css-animation-transform.html",
+      "lite": {
+        "harness": "TIMEOUT",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 10024
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 138
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/continue-css-transition-left-pseudo.html",
+      "lite": {
+        "harness": "TIMEOUT",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 10020
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 48
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/continue-css-transition-left.html",
+      "lite": {
+        "harness": "TIMEOUT",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 10027
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 62
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/continue-css-transition-transform-pseudo.html",
+      "lite": {
+        "harness": "TIMEOUT",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 10025
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 48
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/continue-css-transition-transform.html",
+      "lite": {
+        "harness": "TIMEOUT",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 10030
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 48
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/css-animation-commit-styles.html",
+      "lite": {
+        "harness": "TIMEOUT",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 10033
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 141
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/css-transition-cross-document.html",
+      "lite": {
+        "harness": "TIMEOUT",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 10040
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 60
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/css-transition-cross-shadow.html",
+      "lite": {
+        "harness": "TIMEOUT",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 10032
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 47
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/css-transition-to-disconnected-document.html",
+      "lite": {
+        "harness": "TIMEOUT",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 10024
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 46
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/css-transition-trigger.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 48
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/custom-element-move-reactions.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 7,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 7,
+        "subtests": 7,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/dialog-moveBefore-shadow-root.html",
+      "lite": {
+        "harness": "ERROR",
+        "pass": 0,
+        "subtests": 7,
+        "ms": 48
+      },
+      "full": {
+        "harness": "EXTERNAL-TIMEOUT",
+        "pass": 0,
+        "subtests": 0,
+        "ms": 30057
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/fieldset-child-blur-event.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 79
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/fieldset-child-date-input-blur-event.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 47
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/fire-focusin-focusout.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 5,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 5,
+        "ms": 18
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/focus-preserve.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 5,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 91
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/focus-within.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 5,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 47
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/form-associated-custom-element-reset.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 4,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/form-owner-after-move.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 28,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 28,
+        "subtests": 28,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/fullscreen-preserve.html",
+      "lite": {
+        "skipped": "needs testdriver.js automation (wptrunner executor)"
+      },
+      "full": {
+        "skipped": "needs testdriver.js automation (wptrunner executor)"
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/hover-style-update.html",
+      "lite": {
+        "skipped": "needs testdriver.js automation (wptrunner executor)"
+      },
+      "full": {
+        "skipped": "needs testdriver.js automation (wptrunner executor)"
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/iframe-document-preserve.window.html",
+      "lite": {
+        "skipped": "needs wpt serve substitution (/common/get-host-info.sub.js)"
+      },
+      "full": {
+        "skipped": "needs wpt serve substitution (/common/get-host-info.sub.js)"
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/listed-form-element-reset.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 6,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 25
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/live-range-updates.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 3,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/modal-dialog.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-child-list-selector-invalidation.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 9,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 9,
+        "subtests": 9,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-custom-element-registry.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 4,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-dir-auto-shadow-host.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 2,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-dir.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-disconnected-id-map.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 4,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-display-contents-detach.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "EXTERNAL-TIMEOUT",
+        "pass": 0,
+        "subtests": 0,
+        "ms": 30044
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-display-lock-preserve.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 63
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 77
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-first-letter-detach.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 3,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-from-light-to-shadow.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-id-map.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 4,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-image-map.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 3,
+        "ms": 34
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-img-fallback-shadow-detach.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 44
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-into-disconnecting-subtree-iframe.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 5,
+        "ms": 64
+      },
+      "full": {
+        "harness": "TIMEOUT",
+        "pass": 0,
+        "subtests": 5,
+        "ms": 10020
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-into-display-none.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 18
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-lang.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-legend-into-content-visibility-hidden.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-name-map.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 3,
+        "ms": 48
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-nodeiterator.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-old-parent-removed-recalc.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-optgroup.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 3,
+        "ms": 44
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 25
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-option-recalc-style.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 34
+      },
+      "full": {
+        "harness": "EXTERNAL-TIMEOUT",
+        "pass": 0,
+        "subtests": 0,
+        "ms": 30060
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-parent-slot-changed-detach.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 3,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 3,
+        "ms": 79
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-radio-groups.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 8,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 8,
+        "subtests": 8,
+        "ms": 18
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-scroll-marker.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-scroll-offset-preserve.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 2,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-selector-matching.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-shadow-boundary-id-change.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 2,
+        "ms": 48
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-shadow-host-id-map.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 4,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-shadow-inside.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 60
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-shadow-root.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 5,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 63
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-size-query.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 26
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-source-in-picture.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 51
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/moveBefore-style-roots.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 4,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/mutation-observer-moved-subtree.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/mutation-observer.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 2,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/nonce.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/object-crash-regression.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/pointer-events.html",
+      "lite": {
+        "skipped": "needs testdriver.js automation (wptrunner executor)"
+      },
+      "full": {
+        "skipped": "needs testdriver.js automation (wptrunner executor)"
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/popover-preserve.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 59
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/preserve-render-blocking-script.html",
+      "lite": {
+        "harness": "ERROR",
+        "pass": 0,
+        "subtests": 0,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 45
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/preserve-render-blocking-style.html",
+      "lite": {
+        "harness": "ERROR",
+        "pass": 0,
+        "subtests": 0,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 45
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/relevant-mutations.html",
+      "lite": {
+        "harness": "TIMEOUT",
+        "pass": 0,
+        "subtests": 2,
+        "ms": 10026
+      },
+      "full": {
+        "harness": "TIMEOUT",
+        "pass": 0,
+        "subtests": 2,
+        "ms": 10017
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/role-updates-after-move.html",
+      "lite": {
+        "skipped": "needs testdriver.js automation (wptrunner executor)"
+      },
+      "full": {
+        "skipped": "needs testdriver.js automation (wptrunner executor)"
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/script-move-before.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 2,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/select-option-optgroup.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 2,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/selection-preserve.html",
+      "lite": {
+        "skipped": "needs testdriver.js automation (wptrunner executor)"
+      },
+      "full": {
+        "skipped": "needs testdriver.js automation (wptrunner executor)"
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/slotchange-events.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 4,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/style-applies.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/stylesheet-cascade-order.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/stylesheet-no-refetch.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 148
+      }
+    },
+    {
+      "id": "/dom/nodes/moveBefore/throws-exception.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/name-validation.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 375
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 101
+      }
+    },
+    {
+      "id": "/dom/nodes/namespaced-attribute-mutations.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 24,
+        "subtests": 24,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 24,
+        "subtests": 24,
+        "ms": 62
+      }
+    },
+    {
+      "id": "/dom/nodes/node-creation-realm.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 13,
+        "subtests": 13,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 12,
+        "subtests": 13,
+        "ms": 62
+      }
+    },
+    {
+      "id": "/dom/nodes/node-realm-adoption-after-frame-removal.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 3,
+        "ms": 62
+      }
+    },
+    {
+      "id": "/dom/nodes/node-realm-mixed-across-adoption.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 4,
+        "ms": 61
+      }
+    },
+    {
+      "id": "/dom/nodes/node-realm-preserved-across-adoption.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/node-realm-preserved-across-frameless-adoption.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 26
+      }
+    },
+    {
+      "id": "/dom/nodes/post-connection-steps-shadow-tree.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/prepend-on-Document.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/processing-instruction-attributes-clone-and-range.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 136,
+        "ms": 76
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 96,
+        "subtests": 136,
+        "ms": 59
+      }
+    },
+    {
+      "id": "/dom/nodes/processing-instruction-attributes-greater-than.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 21,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 21,
+        "ms": 18
+      }
+    },
+    {
+      "id": "/dom/nodes/processing-instruction-attributes.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 755,
+        "ms": 111
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 546,
+        "subtests": 755,
+        "ms": 61
+      }
+    },
+    {
+      "id": "/dom/nodes/query-target-in-load-event.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 58
+      }
+    },
+    {
+      "id": "/dom/nodes/querySelector-empty-id.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 18
+      }
+    },
+    {
+      "id": "/dom/nodes/querySelector-id-nth-child.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/nodes/querySelector-mixed-case.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/remove-and-adopt-thcrash.html",
+      "lite": {
+        "notRun": "engine lacks window-open"
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 60
+      }
+    },
+    {
+      "id": "/dom/nodes/remove-next-sibling-during-replace-with.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/remove-unscopable.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/dom/nodes/rootNode.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/dom/nodes/svg-template-querySelector.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/svg-insert-crash.html",
+      "lite": {
+        "skipped": "crashtest: this runner runs testharness tests only"
+      },
+      "full": {
+        "skipped": "crashtest: this runner runs testharness tests only"
+      }
+    },
+    {
+      "id": "/dom/window-extends-event-target.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/dom/xpath-evaluation-detached-nodes.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 19,
+        "subtests": 19,
+        "ms": 1200
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 19,
+        "subtests": 19,
+        "ms": 146
+      }
+    },
+    {
+      "id": "/dom/xpath-result-single-node-value-nullable.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/webidl/current-realm.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 15,
+        "subtests": 33,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 33,
+        "subtests": 33,
+        "ms": 54
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/allow-resizable.html",
+      "lite": {
+        "harness": "TIMEOUT",
+        "pass": 0,
+        "subtests": 0,
+        "ms": 10028
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 2,
+        "ms": 18
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/allow-shared.https.html",
+      "lite": {
+        "skipped": "needs HTTPS (wpt serve TLS hosts)"
+      },
+      "full": {
+        "skipped": "needs HTTPS (wpt serve TLS hosts)"
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/attributes-accessors-unique-function-objects.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 42
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 58
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/builtin-function-properties.any.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 37
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 19
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/builtin-function-properties.any.worker.html",
+      "lite": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      },
+      "full": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/class-string-interface.any.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 8,
+        "subtests": 8,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 8,
+        "subtests": 8,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/class-string-interface.any.worker.html",
+      "lite": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      },
+      "full": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/class-string-iterator-prototype-object.any.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/class-string-iterator-prototype-object.any.worker.html",
+      "lite": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      },
+      "full": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/class-string-named-properties-object.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/constructors.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 9,
+        "subtests": 15,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 9,
+        "subtests": 15,
+        "ms": 50
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/default-iterator-object.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/default-toJSON-cross-realm.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 57
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/es-exceptions/DOMException-audioworklet.https.html",
+      "lite": {
+        "skipped": "needs HTTPS (wpt serve TLS hosts)"
+      },
+      "full": {
+        "skipped": "needs HTTPS (wpt serve TLS hosts)"
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/es-exceptions/DOMException-constants.any.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 51,
+        "subtests": 51,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 51,
+        "subtests": 51,
+        "ms": 18
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/es-exceptions/DOMException-constants.any.worker.html",
+      "lite": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      },
+      "full": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/es-exceptions/DOMException-constructor-and-prototype.any.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 25
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/es-exceptions/DOMException-constructor-and-prototype.any.worker.html",
+      "lite": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      },
+      "full": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/es-exceptions/DOMException-constructor-behavior.any.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 46,
+        "subtests": 46,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 46,
+        "subtests": 46,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/es-exceptions/DOMException-constructor-behavior.any.worker.html",
+      "lite": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      },
+      "full": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/es-exceptions/DOMException-custom-bindings.any.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 13,
+        "subtests": 15,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 14,
+        "subtests": 15,
+        "ms": 27
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/es-exceptions/DOMException-custom-bindings.any.worker.html",
+      "lite": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      },
+      "full": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/es-exceptions/DOMException-is-error.any.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/es-exceptions/DOMException-is-error.any.worker.html",
+      "lite": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      },
+      "full": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/es-exceptions/DOMException-stack-accessor.any.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 9,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 9,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/es-exceptions/DOMException-stack-accessor.any.worker.html",
+      "lite": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      },
+      "full": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/es-exceptions/exceptions.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 12,
+        "subtests": 12,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 12,
+        "subtests": 12,
+        "ms": 25
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/global-immutable-prototype.any.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 2,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 28
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/global-immutable-prototype.any.serviceworker.html",
+      "lite": {
+        "skipped": "serviceworker scope: this runner runs window tests only"
+      },
+      "full": {
+        "skipped": "serviceworker scope: this runner runs window tests only"
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/global-immutable-prototype.any.sharedworker.html",
+      "lite": {
+        "skipped": "sharedworker scope: this runner runs window tests only"
+      },
+      "full": {
+        "skipped": "sharedworker scope: this runner runs window tests only"
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/global-immutable-prototype.any.worker.html",
+      "lite": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      },
+      "full": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/global-object-implicit-this-value-cross-realm.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 6,
+        "ms": 63
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 6,
+        "ms": 81
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/global-object-implicit-this-value.any.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 9,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 9,
+        "subtests": 9,
+        "ms": 18
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/global-object-implicit-this-value.any.serviceworker.html",
+      "lite": {
+        "skipped": "serviceworker scope: this runner runs window tests only"
+      },
+      "full": {
+        "skipped": "serviceworker scope: this runner runs window tests only"
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/global-object-implicit-this-value.any.sharedworker.html",
+      "lite": {
+        "skipped": "sharedworker scope: this runner runs window tests only"
+      },
+      "full": {
+        "skipped": "sharedworker scope: this runner runs window tests only"
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/global-object-implicit-this-value.any.worker.html",
+      "lite": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      },
+      "full": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/has-instance.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/interface-object-set-receiver.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/interface-object.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 48
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/interface-prototype-constructor-set-receiver.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 2,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/interface-prototype-object.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 45
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/invalid-this-value-cross-realm.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 34
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 54
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/iterator-invalidation-foreach.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 44
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 20
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/iterator-prototype-object.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/legacy-callback-interface-object.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 6,
+        "subtests": 8,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 8,
+        "subtests": 8,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/legacy-factor-function-subclass.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 1,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/legacy-factory-function-builtin-properties.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 25
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/legacy-platform-object/DefineOwnProperty.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 4,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 26
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/legacy-platform-object/GetOwnProperty.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 30
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 3,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/legacy-platform-object/OwnPropertyKeys.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 5,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 3,
+        "subtests": 5,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/legacy-platform-object/Set.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 10,
+        "subtests": 11,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 11,
+        "subtests": 11,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/no-regexp-special-casing.any.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 4,
+        "ms": 32
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 4,
+        "subtests": 4,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/no-regexp-special-casing.any.worker.html",
+      "lite": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      },
+      "full": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/observable-array-no-leak-of-internals.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/observable-array-ownkeys.window.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 1,
+        "subtests": 1,
+        "ms": 23
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/put-forwards.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 10,
+        "subtests": 11,
+        "ms": 31
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 11,
+        "subtests": 11,
+        "ms": 21
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/replaceable-setter-throws-if-defineownproperty-fails.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 8,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 0,
+        "subtests": 8,
+        "ms": 25
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/sequence-conversion.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 2,
+        "subtests": 8,
+        "ms": 46
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 5,
+        "subtests": 8,
+        "ms": 24
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/setter-argument.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 11,
+        "subtests": 17,
+        "ms": 47
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 17,
+        "subtests": 17,
+        "ms": 22
+      }
+    },
+    {
+      "id": "/webidl/ecmascript-binding/window-named-properties-object.html",
+      "lite": {
+        "harness": "OK",
+        "pass": 12,
+        "subtests": 13,
+        "ms": 142
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 9,
+        "subtests": 13,
+        "ms": 114
+      }
+    },
+    {
+      "id": "/webidl/idlharness.any.html",
+      "lite": {
+        "notRun": "engine lacks fetch"
+      },
+      "full": {
+        "harness": "OK",
+        "pass": 159,
+        "subtests": 159,
+        "ms": 25
+      }
+    },
+    {
+      "id": "/webidl/idlharness.any.worker.html",
+      "lite": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      },
+      "full": {
+        "skipped": "dedicatedworker scope: this runner runs window tests only"
+      }
+    }
+  ]
+}

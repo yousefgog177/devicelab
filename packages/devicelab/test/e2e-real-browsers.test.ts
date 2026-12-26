@@ -9,6 +9,8 @@
  *   Shields; windows of the user's own Brave profile are not touched);
  * - devicelab's Chromium build with the GPU profile patches (docs/adr/0015): `DEVICELAB_E2E_DEVICELAB_CHROMIUM`,
  *   default `C:\src\chromium\src\out\Release\chrome.exe`.
+ * The network suite starts @devicelab/netlab servers (and a CONNECT proxy) on 127.0.0.1 only; the profile's network
+ * settings are per-launch switches and CDP commands, never machine proxy or DNS settings.
  * `DEVICELAB_E2E_HEADED=1` opens visible windows instead of headless ones.
  *
  * Every launch uses a fresh temporary session root (which holds the user-data-dir); the test checks that it is gone
@@ -18,11 +20,22 @@ import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { createServer, type Server } from 'node:http';
-import type { AddressInfo } from 'node:net';
+import { type AddressInfo, connect as netConnect, type Socket } from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { type BrowserLauncher, type BrowserProcess, nodeLauncher } from '@devicelab/full';
+import { type BrowserLauncher, type BrowserProcess, type NetworkCheckTarget, nodeLauncher } from '@devicelab/full';
+import {
+  alpnNegotiation,
+  createLabPki,
+  type LabPki,
+  type LabServer,
+  noAlpn,
+  type Scenario,
+  shapingCdpThrottle,
+  startLabServer,
+  tls12Only,
+} from '@devicelab/netlab';
 import { powershellPath } from '@devicelab/perf';
 import type { EvidenceRecord } from '@devicelab/schema';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
@@ -878,3 +891,243 @@ describe.skipIf(!E2E || !existsSync(EDGE) || process.platform !== 'win32')(
     );
   },
 );
+
+/** A network lab scenario's server as a read-back target: what it offers (TLS versions, ALPN). */
+function labTarget(server: LabServer, host: string, path = '/'): NetworkCheckTarget {
+  const v = (t: string | undefined) => (t === 'TLSv1.3' ? '1.3' : t === 'TLSv1.2' ? '1.2' : undefined);
+  const { tls } = server.scenario.server;
+  const min = v(tls.minVersion);
+  const max = v(tls.maxVersion);
+  return {
+    url: `https://${host}:${server.port}${path}`,
+    label: `${server.scenario.id}${path === '/' ? '' : path}`,
+    server: {
+      tls: { ...(min ? { minVersion: min } : {}), ...(max ? { maxVersion: max } : {}) },
+      alpn: [...tls.alpn],
+    },
+  };
+}
+
+/**
+ * A minimal HTTP CONNECT proxy on 127.0.0.1: tunnels to `*.lab.test` go to 127.0.0.1, every other target is refused
+ * (the browser's own background requests, such as Edge's service endpoints, never leave the machine through it).
+ * Logs the targets it was asked for.
+ */
+async function startConnectProxy(): Promise<{ port: number; tunnels: string[]; close(): Promise<void> }> {
+  const tunnels: string[] = [];
+  const sockets = new Set<Socket>();
+  const proxy = createServer((_req, res) => {
+    res.writeHead(405);
+    res.end();
+  });
+  proxy.on('connect', (req, client: Socket, head: Buffer) => {
+    const target = req.url ?? '';
+    tunnels.push(target);
+    sockets.add(client);
+    client.on('error', () => client.destroy());
+    client.once('close', () => sockets.delete(client));
+    const [host, portText] = target.split(':');
+    if (!host?.endsWith('.lab.test')) {
+      client.end('HTTP/1.1 403 Forbidden\r\n\r\n');
+      return;
+    }
+    const port = Number(portText);
+    const upstream = netConnect(port, '127.0.0.1', () => {
+      client.write('HTTP/1.1 200 Connection Established\r\n\r\n');
+      if (head.length) upstream.write(head);
+      upstream.pipe(client);
+      client.pipe(upstream);
+    });
+    sockets.add(upstream);
+    upstream.on('error', () => client.destroy());
+    upstream.once('close', () => {
+      sockets.delete(upstream);
+      client.destroy();
+    });
+  });
+  await new Promise<void>((resolve) => proxy.listen(0, '127.0.0.1', resolve));
+  return {
+    port: (proxy.address() as AddressInfo).port,
+    tunnels,
+    close: () =>
+      new Promise<void>((resolve) => {
+        for (const s of sockets) s.destroy();
+        proxy.close(() => resolve());
+      }),
+  };
+}
+
+describe.skipIf(!E2E || !existsSync(EDGE))('e2e: network profile on the installed Microsoft Edge (network lab)', () => {
+  let pki: LabPki;
+  const servers = new Map<string, LabServer>();
+  let plain: Server;
+  let plainPort = 0;
+  const scenarios: Scenario[] = [alpnNegotiation, noAlpn, tls12Only, shapingCdpThrottle];
+  const lab = (id: string) => servers.get(id) as LabServer;
+  const hosts = {
+    'alpn.lab.test': '127.0.0.1',
+    'noalpn.lab.test': '127.0.0.1',
+    't12.lab.test': '127.0.0.1',
+    'throttle.lab.test': '127.0.0.1',
+    'plain.lab.test': '127.0.0.1',
+  };
+
+  beforeAll(async () => {
+    if (!E2E || !existsSync(EDGE)) return;
+    pki = createLabPki();
+    for (const sc of scenarios) servers.set(sc.id, await startLabServer(sc, pki));
+    plain = createServer((_req, res) => {
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+      res.end('<!doctype html><title>plain</title>');
+    });
+    await new Promise<void>((resolve) => plain.listen(0, '127.0.0.1', resolve));
+    plainPort = (plain.address() as AddressInfo).port;
+  });
+  afterAll(async () => {
+    for (const s of servers.values()) await s.close();
+    servers.clear();
+    if (plain) await new Promise<void>((resolve) => plain.close(() => resolve()));
+    pki?.dispose();
+  });
+
+  it(
+    'TLS 1.2 maximum, HTTP/2 off, a DNS map and treat-as-secure: switches confirmed against netlab servers, marked exact',
+    async () => {
+      const launcher = new TrackingLauncher();
+      const plainOrigin = `http://plain.lab.test:${plainPort}`;
+      const env = await launch(
+        PROFILE,
+        options(EDGE, launcher, {
+          overrides: {
+            network: {
+              tls: { maxVersion: '1.2' },
+              protocols: { http2: false },
+              dns: { map: hosts },
+              trust: { treatAsSecure: [plainOrigin] },
+            },
+          },
+        }),
+      );
+      let result: Awaited<ReturnType<Environment['verifyNetwork']>>;
+      try {
+        expect(env.plan.args).toEqual(
+          expect.arrayContaining([
+            '--ssl-version-max=tls1.2',
+            '--disable-http2',
+            `--unsafely-treat-insecure-origin-as-secure=${plainOrigin}`,
+          ]),
+        );
+        result = await env.verifyNetwork(
+          [
+            // Server accepts TLS 1.2 and 1.3: the browser's maximum decides.
+            labTarget(lab('no-alpn'), 'noalpn.lab.test'),
+            // TLS 1.3-only server: no common version.
+            labTarget(lab('alpn-negotiation'), 'alpn.lab.test'),
+            // Server offers h2 then http/1.1: with HTTP/2 off the browser offers http/1.1 only.
+            labTarget(lab('tls12-only'), 't12.lab.test'),
+            { url: `${plainOrigin}/`, label: 'plain-http' },
+          ],
+          { ignoreCertificateErrors: true },
+        );
+      } finally {
+        await closeAndCheck(env, launcher);
+      }
+      const observed = Object.fromEntries(result.observations.map((o) => [o.target, o.observed]));
+      expect(observed['no-alpn']).toMatchObject({ ok: true, tlsVersion: 'TLS 1.2', protocol: 'http/1.1' });
+      expect(observed['alpn-negotiation']).toMatchObject({ ok: false, netError: 'ERR_SSL_VERSION_OR_CIPHER_MISMATCH' });
+      expect(observed['tls12-only']).toMatchObject({ ok: true, tlsVersion: 'TLS 1.2', protocol: 'http/1.1' });
+      expect(observed['plain-http']).toMatchObject({ ok: true, isSecureContext: true, remoteIPAddress: '127.0.0.1' });
+      expect(lab('no-alpn').connections.some((c) => c.ok && c.tlsVersion === 'TLSv1.2')).toBe(true);
+      expect(lab('tls12-only').requests.every((r) => r.httpVersion === '1.1')).toBe(true);
+
+      const report = env.report();
+      expectHonestStatuses(report);
+      for (const field of [
+        'network.tls.maxVersion',
+        'network.protocols.http2',
+        'network.dns.map',
+        'network.trust.treatAsSecure',
+      ]) {
+        expect(report.entry(field), `${field} ${json(report.entry(field))}`).toMatchObject({
+          status: 'exact',
+          verifiedBy: ['netlab'],
+        });
+      }
+      expect(report.entry('network.tls.maxVersion')?.evidence).toHaveLength(2);
+      const doc = report.toJSON();
+      expect(doc.evidence.filter((r) => r.kind === 'netlab').every((r) => r.match)).toBe(true);
+    },
+    TIMEOUT,
+  );
+
+  it(
+    'TLS 1.3 minimum, the 3g shaping preset and a proxy: CDP shaping and proxy read back against netlab servers',
+    async () => {
+      const launcher = new TrackingLauncher();
+      const proxy = await startConnectProxy();
+      let result: Awaited<ReturnType<Environment['verifyNetwork']>>;
+      let env: Environment | undefined;
+      try {
+        env = await launch(
+          PROFILE,
+          options(EDGE, launcher, {
+            overrides: {
+              network: {
+                tls: { minVersion: '1.3' },
+                shaping: { preset: '3g' },
+                dns: { map: hosts },
+                proxy: { server: `http://127.0.0.1:${proxy.port}`, bypass: ['throttle.lab.test', 'alpn.lab.test'] },
+              },
+            },
+          }),
+        );
+        expect(env.plan.args).toContain('--ssl-version-min=tls1.3');
+        expect(env.plan.cdp.find((c) => c.method === 'Network.emulateNetworkConditions')?.params).toMatchObject({
+          latency: 300,
+          downloadThroughput: 200_000,
+        });
+        result = await env.verifyNetwork(
+          [
+            // TLS 1.2-only server, reached through the proxy: no common version.
+            labTarget(lab('tls12-only'), 't12.lab.test'),
+            // TLS 1.3 with h2, direct (bypass list): negotiates; 256 KiB under the 3g link.
+            labTarget(lab('shaping-cdp-throttle'), 'throttle.lab.test', '/256k'),
+            // No ALPN, TLS 1.2-1.3, through the proxy: TLS 1.3 on the tunnel.
+            labTarget(lab('no-alpn'), 'noalpn.lab.test'),
+          ],
+          { ignoreCertificateErrors: true, timeoutMs: 30_000 },
+        );
+      } finally {
+        if (env) await closeAndCheck(env, launcher);
+        await proxy.close();
+      }
+      const observed = Object.fromEntries(result.observations.map((o) => [o.target, o.observed]));
+      expect(observed['tls12-only']).toMatchObject({ ok: false, netError: 'ERR_SSL_VERSION_OR_CIPHER_MISMATCH' });
+      expect(observed['shaping-cdp-throttle/256k']).toMatchObject({ ok: true, tlsVersion: 'TLS 1.3', protocol: 'h2' });
+      expect(observed['no-alpn']).toMatchObject({ ok: true, tlsVersion: 'TLS 1.3', remotePort: proxy.port });
+      // The proxy saw the proxied names only; the bypassed one went direct.
+      expect(proxy.tunnels.some((t) => t.startsWith('t12.lab.test:'))).toBe(true);
+      expect(proxy.tunnels.some((t) => t.startsWith('noalpn.lab.test:'))).toBe(true);
+      expect(proxy.tunnels.some((t) => t.startsWith('throttle.lab.test:'))).toBe(false);
+
+      const report = (env as Environment).report();
+      expectHonestStatuses(report);
+      expect(report.entry('network.tls.minVersion')).toMatchObject({ status: 'exact', verifiedBy: ['netlab'] });
+      expect(report.entry('network.proxy')).toMatchObject({ status: 'exact', verifiedBy: ['netlab'] });
+      // Request-level CDP emulation stands in for packet shaping: approximate by mechanism, with matching read-back.
+      const shaping = report.entry('network.shaping');
+      expect(shaping, json(shaping)).toMatchObject({
+        status: 'approximate',
+        reason: { code: 'mechanism-limited' },
+        verifiedBy: ['netlab'],
+      });
+      const shapingEvidence = report.toJSON().evidence.filter((r) => r.subject === 'network.shaping');
+      expect(shapingEvidence.length, json(shapingEvidence)).toBeGreaterThan(0);
+      expect(
+        shapingEvidence.every((r) => r.match),
+        json(shapingEvidence),
+      ).toBe(true);
+    },
+    TIMEOUT,
+  );
+});

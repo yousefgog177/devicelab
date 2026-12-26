@@ -98,6 +98,39 @@ describe('launch() with a browser (fake process and CDP)', () => {
     expect(browser.received.some((m) => m.method === 'Browser.close')).toBe(true);
   });
 
+  it('verifyNetwork records netlab evidence in the report; a navigation without an outcome is a mismatch', async () => {
+    const launcher = new FakeLauncher({ product: 'Edg/159.0.4402.72' });
+    const env = await launch(
+      PROFILE,
+      sessionOptions(launcher, { executablePath: FAKE_EDGE, overrides: { network: { protocols: { http2: false } } } }),
+    );
+    try {
+      expect(env.plan.args).toContain('--disable-http2');
+      // The fake browser answers Page.navigate but never loads the page: the read-back sees no outcome.
+      const result = await env.verifyNetwork(
+        [{ url: 'https://alpn.lab.test:1/', label: 'alpn', server: { alpn: ['h2', 'http/1.1'] } }],
+        { timeoutMs: 200 },
+      );
+      expect(result.observations[0]?.observed).toMatchObject({ ok: false, netError: 'TIMEOUT' });
+      const e = env.report().entry('network.protocols.http2');
+      expect(e).toMatchObject({
+        status: 'approximate',
+        verifiedBy: ['netlab'],
+        reason: { code: 'readback-mismatch' },
+      });
+      expect(e?.deviation).toMatch(/^alpn: observed "TIMEOUT"/);
+      const doc = env.report().toJSON();
+      expect(doc.evidence.find((r) => r.id === e?.evidence?.[0])).toMatchObject({ kind: 'netlab', match: false });
+      const parsed = AppliedReport.safeParse(doc);
+      expect(parsed.success, JSON.stringify(parsed.error?.issues.slice(0, 3))).toBe(true);
+    } finally {
+      await env.close();
+    }
+    await expect(env.verifyNetwork([])).rejects.toMatchObject({ code: 'EB_BROWSER_LAUNCH' });
+    const dry = await launch(PROFILE, { ...sessionOptions(launcher), dryRun: true });
+    await expect(dry.verifyNetwork([])).rejects.toMatchObject({ code: 'EB_BROWSER_LAUNCH' });
+  });
+
   it('records a read-back mismatch as approximate', async () => {
     const launcher = new FakeLauncher({ product: 'Edg/159.0.4402.72', probeOverride: { timeZone: 'UTC' } });
     const env = await launch(PROFILE, sessionOptions(launcher, { executablePath: FAKE_EDGE }));

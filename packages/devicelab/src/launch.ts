@@ -32,6 +32,9 @@ import {
   hostPlatform,
   type InstalledBrowser,
   type LaunchPlan,
+  type NetworkCheckOptions,
+  type NetworkCheckResult,
+  type NetworkCheckTarget,
   type PlanOptions,
   type PolicyWriter,
   planLaunch,
@@ -243,6 +246,14 @@ export interface Environment extends AsyncDisposable {
    * entry becomes `exact` only when every profile field it covers matched. Throws in a dry run.
    */
   capture(options?: CaptureOptions): Promise<SessionCaptureResult>;
+  /**
+   * Network read-back (@devicelab/full `FullSession.verifyNetwork`): navigates new pages of the session to servers
+   * whose TLS and ALPN configuration the caller knows (network lab servers on 127.0.0.1), compares the negotiated TLS
+   * version and protocol, the remote address, `navigator.connection` and resource timing with what the profile's
+   * `network` section predicts, and records the discriminating checks as `netlab` evidence: an entry becomes `exact`
+   * only when every check for it matched. Throws in a dry run.
+   */
+  verifyNetwork(targets: readonly NetworkCheckTarget[], options?: NetworkCheckOptions): Promise<NetworkCheckResult>;
   /** The applied report. */
   report(): Report;
   /** Closes the browser and removes the session root; returns the final report. Idempotent. */
@@ -655,6 +666,11 @@ function dryRunEnvironment(
         fix: 'launch without dryRun to start the browser',
       });
     },
+    verifyNetwork: async () => {
+      throw devicelabError('EB_BROWSER_LAUNCH', 'a dry-run environment has no browser to verify', {
+        fix: 'launch without dryRun to start the browser',
+      });
+    },
     report: () => report,
     close: async () => report,
     [Symbol.asyncDispose]: async () => undefined,
@@ -748,6 +764,17 @@ function sessionEnvironment(
       });
       const summary = buildDocument().summaries.at(-1) as SessionCaptureResult['summary'];
       return { capture, compare, ...(file === undefined ? {} : { file }), summary };
+    },
+    verifyNetwork: async (targets, options) => {
+      if (closing) {
+        throw devicelabError('EB_BROWSER_LAUNCH', 'the session is closed', {
+          fix: 'verify the network before close()',
+        });
+      }
+      const result = await session.verifyNetwork(targets, options);
+      // With an evidence store, the new evidence is persisted now (as after a capture).
+      if (store) buildDocument();
+      return result;
     },
     report: build,
     close,

@@ -23,7 +23,12 @@ import { partShow, partWhereUsed } from './commands/part.js';
 import { perfPlan } from './commands/perf.js';
 import { perfCalibrate } from './commands/perf-calibrate.js';
 import { profileCheck, profileMatrix, profileResolve, profileShow } from './commands/profile.js';
-import { reportAccuracyCommand, reportMatrixCommand, reportParityCommand } from './commands/report.js';
+import {
+  reportAccuracyCommand,
+  reportMatrixCommand,
+  reportParityCommand,
+  reportWptCommand,
+} from './commands/report.js';
 import type { Command, Values } from './commands/shared.js';
 import { CliContext, type CliDeps, type CliIo, UsageError } from './context.js';
 
@@ -45,6 +50,7 @@ export const COMMANDS: readonly Command[] = [
   reportParityCommand,
   reportAccuracyCommand,
   reportMatrixCommand,
+  reportWptCommand,
   evidenceShow,
   evidenceList,
 ];

@@ -45,6 +45,7 @@ await env.close();
 - **Dry run:** `dryRun: true` returns the plan (switches, preferences, protocol commands, per-field entries) without starting a browser.
 - **Resource limits:** `perf: { apply: true }` runs the browser inside a Windows Job Object limited to the profile's cores, memory and CPU rate. No admin rights are needed.
 - **Patched Chromium:** with `full: { build: 'devicelab-chromium' }` and the build's `executablePath`, the browser itself reports the profile's GPU and refuses values above its limits. See `research/gpu-dataset/chromium-patches/README.md` for building it.
+- **Network profiles:** the profile's `network` section is applied with the browser's own launch switches and protocol commands: TLS bounds (`--ssl-version-min`/`--ssl-version-max`), HTTP/2 and QUIC, the DNS map (`--host-resolver-rules`), proxy and PAC, treat-as-secure origins, and shaping presets (`Network.emulateNetworkConditions`). Nothing is set for the whole machine; settings that only exist as enterprise policies are reported as not applied on Windows. `await env.verifyNetwork(targets, { ignoreCertificateErrors: true })` opens pages against servers whose TLS and ALPN setup you know (for example `@devicelab/netlab` servers on 127.0.0.1) and marks a network field `exact` only when what the browser negotiated matches the profile.
 - **Browser commands:** the browser session is on `env.session` (protocol connection and probe results).
 
 ### Lite mode: inside Node.js

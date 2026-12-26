@@ -8,6 +8,8 @@
  * automation infobar from the page, `automation.sessionBehaviour: ordinary`, `Emulation.setAutomationOverride`)
  * are deliberately not implemented; the browser's own automation indicators stay as the browser sets them.
  */
+
+import type { NetworkSection } from '@devicelab/schema';
 import { chromiumDeviceMemory } from '@devicelab/surface';
 import type { FullProfile, HostInfo, PlanEntry, Reason, ReasonCode } from '../types.js';
 import { applyBraveModifications, planBraveShields } from './brave.js';
@@ -23,6 +25,8 @@ const TLS_DEFAULT = { minVersion: '1.2', maxVersion: '1.3' } as const;
 
 const D007 = 'research/decisions.md#d-007';
 const POLICIES_JSON = 'research/emulation/chromium-policies.json';
+const SWITCHES_JSON = 'research/emulation/chromium-switches.json';
+const NET_KNOBS = 'research/network/net-knobs.json';
 
 const why = (code: ReasonCode, detail?: string): Reason => (detail ? { code, detail } : { code });
 
@@ -734,8 +738,22 @@ function planNetwork(ctx: Ctx) {
   }
   if (p?.http3 !== undefined) {
     if (p.http3 === 'auto') browserDefault(ctx, 'network.protocols.http3', 'auto');
-    else if (p.http3 === 'off') policy(ctx, 'network.protocols.http3', 'QuicAllowed', 'off', false);
-    else {
+    else if (p.http3 === 'off') {
+      // `--disable-quic` lives on the session's command line; the QuicAllowed policy would need the session user's
+      // policy store (the registry on Windows).
+      b.addSwitch({ name: 'disable-quic', fields: ['network.protocols.http3'] });
+      const d = b.data('network.protocols.http3');
+      b.entry({
+        field: 'network.protocols.http3',
+        requested: 'off',
+        mechanism: 'switch',
+        via: 'switch:--disable-quic',
+        expected: 'exact',
+        dataStatus: d.dataStatus,
+        sources: [...d.sources, SWITCHES_JSON],
+        note: 'session-scoped switch in place of the QuicAllowed policy that research records',
+      });
+    } else {
       b.addSwitch({ name: 'enable-quic', fields: ['network.protocols.http3'] });
       const hosts = p.forceQuicOn ?? [];
       b.entry({
@@ -774,15 +792,11 @@ function planNetwork(ctx: Ctx) {
   }
 
   const tls = n.tls;
-  const tlsVersion = (field: 'minVersion' | 'maxVersion', policyName: string) => {
+  const tlsVersion = (field: 'minVersion' | 'maxVersion', policyName: string, switchName: string) => {
     const v = tls?.[field];
     if (v === undefined) return;
     const path = `network.tls.${field}`;
-    const a = b.addPolicy(policyName, v === '1.0' ? 'tls1' : `tls${v}`, path);
-    if (a.ok) {
-      b.entry({ field: path, requested: v, mechanism: 'policy', via: `policy:${policyName}`, expected: 'exact' });
-      return;
-    }
+    const bound = field === 'minVersion' ? 'minimum' : 'maximum';
     if (v === TLS_DEFAULT[field]) {
       b.entry({
         field: path,
@@ -790,9 +804,32 @@ function planNetwork(ctx: Ctx) {
         mechanism: 'browser-default',
         via: 'browser-default',
         expected: 'exact',
-        note: `no mechanism exists at this version (${a.reason}); TLS ${v} is already Chromium's ${field === 'minVersion' ? 'minimum' : 'maximum'}`,
+        note: `TLS ${v} is already Chromium's ${bound}`,
         sources: [D007],
       });
+      return;
+    }
+    if (v === '1.2' || v === '1.3') {
+      // chrome_switches.h at 159: `--ssl-version-min` / `--ssl-version-max` take "tls1.2" or "tls1.3", per launch.
+      const value = `tls${v}`;
+      b.addSwitch({ name: switchName, value, fields: [path] });
+      const d = b.data(path);
+      b.entry({
+        field: path,
+        requested: v,
+        applied: value,
+        mechanism: 'switch',
+        via: `switch:--${switchName}`,
+        expected: 'exact',
+        dataStatus: d.dataStatus,
+        sources: [...d.sources, `${NET_KNOBS}#chromium.switch.${switchName}`, SWITCHES_JSON],
+      });
+      return;
+    }
+    // TLS 1.0 and 1.1: only the old policies reach them; //net refuses both at current versions.
+    const a = b.addPolicy(policyName, `tls${v === '1.0' ? '1' : v}`, path);
+    if (a.ok) {
+      b.entry({ field: path, requested: v, mechanism: 'policy', via: `policy:${policyName}`, expected: 'exact' });
       return;
     }
     unsupported(
@@ -800,12 +837,12 @@ function planNetwork(ctx: Ctx) {
       path,
       v,
       `policy:${policyName}`,
-      `${a.reason}; Chromium ${ctx.b.ctx.major} has no TLS version mechanism (D-007)`,
+      `${a.reason}; Chromium ${ctx.b.ctx.major} refuses TLS versions below 1.2 and --${switchName} accepts only tls1.2 or tls1.3 (D-007)`,
       [D007, POLICIES_JSON],
     );
   };
-  tlsVersion('minVersion', 'SSLVersionMin');
-  tlsVersion('maxVersion', 'SSLVersionMax');
+  tlsVersion('minVersion', 'SSLVersionMin', 'ssl-version-min');
+  tlsVersion('maxVersion', 'SSLVersionMax', 'ssl-version-max');
   const pq = tls?.postQuantumKeyAgreement;
   if (pq !== undefined) {
     const a =
@@ -954,8 +991,102 @@ function planNetwork(ctx: Ctx) {
       },
     );
   }
-  if (n.shaping !== undefined) {
-    delegated(ctx, 'network.shaping', n.shaping, 'host', '@devicelab/perf', 'host:packet-shaping');
+  if (n.shaping !== undefined) planShaping(ctx, n.shaping);
+}
+
+type Shaping = NonNullable<NetworkSection['shaping']>;
+type ShapingPreset = NonNullable<Shaping['preset']>;
+type ShapingCustom = NonNullable<Shaping['custom']>;
+
+/**
+ * plans/11 Part 12 preset table (down and up in kbit/s, round-trip time in ms, loss as a rate, jitter in ms). The
+ * schema's `satellite` is the table's geostationary row.
+ */
+const SHAPING_PRESETS: Record<
+  Exclude<ShapingPreset, 'offline' | 'custom'>,
+  { downKbps: number; upKbps: number; rttMs: number; loss?: number; jitterMs?: number }
+> = {
+  fiber: { downKbps: 500_000, upKbps: 250_000, rttMs: 5 },
+  cable: { downKbps: 50_000, upKbps: 10_000, rttMs: 20 },
+  dsl: { downKbps: 12_000, upKbps: 1_000, rttMs: 40 },
+  '4g': { downKbps: 12_000, upKbps: 6_000, rttMs: 70, loss: 0.001, jitterMs: 10 },
+  '3g': { downKbps: 1_600, upKbps: 750, rttMs: 300, loss: 0.01, jitterMs: 30 },
+  'slow-3g': { downKbps: 400, upKbps: 400, rttMs: 400, loss: 0.01 },
+  satellite: { downKbps: 25_000, upKbps: 3_000, rttMs: 600, loss: 0.005 },
+};
+
+/** The link a `network.shaping` value describes: a preset, with `custom` values over it (or on their own). */
+export function shapingLink(
+  shaping: Pick<NonNullable<NetworkSection['shaping']>, 'preset' | 'custom'>,
+): ({ offline: true } | ({ offline: false } & ShapingCustom)) | undefined {
+  if (shaping.preset === 'offline') return { offline: true };
+  const base = shaping.preset && shaping.preset !== 'custom' ? SHAPING_PRESETS[shaping.preset] : undefined;
+  if (!base && !shaping.custom) return undefined;
+  return { offline: false, ...base, ...shaping.custom };
+}
+
+/** CDP `Network.emulateNetworkConditions` parameters for a link: rates in bytes/s, -1 for no limit. */
+export function emulateNetworkConditionsParams(link: NonNullable<ReturnType<typeof shapingLink>>) {
+  if (link.offline) return { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 };
+  const rate = (kbps: number | undefined) => (kbps === undefined || kbps <= 0 ? -1 : (kbps * 1000) / 8);
+  return {
+    offline: false,
+    latency: link.rttMs ?? 0,
+    downloadThroughput: rate(link.downKbps),
+    uploadThroughput: rate(link.upKbps),
+  };
+}
+
+function planShaping(ctx: Ctx, shaping: NonNullable<NetworkSection['shaping']>) {
+  const { b } = ctx;
+  const field = 'network.shaping';
+  const d = b.data('network.shaping.preset');
+  const sources = [
+    ...d.sources,
+    'research/emulation-support.json#chromium/network.shaping.preset (alternatives: Network.emulateNetworkConditions)',
+    'plans/11-networking-tls-and-security.md#part-12-shaping',
+  ];
+  const link = shapingLink(shaping);
+  if (!link) {
+    unsupported(ctx, field, shaping, 'none', 'network.shaping has neither a preset nor custom values to apply');
+  } else {
+    const params = emulateNetworkConditionsParams(link);
+    // Every page, iframe and worker target gets the conditions before it runs (the session's init path).
+    b.addCdp({ method: 'Network.emulateNetworkConditions', params, target: 'page', fields: [field], phase: 'launch' });
+    const lost = link.offline
+      ? []
+      : (['jitterMs', 'jitterDistribution', 'loss', 'reorder', 'duplicate', 'queue'] as const).filter(
+          (k) => link[k] !== undefined && link[k] !== 0,
+        );
+    b.entry({
+      field,
+      requested: shaping,
+      applied: params,
+      mechanism: 'cdp',
+      via: 'cdp:Network.emulateNetworkConditions',
+      expected: link.offline ? 'exact' : 'approximate',
+      ...(link.offline
+        ? { note: 'offline emulation: navigator.onLine is false and requests fail with ERR_INTERNET_DISCONNECTED' }
+        : {
+            reason: why(
+              'mechanism-limited',
+              `request-level emulation in the browser's network service, not the packet-level shaper of plans/11 Part 12 (that needs a host driver such as WinDivert or a network namespace): latency is added once per request before the response head, not per round trip, and TCP, TLS and QUIC handshakes are not delayed${lost.length ? `; ${lost.join(', ')} have no CDP equivalent for HTTP (packetLoss, packetQueueLength and packetReordering apply to WebRTC only)` : ''}`,
+            ),
+          }),
+      dataStatus: d.dataStatus,
+      sources,
+    });
+  }
+  if (shaping.schedule?.length) {
+    unsupported(
+      ctx,
+      'network.shaping.schedule',
+      shaping.schedule,
+      'cdp:Network.emulateNetworkConditions',
+      'a time-varying link needs the conditions re-sent at run time; the session has no scheduler for runtime CDP commands yet',
+      sources,
+      'not-applied',
+    );
   }
 }
 
