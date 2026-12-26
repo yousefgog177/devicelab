@@ -7,7 +7,7 @@ import { connect as http2Connect } from 'node:http2';
 import { request as httpsRequest, type RequestOptions } from 'node:https';
 import type { ConnectionOptions, TLSSocket } from 'node:tls';
 import { LAB_DOMAIN, type LabPki } from './pki.js';
-import type { AlpnId, ScenarioExpectation, TlsVersion } from './scenario.js';
+import type { AlpnId, Range, ScenarioExpectation, TlsVersion } from './scenario.js';
 import type { LabServer } from './server.js';
 
 export interface ProbeOptions {
@@ -34,6 +34,8 @@ export type ProbeResult =
       readonly cipher: string | null;
       readonly headers: Readonly<Record<string, string>>;
       readonly body: string;
+      /** Wall-clock time from the start of the probe to the end of the body. */
+      readonly durationMs: number;
     }
   | {
       readonly ok: false;
@@ -41,6 +43,8 @@ export type ProbeResult =
       /** TLS alert description number (RFC 8446 section 6) when the error carried one. */
       readonly tlsAlert: number | null;
       readonly message: string;
+      /** Wall-clock time from the start of the probe to the error. */
+      readonly durationMs: number;
     };
 
 function flattenHeaders(headers: Record<string, unknown>): Record<string, string> {
@@ -52,10 +56,16 @@ function flattenHeaders(headers: Record<string, unknown>): Record<string, string
   return out;
 }
 
-function failure(error: unknown): ProbeResult {
+function failure(error: unknown, started: number): ProbeResult {
   const e = error as Error & { code?: string };
   const alert = /SSL alert number (\d+)/.exec(e.message);
-  return { ok: false, errorCode: e.code ?? 'UNKNOWN', tlsAlert: alert ? Number(alert[1]) : null, message: e.message };
+  return {
+    ok: false,
+    errorCode: e.code ?? 'UNKNOWN',
+    tlsAlert: alert ? Number(alert[1]) : null,
+    message: e.message,
+    durationMs: Date.now() - started,
+  };
 }
 
 function tlsDetails(socket: TLSSocket) {
@@ -68,6 +78,7 @@ function tlsDetails(socket: TLSSocket) {
 
 export function probe(server: Pick<LabServer, 'host' | 'port'>, options: ProbeOptions): Promise<ProbeResult> {
   const timeoutMs = options.timeoutMs ?? 5000;
+  const started = Date.now();
   const tls = {
     servername: options.servername,
     ...(options.ca ? { ca: options.ca } : {}),
@@ -100,12 +111,13 @@ export function probe(server: Pick<LabServer, 'host' | 'port'>, options: ProbeOp
             ...details,
             headers: flattenHeaders(res.headers),
             body: Buffer.concat(chunks).toString('utf8'),
+            durationMs: Date.now() - started,
           }),
         );
-        res.on('error', (e) => resolve(failure(e)));
+        res.on('error', (e) => resolve(failure(e, started)));
       });
       req.on('timeout', () => req.destroy(Object.assign(new Error('probe timed out'), { code: 'ETIMEDOUT' })));
-      req.on('error', (e) => resolve(failure(e)));
+      req.on('error', (e) => resolve(failure(e, started)));
       req.end();
     });
   }
@@ -124,17 +136,39 @@ export function probe(server: Pick<LabServer, 'host' | 'port'>, options: ProbeOp
       resolve(result);
     };
     const timer = setTimeout(
-      () => finish({ ok: false, errorCode: 'ETIMEDOUT', tlsAlert: null, message: 'probe timed out' }),
+      () =>
+        finish({
+          ok: false,
+          errorCode: 'ETIMEDOUT',
+          tlsAlert: null,
+          message: 'probe timed out',
+          durationMs: Date.now() - started,
+        }),
       timeoutMs,
     );
-    session.on('error', (e) => finish(failure(e)));
+    session.on('error', (e) => finish(failure(e, started)));
     const req = session.request({
       ':method': 'GET',
       ':path': options.path,
       ':authority': `${options.servername}:${server.port}`,
     });
     // A failed handshake cancels the stream before the session reports the cause; give the session error precedence.
-    req.on('error', (e) => setTimeout(() => finish(failure(e)), 50));
+    req.on('error', (e) => setTimeout(() => finish(failure(e, started)), 50));
+    // A stream closed by the server's GOAWAY and connection close ends without an error event; report it.
+    req.on('close', () =>
+      setTimeout(
+        () =>
+          finish(
+            failure(
+              Object.assign(new Error(`stream closed (RST code ${req.rstCode}) before the response ended`), {
+                code: 'NETLAB_STREAM_CLOSED',
+              }),
+              started,
+            ),
+          ),
+        50,
+      ),
+    );
     req.on('response', (headers) => {
       const details = tlsDetails(session.socket as TLSSocket);
       const chunks: Buffer[] = [];
@@ -146,6 +180,7 @@ export function probe(server: Pick<LabServer, 'host' | 'port'>, options: ProbeOp
           ...details,
           headers: flattenHeaders(headers),
           body: Buffer.concat(chunks).toString('utf8'),
+          durationMs: Date.now() - started,
         }),
       );
     });
@@ -178,6 +213,45 @@ export function probeExpectation(
     ...(expectation.clientTls?.minVersion ? { minVersion: expectation.clientTls.minVersion } : {}),
     ...(expectation.clientTls?.maxVersion ? { maxVersion: expectation.clientTls.maxVersion } : {}),
     ...(expectation.trustLabCa === false ? {} : { ca: caPem }),
+    ...(expectation.timeoutMs !== undefined ? { timeoutMs: expectation.timeoutMs } : {}),
     ...(identity ?? {}),
   });
+}
+
+/** Problems with a value against a range; empty when it lies inside. */
+export function outOfRange(what: string, value: number | null | undefined, range: Range | undefined): string[] {
+  if (!range) return [];
+  if (value === null || value === undefined || !Number.isFinite(value)) return [`${what} not measured`];
+  const shown = Math.round(value * 10) / 10;
+  if (range.min !== undefined && value < range.min) return [`${what} ${shown}, expected >= ${range.min}`];
+  if (range.max !== undefined && value > range.max) return [`${what} ${shown}, expected <= ${range.max}`];
+  return [];
+}
+
+/**
+ * Differences between a node-client probe result and its expectation; empty when it matches. The server-side check
+ * (`serverSeesTlsError`) needs the server log and is left to the caller.
+ */
+export function compareProbeResult(e: ScenarioExpectation, result: ProbeResult): string[] {
+  const problems: string[] = [];
+  const want = e.outcome;
+  if (want.ok) {
+    if (!result.ok) return [`expected success, got ${result.errorCode}: ${result.message}`];
+    if (result.status !== want.status) problems.push(`status ${result.status}, expected ${want.status}`);
+    if (result.alpn !== want.alpn) problems.push(`alpn ${result.alpn}, expected ${want.alpn}`);
+    if (result.tlsVersion !== want.tlsVersion) problems.push(`tls ${result.tlsVersion}, expected ${want.tlsVersion}`);
+    if (want.body !== undefined && result.body !== want.body) problems.push('body differs');
+    for (const [k, val] of Object.entries(want.headers ?? {})) {
+      if (result.headers[k] !== val) problems.push(`header ${k}: ${result.headers[k]}, expected ${val}`);
+    }
+  } else if (result.ok) {
+    return [`expected ${want.errorCode}, got status ${result.status}`];
+  } else {
+    if (result.errorCode !== want.errorCode) problems.push(`error ${result.errorCode}, expected ${want.errorCode}`);
+    if (want.tlsAlert !== undefined && result.tlsAlert !== want.tlsAlert) {
+      problems.push(`tls alert ${result.tlsAlert}, expected ${want.tlsAlert}`);
+    }
+  }
+  problems.push(...outOfRange('duration ms', result.durationMs, e.durationMs));
+  return problems;
 }

@@ -3,8 +3,20 @@
   "version": "0.0.0",
   "private": true,
   "license": "Apache-2.0",
-  "description": "Local network lab: per-run test CA, HTTPS HTTP/1.1 and HTTP/2 lab servers on loopback, data-driven TLS/HTTP scenarios checked with node clients and Chromium-family browsers over CDP (plans/11)",
+  "description": "Local network lab: per-run test CA, HTTPS HTTP/1.1 and HTTP/2 lab servers on loopback, data-driven TLS/HTTP, fault-injection and socket-shaping scenarios in packs, checked with node clients and Chromium-family browsers over CDP (plans/11)",
+  "homepage": "https://github.com/yousefgog177/devicelab/tree/main/packages/netlab#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yousefgog177/devicelab.git",
+    "directory": "packages/netlab"
+  },
+  "bugs": {
+    "url": "https://github.com/yousefgog177/devicelab/issues"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -14,7 +26,9 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "!dist/**/*.map",
+    "!dist/.tsbuildinfo"
   ],
   "scripts": {
     "build": "tsc -b",

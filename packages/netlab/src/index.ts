@@ -2,7 +2,9 @@ export {
   type BrowserExpectationResult,
   type BrowserScenarioResult,
   certStatusesFromNetLog,
+  type NavigateOptions,
   navigate,
+  navigationTiming,
   type RunInBrowserOptions,
   runScenarioInBrowser,
   spkiHash,
@@ -14,6 +16,8 @@ export {
   type BrowserTrust,
   chromiumExpectations,
   compareBrowserObservation,
+  type NavigationTiming,
+  type TimingExpectation,
 } from './browser-expectations.js';
 export { type CdpEventHandler, CdpPipe } from './cdp-pipe.js';
 export {
@@ -24,6 +28,29 @@ export {
   launchChromium,
 } from './chromium.js';
 export {
+  faultH2Goaway,
+  faultH2RstStream,
+  faultHandshakeClose,
+  faultHandshakeReset,
+  faultMalformedResponse,
+  faultScenarios,
+  faultStall,
+  faultTcpReset,
+  faultTlsAlert,
+  faultTruncatedBody,
+} from './fault-scenarios.js';
+export {
+  applyHandshakeFault,
+  applyRouteFault,
+  type FaultContext,
+  type FaultLogEntry,
+  faultApplies,
+  H2_ERROR_CODES,
+  routeBody,
+  tlsAlertRecord,
+} from './faults.js';
+export { packScenarios, type ScenarioPack, scenarioPacks } from './packs.js';
+export {
   createLabPki,
   findOpenssl,
   isLabName,
@@ -33,9 +60,20 @@ export {
   type LeafCertificate,
   type LeafOptions,
 } from './pki.js';
-export { type ProbeOptions, type ProbeResult, probe, probeExpectation } from './probe.js';
+export {
+  compareProbeResult,
+  outOfRange,
+  type ProbeOptions,
+  type ProbeResult,
+  probe,
+  probeExpectation,
+} from './probe.js';
 export {
   type AlpnId,
+  type HandshakeFault,
+  type LinkShape,
+  type Range,
+  type RouteFault,
   type Scenario,
   type ScenarioExpectation,
   type ScenarioRoute,
@@ -53,7 +91,17 @@ export {
   noAlpn,
   notYetValidLeaf,
   tls12Only,
+  tlsScenarios,
   untrustedChain,
   untrustedLeaf,
 } from './scenarios.js';
 export { type ConnectionLogEntry, type LabServer, type RequestLogEntry, startLabServer } from './server.js';
+export { modelTransferMs, type ShapingProxy, type ShapingStats, startShapingProxy } from './shaping.js';
+export {
+  LINK_200MS_4MBIT,
+  LINK_STALLS,
+  shapingCdpThrottle,
+  shapingLink,
+  shapingScenarios,
+  shapingStalls,
+} from './shaping-scenarios.js';

@@ -29,6 +29,9 @@ const observation = (over: Partial<BrowserObservation>): BrowserObservation => (
   body: null,
   certStatus: null,
   serverErrors: [],
+  serverFaults: 0,
+  serverRequests: 0,
+  timing: null,
   durationMs: 1,
   ...over,
 });

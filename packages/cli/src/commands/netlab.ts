@@ -1,7 +1,10 @@
 /**
- * `devicelab netlab list` and `devicelab netlab run [scenario...]`: the @devicelab/netlab TLS/HTTP scenarios, run
- * locally. Each run creates a test CA in a temporary directory (removed afterwards), serves each scenario on
- * 127.0.0.1 and checks every expectation with a node client. No outside network is involved.
+ * `devicelab netlab list` and `devicelab netlab run [scenario...] [--pack <name>]`: the @devicelab/netlab TLS, HTTP,
+ * fault and shaping scenarios, run locally. Each run creates a test CA in a temporary directory (removed afterwards),
+ * serves each scenario on 127.0.0.1 and checks every expectation with a node client. No outside network is involved.
+ *
+ * `--pack <name>` (repeatable) adds a named scenario pack (`tls-basics`, `faults`, `shaping`, ...); scenario ids and
+ * packs combine, in pack order then argument order, without duplicates.
  *
  * `--browser <path>` checks the scenarios' Chromium-family browser expectations instead, in that browser (Edge,
  * Chrome, Chromium), launched headless per scenario with a temporary user-data-dir and per-launch switches only.
@@ -9,19 +12,22 @@
 import { existsSync } from 'node:fs';
 import {
   builtinScenarios,
+  compareProbeResult,
   createLabPki,
   type LabPki,
   type LabServer,
+  packScenarios,
   probeExpectation,
   runScenarioInBrowser,
   type Scenario,
   type ScenarioExpectation,
+  scenarioPacks,
   startLabServer,
 } from '@devicelab/netlab';
 import { devicelabError } from 'devicelab';
 import { UsageError } from '../context.js';
 import { table } from '../format.js';
-import { type Command, str, unknownId } from './shared.js';
+import { type Command, str, strs, unknownId } from './shared.js';
 
 export interface ExpectationResult {
   scenario: string;
@@ -40,33 +46,14 @@ async function check(server: LabServer, scenario: Scenario, e: ScenarioExpectati
   let observed: unknown;
   try {
     const result = await probeExpectation(server, e, pki);
-    observed = result;
+    // Large bodies (shaping routes) are summarised, not echoed.
+    observed = result.ok && result.body.length > 256 ? { ...result, body: `(${result.body.length} bytes)` } : result;
+    problems.push(...compareProbeResult(e, result));
     const want = e.outcome;
-    if (want.ok) {
-      if (!result.ok) problems.push(`expected success, got ${result.errorCode}: ${result.message}`);
-      else {
-        if (result.status !== want.status) problems.push(`status ${result.status}, expected ${want.status}`);
-        if (result.alpn !== want.alpn) problems.push(`alpn ${result.alpn}, expected ${want.alpn}`);
-        if (result.tlsVersion !== want.tlsVersion) {
-          problems.push(`tls ${result.tlsVersion}, expected ${want.tlsVersion}`);
-        }
-        if (want.body !== undefined && result.body !== want.body) problems.push('body differs');
-        for (const [k, val] of Object.entries(want.headers ?? {})) {
-          if (result.headers[k] !== val) problems.push(`header ${k}: ${result.headers[k]}, expected ${val}`);
-        }
-      }
-    } else if (result.ok) {
-      problems.push(`expected ${want.errorCode}, got status ${result.status}`);
-    } else {
-      if (result.errorCode !== want.errorCode) problems.push(`error ${result.errorCode}, expected ${want.errorCode}`);
-      if (want.tlsAlert !== undefined && result.tlsAlert !== want.tlsAlert) {
-        problems.push(`tls alert ${result.tlsAlert}, expected ${want.tlsAlert}`);
-      }
-      if (want.serverSeesTlsError) {
-        for (let i = 0; i < 40 && server.connections.length <= before; i++) await sleep(25);
-        const last = server.connections.length > before ? server.connections.at(-1) : undefined;
-        if (!last || last.ok) problems.push('server logged no failed handshake');
-      }
+    if (!want.ok && !result.ok && want.serverSeesTlsError) {
+      for (let i = 0; i < 40 && server.connections.length <= before; i++) await sleep(25);
+      const last = server.connections.length > before ? server.connections.at(-1) : undefined;
+      if (!last || last.ok) problems.push('server logged no failed handshake');
     }
   } catch (err) {
     problems.push(`probe failed: ${(err as Error).message}`);
@@ -83,17 +70,31 @@ async function check(server: LabServer, scenario: Scenario, e: ScenarioExpectati
 
 export const netlabList: Command = {
   name: 'netlab list',
-  summary: 'Network lab TLS/HTTP scenarios',
-  usage: 'devicelab netlab list [--json]',
+  summary: 'Network lab scenarios (TLS, HTTP, faults, shaping) and scenario packs',
+  usage: 'devicelab netlab list [--packs] [--json]',
   args: [0, 0],
-  options: {},
-  async run(ctx) {
+  options: { packs: { type: 'boolean' } },
+  async run(ctx, _args, values) {
+    if (values.packs === true) {
+      if (ctx.flags.json) {
+        ctx.json(scenarioPacks.map((p) => ({ id: p.id, description: p.description, scenarios: [...p.scenarios] })));
+        return 0;
+      }
+      ctx.out(
+        [
+          `${scenarioPacks.length} packs`,
+          table(scenarioPacks.map((p) => [p.id, `${p.scenarios.length} scenarios`, p.description])),
+        ].join('\n'),
+      );
+      return 0;
+    }
     if (ctx.flags.json) {
       ctx.json(
         builtinScenarios.map((s) => ({
           id: s.id,
           description: s.description,
           reference: s.reference,
+          packs: scenarioPacks.filter((p) => p.id !== 'all' && p.scenarios.includes(s.id)).map((p) => p.id),
           expectations: s.expect.map((e) => e.name),
         })),
       );
@@ -103,6 +104,7 @@ export const netlabList: Command = {
       [
         `${builtinScenarios.length} scenarios`,
         table(builtinScenarios.map((s) => [s.id, `${s.expect.length} expectations`, s.description])),
+        `packs: ${scenarioPacks.map((p) => p.id).join(', ')} (devicelab netlab list --packs)`,
       ].join('\n'),
     );
     return 0;
@@ -111,14 +113,28 @@ export const netlabList: Command = {
 
 export const netlabRun: Command = {
   name: 'netlab run',
-  summary: 'Runs network lab scenarios on 127.0.0.1 with a temporary test CA; pass/fail per expectation',
-  usage: 'devicelab netlab run [scenario...] [--browser <chromium-executable>] [--json]',
+  summary: 'Runs network lab scenarios or packs on 127.0.0.1 with a temporary test CA; pass/fail per expectation',
+  usage: 'devicelab netlab run [scenario...] [--pack <name>]... [--browser <chromium-executable>] [--json]',
   args: [0, Number.POSITIVE_INFINITY],
-  options: { browser: { type: 'string' } },
+  options: { browser: { type: 'string' }, pack: { type: 'string', multiple: true } },
   async run(ctx, args, values) {
     const known = builtinScenarios.map((s) => s.id);
     for (const id of args) if (!known.includes(id)) throw unknownId('scenario', id, known);
-    const selected = args.length ? builtinScenarios.filter((s) => args.includes(s.id)) : builtinScenarios;
+    const packIds = strs(values.pack);
+    if (values.pack !== undefined && packIds.some((p) => p === '')) throw new UsageError('--pack needs a pack name');
+    const fromPacks: Scenario[] = [];
+    for (const id of packIds) {
+      const scenarios = packScenarios(id);
+      if (!scenarios)
+        throw unknownId(
+          'pack',
+          id,
+          scenarioPacks.map((p) => p.id),
+        );
+      fromPacks.push(...scenarios);
+    }
+    const chosen = [...fromPacks, ...builtinScenarios.filter((s) => args.includes(s.id))];
+    const selected = chosen.length ? [...new Set(chosen)] : builtinScenarios;
     const browser = str(values.browser);
     if (values.browser !== undefined && !browser)
       throw new UsageError('--browser needs the path of a browser executable');
@@ -165,6 +181,7 @@ export const netlabRun: Command = {
     const failed = results.filter((r) => !r.pass).length;
     if (ctx.flags.json) {
       ctx.json({
+        packs: packIds,
         scenarios: selected.map((s) => s.id),
         client: browser !== undefined ? { browser: [...products] } : 'node',
         passed: results.length - failed,

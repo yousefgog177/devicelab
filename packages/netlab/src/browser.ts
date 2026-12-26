@@ -7,16 +7,18 @@
  * - TLS version, key exchange, group and cipher (`Network.Response.securityDetails`),
  * - the certificate status bits Chromium's verifier computed (NetLog `CERT_VERIFIER_JOB`), which show every
  *   problem it found even when only the most serious one becomes the net error.
+ * - resource timing of the committed document (TLS handshake, wait, download), for shaping expectations;
+ * - what the lab server did meanwhile: failed handshakes, requests received and faults applied.
  * Expectations that need different switches (trust list, `--disable-http2`, TLS version bounds) get separate
- * launches; a launch never outlives its group.
+ * launches; a launch never outlives its group. CDP throttling (`throttle`) is per navigation.
  */
 import { createHash, X509Certificate } from 'node:crypto';
-import type { BrowserExpectation, BrowserObservation } from './browser-expectations.js';
+import type { BrowserExpectation, BrowserObservation, NavigationTiming } from './browser-expectations.js';
 import { chromiumExpectations, compareBrowserObservation } from './browser-expectations.js';
 import type { CdpPipe } from './cdp-pipe.js';
 import { type BrowserSpec, type ChromiumLaunchOptions, launchChromium } from './chromium.js';
 import { createLabPki, type LabPki } from './pki.js';
-import type { Scenario } from './scenario.js';
+import type { LinkShape, Scenario } from './scenario.js';
 import { startLabServer } from './server.js';
 
 export interface BrowserExpectationResult {
@@ -100,13 +102,28 @@ export async function runScenarioInBrowser(
           for (const e of group) {
             const url = `https://${e.host}:${server.port}${e.path}`;
             const before = server.connections.length;
-            const observed = await navigate(launched.cdp, url, options.navigationTimeoutMs ?? 15_000);
+            const faultsBefore = server.faults.length;
+            const requestsBefore = server.requests.length;
+            const observed = await navigate(
+              launched.cdp,
+              url,
+              e.timeoutMs ?? options.navigationTimeoutMs ?? 15_000,
+              e.throttle ? { throttle: e.throttle } : {},
+            );
             // The server logs a failed handshake when its socket closes, which can trail the browser's error.
             if (!observed.ok) await new Promise((r) => setTimeout(r, 300));
             const serverErrors = [
               ...new Set(server.connections.slice(before).flatMap((c) => (c.ok || !c.error ? [] : [c.error]))),
             ];
-            observations.push({ e, observed: { ...observed, serverErrors } });
+            observations.push({
+              e,
+              observed: {
+                ...observed,
+                serverErrors,
+                serverFaults: server.faults.length - faultsBefore,
+                serverRequests: server.requests.length - requestsBefore,
+              },
+            });
           }
         } finally {
           ({ netLog } = await launched.close());
@@ -153,8 +170,45 @@ interface ResponseInfo {
 
 const stripNet = (text: string | undefined | null): string | null => (text ? text.replace(/^net::/, '') : null);
 
+interface RawTiming {
+  startTime: number;
+  connectStart: number;
+  connectEnd: number;
+  secureConnectionStart: number;
+  requestStart: number;
+  responseStart: number;
+  responseEnd: number;
+  encodedBodySize: number;
+}
+
+/** Derives the expectation's timing figures from a navigation entry. */
+export function navigationTiming(raw: RawTiming | null | undefined): NavigationTiming | null {
+  if (!raw) return null;
+  const span = (a: number, b: number) => (a > 0 && b >= a ? b - a : null);
+  const downloadMs = span(raw.responseStart, raw.responseEnd);
+  return {
+    connectMs: span(raw.connectStart, raw.connectEnd),
+    tlsMs: span(raw.secureConnectionStart, raw.connectEnd),
+    waitMs: span(raw.requestStart, raw.responseStart),
+    downloadMs,
+    downloadKbps: downloadMs ? (raw.encodedBodySize * 8) / downloadMs : null,
+    totalMs: raw.responseEnd > 0 ? raw.responseEnd - raw.startTime : null,
+    bodyBytes: raw.encodedBodySize,
+  };
+}
+
+export interface NavigateOptions {
+  /** CDP `Network.emulateNetworkConditions` for this navigation (latency = rttMs, throughput from the rates). */
+  readonly throttle?: LinkShape;
+}
+
 /** One top-level navigation in a fresh browser context (own cookie jar and socket pools). */
-export async function navigate(cdp: CdpPipe, url: string, timeoutMs: number): Promise<BrowserObservation> {
+export async function navigate(
+  cdp: CdpPipe,
+  url: string,
+  timeoutMs: number,
+  options: NavigateOptions = {},
+): Promise<BrowserObservation> {
   const started = Date.now();
   const { browserContextId } = await cdp.send<{ browserContextId: string }>('Target.createBrowserContext', {});
   const offs: (() => void)[] = [];
@@ -166,12 +220,30 @@ export async function navigate(cdp: CdpPipe, url: string, timeoutMs: number): Pr
     const { sessionId } = await cdp.send<{ sessionId: string }>('Target.attachToTarget', { targetId, flatten: true });
     await cdp.send('Network.enable', {}, sessionId);
     await cdp.send('Page.enable', {}, sessionId);
+    if (options.throttle) {
+      const rate = (kbps: number | undefined) => (kbps ? (kbps * 1000) / 8 : -1);
+      await cdp.send(
+        'Network.emulateNetworkConditions',
+        {
+          offline: false,
+          latency: options.throttle.rttMs ?? 0,
+          downloadThroughput: rate(options.throttle.downKbps),
+          uploadThroughput: rate(options.throttle.upKbps),
+        },
+        sessionId,
+      );
+    }
 
     const responses = new Map<string, ResponseInfo>();
     const failures = new Map<string, string>();
+    const finished = new Set<string>();
     let loaded: () => void = () => undefined;
     const loadEvent = new Promise<void>((resolve) => {
       loaded = resolve;
+    });
+    let ended: () => void = () => undefined;
+    const documentEnded = new Promise<void>((resolve) => {
+      ended = resolve;
     });
     offs.push(
       cdp.on('Network.responseReceived', (p, s) => {
@@ -181,13 +253,26 @@ export async function navigate(cdp: CdpPipe, url: string, timeoutMs: number): Pr
       cdp.on('Network.loadingFailed', (p, s) => {
         if (s !== sessionId || p.type !== 'Document') return;
         failures.set(p.requestId as string, p.errorText as string);
+        // A document that fails after it committed (a reset or truncated body) may never fire its load event.
+        loaded();
+        ended();
+      }),
+      cdp.on('Network.loadingFinished', (p, s) => {
+        if (s !== sessionId) return;
+        finished.add(p.requestId as string);
+        if (responses.has(p.requestId as string)) ended();
       }),
       cdp.on('Page.loadEventFired', (_p, s) => {
         if (s === sessionId) loaded();
       }),
     );
 
-    const nav = await cdp.send<{ loaderId?: string; errorText?: string }>('Page.navigate', { url }, sessionId);
+    const deadline = Date.now() + timeoutMs;
+    const navigation = cdp.send<{ loaderId?: string; errorText?: string }>('Page.navigate', { url }, sessionId);
+    // Page.navigate answers once the response head arrives or the navigation fails; a server that never answers
+    // would hold it, so it races the timeout like the load event does.
+    navigation.catch(() => undefined);
+    const nav = await Promise.race([navigation, new Promise<null>((r) => setTimeout(() => r(null), timeoutMs))]);
     const base: BrowserObservation = {
       url,
       ok: false,
@@ -204,26 +289,43 @@ export async function navigate(cdp: CdpPipe, url: string, timeoutMs: number): Pr
       body: null,
       certStatus: null,
       serverErrors: [],
+      serverFaults: 0,
+      serverRequests: 0,
+      timing: null,
       durationMs: 0,
     };
+    if (nav === null) return { ...base, netError: 'TIMEOUT', durationMs: Date.now() - started };
     if (nav.errorText) {
       return { ...base, netError: stripNet(nav.errorText), durationMs: Date.now() - started };
     }
     const timedOut = await Promise.race([
       loadEvent.then(() => false),
-      new Promise<boolean>((r) => setTimeout(() => r(true), timeoutMs)),
+      new Promise<boolean>((r) => setTimeout(() => r(true), Math.max(0, deadline - Date.now()))),
     ]);
     const requestId = nav.loaderId ?? '';
+    // The load event can come before the document request's own end (loadingFinished or loadingFailed); wait for it
+    // briefly so that a late failure is not missed.
+    if (!timedOut && !finished.has(requestId) && !failures.has(requestId)) {
+      await Promise.race([
+        documentEnded,
+        new Promise((r) => setTimeout(r, Math.min(2000, Math.max(0, deadline - Date.now())))),
+      ]);
+    }
     const failure = failures.get(requestId);
     const response = responses.get(requestId);
     if (failure) return { ...base, netError: stripNet(failure), durationMs: Date.now() - started };
     if (timedOut && !response) return { ...base, netError: 'TIMEOUT', durationMs: Date.now() - started };
     const page = await cdp
-      .send<{ result: { value?: { nextHopProtocol: string | null; body: string | null } } }>(
+      .send<{ result: { value?: { nextHopProtocol: string | null; body: string | null; timing: RawTiming | null } } }>(
         'Runtime.evaluate',
         {
-          expression: `({ nextHopProtocol: performance.getEntriesByType('navigation')[0]?.nextHopProtocol ?? null,
-            body: document.body ? document.body.innerText : null })`,
+          // The body is capped: shaping routes serve hundreds of KiB.
+          expression: `(() => { const n = performance.getEntriesByType('navigation')[0];
+            return { nextHopProtocol: n?.nextHopProtocol ?? null,
+              body: document.body ? document.body.innerText.slice(0, 4096) : null,
+              timing: n ? { startTime: n.startTime, connectStart: n.connectStart, connectEnd: n.connectEnd,
+                secureConnectionStart: n.secureConnectionStart, requestStart: n.requestStart,
+                responseStart: n.responseStart, responseEnd: n.responseEnd, encodedBodySize: n.encodedBodySize } : null }; })()`,
           returnByValue: true,
         },
         sessionId,
@@ -244,6 +346,7 @@ export async function navigate(cdp: CdpPipe, url: string, timeoutMs: number): Pr
       subjectName: sd?.subjectName ?? null,
       sanList: sd?.sanList ?? null,
       body: page?.body ?? null,
+      timing: navigationTiming(page?.timing),
       durationMs: Date.now() - started,
     };
   } finally {

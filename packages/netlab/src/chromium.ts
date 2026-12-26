@@ -115,8 +115,13 @@ export async function launchChromium(
   }
   // Fresh profile with Safe Browsing off. Edge still posts top-level navigations (here: lab.test URLs only) to
   // SmartScreen; only the SmartScreenEnabled policy turns that off, and policies need the registry on Windows.
+  // Network prediction off (`net.network_prediction_options` 2, "never"): otherwise the loading predictor preconnects
+  // to a navigation's origin, the navigation takes that socket, and resource timing reports no connect or TLS time.
   mkdirSync(join(userDataDir, 'Default'));
-  writeFileSync(join(userDataDir, 'Default', 'Preferences'), JSON.stringify({ safebrowsing: { enabled: false } }));
+  writeFileSync(
+    join(userDataDir, 'Default', 'Preferences'),
+    JSON.stringify({ safebrowsing: { enabled: false }, net: { network_prediction_options: 2 } }),
+  );
   const cleanupOnExit = (): void => removeDir(userDataDir);
   process.once('exit', cleanupOnExit);
 

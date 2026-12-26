@@ -2,17 +2,23 @@
  * Lab servers: one HTTPS server per scenario on 127.0.0.1 and an ephemeral port. A scenario that
  * offers `h2` gets a node:http2 secure server (with HTTP/1.1 fallback only when `http/1.1` is
  * offered too); an HTTP/1.1-only or no-ALPN scenario gets a node:https server. The certificate can
- * be expired, not yet valid or from an untrusted CA, and the server can require client certificates. Every handshake and request is logged
- * with the protocol details tests need (ALPN, TLS version, cipher, SNI).
+ * be expired, not yet valid or from an untrusted CA, and the server can require client certificates.
+ * Every handshake and request is logged with the protocol details tests need (ALPN, TLS version, cipher, SNI).
+ *
+ * The TLS server never listens itself: a plain TCP server accepts each connection and hands it over, so the raw TCP
+ * socket stays reachable for fault injection (faults.ts: resets, handshake faults). A scenario with `shaping` gets a
+ * shaping proxy in front (shaping.ts); `port` is then the proxy's port and `originPort` the server's own.
  */
 
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { createSecureServer, type Http2ServerRequest, type Http2ServerResponse } from 'node:http2';
 import { createServer as createHttpsServer } from 'node:https';
-import type { AddressInfo } from 'node:net';
+import { type AddressInfo, createServer as createTcpServer, type Socket } from 'node:net';
 import type { TLSSocket } from 'node:tls';
+import { applyHandshakeFault, applyRouteFault, type FaultLogEntry, faultApplies, routeBody } from './faults.js';
 import type { LabPki } from './pki.js';
 import { type Scenario, validateScenario } from './scenario.js';
+import { type ShapingProxy, startShapingProxy } from './shaping.js';
 
 export interface ConnectionLogEntry {
   readonly time: number;
@@ -45,9 +51,16 @@ export interface RequestLogEntry {
 export interface LabServer {
   readonly scenario: Scenario;
   readonly host: '127.0.0.1';
+  /** The port clients connect to: the shaping proxy's when the scenario has `shaping`, else the server's own. */
   readonly port: number;
+  /** The server's own port (equal to `port` without shaping). */
+  readonly originPort: number;
   readonly connections: readonly ConnectionLogEntry[];
   readonly requests: readonly RequestLogEntry[];
+  /** Faults the server applied, in order. */
+  readonly faults: readonly FaultLogEntry[];
+  /** The shaping proxy in front of the server, when the scenario has `shaping`. */
+  readonly link: ShapingProxy | null;
   /** PEM of the leaf certificate the server presents (browser runs derive the SPKI hash they trust from it). */
   readonly certificatePem: string;
   close(): Promise<void>;
@@ -92,6 +105,10 @@ export async function startLabServer(scenario: Scenario, pki: LabPki): Promise<L
   const leaf = pki.issueLeaf(certNames, { issuer: cert?.issuer ?? 'lab', ...dates });
   const connections: ConnectionLogEntry[] = [];
   const requests: RequestLogEntry[] = [];
+  const faults: FaultLogEntry[] = [];
+  const logFault = (entry: FaultLogEntry): void => {
+    faults.push(entry);
+  };
 
   const handler = (req: AnyRequest, res: AnyResponse): void => {
     const path = (req.url ?? '/').split('?')[0] ?? '/';
@@ -111,8 +128,14 @@ export async function startLabServer(scenario: Scenario, pki: LabPki): Promise<L
       status,
     });
     const headers: Record<string, string> = { ...(route?.headers ?? { 'content-type': 'text/plain' }) };
-    const body = route ? (route.body ?? '') : 'netlab: no such route\n';
-    headers['content-length'] = String(Buffer.byteLength(body));
+    if (route?.fault && faultApplies(route.fault, req.httpVersion)) {
+      logFault({ time: Date.now(), kind: route.fault.kind, path, httpVersion: req.httpVersion });
+      const rawSocket = (socket as TLSSocket & { _parent?: Socket | null })._parent ?? undefined;
+      applyRouteFault(route.fault, req, res, { route, headers, tlsSocket: socket, rawSocket });
+      return;
+    }
+    const body = route ? routeBody(route) : Buffer.from('netlab: no such route\n');
+    headers['content-length'] = String(body.length);
     (res as ServerResponse).writeHead(status, headers);
     (res as ServerResponse).end(body);
   };
@@ -149,26 +172,53 @@ export async function startLabServer(scenario: Scenario, pki: LabPki): Promise<L
     });
   });
 
+  // The TCP front: accepts connections and hands them to the TLS server, or answers the ClientHello itself when the
+  // scenario has a handshake fault.
+  const rawSockets = new Set<Socket>();
+  const front = createTcpServer({ noDelay: true }, (raw) => {
+    rawSockets.add(raw);
+    raw.once('close', () => rawSockets.delete(raw));
+    // Resets are part of the fault scenarios; the TLS layer reports what matters.
+    raw.on('error', () => undefined);
+    const fault = scenario.server.handshakeFault;
+    if (fault) applyHandshakeFault(raw, fault, logFault);
+    else server.emit('connection', raw);
+  });
   await new Promise<void>((resolve, reject) => {
-    server.once('error', reject);
-    server.listen(0, '127.0.0.1', () => {
-      server.off('error', reject);
+    front.once('error', reject);
+    front.listen(0, '127.0.0.1', () => {
+      front.off('error', reject);
       resolve();
     });
   });
-  const { port } = server.address() as AddressInfo;
+  const originPort = (front.address() as AddressInfo).port;
+  let link: ShapingProxy | null = null;
+  if (scenario.server.shaping) {
+    try {
+      link = await startShapingProxy({ host: '127.0.0.1', port: originPort }, scenario.server.shaping);
+    } catch (error) {
+      front.close();
+      throw error;
+    }
+  }
 
   return {
     scenario,
     host: '127.0.0.1',
-    port,
+    port: link?.port ?? originPort,
+    originPort,
     connections,
     requests,
+    faults,
+    link,
     certificatePem: leaf.certPem,
-    close: () =>
-      new Promise<void>((resolve) => {
-        server.close(() => resolve());
+    close: async () => {
+      await link?.close();
+      await new Promise<void>((resolve) => {
+        front.close(() => resolve());
         for (const socket of sockets) socket.destroy();
-      }),
+        for (const socket of rawSockets) socket.destroy();
+      });
+    },
   };
 }

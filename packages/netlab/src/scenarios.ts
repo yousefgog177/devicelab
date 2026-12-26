@@ -2,7 +2,9 @@
  * Built-in scenarios (data only). Each cites the part of plans/11 it exercises. Error codes are the
  * ones node (OpenSSL) clients report; Chromium-family browser expectations are in browser-expectations.ts.
  */
+import { faultScenarios } from './fault-scenarios.js';
 import type { Scenario } from './scenario.js';
+import { shapingScenarios } from './shaping-scenarios.js';
 
 const okRoute = {
   path: '/',
@@ -403,7 +405,8 @@ export const noAlpn: Scenario = {
   ],
 };
 
-export const builtinScenarios: readonly Scenario[] = [
+/** The network lab v1 scenarios: TLS versions, ALPN, certificates and mutual TLS. */
+export const tlsScenarios: readonly Scenario[] = [
   tls12Only,
   alpnNegotiation,
   certNameMismatch,
@@ -415,3 +418,6 @@ export const builtinScenarios: readonly Scenario[] = [
   h2Only,
   noAlpn,
 ];
+
+/** Every built-in scenario: v1 (TLS and certificates), faults and shaping. */
+export const builtinScenarios: readonly Scenario[] = [...tlsScenarios, ...faultScenarios, ...shapingScenarios];
