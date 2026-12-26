@@ -17,8 +17,15 @@ your choice.
 | [`profile resolve`](#devicelab-profile-resolve) | Print the resolved profile as JSON (--provenance: with provenance, sources, parts and layers) |
 | [`profile check`](#devicelab-profile-check) | Validate a profile against the schema and every consistency rule (exit 1 on errors) |
 | [`profile matrix`](#devicelab-profile-matrix) | Generate a matrix, prune impossible combinations with the rules, optionally write the profiles |
+| [`profile lint`](#devicelab-profile-lint) | Lint profile files: schema, rules, key order, unknown keys, redundant values, provenance (--fix rewrites) |
+| [`profile new`](#devicelab-profile-new) | Compose a new profile file from parts, extends and --set values (no prompts); checks it before writing |
+| [`profile diff`](#devicelab-profile-diff) | Field-by-field difference of two resolved profiles, with the source of each value |
+| [`profile export`](#devicelab-profile-export) | Write the resolved profile as a standalone profile file for sharing (--provenance keeps the sources) |
 | [`part show`](#devicelab-part-show) | Print a part with the provenance of each value |
 | [`part where-used`](#devicelab-part-where-used) | List every profile and matrix that uses a part |
+| [`part new`](#devicelab-part-new) | Create a draft part skeleton that passes the part schema, with a meta.missing entry per unset field |
+| [`rules list`](#devicelab-rules-list) | List the built-in consistency rules (id, severity, category, what each checks) |
+| [`rules explain`](#devicelab-rules-explain) | Explain one rule (citations, applicability) and, with --profile, its outcome and fix on that profile |
 | [`gpu info`](#devicelab-gpu-info) | Identity strings, limits, GPU decisions, workarounds and the planned tier of a profile GPU |
 | [`launch`](#devicelab-launch) | Plan (--dry-run) or open a browser session with the profile applied |
 | [`browsers list`](#devicelab-browsers-list) | List detected local browsers, the browser cache and the pinned versions (no downloads) |
@@ -46,8 +53,15 @@ commands:
   profile resolve  Print the resolved profile as JSON (--provenance: with provenance, sources, parts and layers)
   profile check    Validate a profile against the schema and every consistency rule (exit 1 on errors)
   profile matrix   Generate a matrix, prune impossible combinations with the rules, optionally write the profiles
+  profile lint     Lint profile files: schema, rules, key order, unknown keys, redundant values, provenance (--fix rewrites)
+  profile new      Compose a new profile file from parts, extends and --set values (no prompts); checks it before writing
+  profile diff     Field-by-field difference of two resolved profiles, with the source of each value
+  profile export   Write the resolved profile as a standalone profile file for sharing (--provenance keeps the sources)
   part show        Print a part with the provenance of each value
   part where-used  List every profile and matrix that uses a part
+  part new         Create a draft part skeleton that passes the part schema, with a meta.missing entry per unset field
+  rules list       List the built-in consistency rules (id, severity, category, what each checks)
+  rules explain    Explain one rule (citations, applicability) and, with --profile, its outcome and fix on that profile
   gpu info         Identity strings, limits, GPU decisions, workarounds and the planned tier of a profile GPU
   launch           Plan (--dry-run) or open a browser session with the profile applied
   browsers list    List detected local browsers, the browser cache and the pinned versions (no downloads)
@@ -137,6 +151,38 @@ devicelab profile matrix example-win11-chromium-gpus
 devicelab profile matrix example-win11-chromium-gpus --sample pairwise --seed 7 --out <dir> --dry-run
 ```
 
+### devicelab profile lint
+
+Lint profile files: schema, rules, key order, unknown keys, redundant values, provenance (--fix rewrites)
+
+```text
+usage: devicelab profile lint <id|file> | --all [--fix] [--rules <id,id>] [--json]
+```
+
+### devicelab profile new
+
+Compose a new profile file from parts, extends and --set values (no prompts); checks it before writing
+
+```text
+usage: devicelab profile new <id> --from <kind/id,...> [<kind/id> ...] [--extends <id>] [--set <path=value>]... [--record <record>] [--description <text>] [--tag <tag>]... [--out <file>] [--force] [--dry-run] [--json]
+```
+
+### devicelab profile diff
+
+Field-by-field difference of two resolved profiles, with the source of each value
+
+```text
+usage: devicelab profile diff <a> <b> [--only <path>] [--provenance] [--json]
+```
+
+### devicelab profile export
+
+Write the resolved profile as a standalone profile file for sharing (--provenance keeps the sources)
+
+```text
+usage: devicelab profile export <id|file> [--format json] [--provenance] [--out <file>]
+```
+
 ## part
 
 ### devicelab part show
@@ -166,6 +212,32 @@ Examples:
 
 ```bash
 devicelab part where-used cpu/intel-core-i7-1165g7
+```
+
+### devicelab part new
+
+Create a draft part skeleton that passes the part schema, with a meta.missing entry per unset field
+
+```text
+usage: devicelab part new <kind> <id> [--set <path=value>]... [--record <record>] [--label <text>] [--missing-status <status>] [--out <file>] [--force] [--dry-run] [--json]
+```
+
+## rules
+
+### devicelab rules list
+
+List the built-in consistency rules (id, severity, category, what each checks)
+
+```text
+usage: devicelab rules list [--category <category>] [--severity error|warning|info] [--json]
+```
+
+### devicelab rules explain
+
+Explain one rule (citations, applicability) and, with --profile, its outcome and fix on that profile
+
+```text
+usage: devicelab rules explain <rule> [--profile <id|file>] [--json]
 ```
 
 ## gpu

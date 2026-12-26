@@ -13,6 +13,8 @@ export interface Command {
   name: string;
   summary: string;
   usage: string;
+  /** More help lines, printed by `--help` after the summary. */
+  details?: readonly string[];
   options: ParseArgsOptionsConfig;
   /** Positional arguments the command takes: [min, max]. */
   args: [number, number];

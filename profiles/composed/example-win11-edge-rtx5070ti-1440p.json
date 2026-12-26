@@ -15,6 +15,9 @@
       "zoom": 1
     }
   },
+  "cpu": {
+    "hardwareConcurrency": 16
+  },
   "gpu": {
     "ref": "gpu/nvidia-rtx-5070-ti",
     "backend": "d3d11",
@@ -22,9 +25,6 @@
   },
   "display": {
     "ref": "display/1440p-125pct"
-  },
-  "cpu": {
-    "hardwareConcurrency": 16
   },
   "memory": {
     "deviceMemoryGB": 8
@@ -37,6 +37,14 @@
     "cpu.hardwareConcurrency": {
       "record": "example:hand-written",
       "note": "example value; no CPU part yet"
+    },
+    "gpu.backend": {
+      "record": "profiles/parts/gpu/nvidia-rtx-5070-ti.json#meta.context.backends",
+      "note": "d3d11 (ANGLE) is the only backend the GPU part has WebGL data for"
+    },
+    "memory.deviceMemoryGB": {
+      "record": "example:hand-written",
+      "note": "example value; no memory record yet"
     }
   }
 }

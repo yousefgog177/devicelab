@@ -19,16 +19,18 @@ import { evidenceList, evidenceShow } from './commands/evidence.js';
 import { gpuInfo } from './commands/gpu.js';
 import { launchCommand } from './commands/launch.js';
 import { netlabList, netlabRun } from './commands/netlab.js';
-import { partShow, partWhereUsed } from './commands/part.js';
+import { partNew, partShow, partWhereUsed } from './commands/part.js';
 import { perfPlan } from './commands/perf.js';
 import { perfCalibrate } from './commands/perf-calibrate.js';
 import { profileCheck, profileMatrix, profileResolve, profileShow } from './commands/profile.js';
+import { profileDiff, profileExport, profileLint, profileNew } from './commands/profile-authoring.js';
 import {
   reportAccuracyCommand,
   reportMatrixCommand,
   reportParityCommand,
   reportWptCommand,
 } from './commands/report.js';
+import { rulesExplain, rulesList } from './commands/rules.js';
 import type { Command, Values } from './commands/shared.js';
 import { CliContext, type CliDeps, type CliIo, UsageError } from './context.js';
 
@@ -37,8 +39,15 @@ export const COMMANDS: readonly Command[] = [
   profileResolve,
   profileCheck,
   profileMatrix,
+  profileLint,
+  profileNew,
+  profileDiff,
+  profileExport,
   partShow,
   partWhereUsed,
+  partNew,
+  rulesList,
+  rulesExplain,
   gpuInfo,
   launchCommand,
   browsersList,
@@ -112,7 +121,7 @@ function helpText(): string {
 }
 
 function commandHelp(c: Command): string {
-  return [`usage: ${c.usage}`, '', c.summary].join('\n');
+  return [`usage: ${c.usage}`, '', c.summary, ...(c.details?.length ? ['', ...c.details] : [])].join('\n');
 }
 
 /** Finds the command named by the leading positional words. */

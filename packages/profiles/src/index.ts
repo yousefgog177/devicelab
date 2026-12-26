@@ -3,8 +3,45 @@
  */
 export const packageName = '@devicelab/profiles';
 
+export {
+  DEVICE_REF_LISTS,
+  MISSING_STATUSES,
+  type MissingStatus,
+  type NewProfileInput,
+  newProfile,
+  type PartSkeletonInput,
+  partDataFields,
+  partSkeleton,
+} from './authoring.js';
 export { applyDefaultsAndDerived } from './defaults.js';
+export {
+  diffResolutions,
+  type ProfileDiffEntry,
+  type ProfileDiffKind,
+  type ProfileDiffOptions,
+  sourceLabel,
+} from './diff.js';
 export { schemaError, toSchemaIssues } from './errors.js';
+export { type ExportOptions, exportProfile, exportProvenance } from './export.js';
+export {
+  canonicalKeyOrder,
+  canonicalProfile,
+  formatJson,
+  formatProfileFile,
+  keyOrderIssues,
+  PROFILE_KEY_ORDER,
+} from './file-format.js';
+export {
+  LINT_CHECKS,
+  type LintCheck,
+  type LintFinding,
+  type LintOptions,
+  type LintResult,
+  type LintSeverity,
+  lintProfile,
+  needsProvenance,
+  ownValuePaths,
+} from './lint.js';
 export {
   expandMatrix,
   type MatrixCombination,

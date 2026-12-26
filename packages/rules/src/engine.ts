@@ -24,6 +24,49 @@ export type RuleCategory =
   | 'performance'
   | 'provenance';
 
+/** Every rule category, in plans/03 §6 order (for validating a category given on a command line). */
+export const RULE_CATEGORIES: readonly RuleCategory[] = [
+  'meta',
+  'hardware',
+  'graphics',
+  'display',
+  'browser',
+  'fonts',
+  'theme',
+  'locale',
+  'network',
+  'network/TLS',
+  'settings',
+  'devices',
+  'permissions',
+  'input',
+  'performance',
+  'provenance',
+];
+
+/** The serialisable description of a rule (`devicelab rules list|explain`). */
+export interface RuleDescription {
+  readonly id: string;
+  readonly category: RuleCategory;
+  readonly severity: Severity;
+  readonly title: string;
+  readonly cites: readonly string[];
+  /** The rule has an applicability condition, so it is skipped (not applicable) on some profiles. */
+  readonly conditional: boolean;
+}
+
+/** A rule as plain data: everything but its functions. */
+export function describeRule(rule: Rule): RuleDescription {
+  return {
+    id: rule.id,
+    category: rule.category,
+    severity: rule.severity,
+    title: rule.title,
+    cites: [...rule.cites],
+    conditional: rule.appliesTo !== undefined,
+  };
+}
+
 /** A suggested fix: profile paths and the values that would satisfy the rule (`devicelab profile lint --fix`). */
 export type Fix = Readonly<Record<string, unknown>>;
 
