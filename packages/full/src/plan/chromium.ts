@@ -11,8 +11,10 @@
 
 import type { NetworkSection } from '@devicelab/schema';
 import { chromiumDeviceMemory } from '@devicelab/surface';
+import { BATTERY_SCRIPT_URL, batteryScript, batteryValues } from '../devices/battery.js';
+import { GAMEPAD_SCRIPT_URL, gamepadScript, gamepadValues } from '../devices/gamepads.js';
 import { chromiumLayoutMap, findKeyboardLayout, LAYOUT_MAP_SOURCES, layoutMapScript } from '../input/keyboard.js';
-import type { FullProfile, HostInfo, PlanEntry, Reason, ReasonCode } from '../types.js';
+import type { CdpCommandSpec, FullProfile, HostInfo, PlanEntry, Reason, ReasonCode } from '../types.js';
 import { applyBraveModifications, planBraveShields } from './brave.js';
 import type { PlanBuilder } from './builder.js';
 
@@ -1386,15 +1388,8 @@ function planDevices(ctx: Ctx, opts: ChromiumFieldOptions) {
           : {}),
     });
   }
-  if (dv.battery !== undefined) {
-    unsupported(
-      ctx,
-      'devices.battery',
-      dv.battery,
-      'none',
-      'no stock-browser mechanism sets the Battery Status API; the devicelab Chromium build battery source does',
-    );
-  }
+  if (dv.battery !== undefined) planBattery(ctx, dv.battery);
+  if (dv.gamepads?.length) planGamepads(ctx, dv.gamepads, dv.gamepadParts ?? {});
   if (dv.bluetooth?.length) {
     delegated(
       ctx,
@@ -1403,6 +1398,8 @@ function planDevices(ctx: Ctx, opts: ChromiumFieldOptions) {
       'host',
       '@devicelab/instrumentation',
       'bidi:bluetooth.simulateAdapter',
+      'exact',
+      "plans/12 §9.8: WebDriver BiDi Bluetooth simulation (simulated adapter, peripherals, GATT services and the requestDevice chooser) driven by the instrumentation layer; the session does not drive Chromium's BluetoothEmulation domain itself",
     );
   }
   const media = ['cameras', 'microphones', 'speakers'] as const;
@@ -1414,7 +1411,7 @@ function planDevices(ctx: Ctx, opts: ChromiumFieldOptions) {
       fields: media.filter((k) => dv[k] !== undefined).map((k) => `devices.${k}`),
     });
   }
-  for (const k of ['cameras', 'microphones', 'speakers', 'gamepads', 'hid', 'usb', 'serial', 'xr'] as const) {
+  for (const k of ['cameras', 'microphones', 'speakers', 'hid', 'usb', 'serial'] as const) {
     const v = dv[k];
     if (opts.mediaDevices === 'fake' && (k === 'cameras' || k === 'microphones' || k === 'speakers') && v) {
       const d = b.data(`devices.${k}`);
@@ -1436,9 +1433,162 @@ function planDevices(ctx: Ctx, opts: ChromiumFieldOptions) {
       });
       continue;
     }
-    if (v?.length) delegated(ctx, `devices.${k}`, v, 'host', '@devicelab/vdev', 'host:virtual-device');
+    if (v?.length)
+      delegated(ctx, `devices.${k}`, v, 'host', '@devicelab/vdev', 'host:virtual-device', 'exact', OS_DEVICES[k]);
+  }
+  if (dv.xr?.length) {
+    unsupported(
+      ctx,
+      'devices.xr',
+      dv.xr,
+      'none',
+      'plans/12 §9.12: simulated headsets come from the WebXR Test API (navigator.xr.test), which only the devicelab Chromium build enables; stock browsers have no protocol command for it',
+    );
   }
   if (dv.nfc?.length) unsupported(ctx, 'devices.nfc', dv.nfc, 'none', 'Web NFC needs Chrome on an Android device');
+}
+
+/** What each OS-level virtual device needs on the host (plans/12 §9.5, §9.6, §9.10). */
+const OS_DEVICES: Record<'cameras' | 'microphones' | 'speakers' | 'hid' | 'usb' | 'serial', string> = {
+  cameras:
+    'plans/12 §9.5: an OS-level virtual camera per profile camera (v4l2loopback, a Media Foundation virtual camera, a Core Media I/O extension)',
+  microphones:
+    'plans/12 §9.5: an OS-level virtual microphone (a PipeWire source, a SysVAD-based endpoint, an audio server plug-in)',
+  speakers:
+    'plans/12 §9.6: OS-level virtual audio sinks (PipeWire sinks, SysVAD-based endpoints, audio server plug-ins)',
+  hid: 'plans/12 §9.10: OS-level virtual HID devices with the profile report descriptors (uhid on Linux, the Virtual HID Framework on Windows, DriverKit on macOS); they need a host driver, and no browser protocol lists HID devices',
+  usb: "plans/12 §9.10: devicelab's device emulator exports each device over USB/IP and the host attaches it (vhci_hcd on Linux, the usbip-win2 driver on Windows); that needs a kernel driver on the host, and no browser protocol lists USB devices",
+  serial:
+    'plans/12 §9.10: serial ports are USB CDC-ACM devices on the USB/IP path, so the OS creates a real port with the device USB IDs; that needs a kernel driver on the host, and no browser protocol lists serial ports',
+};
+
+const BCD = 'research/browsers/bcd-ranges.json';
+
+/**
+ * The first Chromium major with each device API the session supplies with a page script (BCD 8.1.14 in
+ * research/browsers/bcd-ranges.json). A profile for a version without the API keeps it absent: the entry is
+ * unsupported and no script is installed (the scripts also install nothing where the API is missing). Brave 159 keeps
+ * both APIs (checked on the installed Brave: `navigator.getBattery` and an eight-slot `getGamepads()`).
+ */
+const DEVICE_API_AVAILABILITY = {
+  battery: { api: 'navigator.getBattery()', record: 'api.Navigator.getBattery', since: 38 },
+  gamepads: { api: 'navigator.getGamepads()', record: 'api.Navigator.getGamepads', since: 35 },
+} as const;
+
+/** `Page.enable` for the device API scripts; harmless on open documents, so a runtime update may send it there. */
+const LIVE_PAGE_ENABLE = {
+  method: 'Page.enable',
+  params: {},
+  target: 'page',
+  phase: 'launch',
+  realms: ['page', 'iframe'],
+  live: true,
+} as const satisfies Omit<CdpCommandSpec, 'fields'>;
+
+function deviceApiGate(ctx: Ctx, api: keyof typeof DEVICE_API_AVAILABILITY): string | undefined {
+  const a = DEVICE_API_AVAILABILITY[api];
+  const major = ctx.b.ctx.major;
+  if (major < a.since)
+    return `Chromium ${major} has no ${a.api} (${BCD}#${a.record}: Chromium ${a.since} and later), so the page keeps it absent`;
+  return undefined;
+}
+
+/**
+ * `devices.battery` (plans/12 §9.14): a page script answers `navigator.getBattery()` with the profile's values
+ * (devices/battery.ts), in every page and iframe through the init path; a runtime update sends the new values to the
+ * open documents, which fire the change events. plans/12's native mechanism, the devicelab Chromium build's battery
+ * source, is not a stock-browser mechanism, so the entry is `reported`.
+ */
+function planBattery(ctx: Ctx, requested: Record<string, unknown>) {
+  const { b } = ctx;
+  const field = 'devices.battery';
+  const via = 'script-override:navigator.getBattery';
+  const sources = [`${BCD}#${DEVICE_API_AVAILABILITY.battery.record}`, 'research/specs/battery.md'];
+  const gate = deviceApiGate(ctx, 'battery');
+  if (gate) {
+    unsupported(ctx, field, requested, via, gate, sources);
+    return;
+  }
+  const values = batteryValues(requested);
+  const fields = [field];
+  b.addCdp({ ...LIVE_PAGE_ENABLE, fields });
+  b.addCdp({
+    method: 'Page.addScriptToEvaluateOnNewDocument',
+    params: { source: batteryScript(values), runImmediately: true },
+    target: 'page',
+    fields,
+    phase: 'launch',
+    realms: ['page', 'iframe'],
+    live: true,
+    liveReset: { source: batteryScript(null), runImmediately: true },
+  });
+  b.deviceApis.battery = values;
+  const d = b.data(field);
+  b.entry({
+    field,
+    requested,
+    ...(JSON.stringify(values) !== JSON.stringify(requested) ? { applied: values } : {}),
+    mechanism: 'script-override',
+    via,
+    expected: 'reported',
+    note: [
+      `navigator.getBattery() resolves with the browser's own BatteryManager, whose level, charging, chargingTime and dischargingTime come from a page script (${BATTERY_SCRIPT_URL}) in every page and iframe, installed through the session init path`,
+      'values the profile leaves out follow the spec defaults (level 1, charging, chargingTime 0 when full, dischargingTime Infinity)',
+      'env.update() sends new values to open documents, which fire chargingchange, chargingtimechange, dischargingtimechange and levelchange (untrusted events)',
+      "the devicelab Chromium build's battery source would deliver the values natively; stock browsers have no protocol command for the Battery Status API",
+    ].join('; '),
+    dataStatus: d.dataStatus,
+    sources: [...d.sources, ...sources],
+  });
+}
+
+/**
+ * `devices.gamepads` (plans/12 §9.9): a page script lists the profile's pads in `navigator.getGamepads()`
+ * (devices/gamepads.ts). plans/12's mechanism, OS-level virtual HID gamepads, needs a host driver; the entry is
+ * `reported`.
+ */
+function planGamepads(ctx: Ctx, refs: readonly unknown[], parts: Record<string, Record<string, unknown>>) {
+  const { b } = ctx;
+  const field = 'devices.gamepads';
+  const via = 'script-override:navigator.getGamepads';
+  const sources = [`${BCD}#${DEVICE_API_AVAILABILITY.gamepads.record}`, 'research/specs/gamepad.md'];
+  const gate = deviceApiGate(ctx, 'gamepads');
+  if (gate) {
+    unsupported(ctx, field, refs, via, gate, sources);
+    return;
+  }
+  const { pads, missing } = gamepadValues(refs, parts);
+  const fields = [field];
+  b.addCdp({ ...LIVE_PAGE_ENABLE, fields });
+  b.addCdp({
+    method: 'Page.addScriptToEvaluateOnNewDocument',
+    params: { source: gamepadScript(pads), runImmediately: true },
+    target: 'page',
+    fields,
+    phase: 'launch',
+    realms: ['page', 'iframe'],
+    live: true,
+    liveReset: { source: gamepadScript([]), runImmediately: true },
+  });
+  b.deviceApis.gamepads = pads;
+  const d = b.data(field);
+  b.entry({
+    field,
+    requested: refs,
+    applied: pads,
+    mechanism: 'script-override',
+    via,
+    expected: 'reported',
+    note: [
+      `navigator.getGamepads() lists the profile's pads (standard mapping, buttons and axes at rest) from a page script (${GAMEPAD_SCRIPT_URL}) in every page and iframe, installed through the session init path, in the slots of the browser's own list (a pad past its last slot is left out); gamepadconnected fires once per pad after the load event, and vibrationActuator.playEffect() resolves "complete" after the effect duration`,
+      missing.length > 0
+        ? `no part data for ${missing.join(', ')}: the id is built from the reference`
+        : 'ids are Chromium HID gamepad ids from each part label, vendorId and productId unless the part gives gamepadId',
+      'plans/12 presents pads as OS-level virtual HID gamepads (uhid, the Virtual HID Framework, DriverKit), which need a host driver; until then the browser gamepad stack does not see them, pads are visible without the button press Chromium waits for, and the events are untrusted',
+    ].join('; '),
+    dataStatus: d.dataStatus,
+    sources: [...d.sources, ...sources],
+  });
 }
 
 function planPerformanceAndHost(ctx: Ctx) {

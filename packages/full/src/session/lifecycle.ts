@@ -52,6 +52,12 @@ import {
   type InheritedSetting,
   splitContextPlan,
 } from './contexts.js';
+import {
+  applyDeviceApiReadback,
+  type DeviceApiReadback,
+  deviceApiReadSpec,
+  readDeviceApis,
+} from './device-api-readback.js';
 import { applyGpuReadback, type GpuReadback, readGpuValues } from './gpu-readback.js';
 import { applyKeyboardReadback, type KeyboardReadback, readKeyboardLayout } from './keyboard-readback.js';
 import {
@@ -862,6 +868,7 @@ interface ReadBack {
   siteProbeWarning?: string;
   gpuReadback?: GpuReadback;
   keyboardReadback?: KeyboardReadback;
+  deviceApiReadback?: DeviceApiReadback;
 }
 
 function readBackWarnings(r: ReadBack | undefined): string[] {
@@ -871,6 +878,7 @@ function readBackWarnings(r: ReadBack | undefined): string[] {
     ...(r.deviceProbeWarning ? [r.deviceProbeWarning] : []),
     ...(r.gpuReadback?.warnings ?? []),
     ...(r.keyboardReadback?.warnings ?? []),
+    ...(r.deviceApiReadback?.warnings ?? []),
   ];
 }
 
@@ -887,7 +895,7 @@ interface SelfCheckParts {
 
 /**
  * 5. Self-check on a fresh page: the window read-back, the https-origin read-back (Brave), devices and permissions,
- * the GPU values script and the keyboard layout map. `browserContextId` is the context the page belongs to (the
+ * the GPU values script, the keyboard layout map and the device API scripts (battery, gamepads). `browserContextId` is the context the page belongs to (the
  * device read-back grants its permissions there).
  */
 async function selfCheck(
@@ -904,6 +912,7 @@ async function selfCheck(
   let siteProbeWarning: string | undefined;
   let gpuReadback: GpuReadback | undefined;
   let keyboardReadback: KeyboardReadback | undefined;
+  let deviceApiReadback: DeviceApiReadback | undefined;
   const session = conn.session(page.sessionId);
   if (!session) throw new DeviceLabError('EB_PROTOCOL', `probe page ${page.targetId} detached`);
   // A page target's main frame id is its target id.
@@ -959,6 +968,20 @@ async function selfCheck(
       await session.send('Page.navigate', { url: 'about:blank' }).catch(() => undefined);
     }
   }
+  // The device API scripts (battery, gamepads): what the page reads, against the browser's own answer
+  // (device-api-readback.ts). A runtime update reads them again with the new values.
+  const deviceApis = deviceApiReadSpec(plan);
+  if (deviceApis) {
+    try {
+      await openProbeOrigin(session);
+      await probeOriginEvaluator(world, page.targetId, timeoutMs)('/*devicelab:origin*/({ origin: location.origin })');
+      deviceApiReadback = await readDeviceApis(session, world, page.targetId, deviceApis);
+    } catch (e) {
+      deviceApiReadback = { warnings: [`device API read-back on the probe origin failed: ${(e as Error).message}`] };
+    } finally {
+      await session.send('Page.navigate', { url: 'about:blank' }).catch(() => undefined);
+    }
+  }
   return {
     probe,
     siteProbe,
@@ -966,6 +989,7 @@ async function selfCheck(
     ...(siteProbeWarning === undefined ? {} : { siteProbeWarning }),
     ...(gpuReadback === undefined ? {} : { gpuReadback }),
     ...(keyboardReadback === undefined ? {} : { keyboardReadback }),
+    ...(deviceApiReadback === undefined ? {} : { deviceApiReadback }),
   };
 }
 
@@ -1003,6 +1027,7 @@ function buildEntries(input: EntriesInput): {
   const siteProbe = input.readback?.siteProbe ?? [];
   const gpuReadback = input.readback?.gpuReadback;
   const keyboardReadback = input.readback?.keyboardReadback;
+  const deviceApiReadback = input.readback?.deviceApiReadback;
   // Report (ADR 0010): every read-back becomes a session evidence record; `exact` only with a matching one.
   const entries = entriesFromPlan(plan, input.basisOf ? { basisOf: input.basisOf } : {});
   const evidence: EvidenceRecord[] = input.evidence ?? [];
@@ -1134,6 +1159,8 @@ function buildEntries(input: EntriesInput): {
   }
   if (plan.gpu.overlay && gpuReadback) applyGpuReadback(entries, plan.gpu.overlay, gpuReadback, record, cite);
   if (plan.keyboard && keyboardReadback) applyKeyboardReadback(entries, plan.keyboard, keyboardReadback, record, cite);
+  if (plan.deviceApis && deviceApiReadback)
+    applyDeviceApiReadback(entries, plan.deviceApis, deviceApiReadback, record, cite);
   applyInitResults(entries, input.initResults);
   if (config.policies && !config.policies.applied) {
     for (const p of plan.policies) {

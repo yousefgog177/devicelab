@@ -269,7 +269,6 @@ describe('unsupported fields are reported, never dropped', () => {
       'theme.invertedColors',
       'network.tls.cipherSuites',
       'display.colorDepth',
-      'devices.battery',
     ]) {
       const e = entry(p, f);
       expect(e.expected, f).toBe('unsupported');
@@ -710,7 +709,9 @@ describe('planLaunch: the identity tier installs the @devicelab/graphics GPU val
         .filter((f) => f.startsWith('gpu.'))
         .sort(),
     ).toEqual(fields);
-    const add = native.cdp.filter((c) => c.method === 'Page.addScriptToEvaluateOnNewDocument');
+    const add = native.cdp.filter(
+      (c) => c.method === 'Page.addScriptToEvaluateOnNewDocument' && c.fields.some((f) => f.startsWith('gpu.')),
+    );
     expect(add).toHaveLength(1);
     expect(add[0]?.fields).toEqual(fields);
     expect(add[0]?.params.source).toMatch(/MediaCapabilities/);

@@ -178,6 +178,13 @@ export function fullProfileFromResolved(resolved: ResolvedProfile): FullProfile 
         speed: geolocation.speed,
       });
     } else if (geolocation) devices.geolocation = { route: geolocation.route };
+    // Gamepad parts are named by plain strings; the resolver loads each one into `partFiles`.
+    const gamepadParts: Record<string, Record<string, unknown>> = {};
+    for (const ref of v.devices.gamepads ?? []) {
+      const data = resolved.partFiles?.[ref]?.data;
+      if (data && typeof data === 'object') gamepadParts[ref] = data as Record<string, unknown>;
+    }
+    if (Object.keys(gamepadParts).length > 0) devices.gamepadParts = gamepadParts;
     out.devices = devices;
   }
   if (v.performance) out.performance = v.performance;

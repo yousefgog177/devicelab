@@ -192,6 +192,7 @@ export function planLaunch(input: FullProfile | ResolvedProfile, options: PlanOp
     summary,
     warnings: b.warnings,
     ...(b.keyboard ? { keyboard: b.keyboard } : {}),
+    ...(Object.keys(b.deviceApis).length > 0 ? { deviceApis: b.deviceApis } : {}),
   };
 }
 

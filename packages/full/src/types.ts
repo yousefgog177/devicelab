@@ -67,6 +67,8 @@ export type PermissionSetting = PermissionState;
 
 /** User-agent types are @devicelab/surface's (the generator lives there, shared with @devicelab/lite). */
 import type { UaBrand, UaClientHints } from '@devicelab/surface';
+import type { BatteryValues } from './devices/battery.js';
+import type { GamepadValues } from './devices/gamepads.js';
 
 export type { UaBrand, UaClientHints };
 
@@ -149,6 +151,8 @@ export interface FullProfile {
     microphones?: string[];
     speakers?: string[];
     gamepads?: unknown[];
+    /** The data of each gamepad part named in `gamepads` (the resolver loads them; see profile.ts). */
+    gamepadParts?: Record<string, Record<string, unknown>>;
     bluetooth?: unknown[];
     usb?: unknown[];
     serial?: unknown[];
@@ -235,6 +239,13 @@ export interface CdpCommandSpec {
   phase: 'launch' | 'runtime';
   /** For `page` commands: the realm kinds (instrumentation `RealmKind`) it goes to, when not every attached target. */
   realms?: ('page' | 'iframe' | 'worker')[];
+  /**
+   * A page script that updates the running document itself when it runs again (the device API scripts): a runtime
+   * update that changes its fields sends it to the documents already open (`runImmediately`) as well as registering
+   * it for new ones. `liveReset` holds the parameters of the same command that undo it when the field goes away.
+   */
+  live?: boolean;
+  liveReset?: Record<string, unknown>;
 }
 
 export interface PolicyDelivery {
@@ -327,6 +338,13 @@ export interface LaunchPlan {
    * (`layoutMapFrom` is the layout the map is taken from, which differs for a layout that is not ASCII-capable).
    */
   keyboard?: KeyboardPlan;
+  /** The values the device API page scripts supply (devices/battery.ts, devices/gamepads.ts), for the read-back. */
+  deviceApis?: DeviceApisPlan;
+}
+
+export interface DeviceApisPlan {
+  battery?: BatteryValues;
+  gamepads?: GamepadValues[];
 }
 
 export interface KeyboardPlan {

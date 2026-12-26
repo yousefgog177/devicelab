@@ -96,6 +96,25 @@ export {
 export { runCli } from './cli.js';
 // Data
 export { chromiumPolicyAvailability, hasChromiumSwitch, PINNED } from './data/index.js';
+// Device APIs supplied by page scripts (battery, gamepads)
+export {
+  BATTERY_HOOK,
+  BATTERY_SCRIPT_URL,
+  type BatterySpec,
+  type BatteryTime,
+  type BatteryValues,
+  batteryScript,
+  batteryValues,
+} from './devices/battery.js';
+export {
+  GAMEPAD_HOOK,
+  GAMEPAD_SCRIPT_URL,
+  type GamepadValues,
+  gamepadScript,
+  gamepadValues,
+  STANDARD_AXES,
+  STANDARD_BUTTONS,
+} from './devices/gamepads.js';
 export { DeviceLabError, type DeviceLabErrorCode } from './errors.js';
 export {
   type ChromiumLayoutMap,
@@ -171,6 +190,18 @@ export {
   type InheritedSetting,
   splitContextPlan,
 } from './session/contexts.js';
+export {
+  applyDeviceApiReadback,
+  batteryDifferences,
+  type DeviceApiReadback,
+  type DeviceApiReadSpec,
+  type DeviceApiValues,
+  deviceApiReadbackExpression,
+  deviceApiReadSpec,
+  type GamepadReading,
+  gamepadDifferences,
+  readDeviceApis,
+} from './session/device-api-readback.js';
 export {
   applyKeyboardReadback,
   KEYBOARD_READBACK_EXPRESSION,

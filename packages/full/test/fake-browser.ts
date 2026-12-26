@@ -56,6 +56,12 @@ export interface FakeBrowserOptions {
    * installed, else the host's, unless `page` replaces it.
    */
   keyboard?: { page?: Record<string, string>; host?: Record<string, string> };
+  /**
+   * The device API read-back (expressions marked `devicelab:device-apis`): `host` is the browser's own answer
+   * (devicelab's isolated world; default a full, charging battery and no pads); the page's answer is the one the
+   * battery and gamepad scripts installed, else the host's, unless `page` replaces it (merged over it).
+   */
+  deviceApis?: { page?: Record<string, unknown>; host?: Record<string, unknown> };
   /** Permission names `navigator.permissions.query` rejects with TypeError. */
   permissionErrors?: string[];
   /** Host sensors present without an override (desktop default: none). */
@@ -107,6 +113,9 @@ export class FakeBrowser implements BrowserProcess {
   private readonly fetching = new Set<string>();
   /** The `code -> key` map of the last keyboard layout script installed (Page.addScriptToEvaluateOnNewDocument). */
   private keyboardScriptMap: Record<string, string> | undefined;
+  /** The values of the last battery and gamepad scripts installed (Page.addScriptToEvaluateOnNewDocument). */
+  private batteryScriptValues: Record<string, unknown> | null | undefined;
+  private gamepadScriptPads: Record<string, unknown>[] | undefined;
   /** Isolated worlds created: `{ sessionId, frameId, worldName }`. */
   readonly worlds: { sessionId: string | undefined; frameId: unknown; worldName: unknown }[] = [];
 
@@ -190,6 +199,10 @@ export class FakeBrowser implements BrowserProcess {
       const source = m.params.source as string;
       const entries = /devicelab-keyboard-layout\.js/.test(source) ? /new Map\((\[.*?\])\);/.exec(source) : null;
       if (entries) this.keyboardScriptMap = Object.fromEntries(JSON.parse(entries[1] as string));
+      const battery = /devicelab-battery\.js/.test(source) ? /const VALUES = (.*);\n/.exec(source) : null;
+      if (battery) this.batteryScriptValues = JSON.parse(battery[1] as string);
+      const pads = /devicelab-gamepads\.js/.test(source) ? /const PADS = (.*);\n/.exec(source) : null;
+      if (pads) this.gamepadScriptPads = JSON.parse(pads[1] as string);
     }
     if (m.method === 'Emulation.setSensorOverrideEnabled') {
       this.sensors.set(m.params.type as string, { enabled: m.params });
@@ -381,6 +394,34 @@ export class FakeBrowser implements BrowserProcess {
           const map =
             m.params.contextId === undefined ? (this.opts.keyboard?.page ?? this.keyboardScriptMap ?? host) : host;
           return this.reply(m, { result: { type: 'object', value: { origin, map, size: Object.keys(map).length } } });
+        }
+        const deviceApis = /^\/\*devicelab:device-apis (.*?)\*\//.exec(expr);
+        if (deviceApis) {
+          const spec = JSON.parse(deviceApis[1] as string) as { battery: boolean; gamepads: boolean };
+          const url = this.urls.get(m.sessionId ?? '') ?? 'about:blank';
+          const origin = url.startsWith(PROBE_ORIGIN) ? PROBE_ORIGIN : 'null';
+          const hostBattery = { level: 1, charging: true, chargingTime: 0, dischargingTime: 'Infinity' };
+          const host: Record<string, unknown> = {
+            ...(spec.battery ? { battery: hostBattery } : {}),
+            ...(spec.gamepads ? { gamepads: { slots: 4, pads: [] } } : {}),
+            ...this.opts.deviceApis?.host,
+          };
+          let value: Record<string, unknown> = { origin, ...host };
+          if (m.params.contextId === undefined) {
+            if (spec.battery && this.batteryScriptValues) value.battery = this.batteryScriptValues;
+            if (spec.gamepads && this.gamepadScriptPads) {
+              value.gamepads = {
+                slots: 4,
+                pads: this.gamepadScriptPads.map((p) => ({
+                  ...p,
+                  connected: true,
+                  ...((p.effects as string[]).length > 0 ? { playEffect: 'complete' } : {}),
+                })),
+              };
+            }
+            value = { ...value, ...this.opts.deviceApis?.page };
+          }
+          return this.reply(m, { result: { type: 'object', value } });
         }
         if (expr.startsWith('/*devicelab:site*/')) {
           const url = this.urls.get(m.sessionId ?? '') ?? 'about:blank';

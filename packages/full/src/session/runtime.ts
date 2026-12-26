@@ -7,8 +7,10 @@
  *   parameters. Unchanged commands are not repeated (`Emulation.setSensorOverrideEnabled` refuses a second enable).
  * - A command the old plan had for a changed field and the new plan has no counterpart for is undone with its reset
  *   command (`Emulation.clearGeolocationOverride`, `Emulation.setEmulatedMedia` with no features, ...).
- * - Only commands that act on a running document are sent to existing targets (`LIVE_METHODS`). Others (init scripts,
- *   `Emulation.addScreen`) are registered for new targets only, and the update warns that open pages keep the old value.
+ * - Only commands that act on a running document are sent to existing targets (`LIVE_METHODS`, and page scripts marked
+ *   `live`: the device API scripts update the open document themselves when they run again, `runImmediately`). Others
+ *   (other init scripts, `Emulation.addScreen`) are registered for new targets only, and the update warns that open
+ *   pages keep the old value. A `live` script whose field goes away is undone with its `liveReset` parameters.
  *
  * Every command goes to the targets it went to at launch: browser-target commands once (with the context's
  * `browserContextId` in a context), per-target commands to every page, iframe and worker already attached, filtered
@@ -64,6 +66,8 @@ function resetFor(c: CdpCommandSpec): CdpCommandSpec | undefined {
     case 'Browser.setPermission':
       // Back to the browser's default for the permission: ask.
       return { ...base, method: c.method, params: { ...c.params, setting: 'prompt' } };
+    case 'Page.addScriptToEvaluateOnNewDocument':
+      return c.live && c.liveReset ? { ...base, method: c.method, params: c.liveReset, live: true } : undefined;
     default:
       return undefined;
   }
@@ -76,7 +80,10 @@ export function changedFieldMatcher(changed: readonly string[]): (key: string) =
 
 /** Identity of a command for "the old plan already sent this": method, target and parameters. */
 const commandKey = (c: CdpCommandSpec) =>
-  `${c.target}|${c.method}|${c.method === 'Emulation.setSensorOverrideReadings' || c.method === 'Emulation.setSensorOverrideEnabled' || c.method === 'Browser.setPermission' ? JSON.stringify(c.params.type ?? c.params.permission ?? null) : ''}`;
+  `${c.target}|${c.method}|${c.method === 'Emulation.setSensorOverrideReadings' || c.method === 'Emulation.setSensorOverrideEnabled' || c.method === 'Browser.setPermission' ? JSON.stringify(c.params.type ?? c.params.permission ?? null) : c.method === 'Page.addScriptToEvaluateOnNewDocument' ? c.fields.join(',') : ''}`;
+
+/** Sent to the documents already open: a live method, or a page script that updates the open document itself. */
+const isLive = (c: CdpCommandSpec) => LIVE_METHODS.has(c.method) || c.live === true;
 
 export interface RuntimeCommandDiff {
   /** Commands to send to the running browser, in plan order (resets first). */
@@ -102,7 +109,7 @@ export function runtimeCommandDiff(
   const notLive: CdpCommandSpec[] = [];
   const newKeys = new Set(newCmds.map(commandKey));
   for (const c of oldCmds) {
-    if (!LIVE_METHODS.has(c.method) || newKeys.has(commandKey(c))) continue;
+    if (!isLive(c) || newKeys.has(commandKey(c))) continue;
     const reset = resetFor(c);
     if (reset) send.push(reset);
   }
@@ -115,7 +122,7 @@ export function runtimeCommandDiff(
         : undefined;
     const reset = previous ? resetFor(previous) : undefined;
     if (reset) send.push(reset);
-    (LIVE_METHODS.has(c.method) ? send : notLive).push(c);
+    (isLive(c) ? send : notLive).push(c);
   }
   return { send, notLive };
 }

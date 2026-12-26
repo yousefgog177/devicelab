@@ -37,6 +37,7 @@ import {
   tls12Only,
 } from '@devicelab/netlab';
 import { powershellPath } from '@devicelab/perf';
+import { parsePart } from '@devicelab/profiles';
 import type { EvidenceRecord, ProfileLayer } from '@devicelab/schema';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
@@ -686,7 +687,8 @@ describe.skipIf(!E2E || !existsSync(EDGE))('e2e: devices and permissions on the 
                 'absolute-orientation': { available: true, readings: { x: 0, y: 0, z: 0.5, w: 0.8660254 } },
                 // A desktop has no gyroscope: absent whatever the host has.
                 gyroscope: { available: false },
-                'ambient-light': { available: true, readings: { illuminance: 300 } },
+                // Edge 159 exposes AmbientLightSensor only behind a flag (rule dev.api-exists): absent.
+                'ambient-light': { available: false },
               },
               cameras: [...TEST_CAMERAS],
             },
@@ -732,9 +734,10 @@ describe.skipIf(!E2E || !existsSync(EDGE))('e2e: devices and permissions on the 
         expect(report.entry(field), field).toMatchObject({ status: 'exact', verifiedBy: ['probe'] });
       }
       expect(report.entry('devices.sensors.gyroscope')?.observed).toEqual({ available: false });
+      // An absent sensor is an override with available: false, read back like the gyroscope.
       expect(report.entry('devices.sensors.ambient-light')).toMatchObject({
-        status: 'unsupported',
-        reason: { code: 'no-mechanism' },
+        status: 'exact',
+        observed: { available: false },
       });
       // Chromium's fake cameras: the profile's count, as a test double.
       expect(report.entry('devices.cameras')).toMatchObject({
@@ -1568,6 +1571,149 @@ describe.skipIf(!E2E || !existsSync(EDGE))('e2e: network profile on the installe
         shapingEvidence.every((r) => r.match),
         json(shapingEvidence),
       ).toBe(true);
+    },
+    TIMEOUT,
+  );
+});
+
+/** The test repository plus one gamepad part (the profiles repository has no gamepad parts yet). */
+const TEST_GAMEPAD = 'gamepad/test-xbox-series';
+const TEST_GAMEPAD_ID = 'Xbox Wireless Controller (STANDARD GAMEPAD Vendor: 045e Product: 0b13)';
+async function repositoryWithTestGamepad() {
+  const base = await repositoryWithTestCameras();
+  const part = parsePart({
+    kind: 'gamepad',
+    id: TEST_GAMEPAD.slice('gamepad/'.length),
+    version: 1,
+    data: { label: 'Xbox Wireless Controller', vendorId: '0x045e', productId: '0x0b13' },
+  });
+  return {
+    ...base,
+    getPart: async (ref: string) => (ref === TEST_GAMEPAD ? part : base.getPart(ref)),
+    listParts: (kind?: Parameters<typeof base.listParts>[0]) => [
+      ...base.listParts(kind),
+      ...(kind === undefined || kind === 'gamepad' ? [TEST_GAMEPAD] : []),
+    ],
+  };
+}
+
+describe.skipIf(!E2E || !existsSync(EDGE))('e2e: battery and gamepads on the installed Microsoft Edge', () => {
+  it(
+    'the page reads the profile battery and gamepad, env.update() changes the battery in the open page with its events',
+    async () => {
+      const launcher = new TrackingLauncher();
+      const env = await launch(
+        PROFILE,
+        options(EDGE, launcher, {
+          repository: await repositoryWithTestGamepad(),
+          overrides: {
+            devices: { battery: { level: 0.42, charging: false, dischargingTime: 5400 }, gamepads: [TEST_GAMEPAD] },
+          } as ProfileLayer,
+        }),
+      );
+      type Battery = { level: number; charging: boolean; chargingTime: unknown; dischargingTime: unknown };
+      let before: {
+        battery: Battery;
+        same: boolean;
+        pads: { index: number; id: string; mapping: string; buttons: number; axes: number; connected: boolean }[];
+        slots: number;
+        rumble: string;
+      };
+      let after: { battery: Battery; events: string[]; newPage: Battery };
+      let record: Awaited<ReturnType<Environment['update']>>;
+      let launchEntries: Record<string, unknown>;
+      try {
+        launchEntries = {
+          battery: env.report().entry('devices.battery'),
+          gamepads: env.report().entry('devices.gamepads'),
+        };
+        const page = await env.newPage(pageUrl);
+        const evaluate = await pageEvaluator(env, page);
+        // The page's own reads and listeners, in its main world: what an application under test observes.
+        before = await evaluate(`(async () => {
+          const time = (v) => (v === Infinity ? 'Infinity' : v);
+          const read = (m) => ({ level: m.level, charging: m.charging, chargingTime: time(m.chargingTime), dischargingTime: time(m.dischargingTime) });
+          const p = navigator.getBattery();
+          const m = await p;
+          window.__events = [];
+          for (const t of ['chargingchange', 'chargingtimechange', 'dischargingtimechange', 'levelchange'])
+            m.addEventListener(t, () => __events.push(t + ' ' + m.level + ' ' + m.charging));
+          m.onlevelchange = () => __events.push('onlevelchange ' + m.level);
+          const list = navigator.getGamepads();
+          const pads = Array.from(list).filter(Boolean).map((g) => ({ index: g.index, id: g.id, mapping: g.mapping, buttons: g.buttons.length, axes: g.axes.length, connected: g.connected }));
+          const rumble = await list[0].vibrationActuator.playEffect('dual-rumble', { duration: 50, strongMagnitude: 0.5, weakMagnitude: 0.5 });
+          return { battery: read(m), same: p === navigator.getBattery(), pads, slots: list.length, rumble };
+        })()`);
+        record = await env.update({ devices: { battery: { level: 0.15, dischargingTime: 1800 } } } as ProfileLayer);
+        const newPage = await env.newPage(pageUrl);
+        const evaluateNew = await pageEvaluator(env, newPage);
+        const readBattery = `(async () => { const m = await navigator.getBattery(); const t = (v) => (v === Infinity ? 'Infinity' : v);
+          return { level: m.level, charging: m.charging, chargingTime: t(m.chargingTime), dischargingTime: t(m.dischargingTime) }; })()`;
+        after = {
+          battery: await evaluate<Battery>(readBattery),
+          events: await evaluate<string[]>('[...__events]'),
+          newPage: await evaluateNew<Battery>(readBattery),
+        };
+      } finally {
+        await closeAndCheck(env, launcher);
+      }
+
+      // The open page: the profile battery and pad, then the new battery with the events a real battery change fires.
+      expect(before.battery).toEqual({ level: 0.42, charging: false, chargingTime: 'Infinity', dischargingTime: 5400 });
+      expect(before.same).toBe(true);
+      // As many slots as the browser's own getGamepads() has (read in devicelab's isolated world).
+      const browserSlots = (launchEntries.gamepads as { observed?: { browserGamepads?: { slots?: number } } }).observed
+        ?.browserGamepads?.slots;
+      console.log('getGamepads() slots: page', before.slots, 'browser', browserSlots);
+      expect(before.slots).toBe(browserSlots);
+      expect(before.pads).toEqual([
+        { index: 0, id: TEST_GAMEPAD_ID, mapping: 'standard', buttons: 17, axes: 4, connected: true },
+      ]);
+      expect(before.rumble).toBe('complete');
+      const changed = { level: 0.15, charging: false, chargingTime: 'Infinity', dischargingTime: 1800 };
+      expect(after.battery).toEqual(changed);
+      expect(after.newPage).toEqual(changed);
+      expect(after.events).toEqual([
+        'dischargingtimechange 0.15 false',
+        'levelchange 0.15 false',
+        'onlevelchange 0.15',
+      ]);
+
+      // The report: page-script values are reported (never exact), read back in the page with evidence.
+      const report = env.report();
+      expectHonestStatuses(report);
+      expect(launchEntries.battery).toMatchObject({
+        status: 'reported',
+        mechanism: 'script-override',
+        verifiedBy: ['probe'],
+        observed: { battery: { level: 0.42, charging: false, chargingTime: 'Infinity', dischargingTime: 5400 } },
+      });
+      expect(launchEntries.gamepads).toMatchObject({
+        status: 'reported',
+        mechanism: 'script-override',
+        verifiedBy: ['probe'],
+        observed: { gamepads: { pads: [{ index: 0, id: TEST_GAMEPAD_ID, playEffect: 'complete' }] } },
+      });
+      expect(report.entry('devices.battery')).toMatchObject({
+        status: 'reported',
+        verifiedBy: ['probe'],
+        observed: { battery: changed },
+      });
+      expect(record.entries).toEqual(['devices.battery']);
+      expect(record.mechanisms).toEqual(['cdp:Page.addScriptToEvaluateOnNewDocument']);
+      expect(record.evidence?.length).toBeGreaterThan(0);
+      expect((report.toJSON().warnings ?? []).filter((w) => /runtime update|device API/.test(w))).toEqual([]);
+      console.log(
+        'battery and gamepads on Edge:',
+        JSON.stringify({
+          page: { before, after },
+          entries: {
+            launch: launchEntries,
+            battery: report.entry('devices.battery'),
+          },
+          update: { entries: record.entries, mechanisms: record.mechanisms, targets: record.targets },
+        }),
+      );
     },
     TIMEOUT,
   );

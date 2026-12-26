@@ -4,6 +4,7 @@ import { cdpCommand, chromiumField, chromiumPolicyAvailability, hasChromiumSwitc
 import type {
   CdpCommandSpec,
   DataStatus,
+  DeviceApisPlan,
   KeyboardPlan,
   OsName,
   PlanEntry,
@@ -46,6 +47,8 @@ export class PlanBuilder {
   readonly warnings: string[] = [];
   /** The keyboard layout the session applies (plan/chromium.ts `planKeyboardLayout`). */
   keyboard: KeyboardPlan | undefined;
+  /** The values the device API page scripts supply (plan/chromium.ts `planBattery`, `planGamepads`). */
+  deviceApis: DeviceApisPlan = {};
 
   constructor(readonly ctx: { browser: string; os: OsName; major: number }) {}
 
