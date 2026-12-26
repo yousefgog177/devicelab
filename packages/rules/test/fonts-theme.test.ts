@@ -87,7 +87,8 @@ describe('fonts and theme rules on the composed example (resolved view)', () => 
   it('the adapter hands the fonts and theme sections to the rules', () => {
     const p: RulesProfile = toRulesProfile(resolved());
     expect(p.fonts?.os).toBe('windows-11-26300');
-    expect(p.fonts?.families?.length).toBeGreaterThan(100);
+    // Only the families that ship with Windows (research/os/harvest/windows-11-26300/os-font-families.json).
+    expect(p.fonts?.families?.length).toBeGreaterThan(50);
     expect(p.theme).toMatchObject({ os: 'windows-11-26200', family: 'chromium', colorScheme: 'light' });
     expect(p.provenance?.['fonts.families']).toMatchObject({ provenance: 'measured' });
   });

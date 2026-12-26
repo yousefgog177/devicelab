@@ -117,6 +117,19 @@ export interface FontsCollectorInput {
   harvestStatus?: { records?: { os: string; browser?: string; status?: string; probe?: string }[] };
   /** Harvest files cited by observed harvest-status records (harvest.ts `harvestFilesOf`). */
   harvests?: readonly LoadedHarvest[];
+  /**
+   * The font families that ship with an OS build (research/os/harvest/<os>/os-font-families.json), when a harvest
+   * recorded them. `families` and `files` are then limited to that set, so fonts installed by applications on the
+   * measured machine stay out of the part.
+   */
+  readShippedFamilies?: (osId: string) => ShippedFamilies | undefined;
+}
+
+/** research/os/harvest/<os>/os-font-families.json: the families of the font files that ship with the OS build. */
+export interface ShippedFamilies {
+  file: string;
+  families: string[];
+  method?: string;
 }
 
 /** Chromium generics whose browser default the harvest's resolved family cross-checks. */
@@ -242,6 +255,18 @@ function collectOne(
     );
     const sfntFiles = inventory.records.filter((r) => r.faces.length > 0).length;
     const others = inventory.records.length - sfntFiles;
+    const shipped = input.readShippedFamilies?.(osId);
+    const shippedSet = shipped === undefined ? undefined : new Set(shipped.families);
+    const keep = (family: string) => shippedSet === undefined || shippedSet.has(family);
+    const families = inventory.families.filter(keep);
+    const shippedNote =
+      shipped === undefined
+        ? 'A development machine, not a clean reference image: fonts installed by applications are not separated from the OS set'
+        : `limited to the ${families.length} families that ship with Windows per ${shipped.file} (${inventory.families.length - families.length} families installed by applications or the user are left out)`;
+    const familySources =
+      shipped === undefined
+        ? probe
+        : [...probe, ...toRecordSources([{ kind: 'probe', run: shipped.file, host }], { os: osId, date: inventory.generated })];
     values.push(
       measuredValue({
         subject,
@@ -259,22 +284,22 @@ function collectOne(
       measuredValue({
         subject,
         path: 'families',
-        value: [...inventory.families],
-        sources: probe,
+        value: families,
+        sources: familySources,
         sourceIds: ['S8'],
         origin: { file: manifest, key: host, field: 'families' },
         ...(inventory.review === undefined ? {} : { review: inventory.review }),
         reference,
         basis: `fonts-inventory walk of the system font folders on host ${host} (sfnt name table)`,
         validFor: { os: [osId] },
-        note: `${hostWord} host ${host} (${osId}): ${inventory.families.length} families from the sfnt name table (typographic family where set) of ${sfntFiles} font files; ${others} bitmap .fon files have no sfnt family and are not listed. A development machine, not a clean reference image: fonts installed by applications are not separated from the OS set`,
+        note: `${hostWord} host ${host} (${osId}): ${families.length} families from the sfnt name table (typographic family where set) of ${sfntFiles} font files; ${others} bitmap .fon files have no sfnt family and are not listed; ${shippedNote}`,
       }),
     );
     const files = new Map<string, { family: string; file: string; sha256: string }>();
     for (const r of inventory.records) {
       for (const f of r.faces) {
         const family = f.typographicFamily ?? f.family;
-        if (family === null || family === undefined) continue;
+        if (family === null || family === undefined || !keep(family)) continue;
         files.set(`${family}\u0000${r.file}`, { family, file: r.file, sha256: r.sha256 });
       }
     }

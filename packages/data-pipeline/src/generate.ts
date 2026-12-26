@@ -128,6 +128,16 @@ export function collectAll(repoRoot: string): { subjects: CollectedSubject[]; sk
     verdicts: optional<ResearchVerdict[]>(R9_VERDICTS_FILE) ?? [],
     harvestStatus,
     harvests,
+    readShippedFamilies: (osId) => {
+      const file = `research/os/harvest/${osId}/os-font-families.json`;
+      const doc = optional<{ families?: unknown; method?: unknown }>(file);
+      if (doc === undefined || !Array.isArray(doc.families)) return undefined;
+      return {
+        file,
+        families: doc.families.filter((f): f is string => typeof f === 'string'),
+        ...(typeof doc.method === 'string' ? { method: doc.method } : {}),
+      };
+    },
   });
   const theme = collectTheme({ harvestStatus, harvests });
   const all = [cpu, display, os, devOs, fonts, theme];
