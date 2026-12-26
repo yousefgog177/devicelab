@@ -23,7 +23,7 @@ import { plural, table } from '../format.js';
 import { type Command, HOST_OPTIONS, hostFromFlags, parseSets, profileArgument, str, strs } from './shared.js';
 
 const usage =
-  'devicelab launch <profile> [--dry-run] [--engine auto|full|lite] [--host-gpu vendor:device[:driver]] [--host-os <os>] [--host-os-version <v>] [--headless] [--executable-path <exe>] [--build stock|devicelab-chromium] [--cdp-transport pipe|websocket] [--set path=value]... [--capture <out.json> [--capture-mode quick|perf] [--capture-scenes all|<id>,...]] [--json]';
+  'devicelab launch <profile> [--dry-run] [--engine auto|full|lite] [--host-gpu vendor:device[:driver]] [--host-os <os>] [--host-os-version <v>] [--headless] [--executable-path <exe>] [--build stock|devicelab-chromium] [--cdp-transport pipe|websocket] [--evidence-store <dir>] [--set path=value]... [--capture <out.json> [--capture-mode quick|perf] [--capture-scenes all|<id>,...]] [--json]';
 
 /** Counts per ADR 0010 status (zero counts left out), plus how many values are predictions (`fidelity: predicted`). */
 function summaryLine(report: Report): string {
@@ -92,10 +92,34 @@ export function renderPlan(env: Environment): string {
     lines.push(`warnings (${warnings.length})`);
     for (const w of warnings) lines.push(`  ${w}`);
   }
+  const stored = storedEvidenceLine(report);
+  if (stored) lines.push(stored);
   const findings = doc.profile.findings;
   if (findings.length)
     lines.push(`profile rules: ${plural(findings.length, 'finding')} (devicelab profile check ${plan.profileId})`);
   return lines.join('\n');
+}
+
+/** The line printed when the session closes, with what the evidence store did for the final report. */
+function closedText(env: Environment, final: Report): string {
+  const stored = storedEvidenceLine(final);
+  return `session ${env.id} closed: ${summaryLine(final)}${stored ? `\n${stored}` : ''}`;
+}
+
+/** What the evidence store did for the report (absent when the store is off). */
+export function storedEvidenceLine(report: Report): string | undefined {
+  const s = report.toJSON().storedEvidence;
+  if (!s) return undefined;
+  const list = (fields: string[]) => (fields.length ? fields.join(', ') : 'none');
+  const parts = [`evidence store ${s.dir}: ${plural(Object.keys(s.persisted).length, 'session record')} stored`];
+  if (s.error) parts.push(`error: ${s.error}`);
+  else if (!s.reuse) parts.push('stored evidence not applied (evidence.reuse false)');
+  else {
+    parts.push(`exact from stored evidence: ${list(s.reused)}`);
+    if (s.stale.length) parts.push(`stale stored evidence only: ${list(s.stale)}`);
+    if (s.mismatched.length) parts.push(`lowered by stored evidence: ${list(s.mismatched)}`);
+  }
+  return parts.join('; ');
 }
 
 const ENGINES = ['auto', 'full', 'lite'];
@@ -164,6 +188,7 @@ export const launchCommand: Command = {
     'executable-path': { type: 'string' },
     build: { type: 'string' },
     'cdp-transport': { type: 'string' },
+    'evidence-store': { type: 'string' },
     set: { type: 'string', multiple: true },
     profile: { type: 'string' },
     capture: { type: 'string' },
@@ -195,6 +220,9 @@ export const launchCommand: Command = {
       throw new UsageError('--capture-mode must be quick or perf', usage);
     // CLI flags layer: `devicelab launch` opens a headed window unless --headless (plans/09).
     const executablePath = str(values['executable-path']);
+    // --evidence-store <dir>: the configuration's evidence.store from the command line (evidence.ts in devicelab).
+    const evidenceStore = str(values['evidence-store']);
+    if (evidenceStore === '') throw new UsageError('--evidence-store needs a directory', usage);
     const cliConfig: DeviceLabConfig = {
       ...ctx.cliConfig,
       ...(engine === undefined ? {} : { engine: engine as DeviceLabConfig['engine'] & string }),
@@ -204,6 +232,7 @@ export const launchCommand: Command = {
         ...(build === undefined ? {} : { build: build as 'stock' | 'devicelab-chromium' }),
         ...(transport === undefined ? {} : { cdpTransport: transport as 'pipe' | 'websocket' }),
       },
+      ...(evidenceStore === undefined ? {} : { evidence: { store: evidenceStore } }),
     };
     const host = hostFromFlags(values);
     const overrides = parseSets(strs(values.set));
@@ -253,7 +282,7 @@ export const launchCommand: Command = {
       } finally {
         const final = await env.close();
         if (ctx.flags.json) ctx.json(final.toJSON());
-        else ctx.out(`session ${env.id} closed: ${summaryLine(final)}`);
+        else ctx.out(closedText(env, final));
       }
       return code;
     }
@@ -267,7 +296,7 @@ export const launchCommand: Command = {
     } finally {
       const final = await env.close();
       if (ctx.flags.json) ctx.json(final.toJSON());
-      else ctx.out(`session ${env.id} closed: ${summaryLine(final)}`);
+      else ctx.out(closedText(env, final));
     }
     return 0;
   },

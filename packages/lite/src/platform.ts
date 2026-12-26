@@ -561,7 +561,7 @@ export function derivePlatform(resolved: ResolvedProfile, options: DeriveOptions
     entry({
       field: 'display.orientation',
       requested: orientationType,
-      applied: orientation,
+      applied: orientation.type,
       expected: 'exact',
       mechanismDetail: 'lite:screen.orientation+matchMedia(orientation)',
       note: `angle ${orientation.angle} (0 is the device's natural orientation)`,

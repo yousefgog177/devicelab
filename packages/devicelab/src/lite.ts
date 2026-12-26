@@ -27,6 +27,7 @@ import type { LiteEngineInfo, LitePage, LiteSession } from '@devicelab/lite';
 import type { Resolution } from '@devicelab/profiles';
 import type { ResolvedConfig } from './config.js';
 import { devicelabError } from './errors.js';
+import { evidenceSettings, liteEvidenceKey, SessionEvidence } from './evidence.js';
 import type { LaunchOptions, LiteEnvironment, LitePageHandle } from './launch.js';
 import { buildLiteReportDocument, type EngineSelection, Report } from './report.js';
 
@@ -197,19 +198,23 @@ function liteSessionEnvironment(
   warnings: string[],
   signal: AbortSignal | undefined,
 ): LiteEnvironment {
-  const build = (doc: ReturnType<LiteSession['report']>) =>
-    new Report(
-      buildLiteReportDocument({
-        resolution: profile,
-        engine,
-        config,
-        platform: session.platform,
-        liteEngine,
-        host,
-        session: doc,
-        warnings,
-      }),
-    );
+  // The evidence store (opt-in): applied to and fed by every report, after the read-back probe.
+  const settings = evidenceSettings(config);
+  const store = settings ? new SessionEvidence(settings) : undefined;
+  const build = (report: ReturnType<LiteSession['report']>) => {
+    const doc = buildLiteReportDocument({
+      resolution: profile,
+      engine,
+      config,
+      platform: session.platform,
+      liteEngine,
+      host,
+      session: report,
+      warnings,
+    });
+    store?.apply(doc, liteEvidenceKey(profile, doc, liteEngine));
+    return new Report(doc);
+  };
   let pageCount = 0;
   let firstHandedOut = false;
   let closing: Promise<Report> | undefined;

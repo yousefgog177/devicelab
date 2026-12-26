@@ -46,7 +46,8 @@ export function liteProbe(spec: ProbeSpec): Record<string, unknown> {
     availTop: sc.availTop,
   };
   out['display.colorDepth'] = { colorDepth: g.screen.colorDepth, pixelDepth: g.screen.pixelDepth };
-  out['display.orientation'] = { type: g.screen.orientation?.type, angle: g.screen.orientation?.angle };
+  // The orientation type, as full mode's probe reads it, so both engines report the same value.
+  out['display.orientation'] = g.screen.orientation?.type ?? null;
   out['display.scaleFactor'] = g.devicePixelRatio;
   out['display.viewport'] = {
     innerWidth: g.innerWidth,

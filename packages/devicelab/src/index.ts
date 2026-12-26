@@ -11,6 +11,14 @@
 export const packageName = 'devicelab';
 
 export {
+  defaultEvidenceDir,
+  type EvidenceKey,
+  type EvidenceQuery,
+  EvidenceStore,
+  EvidenceStoreError,
+  type StoredEvidence,
+} from '@devicelab/evidence';
+export {
   applyCaptureEvidence,
   type CaptureDocument,
   type CaptureEntryEffect,
@@ -33,6 +41,7 @@ export {
   type DeviceLabConfig,
   defineConfig,
   type EngineChoice,
+  type EvidenceConfig,
   type FullEngineConfig,
   findConfigFile,
   type LiteEngineConfig,
@@ -55,6 +64,14 @@ export {
   errorCode,
   isDeviceLabError,
 } from './errors.js';
+export {
+  type EvidenceSettings,
+  evidenceSettings,
+  fullEvidenceKey,
+  liteEvidenceKey,
+  SessionEvidence,
+  type StoredEvidenceSummary,
+} from './evidence.js';
 export {
   type AnyEnvironment,
   type DeviceLabLaunchPlan,

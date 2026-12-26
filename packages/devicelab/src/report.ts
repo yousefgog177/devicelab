@@ -35,6 +35,7 @@ import {
 } from '@devicelab/schema';
 import type { CaptureSummary } from './capture.js';
 import type { ConfigLayer, EngineChoice, ResolvedConfig } from './config.js';
+import type { StoredEvidenceSummary } from './evidence.js';
 import type { PerfAppliedSummary, PerformancePlan } from './perf.js';
 import { profileHash } from './profile-ref.js';
 import { DEVICELAB_VERSION } from './version.js';
@@ -104,6 +105,13 @@ export interface AppliedReportDocument {
    * `evidence`. Absent when nothing was captured.
    */
   captures?: CaptureSummary[];
+  /**
+   * The evidence store (opt-in configuration `evidence.store`, evidence.ts): the store and key, the session records
+   * stored under content ids, and which entries used stored evidence (`reused` exact from current records, `stale`
+   * `approximate` / `stale-evidence`, `mismatched` lowered by disagreeing records; `changes` lists each with the
+   * stored ids it cites). Absent when the store is off.
+   */
+  storedEvidence?: StoredEvidenceSummary;
   summary: Record<ReportStatus, number>;
   /**
    * Launching-side record of the protocol and the launch switches with the fields each serves. The lite engine runs
@@ -322,6 +330,15 @@ export function reasonText(e: Pick<AppliedReportEntry, 'reason' | 'deviation' | 
   return e.deviation ?? e.note ?? '';
 }
 
+function storedEvidenceHtml(s: StoredEvidenceSummary): string {
+  const list = (label: string, fields: string[]) =>
+    `<li>${label}: ${fields.length ? fields.map(escapeHtml).join(', ') : 'none'}</li>`;
+  return `<h2>Evidence store</h2>
+<p>${escapeHtml(s.dir)} · ${Object.keys(s.persisted).length} session record(s) stored${s.reuse ? '' : ' · stored evidence not applied'}${s.error ? ` · error: ${escapeHtml(s.error)}` : ''}</p>
+<ul>${list('exact from stored evidence', s.reused)}${list('stale stored evidence only', s.stale)}${list('lowered by stored evidence', s.mismatched)}</ul>
+`;
+}
+
 const escapeHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -409,7 +426,7 @@ export class Report {
 <table><thead><tr><th>Field</th><th>Status</th><th>Expected</th><th>Fidelity</th><th>Mechanism</th><th>Basis</th><th>Value</th><th>Reason</th></tr></thead><tbody>
 ${rows}
 </tbody></table>
-${d.notes.map((n) => `<p><em>${escapeHtml(n)}</em></p>`).join('\n')}
+${d.storedEvidence ? storedEvidenceHtml(d.storedEvidence) : ''}${d.notes.map((n) => `<p><em>${escapeHtml(n)}</em></p>`).join('\n')}
 </body></html>
 `;
   }

@@ -63,8 +63,9 @@ Every finished item leaves the repo green, so the work can stop at any moment an
 | H10 | Evidence store (ADR 10): evidence records kept with reports, plus `stale-evidence` | **done**: `@devicelab/evidence` (content-addressed file store, current/stale rule, status upgrade and downgrade). Not yet wired into `launch()` |
 | H11 | Lite engine L2 spike, day 0: Rust toolchain and the vendored crates (downloads, pausable), then the ADR 4 spike steps | waiting for the owner's OK on the download (a few hundred MB) |
 | H12 | Firefox over WebDriver BiDi in full mode (needs a Firefox download, about 100 MB) | waiting for the owner's OK on the download |
-| H13 | Wire the evidence store into `launch()` (store session evidence, reuse current evidence, mark stale) | running |
+| H13 | Wire the evidence store into `launch()` (store session evidence, reuse current evidence, mark stale) | **done**: opt-in `evidence: { store, reuse }` (also `DEVICELAB_EVIDENCE_STORE`, `--evidence-store`); sessions store their read-back and capture evidence, later sessions reuse current records and mark stale ones; `devicelab evidence show|list` |
 | H14 | CI on Linux and packaging checks (release engineering groundwork, J10) | **done**: CI on Ubuntu and Windows (OpenSSL 3.4+ step for the netlab certificates, LF via `.gitattributes`), `pnpm run pack:check` (16/16), package metadata and READMEs. The devicelab tests that assumed Windows paths are fixed |
+| H16 | Harvest probe for OS appearance and fonts on this host (Windows 11 build 26300 theme part, measured) | running |
 | H15 | Real sessions: load the GPU values component so WebGL and WebGPU fields stop being `delegate-missing` on stock browsers, with honest statuses; plan `--force-high-performance-gpu` only when needed | **done**: on real Edge the page reads the profile's WebGL, WebGL 2 and WebGPU values, clamped to the host (`host-limited` where lower); in the capability matrix, `delegate-missing` in sessions fell from 1,572 to 144; the power switch is planned only on multi-GPU hosts |
 
 After H12 the work continues toward v1.0, in this order :

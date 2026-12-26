@@ -55,12 +55,14 @@ import {
   type ClockMode,
   type DeviceLabConfig,
   type EngineChoice,
+  type EvidenceConfig,
   type FullEngineConfig,
   type LiteEngineConfig,
   type ResolvedConfig,
   resolveConfig,
 } from './config.js';
 import { devicelabError } from './errors.js';
+import { evidenceSettings, fullEvidenceKey, SessionEvidence } from './evidence.js';
 import { checkLiteOptions, type LiteLaunchSettings, launchLite } from './lite.js';
 import {
   type PerfApplied,
@@ -135,6 +137,14 @@ export interface LaunchOptions {
   host?: Partial<Omit<HostInfo, 'gpu'>> & { gpu?: HostGpu | string } & PerfHostOptions;
   /** Performance shaping: `{ apply: true }` executes the Windows job part of the plan (default: plan only). */
   perf?: PerfLaunchOptions;
+  /**
+   * The evidence store (default off; same keys as the configuration's `evidence`): `{ store: true | <dir>, reuse }`.
+   * With a store, every session report persists the session's read-back and capture evidence and cites the stored
+   * ids; with `reuse` (default true) entries the session could not verify reuse current stored evidence, and entries
+   * whose only stored evidence is stale are `approximate` / `stale-evidence`. The report's `storedEvidence` lists
+   * them (evidence.ts). Ignored in a dry run.
+   */
+  evidence?: EvidenceConfig;
   /** Cancels the launch, and closes the session if it already started. */
   signal?: AbortSignal;
   /** The configuration file layer: a path, an object, or `false` for none (default: `devicelab.config.*` in cwd). */
@@ -359,6 +369,7 @@ function optionsLayer(options: LaunchOptions): DeviceLabConfig {
     ...(options.clock === undefined ? {} : { clock: options.clock }),
     ...(Object.keys(full).length === 0 ? {} : { full }),
     ...(Object.keys(lite).length === 0 ? {} : { lite }),
+    ...(options.evidence === undefined ? {} : { evidence: options.evidence }),
   };
 }
 
@@ -650,6 +661,9 @@ function sessionEnvironment(
     ...(applied ? { evidence: perfEvidence(applied, profileHash(profile)), applied: perfAppliedSummary(applied) } : {}),
   };
   // GPU captures (env.capture()); their evidence is added to every report built afterwards, in capture order.
+  // The evidence store (opt-in): applied to and fed by every report built below.
+  const settings = evidenceSettings(config);
+  const store = settings ? new SessionEvidence(settings) : undefined;
   const captures: {
     capture: CaptureDocument;
     compare: SessionCaptureResult['compare'];
@@ -673,9 +687,12 @@ function sessionEnvironment(
       next += s.evidence.length;
       return s;
     });
+    store?.apply(doc, fullEvidenceKey(profile, doc, found.executablePath));
     return { doc, summaries };
   };
   const build = () => new Report(buildDocument().doc);
+  // With a store, the read-back's evidence is persisted as soon as the session has started.
+  if (store) buildDocument();
   let closing: Promise<Report> | undefined;
   const close = () => {
     closing ??= session.close().then(build);

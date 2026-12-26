@@ -17,6 +17,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { defaultEvidenceDir } from '@devicelab/evidence';
 import { type BrowserBuild, defaultCacheRoot } from '@devicelab/full';
 import { devicelabError } from './errors.js';
 
@@ -61,6 +62,24 @@ export interface LiteEngineConfig {
   transport?: 'auto' | 'cronet' | 'gecko-components' | 'apple' | 'node';
 }
 
+/**
+ * The evidence store (@devicelab/evidence; docs/adr/0010 section 4). Off by default: a session then keeps its evidence
+ * in its own report only (ids `ev_session_<n>`, `ev_capture_<n>`).
+ */
+export interface EvidenceConfig {
+  /**
+   * `true`: the default store, `<cache root>/evidence` (`DEVICELAB_CACHE`, else `~/.cache/devicelab`); a path: that
+   * directory; `false` (default): no store. With a store, every report persists the session's read-back and capture
+   * evidence (content ids `ev_<sha256>`) and cites the stored ids.
+   */
+  store?: boolean | string;
+  /**
+   * With a store: reports reuse current stored evidence for entries the session could not verify, and mark entries
+   * whose only stored evidence is stale `approximate` / `stale-evidence` (default true). `false` only writes.
+   */
+  reuse?: boolean;
+}
+
 /** The project configuration, as `devicelab.config.ts` exports it. */
 export interface DeviceLabConfig {
   /** Where profiles live (a `profiles/` repository: `parts/`, `composed/`, `matrices/`). Default `profiles`. */
@@ -83,6 +102,8 @@ export interface DeviceLabConfig {
   timeout?: number;
   /** Default `'warn'`. */
   logLevel?: LogLevel;
+  /** The evidence store (default off). */
+  evidence?: EvidenceConfig;
 }
 
 export type ConfigLayer = 'default' | 'config-file' | 'cli' | 'env' | 'launch-option';
@@ -105,6 +126,8 @@ export interface ResolvedConfigValues {
   artifactsDir: string;
   timeout: number;
   logLevel: LogLevel;
+  /** `store`: the store directory (`true` resolved to the default directory), or `false` for none. */
+  evidence: { store: string | false; reuse: boolean };
 }
 
 export interface ResolvedConfig {
@@ -125,6 +148,7 @@ type KeyType =
   | { kind: 'string' }
   | { kind: 'path' }
   | { kind: 'boolean' }
+  | { kind: 'boolean-or-path' }
   | { kind: 'number'; min: number }
   | { kind: 'enum'; values: readonly string[] };
 
@@ -160,6 +184,8 @@ export const CONFIG_KEYS: readonly KeySpec[] = [
   { key: 'artifactsDir', type: { kind: 'path' }, env: ['DEVICELAB_ARTIFACTS_DIR'] },
   { key: 'timeout', type: { kind: 'number', min: 1 }, env: ['DEVICELAB_TIMEOUT'] },
   { key: 'logLevel', type: { kind: 'enum', values: LOG_LEVELS }, env: ['DEVICELAB_LOG_LEVEL'] },
+  { key: 'evidence.store', type: { kind: 'boolean-or-path' }, env: ['DEVICELAB_EVIDENCE_STORE'] },
+  { key: 'evidence.reuse', type: { kind: 'boolean' }, env: ['DEVICELAB_EVIDENCE_REUSE'] },
 ];
 
 /** plans/09 configuration keys that this release accepts in a file but does not implement (they are ignored). */
@@ -178,7 +204,7 @@ const PLANNED_KEYS = new Set([
   'telemetry',
 ]);
 
-const OBJECT_KEYS = new Set(['full', 'lite']);
+const OBJECT_KEYS = new Set(['full', 'lite', 'evidence']);
 const KEY_BY_NAME = new Map(CONFIG_KEYS.map((k) => [k.key, k]));
 
 /** The environment variable that names a configuration file. */
@@ -201,6 +227,7 @@ function defaults(): ResolvedConfigValues {
     artifactsDir: 'devicelab-artifacts',
     timeout: 30_000,
     logLevel: 'warn',
+    evidence: { store: false, reuse: true },
   };
 }
 
@@ -228,6 +255,10 @@ function checkValue(spec: KeySpec, value: unknown, where: string): unknown {
       return value;
     case 'boolean':
       if (typeof value !== 'boolean') bad('true or false');
+      return value;
+    case 'boolean-or-path':
+      if (typeof value !== 'boolean' && (typeof value !== 'string' || value.length === 0))
+        bad('true, false or a directory');
       return value;
     case 'number':
       if (typeof value !== 'number' || !Number.isFinite(value) || value < t.min) bad(`a number >= ${t.min}`);
@@ -284,6 +315,12 @@ function parseEnvValue(spec: KeySpec, name: string, raw: string): unknown {
       if (['1', 'true', 'yes', 'on'].includes(v)) return true;
       if (['0', 'false', 'no', 'off'].includes(v)) return false;
       return invalid(where, `expected true/false or 1/0, got "${raw}"`);
+    }
+    case 'boolean-or-path': {
+      const v = raw.trim().toLowerCase();
+      if (['1', 'true', 'yes', 'on'].includes(v)) return true;
+      if (['0', 'false', 'no', 'off'].includes(v)) return false;
+      return raw;
     }
     case 'number': {
       const n = Number(raw);
@@ -411,7 +448,8 @@ export async function resolveConfig(input: ResolveConfigInput = {}): Promise<Res
   const apply = (layer: ConfigLayer, flat: Map<string, unknown>, baseDir: string) => {
     for (const [key, raw] of flat) {
       const spec = KEY_BY_NAME.get(key);
-      const value = spec?.type.kind === 'path' ? path.resolve(baseDir, expandHome(raw as string)) : raw;
+      const isPath = spec?.type.kind === 'path' || (spec?.type.kind === 'boolean-or-path' && typeof raw === 'string');
+      const value = isPath ? path.resolve(baseDir, expandHome(raw as string)) : raw;
       setAt(values, key, value);
       sources[key] = layer;
     }
@@ -435,6 +473,9 @@ export async function resolveConfig(input: ResolveConfigInput = {}): Promise<Res
   if (input.cli) apply('cli', flattenConfig(input.cli, 'command-line flags', warnings), cwd);
   apply('env', envLayer(env), cwd);
   if (input.options) apply('launch-option', flattenConfig(input.options, 'launch() options', warnings), cwd);
+  // `evidence.store: true` names the default store directory.
+  const evidence = (values as unknown as ResolvedConfigValues).evidence as { store: string | boolean; reuse: boolean };
+  if (evidence.store === true) evidence.store = defaultEvidenceDir(env);
 
   return {
     values: values as unknown as ResolvedConfigValues,

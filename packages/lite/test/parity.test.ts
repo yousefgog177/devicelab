@@ -47,7 +47,7 @@ describe('lite probe values equal the resolved profile', () => {
     });
     expect(obs('display.colorDepth')).toEqual({ colorDepth: d.colorDepth, pixelDepth: d.colorDepth });
     expect(obs('display.scaleFactor')).toBe(scale);
-    expect(obs('display.orientation')).toEqual({ type: d.orientation, angle: 0 });
+    expect(obs('display.orientation')).toBe(d.orientation);
     expect(obs('display.gamut')).toBe(d.gamut);
     expect(obs('theme.colorScheme')).toBe(value.theme?.colorScheme);
     expect(obs('theme.reducedMotion')).toBe(value.theme?.reducedMotion);
