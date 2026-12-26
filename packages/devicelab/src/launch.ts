@@ -608,7 +608,7 @@ export async function launch(profile: ProfileInput | undefined, options: LaunchO
     });
   }
   aborted(options.signal);
-  // Opt-in: the job helper starts (and compiles) before the browser, so the PID is assigned right after spawn.
+  // Opt-in: the job helper starts (and compiles) before the browser; it starts the browser inside the job.
   const executor = options.perf?.apply ? perfContainer(performance, hooks.windowsJob) : undefined;
   await executor?.ready;
   const start = startSession(plan, {
@@ -636,7 +636,7 @@ export async function launch(profile: ProfileInput | undefined, options: LaunchO
     session,
     found,
     options.signal,
-    executor?.applied(),
+    executor,
   );
 }
 
@@ -685,17 +685,19 @@ function sessionEnvironment(
   session: FullSession,
   found: FoundBrowser,
   signal: AbortSignal | undefined,
-  applied?: PerfApplied,
+  executor?: { applied: () => PerfApplied; verify: () => Promise<void> },
 ): Environment {
+  const applied = executor?.applied();
   const warnings =
     found.source === 'local-install' || found.source === 'configured'
       ? [`browser: ${found.source} executable ${found.executablePath} (not a verified cache build)`]
       : [];
-  const performance = {
+  // Rebuilt for every report: the executor's results change when the job membership is checked before close.
+  const performance = () => ({
     plan: plan.performance,
     entries: perfReportEntries(plan.performance, profile, 'session', applied),
     ...(applied ? { evidence: perfEvidence(applied, profileHash(profile)), applied: perfAppliedSummary(applied) } : {}),
-  };
+  });
   // GPU captures (env.capture()); their evidence is added to every report built afterwards, in capture order.
   // The evidence store (opt-in): applied to and fed by every report built below.
   const settings = evidenceSettings(config);
@@ -715,7 +717,7 @@ function sessionEnvironment(
       session: session.report(),
       executablePath: found.executablePath,
       warnings,
-      performance,
+      performance: performance(),
     });
     let next = 1;
     const summaries = captures.map((c) => {
@@ -731,7 +733,8 @@ function sessionEnvironment(
   if (store) buildDocument();
   let closing: Promise<Report> | undefined;
   const close = () => {
-    closing ??= session.close().then(build);
+    // perf.apply: every process of the browser's tree is checked against the job while the browser still runs.
+    closing ??= (executor ? executor.verify() : Promise.resolve()).then(() => session.close()).then(build);
     return closing;
   };
   signal?.addEventListener('abort', () => void close().catch(() => undefined), { once: true });

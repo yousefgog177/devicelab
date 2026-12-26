@@ -158,7 +158,8 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
   const startedAt = now().toISOString();
   const timeoutMs = opts.timeoutMs ?? 30_000;
   const transport = plan.args.includes('--remote-debugging-pipe') ? 'pipe' : 'websocket';
-  const launcher = opts.launcher ?? nodeLauncher;
+  // A container that starts the browser inside itself (a Windows job) does so unless a launcher was given.
+  const launcher = opts.launcher ?? opts.container?.launcher ?? nodeLauncher;
   const delegates = new Set(opts.delegates ?? []);
 
   // 3. Launch-time files

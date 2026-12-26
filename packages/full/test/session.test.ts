@@ -284,6 +284,45 @@ describe('session lifecycle (fake process, fake CDP browser)', () => {
     expect(await readdir(dir)).toEqual([]);
   });
 
+  it("a resource container's launcher starts the browser unless a launcher is given; assign still runs", async () => {
+    const events: string[] = [];
+    const contained = new FakeLauncher();
+    const container = {
+      launcher: contained,
+      assign: async (pid: number) => {
+        events.push(`assign ${pid}`);
+      },
+      dispose: async () => {
+        events.push('dispose');
+      },
+    };
+    const session = await startSession(plan(), {
+      executablePath: 'msedge',
+      container,
+      sessionsDir: dir,
+      timeoutMs: 2000,
+      probe: false,
+    });
+    await session.close();
+    expect(contained.launched).toHaveLength(1);
+    expect(contained.launched[0]?.spec.transport).toBe('pipe');
+    expect(events).toEqual(['assign 4242', 'dispose']);
+
+    const given = new FakeLauncher();
+    const other = new FakeLauncher();
+    const s2 = await startSession(plan(), {
+      executablePath: 'msedge',
+      launcher: given,
+      container: { ...container, launcher: other },
+      sessionsDir: dir,
+      timeoutMs: 2000,
+      probe: false,
+    });
+    await s2.close();
+    expect(given.launched).toHaveLength(1);
+    expect(other.launched).toHaveLength(0);
+  });
+
   it('surfaces protocol errors and kills the process', async () => {
     const launcher = new FakeLauncher({ failMethods: ['Target.setAutoAttach'] });
     await expect(

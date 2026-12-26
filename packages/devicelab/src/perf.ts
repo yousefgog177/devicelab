@@ -7,15 +7,16 @@
  *   expectations, whose fidelity is `predicted` (ADR 0010 section 5).
  *
  * Nothing in this module runs a command or changes the system by default: every `PlannedCommand` has
- * `executed: false`. With launch's opt-in `perf: { apply: true }`, {@link perfContainer} applies the plan's Windows job
- * object (cores, memory, CPU rate cap) to the browser's main process through @devicelab/perf's `prepareWindowsJob`
- * and the report carries the read-back per limit. Host facts come from what launch already knows (the planning host, `node:os`); inputs nobody supplied (core-type sets,
+ * `executed: false`. With launch's opt-in `perf: { apply: true }`, {@link perfContainer} starts the browser inside the
+ * plan's Windows job object (cores, memory, CPU rate cap) through @devicelab/perf's `prepareWindowsJob` (assignment by
+ * PID is the fallback) and the report carries the read-back per limit. Host facts come from what launch already knows (the planning host, `node:os`); inputs nobody supplied (core-type sets,
  * cgroup delegation, elevation, the session disk) are left undefined so the plan marks them `unknown-input`.
  */
 import { readFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import type { HostInfo, ResourceContainer } from '@devicelab/full';
+import { createInterface } from 'node:readline';
+import { type BrowserProcess, type HostInfo, nodeLauncher, type ResourceContainer } from '@devicelab/full';
 import {
   type GpuClockHost,
   type GpuClockPlan,
@@ -25,6 +26,9 @@ import {
   type HostOs,
   type HostResources,
   type JobLimitResult,
+  type JobTreeCheck,
+  type JobVia,
+  type LaunchedProcess,
   type PerfPlanEntry,
   type PlannedCommand,
   type PredictedMetric,
@@ -375,6 +379,8 @@ export interface PerfApplied {
   job?: WindowsJobHandle;
   /** ISO time of the assignment. */
   at?: string;
+  /** Why the browser was not started inside the job (it was assigned by PID instead). */
+  launchFallback?: string;
 }
 
 /** Report fields a job limit (or the Linux cgroup scope) serves; other host entries (GPU clocks) are not applied. */
@@ -435,7 +441,9 @@ function appliedStatus(
   };
   const off = results.find((r) => r.status === 'approximate');
   if (off) {
-    const deviation = `${off.limit}: set ${JSON.stringify(off.requested)}, read back ${JSON.stringify(off.observed)}`;
+    const deviation = off.outside?.length
+      ? `${off.limit}: set and read back as requested, but ${off.reason?.detail}`
+      : `${off.limit}: set ${JSON.stringify(off.requested)}, read back ${JSON.stringify(off.observed)}`;
     return { status: 'approximate', ...(off.reason ? { reason: off.reason } : {}), ...proof, deviation };
   }
   const cdp = e.via.endsWith('+cdp')
@@ -526,8 +534,12 @@ export interface PerfAppliedSummary {
   requested: true;
   applied: boolean;
   pid?: number;
+  /** How the browser got into the job: created inside it (`job-list`, `suspended-assign`) or assigned by PID. */
+  via?: JobVia;
   results: JobLimitResult[];
   children?: WindowsJobHandle['children'];
+  /** The membership check of the browser's process tree (run before the session closes). */
+  check?: JobTreeCheck;
   elevated?: boolean;
   lifetime?: WindowsJobHandle['lifetime'];
   killOnJobClose?: false;
@@ -541,8 +553,10 @@ export function perfAppliedSummary(applied: PerfApplied): PerfAppliedSummary {
     requested: true,
     applied: job.applied,
     pid: job.pid,
+    ...(job.via ? { via: job.via } : {}),
     results: job.results.map((r) => ({ ...r })),
     ...(job.children ? { children: job.children } : {}),
+    ...(job.check ? { check: structuredClone(job.check) } : {}),
     ...(job.elevated === undefined ? {} : { elevated: job.elevated }),
     lifetime: job.lifetime,
     killOnJobClose: job.killOnJobClose,
@@ -550,43 +564,94 @@ export function perfAppliedSummary(applied: PerfApplied): PerfAppliedSummary {
   };
 }
 
+/** A process the job helper started, as @devicelab/full's session expects it. */
+function browserProcess(p: LaunchedProcess): BrowserProcess {
+  const lines = createInterface({ input: p.stderr });
+  return {
+    pid: p.pid,
+    ...(p.pipe ? { pipe: p.pipe } : {}),
+    onStderrLine: (cb) => {
+      lines.on('line', cb);
+    },
+    exited: p.exited,
+    kill: () => p.kill(),
+  };
+}
+
 /**
- * The resource container launch passes to @devicelab/full's session when `perf: { apply: true }`: the job helper
- * starts (and compiles) now; launch awaits `ready` before it spawns the browser, and `assign(pid)` — called by the session right after spawn —
- * applies the plan's Windows job to the browser's main process. Children it starts afterwards inherit the job; children
- * that already existed are assigned by the helper when they can be (see @devicelab/perf windows-job.ts).
- * `dispose()` stops the helper; the job's limits end with the browser's process tree.
+ * The resource container launch passes to @devicelab/full's session when `perf: { apply: true }`. The job helper
+ * starts (and compiles) now; launch awaits `ready` before the session starts the browser. On Windows the container's
+ * launcher has the helper create the browser suspended inside the job (stdio and the debugging pipe passed through),
+ * so every child process inherits the job; when that fails, or when the session was given a launcher of its own, the
+ * browser is started normally and `assign(pid)` applies the job by PID (children that already existed are assigned
+ * when they can be). `verify()` (launch runs it before the session closes) checks every process of the browser's
+ * tree: one outside the job makes the limits `approximate`. `dispose()` stops the helper; the job's limits end with
+ * the browser's process tree.
  */
 export function perfContainer(
   plan: PerformancePlan,
   opts: WindowsJobOptions = {},
-): { container: ResourceContainer; ready: Promise<void>; applied: () => PerfApplied } {
+): {
+  container: ResourceContainer;
+  ready: Promise<void>;
+  applied: () => PerfApplied;
+  verify: () => Promise<void>;
+} {
   const state: PerfApplied = {};
   let prepared: PreparedWindowsJob | undefined;
+  let launchedPid: number | undefined;
   const resources = plan.resources;
   if (resources) prepared = prepareWindowsJob(resources, opts);
-  return {
-    ready: prepared?.ready ?? Promise.resolve(),
-    container: {
-      assign: async (pid) => {
-        state.at = new Date().toISOString();
-        state.job = prepared
-          ? await prepared.apply(pid)
-          : {
-              pid,
-              applied: false,
-              results: [],
-              lifetime: 'process-tree',
-              killOnJobClose: false,
-              notes: ['no resource plan for this host OS'],
-              release: async () => undefined,
-            };
-      },
-      dispose: async () => {
-        prepared?.dispose();
-        await state.job?.release();
-      },
+  const job = prepared;
+  const container: ResourceContainer = {
+    ...(job?.canLaunch
+      ? {
+          launcher: {
+            launch: async (spec) => {
+              const r = await job.launch(spec);
+              if (r.ok) {
+                state.at = new Date().toISOString();
+                state.job = r.handle;
+                launchedPid = r.process.pid;
+                return browserProcess(r.process);
+              }
+              state.launchFallback = r.error;
+              return nodeLauncher.launch(spec);
+            },
+          },
+        }
+      : {}),
+    assign: async (pid) => {
+      if (pid === launchedPid) return;
+      state.at = new Date().toISOString();
+      state.job = job
+        ? await job.apply(pid)
+        : {
+            pid,
+            applied: false,
+            results: [],
+            lifetime: 'process-tree',
+            killOnJobClose: false,
+            notes: ['no resource plan for this host OS'],
+            verify: async () => undefined,
+            release: async () => undefined,
+          };
+      if (state.launchFallback)
+        state.job.notes.unshift(
+          `the job helper could not start the browser inside the job (${state.launchFallback}); it was started normally and assigned by PID`,
+        );
     },
+    dispose: async () => {
+      job?.dispose();
+      await state.job?.release();
+    },
+  };
+  return {
+    ready: job?.ready ?? Promise.resolve(),
+    container,
     applied: () => state,
+    verify: async () => {
+      await state.job?.verify().catch(() => undefined);
+    },
   };
 }

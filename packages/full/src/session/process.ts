@@ -2,8 +2,9 @@
  * Browser process spawning behind an interface, so the lifecycle can be tested with a fake process.
  *
  * plans/04 §13 spawns suspended, assigns the process to its resource container, then resumes it. Node's
- * child_process cannot create a suspended process; the container hook below runs right after spawn, and a native
- * launcher from @devicelab/perf replaces this one for exact containment.
+ * child_process cannot create a suspended process: a container that can start the process inside itself offers its
+ * own launcher (`ResourceContainer.launcher`, @devicelab/perf's Windows job helper), which the session uses when it
+ * was given no launcher; otherwise the container's `assign` hook runs right after spawn.
  */
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
@@ -33,6 +34,13 @@ export interface BrowserLauncher {
 
 /** Resource container hook (job object, cgroup scope); implemented by @devicelab/perf. */
 export interface ResourceContainer {
+  /**
+   * Starts the browser inside the container from its first instruction, so every child process is contained too.
+   * Used instead of the default launcher when the session was given no launcher of its own; `assign` still runs
+   * with the PID afterwards.
+   */
+  launcher?: BrowserLauncher;
+  /** Called with the browser's PID right after it started. */
   assign(pid: number): Promise<void>;
   dispose(): Promise<void>;
 }

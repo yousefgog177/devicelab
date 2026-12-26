@@ -1,13 +1,15 @@
 /**
- * `launch({ perf: { apply: true } })`: the Windows job part of the perf plan applied to the browser's main process, on
- * the fake browser with an injected job helper (no PowerShell, no real process). The real executor is tested in
- * @devicelab/perf (test/windows-job.test.ts) and, with Edge, in test/e2e-real-browsers.test.ts.
+ * `launch({ perf: { apply: true } })`: the Windows job part of the perf plan, on the fake browser with an injected job
+ * helper (no PowerShell, no real browser): assigned by PID when the session has its own launcher, started inside the
+ * job through the container's launcher otherwise, and the membership check before close. The real executor is tested
+ * in @devicelab/perf (test/windows-job.test.ts) and, with Edge, in test/e2e-real-browsers.test.ts.
  */
 import path from 'node:path';
-import type { HelperOutput, JobHelper } from '@devicelab/perf';
+import { PassThrough } from 'node:stream';
+import type { HelperOutput, JobHelper, JobTreeCheck } from '@devicelab/perf';
 import { AppliedReport } from '@devicelab/schema';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { type FullLaunchOptions, launch } from '../src/index.js';
+import { type FullLaunchOptions, launch, perfContainer } from '../src/index.js';
 import { FakeLauncher } from './fake-browser.js';
 import { cleanEnv, PROFILE, repoRoot, rtxHost, tempDir } from './helpers.js';
 
@@ -32,10 +34,12 @@ function fakeHelper(
   sent: string[],
   readback: Partial<NonNullable<HelperOutput['readback']>> = {},
   fail?: HelperOutput,
+  check: JobTreeCheck = { root: 4242, processes: 1, outside: [] },
 ) {
   return (): JobHelper => ({
     request: async (line) => {
       sent.push(line);
+      if (line === 'check') return JSON.stringify({ ok: true, check });
       if (fail) return JSON.stringify(fail);
       const v: Record<string, string> = Object.fromEntries(
         line.split(' ').map((t) => t.split('=') as [string, string]),
@@ -199,6 +203,114 @@ describe('launch() perf.apply (opt-in Windows job object)', () => {
     } finally {
       await denied.close();
     }
+  });
+
+  it('a browser process outside the job, found by the check before close, makes the entries approximate', async () => {
+    const sent: string[] = [];
+    const check = { root: 4242, processes: 3, outside: [{ pid: 4300, name: 'msedge.exe', affinity: '0xffffff' }] };
+    const env = await launch(
+      PROFILE,
+      sessionOptions(new FakeLauncher({ product: 'Edg/159.0.4402.72' }), {
+        perf: { apply: true },
+        hooks: { windowsJob: { platform: 'win32', helper: fakeHelper(sent, {}, undefined, check) } },
+      }),
+    );
+    expect(env.report().entry('performance.cores')?.status).toBe('exact');
+    const report = await env.close();
+    expect(sent.at(-1)).toBe('check');
+    const detail = '1 browser process(es) outside the job: msedge.exe pid 4300 (affinity 0xffffff)';
+    for (const field of ['performance.cores', 'memory.enforceGB']) {
+      expect(report.entry(field), field).toMatchObject({
+        status: 'approximate',
+        reason: { code: 'readback-mismatch', detail },
+      });
+    }
+    expect(report.entry('performance.cores')?.deviation).toBe(
+      `affinity: set and read back as requested, but ${detail}`,
+    );
+    const doc = report.toJSON();
+    expect(doc.performanceApplied).toMatchObject({ applied: true, via: 'pid', check });
+    expect(doc.performanceApplied?.results.every((r) => r.status === 'approximate')).toBe(true);
+    expect(doc.evidence.find((x) => x.id === 'ev_perf_affinity')?.match).toBe(false);
+    expect(AppliedReport.safeParse(doc).success).toBe(true);
+  });
+
+  it("the container's launcher starts the browser inside the job; assign does not apply it again", async () => {
+    // Only the plan's Windows job part matters here: affinity 0x3 and an 8 GB job memory limit.
+    const performance = {
+      resources: {
+        host: 'windows',
+        cpus: [0, 1],
+        cdp: {},
+        entries: [],
+        windows: {
+          steps: [],
+          basicLimitFlags: [],
+          cpuSetIndices: [0, 1],
+          affinityMask: '0x3',
+          jobMemoryLimitBytes: 8 * GIB,
+        },
+      },
+    } as unknown as Parameters<typeof perfContainer>[0];
+    const sent: string[] = [];
+    const streams = { toBrowser: new PassThrough(), fromBrowser: new PassThrough(), stderr: new PassThrough() };
+    let exit: (code: number | null) => void = () => undefined;
+    const helper: JobHelper = {
+      streams,
+      processExit: new Promise((resolve) => {
+        exit = resolve;
+      }),
+      request: async (line) => {
+        sent.push(line.split(' ')[0] as string);
+        if (line === 'kill') exit(1);
+        if (line === 'check') return JSON.stringify({ ok: true, check: { root: 77, processes: 4, outside: [] } });
+        const v: Record<string, string> = Object.fromEntries(
+          line.split(' ').map((t) => t.split('=') as [string, string]),
+        );
+        return JSON.stringify({
+          ok: true,
+          pid: 77,
+          via: 'job-list',
+          set: { affinity: 0, jobMemory: 0 },
+          assign: 0,
+          readback: {
+            limitFlags: 0x210,
+            affinity: v.affinity ?? '',
+            processAffinity: v.affinity ?? '',
+            jobMemoryLimit: Number(v.jobmem),
+            inJob: true,
+          },
+        } satisfies HelperOutput);
+      },
+      dispose: () => undefined,
+    };
+    const executor = perfContainer(performance, { platform: 'win32', helper: () => helper });
+    const launcher = executor.container.launcher;
+    if (!launcher) throw new Error('no container launcher');
+    const proc = await launcher.launch({
+      executable: 'C:\\b\\msedge.exe',
+      args: ['--remote-debugging-pipe'],
+      transport: 'pipe',
+    });
+    expect(proc.pid).toBe(77);
+    expect(proc.pipe?.toBrowser).toBe(streams.toBrowser);
+    const lines: string[] = [];
+    proc.onStderrLine((l) => lines.push(l));
+    streams.stderr.write('DevTools listening on ws://x\n');
+    await new Promise((r) => setImmediate(r));
+    expect(lines).toEqual(['DevTools listening on ws://x']);
+    await executor.container.assign(77);
+    expect(sent).toEqual(['launch']);
+    await executor.verify();
+    expect(executor.applied().job).toMatchObject({ via: 'job-list', check: { processes: 4, outside: [] } });
+    expect(executor.applied().job?.results.map((r) => [r.limit, r.status])).toEqual([
+      ['affinity', 'exact'],
+      ['job-memory', 'exact'],
+    ]);
+    proc.kill();
+    expect(await proc.exited).toEqual({ code: 1, signal: null });
+    await executor.container.dispose();
+    expect(sent).toEqual(['launch', 'check', 'kill']);
   });
 
   it('on a non-Windows planning host the entries say not applied, and no helper starts', async () => {

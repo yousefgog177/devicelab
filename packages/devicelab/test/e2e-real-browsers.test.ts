@@ -143,7 +143,11 @@ afterEach(async () => {
   sessionsDir = '';
 });
 
-function options(executablePath: string, launcher: TrackingLauncher, extra: FullLaunchOptions = {}): FullLaunchOptions {
+function options(
+  executablePath: string,
+  launcher: TrackingLauncher | undefined,
+  extra: FullLaunchOptions = {},
+): FullLaunchOptions {
   return {
     cwd: repoRoot,
     env: cleanEnv(),
@@ -153,7 +157,7 @@ function options(executablePath: string, launcher: TrackingLauncher, extra: Full
     timeout: 30_000,
     ...extra,
     full: { sessionsDir, ...extra.full },
-    hooks: { launcher, ...extra.hooks },
+    hooks: { ...(launcher ? { launcher } : {}), ...extra.hooks },
   };
 }
 
@@ -849,33 +853,52 @@ describe.skipIf(!E2E || !existsSync(DEVICELAB_CHROMIUM))(
   },
 );
 
-/** Affinity masks of a process and its children, read with PowerShell independently of the job helper. */
-function treeAffinity(pid: number): { main: bigint; children: bigint[] } {
+/** Affinity masks of a process and its children (and their PIDs), read with PowerShell independently of the job helper. */
+function treeAffinity(pid: number): { main: bigint; children: bigint[]; pids: number[] } {
   const script = [
-    `$c = @(Get-CimInstance Win32_Process -Filter 'ParentProcessId=${pid}' | ForEach-Object { $_.ProcessId })`,
-    `(Get-Process -Id ${pid}).ProcessorAffinity.ToInt64()`,
-    'foreach ($id in $c) { try { (Get-Process -Id $id -ErrorAction Stop).ProcessorAffinity.ToInt64() } catch {} }',
+    `$m = Get-CimInstance Win32_Process -Filter 'ProcessId=${pid}'`,
+    // A parent PID can be stale (its process exited and the PID was reused): children are created after the parent.
+    `$c = @(Get-CimInstance Win32_Process -Filter 'ParentProcessId=${pid}' | Where-Object { $_.CreationDate -ge $m.CreationDate } | ForEach-Object { $_.ProcessId })`,
+    `'${pid} ' + (Get-Process -Id ${pid}).ProcessorAffinity.ToInt64()`,
+    "foreach ($id in $c) { try { '' + $id + ' ' + (Get-Process -Id $id -ErrorAction Stop).ProcessorAffinity.ToInt64() } catch {} }",
   ].join('; ');
   const out = execFileSync(powershellPath(), ['-NoProfile', '-NonInteractive', '-Command', script], {
     encoding: 'utf8',
   });
-  const [main, ...children] = out
+  const rows = out
     .trim()
     .split(/\r?\n/)
-    .map((l) => BigInt(l.trim()));
-  return { main: main as bigint, children };
+    .map((l) => l.trim().split(' '))
+    .map(([p, m]) => ({ pid: Number(p), mask: BigInt(m as string) }));
+  const [main, ...children] = rows;
+  return { main: main?.mask as bigint, children: children.map((c) => c.mask), pids: children.map((c) => c.pid) };
+}
+
+/** Whether a process (not a child of this one) has exited within the time. */
+async function exitedWithin(pid: number, ms: number): Promise<boolean> {
+  const end = Date.now() + ms;
+  for (;;) {
+    try {
+      process.kill(pid, 0);
+    } catch {
+      return true;
+    }
+    if (Date.now() > end) return false;
+    await new Promise((r) => setTimeout(r, 200));
+  }
 }
 
 describe.skipIf(!E2E || !existsSync(EDGE) || process.platform !== 'win32')(
   'e2e: perf.apply puts the installed Edge into a Windows job object',
   () => {
     it(
-      'affinity, job memory and the CPU rate cap are read back exact; the browser children inherit the affinity',
+      'Edge starts inside the job: every Chromium child inherits it; a process Windows starts outside it is reported',
       async () => {
-        const launcher = new TrackingLauncher();
+        // No launcher of the test's own: the job helper starts the browser (suspended, inside the job), so the session
+        // uses the container's launcher. The PID comes from the report.
         const env = await launch(
           PROFILE,
-          options(EDGE, launcher, {
+          options(EDGE, undefined, {
             perf: { apply: true },
             overrides: {
               cpu: { enforceCores: 2, hardwareConcurrency: 2 },
@@ -884,35 +907,68 @@ describe.skipIf(!E2E || !existsSync(EDGE) || process.platform !== 'win32')(
             },
           }),
         );
-        let tree: { main: bigint; children: bigint[] };
+        let tree: { main: bigint; children: bigint[]; pids: number[] };
         let view: PageView;
+        const pid = env.report().toJSON().performanceApplied?.pid as number;
         try {
           view = await viewPage(env);
-          const pid = launcher.processes[0]?.pid as number;
           tree = treeAffinity(pid);
         } finally {
-          await closeAndCheck(env, launcher);
+          await env.close();
         }
+        // Every browser process exited and the session root (user-data-dir) is gone.
+        for (const p of [pid, ...tree.pids]) expect(await exitedWithin(p, 15_000), `process ${p} exited`).toBe(true);
+        expect(await readdir(sessionsDir)).toEqual([]);
         const report = env.report();
         const doc = report.toJSON();
         expect(view.title).toBe('devicelab e2e');
         expect(view.hardwareConcurrency).toBe(2);
         expect(doc.performanceApplied).toMatchObject({ requested: true, applied: true, killOnJobClose: false });
-        expect(doc.performanceApplied?.results.map((r) => [r.limit, r.status])).toEqual([
-          ['affinity', 'exact'],
-          ['job-memory', 'exact'],
-          ['cpu-rate', 'exact'],
-        ]);
-        expect(report.entry('performance.cores')).toMatchObject({ status: 'exact', evidence: ['ev_perf_affinity'] });
-        expect(report.entry('memory.enforceGB')).toMatchObject({ status: 'exact', observed: 8 * 1024 ** 3 });
+        expect(['job-list', 'suspended-assign'], json(doc.performanceApplied)).toContain(doc.performanceApplied?.via);
+        // The membership check (the helper scans the tree every 250 ms, and once more before close): renderers, GPU,
+        // utility and crashpad processes all inherit the job. The one exception seen on Windows 11 is Edge's
+        // identity_helper.exe (a utility process with --service-sandbox-type=windows_package_identity, run with a
+        // package identity): Windows creates it outside the job although its parent, the browser, is inside. Edge
+        // starts it a few seconds into some sessions; when it does, every job limit must say so (approximate, named).
+        const applied = doc.performanceApplied;
+        const outside = applied?.check?.outside ?? [];
+        expect(applied?.check?.processes).toBeGreaterThan(1);
+        expect(
+          outside.filter((p) => p.name !== 'identity_helper.exe'),
+          json(applied),
+        ).toEqual([]);
+        if (outside.length === 0) {
+          expect(applied?.results.map((r) => [r.limit, r.status])).toEqual([
+            ['affinity', 'exact'],
+            ['job-memory', 'exact'],
+            ['cpu-rate', 'exact'],
+          ]);
+          expect(report.entry('performance.cores')).toMatchObject({ status: 'exact', evidence: ['ev_perf_affinity'] });
+          expect(report.entry('memory.enforceGB')).toMatchObject({ status: 'exact', observed: 8 * 1024 ** 3 });
+        } else {
+          const named = outside.map((p) => `identity_helper.exe pid ${p.pid}`);
+          for (const r of applied?.results ?? []) {
+            expect(r.status, r.limit).toBe('approximate');
+            expect(r.reason?.code, r.limit).toBe('readback-mismatch');
+            for (const n of named) expect(r.reason?.detail, r.limit).toContain(n);
+          }
+          for (const field of ['performance.cores', 'memory.enforceGB']) {
+            expect(report.entry(field), field).toMatchObject({
+              status: 'approximate',
+              reason: { code: 'readback-mismatch', detail: expect.stringContaining(named[0] as string) },
+            });
+          }
+        }
         expectHonestStatuses(report);
-        // Read independently of the helper, after it exited: the main process and every child it started have the mask.
+        // Read independently of the helper: the main process and every child it started have the mask, except a
+        // process the check reported outside the job.
         expect(tree.main).toBe(0x3n);
         expect(tree.children.length).toBeGreaterThan(0);
+        const escaped = new Set(outside.map((p) => p.pid));
         expect(
-          tree.children.map((m) => `0x${m.toString(16)}`),
-          json(doc.performanceApplied),
-        ).toEqual(tree.children.map(() => '0x3'));
+          tree.pids.filter((p, i) => tree.children[i] !== 0x3n && !escaped.has(p)),
+          json(applied),
+        ).toEqual([]);
       },
       TIMEOUT,
     );
