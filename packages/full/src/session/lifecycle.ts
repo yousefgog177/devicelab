@@ -40,6 +40,7 @@ import { USER_DATA_DIR_PLACEHOLDER } from '../plan/index.js';
 import { type AppliedReport, entriesFromPlan, type ReportEntry, setStatus, summarise } from '../report.js';
 import type { LaunchPlan } from '../types.js';
 import { type PolicyWriter, sessionFilePolicyWriter, type WrittenConfig, writeLaunchConfig } from './config-writer.js';
+import { applyGpuReadback, type GpuReadback, readGpuValues } from './gpu-readback.js';
 import {
   compareDeviceProbe,
   compareProbe,
@@ -225,6 +226,7 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
     let siteProbe: ProbeCheck[] = [];
     let deviceProbeWarning: string | undefined;
     let siteProbeWarning: string | undefined;
+    let gpuReadback: GpuReadback | undefined;
     if (opts.probe ?? true) {
       const page = await newPage();
       const session = conn.session(page.sessionId);
@@ -251,6 +253,24 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
           probe.push(...compareDeviceProbe(plan, values));
         } catch (e) {
           deviceProbeWarning = `device read-back on the probe origin failed: ${(e as Error).message}`;
+        }
+      }
+      // The identity tier's GPU values: what the page reads, against the browser's own values (gpu-readback.ts).
+      // Read on devicelab's https probe origin: a new document (the script runs before any page script there) in a
+      // secure context, so WebGPU is exposed as on a site.
+      if (plan.gpu.overlay && plan.gpu.overlay.readback.length > 0) {
+        try {
+          await openProbeOrigin(session);
+          await probeOriginEvaluator(
+            world,
+            page.targetId,
+            timeoutMs,
+          )('/*devicelab:origin*/({ origin: location.origin })');
+          gpuReadback = await readGpuValues(session, world, page.targetId, plan.gpu.overlay);
+        } catch (e) {
+          gpuReadback = { warnings: [`GPU read-back on the probe origin failed: ${(e as Error).message}`] };
+        } finally {
+          await session.send('Page.navigate', { url: 'about:blank' }).catch(() => undefined);
         }
       }
     }
@@ -384,6 +404,7 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
       });
       e.sources = [...new Set([...(e.sources ?? []), BRAVE_NOTES, ...BRAVE_TOKEN_SOURCES])];
     }
+    if (plan.gpu.overlay && gpuReadback) applyGpuReadback(entries, plan.gpu.overlay, gpuReadback, record, cite);
     applyInitResults(entries, init.results);
     if (config.policies && !config.policies.applied) {
       for (const p of plan.policies) {
@@ -436,6 +457,7 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
         ...plan.warnings,
         ...(siteProbeWarning ? [siteProbeWarning] : []),
         ...(deviceProbeWarning ? [deviceProbeWarning] : []),
+        ...(gpuReadback?.warnings ?? []),
       ],
     };
 

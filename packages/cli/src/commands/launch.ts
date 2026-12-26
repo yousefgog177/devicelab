@@ -1,16 +1,29 @@
 /**
  * `devicelab launch <profile>` (plans/09 "CLI"): with `--dry-run`, the launch plan (plans/04 §4); without it, a headed
  * session for manual exploration through `launch()` and @devicelab/full's session lifecycle, closed on Ctrl+C.
+ *
+ * `--capture <out.json>` (PLAN.md M2 "the harvest probe"): instead of waiting, the session runs the GPU capture kit in
+ * one of its pages (`env.capture()`), writes the capture to <out.json> (scene PNGs next to it), compares it with the
+ * profile through @devicelab/validate, prints the comparison and closes; the final report carries the comparison as
+ * evidence. Exit code 1 when the comparison's verdict is `fail`, as `devicelab compare`.
  */
+import path from 'node:path';
 import type { LaunchPlan } from '@devicelab/full';
 import { REPORT_STATUSES } from '@devicelab/schema';
-import { type DeviceLabConfig, type Environment, launch, type Report, reasonText } from 'devicelab';
+import {
+  type DeviceLabConfig,
+  type Environment,
+  launch,
+  type Report,
+  reasonText,
+  type SessionCaptureResult,
+} from 'devicelab';
 import { UsageError } from '../context.js';
 import { plural, table } from '../format.js';
 import { type Command, HOST_OPTIONS, hostFromFlags, parseSets, profileArgument, str, strs } from './shared.js';
 
 const usage =
-  'devicelab launch <profile> [--dry-run] [--engine auto|full|lite] [--host-gpu vendor:device[:driver]] [--host-os <os>] [--host-os-version <v>] [--headless] [--executable-path <exe>] [--cdp-transport pipe|websocket] [--set path=value]... [--json]';
+  'devicelab launch <profile> [--dry-run] [--engine auto|full|lite] [--host-gpu vendor:device[:driver]] [--host-os <os>] [--host-os-version <v>] [--headless] [--executable-path <exe>] [--build stock|devicelab-chromium] [--cdp-transport pipe|websocket] [--set path=value]... [--capture <out.json> [--capture-mode quick|perf] [--capture-scenes all|<id>,...]] [--json]';
 
 /** Counts per ADR 0010 status (zero counts left out), plus how many values are predictions (`fidelity: predicted`). */
 function summaryLine(report: Report): string {
@@ -86,6 +99,44 @@ export function renderPlan(env: Environment): string {
 }
 
 const ENGINES = ['auto', 'full', 'lite'];
+const BUILDS = ['stock', 'devicelab-chromium'];
+
+/** What `--capture` prints: where the capture went, the comparison, and what it changed in the report. */
+export function renderCapture(result: SessionCaptureResult, cwd: string): string {
+  const { summary } = result;
+  const lines = [
+    `capture ${summary.captureId} (kit ${summary.kitVersion ?? '?'}, schema ${summary.schemaVersion})${result.file ? ` written to ${path.relative(cwd, result.file) || result.file}` : ''}`,
+  ];
+  if (result.capture.pageError) lines.push(`  page error: ${result.capture.pageError}`);
+  const c = summary.compare;
+  if (!c) {
+    lines.push(`compare: not run (${summary.compareError ?? 'no comparison'})`);
+    return lines.join('\n');
+  }
+  const counts = Object.entries(c.counts)
+    .map(([k, v]) => `${v} ${k}`)
+    .join(' · ');
+  const host = c.hostGpu.device
+    ? `${c.hostGpu.vendor}:${c.hostGpu.device}${c.hostGpu.name ? ` ${c.hostGpu.name}` : ''}`
+    : 'unknown';
+  lines.push(`compare with the profile: verdict ${c.verdict} (${counts})`);
+  lines.push(
+    `  host GPU ${host}; same model as the profile: ${c.sameModel === null ? 'unknown' : c.sameModel ? 'yes' : 'no'}`,
+  );
+  lines.push(`  preconditions: ${c.preconditions.map((p) => `${p.check} ${p.ok ? 'ok' : 'not met'}`).join(' · ')}`);
+  if (c.failingFields.length)
+    lines.push(`  failing fields: ${c.failingFields.map((f) => f.split('#')[1] ?? f).join(', ')}`);
+  if (c.hostLimitedFields.length)
+    lines.push(`  host-limited fields: ${c.hostLimitedFields.map((f) => f.split('#')[1] ?? f).join(', ')}`);
+  const promoted = summary.entries.filter((e) => e.to === 'exact' && e.from !== 'exact').map((e) => e.field);
+  const lowered = summary.entries
+    .filter((e) => e.from !== e.to && e.to !== 'exact')
+    .map((e) => `${e.field} (${e.from} -> ${e.to})`);
+  lines.push(
+    `report: ${plural(summary.evidence.length, 'evidence record')} (probe) for ${plural(summary.entries.length, 'entry', 'entries')}; exact from the capture: ${promoted.length ? promoted.join(', ') : 'none'}${lowered.length ? `; changed: ${lowered.join(', ')}` : ''}`,
+  );
+  return lines.join('\n');
+}
 
 /** Waits for Ctrl+C or SIGTERM. */
 function waitForSignal(): Promise<void> {
@@ -111,9 +162,13 @@ export const launchCommand: Command = {
     engine: { type: 'string' },
     headless: { type: 'boolean' },
     'executable-path': { type: 'string' },
+    build: { type: 'string' },
     'cdp-transport': { type: 'string' },
     set: { type: 'string', multiple: true },
     profile: { type: 'string' },
+    capture: { type: 'string' },
+    'capture-mode': { type: 'string' },
+    'capture-scenes': { type: 'string' },
   },
   async run(ctx, args, values) {
     const id = await profileArgument(ctx, args, values, usage);
@@ -125,6 +180,19 @@ export const launchCommand: Command = {
       throw new UsageError('--cdp-transport must be pipe or websocket', usage);
     }
     const dryRun = values['dry-run'] === true;
+    const build = str(values.build);
+    if (build !== undefined && !BUILDS.includes(build))
+      throw new UsageError('--build must be stock or devicelab-chromium', usage);
+    const captureOut = str(values.capture);
+    const captureMode = str(values['capture-mode']);
+    const captureScenes = str(values['capture-scenes']);
+    if (captureOut === undefined && (captureMode !== undefined || captureScenes !== undefined))
+      throw new UsageError('--capture-mode and --capture-scenes go with --capture <out.json>', usage);
+    if (captureOut !== undefined && dryRun) throw new UsageError('--capture needs a session, not --dry-run', usage);
+    if (captureOut !== undefined && engine === 'lite')
+      throw new UsageError('--capture runs in a full-mode session (the lite engine has no GPU capture)', usage);
+    if (captureMode !== undefined && captureMode !== 'quick' && captureMode !== 'perf')
+      throw new UsageError('--capture-mode must be quick or perf', usage);
     // CLI flags layer: `devicelab launch` opens a headed window unless --headless (plans/09).
     const executablePath = str(values['executable-path']);
     const cliConfig: DeviceLabConfig = {
@@ -133,6 +201,7 @@ export const launchCommand: Command = {
       full: {
         headless: values.headless === true,
         ...(executablePath === undefined ? {} : { executablePath }),
+        ...(build === undefined ? {} : { build: build as 'stock' | 'devicelab-chromium' }),
         ...(transport === undefined ? {} : { cdpTransport: transport as 'pipe' | 'websocket' }),
       },
     };
@@ -160,6 +229,33 @@ export const launchCommand: Command = {
       if (ctx.flags.json) ctx.json({ plan: env.plan, report: env.report().toJSON() });
       else ctx.out(renderPlan(env));
       return 0;
+    }
+
+    if (captureOut !== undefined) {
+      // One step: capture, compare, close. The final report carries the comparison as evidence.
+      let code = 0;
+      try {
+        if (!ctx.flags.json) ctx.out(renderPlan(env));
+        // `--capture-scenes all`: every DOM scene of the manifest; otherwise a comma-separated list of scene ids.
+        const scenes =
+          captureScenes === undefined
+            ? undefined
+            : captureScenes === 'all'
+              ? true
+              : captureScenes.split(',').filter(Boolean);
+        const result = await env.capture({
+          out: path.resolve(ctx.cwd, captureOut),
+          ...(captureMode === undefined ? {} : { mode: captureMode as 'quick' | 'perf' }),
+          ...(scenes === undefined ? {} : { scenes }),
+        });
+        if (!ctx.flags.json) ctx.out(renderCapture(result, ctx.cwd));
+        if (result.summary.compare?.verdict === 'fail') code = 1;
+      } finally {
+        const final = await env.close();
+        if (ctx.flags.json) ctx.json(final.toJSON());
+        else ctx.out(`session ${env.id} closed: ${summaryLine(final)}`);
+      }
+      return code;
     }
 
     try {

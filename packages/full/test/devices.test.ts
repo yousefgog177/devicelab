@@ -217,7 +217,8 @@ describe('session: device read-back on the probe origin (fake browser)', () => {
         'Fetch.disable',
       ]);
       const navs = browser.received.filter((m) => m.method === 'Page.navigate').map((m) => m.params.url);
-      expect(navs).toEqual([`${PROBE_ORIGIN}/`, 'about:blank']);
+      // Twice: the device read-back, then the GPU read-back (the identity tier's GPU values script).
+      expect(navs).toEqual([`${PROBE_ORIGIN}/`, 'about:blank', `${PROBE_ORIGIN}/`, 'about:blank']);
       // Probe-only grant on the probe origin, after the permission states were read; nothing else per origin.
       const perOrigin = browser.received.filter((m) => m.method === 'Browser.setPermission' && m.params.origin);
       expect(perOrigin.map((m) => [m.params.origin, (m.params.permission as { name: string }).name])).toEqual([
@@ -341,5 +342,62 @@ describe('session: device read-back on the probe origin (fake browser)', () => {
     expect(r.warnings.some((w) => /device read-back on the probe origin failed/.test(w))).toBe(true);
     // The window-realm read-back still counts.
     expect(r.entries.timezone?.status).toBe('exact');
+  });
+});
+
+describe('session: GPU values read-back (identity tier, fake browser)', () => {
+  const renderer = 'ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)';
+  const hostRenderer = 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)';
+  it('keeps matching script values reported, marks clamped ones host-limited and differences readback-mismatch', async () => {
+    const { s, r } = await session(win11EdgeProfile(), {
+      gpu: {
+        page: {
+          webgl: { unmaskedRenderer: renderer, params: { MAX_TEXTURE_SIZE: 8192, MAX_CUBE_MAP_TEXTURE_SIZE: 1234 } },
+        },
+        host: {
+          webgl: {
+            unmaskedRenderer: hostRenderer,
+            params: { MAX_TEXTURE_SIZE: 8192, MAX_CUBE_MAP_TEXTURE_SIZE: 16384 },
+          },
+        },
+      },
+    });
+    try {
+      const doc = AppliedReport.parse(r);
+      expect(doc.entries['gpu.webgl.unmaskedRenderer']).toMatchObject({
+        status: 'reported',
+        mechanism: 'script-override',
+        observed: renderer,
+        verifiedBy: ['probe'],
+      });
+      expect(doc.entries['gpu.webgl.unmaskedRenderer']?.delegatedTo).toBeUndefined();
+      const ev = (field: string) => doc.evidence.find((e) => e.subject === field);
+      expect(ev('gpu.webgl.unmaskedRenderer')).toMatchObject({ match: true, realms: ['window'] });
+      // The host GPU reports less than the profile: the page reads the host value, never more (ADR 0008).
+      expect(doc.entries['gpu.webgl.params.MAX_TEXTURE_SIZE']).toMatchObject({
+        status: 'approximate',
+        reason: { code: 'host-limited' },
+        requested: 16384,
+        applied: 8192,
+        observed: 8192,
+      });
+      expect(ev('gpu.webgl.params.MAX_TEXTURE_SIZE')?.match).toBe(false);
+      expect(doc.entries['gpu.webgl.params.MAX_CUBE_MAP_TEXTURE_SIZE']).toMatchObject({
+        status: 'approximate',
+        reason: { code: 'readback-mismatch' },
+        observed: 1234,
+      });
+      // Not in the read-back: the planned status stays, without evidence.
+      expect(doc.entries['gpu.webgpu.limits']).toMatchObject({ status: 'reported' });
+      expect(doc.entries['gpu.webgpu.limits']?.evidence).toBeUndefined();
+      // The script went to the page through the init path, before the page was resumed.
+      const add = s.initResults.filter(
+        (x) => x.method === 'Page.addScriptToEvaluateOnNewDocument' && x.targetType === 'page',
+      );
+      expect(add.length).toBeGreaterThan(0);
+      expect(add.every((x) => x.status === 'ok')).toBe(true);
+    } finally {
+      await s.close();
+    }
   });
 });

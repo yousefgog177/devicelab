@@ -40,6 +40,11 @@ export interface FakeBrowserOptions {
    * values for sites would (Brave's farbling).
    */
   siteProbeOverride?: Record<string, unknown>;
+  /**
+   * GPU read-back values (expressions marked `devicelab:gpu`): `page` for the main world (what the page sees, with the
+   * GPU values script), `host` for devicelab's isolated world (the browser's own values). Default: no WebGL, no WebGPU.
+   */
+  gpu?: { page?: Record<string, unknown>; host?: Record<string, unknown> };
   /** Permission names `navigator.permissions.query` rejects with TypeError. */
   permissionErrors?: string[];
   /** Host sensors present without an override (desktop default: none). */
@@ -230,6 +235,15 @@ export class FakeBrowser implements BrowserProcess {
                   ...this.opts.deviceProbeOverride,
                 };
           return this.reply(m, { result: { type: 'object', value } });
+        }
+        if (expr.startsWith('/*devicelab:origin*/')) {
+          const url = this.urls.get(m.sessionId ?? '') ?? 'about:blank';
+          const origin = url.startsWith(PROBE_ORIGIN) ? PROBE_ORIGIN : 'null';
+          return this.reply(m, { result: { type: 'object', value: { origin } } });
+        }
+        if (expr.startsWith('/*devicelab:gpu*/')) {
+          const world = m.params.contextId === undefined ? 'page' : 'host';
+          return this.reply(m, { result: { type: 'object', value: this.opts.gpu?.[world] ?? {} } });
         }
         if (expr.startsWith('/*devicelab:site*/')) {
           const url = this.urls.get(m.sessionId ?? '') ?? 'about:blank';

@@ -3,6 +3,14 @@
   "private": true,
   "license": "Apache-2.0",
   "description": "devicelab: describe a browser environment in one profile, launch it, test against it (plans/02-architecture.md). Licence to be decided (MIT or Apache-2.0); see docs/adr/0001-monorepo-layout-and-tooling.md.",
+  "homepage": "https://github.com/yousefgog177/devicelab#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yousefgog177/devicelab.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yousefgog177/devicelab/issues"
+  },
   "type": "module",
   "packageManager": "pnpm@12.30.1",
   "engines": {
@@ -12,6 +20,7 @@
     "build": "turbo run build",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
+    "pack:check": "node tools/pack-check/index.mjs",
     "lint": "biome check .",
     "format": "biome format --write ."
   },

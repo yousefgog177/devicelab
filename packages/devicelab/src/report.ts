@@ -33,6 +33,7 @@ import {
   type ReportStatus,
   type RuleFinding,
 } from '@devicelab/schema';
+import type { CaptureSummary } from './capture.js';
 import type { ConfigLayer, EngineChoice, ResolvedConfig } from './config.js';
 import type { PerfAppliedSummary, PerformancePlan } from './perf.js';
 import { profileHash } from './profile-ref.js';
@@ -97,6 +98,12 @@ export interface AppliedReportDocument {
    * with the read-back, children that existed before the assignment, the job lifetime. Absent when not requested.
    */
   performanceApplied?: PerfAppliedSummary;
+  /**
+   * GPU captures of the session (`env.capture()`, capture.ts): the capture kit run in a page of the session and the
+   * @devicelab/validate comparison with the profile. Their evidence records (`ev_capture_<n>`, kind `probe`) are in
+   * `evidence`. Absent when nothing was captured.
+   */
+  captures?: CaptureSummary[];
   summary: Record<ReportStatus, number>;
   /**
    * Launching-side record of the protocol and the launch switches with the fields each serves. The lite engine runs

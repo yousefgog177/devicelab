@@ -1,15 +1,20 @@
 /**
- * `devicelab report parity|accuracy`. The parity runs use the fake browser process (fake-browser.ts) for full mode;
+ * `devicelab report parity|accuracy|matrix`. The parity runs use the fake browser process (fake-browser.ts) for full mode;
  * two opt-in modes regenerate the committed reports or run full mode on the installed Microsoft Edge:
  *
  *   DEVICELAB_WRITE_REPORTS=1 pnpm --filter @devicelab/cli exec vitest run test/report.test.ts   (fake browser -> reports/)
  *   DEVICELAB_E2E=1 pnpm --filter @devicelab/cli exec vitest run test/report.test.ts             (one profile on Edge)
  */
 import { existsSync } from 'node:fs';
-import { readdir, readFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import type { AccuracyProfileReport, EngineParityReport } from '@devicelab/validate';
+import type {
+  AccuracyProfileReport,
+  CapabilityMatrix,
+  EngineParityReport,
+  ProfileMatrixDocument,
+} from '@devicelab/validate';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { redact } from '../src/commands/report.js';
 import { FakeLauncher } from './fake-browser.js';
@@ -191,6 +196,129 @@ describe('devicelab report parity (full mode on the fake browser)', () => {
     },
     600_000,
   );
+});
+
+describe('devicelab report matrix', () => {
+  const EDGE_PROFILE = 'win11-26200-edge-rtx5070ti-1440p';
+  const FIREFOX_PROFILE = 'ubuntu-24-04-firefox-1080p';
+
+  it('plans each profile in full mode, opens it in lite mode, and writes the JSON and the README', async () => {
+    const ids = [EDGE_PROFILE, FIREFOX_PROFILE];
+    const r = await run(['report', 'matrix', ...ids, '--out', dir, '--json', '-q']);
+    expect(r.code, r.stderr).toBe(0);
+    const summary = r.json() as { profiles: number; engines: { id: string; verified: boolean; profiles: number }[] };
+    expect(summary.profiles).toBe(2);
+    expect(summary.engines.map((e) => [e.id, e.verified, e.profiles])).toEqual([
+      ['full-planned', false, 2],
+      ['lite-session', true, 2],
+    ]);
+    const mdir = path.join(dir, 'capability-matrix');
+    expect((await readdir(mdir)).sort()).toEqual(['README.md', 'capability-matrix.json', 'profiles']);
+    expect((await readdir(path.join(mdir, 'profiles'))).sort()).toEqual(ids.map((i) => `${i}.json`).sort());
+    const index = await readJson<CapabilityMatrix>(path.join(mdir, 'capability-matrix.json'));
+    expect(index.kind).toBe('devicelab-capability-matrix');
+    expect(index.profiles.map((p) => [p.id, p.browser])).toEqual([
+      [FIREFOX_PROFILE, 'firefox'],
+      [EDGE_PROFILE, 'edge'],
+    ]);
+    expect(index.areas.find((a) => a.id === 'locale-time')?.summary['lite-session']?.counts.exact).toBe(4);
+    const doc = await readJson<ProfileMatrixDocument>(path.join(mdir, 'profiles', `${EDGE_PROFILE}.json`));
+    // planned: the expected status, with the report's own status (approximate / no-evidence) next to it
+    expect(doc.engines['full-planned']?.cells.locale).toMatchObject({
+      status: 'exact',
+      reportStatus: 'approximate',
+      reason: 'no-evidence',
+    });
+    expect(doc.engines['lite-session']?.cells.locale?.status).toBe('exact');
+    // planned for a host of the profile's OS: a Linux profile is not host-limited on a Windows machine
+    const ff = await readJson<ProfileMatrixDocument>(path.join(mdir, 'profiles', `${FIREFOX_PROFILE}.json`));
+    expect(ff.engines['full-planned']?.cells['os.name']?.status).toBe('exact');
+    const md = await readFile(path.join(mdir, 'README.md'), 'utf8');
+    expect(md).toContain('**full (planned): planned, not verified.**');
+    expect(md).toContain('**full (session)**: not included.');
+    await expectNoMachineStrings(dir);
+  }, 60_000);
+
+  it('without arguments covers every composed profile except the base profiles; human output is a table', async () => {
+    const r = await run(['report', 'matrix', '--out', dir]);
+    expect(r.code, r.stderr).toBe(0);
+    expect(r.stdout).toMatch(/full \(planned\) \(not verified\)\s+\d+/);
+    const index = await readJson<CapabilityMatrix>(path.join(dir, 'capability-matrix', 'capability-matrix.json'));
+    const files = await readdir(path.join(repoRoot, 'profiles', 'composed'));
+    expect(index.profiles.length).toBeGreaterThan(20);
+    expect(index.profiles.length).toBeLessThan(files.length);
+    expect(index.profiles.some((p) => p.id.endsWith('-base'))).toBe(false);
+  }, 120_000);
+
+  it('adds full-mode sessions on --executable-path for the profiles of --browser', async () => {
+    const launcher = new FakeLauncher({ product: 'Edg/159.0.4402.78' });
+    const r = await run(
+      [
+        'report',
+        'matrix',
+        EDGE_PROFILE,
+        FIREFOX_PROFILE,
+        '--out',
+        dir,
+        '--executable-path',
+        'C:\\fake\\msedge.exe',
+        '--browser',
+        'edge',
+        '--json',
+        '-q',
+      ],
+      { env: { DEVICELAB_TIMEOUT: '2000' }, deps: fakeDeps(launcher) },
+    );
+    expect(r.code, r.stderr).toBe(0);
+    expect(launcher.launched).toHaveLength(1);
+    const index = await readJson<CapabilityMatrix>(path.join(dir, 'capability-matrix', 'capability-matrix.json'));
+    const session = index.engines.find((e) => e.id === 'full-session');
+    expect(session).toMatchObject({ verified: true, profiles: 1, shows: 'status' });
+    expect(session?.note).toContain('headless, a fresh temporary user-data-dir per session');
+    const doc = await readJson<ProfileMatrixDocument>(
+      path.join(dir, 'capability-matrix', 'profiles', `${EDGE_PROFILE}.json`),
+    );
+    expect(Object.keys(doc.engines)).toEqual(['full-planned', 'full-session', 'lite-session']);
+    await expectNoMachineStrings(dir);
+  }, 60_000);
+
+  it('reads saved session reports with --reports and skips other files', async () => {
+    const saved = path.join(dir, 'saved');
+    await mkdir(saved, { recursive: true });
+    const sessionDoc = {
+      kind: 'devicelab-applied-report',
+      phase: 'session',
+      profile: { id: EDGE_PROFILE, hash: 'sha256:x' },
+      engine: { kind: 'full', browser: { name: 'edge', version: '159.0.4402.78', build: 'stock' } },
+      entries: { locale: { status: 'exact', expected: 'exact', mechanism: 'native-hook', basis: 'authored' } },
+    };
+    await writeFile(path.join(saved, 'a.json'), JSON.stringify({ report: sessionDoc }));
+    await writeFile(path.join(saved, 'b.json'), JSON.stringify({ ...sessionDoc, phase: 'planned' }));
+    await writeFile(path.join(saved, 'c.json'), JSON.stringify({ ...sessionDoc, profile: { id: 'other', hash: 'y' } }));
+    await writeFile(path.join(saved, 'd.json'), 'not json');
+    const r = await run(['report', 'matrix', EDGE_PROFILE, '--out', dir, '--reports', saved]);
+    expect(r.code, r.stderr).toBe(0);
+    expect(r.stderr).toContain('skipped b.json: not the applied report of a full-mode session');
+    expect(r.stderr).toContain('skipped the session report of other');
+    expect(r.stderr).toContain('skipped d.json: not JSON');
+    const doc = await readJson<ProfileMatrixDocument>(
+      path.join(dir, 'capability-matrix', 'profiles', `${EDGE_PROFILE}.json`),
+    );
+    expect(doc.engines['full-session']?.cells).toEqual({
+      locale: { area: 'locale-time', status: 'exact', mechanism: 'native-hook', basis: 'authored' },
+    });
+    const index = await readJson<CapabilityMatrix>(path.join(dir, 'capability-matrix', 'capability-matrix.json'));
+    expect(index.engines.find((e) => e.id === 'full-session')?.note).toContain('1 from saved applied reports');
+  }, 60_000);
+
+  it('rejects --browser without --executable-path and a missing reports directory', async () => {
+    const a = await run(['report', 'matrix', EDGE_PROFILE, '--browser', 'edge', '--out', dir]);
+    expect(a.code).toBe(2);
+    expect(a.stderr).toMatch(/give both/);
+    const b = await run(['report', 'matrix', EDGE_PROFILE, '--reports', path.join(dir, 'none'), '--out', dir]);
+    expect(b.code).toBe(2);
+    expect(b.stderr).toMatch(/cannot read the reports directory/);
+  }, 60_000);
 });
 
 describe.skipIf(!E2E || !existsSync(EDGE))('devicelab report parity on the installed Microsoft Edge', () => {

@@ -4,7 +4,19 @@
   "private": true,
   "license": "Apache-2.0",
   "description": "The consistency rules engine; each rule cites a spec or data source (plans/03 section 6)",
+  "homepage": "https://github.com/yousefgog177/devicelab/tree/main/packages/rules#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yousefgog177/devicelab.git",
+    "directory": "packages/rules"
+  },
+  "bugs": {
+    "url": "https://github.com/yousefgog177/devicelab/issues"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -14,7 +26,9 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "!dist/**/*.map",
+    "!dist/.tsbuildinfo"
   ],
   "scripts": {
     "sync-data": "node scripts/sync-data.mjs",

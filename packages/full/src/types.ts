@@ -183,6 +183,11 @@ export interface HostInfo {
   osVersion?: string;
   arch: Arch;
   gpu?: HostGpu;
+  /**
+   * Number of GPU adapters on the host (a hybrid laptop has 2). Unknown when omitted; the planner then leaves the
+   * browser's adapter choice alone (`gpu.powerPreference`).
+   */
+  gpuCount?: number;
   logicalCpus?: number;
 }
 
@@ -228,6 +233,8 @@ export interface CdpCommandSpec {
   fields: string[];
   /** `launch`: sent before the first navigation; `runtime`: issued by the test (input dispatch, prompts). */
   phase: 'launch' | 'runtime';
+  /** For `page` commands: the realm kinds (instrumentation `RealmKind`) it goes to, when not every attached target. */
+  realms?: ('page' | 'iframe' | 'worker')[];
 }
 
 export interface PolicyDelivery {
@@ -283,6 +290,12 @@ export interface LaunchPlan {
     notes: string[];
     /** Whether the host GPU can back every capability the profile GPU reports (identity tier). */
     hostSuperset?: SupersetResult;
+    /**
+     * Identity tier on a Chromium browser: the @devicelab/graphics GPU values script the session installs in every
+     * realm before its scripts run (`fields` it delivers; the script itself is in `cdp`), and the fields the session
+     * reads back in the page and in its isolated world.
+     */
+    overlay?: { fields: string[]; readback: string[]; sampleFormats: Record<string, string[]> };
   };
   /** Ordered switches; `args` is the rendered command line without the executable. */
   switches: SwitchSpec[];

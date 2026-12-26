@@ -4,7 +4,19 @@
   "private": true,
   "license": "Apache-2.0",
   "description": "Performance shaping core: CPU calibration math, resource-shaping plans (cgroup v2, job objects, GPU clocks), GPU perf model (plans/07, plans/04 section 11)",
+  "homepage": "https://github.com/yousefgog177/devicelab/tree/main/packages/perf#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yousefgog177/devicelab.git",
+    "directory": "packages/perf"
+  },
+  "bugs": {
+    "url": "https://github.com/yousefgog177/devicelab/issues"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -14,7 +26,9 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "!dist/**/*.map",
+    "!dist/.tsbuildinfo"
   ],
   "scripts": {
     "build": "tsc -b",

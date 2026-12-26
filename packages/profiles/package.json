@@ -4,7 +4,19 @@
   "private": true,
   "license": "Apache-2.0",
   "description": "Profile parts, composition, matrices and their source records (plans/03 sections 2-3)",
+  "homepage": "https://github.com/yousefgog177/devicelab/tree/main/packages/profiles#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yousefgog177/devicelab.git",
+    "directory": "packages/profiles"
+  },
+  "bugs": {
+    "url": "https://github.com/yousefgog177/devicelab/issues"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -14,7 +26,9 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "!dist/**/*.map",
+    "!dist/.tsbuildinfo"
   ],
   "scripts": {
     "build": "tsc -b",

@@ -9,6 +9,10 @@ import { AppliedReport } from '@devicelab/schema';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { type DeviceLabError, type FullLaunchOptions, launch } from '../src/index.js';
 import { FakeLauncher } from './fake-browser.js';
+
+/** An absolute path on every platform (config resolves a relative executable path against the working directory). */
+const FAKE_EDGE = path.resolve('/fake/msedge.exe');
+
 import {
   BASE_PROFILE,
   cleanEnv,
@@ -50,14 +54,14 @@ function sessionOptions(launcher: FakeLauncher, extra: FullLaunchOptions = {}): 
 describe('launch() with a browser (fake process and CDP)', () => {
   it('starts the session through @devicelab/full, applies the profile, reads back and reports', async () => {
     const launcher = new FakeLauncher({ product: 'Edg/159.0.4402.72' });
-    const env = await launch(PROFILE, sessionOptions(launcher, { executablePath: 'C:\\fake\\msedge.exe' }));
+    const env = await launch(PROFILE, sessionOptions(launcher, { executablePath: FAKE_EDGE }));
     const browser = launcher.launched[0];
     if (!browser) throw new Error('not launched');
 
     expect(env.dryRun).toBe(false);
     expect(env.id).toBeTypeOf('string');
     expect(env.session?.sessionRoot.startsWith(path.join(dir, 'sessions'))).toBe(true);
-    expect(browser.spec.executable).toBe('C:\\fake\\msedge.exe');
+    expect(browser.spec.executable).toBe(FAKE_EDGE);
     expect(browser.spec.args).toContain('--use-angle=d3d11');
     expect(browser.spec.args).toContain('--headless'); // full.headless defaults to true
     // A configured executable is a local install in the plan
@@ -71,7 +75,7 @@ describe('launch() with a browser (fake process and CDP)', () => {
     expect(report.phase).toBe('session');
     const doc = report.toJSON();
     expect(doc.session.id).toBe(env.id);
-    expect(doc.engine.browser).toMatchObject({ product: 'Edg/159.0.4402.72', executablePath: 'C:\\fake\\msedge.exe' });
+    expect(doc.engine.browser).toMatchObject({ product: 'Edg/159.0.4402.72', executablePath: FAKE_EDGE });
     expect(doc.warnings.some((w) => w.includes('configured executable'))).toBe(true);
     expect(report.entry('browser.version')).toMatchObject({ verifiedBy: ['probe'], observed: 'Edg/159.0.4402.72' });
     expect(report.entry('timezone')).toMatchObject({
@@ -96,7 +100,7 @@ describe('launch() with a browser (fake process and CDP)', () => {
 
   it('records a read-back mismatch as approximate', async () => {
     const launcher = new FakeLauncher({ product: 'Edg/159.0.4402.72', probeOverride: { timeZone: 'UTC' } });
-    const env = await launch(PROFILE, sessionOptions(launcher, { executablePath: 'C:\\fake\\msedge.exe' }));
+    const env = await launch(PROFILE, sessionOptions(launcher, { executablePath: FAKE_EDGE }));
     try {
       expect(env.report().entry('timezone')).toMatchObject({
         status: 'approximate',
@@ -156,10 +160,7 @@ describe('launch() with a browser (fake process and CDP)', () => {
   it('closes the session when the signal aborts', async () => {
     const launcher = new FakeLauncher();
     const c = new AbortController();
-    const env = await launch(
-      PROFILE,
-      sessionOptions(launcher, { executablePath: 'C:\\fake\\msedge.exe', signal: c.signal }),
-    );
+    const env = await launch(PROFILE, sessionOptions(launcher, { executablePath: FAKE_EDGE, signal: c.signal }));
     const root = env.session?.sessionRoot as string;
     c.abort();
     await env.close();
@@ -170,7 +171,7 @@ describe('launch() with a browser (fake process and CDP)', () => {
     const launcher = new FakeLauncher();
     let root = '';
     {
-      await using env = await launch(PROFILE, sessionOptions(launcher, { executablePath: 'C:\\fake\\msedge.exe' }));
+      await using env = await launch(PROFILE, sessionOptions(launcher, { executablePath: FAKE_EDGE }));
       root = env.session?.sessionRoot as string;
       expect(await exists(root)).toBe(true);
     }
@@ -307,7 +308,7 @@ describe('launch() and the browser that actually runs', () => {
     const env = await launch(
       PROFILE,
       sessionOptions(major, {
-        executablePath: 'C:\\fake\\msedge.exe',
+        executablePath: FAKE_EDGE,
         hooks: { launcher: major, detect: async () => [], executableVersion: async () => '158.0.4300.1' },
       }),
     );
@@ -322,7 +323,7 @@ describe('launch() and the browser that actually runs', () => {
     const env2 = await launch(
       PROFILE,
       sessionOptions(patch, {
-        executablePath: 'C:\\fake\\msedge.exe',
+        executablePath: FAKE_EDGE,
         hooks: { launcher: patch, detect: async () => [], executableVersion: async () => '159.0.4402.9999' },
       }),
     );
@@ -342,7 +343,7 @@ describe('launch() and the browser that actually runs', () => {
     const env = await launch(
       PROFILE,
       sessionOptions(launcher, {
-        executablePath: 'C:\\fake\\msedge.exe',
+        executablePath: FAKE_EDGE,
         hooks: { launcher, detect: async () => [], executableVersion: async () => undefined },
       }),
     );

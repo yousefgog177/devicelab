@@ -138,7 +138,14 @@ describe('launch() performance plan (@devicelab/perf), dry run', () => {
   });
 
   it('adds no prediction for a measured GPU part and no clock lock when the profile keeps default clocks', async () => {
-    const env = await launch(PROFILE, { dryRun: true, cwd: repoRoot, env: cleanEnv(), config: false });
+    // A Windows host, so the plan doesn't follow the machine running the test (Linux adds a systemd-run scope).
+    const env = await launch(PROFILE, {
+      dryRun: true,
+      cwd: repoRoot,
+      env: cleanEnv(),
+      config: false,
+      host: { os: 'windows', arch: 'x64' },
+    });
     const report = env.report();
     expect(Object.keys(report.area('performance.gpu.predicted'))).toEqual([]);
     expect(report.entry('performance.gpu.clocks')).toBeUndefined();

@@ -11,6 +11,19 @@
 export const packageName = 'devicelab';
 
 export {
+  applyCaptureEvidence,
+  type CaptureDocument,
+  type CaptureEntryEffect,
+  type CaptureOptions,
+  type CaptureSummary,
+  captureBrowserName,
+  captureSessionGpu,
+  compareSessionCapture,
+  DEFAULT_KIT_DIR,
+  reportFieldsFor,
+  type SessionCaptureResult,
+} from './capture.js';
+export {
   type CdpTransport,
   type ClockMode,
   CONFIG_ENV,

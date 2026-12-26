@@ -127,13 +127,21 @@ describe('planLaunch with @devicelab/graphics: host with the same RTX 5070 Ti an
     expect(plan.gpu.tier).toBe('hardware');
     expect(plan.gpu.hostSuperset).toMatchObject({ ok: true, verified: true, failures: [] });
     expect(plan.args).toContain('--use-angle=d3d11');
-    expect(plan.args).toContain('--force-high-performance-gpu');
+    // The host's GPU count is not given: the browser's own adapter choice is kept (no force_high_performance_gpu).
+    expect(plan.args).not.toContain('--force-high-performance-gpu');
+    expect(entry(plan, 'gpu.powerPreference')).toMatchObject({
+      mechanism: 'browser-default',
+      expected: 'approximate',
+      reason: { code: 'unknown-input' },
+    });
     expect(plan.args).not.toContain('--disable-gpu-driver-bug-workarounds');
   });
 
   it('every GPU surface is exact and nothing GPU-related is overlaid', () => {
     expect(gpuEntries(plan).length).toBeGreaterThan(0);
-    expect(gpuEntries(plan).filter((e) => e.expected !== 'exact')).toEqual([]);
+    expect(gpuEntries(plan).filter((e) => e.expected !== 'exact' && e.field !== 'gpu.powerPreference')).toEqual([]);
+    expect(plan.gpu.overlay).toBeUndefined();
+    expect(plan.cdp.filter((c) => c.method === 'Page.addScriptToEvaluateOnNewDocument')).toEqual([]);
     expect(entry(plan, 'gpu.ref')).toMatchObject({ mechanism: 'host', expected: 'exact', applied: '0x10de:0x2c05' });
     expect(plan.scriptOverlay.some((o) => o.field.startsWith('gpu.'))).toBe(false);
   });
@@ -163,9 +171,13 @@ describe('planLaunch with @devicelab/graphics: Intel host', () => {
     expect(entry(plan, 'gpu.webgl.unmaskedRenderer')).toMatchObject({
       expected: 'reported',
       mechanism: 'script-override',
-      delegatedTo: '@devicelab/instrumentation',
       requested: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)',
     });
+    // Delivered by the session's own init path (the @devicelab/graphics GPU values script), not delegated.
+    expect(entry(plan, 'gpu.webgl.unmaskedRenderer').delegatedTo).toBeUndefined();
+    expect(plan.cdp.find((c) => c.method === 'Page.addScriptToEvaluateOnNewDocument')?.fields).toContain(
+      'gpu.webgl.unmaskedRenderer',
+    );
     expect(entry(plan, 'gpu.webgl.unmaskedVendor').expected).toBe('reported');
     expect(entry(plan, 'gpu.webgpu.limits').expected).toBe('reported');
     const overlay = new Map(plan.scriptOverlay.map((o) => [o.field, o.value]));

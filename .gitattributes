@@ -1,0 +1,21 @@
+# Check out text files with LF on every platform. Windows runners and many Windows machines set
+# core.autocrlf=true, which would otherwise turn every text file into CRLF: Biome's format check rejects that,
+# and tests that hash or compare committed files would see different bytes than on Linux.
+* text=auto eol=lf
+
+# Binary files: never convert or diff as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.wasm binary
+*.zip binary
+*.gz binary
+*.tgz binary
+*.pdf binary

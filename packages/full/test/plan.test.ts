@@ -144,9 +144,10 @@ describe('planLaunch: Windows 11 Edge with the RTX 5070 Ti part', () => {
     expect(renderer).toMatchObject({
       expected: 'reported',
       mechanism: 'script-override',
-      delegatedTo: '@devicelab/instrumentation',
       requested: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)',
     });
+    expect(renderer.delegatedTo).toBeUndefined();
+    expect(renderer.note).toMatch(/GPU values script/);
     expect(entry(plan, 'gpu.webgpu.limits').expected).toBe('reported');
     expect(entry(plan, 'gpu.render.pixels').expected).toBe('approximate');
     expect(entry(plan, 'gpu.ref')).toMatchObject({ expected: 'approximate', delegatedTo: '@devicelab/grid' });
@@ -614,5 +615,75 @@ describe('planLaunch: the devicelab Chromium build (ADR 0015)', () => {
 
   it('rejects a Firefox profile', () => {
     expect(() => planLaunch(profile('firefox'), { build: 'devicelab-chromium' })).toThrow(/Chromium-family/);
+  });
+});
+
+describe('planLaunch: gpu.powerPreference high-performance on a Chromium browser', () => {
+  const sw = '--force-high-performance-gpu';
+  it('keeps the browser default when the host GPU count is unknown (no force_high_performance_gpu workaround)', () => {
+    const plan = planLaunch(win11EdgeProfile(), { host: windowsHostOther });
+    expect(plan.args).not.toContain(sw);
+    expect(plan.switches.some((s) => s.name === 'force-high-performance-gpu')).toBe(false);
+    expect(entry(plan, 'gpu.powerPreference')).toMatchObject({
+      requested: 'high-performance',
+      mechanism: 'browser-default',
+      expected: 'approximate',
+      reason: { code: 'unknown-input' },
+    });
+  });
+
+  it('keeps the browser default on a single-GPU host: the only adapter is the high-performance one', () => {
+    const plan = planLaunch(win11EdgeProfile(), { host: { ...windowsHostOther, gpuCount: 1 } });
+    expect(plan.args).not.toContain(sw);
+    expect(entry(plan, 'gpu.powerPreference')).toMatchObject({ mechanism: 'browser-default', expected: 'exact' });
+    expect(entry(plan, 'gpu.powerPreference').reason).toBeUndefined();
+  });
+
+  it('plans the switch only on a host with more than one GPU', () => {
+    const plan = planLaunch(win11EdgeProfile(), { host: { ...windowsHostOther, gpuCount: 2 } });
+    expect(plan.args).toContain(sw);
+    expect(plan.switches.find((s) => s.name === 'force-high-performance-gpu')?.fields).toEqual(['gpu.powerPreference']);
+    expect(entry(plan, 'gpu.powerPreference')).toMatchObject({ mechanism: 'switch', expected: 'exact' });
+  });
+});
+
+describe('planLaunch: the identity tier installs the @devicelab/graphics GPU values script', () => {
+  const plan = planLaunch(win11EdgeProfile(), { host: windowsHostOther });
+  const cmd = (method: string) =>
+    plan.cdp.filter((c) => c.method === method && c.fields.includes('gpu.webgl.unmaskedRenderer'));
+
+  it('enables Page and adds the script for documents, and evaluates it in workers, before their scripts', () => {
+    const [enable] = cmd('Page.enable');
+    const [add] = cmd('Page.addScriptToEvaluateOnNewDocument');
+    const [worker] = cmd('Runtime.evaluate');
+    expect(enable).toMatchObject({ target: 'page', phase: 'launch', realms: ['page', 'iframe'] });
+    expect(add).toMatchObject({ target: 'page', phase: 'launch', realms: ['page', 'iframe'] });
+    expect(add?.params.runImmediately).toBe(true);
+    expect(add?.params.source).toMatch(/sourceURL=devicelab-gpu-profile-values\.js/);
+    expect(worker).toMatchObject({ target: 'page', phase: 'launch', realms: ['worker'] });
+    expect(worker?.params.expression).toBe(add?.params.source);
+    expect(plan.warnings.filter((w) => w.startsWith('CDP '))).toEqual([]);
+  });
+
+  it('delivers the overlay entries itself; values the script does not set stay delegated', () => {
+    const fields = new Set(plan.gpu.overlay?.fields);
+    expect(fields.has('gpu.webgl.unmaskedRenderer')).toBe(true);
+    expect(fields.has('gpu.webgpu.limits')).toBe(true);
+    for (const e of plan.entries.filter((x) => fields.has(x.field))) {
+      expect(e.delegatedTo, e.field).toBeUndefined();
+      expect(e.expected, e.field).not.toBe('exact');
+    }
+    // Video capability answers are not set by the script: still the overlay package's.
+    const video = plan.entries.find((e) => e.field === 'gpu.video.capabilities');
+    if (video?.mechanism === 'script-override') expect(video.delegatedTo).toBe('@devicelab/instrumentation');
+    // Non-GPU overlay values (navigator.deviceMemory, screen.avail*) are not part of the GPU script.
+    expect(entry(plan, 'memory.deviceMemoryGB').delegatedTo).toBe('@devicelab/instrumentation');
+    expect(plan.gpu.overlay?.readback).toContain('gpu.webgl.unmaskedRenderer');
+  });
+
+  it('is not planned for Firefox or the devicelab Chromium build', () => {
+    const native = planLaunch(win11EdgeProfile(), { host: windowsHostOther, build: 'devicelab-chromium' });
+    expect(native.gpu.overlay).toBeUndefined();
+    expect(native.cdp.some((c) => c.method === 'Page.addScriptToEvaluateOnNewDocument')).toBe(false);
   });
 });

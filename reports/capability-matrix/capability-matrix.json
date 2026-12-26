@@ -1,0 +1,4617 @@
+{
+  "kind": "devicelab-capability-matrix",
+  "schemaVersion": "1",
+  "generated": "2026-12-26",
+  "statuses": [
+    "exact",
+    "close",
+    "reported",
+    "approximate",
+    "simulated",
+    "unsupported"
+  ],
+  "engines": [
+    {
+      "id": "full-planned",
+      "kind": "full",
+      "phase": "planned",
+      "label": "full (planned)",
+      "shows": "expected",
+      "verified": false,
+      "browsers": [
+        "brave 1.101.67 (stock)",
+        "chrome 159.0.8154.112 (stock)",
+        "edge 159.0.4402.72 (stock)",
+        "firefox 162.0.1 (stock)"
+      ],
+      "profiles": 33,
+      "note": "Full-mode dry run: no browser was started. Cells show the launch plan’s expected status; nothing is verified, and in the report itself every planned exact entry is approximate / no-evidence until a session reads it back (ADR 0010). Planned for a host of the profile's own OS with no GPU given, so the GPU rendering and video fields are planned host-limited."
+    },
+    {
+      "id": "full-session",
+      "kind": "full",
+      "phase": "session",
+      "label": "full (session)",
+      "shows": "status",
+      "verified": true,
+      "browsers": [
+        "edge 159.0.4402.78 (stock)"
+      ],
+      "profiles": 14,
+      "note": "Full-mode sessions on a real browser: statuses after the session’s read-back probe. Sessions: 14 from `devicelab report matrix --executable-path` (headless, a fresh temporary user-data-dir per session, removed afterwards)."
+    },
+    {
+      "id": "lite-session",
+      "kind": "lite",
+      "phase": "session",
+      "label": "lite",
+      "shows": "status",
+      "verified": true,
+      "browsers": [
+        "brave 1.101.67",
+        "chrome 159.0.8154.112",
+        "edge 159.0.4402.72",
+        "firefox 162.0.1"
+      ],
+      "profiles": 33,
+      "note": "Lite sessions (in-process, no browser): statuses after lite’s own read-back probe in the first page."
+    }
+  ],
+  "profiles": [
+    {
+      "id": "example-win11-edge-rtx5070ti-1440p",
+      "hash": "sha256:8b967dc4763b4077458c96b6a997af674bc09c0bf82d069adfde14326f76a0ca",
+      "browser": "edge",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "example-win11-edge-rtx5070ti-1440p-full",
+      "hash": "sha256:bd8bf4d5db67cc880c17e253dd691ad6e49b9f1f71a4fd581003cc13b1e0d650",
+      "browser": "edge",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "ubuntu-24-04-chrome-1080p",
+      "hash": "sha256:32d07ac219e2995f4bc15ce32081347a0bd2f54a89ec89ffb0cff01fab8297e3",
+      "browser": "chrome",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "ubuntu-24-04-chrome-1440p",
+      "hash": "sha256:67aeea1b95ac47a46f9ed5178fd0f8e7a99d6ad86d84fd767dc751063e65464c",
+      "browser": "chrome",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "ubuntu-24-04-chrome-4k",
+      "hash": "sha256:ab6fcdcade56eb4c8ee3f6d8dbf5ffa9b2649557bcabac8788772cb0fe5e0ff2",
+      "browser": "chrome",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "ubuntu-24-04-firefox-1080p",
+      "hash": "sha256:295dbb8ce836585033d3226a5ab9430690bfbac0e0d2fdeb4ba410af29ad772d",
+      "browser": "firefox",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26100-chrome-core-ultra7-155h-1080p",
+      "hash": "sha256:fc8e6538427b8d1d0879ba739df8f7857d357e0bd8621291c2d7089152316acd",
+      "browser": "chrome",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26100-chrome-rtx5060ti-1440p",
+      "hash": "sha256:6d984411f8879bafa1d71be3ccecc178bb8fd3ca41c3e5822cc16b215f6431b8",
+      "browser": "chrome",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26100-chrome-rtx5070-1080p",
+      "hash": "sha256:31cbd06028a364aad0eac77b32b55561ea0f2aaa8d0732bd02766827285ccb3f",
+      "browser": "chrome",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26100-chrome-rtx5070ti-1080p",
+      "hash": "sha256:5a9584aafbf99d1ded23f35880397c44765c8dd8006b5e8353fa6bd818983577",
+      "browser": "chrome",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26100-chrome-rtx5080-1080p",
+      "hash": "sha256:c2f5a07cdd1c1e750fdbffd5c506b18aa957c2c56e4664441dbf69c7f4fdf728",
+      "browser": "chrome",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26100-chrome-rtx5080-1440p",
+      "hash": "sha256:7d0bb1fd3cc0d5b49fb5481a229664c353cffef39eadf079c1286e0c50d72429",
+      "browser": "chrome",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26100-edge-core-i7-1165g7-1080p",
+      "hash": "sha256:326ba059e415255c43316446bf1d952ec0785456b563bbc09b4461a982021f08",
+      "browser": "edge",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26100-edge-rtx5060ti-1080p",
+      "hash": "sha256:6ea343bc9053e9c055f862f3ada6912a2b655e9f404dd62d5d674190cf3a85de",
+      "browser": "edge",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26100-edge-rtx5060ti-1440p",
+      "hash": "sha256:3a034eb11051006cdd460c2cd5bc8e9597c1fe706b24d76182d3e967396f776e",
+      "browser": "edge",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26100-edge-rtx5070-1440p",
+      "hash": "sha256:0ccb2f31aaff6f1761801419f5f12c19d72a6d944099a18c00bab2a0efe0951c",
+      "browser": "edge",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26100-edge-rtx5080-1080p",
+      "hash": "sha256:89e7fd6b4177b9398b157933854fb6089c094c66f93dd83b07d7c182155d1dc8",
+      "browser": "edge",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26100-edge-rtx5080-4k",
+      "hash": "sha256:e896a4c583ca3a89b8c33680a48617b519f1fdb93e77c88f2b805c28a9d64995",
+      "browser": "edge",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26200-brave-rtx5070ti-1440p",
+      "hash": "sha256:4e5969894ef22f1a61b08483c2987db80806e4a642edcee4a7a1f2bf8ff01cfd",
+      "browser": "brave",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26200-brave-rtx5080-1080p",
+      "hash": "sha256:0ac995a4bebf28179789e1081065d0c3549540beedb13158c061c075fa9971b2",
+      "browser": "brave",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26200-chrome-core-i7-1165g7-1080p",
+      "hash": "sha256:b0aef78776ae71992566d062b658c7f73bd343ae4c7ce83046c6b29942b1a331",
+      "browser": "chrome",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26200-chrome-rtx5060ti-1080p",
+      "hash": "sha256:e215de5d1d891add26c0464a6177a34e1edebb14bf308e19bb41c762b3d9fe74",
+      "browser": "chrome",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26200-chrome-rtx5060ti-1440p",
+      "hash": "sha256:45377a21c1c39ed3b305eeda2b5c5667c47b93c69527572cc35aababff821541",
+      "browser": "chrome",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26200-chrome-rtx5070-1440p",
+      "hash": "sha256:9f3b69d5d9620acd67e981a49f623a2fb7b3506dec7535cc01aff1b55b563945",
+      "browser": "chrome",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26200-chrome-rtx5070ti-4k",
+      "hash": "sha256:57a039140f4cf99e19f3f79996c36c36809d37d082b2529eed33aa52ff84d441",
+      "browser": "chrome",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26200-chrome-rtx5080-1440p",
+      "hash": "sha256:58e9c81e5d766bfc5b98b13835968ca721c1d966b5c5a4ad27e12d6e4450aa77",
+      "browser": "chrome",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26200-edge-core-ultra7-155h-1440p",
+      "hash": "sha256:51731dd121d47767983c1985235e46a44dfd7938d5d8c2edb43504ec5a4b490a",
+      "browser": "edge",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26200-edge-rtx5060ti-1080p",
+      "hash": "sha256:dcbb5307eea429d7e48050ffd1b1ca0670fbcc1db7f5921391a8af51a81edf4b",
+      "browser": "edge",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26200-edge-rtx5070-1080p",
+      "hash": "sha256:6c48ce4024981b947b74b3bdfe179705c191afbfe771977eea0be4a34a582cc5",
+      "browser": "edge",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26200-edge-rtx5070-1440p",
+      "hash": "sha256:52368d394febca27312e8b1b8a85d910e58d95097a715194a188af48c3e6ebdc",
+      "browser": "edge",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26200-edge-rtx5070ti-1440p",
+      "hash": "sha256:071d3f0075eaffdce884ad7336ecdfcd76871fd401a793b1d368d4a4641cc808",
+      "browser": "edge",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26200-edge-rtx5080-1440p",
+      "hash": "sha256:b0aeee7379474292894f0e66d62daa7e4c770ba0851e24a9172376ec59f3bc1e",
+      "browser": "edge",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    {
+      "id": "win11-26200-firefox-1080p",
+      "hash": "sha256:cf9449c2892fd895b36dcec01b1a4b2d5c64c0256578d2fbfe3c15647a2d9491",
+      "browser": "firefox",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    }
+  ],
+  "areas": [
+    {
+      "id": "identity",
+      "label": "Browser and OS identity",
+      "fields": [
+        "browser.name",
+        "browser.userAgent",
+        "browser.version",
+        "os.arch",
+        "os.build",
+        "os.name",
+        "os.version"
+      ],
+      "summary": {
+        "full-planned": {
+          "cells": 194,
+          "counts": {
+            "exact": 194,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [],
+          "fieldsReported": 7,
+          "fieldsNotReported": []
+        },
+        "full-session": {
+          "cells": 87,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 0,
+            "approximate": 59,
+            "simulated": 0,
+            "unsupported": 28
+          },
+          "reasons": [
+            {
+              "code": "no-evidence",
+              "count": 31
+            },
+            {
+              "code": "delegate-missing",
+              "count": 28
+            },
+            {
+              "code": "version-mismatch",
+              "count": 28
+            }
+          ],
+          "fieldsReported": 7,
+          "fieldsNotReported": []
+        },
+        "lite-session": {
+          "cells": 66,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 33,
+            "approximate": 31,
+            "simulated": 0,
+            "unsupported": 2
+          },
+          "reasons": [
+            {
+              "code": "mechanism-limited",
+              "count": 31
+            },
+            {
+              "code": "no-mechanism",
+              "count": 2
+            }
+          ],
+          "fieldsReported": 2,
+          "fieldsNotReported": [
+            "browser.name",
+            "browser.version",
+            "os.arch",
+            "os.build",
+            "os.version"
+          ]
+        }
+      }
+    },
+    {
+      "id": "browser-settings",
+      "label": "Browser settings",
+      "fields": [
+        "browser.settings.autoplay",
+        "browser.settings.defaultFontSize",
+        "browser.settings.doNotTrack",
+        "browser.settings.energySaver",
+        "browser.settings.globalPrivacyControl",
+        "browser.settings.languages",
+        "browser.settings.memorySaver",
+        "browser.settings.minimumFontSize",
+        "browser.settings.popups",
+        "browser.settings.shields",
+        "browser.settings.spellcheckLanguages",
+        "browser.settings.thirdPartyCookies",
+        "browser.settings.trackingPrevention",
+        "browser.settings.zoom"
+      ],
+      "summary": {
+        "full-planned": {
+          "cells": 381,
+          "counts": {
+            "exact": 375,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 6
+          },
+          "reasons": [
+            {
+              "code": "no-mechanism",
+              "count": 4
+            },
+            {
+              "code": "not-applied",
+              "count": 2
+            }
+          ],
+          "fieldsReported": 14,
+          "fieldsNotReported": []
+        },
+        "full-session": {
+          "cells": 168,
+          "counts": {
+            "exact": 42,
+            "close": 0,
+            "reported": 0,
+            "approximate": 98,
+            "simulated": 0,
+            "unsupported": 28
+          },
+          "reasons": [
+            {
+              "code": "no-evidence",
+              "count": 98
+            },
+            {
+              "code": "not-applied",
+              "count": 28
+            }
+          ],
+          "fieldsReported": 12,
+          "fieldsNotReported": [
+            "browser.settings.globalPrivacyControl",
+            "browser.settings.shields"
+          ]
+        },
+        "lite-session": {
+          "cells": 381,
+          "counts": {
+            "exact": 33,
+            "close": 0,
+            "reported": 33,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 315
+          },
+          "reasons": [
+            {
+              "code": "no-mechanism",
+              "count": 315
+            }
+          ],
+          "fieldsReported": 14,
+          "fieldsNotReported": []
+        }
+      }
+    },
+    {
+      "id": "display",
+      "label": "Display",
+      "fields": [
+        "display.availableArea",
+        "display.colorDepth",
+        "display.gamut",
+        "display.hdr",
+        "display.orientation",
+        "display.refreshRate",
+        "display.scaleFactor",
+        "display.screen",
+        "display.screens",
+        "display.viewport"
+      ],
+      "summary": {
+        "full-planned": {
+          "cells": 134,
+          "counts": {
+            "exact": 102,
+            "close": 0,
+            "reported": 1,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 31
+          },
+          "reasons": [
+            {
+              "code": "no-mechanism",
+              "count": 31
+            }
+          ],
+          "fieldsReported": 7,
+          "fieldsNotReported": [
+            "display.hdr",
+            "display.refreshRate",
+            "display.viewport"
+          ]
+        },
+        "full-session": {
+          "cells": 58,
+          "counts": {
+            "exact": 42,
+            "close": 0,
+            "reported": 0,
+            "approximate": 1,
+            "simulated": 0,
+            "unsupported": 15
+          },
+          "reasons": [
+            {
+              "code": "no-mechanism",
+              "count": 14
+            },
+            {
+              "code": "delegate-missing",
+              "count": 1
+            },
+            {
+              "code": "no-evidence",
+              "count": 1
+            }
+          ],
+          "fieldsReported": 6,
+          "fieldsNotReported": [
+            "display.hdr",
+            "display.refreshRate",
+            "display.screens",
+            "display.viewport"
+          ]
+        },
+        "lite-session": {
+          "cells": 201,
+          "counts": {
+            "exact": 132,
+            "close": 0,
+            "reported": 36,
+            "approximate": 33,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [
+            {
+              "code": "unknown-input",
+              "count": 33
+            }
+          ],
+          "fieldsReported": 9,
+          "fieldsNotReported": [
+            "display.screens"
+          ]
+        }
+      }
+    },
+    {
+      "id": "locale-time",
+      "label": "Locale and time zone",
+      "fields": [
+        "locale",
+        "timezone"
+      ],
+      "summary": {
+        "full-planned": {
+          "cells": 66,
+          "counts": {
+            "exact": 66,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [],
+          "fieldsReported": 2,
+          "fieldsNotReported": []
+        },
+        "full-session": {
+          "cells": 28,
+          "counts": {
+            "exact": 28,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [],
+          "fieldsReported": 2,
+          "fieldsNotReported": []
+        },
+        "lite-session": {
+          "cells": 66,
+          "counts": {
+            "exact": 66,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [],
+          "fieldsReported": 2,
+          "fieldsNotReported": []
+        }
+      }
+    },
+    {
+      "id": "theme",
+      "label": "Theme and media queries",
+      "fields": [
+        "css.media",
+        "theme.colorScheme",
+        "theme.contrast",
+        "theme.forcedColors",
+        "theme.invertedColors",
+        "theme.reducedMotion",
+        "theme.reducedTransparency",
+        "theme.ref"
+      ],
+      "summary": {
+        "full-planned": {
+          "cells": 228,
+          "counts": {
+            "exact": 226,
+            "close": 0,
+            "reported": 0,
+            "approximate": 2,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [
+            {
+              "code": "mechanism-limited",
+              "count": 2
+            }
+          ],
+          "fieldsReported": 7,
+          "fieldsNotReported": [
+            "css.media"
+          ]
+        },
+        "full-session": {
+          "cells": 97,
+          "counts": {
+            "exact": 70,
+            "close": 0,
+            "reported": 0,
+            "approximate": 14,
+            "simulated": 0,
+            "unsupported": 13
+          },
+          "reasons": [
+            {
+              "code": "no-evidence",
+              "count": 14
+            },
+            {
+              "code": "delegate-missing",
+              "count": 13
+            }
+          ],
+          "fieldsReported": 7,
+          "fieldsNotReported": [
+            "css.media"
+          ]
+        },
+        "lite-session": {
+          "cells": 231,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 196,
+            "approximate": 33,
+            "simulated": 0,
+            "unsupported": 2
+          },
+          "reasons": [
+            {
+              "code": "mechanism-limited",
+              "count": 33
+            },
+            {
+              "code": "no-mechanism",
+              "count": 2
+            }
+          ],
+          "fieldsReported": 7,
+          "fieldsNotReported": [
+            "theme.ref"
+          ]
+        }
+      }
+    },
+    {
+      "id": "input",
+      "label": "Input",
+      "fields": [
+        "input.hover",
+        "input.keyboardLayout",
+        "input.pen",
+        "input.pointer",
+        "input.touch"
+      ],
+      "summary": {
+        "full-planned": {
+          "cells": 134,
+          "counts": {
+            "exact": 130,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 4
+          },
+          "reasons": [
+            {
+              "code": "not-applied",
+              "count": 4
+            }
+          ],
+          "fieldsReported": 5,
+          "fieldsNotReported": []
+        },
+        "full-session": {
+          "cells": 56,
+          "counts": {
+            "exact": 42,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 14
+          },
+          "reasons": [
+            {
+              "code": "delegate-missing",
+              "count": 14
+            }
+          ],
+          "fieldsReported": 4,
+          "fieldsNotReported": [
+            "input.pen"
+          ]
+        },
+        "lite-session": {
+          "cells": 165,
+          "counts": {
+            "exact": 33,
+            "close": 0,
+            "reported": 66,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 66
+          },
+          "reasons": [
+            {
+              "code": "no-mechanism",
+              "count": 66
+            }
+          ],
+          "fieldsReported": 5,
+          "fieldsNotReported": []
+        }
+      }
+    },
+    {
+      "id": "cpu-memory",
+      "label": "CPU and memory",
+      "fields": [
+        "cpu.enforceCores",
+        "cpu.hardwareConcurrency",
+        "memory.deviceMemoryGB",
+        "memory.diskGB"
+      ],
+      "summary": {
+        "full-planned": {
+          "cells": 47,
+          "counts": {
+            "exact": 45,
+            "close": 0,
+            "reported": 2,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [],
+          "fieldsReported": 4,
+          "fieldsNotReported": []
+        },
+        "full-session": {
+          "cells": 24,
+          "counts": {
+            "exact": 4,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 20
+          },
+          "reasons": [
+            {
+              "code": "delegate-missing",
+              "count": 20
+            }
+          ],
+          "fieldsReported": 4,
+          "fieldsNotReported": []
+        },
+        "lite-session": {
+          "cells": 47,
+          "counts": {
+            "exact": 8,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 39
+          },
+          "reasons": [
+            {
+              "code": "no-mechanism",
+              "count": 39
+            }
+          ],
+          "fieldsReported": 4,
+          "fieldsNotReported": []
+        }
+      }
+    },
+    {
+      "id": "performance",
+      "label": "Performance shaping",
+      "fields": [
+        "performance.clock",
+        "performance.cores",
+        "performance.cpuThrottle",
+        "performance.gpu.predicted",
+        "performance.gpu.predicted.webgl.blendFillGpixs",
+        "performance.gpu.predicted.webgl.drawCallUs",
+        "performance.gpu.predicted.webgl.shaderCompileMs",
+        "performance.gpu.predicted.webgpu.copyBandwidthGBs",
+        "performance.gpu.predicted.webgpu.fmaChainGflops",
+        "performance.gpuClock",
+        "performance.refreshRate"
+      ],
+      "summary": {
+        "full-planned": {
+          "cells": 200,
+          "counts": {
+            "exact": 70,
+            "close": 0,
+            "reported": 90,
+            "approximate": 3,
+            "simulated": 0,
+            "unsupported": 37
+          },
+          "reasons": [
+            {
+              "code": "no-evidence",
+              "count": 31
+            },
+            {
+              "code": "unknown-input",
+              "count": 7
+            },
+            {
+              "code": "no-mechanism",
+              "count": 2
+            }
+          ],
+          "fieldsReported": 11,
+          "fieldsNotReported": []
+        },
+        "full-session": {
+          "cells": 94,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 45,
+            "approximate": 14,
+            "simulated": 0,
+            "unsupported": 35
+          },
+          "reasons": [
+            {
+              "code": "no-evidence",
+              "count": 28
+            },
+            {
+              "code": "delegate-missing",
+              "count": 15
+            },
+            {
+              "code": "not-applied",
+              "count": 4
+            }
+          ],
+          "fieldsReported": 11,
+          "fieldsNotReported": []
+        },
+        "lite-session": {
+          "cells": 100,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 100
+          },
+          "reasons": [
+            {
+              "code": "no-mechanism",
+              "count": 100
+            }
+          ],
+          "fieldsReported": 4,
+          "fieldsNotReported": [
+            "performance.cores",
+            "performance.gpu.predicted",
+            "performance.gpu.predicted.webgl.blendFillGpixs",
+            "performance.gpu.predicted.webgl.drawCallUs",
+            "performance.gpu.predicted.webgl.shaderCompileMs",
+            "performance.gpu.predicted.webgpu.copyBandwidthGBs",
+            "performance.gpu.predicted.webgpu.fmaChainGflops"
+          ]
+        }
+      }
+    },
+    {
+      "id": "fonts",
+      "label": "Fonts",
+      "fields": [
+        "fonts",
+        "fonts.addOns",
+        "fonts.extra",
+        "fonts.ref"
+      ],
+      "summary": {
+        "full-planned": {
+          "cells": 34,
+          "counts": {
+            "exact": 32,
+            "close": 0,
+            "reported": 0,
+            "approximate": 2,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [
+            {
+              "code": "browser-modified",
+              "count": 2
+            }
+          ],
+          "fieldsReported": 3,
+          "fieldsNotReported": [
+            "fonts"
+          ]
+        },
+        "full-session": {
+          "cells": 13,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 13
+          },
+          "reasons": [
+            {
+              "code": "delegate-missing",
+              "count": 13
+            }
+          ],
+          "fieldsReported": 1,
+          "fieldsNotReported": [
+            "fonts",
+            "fonts.addOns",
+            "fonts.extra"
+          ]
+        },
+        "lite-session": {
+          "cells": 32,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 32
+          },
+          "reasons": [
+            {
+              "code": "no-mechanism",
+              "count": 32
+            }
+          ],
+          "fieldsReported": 1,
+          "fieldsNotReported": [
+            "fonts.addOns",
+            "fonts.extra",
+            "fonts.ref"
+          ]
+        }
+      }
+    },
+    {
+      "id": "network",
+      "label": "Network",
+      "fields": [
+        "network.dns.dnsOverHttps",
+        "network.dns.httpsRecords",
+        "network.dns.map",
+        "network.protocols.forceQuicOn",
+        "network.protocols.http2",
+        "network.protocols.http3",
+        "network.tls.encryptedClientHello",
+        "network.tls.postQuantumKeyAgreement",
+        "network.trust.clientCertificates",
+        "network.trust.extraRoots",
+        "network.trust.treatAsSecure"
+      ],
+      "summary": {
+        "full-planned": {
+          "cells": 208,
+          "counts": {
+            "exact": 196,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 12
+          },
+          "reasons": [
+            {
+              "code": "not-applied",
+              "count": 10
+            },
+            {
+              "code": "no-mechanism",
+              "count": 2
+            }
+          ],
+          "fieldsReported": 11,
+          "fieldsNotReported": []
+        },
+        "full-session": {
+          "cells": 84,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 0,
+            "approximate": 56,
+            "simulated": 0,
+            "unsupported": 28
+          },
+          "reasons": [
+            {
+              "code": "no-evidence",
+              "count": 56
+            },
+            {
+              "code": "delegate-missing",
+              "count": 14
+            },
+            {
+              "code": "not-applied",
+              "count": 14
+            }
+          ],
+          "fieldsReported": 6,
+          "fieldsNotReported": [
+            "network.dns.map",
+            "network.protocols.forceQuicOn",
+            "network.trust.clientCertificates",
+            "network.trust.extraRoots",
+            "network.trust.treatAsSecure"
+          ]
+        },
+        "lite-session": {
+          "cells": 363,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 363
+          },
+          "reasons": [
+            {
+              "code": "no-mechanism",
+              "count": 363
+            }
+          ],
+          "fieldsReported": 11,
+          "fieldsNotReported": []
+        }
+      }
+    },
+    {
+      "id": "permissions",
+      "label": "Permissions",
+      "fields": [
+        "permissions.geolocation",
+        "permissions.notifications",
+        "permissions.prompts"
+      ],
+      "summary": {
+        "full-planned": {
+          "cells": 37,
+          "counts": {
+            "exact": 37,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [],
+          "fieldsReported": 3,
+          "fieldsNotReported": []
+        },
+        "full-session": {
+          "cells": 18,
+          "counts": {
+            "exact": 4,
+            "close": 0,
+            "reported": 0,
+            "approximate": 14,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [
+            {
+              "code": "no-evidence",
+              "count": 14
+            }
+          ],
+          "fieldsReported": 3,
+          "fieldsNotReported": []
+        },
+        "lite-session": {
+          "cells": 37,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 37
+          },
+          "reasons": [
+            {
+              "code": "no-mechanism",
+              "count": 37
+            }
+          ],
+          "fieldsReported": 3,
+          "fieldsNotReported": []
+        }
+      }
+    },
+    {
+      "id": "gpu-identity",
+      "label": "GPU identity and decisions",
+      "fields": [
+        "gpu.backend",
+        "gpu.decisions",
+        "gpu.decisions.featureStatus.accelerated_2d_canvas",
+        "gpu.decisions.featureStatus.accelerated_gl",
+        "gpu.decisions.featureStatus.accelerated_video_decode",
+        "gpu.decisions.featureStatus.accelerated_video_encode",
+        "gpu.decisions.featureStatus.accelerated_webgl",
+        "gpu.decisions.featureStatus.accelerated_webgl2",
+        "gpu.decisions.featureStatus.accelerated_webgpu",
+        "gpu.decisions.featureStatus.direct_rendering_display_compositor",
+        "gpu.decisions.featureStatus.gpu_tile_rasterization",
+        "gpu.decisions.featureStatus.skia_graphite",
+        "gpu.decisions.featureStatus.vulkan",
+        "gpu.decisions.featureStatus.webgpu_on_vk_via_gl_interop",
+        "gpu.decisions.featureStatus.webnn",
+        "gpu.decisions.workarounds",
+        "gpu.gpuInfo",
+        "gpu.powerPreference",
+        "gpu.ref"
+      ],
+      "summary": {
+        "full-planned": {
+          "cells": 214,
+          "counts": {
+            "exact": 41,
+            "close": 0,
+            "reported": 0,
+            "approximate": 173,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [
+            {
+              "code": "unknown-input",
+              "count": 117
+            },
+            {
+              "code": "host-limited",
+              "count": 56
+            }
+          ],
+          "fieldsReported": 18,
+          "fieldsNotReported": [
+            "gpu.decisions"
+          ]
+        },
+        "full-session": {
+          "cells": 108,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 0,
+            "approximate": 94,
+            "simulated": 0,
+            "unsupported": 14
+          },
+          "reasons": [
+            {
+              "code": "unknown-input",
+              "count": 60
+            },
+            {
+              "code": "no-evidence",
+              "count": 20
+            },
+            {
+              "code": "delegate-missing",
+              "count": 14
+            }
+          ],
+          "fieldsReported": 18,
+          "fieldsNotReported": [
+            "gpu.decisions"
+          ]
+        },
+        "lite-session": {
+          "cells": 52,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 52
+          },
+          "reasons": [
+            {
+              "code": "no-mechanism",
+              "count": 52
+            }
+          ],
+          "fieldsReported": 2,
+          "fieldsNotReported": [
+            "gpu.backend",
+            "gpu.decisions.featureStatus.accelerated_2d_canvas",
+            "gpu.decisions.featureStatus.accelerated_gl",
+            "gpu.decisions.featureStatus.accelerated_video_decode",
+            "gpu.decisions.featureStatus.accelerated_video_encode",
+            "gpu.decisions.featureStatus.accelerated_webgl",
+            "gpu.decisions.featureStatus.accelerated_webgl2",
+            "gpu.decisions.featureStatus.accelerated_webgpu",
+            "gpu.decisions.featureStatus.direct_rendering_display_compositor",
+            "gpu.decisions.featureStatus.gpu_tile_rasterization",
+            "gpu.decisions.featureStatus.skia_graphite",
+            "gpu.decisions.featureStatus.vulkan",
+            "gpu.decisions.featureStatus.webgpu_on_vk_via_gl_interop",
+            "gpu.decisions.featureStatus.webnn",
+            "gpu.decisions.workarounds",
+            "gpu.gpuInfo",
+            "gpu.ref"
+          ]
+        }
+      }
+    },
+    {
+      "id": "webgl",
+      "label": "WebGL",
+      "fields": [
+        "gpu.webgl.contextAttributes",
+        "gpu.webgl.extensions",
+        "gpu.webgl.params.ALIASED_LINE_WIDTH_RANGE",
+        "gpu.webgl.params.ALIASED_POINT_SIZE_RANGE",
+        "gpu.webgl.params.ALPHA_BITS",
+        "gpu.webgl.params.BLUE_BITS",
+        "gpu.webgl.params.DEPTH_BITS",
+        "gpu.webgl.params.GREEN_BITS",
+        "gpu.webgl.params.IMPLEMENTATION_COLOR_READ_FORMAT",
+        "gpu.webgl.params.IMPLEMENTATION_COLOR_READ_TYPE",
+        "gpu.webgl.params.MAX_COMBINED_TEXTURE_IMAGE_UNITS",
+        "gpu.webgl.params.MAX_CUBE_MAP_TEXTURE_SIZE",
+        "gpu.webgl.params.MAX_DRAW_BUFFERS_WEBGL",
+        "gpu.webgl.params.MAX_FRAGMENT_UNIFORM_VECTORS",
+        "gpu.webgl.params.MAX_RENDERBUFFER_SIZE",
+        "gpu.webgl.params.MAX_TEXTURE_IMAGE_UNITS",
+        "gpu.webgl.params.MAX_TEXTURE_MAX_ANISOTROPY_EXT",
+        "gpu.webgl.params.MAX_TEXTURE_SIZE",
+        "gpu.webgl.params.MAX_VARYING_VECTORS",
+        "gpu.webgl.params.MAX_VERTEX_ATTRIBS",
+        "gpu.webgl.params.MAX_VERTEX_TEXTURE_IMAGE_UNITS",
+        "gpu.webgl.params.MAX_VERTEX_UNIFORM_VECTORS",
+        "gpu.webgl.params.MAX_VIEWPORT_DIMS",
+        "gpu.webgl.params.QUERY_COUNTER_BITS_TIME_ELAPSED",
+        "gpu.webgl.params.RED_BITS",
+        "gpu.webgl.params.SAMPLES",
+        "gpu.webgl.params.SAMPLE_BUFFERS",
+        "gpu.webgl.params.STENCIL_BITS",
+        "gpu.webgl.params.SUBPIXEL_BITS",
+        "gpu.webgl.precision",
+        "gpu.webgl.renderer",
+        "gpu.webgl.unmaskedRenderer",
+        "gpu.webgl.unmaskedVendor",
+        "gpu.webgl.vendor",
+        "gpu.webgl.version"
+      ],
+      "summary": {
+        "full-planned": {
+          "cells": 972,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 972,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [],
+          "fieldsReported": 35,
+          "fieldsNotReported": []
+        },
+        "full-session": {
+          "cells": 486,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 484,
+            "approximate": 2,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [
+            {
+              "code": "host-limited",
+              "count": 2
+            }
+          ],
+          "fieldsReported": 35,
+          "fieldsNotReported": []
+        },
+        "lite-session": {
+          "cells": 972,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 968,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 4
+          },
+          "reasons": [
+            {
+              "code": "no-mechanism",
+              "count": 4
+            }
+          ],
+          "fieldsReported": 35,
+          "fieldsNotReported": []
+        }
+      }
+    },
+    {
+      "id": "webgl2",
+      "label": "WebGL 2",
+      "fields": [
+        "gpu.webgl2.contextAttributes",
+        "gpu.webgl2.extensions",
+        "gpu.webgl2.params.ALIASED_LINE_WIDTH_RANGE",
+        "gpu.webgl2.params.ALIASED_POINT_SIZE_RANGE",
+        "gpu.webgl2.params.ALPHA_BITS",
+        "gpu.webgl2.params.BLUE_BITS",
+        "gpu.webgl2.params.DEPTH_BITS",
+        "gpu.webgl2.params.GREEN_BITS",
+        "gpu.webgl2.params.IMPLEMENTATION_COLOR_READ_FORMAT",
+        "gpu.webgl2.params.IMPLEMENTATION_COLOR_READ_TYPE",
+        "gpu.webgl2.params.MAX_3D_TEXTURE_SIZE",
+        "gpu.webgl2.params.MAX_ARRAY_TEXTURE_LAYERS",
+        "gpu.webgl2.params.MAX_CLIENT_WAIT_TIMEOUT_WEBGL",
+        "gpu.webgl2.params.MAX_COLOR_ATTACHMENTS",
+        "gpu.webgl2.params.MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS",
+        "gpu.webgl2.params.MAX_COMBINED_TEXTURE_IMAGE_UNITS",
+        "gpu.webgl2.params.MAX_COMBINED_UNIFORM_BLOCKS",
+        "gpu.webgl2.params.MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS",
+        "gpu.webgl2.params.MAX_CUBE_MAP_TEXTURE_SIZE",
+        "gpu.webgl2.params.MAX_DRAW_BUFFERS",
+        "gpu.webgl2.params.MAX_ELEMENTS_INDICES",
+        "gpu.webgl2.params.MAX_ELEMENTS_VERTICES",
+        "gpu.webgl2.params.MAX_ELEMENT_INDEX",
+        "gpu.webgl2.params.MAX_FRAGMENT_INPUT_COMPONENTS",
+        "gpu.webgl2.params.MAX_FRAGMENT_UNIFORM_BLOCKS",
+        "gpu.webgl2.params.MAX_FRAGMENT_UNIFORM_COMPONENTS",
+        "gpu.webgl2.params.MAX_FRAGMENT_UNIFORM_VECTORS",
+        "gpu.webgl2.params.MAX_PROGRAM_TEXEL_OFFSET",
+        "gpu.webgl2.params.MAX_RENDERBUFFER_SIZE",
+        "gpu.webgl2.params.MAX_SAMPLES",
+        "gpu.webgl2.params.MAX_SERVER_WAIT_TIMEOUT",
+        "gpu.webgl2.params.MAX_TEXTURE_IMAGE_UNITS",
+        "gpu.webgl2.params.MAX_TEXTURE_LOD_BIAS",
+        "gpu.webgl2.params.MAX_TEXTURE_MAX_ANISOTROPY_EXT",
+        "gpu.webgl2.params.MAX_TEXTURE_SIZE",
+        "gpu.webgl2.params.MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS",
+        "gpu.webgl2.params.MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS",
+        "gpu.webgl2.params.MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS",
+        "gpu.webgl2.params.MAX_UNIFORM_BLOCK_SIZE",
+        "gpu.webgl2.params.MAX_UNIFORM_BUFFER_BINDINGS",
+        "gpu.webgl2.params.MAX_VARYING_COMPONENTS",
+        "gpu.webgl2.params.MAX_VARYING_VECTORS",
+        "gpu.webgl2.params.MAX_VERTEX_ATTRIBS",
+        "gpu.webgl2.params.MAX_VERTEX_OUTPUT_COMPONENTS",
+        "gpu.webgl2.params.MAX_VERTEX_TEXTURE_IMAGE_UNITS",
+        "gpu.webgl2.params.MAX_VERTEX_UNIFORM_BLOCKS",
+        "gpu.webgl2.params.MAX_VERTEX_UNIFORM_COMPONENTS",
+        "gpu.webgl2.params.MAX_VERTEX_UNIFORM_VECTORS",
+        "gpu.webgl2.params.MAX_VIEWPORT_DIMS",
+        "gpu.webgl2.params.MIN_PROGRAM_TEXEL_OFFSET",
+        "gpu.webgl2.params.QUERY_COUNTER_BITS_TIME_ELAPSED",
+        "gpu.webgl2.params.RED_BITS",
+        "gpu.webgl2.params.SAMPLES",
+        "gpu.webgl2.params.SAMPLE_BUFFERS",
+        "gpu.webgl2.params.STENCIL_BITS",
+        "gpu.webgl2.params.SUBPIXEL_BITS",
+        "gpu.webgl2.params.UNIFORM_BUFFER_OFFSET_ALIGNMENT",
+        "gpu.webgl2.precision",
+        "gpu.webgl2.renderbufferSampleCounts",
+        "gpu.webgl2.version"
+      ],
+      "summary": {
+        "full-planned": {
+          "cells": 1664,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 1664,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [],
+          "fieldsReported": 60,
+          "fieldsNotReported": []
+        },
+        "full-session": {
+          "cells": 832,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 826,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [
+            {
+              "code": "host-limited",
+              "count": 6
+            }
+          ],
+          "fieldsReported": 60,
+          "fieldsNotReported": []
+        },
+        "lite-session": {
+          "cells": 1664,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 1664,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [],
+          "fieldsReported": 60,
+          "fieldsNotReported": []
+        }
+      }
+    },
+    {
+      "id": "webgpu",
+      "label": "WebGPU",
+      "fields": [
+        "gpu.webgpu",
+        "gpu.webgpu.adapterInfo.architecture",
+        "gpu.webgpu.adapterInfo.description",
+        "gpu.webgpu.adapterInfo.device",
+        "gpu.webgpu.adapterInfo.isFallbackAdapter",
+        "gpu.webgpu.adapterInfo.subgroupMaxSize",
+        "gpu.webgpu.adapterInfo.subgroupMinSize",
+        "gpu.webgpu.adapterInfo.vendor",
+        "gpu.webgpu.features",
+        "gpu.webgpu.limits",
+        "gpu.webgpu.preferredCanvasFormat",
+        "gpu.webgpu.wgslLanguageFeatures"
+      ],
+      "summary": {
+        "full-planned": {
+          "cells": 296,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 220,
+            "approximate": 76,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [
+            {
+              "code": "unknown-input",
+              "count": 76
+            }
+          ],
+          "fieldsReported": 11,
+          "fieldsNotReported": [
+            "gpu.webgpu"
+          ]
+        },
+        "full-session": {
+          "cells": 148,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 110,
+            "approximate": 38,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [
+            {
+              "code": "unknown-input",
+              "count": 38
+            }
+          ],
+          "fieldsReported": 11,
+          "fieldsNotReported": [
+            "gpu.webgpu"
+          ]
+        },
+        "lite-session": {
+          "cells": 28,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 28
+          },
+          "reasons": [
+            {
+              "code": "no-mechanism",
+              "count": 28
+            }
+          ],
+          "fieldsReported": 1,
+          "fieldsNotReported": [
+            "gpu.webgpu.adapterInfo.architecture",
+            "gpu.webgpu.adapterInfo.description",
+            "gpu.webgpu.adapterInfo.device",
+            "gpu.webgpu.adapterInfo.isFallbackAdapter",
+            "gpu.webgpu.adapterInfo.subgroupMaxSize",
+            "gpu.webgpu.adapterInfo.subgroupMinSize",
+            "gpu.webgpu.adapterInfo.vendor",
+            "gpu.webgpu.features",
+            "gpu.webgpu.limits",
+            "gpu.webgpu.preferredCanvasFormat",
+            "gpu.webgpu.wgslLanguageFeatures"
+          ]
+        }
+      }
+    },
+    {
+      "id": "gpu-render-video",
+      "label": "GPU rendering and video",
+      "fields": [
+        "gpu.render.pixels",
+        "gpu.render.precision",
+        "gpu.render.timing",
+        "gpu.video",
+        "gpu.video.capabilities",
+        "gpu.video.hardwareDecode"
+      ],
+      "summary": {
+        "full-planned": {
+          "cells": 136,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 24,
+            "approximate": 112,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [
+            {
+              "code": "host-limited",
+              "count": 112
+            }
+          ],
+          "fieldsReported": 5,
+          "fieldsNotReported": [
+            "gpu.video"
+          ]
+        },
+        "full-session": {
+          "cells": 68,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 0,
+            "approximate": 56,
+            "simulated": 0,
+            "unsupported": 12
+          },
+          "reasons": [
+            {
+              "code": "host-limited",
+              "count": 56
+            },
+            {
+              "code": "delegate-missing",
+              "count": 12
+            }
+          ],
+          "fieldsReported": 5,
+          "fieldsNotReported": [
+            "gpu.video"
+          ]
+        },
+        "lite-session": {
+          "cells": 24,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 24
+          },
+          "reasons": [
+            {
+              "code": "no-mechanism",
+              "count": 24
+            }
+          ],
+          "fieldsReported": 1,
+          "fieldsNotReported": [
+            "gpu.render.pixels",
+            "gpu.render.precision",
+            "gpu.render.timing",
+            "gpu.video.capabilities",
+            "gpu.video.hardwareDecode"
+          ]
+        }
+      }
+    },
+    {
+      "id": "surface-engine",
+      "label": "Platform surface and engine areas",
+      "fields": [
+        "area.canvas2d",
+        "area.css",
+        "area.layout",
+        "area.paint",
+        "area.realm",
+        "area.surface",
+        "area.webgl.rendering",
+        "area.workers",
+        "surface.builtins",
+        "surface.css",
+        "surface.interfaces",
+        "surface.secureContext"
+      ],
+      "summary": {
+        "full-planned": {
+          "cells": 0,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [],
+          "fieldsReported": 0,
+          "fieldsNotReported": [
+            "area.canvas2d",
+            "area.css",
+            "area.layout",
+            "area.paint",
+            "area.realm",
+            "area.surface",
+            "area.webgl.rendering",
+            "area.workers",
+            "surface.builtins",
+            "surface.css",
+            "surface.interfaces",
+            "surface.secureContext"
+          ]
+        },
+        "full-session": {
+          "cells": 0,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [],
+          "fieldsReported": 0,
+          "fieldsNotReported": [
+            "area.canvas2d",
+            "area.css",
+            "area.layout",
+            "area.paint",
+            "area.realm",
+            "area.surface",
+            "area.webgl.rendering",
+            "area.workers",
+            "surface.builtins",
+            "surface.css",
+            "surface.interfaces",
+            "surface.secureContext"
+          ]
+        },
+        "lite-session": {
+          "cells": 391,
+          "counts": {
+            "exact": 33,
+            "close": 0,
+            "reported": 0,
+            "approximate": 99,
+            "simulated": 0,
+            "unsupported": 259
+          },
+          "reasons": [
+            {
+              "code": "no-mechanism",
+              "count": 259
+            },
+            {
+              "code": "mechanism-limited",
+              "count": 99
+            }
+          ],
+          "fieldsReported": 12,
+          "fieldsNotReported": []
+        }
+      }
+    },
+    {
+      "id": "automation",
+      "label": "Automation and session",
+      "fields": [
+        "automation.agentSignature",
+        "automation.protocol"
+      ],
+      "summary": {
+        "full-planned": {
+          "cells": 33,
+          "counts": {
+            "exact": 33,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [],
+          "fieldsReported": 1,
+          "fieldsNotReported": [
+            "automation.agentSignature"
+          ]
+        },
+        "full-session": {
+          "cells": 14,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 0,
+            "approximate": 14,
+            "simulated": 0,
+            "unsupported": 0
+          },
+          "reasons": [
+            {
+              "code": "no-evidence",
+              "count": 14
+            }
+          ],
+          "fieldsReported": 1,
+          "fieldsNotReported": [
+            "automation.agentSignature"
+          ]
+        },
+        "lite-session": {
+          "cells": 66,
+          "counts": {
+            "exact": 0,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 66
+          },
+          "reasons": [
+            {
+              "code": "no-mechanism",
+              "count": 66
+            }
+          ],
+          "fieldsReported": 2,
+          "fieldsNotReported": []
+        }
+      }
+    }
+  ],
+  "summary": {
+    "full-planned": {
+      "profiles": 33,
+      "cells": 4978,
+      "counts": {
+        "exact": 1547,
+        "close": 0,
+        "reported": 2973,
+        "approximate": 368,
+        "simulated": 0,
+        "unsupported": 90
+      },
+      "reportCounts": {
+        "exact": 0,
+        "close": 0,
+        "reported": 2973,
+        "approximate": 1915,
+        "simulated": 0,
+        "unsupported": 90
+      },
+      "reasons": [
+        {
+          "code": "unknown-input",
+          "count": 200
+        },
+        {
+          "code": "host-limited",
+          "count": 168
+        },
+        {
+          "code": "no-mechanism",
+          "count": 39
+        }
+      ],
+      "byProfile": {
+        "example-win11-edge-rtx5070ti-1440p": {
+          "cells": 173,
+          "counts": {
+            "exact": 52,
+            "close": 0,
+            "reported": 106,
+            "approximate": 13,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "example-win11-edge-rtx5070ti-1440p-full": {
+          "cells": 173,
+          "counts": {
+            "exact": 53,
+            "close": 0,
+            "reported": 105,
+            "approximate": 13,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "ubuntu-24-04-chrome-1080p": {
+          "cells": 46,
+          "counts": {
+            "exact": 44,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "ubuntu-24-04-chrome-1440p": {
+          "cells": 46,
+          "counts": {
+            "exact": 44,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "ubuntu-24-04-chrome-4k": {
+          "cells": 46,
+          "counts": {
+            "exact": 44,
+            "close": 0,
+            "reported": 0,
+            "approximate": 0,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "ubuntu-24-04-firefox-1080p": {
+          "cells": 51,
+          "counts": {
+            "exact": 38,
+            "close": 0,
+            "reported": 0,
+            "approximate": 1,
+            "simulated": 0,
+            "unsupported": 12
+          }
+        },
+        "win11-26100-chrome-core-ultra7-155h-1080p": {
+          "cells": 170,
+          "counts": {
+            "exact": 49,
+            "close": 0,
+            "reported": 96,
+            "approximate": 22,
+            "simulated": 0,
+            "unsupported": 3
+          }
+        },
+        "win11-26100-chrome-rtx5060ti-1440p": {
+          "cells": 169,
+          "counts": {
+            "exact": 46,
+            "close": 0,
+            "reported": 109,
+            "approximate": 12,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26100-chrome-rtx5070-1080p": {
+          "cells": 169,
+          "counts": {
+            "exact": 46,
+            "close": 0,
+            "reported": 109,
+            "approximate": 12,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26100-chrome-rtx5070ti-1080p": {
+          "cells": 164,
+          "counts": {
+            "exact": 46,
+            "close": 0,
+            "reported": 104,
+            "approximate": 12,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26100-chrome-rtx5080-1080p": {
+          "cells": 169,
+          "counts": {
+            "exact": 46,
+            "close": 0,
+            "reported": 109,
+            "approximate": 12,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26100-chrome-rtx5080-1440p": {
+          "cells": 169,
+          "counts": {
+            "exact": 46,
+            "close": 0,
+            "reported": 109,
+            "approximate": 12,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26100-edge-core-i7-1165g7-1080p": {
+          "cells": 171,
+          "counts": {
+            "exact": 51,
+            "close": 0,
+            "reported": 96,
+            "approximate": 21,
+            "simulated": 0,
+            "unsupported": 3
+          }
+        },
+        "win11-26100-edge-rtx5060ti-1080p": {
+          "cells": 170,
+          "counts": {
+            "exact": 47,
+            "close": 0,
+            "reported": 109,
+            "approximate": 12,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26100-edge-rtx5060ti-1440p": {
+          "cells": 170,
+          "counts": {
+            "exact": 47,
+            "close": 0,
+            "reported": 109,
+            "approximate": 12,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26100-edge-rtx5070-1440p": {
+          "cells": 170,
+          "counts": {
+            "exact": 47,
+            "close": 0,
+            "reported": 109,
+            "approximate": 12,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26100-edge-rtx5080-1080p": {
+          "cells": 170,
+          "counts": {
+            "exact": 47,
+            "close": 0,
+            "reported": 109,
+            "approximate": 12,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26100-edge-rtx5080-4k": {
+          "cells": 170,
+          "counts": {
+            "exact": 47,
+            "close": 0,
+            "reported": 109,
+            "approximate": 12,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26200-brave-rtx5070ti-1440p": {
+          "cells": 165,
+          "counts": {
+            "exact": 47,
+            "close": 0,
+            "reported": 104,
+            "approximate": 12,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26200-brave-rtx5080-1080p": {
+          "cells": 170,
+          "counts": {
+            "exact": 47,
+            "close": 0,
+            "reported": 109,
+            "approximate": 12,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26200-chrome-core-i7-1165g7-1080p": {
+          "cells": 170,
+          "counts": {
+            "exact": 50,
+            "close": 0,
+            "reported": 96,
+            "approximate": 21,
+            "simulated": 0,
+            "unsupported": 3
+          }
+        },
+        "win11-26200-chrome-rtx5060ti-1080p": {
+          "cells": 169,
+          "counts": {
+            "exact": 47,
+            "close": 0,
+            "reported": 109,
+            "approximate": 11,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26200-chrome-rtx5060ti-1440p": {
+          "cells": 169,
+          "counts": {
+            "exact": 47,
+            "close": 0,
+            "reported": 109,
+            "approximate": 11,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26200-chrome-rtx5070-1440p": {
+          "cells": 169,
+          "counts": {
+            "exact": 47,
+            "close": 0,
+            "reported": 109,
+            "approximate": 11,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26200-chrome-rtx5070ti-4k": {
+          "cells": 164,
+          "counts": {
+            "exact": 47,
+            "close": 0,
+            "reported": 104,
+            "approximate": 11,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26200-chrome-rtx5080-1440p": {
+          "cells": 169,
+          "counts": {
+            "exact": 47,
+            "close": 0,
+            "reported": 109,
+            "approximate": 11,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26200-edge-core-ultra7-155h-1440p": {
+          "cells": 171,
+          "counts": {
+            "exact": 50,
+            "close": 0,
+            "reported": 96,
+            "approximate": 22,
+            "simulated": 0,
+            "unsupported": 3
+          }
+        },
+        "win11-26200-edge-rtx5060ti-1080p": {
+          "cells": 170,
+          "counts": {
+            "exact": 48,
+            "close": 0,
+            "reported": 109,
+            "approximate": 11,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26200-edge-rtx5070-1080p": {
+          "cells": 170,
+          "counts": {
+            "exact": 48,
+            "close": 0,
+            "reported": 109,
+            "approximate": 11,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26200-edge-rtx5070-1440p": {
+          "cells": 170,
+          "counts": {
+            "exact": 48,
+            "close": 0,
+            "reported": 109,
+            "approximate": 11,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26200-edge-rtx5070ti-1440p": {
+          "cells": 165,
+          "counts": {
+            "exact": 48,
+            "close": 0,
+            "reported": 104,
+            "approximate": 11,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26200-edge-rtx5080-1440p": {
+          "cells": 170,
+          "counts": {
+            "exact": 48,
+            "close": 0,
+            "reported": 109,
+            "approximate": 11,
+            "simulated": 0,
+            "unsupported": 2
+          }
+        },
+        "win11-26200-firefox-1080p": {
+          "cells": 51,
+          "counts": {
+            "exact": 38,
+            "close": 0,
+            "reported": 0,
+            "approximate": 1,
+            "simulated": 0,
+            "unsupported": 12
+          }
+        }
+      }
+    },
+    "full-session": {
+      "profiles": 14,
+      "cells": 2383,
+      "counts": {
+        "exact": 232,
+        "close": 0,
+        "reported": 1465,
+        "approximate": 466,
+        "simulated": 0,
+        "unsupported": 220
+      },
+      "reportCounts": {
+        "exact": 232,
+        "close": 0,
+        "reported": 1465,
+        "approximate": 466,
+        "simulated": 0,
+        "unsupported": 220
+      },
+      "reasons": [
+        {
+          "code": "no-evidence",
+          "count": 276
+        },
+        {
+          "code": "delegate-missing",
+          "count": 144
+        },
+        {
+          "code": "unknown-input",
+          "count": 100
+        }
+      ],
+      "byProfile": {
+        "example-win11-edge-rtx5070ti-1440p": {
+          "cells": 173,
+          "counts": {
+            "exact": 19,
+            "close": 0,
+            "reported": 103,
+            "approximate": 33,
+            "simulated": 0,
+            "unsupported": 18
+          }
+        },
+        "example-win11-edge-rtx5070ti-1440p-full": {
+          "cells": 173,
+          "counts": {
+            "exact": 19,
+            "close": 0,
+            "reported": 103,
+            "approximate": 33,
+            "simulated": 0,
+            "unsupported": 18
+          }
+        },
+        "win11-26100-edge-core-i7-1165g7-1080p": {
+          "cells": 171,
+          "counts": {
+            "exact": 17,
+            "close": 0,
+            "reported": 92,
+            "approximate": 45,
+            "simulated": 0,
+            "unsupported": 17
+          }
+        },
+        "win11-26100-edge-rtx5060ti-1080p": {
+          "cells": 170,
+          "counts": {
+            "exact": 16,
+            "close": 0,
+            "reported": 108,
+            "approximate": 31,
+            "simulated": 0,
+            "unsupported": 15
+          }
+        },
+        "win11-26100-edge-rtx5060ti-1440p": {
+          "cells": 170,
+          "counts": {
+            "exact": 16,
+            "close": 0,
+            "reported": 108,
+            "approximate": 31,
+            "simulated": 0,
+            "unsupported": 15
+          }
+        },
+        "win11-26100-edge-rtx5070-1440p": {
+          "cells": 170,
+          "counts": {
+            "exact": 16,
+            "close": 0,
+            "reported": 108,
+            "approximate": 31,
+            "simulated": 0,
+            "unsupported": 15
+          }
+        },
+        "win11-26100-edge-rtx5080-1080p": {
+          "cells": 170,
+          "counts": {
+            "exact": 16,
+            "close": 0,
+            "reported": 108,
+            "approximate": 31,
+            "simulated": 0,
+            "unsupported": 15
+          }
+        },
+        "win11-26100-edge-rtx5080-4k": {
+          "cells": 170,
+          "counts": {
+            "exact": 16,
+            "close": 0,
+            "reported": 108,
+            "approximate": 31,
+            "simulated": 0,
+            "unsupported": 15
+          }
+        },
+        "win11-26200-edge-core-ultra7-155h-1440p": {
+          "cells": 171,
+          "counts": {
+            "exact": 17,
+            "close": 0,
+            "reported": 92,
+            "approximate": 45,
+            "simulated": 0,
+            "unsupported": 17
+          }
+        },
+        "win11-26200-edge-rtx5060ti-1080p": {
+          "cells": 170,
+          "counts": {
+            "exact": 16,
+            "close": 0,
+            "reported": 108,
+            "approximate": 31,
+            "simulated": 0,
+            "unsupported": 15
+          }
+        },
+        "win11-26200-edge-rtx5070-1080p": {
+          "cells": 170,
+          "counts": {
+            "exact": 16,
+            "close": 0,
+            "reported": 108,
+            "approximate": 31,
+            "simulated": 0,
+            "unsupported": 15
+          }
+        },
+        "win11-26200-edge-rtx5070-1440p": {
+          "cells": 170,
+          "counts": {
+            "exact": 16,
+            "close": 0,
+            "reported": 108,
+            "approximate": 31,
+            "simulated": 0,
+            "unsupported": 15
+          }
+        },
+        "win11-26200-edge-rtx5070ti-1440p": {
+          "cells": 165,
+          "counts": {
+            "exact": 16,
+            "close": 0,
+            "reported": 103,
+            "approximate": 31,
+            "simulated": 0,
+            "unsupported": 15
+          }
+        },
+        "win11-26200-edge-rtx5080-1440p": {
+          "cells": 170,
+          "counts": {
+            "exact": 16,
+            "close": 0,
+            "reported": 108,
+            "approximate": 31,
+            "simulated": 0,
+            "unsupported": 15
+          }
+        }
+      }
+    },
+    "lite-session": {
+      "profiles": 33,
+      "cells": 4886,
+      "counts": {
+        "exact": 305,
+        "close": 0,
+        "reported": 2996,
+        "approximate": 196,
+        "simulated": 0,
+        "unsupported": 1389
+      },
+      "reportCounts": {
+        "exact": 305,
+        "close": 0,
+        "reported": 2996,
+        "approximate": 196,
+        "simulated": 0,
+        "unsupported": 1389
+      },
+      "reasons": [
+        {
+          "code": "no-mechanism",
+          "count": 1389
+        },
+        {
+          "code": "mechanism-limited",
+          "count": 163
+        },
+        {
+          "code": "unknown-input",
+          "count": 33
+        }
+      ],
+      "byProfile": {
+        "example-win11-edge-rtx5070ti-1440p": {
+          "cells": 172,
+          "counts": {
+            "exact": 11,
+            "close": 0,
+            "reported": 109,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 46
+          }
+        },
+        "example-win11-edge-rtx5070ti-1440p-full": {
+          "cells": 169,
+          "counts": {
+            "exact": 11,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 46
+          }
+        },
+        "ubuntu-24-04-chrome-1080p": {
+          "cells": 63,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 11,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 37
+          }
+        },
+        "ubuntu-24-04-chrome-1440p": {
+          "cells": 63,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 11,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 37
+          }
+        },
+        "ubuntu-24-04-chrome-4k": {
+          "cells": 63,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 11,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 37
+          }
+        },
+        "ubuntu-24-04-firefox-1080p": {
+          "cells": 64,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 10,
+            "approximate": 5,
+            "simulated": 0,
+            "unsupported": 40
+          }
+        },
+        "win11-26100-chrome-core-ultra7-155h-1080p": {
+          "cells": 157,
+          "counts": {
+            "exact": 10,
+            "close": 0,
+            "reported": 99,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 42
+          }
+        },
+        "win11-26100-chrome-rtx5060ti-1440p": {
+          "cells": 163,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 42
+          }
+        },
+        "win11-26100-chrome-rtx5070-1080p": {
+          "cells": 163,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 42
+          }
+        },
+        "win11-26100-chrome-rtx5070ti-1080p": {
+          "cells": 163,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 42
+          }
+        },
+        "win11-26100-chrome-rtx5080-1080p": {
+          "cells": 163,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 42
+          }
+        },
+        "win11-26100-chrome-rtx5080-1440p": {
+          "cells": 163,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 42
+          }
+        },
+        "win11-26100-edge-core-i7-1165g7-1080p": {
+          "cells": 158,
+          "counts": {
+            "exact": 10,
+            "close": 0,
+            "reported": 99,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 43
+          }
+        },
+        "win11-26100-edge-rtx5060ti-1080p": {
+          "cells": 164,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 43
+          }
+        },
+        "win11-26100-edge-rtx5060ti-1440p": {
+          "cells": 164,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 43
+          }
+        },
+        "win11-26100-edge-rtx5070-1440p": {
+          "cells": 164,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 43
+          }
+        },
+        "win11-26100-edge-rtx5080-1080p": {
+          "cells": 164,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 43
+          }
+        },
+        "win11-26100-edge-rtx5080-4k": {
+          "cells": 164,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 43
+          }
+        },
+        "win11-26200-brave-rtx5070ti-1440p": {
+          "cells": 164,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 43
+          }
+        },
+        "win11-26200-brave-rtx5080-1080p": {
+          "cells": 164,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 43
+          }
+        },
+        "win11-26200-chrome-core-i7-1165g7-1080p": {
+          "cells": 157,
+          "counts": {
+            "exact": 10,
+            "close": 0,
+            "reported": 99,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 42
+          }
+        },
+        "win11-26200-chrome-rtx5060ti-1080p": {
+          "cells": 163,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 42
+          }
+        },
+        "win11-26200-chrome-rtx5060ti-1440p": {
+          "cells": 163,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 42
+          }
+        },
+        "win11-26200-chrome-rtx5070-1440p": {
+          "cells": 163,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 42
+          }
+        },
+        "win11-26200-chrome-rtx5070ti-4k": {
+          "cells": 163,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 42
+          }
+        },
+        "win11-26200-chrome-rtx5080-1440p": {
+          "cells": 163,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 42
+          }
+        },
+        "win11-26200-edge-core-ultra7-155h-1440p": {
+          "cells": 158,
+          "counts": {
+            "exact": 10,
+            "close": 0,
+            "reported": 99,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 43
+          }
+        },
+        "win11-26200-edge-rtx5060ti-1080p": {
+          "cells": 164,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 43
+          }
+        },
+        "win11-26200-edge-rtx5070-1080p": {
+          "cells": 164,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 43
+          }
+        },
+        "win11-26200-edge-rtx5070-1440p": {
+          "cells": 164,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 43
+          }
+        },
+        "win11-26200-edge-rtx5070ti-1440p": {
+          "cells": 164,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 43
+          }
+        },
+        "win11-26200-edge-rtx5080-1440p": {
+          "cells": 164,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 106,
+            "approximate": 6,
+            "simulated": 0,
+            "unsupported": 43
+          }
+        },
+        "win11-26200-firefox-1080p": {
+          "cells": 64,
+          "counts": {
+            "exact": 9,
+            "close": 0,
+            "reported": 10,
+            "approximate": 5,
+            "simulated": 0,
+            "unsupported": 40
+          }
+        }
+      }
+    }
+  },
+  "fields": {
+    "area.canvas2d": {
+      "area": "surface-engine",
+      "engines": [
+        "lite-session"
+      ]
+    },
+    "area.css": {
+      "area": "surface-engine",
+      "engines": [
+        "lite-session"
+      ]
+    },
+    "area.layout": {
+      "area": "surface-engine",
+      "engines": [
+        "lite-session"
+      ]
+    },
+    "area.paint": {
+      "area": "surface-engine",
+      "engines": [
+        "lite-session"
+      ]
+    },
+    "area.realm": {
+      "area": "surface-engine",
+      "engines": [
+        "lite-session"
+      ]
+    },
+    "area.surface": {
+      "area": "surface-engine",
+      "engines": [
+        "lite-session"
+      ]
+    },
+    "area.webgl.rendering": {
+      "area": "surface-engine",
+      "engines": [
+        "lite-session"
+      ]
+    },
+    "area.workers": {
+      "area": "surface-engine",
+      "engines": [
+        "lite-session"
+      ]
+    },
+    "automation.agentSignature": {
+      "area": "automation",
+      "engines": [
+        "lite-session"
+      ]
+    },
+    "automation.protocol": {
+      "area": "automation",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "browser.name": {
+      "area": "identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "browser.settings.autoplay": {
+      "area": "browser-settings",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "browser.settings.defaultFontSize": {
+      "area": "browser-settings",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "browser.settings.doNotTrack": {
+      "area": "browser-settings",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "browser.settings.energySaver": {
+      "area": "browser-settings",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "browser.settings.globalPrivacyControl": {
+      "area": "browser-settings",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    "browser.settings.languages": {
+      "area": "browser-settings",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "browser.settings.memorySaver": {
+      "area": "browser-settings",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "browser.settings.minimumFontSize": {
+      "area": "browser-settings",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "browser.settings.popups": {
+      "area": "browser-settings",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "browser.settings.shields": {
+      "area": "browser-settings",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    "browser.settings.spellcheckLanguages": {
+      "area": "browser-settings",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "browser.settings.thirdPartyCookies": {
+      "area": "browser-settings",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "browser.settings.trackingPrevention": {
+      "area": "browser-settings",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "browser.settings.zoom": {
+      "area": "browser-settings",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "browser.userAgent": {
+      "area": "identity",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "browser.version": {
+      "area": "identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "cpu.enforceCores": {
+      "area": "cpu-memory",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "cpu.hardwareConcurrency": {
+      "area": "cpu-memory",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "css.media": {
+      "area": "theme",
+      "engines": [
+        "lite-session"
+      ]
+    },
+    "display.availableArea": {
+      "area": "display",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "display.colorDepth": {
+      "area": "display",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "display.gamut": {
+      "area": "display",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "display.hdr": {
+      "area": "display",
+      "engines": [
+        "lite-session"
+      ]
+    },
+    "display.orientation": {
+      "area": "display",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "display.refreshRate": {
+      "area": "display",
+      "engines": [
+        "lite-session"
+      ]
+    },
+    "display.scaleFactor": {
+      "area": "display",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "display.screen": {
+      "area": "display",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "display.screens": {
+      "area": "display",
+      "engines": [
+        "full-planned"
+      ]
+    },
+    "display.viewport": {
+      "area": "display",
+      "engines": [
+        "lite-session"
+      ]
+    },
+    "fonts": {
+      "area": "fonts",
+      "engines": [
+        "lite-session"
+      ]
+    },
+    "fonts.addOns": {
+      "area": "fonts",
+      "engines": [
+        "full-planned"
+      ]
+    },
+    "fonts.extra": {
+      "area": "fonts",
+      "engines": [
+        "full-planned"
+      ]
+    },
+    "fonts.ref": {
+      "area": "fonts",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.backend": {
+      "area": "gpu-identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.decisions": {
+      "area": "gpu-identity",
+      "engines": [
+        "lite-session"
+      ]
+    },
+    "gpu.decisions.featureStatus.accelerated_2d_canvas": {
+      "area": "gpu-identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.decisions.featureStatus.accelerated_gl": {
+      "area": "gpu-identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.decisions.featureStatus.accelerated_video_decode": {
+      "area": "gpu-identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.decisions.featureStatus.accelerated_video_encode": {
+      "area": "gpu-identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.decisions.featureStatus.accelerated_webgl": {
+      "area": "gpu-identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.decisions.featureStatus.accelerated_webgl2": {
+      "area": "gpu-identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.decisions.featureStatus.accelerated_webgpu": {
+      "area": "gpu-identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.decisions.featureStatus.direct_rendering_display_compositor": {
+      "area": "gpu-identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.decisions.featureStatus.gpu_tile_rasterization": {
+      "area": "gpu-identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.decisions.featureStatus.skia_graphite": {
+      "area": "gpu-identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.decisions.featureStatus.vulkan": {
+      "area": "gpu-identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.decisions.featureStatus.webgpu_on_vk_via_gl_interop": {
+      "area": "gpu-identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.decisions.featureStatus.webnn": {
+      "area": "gpu-identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.decisions.workarounds": {
+      "area": "gpu-identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.gpuInfo": {
+      "area": "gpu-identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.powerPreference": {
+      "area": "gpu-identity",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.ref": {
+      "area": "gpu-identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.render.pixels": {
+      "area": "gpu-render-video",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.render.precision": {
+      "area": "gpu-render-video",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.render.timing": {
+      "area": "gpu-render-video",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.video": {
+      "area": "gpu-render-video",
+      "engines": [
+        "lite-session"
+      ]
+    },
+    "gpu.video.capabilities": {
+      "area": "gpu-render-video",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.video.hardwareDecode": {
+      "area": "gpu-render-video",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.webgl.contextAttributes": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.extensions": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.ALIASED_LINE_WIDTH_RANGE": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.ALIASED_POINT_SIZE_RANGE": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.ALPHA_BITS": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.BLUE_BITS": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.DEPTH_BITS": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.GREEN_BITS": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.IMPLEMENTATION_COLOR_READ_FORMAT": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.IMPLEMENTATION_COLOR_READ_TYPE": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.MAX_CUBE_MAP_TEXTURE_SIZE": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.MAX_DRAW_BUFFERS_WEBGL": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.MAX_FRAGMENT_UNIFORM_VECTORS": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.MAX_RENDERBUFFER_SIZE": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.MAX_TEXTURE_IMAGE_UNITS": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.MAX_TEXTURE_MAX_ANISOTROPY_EXT": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.MAX_TEXTURE_SIZE": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.MAX_VARYING_VECTORS": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.MAX_VERTEX_ATTRIBS": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.MAX_VERTEX_TEXTURE_IMAGE_UNITS": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.MAX_VERTEX_UNIFORM_VECTORS": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.MAX_VIEWPORT_DIMS": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.QUERY_COUNTER_BITS_TIME_ELAPSED": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.RED_BITS": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.SAMPLES": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.SAMPLE_BUFFERS": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.STENCIL_BITS": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.params.SUBPIXEL_BITS": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.precision": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.renderer": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.unmaskedRenderer": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.unmaskedVendor": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.vendor": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl.version": {
+      "area": "webgl",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.contextAttributes": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.extensions": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.ALIASED_LINE_WIDTH_RANGE": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.ALIASED_POINT_SIZE_RANGE": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.ALPHA_BITS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.BLUE_BITS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.DEPTH_BITS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.GREEN_BITS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.IMPLEMENTATION_COLOR_READ_FORMAT": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.IMPLEMENTATION_COLOR_READ_TYPE": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_3D_TEXTURE_SIZE": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_ARRAY_TEXTURE_LAYERS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_CLIENT_WAIT_TIMEOUT_WEBGL": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_COLOR_ATTACHMENTS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_COMBINED_UNIFORM_BLOCKS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_CUBE_MAP_TEXTURE_SIZE": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_DRAW_BUFFERS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_ELEMENTS_INDICES": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_ELEMENTS_VERTICES": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_ELEMENT_INDEX": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_FRAGMENT_INPUT_COMPONENTS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_FRAGMENT_UNIFORM_BLOCKS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_FRAGMENT_UNIFORM_COMPONENTS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_FRAGMENT_UNIFORM_VECTORS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_PROGRAM_TEXEL_OFFSET": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_RENDERBUFFER_SIZE": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_SAMPLES": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_SERVER_WAIT_TIMEOUT": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_TEXTURE_IMAGE_UNITS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_TEXTURE_LOD_BIAS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_TEXTURE_MAX_ANISOTROPY_EXT": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_TEXTURE_SIZE": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_UNIFORM_BLOCK_SIZE": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_UNIFORM_BUFFER_BINDINGS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_VARYING_COMPONENTS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_VARYING_VECTORS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_VERTEX_ATTRIBS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_VERTEX_OUTPUT_COMPONENTS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_VERTEX_TEXTURE_IMAGE_UNITS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_VERTEX_UNIFORM_BLOCKS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_VERTEX_UNIFORM_COMPONENTS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_VERTEX_UNIFORM_VECTORS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MAX_VIEWPORT_DIMS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.MIN_PROGRAM_TEXEL_OFFSET": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.QUERY_COUNTER_BITS_TIME_ELAPSED": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.RED_BITS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.SAMPLES": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.SAMPLE_BUFFERS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.STENCIL_BITS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.SUBPIXEL_BITS": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.params.UNIFORM_BUFFER_OFFSET_ALIGNMENT": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.precision": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.renderbufferSampleCounts": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgl2.version": {
+      "area": "webgl2",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "gpu.webgpu": {
+      "area": "webgpu",
+      "engines": [
+        "lite-session"
+      ]
+    },
+    "gpu.webgpu.adapterInfo.architecture": {
+      "area": "webgpu",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.webgpu.adapterInfo.description": {
+      "area": "webgpu",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.webgpu.adapterInfo.device": {
+      "area": "webgpu",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.webgpu.adapterInfo.isFallbackAdapter": {
+      "area": "webgpu",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.webgpu.adapterInfo.subgroupMaxSize": {
+      "area": "webgpu",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.webgpu.adapterInfo.subgroupMinSize": {
+      "area": "webgpu",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.webgpu.adapterInfo.vendor": {
+      "area": "webgpu",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.webgpu.features": {
+      "area": "webgpu",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.webgpu.limits": {
+      "area": "webgpu",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.webgpu.preferredCanvasFormat": {
+      "area": "webgpu",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "gpu.webgpu.wgslLanguageFeatures": {
+      "area": "webgpu",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "input.hover": {
+      "area": "input",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "input.keyboardLayout": {
+      "area": "input",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "input.pen": {
+      "area": "input",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    "input.pointer": {
+      "area": "input",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "input.touch": {
+      "area": "input",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "locale": {
+      "area": "locale-time",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "memory.deviceMemoryGB": {
+      "area": "cpu-memory",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "memory.diskGB": {
+      "area": "cpu-memory",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "network.dns.dnsOverHttps": {
+      "area": "network",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "network.dns.httpsRecords": {
+      "area": "network",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "network.dns.map": {
+      "area": "network",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    "network.protocols.forceQuicOn": {
+      "area": "network",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    "network.protocols.http2": {
+      "area": "network",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "network.protocols.http3": {
+      "area": "network",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "network.tls.encryptedClientHello": {
+      "area": "network",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "network.tls.postQuantumKeyAgreement": {
+      "area": "network",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "network.trust.clientCertificates": {
+      "area": "network",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    "network.trust.extraRoots": {
+      "area": "network",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    "network.trust.treatAsSecure": {
+      "area": "network",
+      "engines": [
+        "full-planned",
+        "lite-session"
+      ]
+    },
+    "os.arch": {
+      "area": "identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "os.build": {
+      "area": "identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "os.name": {
+      "area": "identity",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "os.version": {
+      "area": "identity",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "performance.clock": {
+      "area": "performance",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "performance.cores": {
+      "area": "performance",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "performance.cpuThrottle": {
+      "area": "performance",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "performance.gpu.predicted": {
+      "area": "performance",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "performance.gpu.predicted.webgl.blendFillGpixs": {
+      "area": "performance",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "performance.gpu.predicted.webgl.drawCallUs": {
+      "area": "performance",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "performance.gpu.predicted.webgl.shaderCompileMs": {
+      "area": "performance",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "performance.gpu.predicted.webgpu.copyBandwidthGBs": {
+      "area": "performance",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "performance.gpu.predicted.webgpu.fmaChainGflops": {
+      "area": "performance",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "performance.gpuClock": {
+      "area": "performance",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "performance.refreshRate": {
+      "area": "performance",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "permissions.geolocation": {
+      "area": "permissions",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "permissions.notifications": {
+      "area": "permissions",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "permissions.prompts": {
+      "area": "permissions",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "surface.builtins": {
+      "area": "surface-engine",
+      "engines": [
+        "lite-session"
+      ]
+    },
+    "surface.css": {
+      "area": "surface-engine",
+      "engines": [
+        "lite-session"
+      ]
+    },
+    "surface.interfaces": {
+      "area": "surface-engine",
+      "engines": [
+        "lite-session"
+      ]
+    },
+    "surface.secureContext": {
+      "area": "surface-engine",
+      "engines": [
+        "lite-session"
+      ]
+    },
+    "theme.colorScheme": {
+      "area": "theme",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "theme.contrast": {
+      "area": "theme",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "theme.forcedColors": {
+      "area": "theme",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "theme.invertedColors": {
+      "area": "theme",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "theme.reducedMotion": {
+      "area": "theme",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "theme.reducedTransparency": {
+      "area": "theme",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    },
+    "theme.ref": {
+      "area": "theme",
+      "engines": [
+        "full-planned",
+        "full-session"
+      ]
+    },
+    "timezone": {
+      "area": "locale-time",
+      "engines": [
+        "full-planned",
+        "full-session",
+        "lite-session"
+      ]
+    }
+  },
+  "notes": [
+    "Statuses follow docs/adr/0010-applied-report-statuses-mechanisms-evidence.md. The evidence store is not consulted: a cell has the status its applied report gives.",
+    "full (planned): planned, not verified."
+  ]
+}

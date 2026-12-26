@@ -98,6 +98,23 @@ describe('planInit', () => {
     expect(realmKind('iframe')).toBe('iframe');
   });
 
+  it('sends a command only to the realm kinds it names', () => {
+    const plan = planInit([
+      {
+        method: 'Page.addScriptToEvaluateOnNewDocument',
+        params: { source: '1' },
+        target: 'page',
+        realms: ['page', 'iframe'],
+      },
+      { method: 'Runtime.evaluate', params: { expression: '1' }, target: 'page', realms: ['worker'] },
+    ]);
+    expect(plan.forTarget('page').send.map((c) => c.method)).toEqual(['Page.addScriptToEvaluateOnNewDocument']);
+    expect(plan.forTarget('page').skipped.map((c) => c.method)).toEqual(['Runtime.evaluate']);
+    expect(plan.forTarget('iframe').send.map((c) => c.method)).toEqual(['Page.addScriptToEvaluateOnNewDocument']);
+    expect(plan.forTarget('worker').send.map((c) => c.method)).toEqual(['Runtime.evaluate']);
+    expect(plan.forTarget('service_worker').send.map((c) => c.method)).toEqual(['Runtime.evaluate']);
+  });
+
   it('lists the planned methods the negotiated version lacks', () => {
     const available = new Set(PLAN.map((c) => c.method).filter((m) => m !== 'Emulation.setTimezoneOverride'));
     expect(planInit(PLAN, { available }).unsupported).toEqual(['Emulation.setTimezoneOverride']);

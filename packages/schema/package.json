@@ -4,7 +4,19 @@
   "private": true,
   "license": "Apache-2.0",
   "description": "Profile types, the Zod schema and the exported JSON Schema (plans/02, plans/03 section 1)",
+  "homepage": "https://github.com/yousefgog177/devicelab/tree/main/packages/schema#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yousefgog177/devicelab.git",
+    "directory": "packages/schema"
+  },
+  "bugs": {
+    "url": "https://github.com/yousefgog177/devicelab/issues"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -16,6 +28,8 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
+    "!dist/**/*.map",
+    "!dist/.tsbuildinfo",
     "json-schema"
   ],
   "scripts": {

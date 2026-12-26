@@ -6,7 +6,8 @@
  *   resolved @devicelab/profiles profile as the expected side;
  * - leave-one-card-out hold-out validation and confidence calibration (research/gpu-dataset/phase0-plan.md §3.4);
  * - the plans/08 score definitions (accuracy, parity, parity bar, coverage, intervals, significance) and the GPU
- *   per-layer sub-scores of research/gpu-identity-options.md §19.
+ *   per-layer sub-scores of research/gpu-identity-options.md §19;
+ * - the parity, accuracy and capability-matrix reports (`src/reports/`).
  */
 export const packageName = '@devicelab/validate';
 
@@ -75,6 +76,8 @@ export {
 } from './holdout.js';
 export * from './reports/accuracy.js';
 export * from './reports/markdown.js';
+export * from './reports/matrix.js';
+export * from './reports/matrix-markdown.js';
 export * from './reports/parity.js';
 export * from './scores.js';
 export * from './stats.js';

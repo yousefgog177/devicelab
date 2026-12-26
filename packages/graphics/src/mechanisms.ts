@@ -655,7 +655,8 @@ function planWebglCaps(
     return;
   }
   const getter = 'WebGLRenderingContext.getParameter';
-  const unknownReason = 'host capabilities unknown; reported without the superset check';
+  const unknownReason =
+    "host capabilities unknown at planning; the GPU values script clamps to the browser's own value at run time";
   if (!h && hostKnown) {
     b.fail(base, 'available', undefined, `the host part has no ${api} capabilities for this backend`);
   }
@@ -664,7 +665,15 @@ function planWebglCaps(
     if (NON_PARAM_KEYS.has(name) || !/^[A-Z]/.test(name)) continue;
     const field = `${base}.params.${name}`;
     if (!h) {
-      b.report(field, pv, pv, getter, unknownReason);
+      b.report(
+        field,
+        pv,
+        pv,
+        getter,
+        webglParamRule(name) === 'value'
+          ? 'host capabilities unknown at planning; an execution property, left as the browser reports it (ADR 0008 section 2)'
+          : unknownReason,
+      );
       continue;
     }
     const adj = adjusted[name];
@@ -683,15 +692,24 @@ function planWebglCaps(
           sources: [`${IDENTITY_STUDY} section 5.1 (e)`],
         });
       else b.native(field, pv);
-    } else if (c < 0 || (rule === 'value' && hv !== undefined)) {
+    } else if (rule === 'value' && hv !== undefined) {
+      // Execution properties are not overridden (ADR 0008 section 2): the backend's value stays.
+      b.entry({
+        field,
+        requested: pv,
+        applied: hv,
+        mechanism: 'host',
+        via: 'host',
+        expected: 'approximate',
+        reason: why('host-limited', "execution property: the backend's value stays (ADR 0008 section 2)"),
+      });
+    } else if (c < 0) {
       b.report(
         field,
         pv,
         pv,
         getter,
-        rule === 'value'
-          ? 'differs from the host; reported only'
-          : 'lowered below the host; reported, and enforced by the overlay at the entry points that check it',
+        'lowered below the host; reported only (the GPU values script does not enforce WebGL size limits)',
       );
     } else {
       b.fail(field, pv, hv, hv === undefined ? 'the host does not report this parameter' : 'exceeds the host');
@@ -779,7 +797,7 @@ function planWebglCaps(
         p.renderbufferSampleCounts,
         applied,
         'WebGL2RenderingContext.getInternalformatParameter',
-        'reported; renderbufferStorageMultisample is enforced by the overlay',
+        'reported only; renderbufferStorageMultisample is not limited by the GPU values script',
       );
     }
   }
@@ -845,7 +863,8 @@ function planWebGpu(
   }
   if (!p) return;
   if (!h && hostKnown) b.fail(base, 'available', undefined, 'the host part has no WebGPU capabilities');
-  const unknownReason = 'host capabilities unknown; reported without the superset check';
+  const unknownReason =
+    "host capabilities unknown at planning; the GPU values script clamps to the browser's own value at run time";
   if (p.limits) {
     const field = `${base}.limits`;
     const notTier = classifyLimitTiers(p.limits).filter((g) => !g.exact && !g.missing.length);
@@ -866,7 +885,7 @@ function planWebGpu(
           p.limits,
           c.limits,
           'GPUAdapter.limits / GPUDevice.limits',
-          'lowered below the host where the profile is lower; requestDevice requiredLimits is enforced by the overlay',
+          'lowered below the host where the profile is lower; requestDevice rejects requiredLimits above the reported limits',
           c.lowered.length ? `${c.lowered.map((l) => l.name).join(', ')} lowered to the host` : undefined,
         );
     }

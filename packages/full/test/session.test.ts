@@ -62,7 +62,9 @@ describe('session lifecycle (fake process, fake CDP browser)', () => {
     const pageCmds = methods.filter((m) => m.startsWith('S1:'));
     const resume = pageCmds.indexOf('S1:Runtime.runIfWaitingForDebugger');
     expect(resume).toBeGreaterThan(0);
-    for (const c of p.cdp.filter((x) => x.target === 'page' && x.phase === 'launch')) {
+    for (const c of p.cdp.filter(
+      (x) => x.target === 'page' && x.phase === 'launch' && (!x.realms || x.realms.includes('page')),
+    )) {
       expect(pageCmds.indexOf(`S1:${c.method}`), c.method).toBeLessThan(resume);
     }
     // Auto-attach via @devicelab/instrumentation's target manager: paused targets, flat sessions, recursive
@@ -141,12 +143,18 @@ describe('session lifecycle (fake process, fake CDP browser)', () => {
       reason: { code: 'not-applied', detail: expect.stringMatching(/policy not applied/) },
     });
     // Delegated packages absent from this session: not claimed
-    expect(r.entries['gpu.webgl.unmaskedRenderer']).toMatchObject({
-      expected: 'reported',
+    expect(r.entries['memory.deviceMemoryGB']).toMatchObject({
       status: 'unsupported',
       mechanism: 'none',
       mechanismDetail: expect.stringMatching(/^script-override:/),
       reason: { code: 'delegate-missing', detail: expect.stringMatching(/@devicelab\/instrumentation/) },
+    });
+    // The GPU values script is part of every session (identity tier): reported, never exact; this fake browser has
+    // no WebGL, so nothing was read back.
+    expect(r.entries['gpu.webgl.unmaskedRenderer']).toMatchObject({
+      expected: 'reported',
+      status: 'reported',
+      mechanism: 'script-override',
     });
     expect(r.entries['network.tls.minVersion']?.status).toBe('unsupported');
     // The whole report matches the shared schema (status rules, derived fidelity, evidence ids)

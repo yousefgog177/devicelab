@@ -26,6 +26,13 @@ export interface FakeBrowserOptions {
   ignoreClose?: boolean;
   /** Fail these methods with a protocol error. */
   failMethods?: string[];
+  /** `SystemInfo.getInfo().gpu` (default: one NVIDIA device). */
+  systemInfo?: Record<string, unknown>;
+  /**
+   * What the GPU capture kit's page resolves `window.__devicelabCapture` to (devicelab capture.ts); without it the page
+   * never gets a capture.
+   */
+  kitCapture?: Record<string, unknown>;
 }
 
 export class FakeBrowser implements BrowserProcess {
@@ -123,7 +130,30 @@ export class FakeBrowser implements BrowserProcess {
         return this.reply(m, { frameTree: { frame: { id: `F-${m.sessionId}` } } });
       case 'Page.createIsolatedWorld':
         return this.reply(m, { executionContextId: 7 });
+      case 'SystemInfo.getInfo':
+        return this.reply(m, {
+          gpu: this.opts.systemInfo ?? {
+            devices: [
+              {
+                vendorId: 0x10de,
+                deviceId: 0x2c05,
+                vendorString: '',
+                deviceString: '',
+                driverVendor: 'NVIDIA',
+                driverVersion: '32.0.16.2147',
+              },
+            ],
+            auxAttributes: {},
+            featureStatus: {},
+            driverBugWorkarounds: [],
+          },
+        });
       case 'Runtime.evaluate':
+        // The capture kit page (devicelab capture.ts): its settle poll, then the capture itself.
+        if ((m.params.expression as string).startsWith('/*devicelab:capture-state*/'))
+          return this.reply(m, { result: { type: 'string', value: this.opts.kitCapture ? 'done' : 'missing' } });
+        if (m.params.expression === 'window.__devicelabCapture')
+          return this.reply(m, { result: { type: 'object', value: structuredClone(this.opts.kitCapture) } });
         return this.reply(m, {
           result: { type: 'object', value: { ...this.probeValues(), ...this.opts.probeOverride } },
         });

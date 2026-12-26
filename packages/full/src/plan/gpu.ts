@@ -4,7 +4,7 @@
  * the parts graphics does not own: the backend's existence on the profile OS, `powerPreference`, the secondary GPU and
  * the host placement entry for `gpu.ref`.
  */
-import { planGpuMechanisms } from '@devicelab/graphics';
+import { buildGpuOverlay, gpuReadbackCovers, planGpuMechanisms } from '@devicelab/graphics';
 import type {
   BrowserResolution,
   FullProfile,
@@ -63,14 +63,7 @@ export function planGpu(
       },
     });
   } else if (g.powerPreference === 'high-performance') {
-    b.addSwitch({ name: 'force-high-performance-gpu', fields: ['gpu.powerPreference'] });
-    b.entry({
-      field: 'gpu.powerPreference',
-      requested: 'high-performance',
-      mechanism: 'switch',
-      via: 'switch:--force-high-performance-gpu',
-      expected: 'exact',
-    });
+    planHighPerformance(b, host);
   } else if (g.powerPreference === 'low-power') {
     b.entry({
       field: 'gpu.powerPreference',
@@ -167,7 +160,24 @@ export function planGpu(
   } else {
     for (const s of plan.switches) if (!(dropBackend && s.fields.includes('gpu.backend'))) b.addSwitch(s);
   }
-  b.entries.push(...plan.entries.filter((e) => !(dropBackend && e.field === 'gpu.backend')));
+  let entries = plan.entries.filter((e) => !(dropBackend && e.field === 'gpu.backend'));
+  let overlay: NonNullable<LaunchPlan['gpu']['overlay']> | undefined;
+  if (!gecko && plan.tier === 'identity' && plan.scriptOverlay.length > 0) {
+    const installed = planGpuOverlay(b, plan.scriptOverlay);
+    entries = entries.map((e) => {
+      if (!installed.has(e.field) || e.delegatedTo !== OVERLAY_DELEGATE) return e;
+      const { delegatedTo: _, ...rest } = e;
+      return { ...rest, note: `${e.note ? `${e.note}; ` : ''}${OVERLAY_NOTE}` };
+    });
+    const readback = entries
+      .filter((e) => gpuReadbackCovers(e.field) && (installed.has(e.field) || e.mechanism === 'browser-default'))
+      .map((e) => e.field);
+    const sampleFormats: Record<string, string[]> = {};
+    const rb = entries.find((e) => e.field === 'gpu.webgl2.renderbufferSampleCounts');
+    if (rb?.requested && typeof rb.requested === 'object') sampleFormats.webgl2 = Object.keys(rb.requested);
+    overlay = { fields: [...installed].sort(), readback: [...new Set(readback)].sort(), sampleFormats };
+  }
+  b.entries.push(...entries);
   b.scriptOverlay.push(...plan.scriptOverlay);
   b.warnings.push(...(plan.warnings ?? []).map((w) => `gpu: ${w}`));
   const superset = plan.hostSuperset;
@@ -211,5 +221,94 @@ export function planGpu(
     tier: plan.tier,
     notes: plan.notes,
     ...(plan.hostSuperset === undefined ? {} : { hostSuperset: plan.hostSuperset }),
+    ...(overlay ? { overlay } : {}),
   };
+}
+
+/** The delegate the graphics planner names for overlay values (the session installs them itself, below). */
+const OVERLAY_DELEGATE = '@devicelab/instrumentation';
+const OVERLAY_NOTE =
+  'set in every page, iframe and worker before their scripts by the @devicelab/graphics GPU values script, installed through the session init path; clamped at run time to what the browser itself reports (ADR 0008)';
+
+/**
+ * The identity tier's GPU values (ADR 0008 sections 1 to 3, research/gpu-identity-options.md section 8): the
+ * @devicelab/graphics script, sent to every target while it is paused before its first script, documents through
+ * `Page.enable` and `Page.addScriptToEvaluateOnNewDocument` (with `runImmediately` for the document a new target
+ * already has) and workers through `Runtime.evaluate`. Returns the fields the script delivers.
+ */
+function planGpuOverlay(b: PlanBuilder, values: LaunchPlan['scriptOverlay']): Set<string> {
+  const overlay = buildGpuOverlay(values.filter((v) => v.field.startsWith('gpu.')));
+  if (overlay.fields.length === 0) return new Set();
+  // The renderer runs new-document scripts only while the Page domain is enabled; without it the script would reach
+  // the target's current document (runImmediately) but not the documents later navigations create.
+  b.addCdp({
+    method: 'Page.enable',
+    params: {},
+    target: 'page',
+    fields: overlay.fields,
+    phase: 'launch',
+    realms: ['page', 'iframe'],
+  });
+  b.addCdp({
+    method: 'Page.addScriptToEvaluateOnNewDocument',
+    params: { source: overlay.source, runImmediately: true },
+    target: 'page',
+    fields: overlay.fields,
+    phase: 'launch',
+    realms: ['page', 'iframe'],
+  });
+  b.addCdp({
+    method: 'Runtime.evaluate',
+    params: { expression: overlay.source, silent: true },
+    target: 'page',
+    fields: overlay.fields,
+    phase: 'launch',
+    realms: ['worker'],
+  });
+  return new Set(overlay.fields);
+}
+
+/**
+ * `gpu.powerPreference: high-performance` on a Chromium browser. `--force-high-performance-gpu` only matters where
+ * there is a choice of adapter, and it adds `force_high_performance_gpu` to the browser's driver-bug workaround list
+ * (gpu_driver_bug_workaround_type.h), which a single-GPU device does not have. So the switch is planned only on a host
+ * with more than one GPU; otherwise the browser's default adapter choice is kept.
+ */
+function planHighPerformance(b: PlanBuilder, host: HostInfo): void {
+  const field = 'gpu.powerPreference';
+  const requested = 'high-performance';
+  const count = host.gpuCount;
+  if (count !== undefined && count > 1) {
+    b.addSwitch({ name: 'force-high-performance-gpu', fields: [field] });
+    b.entry({
+      field,
+      requested,
+      mechanism: 'switch',
+      via: 'switch:--force-high-performance-gpu',
+      expected: 'exact',
+      note: `the host has ${count} GPUs: the switch selects the high-performance adapter (it also adds force_high_performance_gpu to the workaround list)`,
+    });
+  } else if (count === 1) {
+    b.entry({
+      field,
+      requested,
+      mechanism: 'browser-default',
+      via: 'browser-default',
+      expected: 'exact',
+      note: 'the host has one GPU, which every context uses; the browser default is kept (--force-high-performance-gpu would add force_high_performance_gpu to the workaround list)',
+    });
+  } else {
+    b.entry({
+      field,
+      requested,
+      mechanism: 'browser-default',
+      via: 'browser-default',
+      expected: 'approximate',
+      reason: {
+        code: 'unknown-input',
+        detail:
+          'host GPU count unknown: the browser default adapter choice is kept; give host.gpuCount (more than 1 plans --force-high-performance-gpu)',
+      },
+    });
+  }
 }

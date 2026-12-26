@@ -1,7 +1,8 @@
 /**
- * `devicelab report parity|accuracy`: regenerates the parity reports (lite mode against full mode, ADR 6) and the
- * accuracy reports (profiles and devicelab sessions against real hardware, ADR 5) under `reports/` (PLAN.md M3
- * "first accuracy and parity reports").
+ * `devicelab report parity|accuracy|matrix`: regenerates the parity reports (lite mode against full mode, ADR 6), the
+ * accuracy reports (profiles and devicelab sessions against real hardware, ADR 5) and the capability matrix (ADR 10
+ * statuses per profile and engine, plans/08) under `reports/` (PLAN.md M3 "first accuracy and parity reports", M4
+ * "dashboard and capability matrix").
  *
  * - `report parity [<profile>...] [--label <name>] [--executable-path <exe>]`: launches each profile twice in full mode
  *   and once in lite mode, compares the applied reports (@devicelab/validate `engineParityReport`) and writes
@@ -9,6 +10,11 @@
  *   full-mode launch gets a fresh temporary sessions directory (which holds the user-data-dir), removed afterwards.
  * - `report accuracy [<profile>...] [--dataset <dir>]`: compares the GPU dataset captures with each profile
  *   (@devicelab/validate `accuracyReport`) and writes `<out>/accuracy/<profile>.json` and `<out>/accuracy/README.md`.
+ * - `report matrix [<profile>...] [--reports <dir>] [--executable-path <exe>]`: plans each profile in full mode (dry
+ *   run, no browser, planned for a host of the profile's OS) and opens it in lite mode, adds real-browser session
+ *   reports when given (saved applied reports, or full-mode sessions on `--executable-path`), builds the matrix
+ *   (@devicelab/validate `capabilityMatrix`) and writes `<out>/capability-matrix/capability-matrix.json`, one
+ *   `profiles/<profile>.json` per profile and `README.md`. Without arguments: every profile except the base profiles.
  *
  * The files never carry machine names, user names or paths: the reports keep browser names and versions only, and
  * every string is checked (`redact`) before it is written.
@@ -21,13 +27,19 @@ import {
   type AccuracyProfileReport,
   accuracyMarkdown,
   accuracyReport,
+  capabilityMatrix,
   type EngineParityReport,
   type EvidenceCapture,
   type EvidenceSet,
   engineParityReport,
   gpuProfileFromResolved,
+  isBaseProfile,
+  type MatrixReportInput,
+  matrixIndex,
+  matrixMarkdown,
   type ParityRun,
   parityMarkdown,
+  profileMatrixDocument,
 } from '@devicelab/validate';
 import { type DeviceLabConfig, launch } from 'devicelab';
 import { type CliContext, UsageError } from '../context.js';
@@ -38,6 +50,8 @@ const parityUsage =
   'devicelab report parity [<profile>...] [--browser <name>] [--out <dir>] [--label <name>] [--description <text>] [--executable-path <exe>] [--headed] [--host-gpu vendor:device[:driver]] [--json]';
 const accuracyUsage =
   'devicelab report accuracy [<profile>...] [--out <dir>] [--dataset <dir>] [--include-inferred] [--json]';
+const matrixUsage =
+  'devicelab report matrix [<profile>...] [--out <dir>] [--reports <dir>] [--executable-path <exe>] [--browser <name>] [--headed] [--host-gpu vendor:device[:driver]] [--json]';
 
 const CHROMIUM_BROWSERS = new Set(['chrome', 'chromium', 'edge', 'brave']);
 
@@ -172,6 +186,68 @@ async function readRuns(dir: string): Promise<ParityRun[]> {
   return runs;
 }
 
+/** The launch hooks the CLI's injected services provide (tests run full mode on a fake browser through them). */
+function launchHooks(ctx: CliContext) {
+  return ctx.deps.launcher || ctx.deps.detect || ctx.deps.executableVersion
+    ? {
+        ...(ctx.deps.launcher ? { launcher: ctx.deps.launcher } : {}),
+        ...(ctx.deps.detect ? { detect: ctx.deps.detect } : {}),
+        ...(ctx.deps.executableVersion ? { executableVersion: ctx.deps.executableVersion } : {}),
+      }
+    : undefined;
+}
+
+/**
+ * One full-mode session of a profile, closed straight away: its applied report. The session gets a fresh temporary
+ * sessions directory (which holds the user-data-dir), removed afterwards.
+ */
+async function fullSessionReport(
+  ctx: CliContext,
+  id: string,
+  options: { headless: boolean; executablePath: string | undefined; host: Record<string, string> | undefined },
+) {
+  const hooks = launchHooks(ctx);
+  const sessionsDir = await mkdtemp(path.join(os.tmpdir(), 'devicelab-parity-'));
+  try {
+    const cliConfig: DeviceLabConfig = {
+      ...ctx.cliConfig,
+      engine: 'full',
+      full: {
+        headless: options.headless,
+        sessionsDir,
+        ...(options.executablePath === undefined ? {} : { executablePath: options.executablePath }),
+      },
+    };
+    const env = await launch(id, {
+      cwd: ctx.cwd,
+      env: ctx.env,
+      cliConfig,
+      ...(ctx.flags.config === undefined ? {} : { config: ctx.flags.config }),
+      ...(options.host ? { host: options.host } : {}),
+      ...(hooks ? { hooks } : {}),
+    });
+    return (await env.close()).toJSON();
+  } finally {
+    await rm(sessionsDir, { recursive: true, force: true });
+  }
+}
+
+/** The lite session report of a profile (the session runs in-process and is closed straight away). */
+async function liteSessionReport(ctx: CliContext, id: string) {
+  const liteEnv = await launch(id, {
+    engine: 'lite',
+    cwd: ctx.cwd,
+    env: ctx.env,
+    cliConfig: ctx.cliConfig,
+    ...(ctx.flags.config === undefined ? {} : { config: ctx.flags.config }),
+  });
+  try {
+    return liteEnv.report().toJSON();
+  } finally {
+    await liteEnv.close();
+  }
+}
+
 async function parity(ctx: CliContext, args: string[], values: Values): Promise<number> {
   const out = path.resolve(ctx.cwd, str(values.out) ?? 'reports');
   const executablePath = str(values['executable-path']);
@@ -184,56 +260,15 @@ async function parity(ctx: CliContext, args: string[], values: Values): Promise<
     only === undefined ? b !== undefined && CHROMIUM_BROWSERS.has(b) : b === only,
   );
   if (ids.length === 0) throw new UsageError('no profiles to compare', parityUsage);
-  const hooks =
-    ctx.deps.launcher || ctx.deps.detect || ctx.deps.executableVersion
-      ? {
-          ...(ctx.deps.launcher ? { launcher: ctx.deps.launcher } : {}),
-          ...(ctx.deps.detect ? { detect: ctx.deps.detect } : {}),
-          ...(ctx.deps.executableVersion ? { executableVersion: ctx.deps.executableVersion } : {}),
-        }
-      : undefined;
-
   const reports: EngineParityReport[] = [];
   const failed: { id: string; error: string }[] = [];
   for (const id of ids) {
     ctx.info(`parity ${id}`);
     try {
-      const fullRun = async () => {
-        const sessionsDir = await mkdtemp(path.join(os.tmpdir(), 'devicelab-parity-'));
-        try {
-          const cliConfig: DeviceLabConfig = {
-            ...ctx.cliConfig,
-            engine: 'full',
-            full: { headless, sessionsDir, ...(executablePath === undefined ? {} : { executablePath }) },
-          };
-          const env = await launch(id, {
-            cwd: ctx.cwd,
-            env: ctx.env,
-            cliConfig,
-            ...(ctx.flags.config === undefined ? {} : { config: ctx.flags.config }),
-            ...(host ? { host } : {}),
-            ...(hooks ? { hooks } : {}),
-          });
-          return (await env.close()).toJSON();
-        } finally {
-          await rm(sessionsDir, { recursive: true, force: true });
-        }
-      };
+      const fullRun = () => fullSessionReport(ctx, id, { headless, executablePath, host });
       const full = await fullRun();
       const fullRepeat = await fullRun();
-      const liteEnv = await launch(id, {
-        engine: 'lite',
-        cwd: ctx.cwd,
-        env: ctx.env,
-        cliConfig: ctx.cliConfig,
-        ...(ctx.flags.config === undefined ? {} : { config: ctx.flags.config }),
-      });
-      let lite: ReturnType<ReturnType<typeof liteEnv.report>['toJSON']>;
-      try {
-        lite = liteEnv.report().toJSON();
-      } finally {
-        await liteEnv.close();
-      }
+      const lite = await liteSessionReport(ctx, id);
       reports.push(engineParityReport(lite, full, { fullRepeat }));
     } catch (e) {
       failed.push({ id, error: (e as Error).message });
@@ -393,6 +428,169 @@ async function accuracy(ctx: CliContext, args: string[], values: Values): Promis
   return 0;
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// Capability matrix
+// ---------------------------------------------------------------------------------------------------------------
+
+/** Every profile in the repository except the base profiles (`-base` ids or the `base` tag). */
+async function deviceProfileIds(ctx: CliContext): Promise<string[]> {
+  const repo = await ctx.repository();
+  const out: string[] = [];
+  for (const id of repo.listProfiles().sort()) {
+    const { profile } = await repo.getProfile(id);
+    if (!isBaseProfile(id, (profile as { tags?: unknown }).tags)) out.push(id);
+  }
+  return out;
+}
+
+/**
+ * Applied reports of real-browser sessions saved under `dir`: JSON files holding an applied report (as
+ * `devicelab launch --json` prints on close) or `{ report }`. Only full-mode session reports are used.
+ */
+async function readSessionReports(ctx: CliContext, dir: string): Promise<MatrixReportInput[]> {
+  let files: string[];
+  try {
+    files = (await readdir(dir)).filter((f) => f.endsWith('.json')).sort();
+  } catch {
+    throw new UsageError(`cannot read the reports directory ${dir}`, matrixUsage);
+  }
+  const out: MatrixReportInput[] = [];
+  for (const f of files) {
+    let raw: unknown;
+    try {
+      raw = JSON.parse(await readFile(path.join(dir, f), 'utf8'));
+    } catch {
+      ctx.info(`skipped ${f}: not JSON`);
+      continue;
+    }
+    const doc = ((raw as { report?: unknown })?.report ?? raw) as Partial<MatrixReportInput> & { kind?: string };
+    if (doc?.kind !== 'devicelab-applied-report' || doc.phase !== 'session' || doc.engine?.kind !== 'full') {
+      ctx.info(`skipped ${f}: not the applied report of a full-mode session`);
+      continue;
+    }
+    out.push(doc as MatrixReportInput);
+  }
+  return out;
+}
+
+async function matrix(ctx: CliContext, args: string[], values: Values): Promise<number> {
+  const out = path.resolve(ctx.cwd, str(values.out) ?? 'reports');
+  const executablePath = str(values['executable-path']);
+  const reportsDir = str(values.reports);
+  const only = str(values.browser);
+  if (only !== undefined && executablePath === undefined) {
+    throw new UsageError('--browser selects the profiles to run on --executable-path; give both', matrixUsage);
+  }
+  const host = hostFromFlags(values);
+  const ids = args.length ? [...args] : await deviceProfileIds(ctx);
+  if (ids.length === 0) throw new UsageError('no profiles', matrixUsage);
+
+  const reports: MatrixReportInput[] = [];
+  const sessions: string[] = [];
+  for (const id of ids) {
+    ctx.info(`matrix ${id}`);
+    const res = await resolveForCommand(ctx, id, { check: false });
+    const value = res.resolved.value as { browser?: { name?: string }; os?: { name?: string; arch?: string } };
+    // Planned for a host of the profile's own OS (plans/08: OS-matched reference hosts), so the plan does not depend
+    // on the machine that generates the matrix. No host GPU: GPU fields are planned as on a host without the card.
+    const planHost: Record<string, string> = {
+      os: value.os?.name ?? 'windows',
+      arch: value.os?.arch ?? 'x64',
+      ...(host ?? {}),
+    };
+    const planned = await launch(id, {
+      dryRun: true,
+      engine: 'full',
+      cwd: ctx.cwd,
+      env: ctx.env,
+      cliConfig: ctx.cliConfig,
+      ...(ctx.flags.config === undefined ? {} : { config: ctx.flags.config }),
+      host: planHost,
+    });
+    reports.push(planned.report().toJSON());
+    reports.push(await liteSessionReport(ctx, id));
+    const browser = value.browser?.name;
+    const runs = only === undefined ? browser !== undefined && CHROMIUM_BROWSERS.has(browser) : browser === only;
+    if (executablePath !== undefined && runs) {
+      reports.push(await fullSessionReport(ctx, id, { headless: values.headed !== true, executablePath, host }));
+      sessions.push(id);
+    }
+  }
+  const ran = sessions.length;
+  if (reportsDir !== undefined) {
+    for (const r of await readSessionReports(ctx, path.resolve(ctx.cwd, reportsDir))) {
+      if (!ids.includes(r.profile.id)) {
+        ctx.info(`skipped the session report of ${r.profile.id}: not one of the profiles`);
+        continue;
+      }
+      if (sessions.includes(r.profile.id)) {
+        throw new UsageError(`${r.profile.id} has a saved session report and a session on --executable-path`);
+      }
+      reports.push(r);
+      sessions.push(r.profile.id);
+    }
+  }
+
+  const saved = sessions.length - ran;
+  const how = [
+    ran
+      ? `${ran} from \`devicelab report matrix --executable-path\` (${values.headed === true ? 'headed' : 'headless'}, a fresh temporary user-data-dir per session, removed afterwards)`
+      : '',
+    saved ? `${saved} from saved applied reports` : '',
+  ].filter(Boolean);
+  const m = capabilityMatrix(reports, {
+    generated: today(),
+    engineNotes: {
+      'full-planned': host
+        ? 'Planned for the host given by the --host-* flags.'
+        : "Planned for a host of the profile's own OS with no GPU given, so the GPU rendering and video fields are planned host-limited.",
+      ...(how.length ? { 'full-session': `Sessions: ${how.join('; ')}.` } : {}),
+    },
+  });
+  const dir = path.join(out, 'capability-matrix');
+  await rm(dir, { recursive: true, force: true });
+  await writeJson(path.join(dir, 'capability-matrix.json'), redact(matrixIndex(m), ctx.cwd));
+  for (const p of m.profiles) {
+    await writeJson(
+      path.join(dir, 'profiles', `${safeName(p.id)}.json`),
+      redact(profileMatrixDocument(m, p.id), ctx.cwd),
+    );
+  }
+  await writeText(path.join(dir, 'README.md'), redact(matrixMarkdown(m), ctx.cwd));
+
+  if (ctx.flags.json) {
+    ctx.json({
+      profiles: m.profiles.length,
+      fields: Object.keys(m.fields).length,
+      engines: m.engines.map((e) => ({
+        id: e.id,
+        verified: e.verified,
+        profiles: e.profiles,
+        counts: m.summary[e.id]?.counts,
+        reasons: m.summary[e.id]?.reasons,
+      })),
+    });
+  } else {
+    ctx.out(
+      table([
+        ['engine', 'profiles', 'cells', ...m.statuses, 'top reasons'],
+        ...m.engines.map((e) => {
+          const s = m.summary[e.id];
+          return [
+            `${e.label}${e.verified ? '' : ' (not verified)'}`,
+            String(e.profiles),
+            String(s?.cells ?? 0),
+            ...m.statuses.map((st) => String(s?.counts[st] ?? 0)),
+            (s?.reasons ?? []).map((r) => `${r.code} ${r.count}`).join(', '),
+          ];
+        }),
+      ]),
+    );
+    ctx.info(`wrote ${path.relative(ctx.cwd, dir) || dir}`);
+  }
+  return 0;
+}
+
 const REPORT_OPTIONS = {
   out: { type: 'string' },
   description: { type: 'string' },
@@ -425,4 +623,21 @@ export const reportAccuracyCommand: Command = {
     'include-inferred': { type: 'boolean' },
   },
   run: (ctx, args, values) => accuracy(ctx, args, values),
+};
+
+export const reportMatrixCommand: Command = {
+  name: 'report matrix',
+  summary:
+    'Regenerate the capability matrix (ADR 10 statuses per profile and engine, with reason codes) under reports/capability-matrix',
+  usage: matrixUsage,
+  args: [0, Number.POSITIVE_INFINITY],
+  options: {
+    ...HOST_OPTIONS,
+    out: { type: 'string' },
+    reports: { type: 'string' },
+    browser: { type: 'string' },
+    'executable-path': { type: 'string' },
+    headed: { type: 'boolean' },
+  },
+  run: (ctx, args, values) => matrix(ctx, args, values),
 };

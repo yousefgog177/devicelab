@@ -7,7 +7,8 @@
 //
 // Usage (standalone, for opening the kit in a browser by hand):
 //   node research/gpu-dataset/capture-kit/serve.mjs [--port 8787]      -> prints http://127.0.0.1:<port>/probe.html
-// Used by run-cdp.mjs --serve (imported; a free port is chosen).
+// Used by run-cdp.mjs --serve and by devicelab's session capture (packages/devicelab/src/capture.ts), imported; a free
+// port is chosen.
 // Kit 0.3.0: also serves the DOM reference scenes, /scenes/<scene>.html from the scenes/ folder (run-cdp.mjs --scenes).
 //
 // Privacy: binds to the loopback interface only, serves an allow-list (the two page files and scenes/<lowercase id>.html),
@@ -43,7 +44,9 @@ export function startServer({ port = 0, host = '127.0.0.1' } = {}) {
     server.once('error', reject);
     server.listen(port, host, () => {
       const a = server.address();
-      resolve({ server, port: a.port, origin: `http://${host}:${a.port}`, close: () => new Promise((r) => server.close(() => r())) });
+      // close() also drops open connections: a browser that is still running keeps speculative (preconnected) sockets
+      // open, and server.close() alone would wait for them until the request timeout (300 s)
+      resolve({ server, port: a.port, origin: `http://${host}:${a.port}`, close: () => new Promise((r) => { server.close(() => r()); server.closeAllConnections(); }) });
     });
   });
 }

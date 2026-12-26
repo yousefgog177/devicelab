@@ -5,6 +5,7 @@
 # Not part of CI: browser-based captures (the GPU dataset pilot captures, harvest runs) and the devicelab
 # Chromium build. Both need a real GPU host / large build machine and run on self-hosted hardware, not on
 # GitHub-hosted runners. CI only validates the captures and records already committed under research/.
+# Real-browser tests are opt-in (DEVICELAB_E2E=1) and stay off here; they skip themselves when it is not '1'.
 # See docs/adr/notes/ci.md.
 
 name: CI
@@ -23,6 +24,8 @@ concurrency:
 env:
   COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
   TURBO_TELEMETRY_DISABLED: '1'
+  # Real-browser tests off (they need installed browsers and a GPU host).
+  DEVICELAB_E2E: '0'
 
 jobs:
   ci:
@@ -50,8 +53,10 @@ jobs:
           cache: npm
           cache-dependency-path: tools/collectors/package-lock.json
 
+      # The corepack bundled with Node can lag behind the pnpm release signing keys; the current one knows them.
       - name: Enable corepack (pnpm from the packageManager field)
         run: |
+          npm install --global corepack@latest
           corepack enable
           pnpm --version
 
@@ -76,19 +81,59 @@ jobs:
             turbo-${{ runner.os }}-node${{ matrix.node }}-
 
       - name: Install workspace dependencies
+        id: install
         run: pnpm install --frozen-lockfile
 
       # Before the Turborepo run: @devicelab/submissions loads tools/collectors/gpu-dataset/check-capture.mjs,
       # which resolves ajv from tools/collectors/node_modules.
       - name: Install research collector dependencies
+        id: collectors
         working-directory: tools/collectors
         run: npm ci --ignore-scripts
 
+      # @devicelab/netlab issues its test certificates with openssl; explicit validity dates (the expired and
+      # not-yet-valid scenarios) use `-not_before` / `-not_after`, which need OpenSSL 3.4 or newer. On Windows
+      # netlab uses the copy that ships with Git for Windows; on Linux the system one, which may be older.
+      - name: OpenSSL 3.4 or newer for the netlab tests
+        run: |
+          ok() { printf '3.4.0\n%s\n' "$1" | sort -V -C; }
+          exe=openssl
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            # The same lookup as findOpenssl() in packages/netlab/src/pki.ts.
+            for c in "/c/Program Files/Git/usr/bin/openssl.exe" "/c/Program Files/Git/mingw64/bin/openssl.exe"; do
+              if [ -f "$c" ]; then exe=$c; break; fi
+            done
+          fi
+          v=$("$exe" version | awk '{print $2}')
+          echo "openssl $v ($exe)"
+          if ok "$v"; then exit 0; fi
+          if [ "$RUNNER_OS" != "Linux" ]; then
+            echo "::error::openssl $v is older than 3.4; netlab's certificate tests need -not_before/-not_after"
+            exit 1
+          fi
+          brew=/home/linuxbrew/.linuxbrew/bin/brew
+          HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 "$brew" install --quiet openssl@3
+          bin="$("$brew" --prefix openssl@3)/bin"
+          v=$("$bin/openssl" version | awk '{print $2}')
+          echo "openssl $v ($bin/openssl)"
+          ok "$v" || { echo "::error::Homebrew openssl $v is older than 3.4"; exit 1; }
+          echo "$bin" >> "$GITHUB_PATH"
+
       - name: Build, test, typecheck
+        id: build
         run: pnpm turbo run build test typecheck
 
+      # The checks below run even when an earlier check failed, so one run reports every problem.
       - name: Lint and format check (Biome)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: pnpm exec biome check .
 
       - name: Research data checks (GPU dataset schemas)
+        if: ${{ !cancelled() && steps.collectors.outcome == 'success' }}
         run: node tools/collectors/gpu-dataset/validate.mjs
+
+      # pnpm pack --dry-run per package: dist, README and LICENSE present; no tests, fixtures, sources or maps.
+      # Needs the build output, so it only runs after a successful build.
+      - name: Packaging check
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: pnpm run pack:check

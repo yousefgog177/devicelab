@@ -18,6 +18,11 @@ export interface PlannedCdpCommand {
   fields?: string[];
   /** Only `launch` commands are applied at attach time; `runtime` commands are issued by the test. */
   phase?: 'launch' | 'runtime';
+  /**
+   * The realm kinds a `page` command goes to, when narrower than `applies` (for example a script evaluated only in
+   * workers, whose documents-only counterpart is `Page.addScriptToEvaluateOnNewDocument`).
+   */
+  realms?: readonly RealmKind[];
 }
 
 /** How devicelab groups CDP target types for init. */
@@ -109,7 +114,10 @@ export function planInit(commands: readonly PlannedCdpCommand[], options: InitPl
       const kind = realmKind(targetType);
       const send: PlannedCdpCommand[] = [];
       const skipped: PlannedCdpCommand[] = [];
-      for (const command of perTarget) (applies(command.method, kind) ? send : skipped).push(command);
+      for (const command of perTarget) {
+        const ok = applies(command.method, kind) && (!command.realms || command.realms.includes(kind));
+        (ok ? send : skipped).push(command);
+      }
       return { send, skipped };
     },
   };

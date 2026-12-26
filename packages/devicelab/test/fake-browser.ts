@@ -25,6 +25,13 @@ export interface FakeBrowserOptions {
   ignoreClose?: boolean;
   /** Fail these methods with a protocol error. */
   failMethods?: string[];
+  /** `SystemInfo.getInfo().gpu` (default: one NVIDIA device). */
+  systemInfo?: Record<string, unknown>;
+  /**
+   * What the GPU capture kit's page resolves `window.__devicelabCapture` to (devicelab capture.ts); without it the page
+   * never gets a capture.
+   */
+  kitCapture?: Record<string, unknown>;
 }
 
 export class FakeBrowser implements BrowserProcess {
@@ -153,8 +160,40 @@ export class FakeBrowser implements BrowserProcess {
         return this.reply(m, { frameTree: { frame: { id: `F-${m.sessionId}` } } });
       case 'Page.createIsolatedWorld':
         return this.reply(m, { executionContextId: 7 });
+      case 'SystemInfo.getInfo':
+        return this.reply(m, {
+          gpu: this.opts.systemInfo ?? {
+            devices: [
+              {
+                vendorId: 0x10de,
+                deviceId: 0x2c05,
+                vendorString: '',
+                deviceString: '',
+                driverVendor: 'NVIDIA',
+                driverVersion: '32.0.16.2147',
+              },
+            ],
+            auxAttributes: {},
+            featureStatus: {},
+            driverBugWorkarounds: [],
+          },
+        });
       case 'Runtime.evaluate': {
+        // The capture kit page (devicelab capture.ts): its settle poll, then the capture itself.
+        const expression = m.params.expression as string;
+        if (expression.startsWith('/*devicelab:capture-state*/'))
+          return this.reply(m, { result: { type: 'string', value: this.opts.kitCapture ? 'done' : 'missing' } });
+        if (expression === 'window.__devicelabCapture')
+          return this.reply(m, { result: { type: 'object', value: structuredClone(this.opts.kitCapture) } });
         // The device read-back on devicelab's probe origin (@devicelab/full probe.ts): permissions, then devices.
+        // The GPU values read-back (@devicelab/full gpu-readback.ts): waits for the probe origin, then reads; this
+        // fake browser has no WebGL or WebGPU.
+        if (expression.startsWith('/*devicelab:origin*/')) {
+          const probeOrigin = 'https://probe.devicelab.invalid';
+          const origin = (this.urls.get(m.sessionId ?? '') ?? '').startsWith(probeOrigin) ? probeOrigin : 'null';
+          return this.reply(m, { result: { type: 'object', value: { origin } } });
+        }
+        if (expression.startsWith('/*devicelab:gpu*/')) return this.reply(m, { result: { type: 'object', value: {} } });
         const marker = /^\/\*devicelab:(permissions|devices) (.*?)\*\//.exec(m.params.expression as string);
         if (marker) return this.reply(m, { result: { type: 'object', value: this.deviceValues(m, marker) } });
         return this.reply(m, {

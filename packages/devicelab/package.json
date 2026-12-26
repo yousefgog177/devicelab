@@ -4,7 +4,19 @@
   "private": true,
   "license": "Apache-2.0",
   "description": "The package users install: launch(), defineConfig(), engine loading (plans/02, plans/09)",
+  "homepage": "https://github.com/yousefgog177/devicelab/tree/main/packages/devicelab#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yousefgog177/devicelab.git",
+    "directory": "packages/devicelab"
+  },
+  "bugs": {
+    "url": "https://github.com/yousefgog177/devicelab/issues"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -18,7 +30,9 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "!dist/**/*.map",
+    "!dist/.tsbuildinfo"
   ],
   "scripts": {
     "build": "tsc -b",
@@ -32,7 +46,8 @@
     "@devicelab/graphics": "workspace:*",
     "@devicelab/full": "workspace:*",
     "@devicelab/perf": "workspace:*",
-    "@devicelab/lite": "workspace:*"
+    "@devicelab/lite": "workspace:*",
+    "@devicelab/validate": "workspace:*"
   },
   "devDependencies": {
     "@devicelab/surface": "workspace:*"

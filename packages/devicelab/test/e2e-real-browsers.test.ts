@@ -16,16 +16,24 @@
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdtemp, readdir, rm } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { type BrowserLauncher, type BrowserProcess, nodeLauncher } from '@devicelab/full';
 import { powershellPath } from '@devicelab/perf';
 import type { EvidenceRecord } from '@devicelab/schema';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { type Environment, type FullLaunchOptions, launch, type Report } from '../src/index.js';
+import {
+  type CaptureDocument,
+  type Environment,
+  type FullLaunchOptions,
+  launch,
+  type Report,
+  type SessionCaptureResult,
+} from '../src/index.js';
 import { cleanEnv, PROFILE, repoRoot, repositoryWithTestCameras, TEST_CAMERAS } from './helpers.js';
 
 const E2E = process.env.DEVICELAB_E2E === '1';
@@ -262,13 +270,25 @@ describe.skipIf(!E2E || !existsSync(EDGE))('e2e: launch() on the installed Micro
       expect(version?.observed).toBe(doc.engine.browser.product);
       if (running === env.plan.browser.version) expect(version?.status).toBe('exact');
       else expect(version).toMatchObject({ status: 'approximate', reason: { code: 'version-mismatch' } });
-      // The stock build cannot report the profile GPU at the source: the identity strings are overlay-only, and the
-      // overlay is not part of this session.
-      expect(report.entry('gpu.webgl.unmaskedRenderer')).toMatchObject({
+      // The stock build cannot report the profile GPU at the source: the identity tier's GPU values script
+      // (@devicelab/graphics, installed through the session's init path) sets what the page reads, clamped to what
+      // the browser reports. A page-level component: `reported`, never `exact` (ADR 0010).
+      const renderer = report.entry('gpu.webgl.unmaskedRenderer');
+      expect(view.webgl?.unmaskedRenderer).toBe(renderer?.requested);
+      expect(renderer).toMatchObject({
         expected: 'reported',
-        status: 'unsupported',
-        reason: { code: 'delegate-missing' },
+        status: 'reported',
+        mechanism: 'script-override',
+        verifiedBy: ['probe'],
       });
+      const gpuFields = Object.entries(doc.entries).filter(([f]) => /^gpu\.(webgl2?|webgpu)(\.|$)/.test(f));
+      expect(gpuFields.length).toBeGreaterThan(90);
+      for (const [f, e] of gpuFields) {
+        expect(e.reason?.code, f).not.toBe('delegate-missing');
+        if (e.mechanism === 'script-override') expect(e.status, f).not.toBe('exact');
+        if (e.status === 'approximate') expect(['host-limited', 'unknown-input'], f).toContain(e.reason?.code);
+      }
+      expect(env.plan.args).not.toContain('--force-high-performance-gpu');
       expect(doc.engine.browser.build).toBe('stock');
       expect(doc.phase).toBe('session');
       expect(doc.session.endedAt).toBeTypeOf('string');
@@ -518,6 +538,169 @@ describe.skipIf(!E2E || !existsSync(DEVICELAB_CHROMIUM))(
         // The physical GPU is still the host's.
         expect(report.entry('gpu.ref')?.status).not.toBe('exact');
         expect(report.entry('browser.version')).toMatchObject({ status: 'exact', observed: 'Chrome/159.0.8154.112' });
+      },
+      TIMEOUT,
+    );
+  },
+);
+
+// ---------------------------------------------------------------------------------------------------------------
+// GPU capture through a session (env.capture(): the capture kit in a page of the session, compared with the profile)
+// ---------------------------------------------------------------------------------------------------------------
+
+interface CaptureCheck {
+  loadCheckContext(o?: Record<string, unknown>): { validate: ((c: unknown) => boolean) & { errors?: unknown } };
+  checkCapture(c: unknown, ctx: unknown, o?: Record<string, unknown>): { verdict: string; checks: unknown[] };
+}
+
+/** Captures the session into a temporary folder (removed afterwards) and checks the file like a submission. */
+async function captureAndCheck(env: Environment): Promise<SessionCaptureResult & { written: CaptureDocument }> {
+  const outDir = await mkdtemp(path.join(os.tmpdir(), 'devicelab-e2e-capture-'));
+  try {
+    const result = await env.capture({ out: path.join(outDir, 'capture.json') });
+    const written = JSON.parse(await readFile(path.join(outDir, 'capture.json'), 'utf8')) as CaptureDocument;
+    const kit = (await import(
+      pathToFileURL(path.join(repoRoot, 'tools/collectors/gpu-dataset/check-capture.mjs')).href
+    )) as CaptureCheck;
+    const ctx = kit.loadCheckContext({ corpusDirs: [] });
+    expect(ctx.validate(written), JSON.stringify(ctx.validate.errors)).toBe(true);
+    const checked = kit.checkCapture(written, ctx, { file: path.join(outDir, 'capture.json') });
+    expect(checked.verdict, JSON.stringify(checked.checks)).not.toBe('fail');
+    // Privacy: no session root, user-data-dir, debugging transport, executable, machine or user name in the file.
+    const text = JSON.stringify(written);
+    for (const secret of [env.session?.sessionRoot ?? '', sessionsDir, os.hostname(), os.userInfo().username]) {
+      if (secret.length > 2) expect(text.includes(secret), secret).toBe(false);
+    }
+    const switches = (written.metadata as { launch: { switches: string[] } }).launch.switches;
+    expect(switches.filter((sw) => /^--(user-data-dir|remote-debugging)/.test(sw))).toEqual([]);
+    return { ...result, written };
+  } finally {
+    await rm(outDir, { recursive: true, force: true });
+  }
+}
+
+describe.skipIf(!E2E || !existsSync(EDGE))('e2e: GPU capture through a session on the installed Microsoft Edge', () => {
+  it(
+    `captures ${PROFILE} in the session, compares it with the profile, cites it without promoting overlay entries`,
+    async () => {
+      const launcher = new TrackingLauncher();
+      const env = await launch(PROFILE, options(EDGE, launcher));
+      let result: Awaited<ReturnType<typeof captureAndCheck>>;
+      try {
+        expect(env.plan.gpu.tier).toBe('identity');
+        result = await captureAndCheck(env);
+      } finally {
+        await closeAndCheck(env, launcher);
+      }
+      const { capture, compare, summary } = result;
+      expect(capture.schemaVersion).toBe('0.2.1');
+      expect(capture.metadata?.browser?.name).toBe('edge');
+      expect((capture.metadata as { launch: { pageOrigin: string } }).launch.pageOrigin).toBe(
+        'http-loopback-coop-coep',
+      );
+      expect(capture.browserCapture?.layers?.A?.webgl2?.unmaskedRenderer).toBeTypeOf('string');
+      const c = compare?.captures[0];
+      expect(c).toBeDefined();
+      // A stock build: no profile switch; the host's GPU is what the page sees.
+      expect(c?.preconditions.find((p) => p.check === 'profile-switch')?.ok).toBe(false);
+      const report = env.report();
+      expectHonestStatuses(report);
+      const doc = report.toJSON();
+      expect(doc.captures?.[0]?.compare?.verdict).toBe(c?.verdict);
+      expect(doc.evidence.filter((r) => r.id.startsWith('ev_capture_')).length).toBe(summary.evidence.length);
+      // The GPU values script sets the identity strings the page (and so the kit) reads: `reported`, with evidence.
+      expect(report.entry('gpu.webgl.unmaskedRenderer')).toMatchObject({
+        status: 'reported',
+        verifiedBy: ['probe'],
+      });
+      expect(report.entry('gpu.webgl.unmaskedRenderer')?.observed).toBe(
+        capture.browserCapture?.layers?.A?.webgl2?.unmaskedRenderer,
+      );
+      expect(summary.entries.filter((e) => e.from !== 'exact' && e.to === 'exact')).toEqual([]);
+      // gpu.powerPreference no longer adds --force-high-performance-gpu on a host of unknown GPU count, so the
+      // browser's workaround list has no force_high_performance_gpu the real device lacks.
+      expect(env.plan.args).not.toContain('--force-high-performance-gpu');
+      if (c?.sameModel) {
+        expect(c.fields.find((f) => f.path === 'decisions.driverBugWorkarounds')?.status).toBe('match');
+        // The profile's card is the host's (the RTX 5070 Ti reference host): nothing gates the comparison.
+        expect(compare?.aggregate.failingFields.map((f) => f.split('#')[1])).toEqual([]);
+        expect(c.verdict).not.toBe('fail');
+        expect(c.counts.match).toBeGreaterThan(140);
+      } else {
+        expect(c?.verdict).toBe('fail');
+      }
+    },
+    TIMEOUT,
+  );
+});
+
+describe.skipIf(!E2E || !existsSync(DEVICELAB_CHROMIUM))(
+  'e2e: GPU capture through a session on the devicelab Chromium build (RTX 5080 profile)',
+  () => {
+    const profile = {
+      id: 'e2e-win11-chromium-rtx5080',
+      extends: 'example-win11-chromium-base',
+      browser: { name: 'chromium', version: '159.0.8154.112' },
+      gpu: { ref: 'gpu/nvidia-rtx-5080', backend: 'd3d11' },
+    } as const;
+
+    it(
+      'the capture shows the RTX 5080 identity and capabilities; groups whose fields all match become exact',
+      async () => {
+        const launcher = new TrackingLauncher();
+        const env = await launch(
+          profile,
+          options(DEVICELAB_CHROMIUM, launcher, { full: { build: 'devicelab-chromium' } }),
+        );
+        let result: Awaited<ReturnType<typeof captureAndCheck>>;
+        try {
+          expect(env.plan.gpu.tier).toBe('native');
+          result = await captureAndCheck(env);
+        } finally {
+          await closeAndCheck(env, launcher);
+        }
+        const { capture, compare, summary } = result;
+        const md = capture.metadata as Record<string, Record<string, unknown>>;
+        // The page and SystemInfo show the profile GPU (0x2C02); the host GPU comes from the native part.
+        expect(capture.browserCapture?.layers?.A?.webgl2?.unmaskedRenderer).toContain('RTX 5080 (0x00002C02)');
+        expect(md.gpu?.pciDevice).toBe('0x2c02');
+        expect((md.host?.gpu as { source?: string } | undefined)?.source).toBe('native');
+        expect(md.profile).toMatchObject({ switch: '--envbuild-gpu-profile', sha256Of: 'switch value' });
+        const c = compare?.captures[0];
+        expect(c?.preconditions.every((p) => p.ok)).toBe(true);
+        const byPath = new Map(c?.fields.map((f) => [f.path, f.status]));
+        for (const p of ['identity.webgl.unmaskedRenderer', 'identity.webgl.unmaskedVendor', 'identity.pci'])
+          expect(byPath.get(p), p).toBe('match');
+        // What the build does not take from the profile (observed on the RTX 5070 Ti host with Chromium 159): the
+        // trees_in_viz feature status and HEVC hardware encoding are the build's and the host's.
+        const failing = (compare?.aggregate.failingFields ?? []).map((f) => f.split('#')[1]);
+        expect(
+          failing.filter(
+            (f) => !['decisions.featureStatus', 'media.encodingInfo', 'media.videoEncoderConfig'].includes(f as string),
+          ),
+        ).toEqual([]);
+
+        const report = env.report();
+        expectHonestStatuses(report);
+        const effects = new Map(summary.entries.map((e) => [e.field, e]));
+        for (const field of ['gpu.webgl', 'gpu.webgl2', 'gpu.webgpu', 'gpu.decisions']) {
+          const effect = effects.get(field);
+          expect(effect, field).toBeDefined();
+          const entry = report.entry(field);
+          if (effect?.matched === effect?.fields) {
+            expect(entry, field).toMatchObject({ status: 'exact', verifiedBy: ['probe'] });
+            expect(
+              entry?.evidence?.some((id) => id.startsWith('ev_capture_')),
+              field,
+            ).toBe(true);
+          } else {
+            expect(entry?.status, field).toBe('approximate');
+            expect(entry?.deviation, field).toMatch(/GPU capture/);
+          }
+        }
+        expect(report.entry('gpu.webgl2')?.status).toBe('exact');
+        expect(report.entry('gpu.webgl.unmaskedRenderer')).toMatchObject({ status: 'exact', basis: 'inferred' });
+        expect(report.entry('gpu.ref')?.status).not.toBe('exact');
       },
       TIMEOUT,
     );

@@ -56,13 +56,16 @@ Every finished item leaves the repo green, so the work can stop at any moment an
 | H3 | `launch({ engine: 'lite' })` and a shared package for helpers both engines use | **done**: `launch(profile, { engine: 'lite' })` returns the same environment members and report format as full mode; shared helpers moved to `@devicelab/surface`, so lite no longer depends on full. Lite runs only through the launch option for now (the CLI shows full plans only) |
 | H4 | First parity (lite vs full) and accuracy (full vs real hardware) reports | **done**: `reports/parity` and `reports/accuracy` with `devicelab report parity|accuracy`. Partial scores only; most areas aren't measured yet, and the summaries say so |
 | H5 | CPU calibration runner | **done**: 14-workload suite (dom, js, graphics) in Edge with bootstrap intervals; `devicelab perf calibrate` and `perf plan --calibration`; this host's combined score is steady within about ±4%. The repo's CPU parts have no benchmark scores, so their throttle stays `unsupported` / `no-evidence` |
-| H6 | Capability matrix generator | queued |
+| H6 | Capability matrix generator | **done**: `reports/capability-matrix/` with `devicelab report matrix`; planned, real-Edge and lite columns. It shows the real-session gap fixed by H15 |
 | H7 | validate adopts schema `Basis`/`Fidelity`; per-efficiency-class CPU frequency caps | **done**: validate's types derive from the schema; hybrid hosts get `PROCFREQMAX1` / `PROCTHROTTLEMAX1` too |
 | H8 | Firefox browser part from the research data, plus the 4th Linux profile (Ubuntu + Firefox) | **done**: Firefox part (no client hints, unknowns listed), `ubuntu-24-04-firefox-1080p` (M1 Linux: 4 of 4), a Windows Firefox profile without a theme part, 3 new browser-coherence rules, a Firefox planner fix |
-| H9 | Harvest probe through `launch()`: the capture kit's probe page run in a full-mode session, compared against the profile | queued |
+| H9 | Harvest probe through `launch()`: the capture kit's probe page run in a full-mode session, compared against the profile | **done**: `env.capture()` and `devicelab launch --capture`; the comparison is attached to the report as evidence. Patched build: `gpu.webgl`, `webgl2` and `webgpu` become `exact` |
 | H10 | Evidence store (ADR 10): evidence records kept with reports, plus `stale-evidence` | **done**: `@devicelab/evidence` (content-addressed file store, current/stale rule, status upgrade and downgrade). Not yet wired into `launch()` |
-| H11 | Lite engine L2 spike, day 0: Rust toolchain and the vendored crates (downloads, pausable), then the ADR 4 spike steps | queued, after the tasks that need no downloads |
-| H12 | Firefox over WebDriver BiDi in full mode (needs a Firefox download, about 100 MB) | queued, after H11 starts |
+| H11 | Lite engine L2 spike, day 0: Rust toolchain and the vendored crates (downloads, pausable), then the ADR 4 spike steps | waiting for the owner's OK on the download (a few hundred MB) |
+| H12 | Firefox over WebDriver BiDi in full mode (needs a Firefox download, about 100 MB) | waiting for the owner's OK on the download |
+| H13 | Wire the evidence store into `launch()` (store session evidence, reuse current evidence, mark stale) | queued, after H9 |
+| H14 | CI on Linux and packaging checks (release engineering groundwork, J10) | **done**: CI on Ubuntu and Windows (OpenSSL 3.4+ step for the netlab certificates, LF via `.gitattributes`), `pnpm run pack:check` (16/16), package metadata and READMEs. The devicelab tests that assumed Windows paths are fixed |
+| H15 | Real sessions: load the GPU values component so WebGL and WebGPU fields stop being `delegate-missing` on stock browsers, with honest statuses; plan `--force-high-performance-gpu` only when needed | **done**: on real Edge the page reads the profile's WebGL, WebGL 2 and WebGPU values, clamped to the host (`host-limited` where lower); in the capability matrix, `delegate-missing` in sessions fell from 1,572 to 144; the power switch is planned only on multi-GPU hosts |
 
 After H12 the work continues toward v1.0, in this order :
 
@@ -70,7 +73,7 @@ After H12 the work continues toward v1.0, in this order :
 |---|---|
 | J1 | Lite L2 after the spike: CSS cascade on Stylo through the native core, computed values against Chrome's `getComputedStyle` |
 | J2 | Lite L2 layout: block, flex and grid on Taffy, then inline and text with the profile's fonts; geometry checked against full mode |
-| J3 | Network lab v2: HTTP/3 and QUIC, ECH, fault injection, socket shaping |
+| J3 | Network lab v2: HTTP/3 and QUIC, ECH, fault injection, socket shaping (running) |
 | J4 | Spec test runners: web-platform-tests subsets (dom, html/syntax, webidl, css) in both engines, with agreement scores |
 | J5 | More GPU parts from public data: Intel integrated GPUs for the laptop profiles, AMD; Vulkan and GL backend data for Linux profiles | **done (Windows D3D11)**: inferred records and parts for Intel Iris Xe, Intel Arc (Meteor Lake) and AMD RX 7600 from PCI IDs, ANGLE and Dawn data; low-confidence caps labelled as such; the 4 Intel laptop profiles now have a GPU. Linux backends still open |
 | J6 | Community submission service: server code, hosted kit page, review flow (hosting, key and consent text are owner items) | **done (local)**: runs end to end on 127.0.0.1 (`node packages/submissions/dist/cli.js serve --dir .local-data`); privacy checks on values, key revocation, reviewer commands, export with a 3-submission minimum, daily retention. Owner items: hosting, the real signing key, legal review of `consent/v1.md` |
@@ -88,6 +91,8 @@ The README progress figures get updated after these land.
 3. Community submission service: hosting, signing key, consent text.
 
 ## Follow-ups
+
+- **Patched Chromium, next rebuild:** three values aren't taken from the profile yet: the `trees_in_viz` feature status, HEVC hardware encoding support, and CDP SystemInfo `deviceString` (still the host card's name). Fix them in the patches and rebuild when a rebuild happens anyway.
 
 - **Windows:** map DXGI driver versions to the Vulkan driver version.
 - **Profile resolve speed:** final validation re-checks the 180 KB GPU section, and `@devicelab/schema` takes about 170 ms to load.

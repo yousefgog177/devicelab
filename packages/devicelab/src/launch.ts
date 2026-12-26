@@ -44,6 +44,14 @@ import type { WindowsJobOptions } from '@devicelab/perf';
 import type { Repository, Resolution } from '@devicelab/profiles';
 import type { ProfileLayer } from '@devicelab/schema';
 import {
+  applyCaptureEvidence,
+  type CaptureDocument,
+  type CaptureOptions,
+  captureSessionGpu,
+  compareSessionCapture,
+  type SessionCaptureResult,
+} from './capture.js';
+import {
   type ClockMode,
   type DeviceLabConfig,
   type EngineChoice,
@@ -119,6 +127,8 @@ export interface LaunchOptions {
   /**
    * The host the session runs on, for planning: this machine by default (without a GPU, so the GPU plan uses the
    * identity tier). `gpu` takes a `HostGpu` or `vendor:device[:driver]` (`0x10de:0x2c05:32.0.16.2147`).
+   * `gpuCount` is the number of GPU adapters (unknown by default): only with more than one does a high-performance
+   * profile get `--force-high-performance-gpu`.
    * `memoryGB` (default `os.totalmem()`) and `admin` (whether the agent that would run the GPU clock commands is
    * elevated; default unknown) feed the performance plan only.
    */
@@ -206,6 +216,14 @@ export interface Environment extends AsyncDisposable {
   readonly session: FullSession | undefined;
   /** Opens a page with the profile applied before it runs. Throws in a dry run. */
   newPage(url?: string): Promise<PageHandle>;
+  /**
+   * GPU capture of the session (capture.ts): runs the capture kit (research/gpu-dataset/capture-kit) in a new page of
+   * the session, served on loopback with the cross-origin isolation headers, returns the capture in the kit's format,
+   * compares it with the profile through @devicelab/validate, and adds the comparison to the report: evidence records
+   * (kind `probe`) for the entries the compared fields belong to, and a summary in `report().toJSON().captures`. An
+   * entry becomes `exact` only when every profile field it covers matched. Throws in a dry run.
+   */
+  capture(options?: CaptureOptions): Promise<SessionCaptureResult>;
   /** The applied report. */
   report(): Report;
   /** Closes the browser and removes the session root; returns the final report. Idempotent. */
@@ -316,6 +334,7 @@ function planningHost(host: LaunchOptions['host']): HostInfo {
   const out: HostInfo = { os: host?.os ?? detected.os, arch: host?.arch ?? detected.arch };
   if (host?.osVersion !== undefined) out.osVersion = host.osVersion;
   if (host?.logicalCpus !== undefined) out.logicalCpus = host.logicalCpus;
+  if (host?.gpuCount !== undefined) out.gpuCount = host.gpuCount;
   if (host?.gpu !== undefined) out.gpu = typeof host.gpu === 'string' ? parseHostGpu(host.gpu) : host.gpu;
   return out;
 }
@@ -600,6 +619,11 @@ function dryRunEnvironment(
         fix: 'launch without dryRun to start the browser',
       });
     },
+    capture: async () => {
+      throw devicelabError('EB_BROWSER_LAUNCH', 'a dry-run environment has no browser to capture', {
+        fix: 'launch without dryRun to start the browser',
+      });
+    },
     report: () => report,
     close: async () => report,
     [Symbol.asyncDispose]: async () => undefined,
@@ -625,19 +649,33 @@ function sessionEnvironment(
     entries: perfReportEntries(plan.performance, profile, 'session', applied),
     ...(applied ? { evidence: perfEvidence(applied, profileHash(profile)), applied: perfAppliedSummary(applied) } : {}),
   };
-  const build = () =>
-    new Report(
-      buildReportDocument({
-        resolution: profile,
-        plan,
-        engine,
-        config,
-        session: session.report(),
-        executablePath: found.executablePath,
-        warnings,
-        performance,
-      }),
-    );
+  // GPU captures (env.capture()); their evidence is added to every report built afterwards, in capture order.
+  const captures: {
+    capture: CaptureDocument;
+    compare: SessionCaptureResult['compare'];
+    file?: string;
+    compareError?: string;
+  }[] = [];
+  const buildDocument = () => {
+    const doc = buildReportDocument({
+      resolution: profile,
+      plan,
+      engine,
+      config,
+      session: session.report(),
+      executablePath: found.executablePath,
+      warnings,
+      performance,
+    });
+    let next = 1;
+    const summaries = captures.map((c) => {
+      const s = applyCaptureEvidence(doc, c, next);
+      next += s.evidence.length;
+      return s;
+    });
+    return { doc, summaries };
+  };
+  const build = () => new Report(buildDocument().doc);
   let closing: Promise<Report> | undefined;
   const close = () => {
     closing ??= session.close().then(build);
@@ -653,6 +691,27 @@ function sessionEnvironment(
     config,
     session,
     newPage: (url) => session.newPage(url),
+    capture: async (options = {}) => {
+      if (closing) {
+        throw devicelabError('EB_BROWSER_LAUNCH', 'the session is closed', { fix: 'capture before close()' });
+      }
+      const { capture, file } = await captureSessionGpu(session, plan, { ...options, profileId: profile.id });
+      let compare: SessionCaptureResult['compare'];
+      let compareError: string | undefined;
+      try {
+        compare = compareSessionCapture(capture, profile, plan, file);
+      } catch (e) {
+        compareError = (e as Error).message;
+      }
+      captures.push({
+        capture,
+        compare,
+        ...(file === undefined ? {} : { file }),
+        ...(compareError === undefined ? {} : { compareError }),
+      });
+      const summary = buildDocument().summaries.at(-1) as SessionCaptureResult['summary'];
+      return { capture, compare, ...(file === undefined ? {} : { file }), summary };
+    },
     report: build,
     close,
     [Symbol.asyncDispose]: async () => {

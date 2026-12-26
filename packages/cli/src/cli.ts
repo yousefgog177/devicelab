@@ -22,7 +22,7 @@ import { partShow, partWhereUsed } from './commands/part.js';
 import { perfPlan } from './commands/perf.js';
 import { perfCalibrate } from './commands/perf-calibrate.js';
 import { profileCheck, profileMatrix, profileResolve, profileShow } from './commands/profile.js';
-import { reportAccuracyCommand, reportParityCommand } from './commands/report.js';
+import { reportAccuracyCommand, reportMatrixCommand, reportParityCommand } from './commands/report.js';
 import type { Command, Values } from './commands/shared.js';
 import { CliContext, type CliDeps, type CliIo, UsageError } from './context.js';
 
@@ -43,6 +43,7 @@ export const COMMANDS: readonly Command[] = [
   netlabRun,
   reportParityCommand,
   reportAccuracyCommand,
+  reportMatrixCommand,
 ];
 
 const GLOBAL_OPTIONS: ParseArgsOptionsConfig = {

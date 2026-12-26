@@ -4,7 +4,19 @@
   "private": true,
   "license": "Apache-2.0",
   "description": "The platform surface per browser version that both engines present (plans/02 \"Packages\"): User-Agent string and client hints, navigator.platform, the Device Memory clamp, CSS screen size, pinned browser versions",
+  "homepage": "https://github.com/yousefgog177/devicelab/tree/main/packages/surface#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yousefgog177/devicelab.git",
+    "directory": "packages/surface"
+  },
+  "bugs": {
+    "url": "https://github.com/yousefgog177/devicelab/issues"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -14,7 +26,9 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "!dist/**/*.map",
+    "!dist/.tsbuildinfo"
   ],
   "scripts": {
     "build": "tsc -b",

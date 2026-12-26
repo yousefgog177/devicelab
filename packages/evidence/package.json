@@ -4,7 +4,19 @@
   "private": true,
   "license": "Apache-2.0",
   "description": "Evidence store: content-addressed verification records, the current-versus-stale rule and report status reuse (docs/adr/0010-applied-report-statuses-mechanisms-evidence.md section 4, plans/08-validation.md \"Result store and the evidence model\")",
+  "homepage": "https://github.com/yousefgog177/devicelab/tree/main/packages/evidence#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yousefgog177/devicelab.git",
+    "directory": "packages/evidence"
+  },
+  "bugs": {
+    "url": "https://github.com/yousefgog177/devicelab/issues"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -14,7 +26,9 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "!dist/**/*.map",
+    "!dist/.tsbuildinfo"
   ],
   "scripts": {
     "build": "tsc -b",
