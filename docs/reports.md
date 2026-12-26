@@ -126,6 +126,16 @@ So an inferred GPU value delivered and read back exactly is `status: exact` (the
 
 Lite mode is in phase L1 (on jsdom). Its report has the same shape, plus feature-area entries (`area.css`, `area.layout`, `area.paint`, `area.canvas2d`, ...) that are `unsupported` with reason `no-mechanism` until phases L2 and L3. Media-query values are `reported`: `matchMedia()` answers from the profile, but style sheet `@media` rules are not evaluated in L1.
 
+### Runtime updates
+
+Each `env.update(patch)` adds a record to the report's `runtimeUpdates` list (`report.runtimeUpdates()`). A record holds:
+- the sequence number, time and source layer (`runtime:<n>`);
+- the patch, and the changed fields with their old and new values;
+- the entries rebuilt and the mechanisms and targets used;
+- the new evidence ids (full mode) and any warnings.
+
+Entries for changed fields name the runtime layer as their source.
+
 ## Evidence
 
 An **evidence record** is one verification observation:

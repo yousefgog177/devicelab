@@ -70,6 +70,18 @@ await env.close();
   - **Typing:** `launch(p, { engine: 'lite' })` returns a `LiteEnvironment`. `launch(p)` and `launch(p, { engine: 'full' })` are typed `Environment`. If a lower layer can select lite for code without an explicit engine, type the options as `LaunchOptions`. The result is then an `AnyEnvironment`: check `env.engine` before using members that only one engine has. Pass `engine: 'full'` to pin full mode.
   - **Command line:** `devicelab launch <profile> --engine lite [--dry-run] [--json]` prints lite's platform values and report entries. Without `--dry-run`, it opens a session in-process, reads the values back and closes. Flags for a browser process (`--executable-path`, `--build`, `--cdp-transport`, `--headed`, `--host-*`, `--capture`) are refused for lite.
 
+### Change values while a session runs
+
+Some fields can change without relaunching: colour scheme and other media features, viewport and orientation, zoom, the languages list, network shaping (including going offline), time zone, permissions, cameras, microphones, geolocation, sensors, battery and touch.
+
+```ts
+await env.update({ theme: { colorScheme: 'dark' }, network: { shaping: { preset: 'offline' } } });
+```
+
+- **Both engines:** works in full mode, in contexts from `env.newContext()`, and in lite mode.
+- **Other fields are refused:** the error names them; pass them to `launch()` instead.
+- **Read back:** full mode reads the changed fields back. The report keeps a history of every update (`report.runtimeUpdates()`).
+
 ## 4. Read the applied report
 
 Every field in the report has a status. A status is `exact` only when the session read the value back and it matched.
