@@ -33,6 +33,10 @@ describe('fixtureLaunchOptions', () => {
     // A lite session needs no browser: it runs unless dryRun is asked for.
     expect(fixtureLaunchOptions({ engine: 'lite' }).dryRun).toBe(false);
     expect(fixtureLaunchOptions({ engine: 'lite', dryRun: true }).dryRun).toBe(true);
+    // Lite selected by a configuration layer (DEVICELAB_ENGINE, the configuration file): a session too.
+    expect(fixtureLaunchOptions({}, 'lite').dryRun).toBe(false);
+    expect(fixtureLaunchOptions({}, 'full').dryRun).toBe(true);
+    expect(fixtureLaunchOptions({ engine: 'full' }, 'lite').dryRun).toBe(true);
   });
 });
 
@@ -64,6 +68,33 @@ describe('devicelabTest', () => {
 
   envTest('does not launch for tests that do not use env', ({ task }) => {
     expect(task.meta.devicelab).toBeUndefined();
+  });
+});
+
+describe('devicelabTest with lite from a configuration layer', () => {
+  describe('DEVICELAB_ENGINE', () => {
+    const liteFromEnv = devicelabTest.override({
+      devicelab: { ...isolated, env: cleanEnv({ DEVICELAB_ENGINE: 'lite' }), profile: PROFILE },
+    });
+    liteFromEnv('DEVICELAB_ENGINE=lite gives the test a lite session', async ({ env, task }) => {
+      if (env.engine !== 'lite') throw new Error(`expected the lite engine, got ${env.engine}`);
+      expect(env.dryRun).toBe(false);
+      const { page } = await env.newPage('<p>hi</p>');
+      expect(await page.evaluate(() => navigator.hardwareConcurrency)).toBe(env.plan.navigator.hardwareConcurrency);
+      const meta = task.meta.devicelab as DeviceLabTaskMeta;
+      expect(meta.report.engine).toMatchObject({ kind: 'lite', selectedBy: 'env' });
+    });
+  });
+
+  describe('configuration file', () => {
+    const liteFromFile = devicelabTest.override({
+      devicelab: { ...isolated, config: { engine: 'lite' }, profile: PROFILE },
+    });
+    liteFromFile("engine: 'lite' in the configuration file does the same", ({ env }) => {
+      expect(env.engine).toBe('lite');
+      expect(env.dryRun).toBe(false);
+      expect(env.report().toJSON().engine.selectedBy).toBe('config-file');
+    });
   });
 });
 

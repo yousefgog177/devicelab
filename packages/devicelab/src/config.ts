@@ -87,9 +87,9 @@ export interface DeviceLabConfig {
   /** The profile used when none is given. */
   defaultProfile?: string;
   /**
-   * Default `'auto'`: lite for profiles that meet the parity bar, full otherwise (today: always full). `'lite'` from
-   * this layer throws `EB_ENGINE_UNAVAILABLE`: lite is selected through `launch({ engine: 'lite' })` (launch.ts
-   * `selectEngine`).
+   * Default `'auto'`: lite for profiles that meet the parity bar, full otherwise (today: always full, ADR 0006).
+   * `'lite'` here selects the lite engine unless a higher layer (`--engine`, `DEVICELAB_ENGINE`, the launch option)
+   * names another (launch.ts `selectEngine`).
    */
   engine?: EngineChoice;
   full?: FullEngineConfig;

@@ -23,6 +23,120 @@ beforeEach(async () => {
 });
 afterEach(() => cleanup());
 
+describe('devicelab launch --engine lite', () => {
+  it('--dry-run prints the lite plan: engine, platform values and every planned entry with its status', async () => {
+    const r = await run(['launch', PROFILE, '--engine', 'lite', '--dry-run']);
+    expect(r.code, r.stderr).toBe(0);
+    expect(r.stdout).toMatch(/^lite plan \(dry run\): example-win11-edge-rtx5070ti-1440p/);
+    expect(r.stdout).toMatch(/engine\s+lite \(lite requested \(cli\)\)/);
+    expect(r.stdout).toMatch(/lite\s+phase L1: jsdom \S+ on node-v8 \(Node v\d+/);
+    expect(r.stdout).toMatch(/browser\s+edge \d+\.\d+\.\d+\.\d+ \(chromium; requested stable\)/);
+    expect(r.stdout).toMatch(/session\s+none \(dry run\)/);
+    expect(r.stdout).toContain('platform values');
+    expect(r.stdout).toMatch(/navigator\.hardwareConcurrency\s+16/);
+    expect(r.stdout).toMatch(/devicePixelRatio\s+1\.25/);
+    expect(r.stdout).toMatch(/Intl\s+locale en-US, time zone America\/New_York/);
+    expect(r.stdout).toMatch(/entries: 0 exact · \d+ reported · \d+ approximate · \d+ unsupported \(planned/);
+    expect(r.stdout).toMatch(/field\s+status\s+expected\s+fidelity\s+mechanism\s+reason/);
+    expect(r.stdout).toMatch(
+      /cpu\.hardwareConcurrency\s+approximate\s+exact\s+approximate\s+lite:navigator\.hardwareConcurrency\s+no-evidence/,
+    );
+    // no full-mode plan in a lite run
+    expect(r.stdout).not.toContain('command line');
+    expect(r.stdout).not.toContain('cdp commands');
+  });
+
+  it('without --dry-run opens a lite session in this process, prints the probed report and closes it', async () => {
+    const r = await run(['launch', PROFILE, '--engine', 'lite']);
+    expect(r.code, r.stderr).toBe(0);
+    expect(r.stdout).toMatch(/^lite plan: example-win11-edge-rtx5070ti-1440p/);
+    expect(r.stdout).toMatch(/session\s+lite_[0-9a-f-]+ \(in this process; closed after the probe\)/);
+    expect(r.stdout).toMatch(/cpu\.hardwareConcurrency\s+exact\s+exact/);
+    expect(r.stdout).toMatch(/entries: [1-9]\d* exact · /);
+    expect(r.stdout).toMatch(/session lite_[0-9a-f-]+ closed: [1-9]\d* exact/);
+  });
+
+  it('--json prints the lite plan (platform values) and the report', async () => {
+    const dry = (await run(['launch', PROFILE, '--engine', 'lite', '--dry-run', '--json'])).json() as {
+      plan: { profileId: string; navigator: { hardwareConcurrency: number }; plan: unknown[] };
+      report: { phase: string; engine: { kind: string }; entries: Record<string, { status: string }> };
+    };
+    expect(dry.plan.profileId).toBe(PROFILE);
+    expect(dry.plan.navigator.hardwareConcurrency).toBe(16);
+    expect(dry.plan.plan.length).toBeGreaterThan(10);
+    expect(dry.report).toMatchObject({ phase: 'planned', engine: { kind: 'lite' } });
+    const session = (await run(['launch', PROFILE, '--engine', 'lite', '--json'])).json() as typeof dry;
+    expect(session.report.phase).toBe('session');
+    expect(session.report.entries['cpu.hardwareConcurrency']?.status).toBe('exact');
+  });
+
+  it('--set and --evidence-store apply to lite as to full mode', async () => {
+    const store = path.join(dir, 'store');
+    const j = (
+      await run([
+        'launch',
+        PROFILE,
+        '--engine',
+        'lite',
+        '--json',
+        '--set',
+        'timezone=Asia/Tokyo',
+        '--evidence-store',
+        store,
+      ])
+    ).json() as {
+      plan: { intl: { timeZone: string } };
+      report: { storedEvidence?: { dir: string }; entries: Record<string, { status: string }> };
+    };
+    expect(j.plan.intl.timeZone).toBe('Asia/Tokyo');
+    expect(j.report.entries.timezone?.status).toBe('exact');
+    expect(j.report.storedEvidence?.dir).toBe(store);
+  });
+
+  it('refuses full-only flags for lite with a usage error naming the layer that chose lite', async () => {
+    for (const flags of [
+      ['--executable-path', 'C:\\x\\msedge.exe'],
+      ['--build', 'devicelab-chromium'],
+      ['--cdp-transport', 'websocket'],
+      ['--headed'],
+      ['--host-gpu', RTX_HOST_GPU],
+      ['--host-os', 'windows'],
+    ]) {
+      const r = await run(['launch', PROFILE, '--engine', 'lite', '--dry-run', ...flags]);
+      expect(r.code, flags[0]).toBe(2);
+      expect(r.stderr, flags[0]).toContain(
+        `error: ${flags[0]} applies to the full engine only (a browser process); the lite engine, chosen by --engine lite, runs in this process: remove it, or use --engine full`,
+      );
+    }
+    const capture = await run(['launch', PROFILE, '--engine', 'lite', '--capture', path.join(dir, 'c.json')]);
+    expect(capture.code).toBe(2);
+    expect(capture.stderr).toContain('--capture applies to the full engine only');
+    expect(capture.stderr).toContain('has no GPU capture');
+    // several flags, lite from DEVICELAB_ENGINE: the fix names that layer
+    const env = await run(['launch', PROFILE, '--dry-run', '--executable-path', 'x.exe', '--build', 'stock'], {
+      env: { DEVICELAB_ENGINE: 'lite' },
+    });
+    expect(env.code).toBe(2);
+    expect(env.stderr).toContain(
+      'error: --executable-path, --build apply to the full engine only (a browser process); the lite engine, chosen by DEVICELAB_ENGINE=lite, runs in this process: remove them, or set DEVICELAB_ENGINE=full',
+    );
+    // lite from the configuration file
+    const config = path.join(dir, 'devicelab.config.json');
+    await writeFile(config, JSON.stringify({ engine: 'lite' }));
+    const file = await run(['launch', PROFILE, '--dry-run', '--config', config, '--headed']);
+    expect(file.code).toBe(2);
+    expect(file.stderr).toContain("chosen by engine: 'lite' in the configuration file");
+    expect(file.stderr).toContain('remove it, or pass --engine full');
+    // the same flags are fine once a higher layer picks full mode
+    const full = await run(['launch', PROFILE, '--dry-run', '--config', config, '--engine', 'full', '--headed']);
+    expect(full.code, full.stderr).toBe(0);
+    expect(full.stdout).toMatch(/^launch plan \(dry run\)/);
+    // --headless is what lite is anyway; --headless with --headed is a usage error for either engine
+    expect((await run(['launch', PROFILE, '--engine', 'lite', '--dry-run', '--headless'])).code).toBe(0);
+    expect((await run(['launch', PROFILE, '--dry-run', '--headless', '--headed'])).code).toBe(2);
+  });
+});
+
 describe('devicelab launch --dry-run', () => {
   it('prints the plan: engine, browser, host, tier, command line, policies, CDP commands and not-exact entries', async () => {
     const r = await run(['launch', PROFILE, '--dry-run', '--host-gpu', RTX_HOST_GPU, '--host-os', 'windows']);
@@ -66,16 +180,23 @@ describe('devicelab launch --dry-run', () => {
     expect((await run(['launch', PROFILE, '--dry-run', '--set', 'novalue'])).code).toBe(2);
   });
 
-  it('exits 3 for the lite engine (flag or DEVICELAB_ENGINE) and 2 for a bad engine name', async () => {
-    const r = await run(['launch', PROFILE, '--dry-run', '--engine', 'lite']);
-    expect(r.code).toBe(3);
-    expect(r.stderr).toContain('error EB_ENGINE_UNAVAILABLE');
-    expect(r.stderr).toContain("fix: use engine: 'full'");
-    expect((await run(['launch', PROFILE, '--dry-run'], { env: { DEVICELAB_ENGINE: 'lite' } })).code).toBe(3);
-    // DEVICELAB_ENGINE beats the --engine flag (plans/09: env > CLI flags)
-    expect(
-      (await run(['launch', PROFILE, '--dry-run', '--engine', 'lite'], { env: { DEVICELAB_ENGINE: 'full' } })).code,
-    ).toBe(0);
+  it('selects lite from --engine, DEVICELAB_ENGINE or the configuration file, with the plans/09 precedence', async () => {
+    const engineOf = async (args: string[], env: Record<string, string> = {}) => {
+      const r = await run(['launch', PROFILE, '--dry-run', '--json', ...args], { env });
+      expect(r.code, r.stderr).toBe(0);
+      return (r.json() as { report: { engine: { kind: string; selectedBy: string } } }).report.engine;
+    };
+    expect(await engineOf(['--engine', 'lite'])).toEqual(expect.objectContaining({ kind: 'lite', selectedBy: 'cli' }));
+    expect(await engineOf([], { DEVICELAB_ENGINE: 'lite' })).toMatchObject({ kind: 'lite', selectedBy: 'env' });
+    const config = path.join(dir, 'devicelab.config.json');
+    await writeFile(config, JSON.stringify({ engine: 'lite' }));
+    expect(await engineOf(['--config', config])).toMatchObject({ kind: 'lite', selectedBy: 'config-file' });
+    // --engine beats the configuration file; DEVICELAB_ENGINE beats --engine (plans/09: env > CLI flags)
+    expect(await engineOf(['--config', config, '--engine', 'full'])).toMatchObject({ kind: 'full', selectedBy: 'cli' });
+    expect(await engineOf(['--engine', 'lite'], { DEVICELAB_ENGINE: 'full' })).toMatchObject({ kind: 'full' });
+    expect(await engineOf(['--engine', 'full'], { DEVICELAB_ENGINE: 'lite' })).toMatchObject({ kind: 'lite' });
+    // without any layer naming lite: full mode, as before (auto stays full until the parity bar, ADR 0006)
+    expect(await engineOf([])).toMatchObject({ kind: 'full', requested: 'auto', selectedBy: 'default' });
     expect((await run(['launch', PROFILE, '--dry-run', '--engine', 'warp'])).code).toBe(2);
   });
 });

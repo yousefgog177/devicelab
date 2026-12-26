@@ -25,7 +25,7 @@ import type { Matrix } from '@devicelab/schema';
 import { describe, type TestContext, test } from 'vitest';
 import { resolveConfig } from './config.js';
 import { devicelabError } from './errors.js';
-import { type AnyEnvironment, type LaunchOptions, launch } from './launch.js';
+import { type AnyEnvironment, type LaunchOptions, launch, selectEngine } from './launch.js';
 import { type ProfileInput, profileRepository } from './profile-ref.js';
 import type { AppliedReportDocument, ReportSummary } from './report.js';
 
@@ -63,12 +63,26 @@ export interface DeviceLabFixtures {
 /**
  * The options actually passed to `launch()`: for the full engine `dryRun` defaults to true unless a browser executable
  * is configured in the options (`executablePath` or `full.executablePath`); a lite session needs no browser, so with
- * `engine: 'lite'` it defaults to false.
+ * the lite engine it defaults to false. `engine` is the engine the configuration layers select when the options name
+ * none (`DEVICELAB_ENGINE=lite`, `engine: 'lite'` in the configuration file); `withEnvironment` passes it.
  */
-export function fixtureLaunchOptions(options: DeviceLabFixtureOptions): LaunchOptions {
+export function fixtureLaunchOptions(options: DeviceLabFixtureOptions, engine?: 'full' | 'lite'): LaunchOptions {
   const { profile: _profile, ...launchOptions } = options;
   const browserConfigured = options.executablePath !== undefined || options.full?.executablePath !== undefined;
-  return { ...launchOptions, dryRun: options.dryRun ?? (options.engine === 'lite' ? false : !browserConfigured) };
+  const lite = options.engine === 'lite' || (options.engine === undefined && engine === 'lite');
+  return { ...launchOptions, dryRun: options.dryRun ?? (lite ? false : !browserConfigured) };
+}
+
+/** The engine the configuration layers select for fixture options that name none (only needed for the dry-run default). */
+async function configuredEngine(options: DeviceLabFixtureOptions): Promise<'full' | 'lite' | undefined> {
+  if (options.engine !== undefined || options.dryRun !== undefined) return undefined;
+  const config = await resolveConfig({
+    cwd: options.cwd ?? process.cwd(),
+    ...(options.env === undefined ? {} : { env: options.env }),
+    ...(options.config === undefined ? {} : { config: options.config }),
+    ...(options.cliConfig === undefined ? {} : { cli: options.cliConfig }),
+  });
+  return selectEngine(config).kind;
 }
 
 function attachReport(task: TestContext['task'], env: AnyEnvironment, closed: boolean, matrix?: string): void {
@@ -93,7 +107,7 @@ async function withEnvironment(
   use: (env: AnyEnvironment) => Promise<void>,
   matrix?: string,
 ): Promise<void> {
-  const env = await launch(options.profile, fixtureLaunchOptions(options));
+  const env = await launch(options.profile, fixtureLaunchOptions(options, await configuredEngine(options)));
   attachReport(task, env, false, matrix);
   try {
     await use(env);

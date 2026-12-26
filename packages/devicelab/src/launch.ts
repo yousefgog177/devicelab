@@ -3,7 +3,7 @@
  *
  *   1. resolve the configuration layers (config.ts);
  *   2. pick the engine (`selectEngine`): `full`; `auto` (today always full: no profile meets the lite parity bar); or
- *      `lite` when the `engine: 'lite'` launch option asks for it (see `selectEngine` for lite from other layers);
+ *      `lite`, from any layer (launch option, `DEVICELAB_ENGINE`, `--engine`, the configuration file);
  *   3. resolve the profile with @devicelab/profiles (schema and rules; rule errors throw `EB_RULE_VIOLATION`);
  *   4. full: plan the launch with @devicelab/full (`planLaunch`, GPU section from @devicelab/graphics) and performance
  *      shaping with @devicelab/perf (perf.ts: resource container, GPU clock commands, predicted GPU metrics; planned
@@ -111,7 +111,8 @@ export interface PerfLaunchOptions {
 export interface LaunchOptions {
   /**
    * `'auto'` (default: full mode today), `'full'`, or `'lite'` (@devicelab/lite, phase L1 on jsdom: an in-process
-   * browser environment; `launch()` then returns a `LiteEnvironment`).
+   * browser environment; `launch()` then returns a `LiteEnvironment`). This option is the highest layer; without it
+   * the engine comes from `DEVICELAB_ENGINE`, `--engine` or the configuration file (`selectEngine`).
    */
   engine?: EngineChoice;
   /** Per-session changes to profile fields, validated by the schema and the rules engine. */
@@ -181,7 +182,15 @@ export interface LaunchOptions {
   har?: boolean | { path: string };
 }
 
-/** Options of a full-engine launch: `engine` is `'full'`, `'auto'` or unset. `launch()` returns an `Environment`. */
+/**
+ * Options typed for a full-engine launch: `engine` is `'full'`, `'auto'` or unset. `launch()` is typed `Environment`.
+ *
+ * With `engine: 'full'` that is always what runs: the launch option beats every other layer. With `'auto'` or no
+ * engine, the type assumes that no lower layer selects lite: `DEVICELAB_ENGINE=lite`, `--engine lite` or
+ * `engine: 'lite'` in the configuration file make the result a `LiteEnvironment` at run time. Code that runs under
+ * such a configuration types its options as `LaunchOptions` (the `AnyEnvironment` overload) and narrows on
+ * `env.engine`, or passes `engine: 'full'` to pin full mode.
+ */
 export type FullLaunchOptions = LaunchOptions & { engine?: 'full' | 'auto' | undefined };
 
 /** Options of a lite-engine launch: `engine: 'lite'`. `launch()` returns a `LiteEnvironment`. */
@@ -295,15 +304,21 @@ const NOT_AVAILABLE: Record<string, string> = {
   har: '@devicelab/instrumentation (HAR capture)',
 };
 
-/** Lite engine keys: with engine 'lite' they go to the configuration's `lite` section, which lite.ts checks. */
+/**
+ * Lite engine keys: they go to the configuration's `lite` section, which lite.ts checks. The engine may come from a
+ * layer below the launch option, so they are refused for full mode only once the engine is selected.
+ */
 const LITE_KEYS = new Set(['realm', 'gpu', 'transport']);
 
-function rejectUnavailableOptions(options: LaunchOptions): void {
+function rejectUnavailableOptions(options: LaunchOptions, engine?: EngineSelection['kind']): void {
   const raw = options as Record<string, unknown>;
   for (const [key, pkg] of Object.entries(NOT_AVAILABLE)) {
     const v = raw[key];
     if (v === undefined || v === false || (key === 'tracing' && v === 'off')) continue;
-    if (options.engine === 'lite' && LITE_KEYS.has(key)) continue;
+    // Before the engine is known (engine unset), lite keys wait for the check after `selectEngine`.
+    if (LITE_KEYS.has(key) && (engine === 'lite' || (engine === undefined && !isFullEngine(options.engine)))) {
+      continue;
+    }
     throw devicelabError(
       'EB_COMPONENT_MISSING',
       `launch option "${key}" needs ${pkg}, which is not part of this release`,
@@ -321,6 +336,9 @@ function rejectUnavailableOptions(options: LaunchOptions): void {
     );
   }
 }
+
+/** True when the launch option itself rules lite out (`'full'`, or `'auto'`, which is full until the parity bar). */
+const isFullEngine = (engine: EngineChoice | undefined) => engine === 'full' || engine === 'auto';
 
 const hexId = (s: string) => {
   const v = s.trim().toLowerCase();
@@ -354,7 +372,7 @@ function optionsLayer(options: LaunchOptions): DeviceLabConfig {
   if (options.headless !== undefined) full.headless = options.headless;
   if (options.executablePath !== undefined) full.executablePath = options.executablePath;
   // Top-level `realm`, `gpu` and `transport` (plans/09) are the lite section's keys; the configuration validates them.
-  const top = options.engine === 'lite' ? options : {};
+  const top = isFullEngine(options.engine) ? {} : options;
   const lite = {
     ...(top.realm === undefined ? {} : { realm: top.realm }),
     ...(top.gpu === undefined ? {} : { gpu: top.gpu }),
@@ -374,30 +392,24 @@ function optionsLayer(options: LaunchOptions): DeviceLabConfig {
 }
 
 /**
- * Chooses the engine from the resolved configuration (plans/09 `engine`, precedence: launch option, `DEVICELAB_ENGINE`,
- * CLI flag, configuration file, default `auto`).
+ * Chooses the engine from the resolved configuration (plans/09 `engine`; precedence, lowest first: default `auto`,
+ * configuration file, CLI flag, `DEVICELAB_ENGINE`, launch option). `config.sources.engine` names the winning layer,
+ * and the report's `engine.selectedBy` carries it.
  *
- * `lite` is selected when the winning layer is the `engine: 'lite'` launch option. Lite named by a lower layer
- * (`DEVICELAB_ENGINE=lite`, `--engine lite`, the configuration file) throws `EB_ENGINE_UNAVAILABLE`: a lite environment
- * has no launch plan or browser session, so callers written for the full environment (`launch(p)` is typed
- * `Environment`, and the CLI renders the full launch plan) cannot take one. Passing `engine: 'lite'` is the opt-in;
- * a higher layer still wins over a lower one (`engine: 'full'` over `DEVICELAB_ENGINE=lite`, and the reverse).
+ * - `lite` from any layer selects the lite engine (@devicelab/lite, lite.ts).
+ * - `full` selects full mode.
+ * - `auto` selects full mode for every profile today. ADR 0006 makes lite the default only for a profile that meets the
+ *   parity bar, and no profile has a parity result that meets it yet; until `auto` reads those results, it stays full.
+ *
+ * A higher layer always wins over a lower one: `engine: 'full'` over `DEVICELAB_ENGINE=lite`, and the reverse.
+ * Typing: `launch(p)` without an explicit engine is typed `Environment` (see the overloads of `launch`); when a lower
+ * layer can select lite, type the options as `LaunchOptions` to get `AnyEnvironment` and narrow on `env.engine`.
  */
 export function selectEngine(config: ResolvedConfig): EngineSelection {
   const requested = config.values.engine;
   const selectedBy = config.sources.engine ?? 'default';
   if (requested === 'lite') {
-    if (selectedBy === 'launch-option') {
-      return { kind: 'lite', requested, selectedBy, reason: 'lite requested (launch-option)' };
-    }
-    throw devicelabError(
-      'EB_ENGINE_UNAVAILABLE',
-      `the lite engine is available through launch({ engine: 'lite' }) only (engine "lite" set by ${selectedBy}); callers that expect the full environment cannot take a lite one`,
-      {
-        details: { requested, selectedBy },
-        fix: "use engine: 'full' or 'auto' (DEVICELAB_ENGINE=full, --engine full), or pass engine: 'lite' to launch() in code that takes a LiteEnvironment",
-      },
-    );
+    return { kind: 'lite', requested, selectedBy, reason: `lite requested (${selectedBy})` };
   }
   return {
     kind: 'full',
@@ -405,7 +417,7 @@ export function selectEngine(config: ResolvedConfig): EngineSelection {
     selectedBy,
     reason:
       requested === 'auto'
-        ? 'auto: no profile meets the lite parity bar yet, so full mode'
+        ? 'auto: no profile meets the lite parity bar yet (ADR 0006), so full mode'
         : `full requested (${selectedBy})`,
   };
 }
@@ -508,8 +520,15 @@ async function runningBrowser(
  * ```
  */
 export function launch(profile: ProfileInput | undefined, options: LiteLaunchOptions): Promise<LiteEnvironment>;
+/**
+ * Typed `Environment`. Without `engine: 'full'`, a lower layer (`DEVICELAB_ENGINE`, `--engine`, the configuration
+ * file) can still select lite at run time: see `FullLaunchOptions`.
+ */
 export function launch(profile: ProfileInput | undefined, options?: FullLaunchOptions): Promise<Environment>;
-/** With an `engine` only known at run time: narrow the result on `env.engine`. */
+/**
+ * With options typed `LaunchOptions` (an engine known only at run time, or left to the configuration layers): narrow
+ * the result on `env.engine`.
+ */
 export function launch(profile: ProfileInput | undefined, options?: LaunchOptions): Promise<AnyEnvironment>;
 export async function launch(profile: ProfileInput | undefined, options: LaunchOptions = {}): Promise<AnyEnvironment> {
   aborted(options.signal);
@@ -523,6 +542,7 @@ export async function launch(profile: ProfileInput | undefined, options: LaunchO
     options: optionsLayer(options),
   });
   const engine = selectEngine(config);
+  if (engine.kind === 'full' && options.engine === undefined) rejectUnavailableOptions(options, 'full');
   const liteWarnings = engine.kind === 'lite' ? checkLiteOptions(options, config) : [];
   if (engine.kind === 'full') checkClock(config);
 

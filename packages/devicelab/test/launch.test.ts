@@ -1,8 +1,17 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { AppliedReport, REPORT_STATUSES } from '@devicelab/schema';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { type DeviceLabError, type FullLaunchOptions, launch, parseHostGpu } from '../src/index.js';
+import { afterEach, beforeEach, describe, expect, expectTypeOf, it } from 'vitest';
+import {
+  type AnyEnvironment,
+  type DeviceLabError,
+  type Environment,
+  type FullLaunchOptions,
+  type LaunchOptions,
+  type LiteEnvironment,
+  launch,
+  parseHostGpu,
+} from '../src/index.js';
 import { BASE_PROFILE, cleanEnv, PROFILE, profilesDir, repoRoot, rtxHost, tempDir } from './helpers.js';
 
 /** Dry-run options against the repository's real profiles, isolated from the host's configuration. */
@@ -157,19 +166,73 @@ describe('launch(profile, { dryRun: true })', () => {
 });
 
 describe('engine selection', () => {
-  it('throws EB_ENGINE_UNAVAILABLE for lite from a layer below the launch option, naming that layer', async () => {
-    const fromEnv = await rejection(launch(PROFILE, dry({ env: cleanEnv({ DEVICELAB_ENGINE: 'lite' }) })));
-    expect(fromEnv.code).toBe('EB_ENGINE_UNAVAILABLE');
-    expect(fromEnv.details).toMatchObject({ requested: 'lite', selectedBy: 'env' });
-    expect(fromEnv.details.fix).toMatch(/engine: 'lite'/);
-    expect(fromEnv.details.fix).toMatch(/engine: 'full'/);
-    const fromCli = await rejection(launch(PROFILE, dry({ cliConfig: { engine: 'lite' } })));
-    expect(fromCli.details).toMatchObject({ requested: 'lite', selectedBy: 'cli' });
-    const fromFile = await rejection(launch(PROFILE, dry({ config: { engine: 'lite' } })));
-    expect(fromFile.details).toMatchObject({ requested: 'lite', selectedBy: 'config-file' });
-    // The launch option is the opt-in (lite.test.ts covers the lite path).
-    const env = await launch(PROFILE, { ...dry(), engine: 'lite' });
+  it('selects lite from every layer (configuration file, CLI flag, DEVICELAB_ENGINE, launch option), naming it', async () => {
+    const layers: [LaunchOptions, string][] = [
+      [{ config: { engine: 'lite' } }, 'config-file'],
+      [{ cliConfig: { engine: 'lite' } }, 'cli'],
+      [{ env: cleanEnv({ DEVICELAB_ENGINE: 'lite' }) }, 'env'],
+      [{ engine: 'lite' }, 'launch-option'],
+    ];
+    for (const [extra, layer] of layers) {
+      const options: LaunchOptions = { ...dry(), ...extra };
+      const env: AnyEnvironment = await launch(PROFILE, options);
+      expect(env.engine, layer).toBe('lite');
+      expect(env.dryRun, layer).toBe(true);
+      expect(env.report().toJSON().engine, layer).toMatchObject({
+        kind: 'lite',
+        requested: 'lite',
+        selectedBy: layer,
+        reason: `lite requested (${layer})`,
+      });
+      await env.close();
+    }
+  });
+
+  it('follows the precedence default < configuration file < CLI flag < DEVICELAB_ENGINE < launch option', async () => {
+    const engineOf = async (options: LaunchOptions) => (await launch(PROFILE, { ...dry(), ...options })).engine;
+    expect(await engineOf({ config: { engine: 'lite' }, cliConfig: { engine: 'full' } })).toBe('full');
+    expect(await engineOf({ config: { engine: 'full' }, cliConfig: { engine: 'lite' } })).toBe('lite');
+    expect(await engineOf({ cliConfig: { engine: 'lite' }, env: cleanEnv({ DEVICELAB_ENGINE: 'full' }) })).toBe('full');
+    expect(await engineOf({ cliConfig: { engine: 'full' }, env: cleanEnv({ DEVICELAB_ENGINE: 'lite' }) })).toBe('lite');
+    expect(await engineOf({ env: cleanEnv({ DEVICELAB_ENGINE: 'lite' }), engine: 'auto' })).toBe('full');
+  });
+
+  it('keeps auto (the default) on full mode until a profile meets the parity bar (ADR 0006)', async () => {
+    const env = await launch(PROFILE, dry({ config: { engine: 'auto' } }));
+    expect(env.engine).toBe('full');
+    expect(env.report().toJSON().engine).toMatchObject({ kind: 'full', requested: 'auto', selectedBy: 'config-file' });
+    expect(env.report().toJSON().engine.reason).toMatch(/^auto: no profile meets the lite parity bar yet \(ADR 0006\)/);
+  });
+
+  it('lite from a lower layer takes the top-level lite keys and refuses full-engine options', async () => {
+    const fromEnv = (extra: LaunchOptions): LaunchOptions => ({
+      ...dry(),
+      env: cleanEnv({ DEVICELAB_ENGINE: 'lite' }),
+      ...extra,
+    });
+    const env = await launch(PROFILE, fromEnv({ realm: 'node-v8', transport: 'node' }));
     expect(env.engine).toBe('lite');
+    expect(env.config.values.lite).toEqual({ realm: 'node-v8', transport: 'node' });
+    expect(await rejection(launch(PROFILE, fromEnv({ executablePath: 'C:/x/msedge.exe' })))).toMatchObject({
+      code: 'EB_CONFIG_INVALID',
+      details: { engine: 'lite', options: ['executablePath'] },
+    });
+    // The same keys with full mode selected are refused once the engine is known.
+    expect(await rejection(launch(PROFILE, dry({ realm: 'node-v8' })))).toMatchObject({ code: 'EB_COMPONENT_MISSING' });
+  });
+
+  it('types the result by the engine option: lite, full, or either when the options are LaunchOptions', async () => {
+    const full = await launch(PROFILE, dry({ engine: 'full' }));
+    expectTypeOf(full).toEqualTypeOf<Environment>();
+    const unset = await launch(PROFILE, dry());
+    expectTypeOf(unset).toEqualTypeOf<Environment>();
+    const lite = await launch(PROFILE, { ...dry(), engine: 'lite' });
+    expectTypeOf(lite).toEqualTypeOf<LiteEnvironment>();
+    const options: LaunchOptions = dry();
+    const either = await launch(PROFILE, options);
+    expectTypeOf(either).toEqualTypeOf<AnyEnvironment>();
+    expect([full.engine, unset.engine, lite.engine, either.engine]).toEqual(['full', 'full', 'lite', 'full']);
+    await lite.close();
   });
 
   it('a launch option beats DEVICELAB_ENGINE', async () => {

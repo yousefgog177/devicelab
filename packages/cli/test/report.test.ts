@@ -282,6 +282,21 @@ describe('devicelab report matrix', () => {
     await expectNoMachineStrings(dir);
   }, 60_000);
 
+  it('keeps the planned and session columns on full mode when DEVICELAB_ENGINE=lite', async () => {
+    const launcher = new FakeLauncher({ product: 'Edg/159.0.4402.78' });
+    const r = await run(
+      ['report', 'matrix', EDGE_PROFILE, '--out', dir, '--executable-path', 'C:\\fake\\msedge.exe', '--json', '-q'],
+      { env: { DEVICELAB_TIMEOUT: '2000', DEVICELAB_ENGINE: 'lite' }, deps: fakeDeps(launcher) },
+    );
+    expect(r.code, r.stderr).toBe(0);
+    // the full-mode session still ran on the (fake) browser, not as a lite session
+    expect(launcher.launched).toHaveLength(1);
+    const doc = await readJson<ProfileMatrixDocument>(
+      path.join(dir, 'capability-matrix', 'profiles', `${EDGE_PROFILE}.json`),
+    );
+    expect(Object.keys(doc.engines)).toEqual(['full-planned', 'full-session', 'lite-session']);
+  }, 60_000);
+
   it('reads saved session reports with --reports and skips other files', async () => {
     const saved = path.join(dir, 'saved');
     await mkdir(saved, { recursive: true });

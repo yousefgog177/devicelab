@@ -218,7 +218,9 @@ async function fullSessionReport(
         ...(options.executablePath === undefined ? {} : { executablePath: options.executablePath }),
       },
     };
+    // The launch option pins full mode: DEVICELAB_ENGINE (above the CLI layer) must not turn this into a lite session.
     const env = await launch(id, {
+      engine: 'full',
       cwd: ctx.cwd,
       env: ctx.env,
       cliConfig,

@@ -64,7 +64,9 @@ await env.close();
   - built-ins and `CSS.supports()` gated per browser version;
   - a virtual clock (`clock: 'virtual'`).
 - **Not yet:** CSS layout, painting and rendering. The report marks these `unsupported`.
-- **How to select it:** lite runs only through the `engine: 'lite'` launch option for now.
+- **How to select it:** from any configuration layer. From lowest to highest: `engine: 'lite'` in `devicelab.config.*`, `--engine lite` on the command line, `DEVICELAB_ENGINE=lite`, then the `engine: 'lite'` launch option. A higher layer wins, so `engine: 'full'` in code beats `DEVICELAB_ENGINE=lite`. `auto` (the default) stays on full mode until a profile meets the parity bar (ADR 0006).
+  - **Typing:** `launch(p, { engine: 'lite' })` returns a `LiteEnvironment`. `launch(p)` and `launch(p, { engine: 'full' })` are typed `Environment`. If a lower layer can select lite for code without an explicit engine, type the options as `LaunchOptions`. The result is then an `AnyEnvironment`: check `env.engine` before using members that only one engine has. Pass `engine: 'full'` to pin full mode.
+  - **Command line:** `devicelab launch <profile> --engine lite [--dry-run] [--json]` prints lite's platform values and report entries. Without `--dry-run`, it opens a session in-process, reads the values back and closes. Flags for a browser process (`--executable-path`, `--build`, `--cdp-transport`, `--headed`, `--host-*`, `--capture`) are refused for lite.
 
 ## 4. Read the applied report
 

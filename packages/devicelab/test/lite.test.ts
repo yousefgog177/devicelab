@@ -78,20 +78,18 @@ describe('selectEngine', () => {
     expect(selectEngine(envOverFile)).toMatchObject({ kind: 'full', selectedBy: 'env' });
   });
 
-  it('throws EB_ENGINE_UNAVAILABLE for lite named by a layer below the launch option', async () => {
+  it('selects lite named by any layer below the launch option, and says which', async () => {
     for (const [input, layer] of [
       [{ env: cleanEnv({ DEVICELAB_ENGINE: 'lite' }) }, 'env'],
       [{ cli: { engine: 'lite' } }, 'cli'],
       [{ config: { engine: 'lite' } }, 'config-file'],
     ] as const) {
-      const config = await configWith(input);
-      expect(() => selectEngine(config), layer).toThrow(/launch\(\{ engine: 'lite' \}\) only/);
-      try {
-        selectEngine(config);
-      } catch (e) {
-        expect((e as DeviceLabError).code).toBe('EB_ENGINE_UNAVAILABLE');
-        expect((e as DeviceLabError).details).toMatchObject({ requested: 'lite', selectedBy: layer });
-      }
+      expect(selectEngine(await configWith(input)), layer).toEqual({
+        kind: 'lite',
+        requested: 'lite',
+        selectedBy: layer,
+        reason: `lite requested (${layer})`,
+      });
     }
   });
 });
