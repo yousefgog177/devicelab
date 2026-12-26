@@ -9,6 +9,7 @@
  * channel aliases.
  */
 
+import { requestedBrowserVersion } from '@devicelab/profiles';
 import type { Reason, ReportStatus, ResolvedProfile, ResolvedProfileValue } from '@devicelab/schema';
 import {
   chromiumDeviceMemory,
@@ -158,7 +159,11 @@ function familyOf(v: ResolvedProfileValue): EngineFamily {
   return 'chromium';
 }
 
-/** The exact version behind a channel alias, from research/pins.json (the same pins full mode resolves). */
+/**
+ * The exact version behind a channel alias, from research/pins.json (the same pins full mode resolves). The profiles
+ * resolver already replaces the aliases the pins cover, so an alias here is one it left (Firefox beta and ESR, whose
+ * pinned versions a profile cannot hold) or a profile resolved without it.
+ */
 function resolveVersion(name: string, version: string, warnings: string[]): string {
   if (!CHANNELS.has(version)) return version;
   const pinned = pinnedVersion(name, version);
@@ -825,7 +830,7 @@ export function derivePlatform(resolved: ResolvedProfile, options: DeriveOptions
     browser: {
       name: v.browser.name,
       version,
-      requestedVersion: v.browser.version,
+      requestedVersion: requestedBrowserVersion(resolved),
       ...(chromiumMajor !== undefined ? { chromiumMajor } : {}),
     },
     os: { name: v.os.name, version: v.os.version, arch: v.os.arch ?? 'x64', mobile },

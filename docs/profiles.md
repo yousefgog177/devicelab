@@ -255,7 +255,7 @@ devicelab profile check example-win11-edge-rtx5070ti-1440p
 ```text
 example-win11-edge-rtx5070ti-1440p: ok
   ✔ 11 rules passed   ⚠ 2 warnings
-  ⚠ provenance.measured-context-matches  101 values (gpu.decisions.d3d11.driverBugWorkarounds, …): measured in edge-159.0.4402.78, not edge-stable; report it as predicted
+  ⚠ provenance.measured-context-matches  101 values (gpu.decisions.d3d11.driverBugWorkarounds, …): measured in edge-159.0.4402.78, not edge-159.0.4402.72; report it as predicted
   ⚠ provenance.measured-context-matches  101 values (gpu.decisions.d3d11.driverBugWorkarounds, …): measured on windows-11-26300, not windows-11-26100; report it as predicted
 ```
 
@@ -271,12 +271,13 @@ A profile can waive a rule it breaks on purpose: `"waive": [{ "rule": "display.v
 
 ### The rules
 
-71 rules today, from `builtinRules` in [`packages/rules/src/rules/`](../packages/rules/src/rules/). Each cites a spec or a data source. [`packages/rules/RULES.md`](../packages/rules/RULES.md) maps them to the rules plans/03 names, with the ones not built yet and why.
+72 rules today, from `builtinRules` in [`packages/rules/src/rules/`](../packages/rules/src/rules/). Each cites a spec or a data source. [`packages/rules/RULES.md`](../packages/rules/RULES.md) maps them to the rules plans/03 names, with the ones not built yet and why.
 
 | Rule | Severity | Checks |
 |---|---|---|
 | `auto.protocol-supported` | error | The automation protocol drives the browser: `cdp` for Chromium browsers, `safaridriver` for Safari, `bidi` for Chromium browsers and Firefox |
 | `auto.signature-agent-https` | error | `agentSignature.signatureAgent` is an absolute `https:` URL with a host (Web Bot Auth `Signature-Agent`) |
+| `browser.alias-resolved` | warning | After resolution no channel alias remains in `browser.version` (aliases resolve to the pinned version; unpinned ones stay and warn) |
 | `browser.brand-in-client-hints` | error | A profile-given UA-CH brand list carries the browser's own product brand |
 | `browser.brave-chromium-milestone` | warning | A Brave profile names the Chromium version it is built on (`browser.engine.chromium`) |
 | `browser.channel-matches-version` | error | The channel is the one the version names: its alias, or the channel research pins that exact version on |
@@ -430,6 +431,6 @@ To keep a profile in the repository, put it under `profiles/composed/`; then eve
 | `devicelab profile new`, `profile diff`, `profile export`, `part new` | Not implemented |
 | About 80 rules at M1, more than 150 at v1.0 | 43 rules. Not yet written: browser existence per OS, UA reduction, client-hint versions, time-zone data, network knob existence, devices, permissions, input, performance and automation rules, among others |
 | `env.update()` runtime changes in sessions | Composition only (`applyRuntimeUpdate()`) |
-| Resolver-side `browser.userAgent`, `display.viewport`, `gpu.backend` defaults, version aliases, zoom snapping | Left to the engines (ADR 0002 "What resolution does not finish") |
+| Resolver-side `browser.userAgent`, `display.viewport`, `gpu.backend` defaults, zoom snapping | Left to the engines (ADR 0002 "What resolution does not finish"). Channel aliases (`stable`, `beta`, `esr`) are resolved to the pinned version, with provenance pointing at `research/pins.json` |
 | Line numbers in provenance | Files and paths only |
 | Device parts (cameras, gamepads, ...) and network parts | The kinds exist in the schema; no part files yet |

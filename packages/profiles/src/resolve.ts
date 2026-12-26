@@ -6,7 +6,7 @@
  *   3. resolve refs        each { "ref": "kind/id", ...fields } becomes part.data deep-merged with ...fields
  *   4. merge layers        part data < extends ancestors (furthest first) < the profile < matrix axis values
  *                          < launch() overrides < runtime updates
- *   5. derive / 6. normalise (defaults.ts)
+ *   5. derive / 6. normalise (defaults.ts; channel aliases to the research pins in aliases.ts)
  *   7. validate            Zod schema, then the rules engine through `options.check` (default: the built-in rules of
  *                          @devicelab/rules through its `createRuleCheck()` adapter)
  *   8. freeze              the resolved profile plus its provenance map
@@ -32,6 +32,7 @@ import {
   ResolvedProfileValue,
   type RuleFinding,
 } from '@devicelab/schema';
+import { resolveVersionAlias } from './aliases.js';
 import { applyDefaultsAndDerived } from './defaults.js';
 import { profileError, schemaError } from './errors.js';
 import { type LayerInput, mergeLayer, ProvenanceRecorder } from './merge.js';
@@ -83,14 +84,25 @@ export class Resolution {
   readonly value: ResolvedProfileValue;
   readonly resolved: ResolvedProfile;
   readonly rules: { readonly findings: readonly RuleFinding[] };
+  /**
+   * What the resolver could not settle and left as it was, for example a channel alias research/pins.json pins no
+   * version for (`browser.version` stays `"dev"`). Independent of the rules (also filled with `check: false`).
+   */
+  readonly warnings: readonly string[];
   /** @internal used by runtime updates and matrices */
   readonly plan: ResolutionPlan;
 
-  constructor(resolved: ResolvedProfile, findings: readonly RuleFinding[], plan: ResolutionPlan) {
+  constructor(
+    resolved: ResolvedProfile,
+    findings: readonly RuleFinding[],
+    plan: ResolutionPlan,
+    warnings: readonly string[] = [],
+  ) {
     this.resolved = deepFreeze(resolved);
     this.id = resolved.id;
     this.value = this.resolved.value;
     this.rules = Object.freeze({ findings: Object.freeze([...findings]) });
+    this.warnings = Object.freeze([...warnings]);
     this.plan = plan;
   }
 
@@ -271,8 +283,11 @@ export async function compose(plan: ResolutionPlan): Promise<Resolution> {
   // 4. merge layers, lowest first.
   for (const layer of layers) mergeLayer(value, layer, rec);
 
-  // 5-6. defaults and derived values.
+  // 5-6. defaults and derived values (`browser.channel` from a version alias), then the alias to its pinned version.
   applyDefaultsAndDerived(value, rec);
+  const warnings: string[] = [];
+  const alias = resolveVersionAlias(value, rec, sources);
+  if (alias?.warning !== undefined) warnings.push(alias.warning);
 
   // Parts named by plain strings must exist; they are recorded but not merged.
   for (const path of STRING_REF_PATHS) {
@@ -322,7 +337,7 @@ export async function compose(plan: ResolutionPlan): Promise<Resolution> {
     );
   }
   // 8. freeze (in the constructor).
-  return new Resolution(resolved, findings, plan);
+  return new Resolution(resolved, findings, plan, warnings);
 }
 
 function partUse(lp: LoadedPart, usedAt: string): PartUse {

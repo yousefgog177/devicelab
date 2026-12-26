@@ -4,6 +4,14 @@
 export const packageName = '@devicelab/profiles';
 
 export {
+  type AliasResolution,
+  isVersionAlias,
+  pinsKey,
+  requestedBrowserVersion,
+  resolveAlias,
+  resolveVersionAlias,
+} from './aliases.js';
+export {
   DEVICE_REF_LISTS,
   MISSING_STATUSES,
   type MissingStatus,

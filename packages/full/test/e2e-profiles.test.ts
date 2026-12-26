@@ -8,6 +8,7 @@ import path from 'node:path';
 import { type Resolution, resolveProfile } from '@devicelab/profiles';
 import { type GpuPart, isGpuPart, ReportEntry } from '@devicelab/schema';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { PINNED } from '../src/data/index.js';
 import { planLaunch } from '../src/plan/index.js';
 import { fullProfileFromResolved } from '../src/profile.js';
 import { entriesFromPlan } from '../src/report.js';
@@ -102,8 +103,10 @@ describe('resolve with @devicelab/profiles (rules enabled by default)', () => {
     expect(findings.length).toBeGreaterThan(0);
     expect(new Set(findings.map((f) => f.rule))).toEqual(new Set(['provenance.measured-context-matches']));
     const messages = findings.map((f) => f.message).join('\n');
-    // The reference was captured in a pinned Edge build on Windows 11 26300; the profile asks for Edge stable on 26100.
-    expect(messages).toMatch(/not edge-stable/);
+    // The reference was captured in Edge 159.0.4402.78 on Windows 11 26300; the profile asks for Edge stable on 26100,
+    // which the resolver resolves to the pinned stable build.
+    expect(resolution.value.browser).toMatchObject({ version: PINNED.browsers.edge.stable, channel: 'stable' });
+    expect(messages).toContain(`not edge-${PINNED.browsers.edge.stable}`);
     expect(messages).toMatch(/measured on windows-11-26300, not windows-11-26100/);
   });
 

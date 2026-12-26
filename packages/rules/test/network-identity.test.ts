@@ -361,3 +361,46 @@ describe('display.screens-layout', () => {
     ).toBe('not-applicable');
   });
 });
+
+describe('browser.alias-resolved', () => {
+  const RULE = 'browser.alias-resolved';
+  it('does not apply to an exact version or a major (what the resolver leaves after resolving an alias)', () => {
+    expect(
+      outcome(
+        RULE,
+        variant(() => {}),
+      ).status,
+    ).toBe('not-applicable');
+    const major = variant((d) => {
+      d.browser = { name: 'chrome', version: '159', channel: 'stable' };
+    });
+    expect(outcome(RULE, major).status).toBe('not-applicable');
+  });
+
+  it('warns about an alias research pins no version for', () => {
+    const dev = variant((d) => {
+      d.browser = { name: 'chrome', version: 'dev', channel: 'dev' };
+    });
+    const o = outcome(RULE, dev);
+    expect(o.status).toBe('failed');
+    expect(o.violations[0]?.severity).toBe('warning');
+    expect(o.violations[0]?.paths).toEqual(['browser.version']);
+    expect(o.violations[0]?.message).toContain('pins no chrome dev version');
+  });
+
+  it('names the pin when research pins one a profile cannot hold (Firefox beta)', () => {
+    const beta = variant((d) => {
+      d.browser = { name: 'firefox', version: 'beta', channel: 'beta' };
+      d.os = { name: 'linux', version: '24.04' };
+    });
+    expect(outcome(RULE, beta).violations[0]?.message).toContain('pins firefox beta as 163.0b6');
+  });
+
+  it('names the pin the resolver does not carry (Safari stable)', () => {
+    const safari = variant((d) => {
+      d.browser = { name: 'safari', version: 'stable' };
+      d.os = { name: 'macos', version: '26' };
+    });
+    expect(outcome(RULE, safari).violations[0]?.message).toContain('pins safari stable as 27.3');
+  });
+});

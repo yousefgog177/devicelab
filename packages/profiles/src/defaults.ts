@@ -6,9 +6,10 @@
  * `cpu.hardwareConcurrency`). A derived value's provenance chain continues with the chain of the value it came from.
  *
  * Not derived here (left to the packages that own the data): `browser.userAgent` (the browser's reduction and brand
- * algorithm), `display.viewport` (window chrome data), `gpu.backend` (per-browser defaults), version alias resolution
- * (release watcher), zoom snapping and per-version deviceMemory sets (@devicelab/rules, D-009). Nothing in the
- * automation section is defaulted except `protocol` and `agentSignature.enabled`.
+ * algorithm), `display.viewport` (window chrome data), `gpu.backend` (per-browser defaults), zoom snapping and
+ * per-version deviceMemory sets (@devicelab/rules, D-009). Version aliases are resolved after this step, from the
+ * research pins (aliases.ts), so `browser.channel` is derived from the alias first. Nothing in the automation section
+ * is defaulted except `protocol` and `agentSignature.enabled`.
  */
 
 import type { ProvenanceRecorder } from './merge.js';

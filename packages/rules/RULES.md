@@ -1,11 +1,11 @@
 # Rule coverage
 
-Every rule plans/03-profiles-and-data.md names (the §6 "Rules by category" table and the "Rules" column of the §1 schema tables), mapped to what implements it. `builtinRules` holds 71 rules: 42 existed before this list was written and 29 were added with it (marked **new**). Plan 03 targets about 80 at M1.
+Every rule plans/03-profiles-and-data.md names (the §6 "Rules by category" table and the "Rules" column of the §1 schema tables), mapped to what implements it. `builtinRules` holds 72 rules: 42 existed before this list was written and 30 were added with it or since (marked **new**). Plan 03 targets about 80 at M1.
 
 Status values (a plan rule named in both places is listed once):
 
 - **rule**: a rule in `builtinRules` (file in `src/rules/`).
-- **new**: a rule added with this list.
+- **new**: a rule added with this list or after it.
 - **resolver**: checked by `@devicelab/profiles` before the rules run, as an `EB_PROFILE_INVALID` error with the kind shown. The rules see only resolved profiles, so these cannot be rules.
 - **schema**: the Zod schema in `@devicelab/schema` already rejects every value the rule would reject.
 - **blocked**: not built; the column says what data or capability is missing.
@@ -24,7 +24,7 @@ Status values (a plan rule named in both places is listed once):
 | `browser.exists-for-os`                | blocked           | No research record of which OSes and architectures each browser ships for (pins.json and the browser notes name versions only)                                                                                                                                                              |
 | `os.browser-available`                 | blocked           | Same data as `browser.exists-for-os`                                                                                                                                                                                                                                                        |
 | `browser.version-exists`               | blocked           | research/pins.json and release-watch.json hold only the current version per channel, not the release history                                                                                                                                                                                |
-| `browser.alias-resolved`               | blocked           | The resolver does not resolve channel aliases yet: all 33 Chrome and Edge composed profiles resolve with `version: "stable"`, so the rule would reject them. Needs alias resolution from release-watch data in `@devicelab/profiles` first                                                  |
+| `browser.alias-resolved`               | **new**           | `identity.ts`, severity warning; the resolver (`packages/profiles/src/aliases.ts`) resolves aliases to research/pins.json, so an alias remains only where the pins name no version a profile can hold                                                                                       |
 | `browser.channel-matches-version`      | **new**           | `identity.ts`; research/pins.json, release-watch.json                                                                                                                                                                                                                                       |
 | `browser.engine-versions-consistent`   | **new**           | `identity.ts`; research/os/icu-versions.json (ICU, CLDR, tzdata per release)                                                                                                                                                                                                                |
 | `identity.ch-brands-match`             | **new**           | `identity.ts`; research/browsers/ua-ch.json GREASE algorithm, chrome.md. `browser.brand-in-client-hints` (existing) checks the product brand                                                                                                                                                |
@@ -109,7 +109,7 @@ Status values (a plan rule named in both places is listed once):
 | `auto.signing-key-valid`               | blocked           | Needs the JWK file at `keyRef`; the rule context reads no files                                                                                                                                                                                                                             |
 | `auto.signature-agent-https`           | **new**           | `performance.ts`; Web Bot Auth draft -01, research/automation/facts.json. The schema already requires the `https://` prefix; the rule also parses the URL and requires a host                                                                                                               |
 
-Totals: 93 plan rules. 53 are implemented (24 existing, 29 new), 5 are checked by the resolver, 2 by the schema, 4 are out of scope, and 29 are blocked.
+Totals: 93 plan rules. 54 are implemented (24 existing, 30 new), 5 are checked by the resolver, 2 by the schema, 4 are out of scope, and 28 are blocked.
 
 ## Rules not named in plan 03
 
@@ -120,6 +120,6 @@ Totals: 93 plan rules. 53 are implemented (24 existing, 29 new), 5 are checked b
 ## What would unblock most
 
 - **File access in the rule context** (a read-only file reader handed to rules): `fonts.hashes-match`, `fonts.files-readable`, `net.root-is-ca`, `net.client-key-matches`, `net.pac-parses`, `net.files-readable`, `auto.signing-key-valid`, `meta.sources-exist`.
-- **Release history and alias resolution**: `browser.version-exists`, `browser.alias-resolved`.
+- **Release history** (every release per channel, not only the current pin): `browser.version-exists`.
 - **Locale data per browser release** (ICU locale list, tzdata zone list): `locale.supported-by-icu`, `locale.zone-in-tzdata`.
 - **OS and device tables** (browser availability per OS, OS builds, device classes): `browser.exists-for-os`, `os.browser-available`, `os.version-known`, `os.build-matches-version`, `input.touch-device-class`, `dev.sensor-device-class`.

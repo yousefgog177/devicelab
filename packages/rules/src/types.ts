@@ -195,7 +195,10 @@ export interface RulesProfile {
   readonly reference?: boolean | undefined;
   readonly browser: {
     readonly name: BrowserName;
-    /** Exact (`159.0.4402.72`) or major (`159`) after the resolver has resolved channel aliases. */
+    /**
+     * Exact (`159.0.4402.72`) or major (`159`) once the resolver has resolved channel aliases; an alias the research
+     * pins do not cover stays (`browser.alias-resolved`).
+     */
     readonly version: string;
     readonly channel?: string | undefined;
     /** Schema `browser.settings`; `shields` is Brave only. */

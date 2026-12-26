@@ -153,6 +153,39 @@ export const channelMatchesVersion = defineRule({
   },
 });
 
+/**
+ * plans/03 §1.2: the resolver resolves channel aliases to the research pins at resolve time (`@devicelab/profiles`
+ * aliases.ts), so a resolved profile holds an exact version or a major. An alias remains only where research/pins.json
+ * pins no version for that browser and channel (`stable-1`, `dev`, `canary`) or pins one a profile cannot hold
+ * (Firefox `163.0b6`, `153.9.0esr`); full and lite mode then resolve it themselves. A warning, since such a profile
+ * still launches, but every rule keyed on the version (milestone, compatibility data, ICU) skips it.
+ */
+const EXACT_VERSION = /^\d+(\.\d+){0,3}$/;
+
+export const aliasResolved = defineRule({
+  id: 'browser.alias-resolved',
+  category: 'browser',
+  severity: 'warning',
+  title: 'No channel alias remains in `browser.version` after resolution: it is the version research pins',
+  cites: ['research/pins.json'],
+  appliesTo: (p) => ALIAS_CHANNEL[p.browser.version] !== undefined,
+  check(p, report, ctx) {
+    const alias = p.browser.version;
+    const key = p.browser.name === 'chromium' ? 'chrome' : p.browser.name;
+    const pinned = ctx.data.platform.releases[key]?.[alias];
+    const why =
+      pinned === undefined
+        ? `research/pins.json pins no ${p.browser.name} ${alias} version`
+        : !EXACT_VERSION.test(pinned)
+          ? `research/pins.json pins ${p.browser.name} ${alias} as ${pinned}, which is not an exact version a profile holds`
+          : `research/pins.json pins ${p.browser.name} ${alias} as ${pinned}, but the resolver's pinned data (@devicelab/surface) covers only Chrome, Chromium, Edge, Brave and Firefox`;
+    report.fail(
+      'browser.version',
+      `browser.version is still the channel alias "${alias}": ${why}. The session resolves it at launch, and rules keyed on the version skip the profile; give an exact version to pin it`,
+    );
+  },
+});
+
 function icuRelease(p: RulesProfile, ctx: RuleContext) {
   const v = p.browser.version;
   return ctx.data.platform.icu.find((r) =>
@@ -212,6 +245,7 @@ export const identityRules = [
   chBrandsMatch,
   uaMatchesReduction,
   channelMatchesVersion,
+  aliasResolved,
   engineVersionsConsistent,
   distributionLinuxOnly,
 ];
