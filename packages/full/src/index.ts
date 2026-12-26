@@ -98,6 +98,33 @@ export { runCli } from './cli.js';
 export { chromiumPolicyAvailability, hasChromiumSwitch, PINNED } from './data/index.js';
 export { DeviceLabError, type DeviceLabErrorCode } from './errors.js';
 export {
+  type ChromiumLayoutMap,
+  chromiumLayoutMap,
+  createKeyboard,
+  findKeyboardLayout,
+  type InputCommand,
+  isAsciiCapable,
+  KEYBOARD_LAYOUTS,
+  type KeyboardLayoutData,
+  type KeyboardLayoutRecord,
+  type KeyLevel,
+  type KeyLevels,
+  type KeyLevelValue,
+  type KeyStroke,
+  keyCodeFor,
+  keyEventCommands,
+  LAYOUT_MAP_SOURCES,
+  layoutMapEntries,
+  layoutMapScript,
+  planTyping,
+  type SessionKeyboard,
+  strokeCommands,
+  strokeForCode,
+  type TypingResult,
+  type TypingStep,
+  WRITING_SYSTEM_CODES,
+} from './input/keyboard.js';
+export {
   chromiumDeviceMemory,
   emulateNetworkConditionsParams,
   navigatorPlatform,
@@ -133,6 +160,14 @@ export {
   type WrittenConfig,
   writeLaunchConfig,
 } from './session/config-writer.js';
+export {
+  applyKeyboardReadback,
+  KEYBOARD_READBACK_EXPRESSION,
+  type KeyboardReadback,
+  type KeyboardReadbackValues,
+  layoutMapDifferences,
+  readKeyboardLayout,
+} from './session/keyboard-readback.js';
 // Session
 export {
   applyInitResults,

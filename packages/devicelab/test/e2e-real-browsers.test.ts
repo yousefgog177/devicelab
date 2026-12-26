@@ -614,6 +614,125 @@ async function captureAndCheck(env: Environment): Promise<SessionCaptureResult &
   }
 }
 
+/** Records every keydown/keyup the page receives in an input it focuses, and reads its layout map. */
+const KEYBOARD_PAGE_SETUP = `(() => {
+  const input = document.createElement('input');
+  input.id = 'kb';
+  document.body.append(input);
+  window.__keys = [];
+  for (const type of ['keydown', 'keyup']) {
+    input.addEventListener(type, (e) => window.__keys.push({
+      type, key: e.key, code: e.code, keyCode: e.keyCode, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, altKey: e.altKey,
+    }));
+  }
+  input.focus();
+  return document.activeElement === input;
+})()`;
+const KEYBOARD_PAGE_READ = `(async () => ({
+  value: document.getElementById('kb').value,
+  keys: window.__keys,
+  layoutMap: Object.fromEntries(await navigator.keyboard.getLayoutMap()),
+  layoutMapSize: (await navigator.keyboard.getLayoutMap()).size,
+  getKeyY: (await navigator.keyboard.getLayoutMap()).get('KeyY'),
+}))()`;
+
+interface KeyboardPageView {
+  value: string;
+  keys: { type: string; key: string; code: string; keyCode: number; shiftKey: boolean }[];
+  layoutMap: Record<string, string>;
+  layoutMapSize: number;
+  getKeyY: string;
+}
+
+describe.skipIf(!E2E || !existsSync(EDGE))('e2e: German keyboard layout on the installed Microsoft Edge', () => {
+  it(
+    'getLayoutMap() answers the de-DE map and page.keyboard types with QWERTZ key events, dead keys included',
+    async () => {
+      const launcher = new TrackingLauncher();
+      const env = await launch(PROFILE, options(EDGE, launcher, { overrides: { input: { keyboardLayout: 'de-DE' } } }));
+      const text = 'zyÄ@é?';
+      let view: KeyboardPageView;
+      try {
+        expect(env.plan.keyboard).toMatchObject({ layout: 'de-DE', dataOs: 'linux', layoutMapFrom: 'de-DE' });
+        await viewPage(env);
+        const page = await env.newPage(pageUrl);
+        const cdp = env.session?.cdp;
+        if (!cdp) throw new Error('no session');
+        const evaluate = async <T>(expression: string) =>
+          (
+            await cdp.send<{ result: { value: T } }>(
+              'Runtime.evaluate',
+              { expression, returnByValue: true, awaitPromise: true },
+              page.sessionId,
+            )
+          ).result.value;
+        const deadline = Date.now() + 20_000;
+        while (
+          (await evaluate<string>('document.readyState')) !== 'complete' ||
+          !(await evaluate<boolean>('!!document.body'))
+        ) {
+          if (Date.now() > deadline) throw new Error(`${pageUrl} did not load`);
+          await new Promise((r) => setTimeout(r, 100));
+        }
+        expect(await evaluate<boolean>(KEYBOARD_PAGE_SETUP)).toBe(true);
+        const typed = await page.keyboard.type(text);
+        expect(typed.inserted).toEqual([]);
+        view = await evaluate<KeyboardPageView>(KEYBOARD_PAGE_READ);
+      } finally {
+        await closeAndCheck(env, launcher);
+      }
+
+      // What the page received: the characters, with the physical keys and key codes of a German keyboard.
+      expect(view.value).toBe(text);
+      const downs = view.keys
+        .filter((k) => k.type === 'keydown' && k.key !== 'Shift' && k.key !== 'AltGraph')
+        .map((k) => ({ key: k.key, code: k.code, keyCode: k.keyCode, shiftKey: k.shiftKey }));
+      expect(downs).toEqual([
+        { key: 'z', code: 'KeyY', keyCode: 90, shiftKey: false },
+        { key: 'y', code: 'KeyZ', keyCode: 89, shiftKey: false },
+        { key: 'Ä', code: 'Quote', keyCode: 222, shiftKey: true },
+        { key: '@', code: 'KeyQ', keyCode: 81, shiftKey: false },
+        { key: 'Dead', code: 'Equal', keyCode: 187, shiftKey: false },
+        { key: 'é', code: 'KeyE', keyCode: 69, shiftKey: false },
+        { key: '?', code: 'Minus', keyCode: 189, shiftKey: true },
+      ]);
+      expect(view.keys.filter((k) => k.key === 'Shift').map((k) => `${k.type}:${k.code}`)).toEqual([
+        'keydown:ShiftLeft',
+        'keyup:ShiftLeft',
+        'keydown:ShiftLeft',
+        'keyup:ShiftLeft',
+      ]);
+      expect(view.keys.filter((k) => k.key === 'AltGraph').map((k) => `${k.type}:${k.code}`)).toEqual([
+        'keydown:AltRight',
+        'keyup:AltRight',
+      ]);
+      // The page's layout map: the de-DE map the plan computed (QWERTZ, umlauts, dead keys as their accents).
+      expect(view.layoutMap).toEqual(env.plan.keyboard?.layoutMap);
+      expect(view.layoutMap).toMatchObject({ KeyY: 'z', KeyZ: 'y', Semicolon: 'ö', Minus: 'ß', Backquote: '^' });
+      expect(view.layoutMapSize).toBe(Object.keys(view.layoutMap).length);
+      expect(view.getKeyY).toBe('z');
+
+      // The report: a page script with read-back evidence; approximate because the tables are XKB, not Windows.
+      const report = env.report();
+      expectHonestStatuses(report);
+      const e = report.entry('input.keyboardLayout');
+      expect(e).toMatchObject({
+        requested: 'de-DE',
+        mechanism: 'script-override',
+        status: 'approximate',
+        reason: { code: 'mechanism-limited' },
+        verifiedBy: ['probe'],
+      });
+      const observed = e?.observed as { layoutMap: Record<string, string>; browserLayoutMap?: Record<string, string> };
+      expect(observed.layoutMap).toEqual(env.plan.keyboard?.layoutMap);
+      // The browser's own map (devicelab's isolated world) is the host OS user's layout, untouched by the script.
+      expect(observed.browserLayoutMap?.KeyA).toBeTypeOf('string');
+      expect(report.toJSON().warnings.filter((w) => w.includes('keyboard'))).toEqual([]);
+    },
+    TIMEOUT,
+  );
+});
+
 describe.skipIf(!E2E || !existsSync(EDGE))('e2e: GPU capture through a session on the installed Microsoft Edge', () => {
   it(
     `captures ${PROFILE} in the session, compares it with the profile, cites it without promoting overlay entries`,

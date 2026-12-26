@@ -45,6 +45,12 @@ export interface FakeBrowserOptions {
    * GPU values script), `host` for devicelab's isolated world (the browser's own values). Default: no WebGL, no WebGPU.
    */
   gpu?: { page?: Record<string, unknown>; host?: Record<string, unknown> };
+  /**
+   * `navigator.keyboard.getLayoutMap()` (expressions marked `devicelab:keyboard`): `host` is the browser's own map
+   * (devicelab's isolated world; default a US map of two keys); the page's map is the one the keyboard layout script
+   * installed, else the host's, unless `page` replaces it.
+   */
+  keyboard?: { page?: Record<string, string>; host?: Record<string, string> };
   /** Permission names `navigator.permissions.query` rejects with TypeError. */
   permissionErrors?: string[];
   /** Host sensors present without an override (desktop default: none). */
@@ -85,6 +91,8 @@ export class FakeBrowser implements BrowserProcess {
   /** Current URL of each page session. */
   private readonly urls = new Map<string, string>();
   private readonly fetching = new Set<string>();
+  /** The `code -> key` map of the last keyboard layout script installed (Page.addScriptToEvaluateOnNewDocument). */
+  private keyboardScriptMap: Record<string, string> | undefined;
   /** Isolated worlds created: `{ sessionId, frameId, worldName }`. */
   readonly worlds: { sessionId: string | undefined; frameId: unknown; worldName: unknown }[] = [];
 
@@ -150,6 +158,11 @@ export class FakeBrowser implements BrowserProcess {
       this.permissions.set(`${(m.params.origin as string | undefined) ?? '*'}|${name}`, m.params.setting as string);
     }
     if (m.method === 'Browser.setGlobalPrivacyControl') this.gpc = m.params.gpc as boolean;
+    if (m.method === 'Page.addScriptToEvaluateOnNewDocument') {
+      const source = m.params.source as string;
+      const entries = /devicelab-keyboard-layout\.js/.test(source) ? /new Map\((\[.*?\])\);/.exec(source) : null;
+      if (entries) this.keyboardScriptMap = Object.fromEntries(JSON.parse(entries[1] as string));
+    }
     if (m.method === 'Emulation.setSensorOverrideEnabled') {
       this.sensors.set(m.params.type as string, { enabled: m.params });
     }
@@ -270,6 +283,14 @@ export class FakeBrowser implements BrowserProcess {
         if (expr.startsWith('/*devicelab:gpu*/')) {
           const world = m.params.contextId === undefined ? 'page' : 'host';
           return this.reply(m, { result: { type: 'object', value: this.opts.gpu?.[world] ?? {} } });
+        }
+        if (expr.startsWith('/*devicelab:keyboard*/')) {
+          const url = this.urls.get(m.sessionId ?? '') ?? 'about:blank';
+          const origin = url.startsWith(PROBE_ORIGIN) ? PROBE_ORIGIN : 'null';
+          const host = this.opts.keyboard?.host ?? { KeyA: 'a', KeyY: 'y' };
+          const map =
+            m.params.contextId === undefined ? (this.opts.keyboard?.page ?? this.keyboardScriptMap ?? host) : host;
+          return this.reply(m, { result: { type: 'object', value: { origin, map, size: Object.keys(map).length } } });
         }
         if (expr.startsWith('/*devicelab:site*/')) {
           const url = this.urls.get(m.sessionId ?? '') ?? 'about:blank';

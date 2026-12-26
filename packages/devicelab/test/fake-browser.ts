@@ -32,6 +32,8 @@ export interface FakeBrowserOptions {
    * never gets a capture.
    */
   kitCapture?: Record<string, unknown>;
+  /** The browser's own `getLayoutMap()` answer (devicelab's isolated world); default a US map of two keys. */
+  keyboardHost?: Record<string, string>;
 }
 
 export class FakeBrowser implements BrowserProcess {
@@ -90,6 +92,8 @@ export class FakeBrowser implements BrowserProcess {
   /** Browser.setPermission calls: `origin|name` -> setting (`*` for every origin). */
   private readonly permissions = new Map<string, string>();
   private readonly urls = new Map<string, string>();
+  /** The `code -> key` map of the keyboard layout script installed (Page.addScriptToEvaluateOnNewDocument). */
+  private keyboardScriptMap: Record<string, string> | undefined;
 
   private deviceValues(m: Msg, marker: RegExpExecArray): Record<string, unknown> {
     const probeOrigin = 'https://probe.devicelab.invalid';
@@ -127,6 +131,11 @@ export class FakeBrowser implements BrowserProcess {
       this.permissions.set(`${(m.params.origin as string | undefined) ?? '*'}|${name}`, m.params.setting as string);
     }
     if (m.method === 'Page.navigate' && m.sessionId) this.urls.set(m.sessionId, m.params.url as string);
+    if (m.method === 'Page.addScriptToEvaluateOnNewDocument') {
+      const source = m.params.source as string;
+      const entries = /devicelab-keyboard-layout\.js/.test(source) ? /new Map\((\[.*?\])\);/.exec(source) : null;
+      if (entries) this.keyboardScriptMap = Object.fromEntries(JSON.parse(entries[1] as string));
+    }
     switch (m.method) {
       case 'Browser.getVersion':
         return this.reply(m, {
@@ -194,6 +203,13 @@ export class FakeBrowser implements BrowserProcess {
           return this.reply(m, { result: { type: 'object', value: { origin } } });
         }
         if (expression.startsWith('/*devicelab:gpu*/')) return this.reply(m, { result: { type: 'object', value: {} } });
+        // The keyboard layout read-back (@devicelab/full keyboard-readback.ts): the page reads the layout script's map,
+        // devicelab's isolated world the browser's own.
+        if (expression.startsWith('/*devicelab:keyboard*/')) {
+          const host = this.opts.keyboardHost ?? { KeyA: 'a', KeyY: 'y' };
+          const map = m.params.contextId === undefined ? (this.keyboardScriptMap ?? host) : host;
+          return this.reply(m, { result: { type: 'object', value: { map, size: Object.keys(map).length } } });
+        }
         const marker = /^\/\*devicelab:(permissions|devices) (.*?)\*\//.exec(m.params.expression as string);
         if (marker) return this.reply(m, { result: { type: 'object', value: this.deviceValues(m, marker) } });
         return this.reply(m, {

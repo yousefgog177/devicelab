@@ -4,6 +4,7 @@ import { cdpCommand, chromiumField, chromiumPolicyAvailability, hasChromiumSwitc
 import type {
   CdpCommandSpec,
   DataStatus,
+  KeyboardPlan,
   OsName,
   PlanEntry,
   PolicySpec,
@@ -43,6 +44,8 @@ export class PlanBuilder {
   readonly cdp: CdpCommandSpec[] = [];
   readonly scriptOverlay: ScriptOverlayValue[] = [];
   readonly warnings: string[] = [];
+  /** The keyboard layout the session applies (plan/chromium.ts `planKeyboardLayout`). */
+  keyboard: KeyboardPlan | undefined;
 
   constructor(readonly ctx: { browser: string; os: OsName; major: number }) {}
 

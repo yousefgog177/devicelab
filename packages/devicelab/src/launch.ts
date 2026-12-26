@@ -38,6 +38,7 @@ import {
   type PlanOptions,
   type PolicyWriter,
   planLaunch,
+  type SessionKeyboard,
   type SessionOptions,
   splitBraveVersion,
   startSession,
@@ -212,6 +213,16 @@ export interface PageHandle {
 }
 
 /**
+ * A page of a full-engine environment: the CDP ids and `keyboard`, which types into the page as a keyboard of the
+ * profile's layout does (@devicelab/full `SessionKeyboard`: `Input.dispatchKeyEvent` with the layout's `key`, `code`
+ * and `keyCode`, dead-key sequences for composed characters). Using `keyboard` throws `EB_COMPONENT_MISSING` when the
+ * research data has no tables for the profile's `input.keyboardLayout`.
+ */
+export interface FullPageHandle extends PageHandle {
+  readonly keyboard: SessionKeyboard;
+}
+
+/**
  * A page of a lite environment: `targetId` is the page's id in the session, `sessionId` the lite session's id, and
  * `page` the @devicelab/lite page (`goto`, `evaluate`, `window`, `document`, `console`, `close`).
  */
@@ -237,7 +248,7 @@ export interface Environment extends AsyncDisposable {
   /** @devicelab/full's session (CDP connection, probe results), when a browser was started. */
   readonly session: FullSession | undefined;
   /** Opens a page with the profile applied before it runs. Throws in a dry run. */
-  newPage(url?: string): Promise<PageHandle>;
+  newPage(url?: string): Promise<FullPageHandle>;
   /**
    * GPU capture of the session (capture.ts): runs the capture kit (research/gpu-dataset/capture-kit) in a new page of
    * the session, served on loopback with the cross-origin isolation headers, returns the capture in the kit's format,
@@ -746,7 +757,18 @@ function sessionEnvironment(
     plan,
     config,
     session,
-    newPage: (url) => session.newPage(url),
+    newPage: async (url) => {
+      const page = await session.newPage(url);
+      let keyboard: SessionKeyboard | undefined;
+      return {
+        ...page,
+        // Created on first use, so a page of a profile without layout tables opens normally.
+        get keyboard() {
+          keyboard ??= session.keyboard(page.sessionId);
+          return keyboard;
+        },
+      };
+    },
     capture: async (options = {}) => {
       if (closing) {
         throw devicelabError('EB_BROWSER_LAUNCH', 'the session is closed', { fix: 'capture before close()' });

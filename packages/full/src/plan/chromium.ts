@@ -11,6 +11,7 @@
 
 import type { NetworkSection } from '@devicelab/schema';
 import { chromiumDeviceMemory } from '@devicelab/surface';
+import { chromiumLayoutMap, findKeyboardLayout, LAYOUT_MAP_SOURCES, layoutMapScript } from '../input/keyboard.js';
 import type { FullProfile, HostInfo, PlanEntry, Reason, ReasonCode } from '../types.js';
 import { applyBraveModifications, planBraveShields } from './brave.js';
 import type { PlanBuilder } from './builder.js';
@@ -537,16 +538,84 @@ function planInput(ctx: Ctx) {
       sources: d.sources,
     });
   }
-  if (i.keyboardLayout !== undefined) {
+  if (i.keyboardLayout !== undefined) planKeyboardLayout(ctx, i.keyboardLayout);
+}
+
+const KEYBOARD_DATA = 'research/os/keyboard-layouts.json';
+
+/**
+ * `input.keyboardLayout` (plans/12 §5). With the layout's tables in the research data: `getLayoutMap()` answers from
+ * them through a page script in every page and iframe (`reported`, read back by the session), and the session
+ * keyboard (`FullSession.keyboard`) dispatches key events with the layout's `key`, `code` and `keyCode`. OS-level
+ * input keeps the session OS user's layout: that is os-user provisioning, which this session does not do. Without
+ * tables, the field stays delegated to os-user provisioning.
+ */
+function planKeyboardLayout(ctx: Ctx, requested: string) {
+  const { b, profile } = ctx;
+  const field = 'input.keyboardLayout';
+  const layout = findKeyboardLayout(requested);
+  if (!layout) {
     delegated(
       ctx,
-      'input.keyboardLayout',
-      i.keyboardLayout,
+      field,
+      requested,
       'os-user',
       'os-user provisioning',
       'os-user:keyboard-layout',
+      'exact',
+      `no tables for ${requested} in ${KEYBOARD_DATA}; only the session OS user's layout can apply it`,
     );
+    return;
   }
+  const map = chromiumLayoutMap(layout);
+  const source = layoutMapScript(map.entries);
+  const fields = [field];
+  b.addCdp({ method: 'Page.enable', params: {}, target: 'page', fields, phase: 'launch', realms: ['page', 'iframe'] });
+  b.addCdp({
+    method: 'Page.addScriptToEvaluateOnNewDocument',
+    params: { source, runImmediately: true },
+    target: 'page',
+    fields,
+    phase: 'launch',
+    realms: ['page', 'iframe'],
+  });
+  b.addCdp({ method: 'Input.dispatchKeyEvent', params: {}, target: 'page', fields, phase: 'runtime' });
+  b.keyboard = {
+    layout: layout.id,
+    dataOs: layout.os,
+    layoutMapFrom: map.layout,
+    layoutMap: Object.fromEntries(map.entries),
+  };
+  const os = profile.os.name;
+  const sameOs = layout.os === os;
+  const d = b.data(field);
+  const note = [
+    `navigator.keyboard.getLayoutMap() answers with the ${map.layout} map from ${layout.os === 'linux' ? 'the XKB tables' : `the ${layout.os} tables`} (${layout.xkb ?? layout.id}) through a page script in every page and iframe, installed through the session init path`,
+    map.substitute,
+    'key events the test dispatches through the session keyboard (Input.dispatchKeyEvent) carry the key, code and keyCode this layout produces, with dead-key sequences for composed characters; characters it cannot type are inserted as text',
+    "OS-level keyboard input keeps the session OS user's layout (os-user provisioning, not part of this session)",
+  ]
+    .filter((x) => x !== undefined)
+    .join('; ');
+  b.entry({
+    field,
+    requested,
+    ...(layout.id !== requested ? { applied: layout.id } : {}),
+    mechanism: 'script-override',
+    via: 'script-override:navigator.keyboard.getLayoutMap',
+    expected: sameOs ? 'reported' : 'approximate',
+    ...(sameOs
+      ? {}
+      : {
+          reason: why(
+            'mechanism-limited',
+            `the ${os} tables of ${layout.id} are needs-probe in ${KEYBOARD_DATA}; the map and key events come from the ${layout.os} tables of the same layout, so dead-key characters, AltGr levels and keyCode values can differ from ${os}`,
+          ),
+        }),
+    note,
+    dataStatus: d.dataStatus,
+    sources: [...d.sources, `${KEYBOARD_DATA}#${layout.id}/${layout.os}`, ...LAYOUT_MAP_SOURCES],
+  });
 }
 
 function planSettings(ctx: Ctx) {

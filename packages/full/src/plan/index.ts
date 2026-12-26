@@ -191,6 +191,7 @@ export function planLaunch(input: FullProfile | ResolvedProfile, options: PlanOp
     entries: b.entries,
     summary,
     warnings: b.warnings,
+    ...(b.keyboard ? { keyboard: b.keyboard } : {}),
   };
 }
 

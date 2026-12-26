@@ -20,11 +20,16 @@ export {
 } from '@devicelab/evidence';
 /** Network read-back types (`Environment.verifyNetwork`), from @devicelab/full. */
 export type {
+  /** Keyboard input of a full-engine page (`FullPageHandle.keyboard`). */
+  KeyStroke,
   NetworkCheckOptions,
   NetworkCheckResult,
   NetworkCheckTarget,
   NetworkFieldCheck,
   NetworkObservation,
+  SessionKeyboard,
+  TypingResult,
+  TypingStep,
 } from '@devicelab/full';
 export {
   applyCaptureEvidence,
@@ -87,6 +92,7 @@ export {
   type FullEngineHooks,
   type FullEnvironment,
   type FullLaunchOptions,
+  type FullPageHandle,
   type LaunchOptions,
   type LiteEnvironment,
   type LiteLaunchOptions,

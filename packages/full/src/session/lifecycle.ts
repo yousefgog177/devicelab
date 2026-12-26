@@ -35,12 +35,14 @@ import {
   WebSocketTransport,
 } from '../cdp/connection.js';
 import { DeviceLabError } from '../errors.js';
+import { createKeyboard, findKeyboardLayout, type SessionKeyboard } from '../input/keyboard.js';
 import { BRAVE_NOTES, BRAVE_TOKEN_SOURCES, readsBackOnSiteOrigin } from '../plan/brave.js';
 import { USER_DATA_DIR_PLACEHOLDER } from '../plan/index.js';
 import { type AppliedReport, entriesFromPlan, type ReportEntry, setStatus, summarise } from '../report.js';
 import type { LaunchPlan } from '../types.js';
 import { type PolicyWriter, sessionFilePolicyWriter, type WrittenConfig, writeLaunchConfig } from './config-writer.js';
 import { applyGpuReadback, type GpuReadback, readGpuValues } from './gpu-readback.js';
+import { applyKeyboardReadback, type KeyboardReadback, readKeyboardLayout } from './keyboard-readback.js';
 import {
   applyNetworkChecks,
   type NetworkCheckOptions,
@@ -119,6 +121,12 @@ export interface FullSession {
    * the profile's network settings predict, and records the discriminating checks as `netlab` evidence in the report.
    */
   verifyNetwork(targets: readonly NetworkCheckTarget[], options?: NetworkCheckOptions): Promise<NetworkCheckResult>;
+  /**
+   * Keyboard input to a page (`sessionId` from `newPage`), as a keyboard of the profile's layout produces it
+   * (input/keyboard.ts): `Input.dispatchKeyEvent` with the layout's `key`, `code` and `keyCode`. Throws when the
+   * plan has no layout tables (`plan.keyboard`).
+   */
+  keyboard(sessionId: string): SessionKeyboard;
   close(): Promise<AppliedReport>;
 }
 
@@ -244,6 +252,7 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
     let deviceProbeWarning: string | undefined;
     let siteProbeWarning: string | undefined;
     let gpuReadback: GpuReadback | undefined;
+    let keyboardReadback: KeyboardReadback | undefined;
     if (opts.probe ?? true) {
       const page = await newPage();
       const session = conn.session(page.sessionId);
@@ -287,6 +296,22 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
           gpuReadback = await readGpuValues(session, world, page.targetId, plan.gpu.overlay);
         } catch (e) {
           gpuReadback = { warnings: [`GPU read-back on the probe origin failed: ${(e as Error).message}`] };
+        } finally {
+          await session.send('Page.navigate', { url: 'about:blank' }).catch(() => undefined);
+        }
+      }
+      // The keyboard layout map script: what the page reads, against the browser's own map (keyboard-readback.ts).
+      if (plan.keyboard) {
+        try {
+          await openProbeOrigin(session);
+          await probeOriginEvaluator(
+            world,
+            page.targetId,
+            timeoutMs,
+          )('/*devicelab:origin*/({ origin: location.origin })');
+          keyboardReadback = await readKeyboardLayout(session, world, page.targetId);
+        } catch (e) {
+          keyboardReadback = { warnings: [`keyboard read-back on the probe origin failed: ${(e as Error).message}`] };
         } finally {
           await session.send('Page.navigate', { url: 'about:blank' }).catch(() => undefined);
         }
@@ -430,6 +455,8 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
       e.sources = [...new Set([...(e.sources ?? []), BRAVE_NOTES, ...BRAVE_TOKEN_SOURCES])];
     }
     if (plan.gpu.overlay && gpuReadback) applyGpuReadback(entries, plan.gpu.overlay, gpuReadback, record, cite);
+    if (plan.keyboard && keyboardReadback)
+      applyKeyboardReadback(entries, plan.keyboard, keyboardReadback, record, cite);
     applyInitResults(entries, init.results);
     if (config.policies && !config.policies.applied) {
       for (const p of plan.policies) {
@@ -483,6 +510,7 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
         ...(siteProbeWarning ? [siteProbeWarning] : []),
         ...(deviceProbeWarning ? [deviceProbeWarning] : []),
         ...(gpuReadback?.warnings ?? []),
+        ...(keyboardReadback?.warnings ?? []),
       ],
     };
 
@@ -539,6 +567,16 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
       report: () => report,
       newPage,
       verifyNetwork,
+      keyboard: (sessionId) => {
+        const layout = plan.keyboard ? findKeyboardLayout(plan.keyboard.layout) : undefined;
+        if (!layout) {
+          throw new DeviceLabError(
+            'EB_COMPONENT_MISSING',
+            `the plan has no keyboard layout tables (input.keyboardLayout ${JSON.stringify(plan.entries.find((e) => e.field === 'input.keyboardLayout')?.requested ?? null)}); the session keyboard needs one of the layouts in research/os/keyboard-layouts.json`,
+          );
+        }
+        return createKeyboard(layout, (method, params) => client.send(method, params, sessionId));
+      },
       close: () => {
         closed ??= (async () => {
           const p = proc as BrowserProcess;

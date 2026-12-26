@@ -210,6 +210,39 @@ describe('launch() with a browser (fake process and CDP)', () => {
     }
     expect(await exists(root)).toBe(false);
   });
+
+  it('a German keyboard layout: getLayoutMap() read back, and page.keyboard types with the layout key events', async () => {
+    const launcher = new FakeLauncher();
+    const env = await launch(
+      PROFILE,
+      sessionOptions(launcher, { executablePath: FAKE_EDGE, overrides: { input: { keyboardLayout: 'de-DE' } } }),
+    );
+    try {
+      expect(env.plan.keyboard).toMatchObject({ layout: 'de-DE', dataOs: 'linux' });
+      const page = await env.newPage();
+      const typed = await page.keyboard.type('zä');
+      expect(typed.steps.map((s) => (s.kind === 'key' ? s.strokes.map((k) => k.code) : []))).toEqual([
+        ['KeyY'],
+        ['Quote'],
+      ]);
+      const keys = (launcher.launched[0]?.received ?? [])
+        .filter((m) => m.sessionId === page.sessionId && m.method === 'Input.dispatchKeyEvent')
+        .map((m) => `${m.params.type}:${m.params.key}:${m.params.code}`);
+      expect(keys).toEqual(['keyDown:z:KeyY', 'keyUp:z:KeyY', 'keyDown:ä:Quote', 'keyUp:ä:Quote']);
+    } finally {
+      await env.close();
+    }
+    // A Windows profile with the XKB tables: approximate (mechanism-limited), with matching read-back evidence.
+    const e = env.report().entry('input.keyboardLayout');
+    expect(e).toMatchObject({
+      requested: 'de-DE',
+      mechanism: 'script-override',
+      status: 'approximate',
+      reason: { code: 'mechanism-limited' },
+      verifiedBy: ['probe'],
+    });
+    expect((e?.observed as { layoutMap?: Record<string, string> } | undefined)?.layoutMap?.KeyY).toBe('z');
+  });
 });
 
 describe('launch() and the browser that actually runs', () => {

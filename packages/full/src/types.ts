@@ -321,6 +321,19 @@ export interface LaunchPlan {
   warnings: string[];
   /** Firefox only (plans/04 §6): user.js, policies.json and WebDriver BiDi commands. */
   firefox?: FirefoxLaunchConfig;
+  /**
+   * The profile's keyboard layout when the research data has its tables (input/keyboard.ts): the layout the session
+   * keyboard types with, the OS those tables come from, and what `navigator.keyboard.getLayoutMap()` answers in pages
+   * (`layoutMapFrom` is the layout the map is taken from, which differs for a layout that is not ASCII-capable).
+   */
+  keyboard?: KeyboardPlan;
+}
+
+export interface KeyboardPlan {
+  layout: string;
+  dataOs: 'linux' | 'windows' | 'macos';
+  layoutMapFrom: string;
+  layoutMap: Record<string, string>;
 }
 
 /** A WebDriver BiDi command the session sends to Firefox's Remote Agent (plans/04 §6.1). */
