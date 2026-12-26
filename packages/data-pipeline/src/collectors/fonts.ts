@@ -266,7 +266,10 @@ function collectOne(
     const familySources =
       shipped === undefined
         ? probe
-        : [...probe, ...toRecordSources([{ kind: 'probe', run: shipped.file, host }], { os: osId, date: inventory.generated })];
+        : [
+            ...probe,
+            ...toRecordSources([{ kind: 'probe', run: shipped.file, host }], { os: osId, date: inventory.generated }),
+          ];
     values.push(
       measuredValue({
         subject,
