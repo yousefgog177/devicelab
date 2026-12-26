@@ -1,0 +1,32 @@
+{
+  "$schema": "../../packages/schema/json-schema/profile.schema.json",
+  "id": "example-win11-edge-iris-xe-1080p-de-dark",
+  "extends": "win11-26200-chromium-base",
+  "description": "EXAMPLE profile from docs/profiles.md: Windows 11 build 26200, Microsoft Edge, Intel Core i7-1165G7 laptop with Intel Iris Xe Graphics (inferred GPU part), 1920x1080 at 100%, German locale, dark mode. For documentation only.",
+  "tags": ["windows", "desktop", "example", "intel-laptop", "gpu-inferred"],
+  "browser": {
+    "ref": "browser/edge"
+  },
+  "cpu": {
+    "ref": "cpu/intel-core-i7-1165g7"
+  },
+  "gpu": {
+    "ref": "gpu/intel-iris-xe-tgl-gt2",
+    "backend": "d3d11",
+    "formFactor": "integrated"
+  },
+  "display": {
+    "ref": "display/1080p-100pct-generated"
+  },
+  "locale": "de-DE",
+  "timezone": "Europe/Berlin",
+  "theme": {
+    "colorScheme": "dark"
+  },
+  "provenance": {
+    "gpu.backend": {
+      "record": "profiles/parts/gpu/intel-iris-xe-tgl-gt2.json#meta.context.backends",
+      "note": "d3d11 (ANGLE) is the only backend the GPU part has WebGL data for"
+    }
+  }
+}

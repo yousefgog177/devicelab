@@ -24,8 +24,9 @@ node packages/cli/dist/bin.js profile check win11-26200-brave-rtx5070ti-1440p
 node packages/cli/dist/bin.js gpu info example-win11-edge-rtx5070ti-1440p
 ```
 
-- `profile show --provenance` prints where each value came from: measured, public or inferred.
+- `profile show --sources` prints where each value came from, with its label (measured, public or inferred) when it has one. `profile resolve --provenance` prints the full provenance as JSON.
 - `profile check` runs the consistency rules and exits with 1 on errors.
+- More in [profiles.md](profiles.md): composition, provenance, matrices, the rules and writing a profile.
 
 ## 3. Launch it
 
@@ -82,13 +83,13 @@ Every field in the report has a status. A status is `exact` only when the sessio
 | `simulated` | Provided by a stand-in (for example fake media devices) |
 | `unsupported` | Not applied, with a reason |
 
-Values from inferred data are additionally labelled `predicted`, never measured.
+Values from inferred data are additionally labelled `predicted`, never measured. [reports.md](reports.md) has the whole report: basis, fidelity, reason codes, evidence and the generated reports. Every command is in the [CLI reference](cli.md).
 
 ## 5. Other commands
 
 ```bash
 node packages/cli/dist/bin.js launch example-win11-edge-rtx5070ti-1440p --dry-run
-node packages/cli/dist/bin.js compare research/gpu-dataset/reference/captures --profile example-win11-edge-rtx5070ti-1440p
+node packages/cli/dist/bin.js compare research/gpu-dataset/reference/captures/cap-2026-12-25-nvidia-2c05-edge159-d3d11-042113.json --profile example-win11-edge-rtx5070ti-1440p
 node packages/cli/dist/bin.js perf plan example-win11-edge-rtx5070ti-1440p-full
 node packages/cli/dist/bin.js perf calibrate --quick
 node packages/cli/dist/bin.js netlab list

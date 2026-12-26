@@ -163,7 +163,7 @@ The patched browser imitates the card's identity, its capability limits and the 
 
 ### Elsewhere
 
-- **Profiles:** compose profiles from parts (browser, OS, CPU, GPU, display, fonts, theme) and expand test matrices. Each value carries its provenance. 26 Windows and 3 Linux device profiles pass the rules; missing parts are tagged, never invented.
+- **Profiles:** compose profiles from parts (browser, OS, CPU, GPU, display, fonts, theme) and expand test matrices. Each value carries its provenance. 26 Windows and 4 Linux device profiles pass the rules; missing parts are tagged, never invented.
 - **Rules:** 138 tests over GPU, CPU, display, fonts, theme, network and provenance rules.
 - **Capture kit:** a browser page plus a CDP runner that records a device's GPU, numerics, rendering and performance into a signed, schema-checked capture.
 - **Network lab:** 10 local scenarios (TLS 1.2-only, ALPN, HTTP/2-only, expired, untrusted and mismatched certificates, mutual TLS). They run in real Edge with `devicelab netlab run --browser <path>`: all 20 browser expectations pass, checking the error, the negotiated protocol and the TLS version and cipher. The test CA is trusted only by that one browser instance, never by the system. Results: [`packages/netlab/BROWSER-RESULTS.md`](packages/netlab/BROWSER-RESULTS.md).
@@ -238,6 +238,7 @@ node packages/cli/dist/bin.js netlab list
 ```
 
 A longer walk-through, covering profiles, full and lite launches, and reading the report, is in [`docs/getting-started.md`](docs/getting-started.md).
+All documentation (profiles, reports, the CLI reference, ADRs and plans) is indexed in [`docs/README.md`](docs/README.md).
 
 The patched Chromium build isn't distributed. To build it, see [`research/gpu-dataset/chromium-patches/README.md`](research/gpu-dataset/chromium-patches/README.md). The Chromium source checkout and a release build together need tens of gigabytes of disk space and several hours to build.
 
