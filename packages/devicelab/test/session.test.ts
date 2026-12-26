@@ -9,7 +9,16 @@ import { AppliedReport } from '@devicelab/schema';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { type DeviceLabError, type LaunchOptions, launch } from '../src/index.js';
 import { FakeLauncher } from './fake-browser.js';
-import { cleanEnv, PROFILE, repoRoot, rtxHost, tempDir } from './helpers.js';
+import {
+  BASE_PROFILE,
+  cleanEnv,
+  PROFILE,
+  repoRoot,
+  repositoryWithTestCameras,
+  rtxHost,
+  TEST_CAMERAS,
+  tempDir,
+} from './helpers.js';
 
 let dir: string;
 let cleanup: () => Promise<void>;
@@ -166,5 +175,181 @@ describe('launch() with a browser (fake process and CDP)', () => {
       expect(await exists(root)).toBe(true);
     }
     expect(await exists(root)).toBe(false);
+  });
+});
+
+describe('launch() and the browser that actually runs', () => {
+  const RTX5080_RENDERER = 'ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)';
+  const nativeProfile = {
+    id: 'test-native-rtx5080',
+    extends: 'example-win11-chromium-base',
+    browser: { name: 'chromium', version: '159.0.8154.112' },
+    gpu: { ref: 'gpu/nvidia-rtx-5080', backend: 'd3d11' },
+  } as const;
+
+  it('full.build devicelab-chromium: native GPU tier, the WebGL identity read back, build in the report', async () => {
+    const launcher = new FakeLauncher({
+      product: 'Chrome/159.0.8154.112',
+      probeOverride: {
+        webgl: {
+          vendor: 'WebKit',
+          renderer: 'WebKit WebGL',
+          unmaskedVendor: 'Google Inc. (NVIDIA)',
+          unmaskedRenderer: RTX5080_RENDERER,
+        },
+      },
+    });
+    const env = await launch(
+      nativeProfile,
+      sessionOptions(launcher, {
+        host: { os: 'windows', arch: 'x64' },
+        executablePath: 'C:\\fake\\devicelab\\chrome.exe',
+        full: {
+          sessionsDir: path.join(dir, 'sessions'),
+          browsersPath: path.join(dir, 'cache'),
+          build: 'devicelab-chromium',
+        },
+        hooks: { launcher, detect: async () => [], executableVersion: async () => '159.0.8154.112' },
+      }),
+    );
+    try {
+      expect(env.plan.gpu.tier).toBe('native');
+      expect(launcher.launched[0]?.spec.args.some((a) => a.startsWith('--envbuild-gpu-profile='))).toBe(true);
+      const r = env.report();
+      expect(r.toJSON().engine.browser.build).toBe('devicelab-chromium');
+      expect(r.toJSON().config.sources['full.build']).toBe('launch-option');
+      expect(r.entry('gpu.webgl.unmaskedRenderer')).toMatchObject({
+        status: 'exact',
+        observed: RTX5080_RENDERER,
+        mechanism: 'native-hook',
+        basis: 'inferred',
+        fidelity: 'predicted',
+      });
+      // Same browser and version: the build reports its own user agent.
+      expect(env.plan.cdp.some((c) => c.method === 'Emulation.setUserAgentOverride')).toBe(false);
+    } finally {
+      await env.close();
+    }
+  });
+
+  it('a dry run with full.build plans the native tier without a browser', async () => {
+    const env = await launch(nativeProfile, {
+      cwd: repoRoot,
+      env: cleanEnv({ DEVICELAB_BUILD: 'devicelab-chromium' }),
+      config: false,
+      dryRun: true,
+    });
+    expect(env.plan.gpu.tier).toBe('native');
+    expect(env.report().toJSON().engine.browser.build).toBe('devicelab-chromium');
+    expect(env.config.sources['full.build']).toBe('env');
+  });
+
+  it('full.mediaDevices fake (env or option) plans Chromium fake devices, reported simulated', async () => {
+    const profile = {
+      id: 'test-fake-media',
+      extends: BASE_PROFILE,
+      devices: { cameras: [TEST_CAMERAS[0]] },
+    };
+    const repository = await repositoryWithTestCameras();
+    const fromEnv = await launch(profile, {
+      cwd: repoRoot,
+      env: cleanEnv({ DEVICELAB_MEDIA_DEVICES: 'fake' }),
+      config: false,
+      dryRun: true,
+      repository,
+    });
+    expect(fromEnv.config.sources['full.mediaDevices']).toBe('env');
+    expect(fromEnv.plan.args).toContain('--use-fake-device-for-media-stream=device-count=1');
+    expect(fromEnv.plan.entries.find((e) => e.field === 'devices.cameras')).toMatchObject({
+      expected: 'simulated',
+      simulatedBy: 'full.mediaDevices: fake',
+    });
+    const byDefault = await launch(profile, {
+      cwd: repoRoot,
+      env: cleanEnv(),
+      config: false,
+      dryRun: true,
+      repository,
+    });
+    expect(byDefault.plan.args.some((a) => a.includes('use-fake-device'))).toBe(false);
+    expect(byDefault.plan.entries.find((e) => e.field === 'devices.cameras')?.delegatedTo).toBe('@devicelab/vdev');
+    const fromOption = await launch(profile, {
+      cwd: repoRoot,
+      env: cleanEnv(),
+      config: false,
+      dryRun: true,
+      repository,
+      full: { mediaDevices: 'fake' },
+    });
+    expect(fromOption.config.values.full.mediaDevices).toBe('fake');
+  });
+
+  it('full.build devicelab-chromium without an executable names executablePath in the fix', async () => {
+    const launcher = new FakeLauncher();
+    const e = (await launch(
+      nativeProfile,
+      sessionOptions(launcher, {
+        host: { os: 'windows', arch: 'x64' },
+        full: {
+          sessionsDir: path.join(dir, 'sessions'),
+          browsersPath: path.join(dir, 'cache'),
+          build: 'devicelab-chromium',
+        },
+      }),
+    ).catch((x: unknown) => x)) as DeviceLabError;
+    expect(e.code).toBe('EB_COMPONENT_MISSING');
+    expect(e.details.fix).toMatch(/executablePath/);
+    expect(launcher.launched).toHaveLength(0);
+  });
+
+  it('a configured executable at another major gets the profile user agent; at another build, the reason says so', async () => {
+    const major = new FakeLauncher({ product: 'Edg/158.0.4300.1' });
+    const env = await launch(
+      PROFILE,
+      sessionOptions(major, {
+        executablePath: 'C:\\fake\\msedge.exe',
+        hooks: { launcher: major, detect: async () => [], executableVersion: async () => '158.0.4300.1' },
+      }),
+    );
+    try {
+      const ua = env.plan.cdp.find((c) => c.method === 'Emulation.setUserAgentOverride');
+      expect(ua?.params.userAgent).toContain('Edg/159.0.0.0');
+      expect(env.report().entry('browser.version')).toMatchObject({ reason: { code: 'version-mismatch' } });
+    } finally {
+      await env.close();
+    }
+    const patch = new FakeLauncher({ product: 'Edg/159.0.4402.9999' });
+    const env2 = await launch(
+      PROFILE,
+      sessionOptions(patch, {
+        executablePath: 'C:\\fake\\msedge.exe',
+        hooks: { launcher: patch, detect: async () => [], executableVersion: async () => '159.0.4402.9999' },
+      }),
+    );
+    try {
+      expect(env2.plan.cdp.some((c) => c.method === 'Emulation.setUserAgentOverride')).toBe(false);
+      expect(env2.report().entry('browser.userAgent')).toMatchObject({
+        status: 'approximate',
+        reason: { code: 'version-mismatch' },
+      });
+    } finally {
+      await env2.close();
+    }
+  });
+
+  it('an unreadable executable version leaves the plan as before', async () => {
+    const launcher = new FakeLauncher({ product: 'Edg/159.0.4402.72' });
+    const env = await launch(
+      PROFILE,
+      sessionOptions(launcher, {
+        executablePath: 'C:\\fake\\msedge.exe',
+        hooks: { launcher, detect: async () => [], executableVersion: async () => undefined },
+      }),
+    );
+    try {
+      expect(env.plan.cdp.some((c) => c.method === 'Emulation.setUserAgentOverride')).toBe(false);
+    } finally {
+      await env.close();
+    }
   });
 });

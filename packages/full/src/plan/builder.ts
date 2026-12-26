@@ -1,4 +1,5 @@
 /** Accumulates switches, policies, preferences, CDP commands and report entries for one launch plan. */
+import { CHROMIUM_GPU_PROFILE_SWITCH, CHROMIUM_PROFILE_SWITCH } from '@devicelab/graphics';
 import { cdpCommand, chromiumField, chromiumPolicyAvailability, hasChromiumSwitch, PINNED } from '../data/index.js';
 import type {
   CdpCommandSpec,
@@ -61,7 +62,9 @@ export class PlanBuilder {
   }
 
   addSwitch(spec: SwitchSpec): void {
-    if ((spec.kind ?? 'switch') === 'switch' && !hasChromiumSwitch(spec.name)) {
+    // devicelab's own Chromium build adds its profile switches (ADR 0015); stock Chromium's list cannot have them.
+    const own = spec.name === CHROMIUM_GPU_PROFILE_SWITCH || spec.name === CHROMIUM_PROFILE_SWITCH;
+    if ((spec.kind ?? 'switch') === 'switch' && !own && !hasChromiumSwitch(spec.name)) {
       this.warnings.push(`switch --${spec.name} is not in chromium-switches.json at ${PINNED.chromiumRevision}`);
     }
     const sep = LIST_SWITCHES[spec.name];

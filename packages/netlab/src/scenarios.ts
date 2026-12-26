@@ -1,6 +1,6 @@
 /**
  * Built-in scenarios (data only). Each cites the part of plans/11 it exercises. Error codes are the
- * ones node (OpenSSL) clients report; browser error names are mapped in a later slice.
+ * ones node (OpenSSL) clients report; Chromium-family browser expectations are in browser-expectations.ts.
  */
 import type { Scenario } from './scenario.js';
 

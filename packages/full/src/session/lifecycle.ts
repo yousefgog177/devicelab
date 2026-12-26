@@ -35,11 +35,27 @@ import {
   WebSocketTransport,
 } from '../cdp/connection.js';
 import { DeviceLabError } from '../errors.js';
+import { BRAVE_NOTES, BRAVE_TOKEN_SOURCES, readsBackOnSiteOrigin } from '../plan/brave.js';
 import { USER_DATA_DIR_PLACEHOLDER } from '../plan/index.js';
 import { type AppliedReport, entriesFromPlan, type ReportEntry, setStatus, summarise } from '../report.js';
 import type { LaunchPlan } from '../types.js';
 import { type PolicyWriter, sessionFilePolicyWriter, type WrittenConfig, writeLaunchConfig } from './config-writer.js';
-import { compareProbe, type ProbeCheck, readBackInWorld } from './probe.js';
+import {
+  compareDeviceProbe,
+  compareProbe,
+  compareSiteProbe,
+  type DeviceProbeSpec,
+  type DeviceProbeValues,
+  deviceProbeSpec,
+  devicesExpression,
+  PROBE_EXPRESSION,
+  PROBE_ORIGIN,
+  PROBE_PAGE,
+  type ProbeCheck,
+  type ProbeValues,
+  permissionsExpression,
+  readBackInWorld,
+} from './probe.js';
 import { type BrowserLauncher, type BrowserProcess, nodeLauncher, type ResourceContainer } from './process.js';
 import { adaptTransport, mapped, SessionCdpClient } from './protocol.js';
 
@@ -142,7 +158,7 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
     proc?.kill();
     await opts.container?.dispose().catch(() => undefined);
     await policyWriter.cleanup?.().catch(() => undefined);
-    if (!opts.keepSessionRoot) await rm(sessionRoot, { recursive: true, force: true });
+    if (!opts.keepSessionRoot) await rm(sessionRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   };
 
   try {
@@ -206,12 +222,37 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
 
     // 5. Self-check on a fresh page
     let probe: ProbeCheck[] = [];
+    let siteProbe: ProbeCheck[] = [];
+    let deviceProbeWarning: string | undefined;
+    let siteProbeWarning: string | undefined;
     if (opts.probe ?? true) {
       const page = await newPage();
       const session = conn.session(page.sessionId);
       if (!session) throw new DeviceLabError('EB_PROTOCOL', `probe page ${page.targetId} detached`);
       // A page target's main frame id is its target id.
-      probe = compareProbe(plan, await readBackInWorld(new CdpProbeWorld(session), page.targetId));
+      const world = new CdpProbeWorld(session);
+      probe = compareProbe(plan, await readBackInWorld(world, page.targetId));
+      // Brave changes some values for http(s) pages only (farbling): read them again where sites read them.
+      if (readsBackOnSiteOrigin(plan)) {
+        try {
+          const values = await readOnProbeOrigin(session, world, page.targetId, timeoutMs);
+          siteProbe = compareSiteProbe(plan, values);
+        } catch (e) {
+          siteProbeWarning = `read-back on the https probe origin failed: ${(e as Error).message}`;
+        } finally {
+          await session.send('Page.navigate', { url: 'about:blank' }).catch(() => undefined);
+        }
+      }
+      // Devices, permissions and settings need a secure origin: the same page on devicelab's probe origin.
+      const spec = deviceProbeSpec(plan);
+      if (spec) {
+        try {
+          const values = await readDevices(conn, session, world, page.targetId, spec, timeoutMs);
+          probe.push(...compareDeviceProbe(plan, values));
+        } catch (e) {
+          deviceProbeWarning = `device read-back on the probe origin failed: ${(e as Error).message}`;
+        }
+      }
     }
 
     // Report (ADR 0010): every read-back becomes a session evidence record; `exact` only with a matching one.
@@ -238,6 +279,11 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
       evidence.push(r);
       return r;
     };
+    const cite = (e: ReportEntry, r: EvidenceRecord) => {
+      e.verifiedBy = ['probe'];
+      e.evidence = [...(e.evidence ?? []), r.id];
+      e.realms = [...new Set([...(e.realms ?? []), ...r.realms])];
+    };
     const verify = (
       e: ReportEntry,
       r: EvidenceRecord,
@@ -245,9 +291,7 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
       mismatch: 'readback-mismatch' | 'version-mismatch',
     ) => {
       e.observed = r.observed;
-      e.verifiedBy = ['probe'];
-      e.evidence = [...(e.evidence ?? []), r.id];
-      e.realms = [...new Set([...(e.realms ?? []), ...r.realms])];
+      cite(e, r);
       if (!r.match) {
         e.deviation = deviation();
         setStatus(e, 'approximate', { code: mismatch });
@@ -255,7 +299,35 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
       // A matching read-back of a `reported` entry is evidence that the overlay works; the status stays (ADR 0010).
     };
     const versionEntry = entries['browser.version'];
-    if (versionEntry && plan.browser.name !== 'brave') {
+    if (versionEntry && plan.browser.name === 'brave') {
+      // Brave's product token carries its Chromium version (`Chrome/159.0.8154.113`), not Brave's own version: the
+      // Chromium major is checked; Brave's version is the executable's, which the plan may know (`runningVersion`).
+      const observedMajor = Number(/\/(\d+)\./.exec(version.product)?.[1]);
+      const r = record(
+        'browser.version',
+        'browser',
+        `Chromium ${plan.browser.chromiumMajor}`,
+        version.product,
+        observedMajor === plan.browser.chromiumMajor,
+      );
+      cite(versionEntry, r);
+      versionEntry.observed = version.product;
+      const running = plan.browser.runningVersion;
+      if (!r.match) {
+        versionEntry.deviation = `running ${version.product}, plan pinned Brave ${plan.browser.version} on Chromium ${plan.browser.chromiumMajor}`;
+        setStatus(versionEntry, 'approximate', { code: 'version-mismatch' });
+      } else if (running !== undefined && running !== plan.browser.version) {
+        setStatus(versionEntry, 'approximate', {
+          code: 'version-mismatch',
+          detail: `the executable is Brave ${running}, plan pinned ${plan.browser.version}; Browser.getVersion reports the Chromium build ${version.product} (major ${plan.browser.chromiumMajor} as planned)`,
+        });
+      } else {
+        setStatus(versionEntry, 'approximate', {
+          code: 'no-evidence',
+          detail: `Browser.getVersion reports the Chromium build ${version.product} (major ${plan.browser.chromiumMajor} as planned), not Brave's own version${running === undefined ? ', and the executable version was not read' : ''}`,
+        });
+      }
+    } else if (versionEntry) {
       // Brave's product token carries its Chromium version, not the Brave version: nothing to compare.
       const observedVersion = version.product.split('/')[1];
       const r = record(
@@ -271,7 +343,7 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
         () => `running ${version.product}, plan pinned ${plan.browser.version}`,
         'version-mismatch',
       );
-    } else if (versionEntry) versionEntry.observed = version.product;
+    }
     for (const c of probe) {
       const e = entries[c.field];
       if (!e) continue;
@@ -282,6 +354,35 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
         () => `read back ${JSON.stringify(c.observed)}, expected ${JSON.stringify(c.expected)}`,
         'readback-mismatch',
       );
+    }
+    // What sites see (Brave): a value that matched on about:blank but differs on the https origin was changed by the
+    // browser, not by devicelab (ADR 0010 `browser-modified`); a planned browser-modified entry keeps its reason.
+    const blankMatch = new Map(probe.map((c) => [c.field, c.match]));
+    for (const c of siteProbe) {
+      const e = entries[c.field];
+      if (!e) continue;
+      const r = record(c.field, c.realm, c.expected, c.observed, c.match);
+      if (!blankMatch.has(c.field)) {
+        verify(
+          e,
+          r,
+          () => `read back ${JSON.stringify(c.observed)} on ${PROBE_ORIGIN}, expected ${JSON.stringify(c.expected)}`,
+          'readback-mismatch',
+        );
+        continue;
+      }
+      cite(e, r);
+      if (c.match || blankMatch.get(c.field) === false) continue;
+      e.observed = c.observed;
+      e.deviation = `on http(s) pages the browser reports ${JSON.stringify(c.observed)} (read back on ${PROBE_ORIGIN}); devicelab's value ${JSON.stringify(c.expected)} reads back unchanged on about:blank, where Brave does not farble`;
+      const known = e.reason?.code === 'browser-modified' ? e.reason.detail : undefined;
+      setStatus(e, 'approximate', {
+        code: 'browser-modified',
+        detail:
+          known ??
+          `Brave changes this value for http(s) pages (Shields fingerprinting protection standard; research does not record this path, it was observed by read-back: ${BRAVE_NOTES} "Gaps")`,
+      });
+      e.sources = [...new Set([...(e.sources ?? []), BRAVE_NOTES, ...BRAVE_TOKEN_SOURCES])];
     }
     applyInitResults(entries, init.results);
     if (config.policies && !config.policies.applied) {
@@ -316,7 +417,7 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
         browser: {
           name: plan.browser.name,
           version: plan.browser.version,
-          build: 'stock',
+          build: plan.browser.build ?? 'stock',
           product: version.product,
           source: plan.browser.source,
         },
@@ -331,7 +432,11 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
       },
       init: init.results,
       summary: summarise(entries),
-      warnings: [...plan.warnings],
+      warnings: [
+        ...plan.warnings,
+        ...(siteProbeWarning ? [siteProbeWarning] : []),
+        ...(deviceProbeWarning ? [deviceProbeWarning] : []),
+      ],
     };
 
     // 6/7. Hand over; teardown on close
@@ -363,7 +468,8 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
           conn.close();
           await opts.container?.dispose().catch(() => undefined);
           await policyWriter.cleanup?.().catch(() => undefined);
-          if (!opts.keepSessionRoot) await rm(sessionRoot, { recursive: true, force: true });
+          if (!opts.keepSessionRoot)
+            await rm(sessionRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
           report.session.endedAt = now().toISOString();
           return report;
         })();
@@ -375,6 +481,98 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
     await cleanupOnError();
     if (e instanceof DeviceLabError) throw e;
     throw new DeviceLabError('EB_BROWSER_LAUNCH', `session start failed: ${(e as Error).message}`, { cause: e });
+  }
+}
+
+type ProbeSession = NonNullable<ReturnType<InstrumentedConnection['session']>>;
+
+/**
+ * The device read-back (probe.ts `PROBE_ORIGIN`): navigates the probe page to devicelab's probe origin, answered by
+ * `Fetch` interception, reads the permission states, then grants geolocation (and camera and microphone, for the
+ * device list) on that origin only and reads position, sensors, media devices and settings. The page goes back to
+ * about:blank afterwards.
+ */
+/** Navigates the probe page to devicelab's probe origin, answered by `Fetch` interception (no network). */
+async function openProbeOrigin(session: ProbeSession): Promise<void> {
+  const body = Buffer.from(PROBE_PAGE).toString('base64');
+  const off = session.on('Fetch.requestPaused', (event) => {
+    const requestId = (event as { requestId: string }).requestId;
+    session
+      .send('Fetch.fulfillRequest', {
+        requestId,
+        responseCode: 200,
+        responseHeaders: [{ name: 'content-type', value: 'text/html; charset=utf-8' }],
+        body,
+      })
+      .catch(() => undefined);
+  });
+  try {
+    await mapped(
+      session.send('Fetch.enable', { patterns: [{ urlPattern: `${PROBE_ORIGIN}/*`, requestStage: 'Request' }] }),
+    );
+    await mapped(session.send('Page.navigate', { url: `${PROBE_ORIGIN}/` }));
+  } finally {
+    await session.send('Fetch.disable').catch(() => undefined);
+    off();
+  }
+}
+
+/** Evaluates `expression` (which returns `{ origin, ... }`) once the probe page is on the probe origin. */
+function probeOriginEvaluator(world: CdpProbeWorld, frameId: string, timeoutMs: number) {
+  const deadline = Date.now() + timeoutMs;
+  return async <T extends { origin: string }>(expression: string): Promise<T> => {
+    for (;;) {
+      const r = await world
+        .evaluate(frameId, expression)
+        .catch((e: Error) => ({ ok: false as const, error: e.message }));
+      if (r.ok && (r.value as T | undefined)?.origin === PROBE_ORIGIN) return r.value as T;
+      if (Date.now() > deadline) {
+        throw new DeviceLabError('EB_TIMEOUT', `probe page did not reach ${PROBE_ORIGIN}${r.ok ? '' : `: ${r.error}`}`);
+      }
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+  };
+}
+
+/** The window-realm read-back (probe.ts `PROBE_EXPRESSION`) on devicelab's https probe origin: what sites see. */
+async function readOnProbeOrigin(
+  session: ProbeSession,
+  world: CdpProbeWorld,
+  frameId: string,
+  timeoutMs: number,
+): Promise<ProbeValues> {
+  await openProbeOrigin(session);
+  const onProbeOrigin = probeOriginEvaluator(world, frameId, timeoutMs);
+  const r = await onProbeOrigin<{ origin: string; values: ProbeValues }>(
+    `/*devicelab:site*/(async () => ({ origin: location.origin, values: await ${PROBE_EXPRESSION} }))()`,
+  );
+  return r.values;
+}
+
+async function readDevices(
+  conn: InstrumentedConnection,
+  session: ProbeSession,
+  world: CdpProbeWorld,
+  frameId: string,
+  spec: DeviceProbeSpec,
+  timeoutMs: number,
+): Promise<DeviceProbeValues> {
+  await openProbeOrigin(session);
+  const onProbeOrigin = probeOriginEvaluator(world, frameId, timeoutMs);
+  try {
+    const permissions = spec.permissions.length
+      ? (await onProbeOrigin<DeviceProbeValues>(permissionsExpression(spec))).permissions
+      : undefined;
+    const grants = [...(spec.geolocation ? ['geolocation'] : []), ...(spec.media ? ['camera', 'microphone'] : [])];
+    for (const name of grants) {
+      await mapped(
+        conn.send('Browser.setPermission', { permission: { name }, setting: 'granted', origin: PROBE_ORIGIN }),
+      );
+    }
+    const values = await onProbeOrigin<DeviceProbeValues>(devicesExpression(spec));
+    return permissions ? { ...values, permissions } : values;
+  } finally {
+    await session.send('Page.navigate', { url: 'about:blank' }).catch(() => undefined);
   }
 }
 

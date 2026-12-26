@@ -1,7 +1,7 @@
 # ADR 0010: The applied report: statuses, mechanisms and verification evidence
 
 - Status: accepted (owner, 2026-12-25; drafted the same day). Open questions inside take their recommended options
-- Implemented: 2026-12-25 in @devicelab/schema (`report.ts`: statuses, basis, `fidelityOf()`, reason codes, mechanisms, `ReportEntry`, `AppliedReport`, applied-report.schema.json), @devicelab/graphics, @devicelab/full, @devicelab/profiles (`basisAt`), devicelab and the CLI. Three reason codes were added to §3: `mechanism-limited`, `unknown-input`, `host-workaround` (owner decision 7). Not yet done: the evidence store and `stale-evidence`, `close` and `measurements` producers, `simulated` producers
+- Implemented: 2026-12-25 in @devicelab/schema (`report.ts`: statuses, basis, `fidelityOf()`, reason codes, mechanisms, `ReportEntry`, `AppliedReport`, applied-report.schema.json), @devicelab/graphics, @devicelab/full, @devicelab/profiles (`basisAt`), devicelab and the CLI. Three reason codes were added to §3: `mechanism-limited`, `unknown-input`, `host-workaround` (owner decision 7); `browser-modified` followed on 2026-12-26 (Brave in full mode). Not yet done: the evidence store and `stale-evidence`, `close` and `measurements` producers. `simulated` is produced since 2026-12-26 (full mode fake media devices)
 - Records: what the statuses mean, what counts as evidence, and how evidence is stored and reused (plans/02-architecture.md "ADRs", row 10).
 
 ## Context
@@ -65,6 +65,7 @@ The GPU terms describe how close a value is to the **real card**. The report sta
 | `not-applied` | The mechanism exists but did not take effect, for example a policy with no session-scoped writer |
 | `delegate-missing` | The package that must act is not part of the session |
 | `no-mechanism` | No mechanism exists at this version (for example D-007) |
+| `browser-modified` | The browser itself changes the value pages see, per session or per site (for example Brave's fingerprinting protection), so it can't be `exact` even when a read-back happens to match. Added 2026-12-26 |
 
 ### 4. Evidence: what counts, where it lives, when it is reused
 - **What counts.** An evidence record as defined in plans/08 "The evidence record": `kind`, `subject`, `profileHash`, `engineConfig`, the component versions, `realms`, `expected` and `observed`. The kinds are the `verifiedBy` values: `probe`, `wpt`, `parity`, `netlab`, `real-device` and `contract`. Whether plans/09's `automation` kind is kept is left to the ADR that owns that area.

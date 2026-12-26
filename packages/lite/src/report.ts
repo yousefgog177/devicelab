@@ -1,0 +1,363 @@
+/**
+ * The applied report of a lite session, in the vocabulary of
+ * docs/adr/0010-applied-report-statuses-mechanisms-evidence.md (@devicelab/schema `ReportEntry`, `AppliedReport`),
+ * built like full mode's (packages/full/src/report.ts):
+ * - each plan entry keeps its `expected` status;
+ * - `exact` needs a matching read-back probe observation in this session (an evidence record `ev_session_<n>`);
+ *   without one the entry is `approximate` with `no-evidence`, and a mismatch is `approximate` with
+ *   `readback-mismatch`;
+ * - `reported` stays `reported` (the probe evidence shows the value reaches the page; nothing more);
+ * - values lite implements use mechanism `implementation`; `unsupported` entries use `none`;
+ * - `fidelity` is always `fidelityOf(status, basis)`, and `basis` comes from the profile's provenance (`basisAt`).
+ */
+import { basisAt } from '@devicelab/profiles';
+import {
+  type Basis,
+  countStatuses,
+  type EvidenceRecord,
+  fidelityOf,
+  type Reason,
+  type ReportEntry,
+  type ReportStatus,
+  type ResolvedProfile,
+  STATUS_RANK,
+} from '@devicelab/schema';
+import type { LitePlanEntry, LitePlatform } from './platform.js';
+import type { SurfaceReport } from './surface.js';
+
+export interface LiteEngineInfo {
+  kind: 'lite';
+  phase: 'L1';
+  realm: { id: 'node-v8'; name: 'v8'; version: string; node: string };
+  dom: { name: 'jsdom'; version: string };
+  gpu: { tier: 'values-only' };
+  transport: 'node';
+}
+
+export interface LiteAppliedReport {
+  schemaVersion: '1';
+  session: { id: string; startedAt: string; endedAt?: string; host: { os: string; arch: string } };
+  profile: { id: string };
+  engine: LiteEngineInfo;
+  entries: Record<string, ReportEntry>;
+  evidence: EvidenceRecord[];
+  summary: Record<ReportStatus, number>;
+  warnings: string[];
+  /** Feature gating of the probed window (counts and the ids removed and missing). */
+  surface?: SurfaceReport;
+}
+
+/** Order-insensitive deep equality for plain data (probe observations against plan values). */
+export function sameValue(a: unknown, b: unknown): boolean {
+  if (a === b) return true;
+  if (typeof a === 'number' && typeof b === 'number') return Number.isNaN(a) && Number.isNaN(b);
+  if (Array.isArray(a) || Array.isArray(b)) {
+    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+    return a.every((v, i) => sameValue(v, b[i]));
+  }
+  if (a && b && typeof a === 'object' && typeof b === 'object') {
+    const ka = Object.keys(a).filter((k) => (a as Record<string, unknown>)[k] !== undefined);
+    const kb = Object.keys(b).filter((k) => (b as Record<string, unknown>)[k] !== undefined);
+    if (ka.length !== kb.length) return false;
+    return ka.every((k) => sameValue((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k]));
+  }
+  return false;
+}
+
+export interface ProbeObservation {
+  /** Observed values by field (from `liteProbe`); absent when the probe was not run. */
+  values?: Record<string, unknown>;
+  /** Why the probe could not run. */
+  error?: string;
+  /** URL of the page the probe ran in. */
+  url?: string;
+}
+
+export interface BuildReportInput {
+  sessionId: string;
+  startedAt: string;
+  endedAt?: string;
+  resolved: ResolvedProfile;
+  platform: LitePlatform;
+  engine: LiteEngineInfo;
+  probe: ProbeObservation;
+  host: { os: string; arch: string };
+  /** Feature gating audit of the probed window (absent without compatibility data). */
+  surface?: SurfaceReport | undefined;
+  /** Whether stylesheet media queries of the probed window use the profile's media environment. */
+  stylesheetMedia?: boolean;
+  /** Whether Sec-CH-UA* request headers are sent. */
+  clientHints?: boolean;
+}
+
+function basisFor(resolved: ResolvedProfile, e: LitePlanEntry): Basis {
+  if (e.requested === undefined) return 'none';
+  try {
+    return basisAt(resolved, e.profilePath ?? e.field);
+  } catch {
+    return 'authored';
+  }
+}
+
+export function buildReport(input: BuildReportInput): LiteAppliedReport {
+  const { resolved, platform, probe } = input;
+  const evidence: EvidenceRecord[] = [];
+  const entries: Record<string, ReportEntry> = {};
+  const warnings = [...platform.warnings];
+  if (probe.error) warnings.push(`read-back probe failed: ${probe.error}`);
+  const engineConfig: Record<string, unknown> = {
+    engine: 'lite',
+    realm: input.engine.realm.id,
+    v8: input.engine.realm.version,
+    dom: `${input.engine.dom.name}@${input.engine.dom.version}`,
+    gpu: input.engine.gpu.tier,
+    transport: input.engine.transport,
+  };
+  const components: Record<string, string> = {
+    jsdom: input.engine.dom.version,
+    node: input.engine.realm.node,
+    v8: input.engine.realm.version,
+  };
+
+  // One entry per field; the lowest expected status wins (ADR 0010 section 2).
+  const chosen = new Map<string, LitePlanEntry>();
+  for (const e of platform.plan) {
+    const prev = chosen.get(e.field);
+    if (!prev || STATUS_RANK[e.expected] < STATUS_RANK[prev.expected]) chosen.set(e.field, e);
+  }
+
+  for (const [field, e] of chosen) {
+    const basis = basisFor(resolved, e);
+    let status: ReportStatus = e.expected;
+    let reason: Reason | undefined = e.reason;
+    let deviation = e.deviation;
+    let evidenceIds: string[] | undefined;
+    const implemented = e.expected !== 'unsupported';
+
+    if (implemented && e.probe && probe.values && Object.hasOwn(probe.values, field)) {
+      const expected = e.probeExpect ?? e.applied ?? e.requested;
+      const observed = probe.values[field];
+      const match = sameValue(expected, observed);
+      const id = `ev_session_${evidence.length + 1}`;
+      const rec: EvidenceRecord = {
+        id,
+        kind: 'probe',
+        subject: field,
+        engineConfig,
+        components,
+        realms: ['window'],
+        expected,
+        observed,
+        match,
+        at: new Date().toISOString(),
+      };
+      evidence.push(rec);
+      evidenceIds = [id];
+      if (!match) {
+        status = 'approximate';
+        reason = { code: 'readback-mismatch', detail: `observed ${JSON.stringify(observed)}` };
+        deviation = deviation ?? `the page reads ${JSON.stringify(observed)}`;
+      }
+    } else if (e.expected === 'exact') {
+      status = 'approximate';
+      reason = { code: 'no-evidence', ...(probe.error ? { detail: probe.error } : {}) };
+    }
+
+    const r: ReportEntry = {
+      requested: e.requested,
+      expected: e.expected,
+      status,
+      mechanism: status === 'unsupported' ? 'none' : 'implementation',
+      mechanismDetail: e.mechanismDetail,
+      basis,
+      fidelity: fidelityOf(status, basis),
+    };
+    if (e.applied !== undefined) r.applied = e.applied;
+    if (evidenceIds) {
+      const rec = evidence[evidence.length - 1] as EvidenceRecord;
+      r.observed = rec.observed;
+      r.verifiedBy = ['probe'];
+      r.evidence = evidenceIds;
+    }
+    if (implemented) r.realms = ['window'];
+    if (reason && (status === 'approximate' || status === 'unsupported')) r.reason = reason;
+    if (deviation) r.deviation = deviation;
+    if (e.note) r.note = e.note;
+    entries[field] = r;
+  }
+
+  addSurfaceEntries(input, entries, evidence, engineConfig, components);
+
+  return {
+    schemaVersion: '1',
+    session: {
+      id: input.sessionId,
+      startedAt: input.startedAt,
+      ...(input.endedAt ? { endedAt: input.endedAt } : {}),
+      host: input.host,
+    },
+    profile: { id: platform.profileId },
+    engine: input.engine,
+    entries,
+    evidence,
+    summary: countStatuses(entries),
+    warnings,
+    ...(input.surface ? { surface: input.surface } : {}),
+  };
+}
+
+const sample = (ids: string[], n = 8) =>
+  ids.length <= n ? ids.join(', ') : `${ids.slice(0, n).join(', ')} and ${ids.length - n} more`;
+
+/** Entries for feature gating, CSS.supports and stylesheet media (not profile fields: derived from the browser). */
+function addSurfaceEntries(
+  input: BuildReportInput,
+  entries: Record<string, ReportEntry>,
+  evidence: EvidenceRecord[],
+  engineConfig: Record<string, unknown>,
+  components: Record<string, string>,
+): void {
+  const { resolved, platform } = input;
+  let basis: Basis;
+  try {
+    basis = basisAt(resolved, 'browser');
+  } catch {
+    basis = 'authored';
+  }
+  const requested = `${platform.browser.name} ${platform.browser.version}`;
+  const put = (field: string, e: Omit<ReportEntry, 'basis' | 'fidelity' | 'requested'>, ev?: [unknown, unknown]) => {
+    const r: ReportEntry = { requested, ...e, basis, fidelity: fidelityOf(e.status, basis) };
+    if (ev) {
+      const id = `ev_session_${evidence.length + 1}`;
+      const match = sameValue(ev[0], ev[1]);
+      evidence.push({
+        id,
+        kind: 'probe',
+        subject: field,
+        engineConfig,
+        components,
+        realms: ['window'],
+        expected: ev[0],
+        observed: ev[1],
+        match,
+        at: new Date().toISOString(),
+      });
+      r.observed = ev[1];
+      r.verifiedBy = ['probe'];
+      r.evidence = [id];
+      if (!match && r.status === 'exact') {
+        r.status = 'approximate';
+        r.fidelity = fidelityOf('approximate', basis);
+        r.reason = { code: 'readback-mismatch', detail: `observed ${JSON.stringify(ev[1])}` };
+      }
+    }
+    entries[field] = r;
+  };
+  const s = input.surface;
+  if (!platform.compat || !s) {
+    put('surface.gating', {
+      expected: 'unsupported',
+      status: 'unsupported',
+      mechanism: 'none',
+      mechanismDetail: 'none',
+      reason: { code: 'no-mechanism', detail: `no compatibility data for ${requested}` },
+    });
+  } else {
+    const data = `${s.data.dataset} ${s.data.revision} (${s.browser} ${s.version})`;
+    const kind = (field: string, prefix: string, label: string, c: SurfaceReport['builtins'], detail: string) => {
+      const ofKind = (ids: string[]) => ids.filter((id) => id.startsWith(prefix));
+      const missing = ofKind(s.missing);
+      const removed = ofKind(s.removed);
+      const complete = c.missing === 0 && c.missingWithParent === 0;
+      put(
+        field,
+        {
+          expected: complete ? 'exact' : 'approximate',
+          status: complete ? 'exact' : 'approximate',
+          applied: { data, ...c },
+          mechanism: 'implementation',
+          mechanismDetail: detail,
+          realms: ['window'],
+          ...(complete
+            ? {}
+            : {
+                reason: {
+                  code: 'mechanism-limited' as const,
+                  detail: `${c.missing + c.missingWithParent} ${label} records ${requested} supports are not in the realm and are not implemented`,
+                },
+                deviation: `missing: ${sample(missing)}`,
+              }),
+          note: `${c.removed} removed for ${requested}${removed.length ? ` (${sample(removed, 5)})` : ''}; ${ofKind(s.inherited).length} kept because a supported subinterface inherits them; ${c.matched} of ${c.records} records match the version`,
+        },
+        // Read-back: the realm exposes none of the records the version lacks.
+        [[], ofKind(s.notRemovable)],
+      );
+    };
+    kind(
+      'surface.builtins',
+      'javascript.',
+      'JavaScript built-in',
+      s.builtins,
+      'lite:delete javascript.builtins members the version lacks',
+    );
+    kind(
+      'surface.interfaces',
+      'api.',
+      'Web API',
+      s.interfaces,
+      'lite:delete api interfaces and members the version lacks',
+    );
+    const sc = s.secureContext;
+    put(
+      'surface.secureContext',
+      {
+        expected: 'exact',
+        status: 'exact',
+        applied: { records: sc.records, applies: sc.applies, secureContext: sc.secureContext, removed: sc.removed },
+        mechanism: 'implementation',
+        mechanismDetail: 'lite:delete secure_context_required features in insecure windows',
+        realms: ['window'],
+        note: sc.secureContext
+          ? 'the probed window is a secure context: nothing is removed'
+          : `${sc.removed.length} features removed from this insecure window`,
+      },
+      [[], sc.stillPresent],
+    );
+    put('surface.css', {
+      expected: 'approximate',
+      status: 'approximate',
+      applied: { data, ...s.css },
+      mechanism: 'implementation',
+      mechanismDetail: 'lite:CSS.supports from css.properties/types/selectors data and jsdom grammar',
+      realms: ['window'],
+      reason: {
+        code: 'mechanism-limited',
+        detail:
+          "values are checked against the version's property keywords, functions and units, and against jsdom's grammar only for the properties jsdom parses",
+      },
+    });
+  }
+  put('css.media', {
+    expected: input.stylesheetMedia ? 'approximate' : 'unsupported',
+    status: input.stylesheetMedia ? 'approximate' : 'unsupported',
+    mechanism: input.stylesheetMedia ? 'implementation' : 'none',
+    mechanismDetail: input.stylesheetMedia
+      ? 'lite:jsdom stylesheet media queries evaluated by the matchMedia evaluator'
+      : 'none',
+    ...(input.stylesheetMedia
+      ? {
+          realms: ['window'],
+          reason: {
+            code: 'mechanism-limited' as const,
+            detail:
+              "@media, <link media> and @import media match as matchMedia() does; the cascade and computed values are jsdom's",
+          },
+        }
+      : {
+          reason: {
+            code: 'no-mechanism' as const,
+            detail: 'jsdom was loaded before @devicelab/lite, so its fixed media environment applies to style sheets',
+          },
+        }),
+  });
+}

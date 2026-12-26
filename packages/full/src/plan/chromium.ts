@@ -9,6 +9,7 @@
  * are deliberately not implemented; the browser's own automation indicators stay as the browser sets them.
  */
 import type { FullProfile, HostInfo, PlanEntry, Reason, ReasonCode } from '../types.js';
+import { applyBraveModifications, planBraveShields } from './brave.js';
 import type { PlanBuilder } from './builder.js';
 
 const ZOOM_STEPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5];
@@ -674,17 +675,7 @@ function planSettings(ctx: Ctx) {
       });
     }
   }
-  if (s.shields !== undefined) {
-    unsupported(
-      ctx,
-      'browser.settings.shields',
-      s.shields,
-      'preference:brave-shields',
-      browserName === 'brave'
-        ? 'Brave Shields preference keys are not in the research data at brave-core v1.101.67 (unverified)'
-        : 'Shields exist only in Brave',
-    );
-  }
+  if (s.shields !== undefined) planBraveShields(b, browserName, s.shields);
   if (s.autoplay) {
     const map: Record<string, [string | undefined, PlanEntry['expected'], string?]> = {
       default: [undefined, 'exact'],
@@ -1026,11 +1017,81 @@ function planPermissions(ctx: Ctx) {
       expected: 'exact',
       dataStatus: d.dataStatus,
       sources: d.sources,
+      note: "set for every origin (the profile names no origin); read back with navigator.permissions.query on devicelab's probe origin",
     });
   }
 }
 
-function planDevices(ctx: Ctx) {
+/** CDP `Emulation.SensorType` values; the schema's `uncalibrated-magnetometer` has no override type. */
+const CDP_SENSOR_TYPES = new Set([
+  'absolute-orientation',
+  'accelerometer',
+  'ambient-light',
+  'gravity',
+  'gyroscope',
+  'linear-acceleration',
+  'magnetometer',
+  'relative-orientation',
+]);
+/**
+ * Sensor types whose page API (`Magnetometer`, `AmbientLightSensor`) stock Chromium exposes only behind the
+ * `GenericSensorExtraClasses` flag: the override applies, but no page can read it, as on the real browser.
+ */
+const EXTRA_CLASS_SENSORS = new Set(['magnetometer', 'ambient-light']);
+
+/**
+ * Chromium's privacy rounding of sensor readings (services/device generic_sensor `RoundAccelerometerReading`,
+ * `RoundGyroscopeReading`): what a page reads for a requested value. Half away from zero, as `std::round`.
+ */
+export const SENSOR_ROUNDING: Record<string, number> = {
+  accelerometer: 0.1,
+  'linear-acceleration': 0.1,
+  gravity: 0.1,
+  gyroscope: Math.PI / 1800,
+};
+
+export function roundSensorValue(type: string, v: number): number {
+  const m = SENSOR_ROUNDING[type];
+  if (m === undefined) return v;
+  const r = Math.sign(v) * Math.round(Math.abs(v) / m) * m;
+  return Number(r.toFixed(12)) + 0;
+}
+
+/** The CDP reading for a sensor type: xyz for motion sensors, a quaternion for orientation, a single value for light. */
+export function sensorReading(type: string, r: Record<string, number>): Record<string, Record<string, number>> {
+  if (type.endsWith('-orientation')) {
+    return { quaternion: { x: r.x ?? 0, y: r.y ?? 0, z: r.z ?? 0, w: r.w ?? 1 } };
+  }
+  if (type === 'ambient-light') return { single: { value: r.illuminance ?? r.value ?? Object.values(r)[0] ?? 0 } };
+  return { xyz: { x: r.x ?? 0, y: r.y ?? 0, z: r.z ?? 0 } };
+}
+
+/** The reading a page reads back for a requested one (rounded motion values; orientation and light as requested). */
+function pageReading(type: string, reading: Record<string, Record<string, number>>): Record<string, number> {
+  const xyz = reading.xyz;
+  if (xyz) {
+    return {
+      x: roundSensorValue(type, xyz.x ?? 0),
+      y: roundSensorValue(type, xyz.y ?? 0),
+      z: roundSensorValue(type, xyz.z ?? 0),
+    };
+  }
+  return Object.values(reading)[0] ?? {};
+}
+
+export interface ChromiumFieldOptions {
+  /**
+   * How `devices.cameras`, `microphones` and `speakers` are presented: `virtual` (default) delegates them to
+   * @devicelab/vdev's OS-level virtual devices; `fake` uses Chromium's fake capture devices
+   * (`--use-fake-device-for-media-stream`), an opt-in test double with Chromium's own names and fixed audio lists.
+   */
+  mediaDevices?: 'virtual' | 'fake';
+}
+
+/** Chromium's fake media devices (media/capture/video/fake_video_capture_device_factory, media/audio/fake_audio_manager). */
+export const FAKE_AUDIO_DEVICES = 2;
+
+function planDevices(ctx: Ctx, opts: ChromiumFieldOptions) {
   const { b, profile } = ctx;
   const dv = profile.devices;
   if (!dv) return;
@@ -1047,16 +1108,27 @@ function planDevices(ctx: Ctx) {
       ...extra,
     });
   };
-  if (dv.geolocation) {
-    const g = dv.geolocation;
+  const g = dv.geolocation;
+  if (g && 'route' in g) {
+    delegated(ctx, 'devices.geolocation', g, 'host', '@devicelab/vdev', 'host:geolocation-route');
+  } else if (g) {
+    // CDP: omitting latitude, longitude or accuracy emulates "position unavailable", so accuracy defaults to 50 m.
+    const params: Record<string, number> = { latitude: g.latitude, longitude: g.longitude, accuracy: g.accuracy ?? 50 };
+    for (const k of ['altitude', 'altitudeAccuracy', 'heading', 'speed'] as const) {
+      const v = g[k];
+      if (v !== undefined) params[k] = v;
+    }
     b.addCdp({
       method: 'Emulation.setGeolocationOverride',
-      params: { latitude: g.latitude, longitude: g.longitude, accuracy: g.accuracy ?? 50 },
+      params,
       target: 'page',
       fields: ['devices.geolocation'],
       phase: 'launch',
     });
-    cdpEntry('devices.geolocation', g, 'cdp:Emulation.setGeolocationOverride');
+    cdpEntry('devices.geolocation', g, 'cdp:Emulation.setGeolocationOverride', {
+      ...(g.accuracy === undefined ? { applied: params } : {}),
+      note: "read back with getCurrentPosition on devicelab's probe origin (granted there for the probe only)",
+    });
   }
   if (dv.authenticators?.length) {
     b.addCdp({
@@ -1077,33 +1149,54 @@ function planDevices(ctx: Ctx) {
     }
     cdpEntry('devices.authenticators', dv.authenticators, 'cdp:WebAuthn.addVirtualAuthenticator');
   }
-  if (dv.sensors) {
-    for (const [type, s] of Object.entries(dv.sensors)) {
+  for (const [type, s] of Object.entries(dv.sensors ?? {})) {
+    const field = `devices.sensors.${type}`;
+    const available = s.available !== false;
+    const requested = s.readings ? { available, readings: s.readings } : { available };
+    if (!CDP_SENSOR_TYPES.has(type)) {
+      unsupported(ctx, field, requested, 'cdp:Emulation.setSensorOverrideEnabled', `CDP has no "${type}" sensor type`);
+      continue;
+    }
+    if (available && EXTRA_CLASS_SENSORS.has(type)) {
+      unsupported(
+        ctx,
+        field,
+        requested,
+        'cdp:Emulation.setSensorOverrideEnabled',
+        'stock Chromium exposes Magnetometer and AmbientLightSensor only behind the GenericSensorExtraClasses flag, so no page reads this sensor',
+      );
+      continue;
+    }
+    // Unavailable: an override with `available: false`, so the page gets NotReadableError whatever the host has.
+    b.addCdp({
+      method: 'Emulation.setSensorOverrideEnabled',
+      params: available ? { enabled: true, type } : { enabled: true, type, metadata: { available: false } },
+      target: 'page',
+      fields: [field],
+      phase: 'launch',
+    });
+    let applied: unknown;
+    if (available && s.readings) {
+      const reading = sensorReading(type, s.readings);
       b.addCdp({
-        method: 'Emulation.setSensorOverrideEnabled',
-        params: { enabled: s.available !== false, type },
+        method: 'Emulation.setSensorOverrideReadings',
+        params: { type, reading },
         target: 'page',
-        fields: ['devices.sensors'],
+        fields: [field],
         phase: 'launch',
       });
-      const r = s.readings;
-      if (r && s.available !== false) {
-        const reading =
-          'w' in r
-            ? { quaternion: { x: r.x ?? 0, y: r.y ?? 0, z: r.z ?? 0, w: r.w ?? 0 } }
-            : 'x' in r
-              ? { xyz: { x: r.x ?? 0, y: r.y ?? 0, z: r.z ?? 0 } }
-              : { single: { value: r.value ?? Object.values(r)[0] ?? 0 } };
-        b.addCdp({
-          method: 'Emulation.setSensorOverrideReadings',
-          params: { type, reading },
-          target: 'page',
-          fields: ['devices.sensors'],
-          phase: 'launch',
-        });
-      }
+      applied = { available, reading: pageReading(type, reading) };
     }
-    cdpEntry('devices.sensors', dv.sensors, 'cdp:Emulation.setSensorOverrideEnabled');
+    cdpEntry(field, requested, 'cdp:Emulation.setSensorOverrideEnabled', {
+      ...(applied !== undefined && JSON.stringify(applied) !== JSON.stringify(requested) ? { applied } : {}),
+      sources: [...b.data('devices.sensors').sources],
+      dataStatus: b.data('devices.sensors').dataStatus,
+      ...(SENSOR_ROUNDING[type] !== undefined && s.readings
+        ? { note: "applied is the reading after Chromium's sensor rounding, which is what a page reads" }
+        : type.endsWith('-orientation') && s.readings
+          ? { note: "the quaternion is compared within Chromium's 0.1 degree orientation rounding" }
+          : {}),
+    });
   }
   if (dv.battery !== undefined) {
     unsupported(
@@ -1124,8 +1217,37 @@ function planDevices(ctx: Ctx) {
       'bidi:bluetooth.simulateAdapter',
     );
   }
+  const media = ['cameras', 'microphones', 'speakers'] as const;
+  if (opts.mediaDevices === 'fake' && media.some((k) => dv[k] !== undefined)) {
+    const cameras = dv.cameras?.length ?? 0;
+    b.addSwitch({
+      name: 'use-fake-device-for-media-stream',
+      value: `device-count=${cameras}`,
+      fields: media.filter((k) => dv[k] !== undefined).map((k) => `devices.${k}`),
+    });
+  }
   for (const k of ['cameras', 'microphones', 'speakers', 'gamepads', 'hid', 'usb', 'serial', 'xr'] as const) {
     const v = dv[k];
+    if (opts.mediaDevices === 'fake' && (k === 'cameras' || k === 'microphones' || k === 'speakers') && v) {
+      const d = b.data(`devices.${k}`);
+      const count = k === 'cameras' ? v.length : FAKE_AUDIO_DEVICES;
+      b.entry({
+        field: `devices.${k}`,
+        requested: v,
+        applied: { count },
+        mechanism: 'switch',
+        via: 'switch:--use-fake-device-for-media-stream',
+        expected: 'simulated',
+        simulatedBy: 'full.mediaDevices: fake',
+        note:
+          k === 'cameras'
+            ? 'Chromium fake cameras: the profile count, named fake_device_<n> with a generated pattern; not the profile labels, ids or formats'
+            : `Chromium always lists ${FAKE_AUDIO_DEVICES} fake ${k === 'microphones' ? 'inputs' : 'outputs'} plus a default; not the profile labels or ids`,
+        dataStatus: d.dataStatus,
+        sources: d.sources,
+      });
+      continue;
+    }
     if (v?.length) delegated(ctx, `devices.${k}`, v, 'host', '@devicelab/vdev', 'host:virtual-device');
   }
   if (dv.nfc?.length) unsupported(ctx, 'devices.nfc', dv.nfc, 'none', 'Web NFC needs Chrome on an Android device');
@@ -1244,7 +1366,12 @@ function planPerformanceAndHost(ctx: Ctx) {
 }
 
 /** Applies every requested profile field to the builder. GPU fields are handled by the caller (graphics). */
-export function planChromiumFields(b: PlanBuilder, profile: FullProfile, host: HostInfo): void {
+export function planChromiumFields(
+  b: PlanBuilder,
+  profile: FullProfile,
+  host: HostInfo,
+  opts: ChromiumFieldOptions = {},
+): void {
   const ctx: Ctx = { b, profile, host, browserName: profile.browser.name };
   planIdentity(ctx);
   planDisplay(ctx);
@@ -1254,6 +1381,8 @@ export function planChromiumFields(b: PlanBuilder, profile: FullProfile, host: H
   planSettings(ctx);
   planNetwork(ctx);
   planPermissions(ctx);
-  planDevices(ctx);
+  planDevices(ctx, opts);
   planPerformanceAndHost(ctx);
+  // Brave changes some of these values for pages itself (farbling): their entries say so (plan/brave.ts).
+  applyBraveModifications(b, profile);
 }

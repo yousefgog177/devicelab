@@ -3,7 +3,7 @@ import { runCli } from '../src/cli.js';
 import { PINNED } from '../src/data/index.js';
 import { chromiumDeviceMemory } from '../src/plan/chromium.js';
 import { planLaunch, renderPlanJson } from '../src/plan/index.js';
-import type { FullProfile, GraphicsPlanner, LaunchPlan, PlanEntry } from '../src/types.js';
+import type { FullProfile, GpuPart, GraphicsPlanner, LaunchPlan, PlanEntry } from '../src/types.js';
 import { readResearch, rtx5070ti, win11EdgeProfile, windowsHostOther, windowsHostRtx5070ti } from './fixtures.js';
 
 const switchesData = readResearch<{ records: { kind: string; switch?: string }[] }>('emulation/chromium-switches.json');
@@ -469,6 +469,23 @@ describe('planLaunch: other browsers and options', () => {
     expect(entry(p, 'browser.userAgent').note).toMatch(/running browser chrome 158\.0\.8127\.109/);
   });
 
+  it('same browser and major at another build: no override, approximate with version-mismatch', () => {
+    const p = planLaunch(win11EdgeProfile(), {
+      host: windowsHostOther,
+      hostBrowser: { name: 'edge', version: `${PINNED.browsers.edge.stable.split('.').slice(0, 3).join('.')}.9999` },
+    });
+    // An override would also replace the host's real platformVersion with a placeholder.
+    expect(p.cdp.some((c) => c.method === 'Emulation.setUserAgentOverride')).toBe(false);
+    const e = entry(p, 'browser.userAgent');
+    expect(e).toMatchObject({
+      mechanism: 'browser-default',
+      expected: 'approximate',
+      reason: { code: 'version-mismatch' },
+    });
+    expect(e.reason?.detail).toMatch(/fullVersionList/);
+    expect(e.reason?.detail).toContain('.9999');
+  });
+
   it('headless keeps the HeadlessChrome token the browser reports in that mode', () => {
     const p = planLaunch(win11EdgeProfile(), { host: { os: 'linux', arch: 'x64' }, headless: true });
     expect(p.cdp.find((c) => c.method === 'Emulation.setUserAgentOverride')?.params.userAgent).toContain(
@@ -549,5 +566,53 @@ describe('dry-run CLI', () => {
     });
     expect(code).toBe(2);
     expect(err).toMatch(/dry-run/);
+  });
+});
+
+describe('planLaunch: the devicelab Chromium build (ADR 0015)', () => {
+  const rtx5080 = readResearch<GpuPart>('gpu-dataset/parts/gpu/nvidia-rtx-5080.json');
+  const profile = (name: 'chromium' | 'chrome' | 'firefox' = 'chromium') =>
+    win11EdgeProfile({
+      browser: { name, version: '159.0.8154.112' },
+      gpu: { ref: 'gpu/nvidia-rtx-5080', backend: 'd3d11', part: rtx5080 },
+    });
+
+  it('plans the GPU in the native tier with the --envbuild-gpu-profile switch', () => {
+    const p = planLaunch(profile(), { host: { os: 'windows', arch: 'x64' }, build: 'devicelab-chromium' });
+    expect(p.browser.build).toBe('devicelab-chromium');
+    expect(p.gpu.tier).toBe('native');
+    const sw = p.switches.find((s) => s.name === 'envbuild-gpu-profile');
+    const payload = JSON.parse(Buffer.from(sw?.value ?? '', 'base64').toString());
+    expect(payload.fields['identity.pci']).toEqual({ vendor: '0x10de', device: '0x2c02' });
+    expect(entry(p, 'gpu.webgl.unmaskedRenderer')).toMatchObject({
+      mechanism: 'switch',
+      via: 'switch:--envbuild-gpu-profile',
+      expected: 'exact',
+    });
+    expect(entry(p, 'gpu.webgl.unmaskedRenderer').requested).toContain('RTX 5080 (0x00002C02)');
+    // The build's own switch is not a stock Chromium switch, and that is expected.
+    expect(p.warnings.join('\n')).not.toMatch(/envbuild-gpu-profile is not in chromium-switches/);
+    // No overlay for the identity strings: the build reports them itself.
+    expect(p.scriptOverlay.some((o) => o.field.startsWith('gpu.webgl'))).toBe(false);
+  });
+
+  it('a stock build of the same profile stays in the identity tier', () => {
+    const p = planLaunch(profile(), { host: { os: 'windows', arch: 'x64' } });
+    expect(p.browser.build).toBeUndefined();
+    expect(p.gpu.tier).toBe('identity');
+    expect(p.switches.some((s) => s.name === 'envbuild-gpu-profile')).toBe(false);
+    expect(entry(p, 'gpu.webgl.unmaskedRenderer').mechanism).toBe('script-override');
+  });
+
+  it('the build runs as Chromium: a Chrome profile gets a generated user agent, a Chromium one its own', () => {
+    const chrome = planLaunch(profile('chrome'), { host: { os: 'windows', arch: 'x64' }, build: 'devicelab-chromium' });
+    expect(chrome.cdp.some((c) => c.method === 'Emulation.setUserAgentOverride')).toBe(true);
+    expect(entry(chrome, 'browser.userAgent').note).toMatch(/running browser chromium/);
+    const chromium = planLaunch(profile(), { host: { os: 'windows', arch: 'x64' }, build: 'devicelab-chromium' });
+    expect(chromium.cdp.some((c) => c.method === 'Emulation.setUserAgentOverride')).toBe(false);
+  });
+
+  it('rejects a Firefox profile', () => {
+    expect(() => planLaunch(profile('firefox'), { build: 'devicelab-chromium' })).toThrow(/Chromium-family/);
   });
 });

@@ -142,6 +142,8 @@ export function planGpu(
       os,
       ...(osVersion === undefined ? {} : { osVersion }),
       hostOs: { name: host.os, ...(host.osVersion === undefined ? {} : { version: host.osVersion }) },
+      // devicelab's Chromium build reads the profile GPU at the source (ADR 0015): the native tier.
+      ...(browser.build === 'devicelab-chromium' ? { tier: 'native' as const } : {}),
     });
   } catch (e) {
     // The planner needs inputs the profile or host does not give (for example native GL strings for ANGLE GL).

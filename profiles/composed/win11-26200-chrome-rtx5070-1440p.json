@@ -1,0 +1,27 @@
+{
+  "$schema": "../../packages/schema/json-schema/profile.schema.json",
+  "id": "win11-26200-chrome-rtx5070-1440p",
+  "extends": "win11-26200-chromium-base",
+  "description": "Windows 11 build 26200, Google Chrome, NVIDIA GeForce RTX 5070 (INFERRED GPU part: values derived from the measured RTX 5070 Ti record and public data; no capture of this card exists), 2560x1440 at 125%, NVIDIA desktop. Missing: no CPU part (desktop CPUs are needs-decision in research), so CPU and memory values come from the host; the browser part is a hand-written example with no version data.",
+  "tags": [
+    "windows",
+    "desktop",
+    "m1",
+    "nvidia",
+    "gpu-inferred",
+    "cpu-missing"
+  ],
+  "gpu": {
+    "ref": "gpu/nvidia-rtx-5070",
+    "backend": "d3d11"
+  },
+  "display": {
+    "ref": "display/1440p-125pct-generated"
+  },
+  "provenance": {
+    "gpu.backend": {
+      "record": "profiles/parts/gpu/nvidia-rtx-5070.json#meta.context.backends",
+      "note": "d3d11 (ANGLE) is the only backend the GPU part has WebGL data for"
+    }
+  }
+}

@@ -1,4 +1,4 @@
-DRAFT - not applied, not compiled. devicelab native-tier GPU hooks for Chromium 159.0.8154.112
+DRAFT - not applied, not compiled. envbuild native-tier GPU hooks for Chromium 159.0.8154.112
 (src 320e043c27115e490236803d38a3bac84239eff5, ANGLE a7c669049dfa4981aa817c3132148d7e765645e2,
 Dawn 0538bada48babf48af3401c0a34706536fd46a3d). See PLAN.md in this folder.
 Repo: chromium/src (apply from src/). Requires 0001 (regenerated 2026-12-25) and 0002.
@@ -7,7 +7,7 @@ extension as a "disabled_webgl_extension_<name>" workaround entry. Extensions hi
 only because the profile card lacks them are left out of that list unless the profile's
 decisions.driverBugWorkarounds contains the same entry. Same rule in
 GpuBenchmarking::GetGpuDriverBugWorkarounds, whose renderer gets the GPU slice only with
---enable-gpu-benchmarking. Adds DeviceLabGpuProfile::ShouldReportDisabledWebGLExtension()
+--enable-gpu-benchmarking. Adds EnvbuildGpuProfile::ShouldReportDisabledWebGLExtension()
 with a unit test. Reporting only: the extensions stay hidden and no workaround changes.
 diff --git a/content/browser/gpu/compositor_util.cc b/content/browser/gpu/compositor_util.cc
 index 39cab5c..e33bee2 100644
@@ -17,7 +17,7 @@ index 39cab5c..e33bee2 100644
  #include "content/public/common/content_features.h"
  #include "content/public/common/content_switches.h"
  #include "gpu/command_buffer/service/gpu_switches.h"
-+#include "gpu/config/devicelab_gpu_profile.h"
++#include "gpu/config/envbuild_gpu_profile.h"
  #include "gpu/config/gpu_blocklist.h"
  #include "gpu/config/gpu_driver_bug_list.h"
  #include "gpu/config/gpu_driver_bug_workaround_type.h"
@@ -25,17 +25,17 @@ index 39cab5c..e33bee2 100644
                                      base::SPLIT_WANT_NONEMPTY)) {
      workarounds.push_back("disabled_extension_" + ext);
    }
-+  // devicelab: extensions hidden only because the profile card lacks them
++  // envbuild: extensions hidden only because the profile card lacks them
 +  // (patch 0002) are not workarounds of the profile card; list them only if
 +  // the card's own workaround list does (patch 0009).
-+  const gpu::DeviceLabGpuProfile* devicelab_profile =
-+      gpu::DeviceLabGpuProfile::GetForCurrentProcess();
++  const gpu::EnvbuildGpuProfile* envbuild_profile =
++      gpu::EnvbuildGpuProfile::GetForCurrentProcess();
    for (auto ext : base::SplitString(gpu_feature_info.disabled_webgl_extensions,
                                      " ",
                                      base::TRIM_WHITESPACE,
                                      base::SPLIT_WANT_NONEMPTY)) {
-+    if (devicelab_profile &&
-+        !devicelab_profile->ShouldReportDisabledWebGLExtension(ext)) {
++    if (envbuild_profile &&
++        !envbuild_profile->ShouldReportDisabledWebGLExtension(ext)) {
 +      continue;
 +    }
      workarounds.push_back("disabled_webgl_extension_" + ext);
@@ -49,14 +49,14 @@ index a9e7322..dea768f 100644
    };
    renderer_cmd->CopySwitchesFrom(browser_cmd, kSwitchNames);
  
-+  // devicelab: GpuBenchmarking::GetGpuDriverBugWorkarounds() must report the
++  // envbuild: GpuBenchmarking::GetGpuDriverBugWorkarounds() must report the
 +  // same list as chrome://gpu (patch 0009), so renderers that expose it get
 +  // the GPU slice of the profile. Other renderers do not need it.
 +  if (browser_cmd.HasSwitch(switches::kEnableGpuBenchmarking) &&
-+      browser_cmd.HasSwitch(switches::kDeviceLabGpuProfile)) {
++      browser_cmd.HasSwitch(switches::kEnvbuildGpuProfile)) {
 +    renderer_cmd->AppendSwitchASCII(
-+        switches::kDeviceLabGpuProfile,
-+        browser_cmd.GetSwitchValueASCII(switches::kDeviceLabGpuProfile));
++        switches::kEnvbuildGpuProfile,
++        browser_cmd.GetSwitchValueASCII(switches::kEnvbuildGpuProfile));
 +  }
 +
    // Propagate WebNN switches needed by backends that run in the renderer.
@@ -70,7 +70,7 @@ index f5e944a..936d5bd 100644
  #include "gin/arguments.h"
  #include "gin/object_template_builder.h"
  #include "gin/public/wrappable_pointer_tags.h"
-+#include "gpu/config/devicelab_gpu_profile.h"
++#include "gpu/config/envbuild_gpu_profile.h"
  #include "gpu/config/gpu_driver_bug_workaround_type.h"
  #include "mojo/public/cpp/bindings/remote.h"
  #include "skia/ext/codec_utils.h"
@@ -78,27 +78,27 @@ index f5e944a..936d5bd 100644
                           base::TRIM_WHITESPACE, base::SPLIT_WANT_NONEMPTY)) {
      gpu_driver_bug_workarounds.push_back("disabled_extension_" + ext);
    }
-+  // devicelab: same rule as GetDriverBugWorkaroundsImpl (patch 0009). The
++  // envbuild: same rule as GetDriverBugWorkaroundsImpl (patch 0009). The
 +  // renderer has the profile only with --enable-gpu-benchmarking.
-+  const gpu::DeviceLabGpuProfile* devicelab_profile =
-+      gpu::DeviceLabGpuProfile::GetForCurrentProcess();
++  const gpu::EnvbuildGpuProfile* envbuild_profile =
++      gpu::EnvbuildGpuProfile::GetForCurrentProcess();
    for (auto ext :
         base::SplitString(gpu_feature_info.disabled_webgl_extensions, " ",
                           base::TRIM_WHITESPACE, base::SPLIT_WANT_NONEMPTY)) {
-+    if (devicelab_profile &&
-+        !devicelab_profile->ShouldReportDisabledWebGLExtension(ext)) {
++    if (envbuild_profile &&
++        !envbuild_profile->ShouldReportDisabledWebGLExtension(ext)) {
 +      continue;
 +    }
      gpu_driver_bug_workarounds.push_back("disabled_webgl_extension_" + ext);
    }
  
-diff --git a/gpu/config/devicelab_gpu_profile.cc b/gpu/config/devicelab_gpu_profile.cc
+diff --git a/gpu/config/envbuild_gpu_profile.cc b/gpu/config/envbuild_gpu_profile.cc
 index 4f746fd..08aa164 100644
---- a/gpu/config/devicelab_gpu_profile.cc
-+++ b/gpu/config/devicelab_gpu_profile.cc
+--- a/gpu/config/envbuild_gpu_profile.cc
++++ b/gpu/config/envbuild_gpu_profile.cc
 @@ -4,6 +4,7 @@
  
- #include "gpu/config/devicelab_gpu_profile.h"
+ #include "gpu/config/envbuild_gpu_profile.h"
  
 +#include <algorithm>
  #include <array>
@@ -112,11 +112,11 @@ index 4f746fd..08aa164 100644
  #include "base/strings/string_number_conversions.h"
  #include "base/strings/string_util.h"
  #include "build/build_config.h"
-@@ -388,6 +390,22 @@ std::vector<std::string> DeviceLabGpuProfile::GetWebGLExtensionsToDisable()
+@@ -388,6 +390,22 @@ std::vector<std::string> EnvbuildGpuProfile::GetWebGLExtensionsToDisable()
    return disabled;
  }
  
-+bool DeviceLabGpuProfile::ShouldReportDisabledWebGLExtension(
++bool EnvbuildGpuProfile::ShouldReportDisabledWebGLExtension(
 +    std::string_view extension) const {
 +  std::vector<std::string> hidden = GetWebGLExtensionsToDisable();
 +  if (std::find(hidden.begin(), hidden.end(), extension) == hidden.end()) {
@@ -132,14 +132,14 @@ index 4f746fd..08aa164 100644
 +                                          extension}));
 +}
 +
- const std::string* DeviceLabGpuProfile::FindString(std::string_view path) const {
+ const std::string* EnvbuildGpuProfile::FindString(std::string_view path) const {
    return fields_.FindString(path);
  }
-diff --git a/gpu/config/devicelab_gpu_profile.h b/gpu/config/devicelab_gpu_profile.h
+diff --git a/gpu/config/envbuild_gpu_profile.h b/gpu/config/envbuild_gpu_profile.h
 index eeec42f..1351fdd 100644
---- a/gpu/config/devicelab_gpu_profile.h
-+++ b/gpu/config/devicelab_gpu_profile.h
-@@ -82,6 +82,17 @@ class GPU_CONFIG_EXPORT DeviceLabGpuProfile {
+--- a/gpu/config/envbuild_gpu_profile.h
++++ b/gpu/config/envbuild_gpu_profile.h
+@@ -82,6 +82,17 @@ class GPU_CONFIG_EXPORT EnvbuildGpuProfile {
    // points stay invalid for the context.
    std::vector<std::string> GetWebGLExtensionsToDisable() const;
  
@@ -157,17 +157,17 @@ index eeec42f..1351fdd 100644
    // Accessors by dataset path. Return nullptr / nullopt if absent or of the
    // wrong type.
    const std::string* FindString(std::string_view path) const;
-diff --git a/gpu/config/devicelab_gpu_profile_unittest.cc b/gpu/config/devicelab_gpu_profile_unittest.cc
+diff --git a/gpu/config/envbuild_gpu_profile_unittest.cc b/gpu/config/envbuild_gpu_profile_unittest.cc
 index e375743..49b2382 100644
---- a/gpu/config/devicelab_gpu_profile_unittest.cc
-+++ b/gpu/config/devicelab_gpu_profile_unittest.cc
-@@ -51,6 +51,22 @@ TEST(DeviceLabGpuProfileTest, ParsesAndFiltersKeys) {
+--- a/gpu/config/envbuild_gpu_profile_unittest.cc
++++ b/gpu/config/envbuild_gpu_profile_unittest.cc
+@@ -51,6 +51,22 @@ TEST(EnvbuildGpuProfileTest, ParsesAndFiltersKeys) {
    EXPECT_FALSE(profile->FindDict("decisions.featureStatus"));
  }
  
-+TEST(DeviceLabGpuProfileTest, ReportsOnlyWorkaroundEntriesOfTheProfile) {
-+  std::optional<DeviceLabGpuProfile> profile =
-+      DeviceLabGpuProfile::FromJson(kSlice);
++TEST(EnvbuildGpuProfileTest, ReportsOnlyWorkaroundEntriesOfTheProfile) {
++  std::optional<EnvbuildGpuProfile> profile =
++      EnvbuildGpuProfile::FromJson(kSlice);
 +  ASSERT_TRUE(profile);
 +  // Hidden by the profile, not in its workaround list: not reported.
 +  EXPECT_FALSE(profile->ShouldReportDisabledWebGLExtension(
@@ -181,6 +181,6 @@ index e375743..49b2382 100644
 +  EXPECT_TRUE(profile->ShouldReportDisabledWebGLExtension("NOT_A_WEBGL_NAME"));
 +}
 +
- TEST(DeviceLabGpuProfileTest, SwitchValueRoundTrip) {
-   std::optional<DeviceLabGpuProfile> profile =
-       DeviceLabGpuProfile::FromJson(kSlice);
+ TEST(EnvbuildGpuProfileTest, SwitchValueRoundTrip) {
+   std::optional<EnvbuildGpuProfile> profile =
+       EnvbuildGpuProfile::FromJson(kSlice);

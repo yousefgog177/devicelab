@@ -50,6 +50,10 @@
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/research/**"]
     },
+    "@devicelab/lite#test": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/research/**", "$TURBO_ROOT$/profiles/**"]
+    },
     "@devicelab/graphics#test": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/research/**", "$TURBO_ROOT$/profiles/**"]

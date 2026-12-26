@@ -1,0 +1,22 @@
+{
+  "$schema": "../../packages/schema/json-schema/profile.schema.json",
+  "id": "win11-26100-edge-core-i7-1165g7-1080p",
+  "extends": "win11-26100-chromium-base",
+  "description": "Windows 11 build 26100, Microsoft Edge, Intel Core i7-1165G7 laptop (CPU part: vendor-stated values), 1920x1080 at 100%. INCOMPLETE: the integrated GPU part (intel-iris-xe-tgl-gt2) does not exist in profiles/parts, so the profile has no GPU section and the host GPU is not replaced; memory values come from the host; the browser part is a hand-written example with no version data.",
+  "tags": [
+    "windows",
+    "desktop",
+    "m1",
+    "intel-laptop",
+    "gpu-missing"
+  ],
+  "browser": {
+    "ref": "browser/edge"
+  },
+  "cpu": {
+    "ref": "cpu/intel-core-i7-1165g7"
+  },
+  "display": {
+    "ref": "display/1080p-100pct-generated"
+  }
+}

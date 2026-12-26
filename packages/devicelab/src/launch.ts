@@ -6,8 +6,8 @@
  *      engine is not part of this release); `lite` throws `EB_ENGINE_UNAVAILABLE`;
  *   3. resolve the profile with @devicelab/profiles (schema and rules; rule errors throw `EB_RULE_VIOLATION`);
  *   4. plan the launch with @devicelab/full (`planLaunch`, GPU section from @devicelab/graphics) and performance shaping
- *      with @devicelab/perf (perf.ts: resource container, GPU clock commands, predicted GPU metrics; planned only,
- *      no command is ever executed by launch());
+ *      with @devicelab/perf (perf.ts: resource container, GPU clock commands, predicted GPU metrics; planned only by
+ *      default: the opt-in `perf: { apply: true }` applies the Windows job object to the browser, nothing else is executed);
  *   5. `dryRun: true` stops here and returns an environment whose `report()` is the planned report;
  *      otherwise find the pinned browser (cache, then a matching local install; never downloads) and start it through
  *      @devicelab/full's session lifecycle (`startSession`), whose report carries the read-back results.
@@ -17,8 +17,10 @@ import path from 'node:path';
 import {
   BrowserCache,
   type BrowserLauncher,
+  type ChromiumBrowserName,
   cachePlatform,
   detectInstalledBrowsers,
+  executableVersion,
   type FullSession,
   type HostGpu,
   type HostInfo,
@@ -29,8 +31,10 @@ import {
   type PolicyWriter,
   planLaunch,
   type SessionOptions,
+  splitBraveVersion,
   startSession,
 } from '@devicelab/full';
+import type { WindowsJobOptions } from '@devicelab/perf';
 import type { Repository, Resolution } from '@devicelab/profiles';
 import type { ProfileLayer } from '@devicelab/schema';
 import {
@@ -42,8 +46,17 @@ import {
   resolveConfig,
 } from './config.js';
 import { devicelabError } from './errors.js';
-import { type PerfHostOptions, type PerformancePlan, perfReportEntries, planPerformance } from './perf.js';
-import { type ProfileInput, profileRepository, resolveProfileInput } from './profile-ref.js';
+import {
+  type PerfApplied,
+  type PerfHostOptions,
+  type PerformancePlan,
+  perfAppliedSummary,
+  perfContainer,
+  perfEvidence,
+  perfReportEntries,
+  planPerformance,
+} from './perf.js';
+import { type ProfileInput, profileHash, profileRepository, resolveProfileInput } from './profile-ref.js';
 import { buildReportDocument, type EngineSelection, Report, reportBasis } from './report.js';
 
 /** Services @devicelab/full's session uses, injectable for tests and embedders. */
@@ -57,6 +70,24 @@ export interface FullEngineHooks {
   keepSessionRoot?: boolean;
   /** Local browser detection; default @devicelab/full's `detectInstalledBrowsers` for this OS (reads files only). */
   detect?: () => Promise<InstalledBrowser[]>;
+  /**
+   * Reads a configured executable's version; default @devicelab/full's `executableVersion` for this OS (reads files
+   * only, never starts the browser). Undefined when it cannot be read.
+   */
+  executableVersion?: (executablePath: string) => Promise<string | undefined>;
+  /** Options for @devicelab/perf's Windows job executor when `perf.apply` is set (tests inject a fake helper). */
+  windowsJob?: WindowsJobOptions;
+}
+
+/** Performance-shaping execution (opt-in). */
+export interface PerfLaunchOptions {
+  /**
+   * Apply the resource plan's Windows job object (CPU affinity, job memory limit, hard CPU rate cap) to the browser's
+   * main process right after it starts, read it back, and report per limit (default false: plan only). Children the
+   * browser starts afterwards inherit the job. Only on a Windows host with a Windows plan; elsewhere the entries say
+   * not applied. No elevation is needed for the user's own browser; the limits last until the browser tree exits.
+   */
+  apply?: boolean;
 }
 
 export interface LaunchOptions {
@@ -81,6 +112,8 @@ export interface LaunchOptions {
    * elevated; default unknown) feed the performance plan only.
    */
   host?: Partial<Omit<HostInfo, 'gpu'>> & { gpu?: HostGpu | string } & PerfHostOptions;
+  /** Performance shaping: `{ apply: true }` executes the Windows job part of the plan (default: plan only). */
+  perf?: PerfLaunchOptions;
   /** Cancels the launch, and closes the session if it already started. */
   signal?: AbortSignal;
   /** The configuration file layer: a path, an object, or `false` for none (default: `devicelab.config.*` in cwd). */
@@ -279,6 +312,16 @@ async function findBrowser(plan: LaunchPlan, config: ResolvedConfig, hooks: Full
   const match = local.find((b) => b.engineVersion === version || b.version === version);
   if (match) return { executablePath: match.executablePath, source: 'local-install' };
   const others = local.map((b) => `${b.name} ${b.version ?? '?'} (${b.channel}) at ${b.executablePath}`);
+  if (config.values.full.build === 'devicelab-chromium') {
+    throw devicelabError(
+      'EB_COMPONENT_MISSING',
+      `the devicelab Chromium build ${version} is not in the browser cache (${cache.root}) and no executablePath is set`,
+      {
+        details: { browser: name, version, build: 'devicelab-chromium', cacheRoot: cache.root },
+        fix: 'pass executablePath (--executable-path, DEVICELAB_EXECUTABLE_PATH) pointing at the devicelab Chromium build',
+      },
+    );
+  }
   throw devicelabError(
     'EB_COMPONENT_MISSING',
     `${name} ${version} is not available: not in the browser cache (${cache.root}) and no local install of that version`,
@@ -287,6 +330,33 @@ async function findBrowser(plan: LaunchPlan, config: ResolvedConfig, hooks: Full
       fix: `install ${name}@${version} into the browser cache, or pass executablePath (--executable-path) to use a local install${others.length ? ` such as ${local[0]?.executablePath}` : ''}`,
     },
   );
+}
+
+/**
+ * The browser a configured executable actually is, so the plan can tell when it is not the profile's build (another
+ * browser or major: the profile's user agent and client hints are generated and sent, plans/04 §4.1; another build of
+ * the same major: the entry says the full-version client hints are the running build's). A detected local
+ * install already matches the profile's version. Undefined when the version cannot be read (the plan then assumes
+ * the profile's version, and the session's `Browser.getVersion` check reports a mismatch).
+ */
+async function runningBrowser(
+  plan: LaunchPlan,
+  found: FoundBrowser,
+  config: ResolvedConfig,
+  hooks: FullEngineHooks,
+): Promise<{ name: ChromiumBrowserName; version: string; chromiumMajor?: number } | undefined> {
+  if (found.source !== 'configured' || plan.browser.family !== 'chromium') return undefined;
+  const read =
+    hooks.executableVersion ?? (async (p: string) => (await executableVersion(p, { os: hostPlatform().os }))?.version);
+  const raw = await read(found.executablePath).catch(() => undefined);
+  if (raw === undefined) return undefined;
+  // Brave's executable carries its Chromium major in front of Brave's own version (159.1.101.68 -> 1.101.68).
+  const brave = plan.browser.name === 'brave' ? splitBraveVersion(raw) : undefined;
+  const version = brave ? brave.braveVersion : raw;
+  // devicelab's build is Chromium-branded (ADR 0015 section 4); a stock executable is taken to be the profile's browser.
+  const name =
+    config.values.full.build === 'devicelab-chromium' ? 'chromium' : (plan.browser.name as ChromiumBrowserName);
+  return brave?.chromiumMajor === undefined ? { name, version } : { name, version, chromiumMajor: brave.chromiumMajor };
 }
 
 /**
@@ -334,6 +404,8 @@ export async function launch(profile: ProfileInput | undefined, options: LaunchO
     host,
     headless: config.values.full.headless,
     transport: config.values.full.cdpTransport,
+    ...(config.values.full.build === undefined ? {} : { build: config.values.full.build }),
+    ...(config.values.full.mediaDevices === undefined ? {} : { mediaDevices: config.values.full.mediaDevices }),
   };
   let plan = planLaunch(resolution.resolved, planOptions);
   const hostExtra: PerfHostOptions = {
@@ -351,10 +423,19 @@ export async function launch(profile: ProfileInput | undefined, options: LaunchO
 
   const hooks = options.hooks ?? {};
   const found = await findBrowser(plan, config, hooks);
-  if (found.source !== 'cache')
-    plan = planLaunch(resolution.resolved, { ...planOptions, executablePath: found.executablePath });
+  if (found.source !== 'cache') {
+    const running = await runningBrowser(plan, found, config, hooks);
+    plan = planLaunch(resolution.resolved, {
+      ...planOptions,
+      executablePath: found.executablePath,
+      ...(running ? { hostBrowser: running } : {}),
+    });
+  }
   aborted(options.signal);
-  const session = await startSession(plan, {
+  // Opt-in: the job helper starts (and compiles) before the browser, so the PID is assigned right after spawn.
+  const executor = options.perf?.apply ? perfContainer(performance, hooks.windowsJob) : undefined;
+  await executor?.ready;
+  const start = startSession(plan, {
     executablePath: found.executablePath,
     timeoutMs: config.values.timeout,
     ...(config.values.full.sessionsDir === undefined ? {} : { sessionsDir: config.values.full.sessionsDir }),
@@ -363,9 +444,24 @@ export async function launch(profile: ProfileInput | undefined, options: LaunchO
     ...(hooks.policyWriter === undefined ? {} : { policyWriter: hooks.policyWriter }),
     ...(hooks.probe === undefined ? {} : { probe: hooks.probe }),
     ...(hooks.keepSessionRoot === undefined ? {} : { keepSessionRoot: hooks.keepSessionRoot }),
+    ...(executor ? { container: executor.container } : {}),
     basisOf: (field) => reportBasis(resolution, field).basis,
   });
-  return sessionEnvironment(resolution, { ...plan, performance }, engine, config, session, found, options.signal);
+  // startSession disposes the container on its own failures; this covers a rejection before it is reached.
+  const session = await start.catch(async (e: unknown) => {
+    await executor?.container.dispose().catch(() => undefined);
+    throw e;
+  });
+  return sessionEnvironment(
+    resolution,
+    { ...plan, performance },
+    engine,
+    config,
+    session,
+    found,
+    options.signal,
+    executor?.applied(),
+  );
 }
 
 function dryRunEnvironment(
@@ -403,12 +499,17 @@ function sessionEnvironment(
   session: FullSession,
   found: FoundBrowser,
   signal: AbortSignal | undefined,
+  applied?: PerfApplied,
 ): Environment {
   const warnings =
     found.source === 'local-install' || found.source === 'configured'
       ? [`browser: ${found.source} executable ${found.executablePath} (not a verified cache build)`]
       : [];
-  const performance = { plan: plan.performance, entries: perfReportEntries(plan.performance, profile, 'session') };
+  const performance = {
+    plan: plan.performance,
+    entries: perfReportEntries(plan.performance, profile, 'session', applied),
+    ...(applied ? { evidence: perfEvidence(applied, profileHash(profile)), applied: perfAppliedSummary(applied) } : {}),
+  };
   const build = () =>
     new Report(
       buildReportDocument({

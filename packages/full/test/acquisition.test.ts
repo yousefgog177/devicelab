@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { ChromeForTesting, cftEndpoints } from '../src/acquisition/cft.js';
-import { type DetectFs, detectInstalledBrowsers, parseIni, splitBraveVersion } from '../src/acquisition/detect.js';
+import {
+  type DetectFs,
+  detectInstalledBrowsers,
+  executableVersion,
+  parseIni,
+  splitBraveVersion,
+} from '../src/acquisition/detect.js';
 import type { FetchLike } from '../src/acquisition/http.js';
 import { makeFixedFileInfo, readPeFileVersion } from '../src/acquisition/pe-version.js';
 import { cachePlatform, cftPlatform, hostPlatform } from '../src/acquisition/platform.js';
@@ -140,6 +146,37 @@ describe('local browser detection', () => {
     expect(calls).toHaveLength(2);
     const silent = await detectInstalledBrowsers({ os: 'linux', fs });
     expect(silent.every((b) => b.versionSource === 'unknown' && b.version === undefined)).toBe(true);
+  });
+
+  it('reads the version of an executable at any path (executablePath), without starting it', async () => {
+    const fs = memFs({
+      'C:\\src\\chromium\\out\\Release\\chrome.exe': fakeExe('159.0.8154.112'),
+      'D:\\b\\chrome.exe': fakeExe(),
+      'D:\\b\\159.0.8154.99\\chrome.dll': 'x',
+      '/Applications/My Chromium.app/Contents/Info.plist':
+        '<plist><dict><key>CFBundleShortVersionString</key><string>159.0.8154.7</string></dict></plist>',
+      '/Applications/My Chromium.app/Contents/MacOS/Chromium': 'bin',
+    });
+    expect(await executableVersion('C:\\src\\chromium\\out\\Release\\chrome.exe', { os: 'windows', fs })).toEqual({
+      version: '159.0.8154.112',
+      source: 'pe-version-resource',
+    });
+    expect(await executableVersion('D:\\b\\chrome.exe', { os: 'windows', fs })).toEqual({
+      version: '159.0.8154.99',
+      source: 'version-directory',
+    });
+    expect(
+      (await executableVersion('/Applications/My Chromium.app/Contents/MacOS/Chromium', { os: 'macos', fs }))?.version,
+    ).toBe('159.0.8154.7');
+    expect(await executableVersion('C:\\missing\\chrome.exe', { os: 'windows', fs })).toBeUndefined();
+    expect(await executableVersion('/usr/bin/chromium', { os: 'linux', fs })).toBeUndefined();
+    expect(
+      await executableVersion('/usr/bin/chromium', {
+        os: 'linux',
+        fs,
+        versionCommand: async () => 'Chromium 159.0.8154.1 ',
+      }),
+    ).toEqual({ version: '159.0.8154.1', source: 'version-command' });
   });
 
   it('parses helpers', () => {

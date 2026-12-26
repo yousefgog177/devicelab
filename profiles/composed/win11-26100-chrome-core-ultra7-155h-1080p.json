@@ -1,0 +1,19 @@
+{
+  "$schema": "../../packages/schema/json-schema/profile.schema.json",
+  "id": "win11-26100-chrome-core-ultra7-155h-1080p",
+  "extends": "win11-26100-chromium-base",
+  "description": "Windows 11 build 26100, Google Chrome, Intel Core Ultra 7 155H laptop (CPU part: vendor-stated values), 1920x1080 at 100%. INCOMPLETE: the integrated GPU part (intel-arc-graphics-mtl) does not exist in profiles/parts, so the profile has no GPU section and the host GPU is not replaced; memory values come from the host; the browser part is a hand-written example with no version data.",
+  "tags": [
+    "windows",
+    "desktop",
+    "m1",
+    "intel-laptop",
+    "gpu-missing"
+  ],
+  "cpu": {
+    "ref": "cpu/intel-core-ultra-7-155h"
+  },
+  "display": {
+    "ref": "display/1080p-100pct-generated"
+  }
+}

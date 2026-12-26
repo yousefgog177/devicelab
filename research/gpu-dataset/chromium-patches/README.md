@@ -109,7 +109,7 @@ node research/gpu-dataset/capture-kit/run-cdp.mjs --exe C:/src/chromium/src/out/
 
 ## Rename to devicelab (2026-12-25)
 
-The project was renamed from envbuild to devicelab. The patches now use `--devicelab-profile`, `--devicelab-gpu-profile` and the `devicelabProfile` key.
-- **The build in `C:\src\chromium` predates the rename.** It still reads only `--envbuild-profile` and `envbuildProfile`. Re-apply the patches and rebuild before launching it through devicelab.
-- **Captures made before the rename** record the old names. They stay unchanged as evidence, and the capture schema, `compare.mjs`, `build-records.mjs` and `@devicelab/validate` accept both names.
-- **`legacy/profile.example.envbuild.json`** holds the exact bytes the kit 0.2.1 captures were launched with, so their recorded SHA-256 still matches.
+The project was renamed from envbuild to devicelab. **The browser-side names keep the old prefix.** The owner decided not to rebuild just for the name (2026-12-26). So the patch files are exactly what `C:\src\chromium` was built with, and devicelab passes `--envbuild-profile` / `--envbuild-gpu-profile`.
+- **Where the names are set:** `CHROMIUM_PROFILE_SWITCH` and `CHROMIUM_GPU_PROFILE_SWITCH` in `packages/graphics/src/mechanisms.ts`. Rename them together with the patches at the next real rebuild.
+- **The profile file's key:** the browser doesn't read it, so new files use `devicelabProfile`. The capture kit, the capture schema, `compare.mjs`, `build-records.mjs` and `@devicelab/validate` accept both names, for the key and for the switches.
+- **`legacy/profile.example.envbuild.json`:** holds the exact bytes the kit 0.2.1 captures were launched with, so their recorded SHA-256 still matches.

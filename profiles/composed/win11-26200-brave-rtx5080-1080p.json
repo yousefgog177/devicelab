@@ -1,0 +1,31 @@
+{
+  "$schema": "../../packages/schema/json-schema/profile.schema.json",
+  "id": "win11-26200-brave-rtx5080-1080p",
+  "extends": "win11-26200-chromium-base",
+  "description": "Windows 11 build 26200, Brave 1.101.67 (Chromium 159) with default Shields (fingerprinting protection standard), NVIDIA GeForce RTX 5080 (INFERRED GPU part: values derived from the measured RTX 5070 Ti record and public data; no capture of this card exists), 1920x1080 at 100%, NVIDIA desktop. Brave randomises some values the page reads per site and per browser session (farbling: hardwareConcurrency, deviceMemory, canvas and audio readback, some WebGL 2 parameters); the full-mode report marks those entries approximate with reason browser-modified. Missing: no CPU part (desktop CPUs are needs-decision in research), so CPU and memory values come from the host; the browser part is a research draft (brave.md, brave-diff.json).",
+  "tags": [
+    "windows",
+    "desktop",
+    "m2",
+    "brave",
+    "nvidia",
+    "gpu-inferred",
+    "cpu-missing"
+  ],
+  "browser": {
+    "ref": "browser/brave"
+  },
+  "gpu": {
+    "ref": "gpu/nvidia-rtx-5080",
+    "backend": "d3d11"
+  },
+  "display": {
+    "ref": "display/1080p-100pct-generated"
+  },
+  "provenance": {
+    "gpu.backend": {
+      "record": "profiles/parts/gpu/nvidia-rtx-5080.json#meta.context.backends",
+      "note": "d3d11 (ANGLE) is the only backend the GPU part has WebGL data for"
+    }
+  }
+}

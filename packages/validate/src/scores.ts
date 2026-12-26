@@ -11,6 +11,7 @@
  * Inputs that exist today: GPU compare reports (capture vs profile). Their fields become checks of the accuracy areas
  * `apis`, `graphics` and `performance`. Every other area is typed and computed the same way once its checks exist.
  */
+import type { Fidelity } from '@devicelab/schema';
 import type { CaptureResult, FieldResult, GpuCompareReport, GpuLayer, LayerScore } from './gpu/types.js';
 import {
   type BootstrapStratum,
@@ -391,7 +392,8 @@ export function releaseSignificance(previous: readonly Check[], current: readonl
 // GPU per-layer sub-scores (research/gpu-identity-options.md §19; phase0-plan §3.4)
 // ---------------------------------------------------------------------------------------------------------------
 
-export type GpuSupportLevel = 'exact' | 'close' | 'predicted';
+/** The ADR 10 fidelity levels a GPU layer sub-score can earn under the §19 reporting rule. */
+export type GpuSupportLevel = Extract<Fidelity, 'exact' | 'close' | 'predicted'>;
 
 /** Where a layer's sub-score was measured (identity study §19 "Reporting rule"). */
 export type GpuMeasurementBasis =

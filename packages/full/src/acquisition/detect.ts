@@ -280,3 +280,36 @@ export async function detectInstalledBrowsers(opts: DetectOptions): Promise<Inst
   }
   return out;
 }
+
+export interface ExecutableVersionOptions {
+  os: OsName;
+  /** The browser the executable is (default a Chromium-family browser; `firefox` reads application.ini). */
+  name?: BrowserName;
+  fs?: DetectFs;
+  /** Linux Chromium-family version probe. Omit to skip it (the version is then unknown). */
+  versionCommand?: VersionCommandRunner;
+}
+
+/**
+ * The version of a browser executable at any path (for example one given by `executablePath`), read from files like
+ * {@link detectInstalledBrowsers} does, never by starting it. Undefined when it cannot be read.
+ */
+export async function executableVersion(
+  executablePath: string,
+  opts: ExecutableVersionOptions,
+): Promise<{ version: string; source: VersionSource } | undefined> {
+  const fs = opts.fs ?? nodeDetectFs;
+  const bundle = opts.os === 'macos' ? /^(.*?\.app)\/Contents\/MacOS\//.exec(executablePath)?.[1] : undefined;
+  const c: Candidate = {
+    name: opts.name ?? 'chromium',
+    channel: 'stable',
+    executablePath,
+    ...(bundle ? { bundle } : {}),
+  };
+  try {
+    const { raw, source } = await readVersion(c, opts.os, fs, opts.versionCommand);
+    return raw ? { version: raw, source } : undefined;
+  } catch {
+    return undefined;
+  }
+}

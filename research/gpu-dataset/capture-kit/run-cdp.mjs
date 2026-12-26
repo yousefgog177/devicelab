@@ -13,7 +13,7 @@
 //                      registry and DXGI (cross-checked with nvidia-smi and vulkaninfo); otherwise the CDP SystemInfo
 //                      device list of the session when it has no profile switch, or of a short preflight launch of the
 //                      same browser without the profile switches when it has one. The source is recorded.
-//   metadata.profile   with --switch=--devicelab-profile=<file> (or --devicelab-gpu-profile=<base64>): the profile's
+//   metadata.profile   with --switch=--envbuild-profile=<file> (or --envbuild-gpu-profile=<base64>): the profile's
 //                      record id, the SHA-256 of the file bytes (or of the switch value) and the switch name. The file
 //                      path is never recorded; the switch value in metadata.launch.switches is redacted.
 //
@@ -34,7 +34,7 @@
 //           and the manifest captureRecord fields. PNGs go to <out>/<captureId>/render/.
 // --enforcement  (kit 0.2.3) the page also runs the limit-enforcement probes of COMPARE.md and writes
 //           browserCapture.layers.enforcement. Limit values: the profile fields when the runner has a profile (the
-//           --devicelab-profile / --devicelab-gpu-profile switch, or --enforcement-profile <file> for a browser launched
+//           --envbuild-profile / --envbuild-gpu-profile switch, or --enforcement-profile <file> for a browser launched
 //           without one), injected before the page loads (Page.addScriptToEvaluateOnNewDocument); otherwise the
 //           values the page itself reported. Without --enforcement the page load and output are unchanged.
 // --gpu-path software  adds the manifest's Chromium software-path switch (captureRecord.softwarePath.chromium.switch,
@@ -115,18 +115,20 @@ const pageQuery = `?mode=${mode}${enforcementRun ? '&enforcement=1' : ''}`;
 const pageUrl = srv ? `${srv.origin}/probe.html${pageQuery}` : `${pathToFileURL(path.join(here, 'probe.html')).href}${pageQuery}`;
 
 // ---------- devicelab profile switch ----------
-const PROFILE_SWITCH = /^(--devicelab-(?:gpu-)?profile)=(.*)$/s;
+// The patched build reads --envbuild-*; --devicelab-* is accepted for a future build that uses the new prefix.
+const PROFILE_SWITCH = /^(--(?:envbuild|devicelab)-(?:gpu-)?profile)=(.*)$/s;
 const REDACTED = '<redacted: see metadata.profile>';
 function profileInfo(sw) {
   const m = PROFILE_SWITCH.exec(sw); const name = m[1]; const value = m[2].replace(/^"(.*)"$/s, '$1');
   const info = { switch: name, recordId: null, sha256: null };
   try {
     let text;
-    if (name === '--devicelab-profile') { const bytes = readFileSync(value); info.sha256 = sha256(bytes); info.sha256Of = 'profile file bytes'; text = bytes.toString('utf8'); }
+    if (name === '--envbuild-profile' || name === '--devicelab-profile') { const bytes = readFileSync(value); info.sha256 = sha256(bytes); info.sha256Of = 'profile file bytes'; text = bytes.toString('utf8'); }
     else { info.sha256 = sha256(Buffer.from(value, 'utf8')); info.sha256Of = 'switch value'; text = Buffer.from(value, 'base64').toString('utf8'); }
     const p = JSON.parse(text); const g = p.gpu ?? p; // a file is {devicelabProfile, gpu: {record, backends, fields}}; the inline value is {backends, fields}
     info.recordId = typeof g.record === 'string' ? g.record : null;
-    info.devicelabProfile = Number.isInteger(p.devicelabProfile) ? p.devicelabProfile : null;
+    const version = p.devicelabProfile ?? p.envbuildProfile;
+    info.devicelabProfile = Number.isInteger(version) ? version : null;
     info.fieldCount = g.fields && typeof g.fields === 'object' ? Object.keys(g.fields).length : null;
     info.backends = g.backends ? { webgl: g.backends.webgl ?? null, webgpu: g.backends.webgpu ?? null } : null;
   } catch (e) { info.error = `profile not readable or not JSON (${e.code ?? e.name})`; } // the message could contain the path
@@ -141,7 +143,7 @@ function enforcementProfile() {
   let text = null;
   try {
     if (enforcementProfileFile) text = readFileSync(enforcementProfileFile, 'utf8');
-    else if (profileSwitches.length) { const m = PROFILE_SWITCH.exec(profileSwitches[profileSwitches.length - 1]); const v = m[2].replace(/^"(.*)"$/s, '$1'); text = m[1] === '--devicelab-profile' ? readFileSync(v, 'utf8') : Buffer.from(v, 'base64').toString('utf8'); }
+    else if (profileSwitches.length) { const m = PROFILE_SWITCH.exec(profileSwitches[profileSwitches.length - 1]); const v = m[2].replace(/^"(.*)"$/s, '$1'); text = /-profile$/.test(m[1]) && !/-gpu-profile$/.test(m[1]) ? readFileSync(v, 'utf8') : Buffer.from(v, 'base64').toString('utf8'); }
     if (text === null) return null;
     const p = JSON.parse(text); const g = p.gpu ?? p; if (!g.fields || typeof g.fields !== 'object') return null;
     return { record: typeof g.record === 'string' ? g.record : null, source: enforcementProfileFile ? '--enforcement-profile' : 'profile switch', fields: Object.fromEntries(Object.entries(g.fields).filter(([k]) => ENFORCEMENT_FIELD.test(k))) };

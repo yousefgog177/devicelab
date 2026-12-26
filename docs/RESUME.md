@@ -1,99 +1,95 @@
-# Where the work paused (2026-12-25, about 07:15)
+# Project status
 
-Nothing from this work is running: no build, no test browsers, no agents, no keep-awake helper.
+Updated 2026-12-26 (pushed to GitHub at the milestone after items A–H2).
 
-**Checks at pause time:**
+**Checks on `main`:**
 - `pnpm turbo run build test typecheck`: 38/38 tasks pass (13 packages).
-- `biome check .`: clean (346 files).
+- `pnpm exec biome check .`: clean.
 - `node tools/collectors/gpu-dataset/validate.mjs`: every record and capture ok.
-- `check-capture` on the reference captures: Edge passes. Brave is marked browser-modified, because its privacy protection changes values.
-
-**Renamed to devicelab (2026-12-25, about 07:20).** Packages are now `@devicelab/*`, the CLI command is `devicelab`, and the Chromium switch is `--devicelab-profile`. Unchanged:
-- the folder on disk (still `tmp\envbuild`);
-- measured captures, which keep the old names as evidence, and the readers accept both;
-- `research/decisions.md`, `exit-checks.json` and `pins.json`.
-
-A backup taken before the rename is at `C:\Users\PC\AppData\Local\Temp\claude\s\630711942025\scratchpad\envbuild-before-rename.tgz`. **The Chromium build predates the rename:** re-apply the patches and rebuild before launching it through devicelab (`research/gpu-dataset/chromium-patches/README.md`).
-
-**One thing to do by hand:** if the GPU clocks are still locked from the reference capture, run `nvidia-smi --reset-gpu-clocks` in an administrator prompt.
 
 ## State
 
 | Area | State |
 |---|---|
-| GPU dataset (`research/gpu-dataset/`) | Phase 0 plan with owner decisions (§8.1). The RTX 5070 Ti record is now **measured-reference** (293 measured + 21 public fields, from 3 identical Edge runs). The pilot is kept as history. The 5080 / 5070 / 5060 Ti records are inferred from the reference, with regenerated parts. Capture kit 0.2.4 / 0.3.0 adds enforcement probes, canvas2d-text and DOM scenes. Tools: checker, compare, list evaluator, part generator |
-| Compare | The Edge reference captures compared against the reference record give **PASS** with nothing missing: A 145/145, C 5/5, E 5/5, B 23/23, render 16/16. Compared against the RTX 5080 profile, only the 3 identity fields differ, as expected |
-| Chromium 159.0.8154.112 (`C:\src\chromium\src`) | Built with GPU patches **0001–0009** (uncommitted, branch `envbuild-gpu`). With an RTX 5080 profile on the RTX 5070 Ti host: identity and caps 144/144, decisions 4/4, video 3/3, numerics 23/23, **PASS**. **Enforcement probes: 75/75** (the browser refuses values above the profile, not only reports them) |
-| TypeScript packages (`packages/`) | schema, profiles, rules, graphics, full, validate, data-pipeline, devicelab, cli, submissions, plus new: **instrumentation**, **perf**, **netlab** |
-| ADRs (`docs/adr/`) | 0001, 0002, 0003, 0005, 0006, 0008, 0010, 0015 accepted. **0004, 0007, 0009 proposed** (new). 17 and 20 are out of scope; 21 is not drafted |
-| CI | `.github/workflows/ci.yml` (not pushed; nothing is committed) |
+| GPU dataset (`research/gpu-dataset/`) | **RTX 5070 Ti:** measured-reference record, 293 measured + 21 public fields, from 3 identical Edge runs with locked clocks. **RTX 5080 / 5070 / 5060 Ti:** inferred from the reference and labelled as such. **Capture kit:** enforcement probes, canvas2d-text and DOM scenes. **Tools:** checker, compare, list evaluator, part generator |
+| Compare | **Edge reference captures vs the reference record: PASS** with nothing missing (A 145/145, C 5/5, E 5/5, B 23/23, render 16/16). A scenes-only capture also passes, with 78/78 DOM render keys |
+| Patched Chromium 159 | GPU patches 0001–0009 (`research/gpu-dataset/chromium-patches/`). **With an RTX 5080 profile on an RTX 5070 Ti host:** identity and caps 144/144, decisions 4/4, video 3/3, numerics 23/23, **PASS**. **Enforcement probes: 75/75**, so the browser refuses values above the profile, not only reports them. The browser reads `--envbuild-profile` / `--envbuild-gpu-profile` (set in `packages/graphics/src/mechanisms.ts`) |
+| Packages (`packages/`) | schema, profiles, rules, graphics, full, lite, instrumentation, perf, netlab, validate, data-pipeline, submissions, cli, devicelab |
+| ADRs (`docs/adr/`) | 0001, 0002, 0003, 0005, 0006, 0008, 0010, 0015 accepted; 0004, 0007, 0009 proposed |
+| CI | `.github/workflows/ci.yml` |
 
-## Done overnight (2026-12-25)
+## What works today
 
-- **Dataset:**
-  - The reference record was rebuilt and the inference re-anchored on it.
-  - The Brave checker now marks Brave captures browser-modified.
-  - Compare reads kit 0.2 per-range numerics and variant scenes, in both `compare.mjs` and `packages/validate`.
-  - DOM render keys are compared.
-  - A scenes-only capture compared against a full record now passes: probe fields are "not comparable" instead of missing, and all 78 DOM render keys match.
-  - Accuracy scores leave inferred fields out by default (ADR 5 A1).
-- **Kit:**
-  - 0.2.3 adds enforcement probes and 0.2.4 adds canvas2d-text.
-  - Submit page with consent, contributor key and the hosted (`https-hosted`) origin.
-- **schema / rules / profiles:**
-  - Schema fields for fonts and theme parts.
-  - Rules for CPU, fonts and theme.
-  - fonts.* counts as OS-level in the provenance rule, so the full example profile passes with no waivers.
-  - Cold profile resolve is about 35% faster (Zod's first-use compile skipped; no locale sort while indexing). There is a benchmark script: `pnpm --filter @devicelab/profiles bench-cold`.
-  - The rules provenance lookup now goes straight to each parent path, instead of scanning every key of a part's provenance map on each lookup.
-  - `theme.match-family` is an error again, as plans/03 §6 asks. The profiles matrix test now gives its Firefox entry a gecko theme.
-- **full:**
-  - Chromium sessions run on @devicelab/instrumentation.
-  - Commands are applied to pages, out-of-process iframes and workers before they start.
+- **Profiles:** composed from parts (browser, OS, CPU, GPU, display, fonts, theme), with matrices, provenance on every value, and a rules engine. Cold resolve is about 35% faster after this round's tuning.
+- **Full mode (Chromium):**
+  - Sessions run on `@devicelab/instrumentation`.
+  - Profile commands are applied to pages, out-of-process iframes and workers before they start.
   - The probe runs in an isolated world.
-  - Per-target init results appear in `report.init`. A browser command that fails no longer stops the session; it lowers that entry's status in the report instead.
-  - Firefox planning code (not a working session yet).
+  - The applied report includes per-target init results.
   - The perf plan is part of `launch()`.
 - **perf:**
-  - Resource plans: cores, memory, CPU throttle, and a GPU clock lock that is marked "needs admin, not executed".
+  - Resource plans for cores, memory, CPU throttle and GPU clocks.
+  - Frequency-cap planning on Windows and Linux.
   - Predicted performance for inferred GPUs, labelled `predicted`.
   - Bootstrap 95% intervals.
-  - Frequency-cap planning on Windows (powercfg) and Linux (cpufreq).
-- **netlab:** 10 network scenarios with a temporary test CA; all 28 expectations pass.
-- **cli:**
-  - `devicelab perf plan`, `devicelab netlab list` and `devicelab netlab run`.
-  - `devicelab compare` with the full reference record.
-- **data-pipeline:** `ReviewQueue.remove()`.
-- **Tests:** Vitest integration.
-- **Plans:** ADRs 4, 7 and 9 drafted.
+- **netlab:** 10 TLS and HTTP scenarios with a temporary test CA; all 28 expectations pass with Node's client.
+- **cli:** `gpu info`, `compare`, `perf plan`, `netlab list` and `netlab run`.
+- **Data pipeline and submissions:**
+  - Review queue.
+  - Submit page with consent and contributor key.
+  - Signed submissions.
 
-## When you resume, in this order
+## In progress (2026-12-26)
 
-1. **Read the new items in `docs/OWNER-QUESTIONS.md`** (12–17). Leave them blank to get the defaults.
-2. **Next big item** (owner decision 11):
-   - finish the submission service for public use: real minisign key, hosting, legal text;
-   - then the lite-engine spike (plans/05; ADR 4 has questions about the Rust install and the spike drive).
-3. **Follow-ups:**
-   - **validate:** adopt the schema's `Basis` and `Fidelity` types.
-   - **Windows:** map DXGI driver versions to the Vulkan driver version.
-   - **Profile resolve speed:** final validation re-checks the 180 KB GPU section, and `@devicelab/schema` takes about 170 ms to load. Both changes belong to the schema package.
-   - **perf, hybrid CPUs:** the powercfg GUIDs were checked on this PC, and the processor-subgroup GUID was wrong and is fixed. On a hybrid CPU, Windows has separate maximum-frequency and maximum-state settings per efficiency class (`…c25e101`, `…5935ed` for class 1). The planner sets only the base settings, so on P/E CPUs the cap may not reach every core type. Set the class-1 settings too, and verify on this host.
-   - **full:** pass a per-version list of available CDP commands to `planInit` once one is generated.
-   - Image fixture scenes and the evidence store (ADR 10).
+At most three sub-agents run at a time (owner, 2026-12-26). Work continues autonomously; every finished item leaves the repo green, so the work can stop at any moment and resume from this table.
+
+| Item | Work | State |
+|---|---|---|
+| B | `launch()` end to end on real Edge and on the patched Chromium (RTX 5080 profile), with opt-in real-browser tests | **done**: on Edge, every `exact` entry is verified by read-back; the patched build reports the RTX 5080 (0x2C02), marked `exact`. Run: `DEVICELAB_E2E=1 pnpm --filter devicelab exec vitest run test/e2e-real-browsers.test.ts` |
+| C | Lite engine phase L1: `@devicelab/lite` on jsdom, with profile-driven navigator, screen, `matchMedia`, time zone and WebGL values, an applied report and a basic `Page` API | **done**: probed values match the resolved profile, full mode's read-back probe and a real Edge 159 capture. Warm session start 3–5 ms. Gaps: Date offsets, no virtual clock, WPT agreement not measured, not wired into `launch()` |
+| E | More validated profiles toward M1's 20 Windows + 4 Linux | **done**: 24 new Windows device profiles (4 on the measured RTX 5070 Ti, the rest on inferred GPUs or Intel laptops without a GPU part) and 3 Ubuntu Chrome profiles, all passing the rules with no errors (`packages/profiles/test/composed-all.test.ts`). The 4th Linux profile needs a Firefox browser part. Missing parts are tagged (`gpu-missing`, `cpu-missing`) |
+| D | Windows Job Object limits applied to the launched browser (cores, memory, CPU rate) | **done**: opt-in `launch(…, { perf: { apply: true } })`; affinity, job memory and CPU rate cap read back `exact` on real Edge, no admin rights needed |
+| G | The network lab scenarios run against real Edge | **done**: 20/20 browser expectations pass (`devicelab netlab run --browser <path>`). Not verifiable without system changes: date and name errors with a trusted CA, and mutual TLS with a client certificate (needs Windows store and policy) |
+| F | Device and settings emulation in full mode (location, sensors, media devices, permissions, colour scheme) | **done**: geolocation, permissions, sensors and settings read back `exact` on real Edge; fake media devices opt-in and `simulated` |
+| H1 | Lite L1 gaps: feature gating from compatibility data, Date offsets in the profile's time zone, virtual clock, stylesheet `@media`, client-hint headers | **done**: built-ins, interface members and `CSS.supports()` gated per browser version from the compatibility data; Date follows the profile's zone with DST (`timezone` now `exact`); `session.clock`; `@media` in style sheets; `Sec-CH-UA` headers. Still missing: WPT runs, gaps in Node's V8 versus Chrome 159, iframes and workers |
+| H2 | Brave in full mode | **done**: `launch()` on real Brave 1.101 headless and headed; Brave's randomised values (core count, languages, screen size on sites, canvas) are `approximate` / `browser-modified`, never `exact`; Brave browser part, 2 profiles, 5 new rules |
+| H3 | `launch({ engine: 'lite' })` and a shared package for helpers both engines use | queued |
+| H4 | First parity (lite vs full) and accuracy (full vs real hardware) reports | queued |
+| H5 | CPU calibration runner | in progress: benchmark suite, runner, record and rate maths in `packages/perf` (green, pushed); the `devicelab perf calibrate` command and the end-to-end run remain |
+| H6 | Capability matrix generator | queued |
+| H7 | validate adopts schema `Basis`/`Fidelity`; per-efficiency-class CPU frequency caps | half done: validate's `ProvenanceLabel` and `GpuSupportLevel` now derive from the schema's `Basis` and `Fidelity`; the CPU caps are left |
+| H8 | Firefox browser part from the research data, plus the 4th Linux profile (Ubuntu + Firefox) | queued |
+| H9 | Harvest probe through `launch()`: the capture kit's probe page run in a full-mode session, compared against the profile | queued |
+| H10 | Evidence store (ADR 10): evidence records kept with reports, plus `stale-evidence` | queued |
+| H11 | Lite engine L2 spike, day 0: Rust toolchain and the vendored crates (downloads, pausable), then the ADR 4 spike steps | queued, after the tasks that need no downloads |
+| H12 | Firefox over WebDriver BiDi in full mode (needs a Firefox download, about 100 MB) | queued, after H11 starts |
+
+The README progress figures get updated after these land.
+
+## Next
+
+1. Owner questions 12–17 in `docs/OWNER-QUESTIONS.md`. Blank answers mean the defaults.
+2. Lite engine phase L2 (CSS cascade and layout): the ADR 4 spike, which needs the Rust toolchain.
+3. Community submission service: hosting, signing key, consent text.
+
+## Follow-ups
+
+- **Windows:** map DXGI driver versions to the Vulkan driver version.
+- **Profile resolve speed:** final validation re-checks the 180 KB GPU section, and `@devicelab/schema` takes about 170 ms to load.
+- **perf, hybrid CPUs:** Windows has separate maximum-frequency and maximum-state settings per efficiency class. The planner sets only the base settings, so on P/E CPUs a cap may not reach every core type.
+- **full:** pass a per-version list of available CDP commands to `planInit` once one is generated.
+- Image fixture scenes and the evidence store (ADR 10).
 
 ## Useful commands
 
 ```bash
-export PATH="/c/Users/PC/Desktop/tmp/envbuild/.tools/bin:$PATH" COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+corepack enable && pnpm install
 pnpm turbo run build test typecheck          # whole repo
+pnpm exec biome check .                      # lint and format
 node packages/cli/dist/bin.js gpu info example-win11-edge-rtx5070ti-1440p
 node packages/cli/dist/bin.js compare research/gpu-dataset/reference/captures --profile example-win11-edge-rtx5070ti-1440p
 node packages/cli/dist/bin.js perf plan example-win11-edge-rtx5070ti-1440p-full
 node packages/cli/dist/bin.js netlab list
 ```
 
-| Task | Command |
-|---|---|
-| Rebuild Chromium (low priority, keeps the PC awake) | `C:\src\scripts\build-start.cmd` |
-| Build status | `C:\src\scripts\build-status.cmd` |
-| Pause the build | `C:\src\scripts\build-pause.cmd` |
+Building the patched Chromium is covered in `research/gpu-dataset/chromium-patches/README.md`.

@@ -1,8 +1,8 @@
-DRAFT - not applied, not compiled. devicelab native-tier GPU hooks for Chromium 159.0.8154.112
+DRAFT - not applied, not compiled. envbuild native-tier GPU hooks for Chromium 159.0.8154.112
 (src 320e043c27115e490236803d38a3bac84239eff5, ANGLE a7c669049dfa4981aa817c3132148d7e765645e2,
 Dawn 0538bada48babf48af3401c0a34706536fd46a3d). See PLAN.md in this folder.
 Repo: chromium/src (apply from src/). Requires 0001 and ANGLE 0003.
-0004: ui/gl builds the key=value list from --devicelab-gpu-profile and passes it to
+0004: ui/gl builds the key=value list from --envbuild-gpu-profile and passes it to
 eglGetPlatformDisplay in GetPlatformANGLEDisplay (identity keys only when the profile
 backend matches the ANGLE backend being started; caps keys always).
 diff --git a/ui/gl/BUILD.gn b/ui/gl/BUILD.gn
@@ -13,22 +13,22 @@ index a89e6c2..521e22d 100644
      "egl_timestamps.h",
      "egl_util.cc",
      "egl_util.h",
-+    "devicelab_angle_profile.cc",
-+    "devicelab_angle_profile.h",
++    "envbuild_angle_profile.cc",
++    "envbuild_angle_profile.h",
      "gl_bindings.cc",
      "gl_bindings.h",
      "gl_bindings_autogen_egl.cc",
-diff --git a/ui/gl/devicelab_angle_profile.cc b/ui/gl/devicelab_angle_profile.cc
+diff --git a/ui/gl/envbuild_angle_profile.cc b/ui/gl/envbuild_angle_profile.cc
 new file mode 100644
 index 0000000..0253947
 --- /dev/null
-+++ b/ui/gl/devicelab_angle_profile.cc
++++ b/ui/gl/envbuild_angle_profile.cc
 @@ -0,0 +1,254 @@
-+// Copyright 2026 devicelab authors. All rights reserved.
++// Copyright 2026 envbuild authors. All rights reserved.
 +// Use of this source code is governed by a BSD-style license that can be
 +// found in the LICENSE file.
 +
-+#include "ui/gl/devicelab_angle_profile.h"
++#include "ui/gl/envbuild_angle_profile.h"
 +
 +#include <array>
 +#include <optional>
@@ -54,7 +54,7 @@ index 0000000..0253947
 +namespace {
 +
 +// Dataset renderbufferSampleCounts keys -> sized internal formats.
-+// TODO(devicelab): extend when the capture kit probes more formats.
++// TODO(envbuild): extend when the capture kit probes more formats.
 +struct FormatName {
 +  std::string_view name;
 +  GLenum format;
@@ -130,12 +130,12 @@ index 0000000..0253947
 +std::optional<ParsedProfile> ParseSwitch() {
 +  const base::CommandLine* command_line =
 +      base::CommandLine::ForCurrentProcess();
-+  if (!command_line->HasSwitch(switches::kDeviceLabGpuProfile)) {
++  if (!command_line->HasSwitch(switches::kEnvbuildGpuProfile)) {
 +    return std::nullopt;
 +  }
 +  std::string json;
 +  if (!base::Base64Decode(
-+          command_line->GetSwitchValueASCII(switches::kDeviceLabGpuProfile),
++          command_line->GetSwitchValueASCII(switches::kEnvbuildGpuProfile),
 +          &json)) {
 +    return std::nullopt;
 +  }
@@ -166,7 +166,7 @@ index 0000000..0253947
 +  // Capabilities. WebGL 2 values win; WebGL 1 values fill the gaps. ANGLE
 +  // applies them as min(host, profile), so the order only matters if the two
 +  // records disagree, which the dataset validator should reject.
-+  // TODO(devicelab): make the dataset validator check webgl1/webgl2 agreement.
++  // TODO(envbuild): make the dataset validator check webgl1/webgl2 agreement.
 +  base::flat_map<std::string, std::string> caps;
 +  for (std::string_view prefix : {"webgl1.params.", "webgl2.params."}) {
 +    for (auto [path, value] : *fields) {
@@ -237,13 +237,13 @@ index 0000000..0253947
 +
 +}  // namespace
 +
-+const std::vector<const char*>& GetDeviceLabANGLEProfileAttribs(
++const std::vector<const char*>& GetEnvbuildANGLEProfileAttribs(
 +    EGLenum platform_type,
 +    bool is_d3d11on12) {
 +  // Two variants, built once: with identity keys (backend matches) and
 +  // capabilities only (backend differs). GetPlatformANGLEDisplay runs on the
 +  // GPU main thread during GL initialization.
-+  // TODO(devicelab): confirm no other thread creates ANGLE displays before
++  // TODO(envbuild): confirm no other thread creates ANGLE displays before
 +  // these statics are initialized (function-local statics are thread-safe in
 +  // C++11, so this is about ordering, not data races).
 +  static const base::NoDestructor<std::optional<ParsedProfile>> parsed(
@@ -265,7 +265,7 @@ index 0000000..0253947
 +    if (backend_matches) {
 +      attribs.strings = profile.identity;
 +    } else if (!profile.identity.empty()) {
-+      LOG(WARNING) << "devicelab: profile captured on '"
++      LOG(WARNING) << "envbuild: profile captured on '"
 +                   << profile.webgl_backend << "', ANGLE is starting '"
 +                   << BackendName(platform_type, is_d3d11on12)
 +                   << "'; keeping the real renderer strings";
@@ -278,18 +278,18 @@ index 0000000..0253947
 +}
 +
 +}  // namespace gl
-diff --git a/ui/gl/devicelab_angle_profile.h b/ui/gl/devicelab_angle_profile.h
+diff --git a/ui/gl/envbuild_angle_profile.h b/ui/gl/envbuild_angle_profile.h
 new file mode 100644
 index 0000000..e0e492d
 --- /dev/null
-+++ b/ui/gl/devicelab_angle_profile.h
++++ b/ui/gl/envbuild_angle_profile.h
 @@ -0,0 +1,34 @@
-+// Copyright 2026 devicelab authors. All rights reserved.
++// Copyright 2026 envbuild authors. All rights reserved.
 +// Use of this source code is governed by a BSD-style license that can be
 +// found in the LICENSE file.
 +
-+#ifndef UI_GL_DEVICELAB_ANGLE_PROFILE_H_
-+#define UI_GL_DEVICELAB_ANGLE_PROFILE_H_
++#ifndef UI_GL_ENVBUILD_ANGLE_PROFILE_H_
++#define UI_GL_ENVBUILD_ANGLE_PROFILE_H_
 +
 +#include <vector>
 +
@@ -297,8 +297,8 @@ index 0000000..e0e492d
 +
 +namespace gl {
 +
-+// devicelab: converts --devicelab-gpu-profile into the nullptr-terminated
-+// "key=value" array ANGLE reads from EGL_PLATFORM_ANGLE_DEVICELAB_PROFILE_ANGLEX
++// envbuild: converts --envbuild-gpu-profile into the nullptr-terminated
++// "key=value" array ANGLE reads from EGL_PLATFORM_ANGLE_ENVBUILD_PROFILE_ANGLEX
 +// (see third_party/angle/include/platform/PlatformMethods.h).
 +//
 +// Returns an empty vector when the switch is absent, invalid, or carries no
@@ -311,13 +311,13 @@ index 0000000..e0e492d
 +// are lower-only clamps and cannot make a backend claim more than it has.
 +// |is_d3d11on12| distinguishes D3D11on12 (same platform type, different
 +// renderer template) from D3D11.
-+const std::vector<const char*>& GetDeviceLabANGLEProfileAttribs(
++const std::vector<const char*>& GetEnvbuildANGLEProfileAttribs(
 +    EGLenum platform_type,
 +    bool is_d3d11on12);
 +
 +}  // namespace gl
 +
-+#endif  // UI_GL_DEVICELAB_ANGLE_PROFILE_H_
++#endif  // UI_GL_ENVBUILD_ANGLE_PROFILE_H_
 diff --git a/ui/gl/gl_display.cc b/ui/gl/gl_display.cc
 index 171d487..efe5878 100644
 --- a/ui/gl/gl_display.cc
@@ -330,7 +330,7 @@ index 171d487..efe5878 100644
  #include "ui/base/ozone_buildflags.h"
  #include "ui/gl/angle_platform_impl.h"
  #include "ui/gl/egl_util.h"
-+#include "ui/gl/devicelab_angle_profile.h"
++#include "ui/gl/envbuild_angle_profile.h"
  #include "ui/gl/gl_bindings.h"
  #include "ui/gl/gl_context_egl.h"
  #include "ui/gl/gl_display_egl_util.h"
@@ -338,8 +338,8 @@ index 171d487..efe5878 100644
    }
    // TODO(dbehr) Add an attrib to Angle to pass EGL platform.
  
-+  // devicelab: profile identity strings and capability clamps for ANGLE.
-+  // Empty (no attribute) unless --devicelab-gpu-profile is present.
++  // envbuild: profile identity strings and capability clamps for ANGLE.
++  // Empty (no attribute) unless --envbuild-gpu-profile is present.
 +  bool is_d3d11on12 = false;
 +  for (size_t i = 0; i + 1 < display_attribs.size(); i += 2) {
 +    if (display_attribs[i] == EGL_PLATFORM_ANGLE_D3D11ON12_ANGLE &&
@@ -347,12 +347,12 @@ index 171d487..efe5878 100644
 +      is_d3d11on12 = true;
 +    }
 +  }
-+  const std::vector<const char*>& devicelab_attribs =
-+      GetDeviceLabANGLEProfileAttribs(platform_type, is_d3d11on12);
-+  if (!devicelab_attribs.empty()) {
-+    display_attribs.push_back(EGL_PLATFORM_ANGLE_DEVICELAB_PROFILE_ANGLEX);
++  const std::vector<const char*>& envbuild_attribs =
++      GetEnvbuildANGLEProfileAttribs(platform_type, is_d3d11on12);
++  if (!envbuild_attribs.empty()) {
++    display_attribs.push_back(EGL_PLATFORM_ANGLE_ENVBUILD_PROFILE_ANGLEX);
 +    display_attribs.push_back(
-+        reinterpret_cast<EGLAttrib>(devicelab_attribs.data()));
++        reinterpret_cast<EGLAttrib>(envbuild_attribs.data()));
 +  }
 +
    display_attribs.push_back(EGL_PLATFORM_ANGLE_DEBUG_LAYERS_ENABLED_ANGLE);

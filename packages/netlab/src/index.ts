@@ -1,4 +1,29 @@
 export {
+  type BrowserExpectationResult,
+  type BrowserScenarioResult,
+  certStatusesFromNetLog,
+  navigate,
+  type RunInBrowserOptions,
+  runScenarioInBrowser,
+  spkiHash,
+} from './browser.js';
+export {
+  type BrowserExpectation,
+  type BrowserObservation,
+  type BrowserSwitches,
+  type BrowserTrust,
+  chromiumExpectations,
+  compareBrowserObservation,
+} from './browser-expectations.js';
+export { type CdpEventHandler, CdpPipe } from './cdp-pipe.js';
+export {
+  type BrowserSpec,
+  type ChromiumLaunchOptions,
+  chromiumArgs,
+  type LaunchedChromium,
+  launchChromium,
+} from './chromium.js';
+export {
   createLabPki,
   findOpenssl,
   isLabName,

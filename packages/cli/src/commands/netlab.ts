@@ -1,21 +1,27 @@
 /**
  * `devicelab netlab list` and `devicelab netlab run [scenario...]`: the @devicelab/netlab TLS/HTTP scenarios, run
  * locally. Each run creates a test CA in a temporary directory (removed afterwards), serves each scenario on
- * 127.0.0.1 and checks every expectation with a node client. No browser and no outside network is involved.
+ * 127.0.0.1 and checks every expectation with a node client. No outside network is involved.
+ *
+ * `--browser <path>` checks the scenarios' Chromium-family browser expectations instead, in that browser (Edge,
+ * Chrome, Chromium), launched headless per scenario with a temporary user-data-dir and per-launch switches only.
  */
+import { existsSync } from 'node:fs';
 import {
   builtinScenarios,
   createLabPki,
   type LabPki,
   type LabServer,
   probeExpectation,
+  runScenarioInBrowser,
   type Scenario,
   type ScenarioExpectation,
   startLabServer,
 } from '@devicelab/netlab';
 import { devicelabError } from 'devicelab';
+import { UsageError } from '../context.js';
 import { table } from '../format.js';
-import { type Command, unknownId } from './shared.js';
+import { type Command, str, unknownId } from './shared.js';
 
 export interface ExpectationResult {
   scenario: string;
@@ -106,13 +112,17 @@ export const netlabList: Command = {
 export const netlabRun: Command = {
   name: 'netlab run',
   summary: 'Runs network lab scenarios on 127.0.0.1 with a temporary test CA; pass/fail per expectation',
-  usage: 'devicelab netlab run [scenario...] [--json]',
+  usage: 'devicelab netlab run [scenario...] [--browser <chromium-executable>] [--json]',
   args: [0, Number.POSITIVE_INFINITY],
-  options: {},
-  async run(ctx, args) {
+  options: { browser: { type: 'string' } },
+  async run(ctx, args, values) {
     const known = builtinScenarios.map((s) => s.id);
     for (const id of args) if (!known.includes(id)) throw unknownId('scenario', id, known);
     const selected = args.length ? builtinScenarios.filter((s) => args.includes(s.id)) : builtinScenarios;
+    const browser = str(values.browser);
+    if (values.browser !== undefined && !browser)
+      throw new UsageError('--browser needs the path of a browser executable');
+    if (browser !== undefined && !existsSync(browser)) throw new UsageError(`--browser: no such file "${browser}"`);
 
     let pki: LabPki;
     try {
@@ -124,8 +134,23 @@ export const netlabRun: Command = {
       });
     }
     const results: ExpectationResult[] = [];
+    const products = new Set<string>();
     try {
       for (const scenario of selected) {
+        if (browser !== undefined) {
+          const run = await runScenarioInBrowser(scenario, { family: 'chromium', executablePath: browser }, { pki });
+          for (const p of run.products) products.add(p);
+          for (const r of run.results) {
+            results.push({
+              scenario: r.scenario,
+              expectation: r.expectation,
+              pass: r.pass,
+              problems: [...r.problems],
+              observed: r.observed,
+            });
+          }
+          continue;
+        }
         const server = await startLabServer(scenario, pki);
         try {
           for (const e of scenario.expect) results.push(await check(server, scenario, e, pki));
@@ -141,6 +166,7 @@ export const netlabRun: Command = {
     if (ctx.flags.json) {
       ctx.json({
         scenarios: selected.map((s) => s.id),
+        client: browser !== undefined ? { browser: [...products] } : 'node',
         passed: results.length - failed,
         failed,
         results,
@@ -154,6 +180,7 @@ export const netlabRun: Command = {
           for (const p of r.problems) lines.push(`        ${p}`);
         }
       }
+      if (browser !== undefined) lines.push(`browser: ${[...products].join(', ') || 'none started'}`);
       lines.push(`${results.length - failed} passed, ${failed} failed`);
       ctx.out(lines.join('\n'));
     }

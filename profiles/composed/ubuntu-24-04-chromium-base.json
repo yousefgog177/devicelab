@@ -1,0 +1,23 @@
+{
+  "$schema": "../../packages/schema/json-schema/profile.schema.json",
+  "id": "ubuntu-24-04-chromium-base",
+  "description": "Base profile: Ubuntu 24.04 with the fonts and Chromium theme parts of that release, Google Chrome, en-US. Not a device profile: it has no GPU, CPU or display part. The OS, fonts and theme parts are preview data generated from research (font inventory and theme appearance values still need the harvest probe).",
+  "tags": [
+    "linux",
+    "base"
+  ],
+  "browser": {
+    "ref": "browser/chrome"
+  },
+  "os": {
+    "ref": "os/ubuntu-24-04"
+  },
+  "fonts": {
+    "ref": "fonts/ubuntu-24-04"
+  },
+  "theme": {
+    "ref": "theme/ubuntu-24-04-chromium"
+  },
+  "locale": "en-US",
+  "timezone": "America/New_York"
+}

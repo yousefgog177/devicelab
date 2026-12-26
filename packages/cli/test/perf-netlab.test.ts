@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -139,4 +140,28 @@ describe('netlab', () => {
     expect(r.code).toBe(2);
     expect(r.stderr).toContain('unknown scenario "no-such-scenario"');
   });
+
+  it('rejects --browser with a missing executable before starting anything', async () => {
+    const r = await run(['netlab', 'run', 'no-alpn', '--browser', path.join(repoRoot, 'no-such-browser.exe')]);
+    expect(r.code).toBe(2);
+    expect(r.stderr).toContain('--browser: no such file');
+    const empty = await run(['netlab', 'run', 'no-alpn', '--browser', '']);
+    expect(empty.code).toBe(2);
+    expect(empty.stderr).toContain('--browser needs the path of a browser executable');
+  });
+
+  // Opt-in: starts the installed Microsoft Edge (headless, temporary user-data-dir).
+  const EDGE = process.env.DEVICELAB_E2E_EDGE ?? 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+  it.skipIf(process.env.DEVICELAB_E2E !== '1' || !existsSync(EDGE))(
+    'runs the browser expectations of one scenario in Edge with --browser',
+    async () => {
+      const r = await run(['netlab', 'run', 'no-alpn', '--browser', EDGE, '--json']);
+      expect(r.code).toBe(0);
+      const j = r.json() as { client: { browser: string[] }; failed: number; passed: number };
+      expect(j.client.browser[0]).toMatch(/^Edg\//);
+      expect(j.failed).toBe(0);
+      expect(j.passed).toBeGreaterThan(0);
+    },
+    60_000,
+  );
 });

@@ -167,14 +167,18 @@ export function fullProfileFromResolved(resolved: ResolvedProfile): FullProfile 
   if (v.devices) {
     const { geolocation, ...rest } = v.devices;
     const devices = defined({ ...rest }) as NonNullable<FullProfile['devices']>;
-    // A route (`{ route }`) is replayed by @devicelab/vdev at run time; only a fixed position is planned here.
+    // A route (`{ route }`) is replayed by @devicelab/vdev at run time; the planner delegates it.
     if (geolocation && 'latitude' in geolocation) {
       devices.geolocation = defined({
         latitude: geolocation.latitude,
         longitude: geolocation.longitude,
         accuracy: geolocation.accuracy,
+        altitude: geolocation.altitude,
+        altitudeAccuracy: geolocation.altitudeAccuracy,
+        heading: geolocation.heading,
+        speed: geolocation.speed,
       });
-    }
+    } else if (geolocation) devices.geolocation = { route: geolocation.route };
     out.devices = devices;
   }
   if (v.performance) out.performance = v.performance;

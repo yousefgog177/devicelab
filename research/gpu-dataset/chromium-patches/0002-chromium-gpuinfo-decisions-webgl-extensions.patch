@@ -1,4 +1,4 @@
-DRAFT - not applied, not compiled. devicelab native-tier GPU hooks for Chromium 159.0.8154.112
+DRAFT - not applied, not compiled. envbuild native-tier GPU hooks for Chromium 159.0.8154.112
 (src 320e043c27115e490236803d38a3bac84239eff5, ANGLE a7c669049dfa4981aa817c3132148d7e765645e2,
 Dawn 0538bada48babf48af3401c0a34706536fd46a3d). See PLAN.md in this folder.
 Repo: chromium/src (apply from src/). Requires 0001.
@@ -14,24 +14,24 @@ index cfcf525..a2887d5 100644
    uint32_t vulkan_version = gpu_info_.vulkan_version;
  #endif
    gpu_info_ = gpu_info;
-+  // devicelab: chrome://gpu, SystemInfo.getInfo and the GPUInfo handed to
++  // envbuild: chrome://gpu, SystemInfo.getInfo and the GPUInfo handed to
 +  // renderers through GpuHostImpl::OnChannelEstablished() report the profile
 +  // GPU. LUIDs stay real, so the active-GPU comparison below still works.
-+  // TODO(devicelab): the info-collection GPU process gets
++  // TODO(envbuild): the info-collection GPU process gets
 +  // GetGPUInfo().active_gpu() IDs on its command line (crash keys only, see
 +  // GpuProcessHost::LaunchGpuProcess); verify DX12/Vulkan info collection does
 +  // not select an adapter by those IDs, otherwise keep a real copy for it.
-+  if (const gpu::DeviceLabGpuProfile* devicelab_profile =
-+          gpu::DeviceLabGpuProfile::GetForCurrentProcess()) {
-+    devicelab_profile->ApplyIdentityToGPUInfo(&gpu_info_);
++  if (const gpu::EnvbuildGpuProfile* envbuild_profile =
++          gpu::EnvbuildGpuProfile::GetForCurrentProcess()) {
++    envbuild_profile->ApplyIdentityToGPUInfo(&gpu_info_);
 +  }
    RecordDiscreteGpuHistograms(gpu_info_);
    RecordNpuHistograms(gpu_info_);
  #if BUILDFLAG(ENABLE_VULKAN)
-diff --git a/gpu/config/devicelab_gpu_profile.cc b/gpu/config/devicelab_gpu_profile.cc
+diff --git a/gpu/config/envbuild_gpu_profile.cc b/gpu/config/envbuild_gpu_profile.cc
 index d64a426..fe4b1c4 100644
---- a/gpu/config/devicelab_gpu_profile.cc
-+++ b/gpu/config/devicelab_gpu_profile.cc
+--- a/gpu/config/envbuild_gpu_profile.cc
++++ b/gpu/config/envbuild_gpu_profile.cc
 @@ -15,7 +15,10 @@
  #include "base/json/json_writer.h"
  #include "base/logging.h"
@@ -49,7 +49,7 @@ index d64a426..fe4b1c4 100644
  
 +// WebGL extension names Blink can expose at 159
 +// (third_party/blink/renderer/modules/webgl/*: ExtensionName()).
-+// TODO(devicelab): generate this list from webgl_extension_name.h per milestone
++// TODO(envbuild): generate this list from webgl_extension_name.h per milestone
 +// (rebase hot spot). An extension missing here can never be hidden; the
 +// capture-kit diff (webgl1.extensions / webgl2.extensions) reports it.
 +constexpr auto kKnownWebGLExtensions = std::to_array<std::string_view>({
@@ -121,11 +121,11 @@ index d64a426..fe4b1c4 100644
  bool IsForwardedKey(std::string_view key) {
    for (std::string_view prefix : kForwardedPrefixes) {
      if (base::StartsWith(key, prefix)) {
-@@ -214,6 +288,102 @@ std::string DeviceLabGpuProfile::ToSwitchValue() const {
+@@ -214,6 +288,102 @@ std::string EnvbuildGpuProfile::ToSwitchValue() const {
    return json ? base::Base64Encode(*json) : std::string();
  }
  
-+void DeviceLabGpuProfile::ApplyIdentityToGPUInfo(GPUInfo* gpu_info) const {
++void EnvbuildGpuProfile::ApplyIdentityToGPUInfo(GPUInfo* gpu_info) const {
 +  GPUInfo::GPUDevice& gpu = gpu_info->active_gpu();
 +  // Never relabel a software device (WARP 0x1414:0x008c, the 0xffff
 +  // software-GL marker, VMware, or failed collection; see
@@ -145,7 +145,7 @@ index d64a426..fe4b1c4 100644
 +      gpu.device_id = id;
 +    }
 +#if BUILDFLAG(IS_WIN)
-+    // TODO(devicelab): the dataset has no subsystem/revision fields yet
++    // TODO(envbuild): the dataset has no subsystem/revision fields yet
 +    // (identity.pci.subSys / identity.pci.revision proposed). Without them the
 +    // real values stay; only list entries that test them are affected.
 +    if (ParseHexId(*pci, "subSys", &id)) {
@@ -157,7 +157,7 @@ index d64a426..fe4b1c4 100644
 +#endif
 +  }
 +
-+  // TODO(devicelab): "identity.driverVersion" is a proposed dataset field. The
++  // TODO(envbuild): "identity.driverVersion" is a proposed dataset field. The
 +  // launcher fills it from the capture metadata (capture.driverVersion, e.g.
 +  // "32.0.16.2147") until the dataset records it as a field.
 +  if (const std::string* driver_version = FindString("identity.driverVersion")) {
@@ -186,7 +186,7 @@ index d64a426..fe4b1c4 100644
 +  }
 +}
 +
-+std::vector<std::string> DeviceLabGpuProfile::GetWebGLExtensionsToDisable()
++std::vector<std::string> EnvbuildGpuProfile::GetWebGLExtensionsToDisable()
 +    const {
 +  const base::ListValue* webgl1 = FindList("webgl1.extensions");
 +  const base::ListValue* webgl2 = FindList("webgl2.extensions");
@@ -208,7 +208,7 @@ index d64a426..fe4b1c4 100644
 +    }
 +    return false;
 +  };
-+  // TODO(devicelab): the list is shared by WebGL 1 and WebGL 2 contexts. An
++  // TODO(envbuild): the list is shared by WebGL 1 and WebGL 2 contexts. An
 +  // extension the profile lists for one context type only stays visible in
 +  // both. Blink would need a per-version list to close that gap; check the
 +  // dataset for such cases before adding one.
@@ -221,23 +221,23 @@ index d64a426..fe4b1c4 100644
 +  return disabled;
 +}
 +
- const std::string* DeviceLabGpuProfile::FindString(std::string_view path) const {
+ const std::string* EnvbuildGpuProfile::FindString(std::string_view path) const {
    return fields_.FindString(path);
  }
-diff --git a/gpu/config/devicelab_gpu_profile.h b/gpu/config/devicelab_gpu_profile.h
+diff --git a/gpu/config/envbuild_gpu_profile.h b/gpu/config/envbuild_gpu_profile.h
 index 6e98d6e..eeec42f 100644
---- a/gpu/config/devicelab_gpu_profile.h
-+++ b/gpu/config/devicelab_gpu_profile.h
+--- a/gpu/config/envbuild_gpu_profile.h
++++ b/gpu/config/envbuild_gpu_profile.h
 @@ -19,6 +19,8 @@ class CommandLine;
  
  namespace gpu {
  
 +struct GPUInfo;
 +
- // devicelab "native tier": the GPU slice of an devicelab profile.
+ // envbuild "native tier": the GPU slice of an envbuild profile.
  //
  // The slice is a flat dictionary keyed by GPU dataset field paths
-@@ -65,6 +67,21 @@ class GPU_CONFIG_EXPORT DeviceLabGpuProfile {
+@@ -65,6 +67,21 @@ class GPU_CONFIG_EXPORT EnvbuildGpuProfile {
        std::string_view base64_json);
    std::string ToSwitchValue() const;
  
@@ -267,7 +267,7 @@ index f05a45c..26954b3 100644
  #include "base/system/sys_info.h"
  #include "base/trace_event/trace_event.h"
  #include "gpu/config/device_perf_info.h"
-+#include "gpu/config/devicelab_gpu_profile.h"
++#include "gpu/config/envbuild_gpu_profile.h"
  #include "gpu/config/gpu_blocklist.h"
  #include "gpu/config/gpu_crash_keys.h"
  #include "gpu/config/gpu_driver_bug_list.h"
@@ -281,20 +281,20 @@ index f05a45c..26954b3 100644
                                       base::CommandLine* command_line,
                                       bool* needs_more_info) {
    TRACE_EVENT("gpu,startup", "gpu_util::ComputeGpuFeatureInfo");
-+  // devicelab (layer C): evaluate the software rendering list, the driver bug
++  // envbuild (layer C): evaluate the software rendering list, the driver bug
 +  // list and the feature-status helpers against the profile GPU's identity.
 +  // Only this local copy is relabelled; the caller's GPUInfo stays real, so
 +  // adapter selection (LUID), Vulkan device matching and other hardware paths
 +  // in the GPU process keep using the host GPU.
-+  const DeviceLabGpuProfile* devicelab_profile =
-+      DeviceLabGpuProfile::GetForCurrentProcess();
-+  std::optional<GPUInfo> devicelab_gpu_info;
-+  if (devicelab_profile) {
-+    devicelab_gpu_info = real_gpu_info;
-+    devicelab_profile->ApplyIdentityToGPUInfo(&*devicelab_gpu_info);
++  const EnvbuildGpuProfile* envbuild_profile =
++      EnvbuildGpuProfile::GetForCurrentProcess();
++  std::optional<GPUInfo> envbuild_gpu_info;
++  if (envbuild_profile) {
++    envbuild_gpu_info = real_gpu_info;
++    envbuild_profile->ApplyIdentityToGPUInfo(&*envbuild_gpu_info);
 +  }
 +  const GPUInfo& gpu_info =
-+      devicelab_gpu_info ? *devicelab_gpu_info : real_gpu_info;
++      envbuild_gpu_info ? *envbuild_gpu_info : real_gpu_info;
    bool use_software_gl = false;
    bool blocklist_needs_more_info = false;
  
@@ -302,15 +302,15 @@ index f05a45c..26954b3 100644
      gpu_feature_info.disabled_webgl_extensions =
          gfx::MakeExtensionString(disabled_webgl_extensions);
    }
-+  // devicelab (layer A): hide WebGL extensions the profile does not list.
++  // envbuild (layer A): hide WebGL extensions the profile does not list.
 +  // Lower-only by construction: an extension the host lacks cannot be added.
-+  if (devicelab_profile) {
-+    std::vector<std::string> devicelab_disabled =
-+        devicelab_profile->GetWebGLExtensionsToDisable();
++  if (envbuild_profile) {
++    std::vector<std::string> envbuild_disabled =
++        envbuild_profile->GetWebGLExtensionsToDisable();
 +    gfx::ExtensionSet disabled_webgl_extensions =
 +        gfx::MakeExtensionSet(gpu_feature_info.disabled_webgl_extensions);
-+    disabled_webgl_extensions.insert(devicelab_disabled.begin(),
-+                                     devicelab_disabled.end());
++    disabled_webgl_extensions.insert(envbuild_disabled.begin(),
++                                     envbuild_disabled.end());
 +    gpu_feature_info.disabled_webgl_extensions =
 +        gfx::MakeExtensionString(disabled_webgl_extensions);
 +  }

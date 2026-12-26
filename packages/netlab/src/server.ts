@@ -48,6 +48,8 @@ export interface LabServer {
   readonly port: number;
   readonly connections: readonly ConnectionLogEntry[];
   readonly requests: readonly RequestLogEntry[];
+  /** PEM of the leaf certificate the server presents (browser runs derive the SPKI hash they trust from it). */
+  readonly certificatePem: string;
   close(): Promise<void>;
 }
 
@@ -162,6 +164,7 @@ export async function startLabServer(scenario: Scenario, pki: LabPki): Promise<L
     port,
     connections,
     requests,
+    certificatePem: leaf.certPem,
     close: () =>
       new Promise<void>((resolve) => {
         server.close(() => resolve());

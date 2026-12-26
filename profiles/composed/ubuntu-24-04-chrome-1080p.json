@@ -1,0 +1,16 @@
+{
+  "$schema": "../../packages/schema/json-schema/profile.schema.json",
+  "id": "ubuntu-24-04-chrome-1080p",
+  "extends": "ubuntu-24-04-chromium-base",
+  "description": "Ubuntu 24.04, Google Chrome, 1920x1080 at 100%. INCOMPLETE: no GPU section (every GPU part holds Windows d3d11 data only; no part has values for a Linux backend), no CPU part (Linux CPUs are needs-decision in research), so GPU, CPU and memory values come from the host; the display part has no Ubuntu work area yet (needs-probe); the browser part is a hand-written example with no version data.",
+  "tags": [
+    "linux",
+    "desktop",
+    "m1",
+    "gpu-missing",
+    "cpu-missing"
+  ],
+  "display": {
+    "ref": "display/1080p-100pct-generated"
+  }
+}

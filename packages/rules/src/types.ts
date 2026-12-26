@@ -94,8 +94,16 @@ export type CpuPartData = SchemaCpuPartData;
 /** Resolved `cpu` section: the part's data merged with the profile's own `cpu` fields (schema `CpuSection`). */
 export type RulesCpu = CpuSection;
 
+/** One UA-CH brand (schema `browser.userAgent.clientHints.brands[]`). */
+export interface RulesBrand {
+  readonly brand: string;
+  readonly version: string;
+}
+
 /** UA-CH values the rules read (schema `browser.userAgent.clientHints`). */
 export interface RulesClientHints {
+  readonly brands?: readonly RulesBrand[] | undefined;
+  readonly fullVersionList?: readonly RulesBrand[] | undefined;
   readonly platform?: string | undefined;
   readonly architecture?: string | undefined;
   readonly bitness?: string | undefined;
@@ -181,7 +189,15 @@ export interface RulesProfile {
     /** Exact (`159.0.4402.72`) or major (`159`) after the resolver has resolved channel aliases. */
     readonly version: string;
     readonly channel?: string | undefined;
-    readonly settings?: { readonly zoom?: number | undefined } | undefined;
+    readonly settings?:
+      | {
+          readonly zoom?: number | undefined;
+          /** Brave only (schema `browser.settings.shields`). */
+          readonly shields?:
+            | { readonly level?: string | undefined; readonly fingerprinting?: string | undefined }
+            | undefined;
+        }
+      | undefined;
     /** Schema `browser.engine`; `chromium` gives the milestone of Brave and Samsung Internet. */
     readonly engine?: { readonly chromium?: string | undefined } | undefined;
     readonly userAgent?: { readonly clientHints?: RulesClientHints | undefined } | undefined;

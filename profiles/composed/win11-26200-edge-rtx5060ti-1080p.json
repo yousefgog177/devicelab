@@ -1,0 +1,30 @@
+{
+  "$schema": "../../packages/schema/json-schema/profile.schema.json",
+  "id": "win11-26200-edge-rtx5060ti-1080p",
+  "extends": "win11-26200-chromium-base",
+  "description": "Windows 11 build 26200, Microsoft Edge, NVIDIA GeForce RTX 5060 Ti (INFERRED GPU part: values derived from the measured RTX 5070 Ti record and public data; no capture of this card exists), 1920x1080 at 100%, NVIDIA desktop. Missing: no CPU part (desktop CPUs are needs-decision in research), so CPU and memory values come from the host; the browser part is a hand-written example with no version data.",
+  "tags": [
+    "windows",
+    "desktop",
+    "m1",
+    "nvidia",
+    "gpu-inferred",
+    "cpu-missing"
+  ],
+  "browser": {
+    "ref": "browser/edge"
+  },
+  "gpu": {
+    "ref": "gpu/nvidia-rtx-5060-ti",
+    "backend": "d3d11"
+  },
+  "display": {
+    "ref": "display/1080p-100pct-generated"
+  },
+  "provenance": {
+    "gpu.backend": {
+      "record": "profiles/parts/gpu/nvidia-rtx-5060-ti.json#meta.context.backends",
+      "note": "d3d11 (ANGLE) is the only backend the GPU part has WebGL data for"
+    }
+  }
+}

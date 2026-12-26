@@ -9,7 +9,7 @@
  *
  * `hardware` tier: the host has the profile's GPU and driver; only the backend is selected.
  * `native` tier: the devicelab Chromium build reads the profile at the source (research/gpu-dataset/chromium-patches);
- * this module only builds its --devicelab-gpu-profile payload.
+ * this module only builds its --envbuild-gpu-profile payload (see CHROMIUM_GPU_PROFILE_SWITCH).
  */
 import { type AngleBackendFeatureDiff, type AngleBackendSubject, angleBackendFeatureDiff } from './angle-backends.js';
 import { type AngleFeatureDiff, angleD3D11FeatureDiff } from './angle-features.js';
@@ -1474,11 +1474,19 @@ export function buildNativeTierProfile(
   };
 }
 
-/** --devicelab-gpu-profile value: base64 of the compact JSON the GPU process parses (patch 0001). */
+/**
+ * Switch names the patched Chromium build reads (research/gpu-dataset/chromium-patches, patches 0001 and 0002). The
+ * project was renamed from envbuild to devicelab after that build; the browser-side names keep the old prefix so the
+ * existing build works without a rebuild. Rename them together with the patches at the next real rebuild.
+ */
+export const CHROMIUM_PROFILE_SWITCH = 'envbuild-profile';
+export const CHROMIUM_GPU_PROFILE_SWITCH = 'envbuild-gpu-profile';
+
+/** --envbuild-gpu-profile value: base64 of the compact JSON the GPU process parses (patch 0001). */
 export function nativeTierSwitch(profile: NativeTierProfile): SwitchSpec {
   const payload = JSON.stringify({ backends: profile.gpu.backends, fields: profile.gpu.fields });
   return {
-    name: 'devicelab-gpu-profile',
+    name: CHROMIUM_GPU_PROFILE_SWITCH,
     value: Buffer.from(payload).toString('base64'),
     fields: Object.keys(profile.gpu.fields).map((k) => `gpu.${k}`),
   };
@@ -1495,22 +1503,63 @@ export function planNativeTier(profile: GpuSubject, host: GpuSubject, options: P
   });
   b.addSwitch({ name: 'use-angle', value: useAngleValue(profile.backend), fields: ['gpu.backend'] });
   b.addSwitch(nativeTierSwitch(native));
-  const note = 'native-tier hooks are drafted, not compiled (research/gpu-dataset/chromium-patches/PLAN.md)';
-  for (const field of ['gpu.webgl', 'gpu.webgl2', 'gpu.webgpu', 'gpu.decisions'])
+  const via = `switch:--${CHROMIUM_GPU_PROFILE_SWITCH}`;
+  const sources = [
+    'research/gpu-dataset/chromium-patches/README.md',
+    'docs/adr/0015-devicelab-chromium-build-and-profile-config-format.md',
+  ];
+  // The superset rule still applies: the hooks lower, never raise (ADR 8, chromium-patches/PLAN.md section 2.2).
+  const identity = planIdentityTier(profile, host, options);
+  b.failures.push(...identity.hostSuperset.failures);
+  b.unverified.push(...identity.hostSuperset.unverified);
+  const hostKnown = !!(host.part || host.pci);
+  if (!hostKnown)
+    b.notes.push('native tier without a host GPU: the host-superset check (hooks lower, never raise) was not run');
+  // Identity strings: ANGLE's Display vendor and renderer (patches 0003 and 0004), applied when the running ANGLE
+  // backend is the profile's (`--use-angle` above). A string has no host ceiling, so it is exact once read back.
+  const fields = native.gpu.fields;
+  for (const [field, key] of [
+    ['gpu.webgl.unmaskedVendor', 'identity.webgl.unmaskedVendor'],
+    ['gpu.webgl.unmaskedRenderer', 'identity.webgl.unmaskedRenderer'],
+  ] as const) {
+    const value = fields[key];
+    if (typeof value !== 'string') continue;
+    b.entry({
+      field,
+      requested: value,
+      mechanism: 'switch',
+      via,
+      expected: 'exact',
+      note: `devicelab Chromium build: ANGLE Display strings from the profile (${key}); the probe reads them back`,
+      sources,
+    });
+  }
+  // Capabilities: reported and enforced lower-only, so a profile value above the host's stays the host's.
+  const failed = (prefix: string) => b.failures.filter((f) => f.field === prefix || f.field.startsWith(`${prefix}.`));
+  for (const field of ['gpu.webgl', 'gpu.webgl2', 'gpu.webgpu', 'gpu.decisions']) {
+    const over = field === 'gpu.decisions' ? [] : failed(field);
     b.entry({
       field,
       requested: 'profile GPU',
       mechanism: 'switch',
-      via: 'switch:--devicelab-gpu-profile',
-      expected: 'exact',
-      note,
+      via,
+      expected: over.length ? 'approximate' : 'exact',
+      ...(over.length
+        ? {
+            reason: why(
+              'host-limited',
+              `${over.length} profile value(s) exceed the host and stay the host's (lower-only): ${over
+                .slice(0, 3)
+                .map((f) => f.field)
+                .join(', ')}${over.length > 3 ? ', ...' : ''}`,
+            ),
+          }
+        : {}),
+      note: `devicelab Chromium build hooks (chromium-patches 0001-0009); not read back field by field${hostKnown ? '' : '; host GPU unknown, so the lower-only ceiling was not checked'}`,
       dataStatus: 'unverified',
-      sources: ['research/gpu-dataset/chromium-patches/PLAN.md'],
+      sources,
     });
-  // The superset rule still applies: the hooks lower, never raise.
-  const identity = planIdentityTier(profile, host, options);
-  b.failures.push(...identity.hostSuperset.failures);
-  b.unverified.push(...identity.hostSuperset.unverified);
+  }
   // Owner decision 7: the hooks deliver the profile vendor's decisions; listed host stability workarounds are kept.
   const hIds = host.part || host.pci ? pciOf(host) : undefined;
   const cross = crossVendor(pciOf(profile), hIds, host, options);
@@ -1608,7 +1657,8 @@ export function planGpuMechanisms(input: GpuPlanInput): GpuMechanismPlan {
     !!hg.driverVersion &&
     hg.driverVersion === (pg.driver?.version ?? driverFromPartContext(pg.part));
   const tier = input.tier ?? (sameHw ? 'hardware' : 'identity');
-  if (!hg && tier !== 'identity') throw new Error(`planGpuMechanisms: tier ${tier} needs the host GPU`);
+  // The native tier runs without a host GPU too: the hooks deliver the profile; only the superset check is skipped.
+  if (!hg && tier === 'hardware') throw new Error(`planGpuMechanisms: tier ${tier} needs the host GPU`);
   switch (tier) {
     case 'hardware':
       return planHardwareTier(profile, host);

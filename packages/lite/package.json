@@ -1,0 +1,35 @@
+{
+  "name": "@devicelab/lite",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "The lite-mode runtime: a browser environment inside Node.js driven by the same profile as full mode (plans/05). Phase L1: platform surface gated per browser version, matchMedia and stylesheet @media, Intl and Date in the profile time zone, a virtual clock, WebGL values, client hints and a minimal Page API on jsdom",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "data"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "generate:compat": "node scripts/generate-compat-data.mjs"
+  },
+  "dependencies": {
+    "@devicelab/full": "workspace:*",
+    "@devicelab/profiles": "workspace:*",
+    "@devicelab/schema": "workspace:*",
+    "jsdom": "31.3.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "30.0.0"
+  }
+}

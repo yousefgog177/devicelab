@@ -400,7 +400,7 @@ function hostGpu(c, { hostGpuArg, baseline, records }) {
 // session was launched with, never its path): when the comparison has a profile, both must match it.
 function profilePrecondition(c, sw, profile, profileSha) {
   const mp = c.metadata?.profile;
-  const expected = profile ? `--devicelab-profile or --devicelab-gpu-profile: record ${profile.gpu?.record ?? '?'}${profileSha ? `, sha256 ${profileSha}` : ''}` : '--devicelab-profile or --devicelab-gpu-profile';
+  const expected = profile ? `--envbuild-profile or --envbuild-gpu-profile: record ${profile.gpu?.record ?? '?'}${profileSha ? `, sha256 ${profileSha}` : ''}` : '--envbuild-profile or --envbuild-gpu-profile';
   if (!sw) return { check: 'profile-switch', ok: false, expected, actual: null, note: 'no profile switch recorded: the capture shows the stock browser on the host, not the patches' };
   if (!mp) return { check: 'profile-switch', ok: true, expected, actual: sw.replace(/=.*/, '=…'), note: 'capture was launched with a profile; the capture predates metadata.profile (kit < 0.2.1), so which profile is not recorded' };
   const actual = `${mp.switch}: record ${mp.recordId ?? '?'}, sha256 ${mp.sha256 ?? '?'}${mp.sha256Of === 'switch value' ? ' (of the switch value)' : ''}`;

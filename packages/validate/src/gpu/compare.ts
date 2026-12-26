@@ -329,8 +329,8 @@ function profilePrecondition(
 ): Precondition {
   const mp = c.metadata?.profile;
   const expected = profile
-    ? `--devicelab-profile or --devicelab-gpu-profile: record ${profile.gpu?.record ?? '?'}${profileSha ? `, sha256 ${profileSha}` : ''}`
-    : '--devicelab-profile or --devicelab-gpu-profile';
+    ? `--envbuild-profile or --envbuild-gpu-profile: record ${profile.gpu?.record ?? '?'}${profileSha ? `, sha256 ${profileSha}` : ''}`
+    : '--envbuild-profile or --envbuild-gpu-profile';
   if (!sw)
     return {
       check: 'profile-switch',

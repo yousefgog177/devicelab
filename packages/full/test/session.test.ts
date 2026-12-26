@@ -8,8 +8,9 @@ import { CdpConnection, PipeTransport, parseDevToolsUrl } from '../src/cdp/conne
 import { planLaunch } from '../src/plan/index.js';
 import type { PolicyWriter } from '../src/session/config-writer.js';
 import { startSession } from '../src/session/lifecycle.js';
+import type { GpuPart } from '../src/types.js';
 import { FakeLauncher } from './fake-browser.js';
-import { win11EdgeProfile, windowsHostOther } from './fixtures.js';
+import { readResearch, win11EdgeProfile, windowsHostOther } from './fixtures.js';
 
 let dir: string;
 beforeEach(async () => {
@@ -300,6 +301,131 @@ describe('session lifecycle (fake process, fake CDP browser)', () => {
     const s1 = b?.received.filter((m) => m.sessionId === 'S1').map((m) => m.method) ?? [];
     expect(s1).toContain('Emulation.setTimezoneOverride');
     expect(s1.at(-1)).toBe('Page.navigate');
+    await session.close();
+  });
+});
+
+describe('session read-back: devicelab build, client hints, media features', () => {
+  const rtx5080 = readResearch<GpuPart>('gpu-dataset/parts/gpu/nvidia-rtx-5080.json');
+  const nativePlan = () =>
+    planLaunch(
+      win11EdgeProfile({
+        browser: { name: 'chromium', version: '159.0.8154.112' },
+        gpu: { ref: 'gpu/nvidia-rtx-5080', backend: 'd3d11', part: rtx5080 },
+      }),
+      { host: windowsHostOther, build: 'devicelab-chromium' },
+    );
+
+  it('devicelab build: the WebGL identity read back makes the native-tier entries exact with evidence', async () => {
+    const launcher = new FakeLauncher({ product: 'Chrome/159.0.8154.112' });
+    const session = await startSession(nativePlan(), {
+      executablePath: 'chrome',
+      launcher,
+      sessionsDir: dir,
+      timeoutMs: 2000,
+    });
+    const r = session.report();
+    expect(r.engine).toMatchObject({ browser: { build: 'devicelab-chromium' }, gpu: { tier: 'native' } });
+    const e = r.entries['gpu.webgl.unmaskedRenderer'];
+    expect(e).toMatchObject({ status: 'exact', mechanism: 'native-hook', verifiedBy: ['probe'], basis: 'inferred' });
+    expect(e?.observed).toContain('RTX 5080 (0x00002C02)');
+    expect(e?.fidelity).toBe('predicted');
+    const ev = r.evidence.find((x) => x.id === e?.evidence?.[0]);
+    expect(ev).toMatchObject({ subject: 'gpu.webgl.unmaskedRenderer', match: true, kind: 'probe' });
+    expect(r.entries['gpu.webgl.unmaskedVendor']?.status).toBe('exact');
+    // Capability groups are not read back field by field: planned exact, no evidence.
+    expect(r.entries['gpu.webgl2']).toMatchObject({
+      expected: 'exact',
+      status: 'approximate',
+      reason: { code: 'no-evidence' },
+    });
+    await session.close();
+  });
+
+  it('devicelab build: a browser that ignores the GPU profile switch gets readback-mismatch', async () => {
+    const launcher = new FakeLauncher({ product: 'Chrome/159.0.8154.112', ignoreGpuProfile: true });
+    const session = await startSession(nativePlan(), {
+      executablePath: 'chrome',
+      launcher,
+      sessionsDir: dir,
+      timeoutMs: 2000,
+    });
+    const e = session.report().entries['gpu.webgl.unmaskedRenderer'];
+    expect(e).toMatchObject({ status: 'approximate', reason: { code: 'readback-mismatch' } });
+    expect(e?.deviation).toMatch(/Iris/);
+    await session.close();
+  });
+
+  it('stock identity tier: script-overlay identity entries are not compared with the host WebGL strings', async () => {
+    const launcher = new FakeLauncher();
+    const session = await startSession(plan(), {
+      executablePath: 'msedge',
+      launcher,
+      sessionsDir: dir,
+      timeoutMs: 2000,
+    });
+    // The unmasked strings differ from the host's: overlay entries, not read back here. The masked ones ("WebKit",
+    // "WebKit WebGL") are the host's own, so the browser default is compared.
+    expect(session.probe.filter((c) => c.field.startsWith('gpu.webgl')).map((c) => c.field)).toEqual([
+      'gpu.webgl.vendor',
+      'gpu.webgl.renderer',
+    ]);
+    const r = session.report();
+    expect(r.entries['gpu.webgl.unmaskedRenderer']?.evidence).toBeUndefined();
+    expect(r.entries['gpu.webgl.renderer']).toMatchObject({ status: 'exact', observed: 'WebKit WebGL' });
+    await session.close();
+  });
+
+  it('compares the generated client hints, not only the UA string', async () => {
+    const p = planLaunch(win11EdgeProfile(), {
+      host: windowsHostOther,
+      hostBrowser: { name: 'edge', version: '158.0.4300.1' },
+    });
+    const ok = await startSession(p, {
+      executablePath: 'msedge',
+      launcher: new FakeLauncher(),
+      sessionsDir: dir,
+      timeoutMs: 2000,
+    });
+    const check = ok.probe.find((c) => c.field === 'browser.userAgent');
+    expect(check?.match).toBe(true);
+    expect(check?.expected).toMatchObject({ string: expect.stringContaining('Edg/159'), platform: 'Windows' });
+    await ok.close();
+    const bad = await startSession(p, {
+      executablePath: 'msedge',
+      launcher: new FakeLauncher({ probeOverride: { clientHints: { platform: 'Linux' } } }),
+      sessionsDir: dir,
+      timeoutMs: 2000,
+    });
+    const e = bad.report().entries['browser.userAgent'];
+    expect(e).toMatchObject({ status: 'approximate', reason: { code: 'readback-mismatch' } });
+    await bad.close();
+  });
+
+  it('reads back orientation, contrast, transparency, forced colours, pointer and hover', async () => {
+    const p = planLaunch(
+      win11EdgeProfile({
+        theme: { colorScheme: 'dark', reducedMotion: false, contrast: 'more', reducedTransparency: true },
+        display: { ...win11EdgeProfile().display, orientation: 'landscape-primary' },
+      }),
+      { host: windowsHostOther },
+    );
+    const session = await startSession(p, {
+      executablePath: 'msedge',
+      launcher: new FakeLauncher(),
+      sessionsDir: dir,
+      timeoutMs: 2000,
+    });
+    const r = session.report();
+    for (const f of [
+      'theme.contrast',
+      'theme.reducedTransparency',
+      'input.pointer',
+      'input.hover',
+      'display.orientation',
+    ])
+      expect(r.entries[f], f).toMatchObject({ status: 'exact', verifiedBy: ['probe'] });
+    expect(r.entries['theme.contrast']?.observed).toBe('more');
     await session.close();
   });
 });

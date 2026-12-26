@@ -23,7 +23,12 @@ export interface UserAgentPlanContext {
   browser: BrowserResolution;
   headless?: boolean;
   /** The browser binary that actually runs, when it is not the profile's resolved build (a local install). */
-  hostBrowser?: { name: ChromiumBrowserName; version: string };
+  hostBrowser?: {
+    name: ChromiumBrowserName;
+    version: string;
+    /** The Chromium major of the running build, when its version does not carry it (Brave: `159.1.101.68` -> 159). */
+    chromiumMajor?: number;
+  };
 }
 
 const PLAN_REF = 'plans/04-full-engine.md#41-protocol-commands-per-profile-field';
@@ -38,17 +43,36 @@ export function userAgentDifferences(
   profile: FullProfile,
   host: HostInfo,
   ctx: UserAgentPlanContext,
-): { reasons: string[]; windowsBuild?: { host: string; profile: string } } {
+): {
+  reasons: string[];
+  windowsBuild?: { host: string; profile: string };
+  /** Same browser and major, another build: only the full-version client hints differ (`fullVersionList`). */
+  fullVersion?: { running: string; profile: string };
+} {
   const reasons: string[] = [];
   if (host.os !== profile.os.name) reasons.push(`host OS ${host.os} differs from ${profile.os.name}`);
   const arch = profile.os.arch ?? host.arch;
   if (arch !== host.arch) reasons.push(`host architecture ${host.arch} differs from ${arch}`);
   const running = ctx.hostBrowser ?? { name: ctx.browser.name, version: ctx.browser.version };
-  if (running.name !== ctx.browser.name || !versionsMatch(running.version, ctx.browser.version)) {
+  let fullVersion: { running: string; profile: string } | undefined;
+  if (running.name === 'brave' && ctx.browser.name === 'brave') {
+    // Brave's UA string is reduced and every UA-CH brand carries `<major>` or `<major>.0.0.0` (brave-diff.json
+    // brave-user-agent-brand): another Brave build on the same Chromium major sends the same values.
+    const runningMajor = ctx.hostBrowser?.chromiumMajor ?? ctx.browser.chromiumMajor;
+    if (runningMajor !== ctx.browser.chromiumMajor) {
+      reasons.push(
+        `the running Brave ${running.version} is built on Chromium ${runningMajor}, the profile's Brave ${ctx.browser.version} on ${ctx.browser.chromiumMajor}`,
+      );
+    }
+  } else if (running.name !== ctx.browser.name || majorOf(running.version) !== majorOf(ctx.browser.version)) {
     reasons.push(
       `the running browser ${running.name} ${running.version} differs from ${ctx.browser.name} ${ctx.browser.version}`,
     );
+  } else if (!versionsMatch(running.version, ctx.browser.version)) {
+    // The reduced UA string and the brands carry the major only, so they are the profile's already.
+    fullVersion = { running: running.version, profile: ctx.browser.version };
   }
+  const extra = fullVersion ? { fullVersion } : {};
   const profileOsVersion = chromiumOsVersion(profile.os);
   if (
     reasons.length === 0 &&
@@ -57,9 +81,9 @@ export function userAgentDifferences(
     host.osVersion !== undefined &&
     profileOsVersion !== host.osVersion
   ) {
-    return { reasons, windowsBuild: { host: host.osVersion, profile: profileOsVersion } };
+    return { reasons, windowsBuild: { host: host.osVersion, profile: profileOsVersion }, ...extra };
   }
-  return { reasons };
+  return { reasons, ...extra };
 }
 
 function uniq(list: string[]): string[] {
@@ -92,13 +116,35 @@ export function planUserAgent(b: PlanBuilder, profile: FullProfile, host: HostIn
     return;
   }
 
-  const headlessNote = ctx.headless
-    ? '; headless: the browser reports the HeadlessChrome product token, as it does in that mode'
-    : '';
+  const headlessNote =
+    (ctx.headless ? '; headless: the browser reports the HeadlessChrome product token, as it does in that mode' : '') +
+    (ctx.browser.name === 'brave'
+      ? '; Brave sends the Chromium UA string with no Brave token and the brand "Brave" in UA-CH (every brand version <major> or <major>.0.0.0, model ""); on sites listed in the component-delivered brave-checks.txt it reports "Google Chrome" instead (research/browsers/brave.md "User agent and client hints")'
+      : '');
   const diff = userAgentDifferences(profile, host, ctx);
   const platformVersionKnown = profile.os.uaPlatformVersion !== undefined;
 
   if (diff.reasons.length === 0 && (!diff.windowsBuild || !platformVersionKnown)) {
+    if (diff.fullVersion) {
+      // Same browser and major on the profile's OS: an override would also replace the host's real platformVersion
+      // with a placeholder when research has no value, so the browser's own values stay and the entry says why.
+      const build = diff.windowsBuild
+        ? `; platformVersion is the host build's (${diff.windowsBuild.host}, profile ${diff.windowsBuild.profile})`
+        : '';
+      b.entry({
+        field: 'browser.userAgent',
+        requested: 'generated',
+        mechanism: 'browser-default',
+        via: 'browser-default',
+        expected: 'approximate',
+        reason: {
+          code: 'version-mismatch',
+          detail: `UA string and brands are the profile's (major ${majorOf(diff.fullVersion.profile)}); the full-version client hints (fullVersionList) report the running build ${diff.fullVersion.running}, profile ${diff.fullVersion.profile}${build}; no override is sent`,
+        },
+        note: `run the profile's exact build to match the full version${headlessNote}`,
+      });
+      return;
+    }
     if (diff.windowsBuild) {
       // Same OS, browser and architecture: the UA string and brands equal the host's. Only platformVersion may
       // differ, and research has no value for the profile build, so an override would replace the host's real

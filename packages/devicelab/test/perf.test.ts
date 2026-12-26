@@ -164,3 +164,23 @@ describe('launch() performance plan (@devicelab/perf), dry run', () => {
     expect(perf.commands.every((c) => c.executed === false)).toBe(true);
   });
 });
+
+describe('a profile without a CPU count', () => {
+  it('invents no logical processor count: no hardwareConcurrency or cores entry, nothing confined', async () => {
+    const env = await launch('example-win11-chromium-base', {
+      dryRun: true,
+      cwd: repoRoot,
+      env: cleanEnv(),
+      config: false,
+      host: { os: 'windows', arch: 'x64', logicalCpus: 12, memoryGB: 32 },
+    });
+    const report = env.report();
+    expect(report.entry('cpu.hardwareConcurrency')).toBeUndefined();
+    expect(report.entry('performance.cores')).toBeUndefined();
+    expect(env.plan.cdp.some((c) => c.method === 'Emulation.setHardwareConcurrencyOverride')).toBe(false);
+    // The host's 12 processors stay usable: no affinity narrower than the host.
+    const mask = env.plan.performance.resources?.windows?.affinityMask;
+    if (mask !== undefined) expect(BigInt(mask)).toBe((1n << 12n) - 1n);
+    expect(env.plan.performance.notes.join('\n')).toMatch(/no logical processor count/);
+  });
+});

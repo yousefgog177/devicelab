@@ -6,8 +6,9 @@
 
 ![Status: not ready for use](https://img.shields.io/badge/status-not%20ready%20for%20use-red)
 ![Version](https://img.shields.io/badge/version-0.0.0-lightgrey)
-![Progress to v1.0](https://img.shields.io/badge/progress%20to%20v1.0-~20%25-orange)
-![Tests](https://img.shields.io/badge/tests-880%20passing-brightgreen)
+![Progress to v1.0](https://img.shields.io/badge/progress%20to%20v1.0-~28%25-orange)
+![v1.0 estimate](https://img.shields.io/badge/v1.0%20estimate-Apr%E2%80%93May%202027-yellow)
+![Tests](https://img.shields.io/badge/tests-1155%20passing-brightgreen)
 ![Node](https://img.shields.io/badge/node-%3E%3D24-339933?logo=node.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9%20strict-3178C6?logo=typescript&logoColor=white)
 ![pnpm](https://img.shields.io/badge/pnpm-workspace-F69220?logo=pnpm&logoColor=white)
@@ -15,6 +16,7 @@
 
 [What it is](#what-it-is) ·
 [Progress](#progress) ·
+[Timeline](#estimated-timeline) ·
 [What works today](#what-works-today) ·
 [Packages](#packages) ·
 [Build from source](#build-from-source) ·
@@ -64,22 +66,49 @@ Both engines share the same `launch()` API and the same report, so a test switch
 
 ## Progress
 
-> Updated 2026-12-25. The percentages are the maintainers' estimates against [`PLAN.md`](PLAN.md); they are not measured.
+> Updated 2026-12-26. The percentages are the maintainers' estimates against [`PLAN.md`](PLAN.md); they are not measured.
 
 ### Overall
 
 | Scope | Progress |
 |---|---|
-| **v1.0** (milestones M0–M4) | `████░░░░░░░░░░░░░░░░` **~20%** |
-| **The full vision** (v1.0 plus lite phases L4–L6) | `██░░░░░░░░░░░░░░░░░░` **~10%** |
+| **v1.0** (milestones M0–M4) | `██████░░░░░░░░░░░░░░` **~28%** |
+| **The full vision** (v1.0 plus lite phases L4–L6) | `███░░░░░░░░░░░░░░░░░` **~14%** |
+
+### Estimated timeline
+
+> The maintainers' own estimate from the observed pace, not from the plan's original calendar. Reviewed as work lands.
+
+**How fast it goes:**
+- A well-scoped task takes an AI sub-agent about 20–30 minutes. Two run at a time, so about 8–10 tasks fit in a working day.
+- One such day moved v1.0 from about 20% to 26%.
+
+**Why the rest is slower per point:**
+- The remaining work includes the hardest parts: the lite engine's CSS, layout and painting in Rust, measured against real Chrome. Those cost about 3–4 times more per point.
+- It also includes large downloads (Rust toolchain, test suites).
+- And outside dependencies: community GPU data, a macOS host for Safari, hosting.
+
+| Stage | Estimate |
+|---|---|
+| **M1** finished | first week of January 2027 |
+| **M2** finished (Safari later: it needs a macOS host) | late January 2027 |
+| **Lite L2**: CSS cascade, every layout mode, text | February – mid March 2027 |
+| **Lite L3**, network lab v2, spec test runners, scores, docs | mid March – April 2027 |
+| **v1.0** code-complete | **about April 2027** |
+| **v1.0 release** with real-device validation at scale | **April – May 2027**, depending on community data |
+| **Full vision** (lite phases L4–L6) | second half of 2027 |
+
+**Range:** 3–5 months to v1.0.
+- **Faster** if the lite-engine spike works first time.
+- **Slower** if the engine base in ADR 4 fails, or downloads are limited.
 
 ### By milestone
 
 | Milestone | Scope | Progress |
 |---|---|---|
 | **M0** | Research, architecture, repo skeleton, CI, lite-engine spike | `█████████████░░░░░░░` 65% |
-| **M1** | Profile schema, rules, profiles, full mode for Chrome and Edge, instrumentation, resource limits | `██████████░░░░░░░░░░` 50% |
-| **M2** | More browsers, graphics emulation, CPU calibration, network lab v1, harvest probe | `██████░░░░░░░░░░░░░░` 30% |
+| **M1** | Profile schema, rules, profiles, full mode for Chrome and Edge, instrumentation, resource limits | `██████████████░░░░░░` 70% |
+| **M2** | More browsers, graphics emulation, CPU calibration, network lab v1, harvest probe, browser settings and simulated devices, lite phase L1 | `██████████░░░░░░░░░░` 50% |
 | **M3** | Lite CSS and layout, network lab v2, spec test runners, first scores | `█░░░░░░░░░░░░░░░░░░░` 5% |
 | **M4** | Lite painting and graphics, real-device validation at scale, docs, **v1.0** | `█░░░░░░░░░░░░░░░░░░░` 3% |
 
@@ -89,16 +118,16 @@ Both engines share the same `launch()` API and the same report, so a test switch
 |---|---|---|
 | Research and specifications | `█████████████████░░░` 85% | 12 sub-plans; research tracks and data collectors in `research/` and `tools/collectors/` |
 | Architecture decisions (ADRs) | `█████████░░░░░░░░░░░` 45% | 8 accepted, 3 proposed |
-| Profile schema, parts and rules | `██████████████░░░░░░` 70% | Schema, composition, matrices, rules engine; 3 example profiles of the 24 planned |
-| **GPU emulation** | `████████████░░░░░░░░` **60%** | Patched Chromium reports a different GPU and refuses values above its limits ([details](#gpu-emulation)) |
-| Full mode: Chrome and Edge | `████████░░░░░░░░░░░░` 40% | Launch, CDP instrumentation, applied report |
-| Full mode: other browsers | `█░░░░░░░░░░░░░░░░░░░` 5% | Brave captures only; Firefox and WebKit are planned |
-| Performance shaping | `███████░░░░░░░░░░░░░` 35% | Core, memory, CPU-throttle and clock plans; calibration statistics |
-| Network lab | `████░░░░░░░░░░░░░░░░` 20% | 10 TLS and HTTP scenarios with a test CA |
+| Profile schema, parts and rules | `█████████████████░░░` 85% | Schema, composition, matrices, rules engine; 26 Windows and 3 Linux device profiles validated (M1 target: 20 + 4) |
+| **GPU emulation** | `█████████████░░░░░░░` **65%** | Patched Chromium reports a different GPU and refuses values above its limits, now end to end through `launch()` ([details](#gpu-emulation)) |
+| Full mode: Chrome and Edge | `██████████████░░░░░░` 70% | `launch()` works end to end on real Edge and the patched Chromium; geolocation, permissions, sensors and settings applied and read back; every `exact` value is backed by read-back |
+| Full mode: other browsers | `████░░░░░░░░░░░░░░░░` 20% | Brave end to end (its randomised values reported as `browser-modified`, never `exact`); Firefox and WebKit are planned |
+| Performance shaping | `██████████░░░░░░░░░░` 50% | Windows Job Object limits applied and verified on the real browser (cores, memory, CPU rate); Linux and clock plans; calibration statistics |
+| Network lab | `███████░░░░░░░░░░░░░` 35% | 10 TLS and HTTP scenarios with a test CA, verified in real Edge (20/20 browser expectations) |
 | Validation and scores | `██████░░░░░░░░░░░░░░` 30% | GPU compare tool, accuracy checks |
 | Community data submissions | `██████████░░░░░░░░░░` 50% | Capture kit, consent page, signed submissions, review queue; not hosted yet |
-| Developer experience (CLI, API, docs) | `████░░░░░░░░░░░░░░░░` 20% | CLI with profile, GPU, compare, perf and netlab commands |
-| Lite engine | `░░░░░░░░░░░░░░░░░░░░` 0% | Engine base proposed (ADR 4); spike not started |
+| Developer experience (CLI, API, docs) | `█████░░░░░░░░░░░░░░░` 25% | CLI with profile, GPU, compare, perf and netlab commands; opt-in real-browser tests |
+| Lite engine | `████░░░░░░░░░░░░░░░░` 18% | Phase L1 largely done: `@devicelab/lite` on jsdom with the profile's navigator, screen, `matchMedia`, Intl, Date time zone and WebGL values; built-ins and CSS gated per browser version; virtual clock; values match full mode |
 
 ---
 
@@ -113,14 +142,31 @@ The GPU track is the furthest along.
 - **Inferred cards.** The RTX 5080, 5070 and 5060 Ti are built from the reference plus public specs. Every inferred value is labelled with a confidence and is never presented as measured.
 - **Verified by comparison.** With an RTX 5080 profile on the RTX 5070 Ti machine, the patched browser passes the compare tool: identity and capabilities 144/144, numerics 23/23, enforcement probes 75/75.
 
+Through `launch()`, a page in the patched browser with an RTX 5080 profile reads `NVIDIA GeForce RTX 5080 (0x00002C02)` as its WebGL renderer, and the report marks it `exact` with read-back evidence (and `predicted`, because the 5080 data is inferred).
+
 The patched browser imitates the card's identity, its capability limits and the decisions it leads to. It can't make one GPU's raw speed or pixel output identical to another's. Those fields are labelled `approximate` or `predicted` in the report.
+
+### Full mode on real browsers
+
+- `launch()` opens a real browser (Edge 159, or the patched Chromium), applies the profile, reads the values back from the page and writes the applied report.
+- On Edge, the page sees the profile's screen size and scale, locale, time zone, languages, CPU count, colour scheme and client hints. Every entry marked `exact` is confirmed by a value read back from the page.
+- Geolocation, permissions and sensors come from the profile through the browser's own commands and are read back in a secure probe page. Absent sensors read back as absent, so the host's sensors don't leak through. Fake media devices are opt-in and marked `simulated`, never `exact`.
+- With `perf: { apply: true }`, the browser runs inside a Windows Job Object limited to the profile's cores, memory and CPU rate. No admin rights are needed, and the limits are read back before they count as `exact`.
+- Real-browser tests are opt-in: `DEVICELAB_E2E=1 pnpm --filter devicelab exec vitest run test/e2e-real-browsers.test.ts`.
+
+### Lite mode (phase L1)
+
+- `@devicelab/lite` builds a browser-like page inside Node.js (jsdom 31.3.0) from the same profile.
+- Navigator, screen, `matchMedia`, Intl defaults and WebGL parameters come from the profile and match full mode and a real Edge capture. A warm session starts in 3–5 ms.
+- Built-ins, interface members and `CSS.supports()` follow the compatibility data for the profile's browser version; `Date` follows the profile's time zone; `session.clock` is a virtual clock for timers and animation frames.
+- It writes the same applied report: rendering, CSS layout and painting are honestly `unsupported` until phases L2–L3.
 
 ### Elsewhere
 
-- **Profiles:** compose profiles from parts (browser, OS, CPU, GPU, display, fonts, theme) and expand test matrices. Each value carries its provenance.
+- **Profiles:** compose profiles from parts (browser, OS, CPU, GPU, display, fonts, theme) and expand test matrices. Each value carries its provenance. 26 Windows and 3 Linux device profiles pass the rules; missing parts are tagged, never invented.
 - **Rules:** 138 tests over GPU, CPU, display, fonts, theme, network and provenance rules.
 - **Capture kit:** a browser page plus a CDP runner that records a device's GPU, numerics, rendering and performance into a signed, schema-checked capture.
-- **Network lab:** 10 local scenarios (TLS 1.2-only, ALPN, HTTP/2-only, expired, untrusted and mismatched certificates, mutual TLS) for checking a client's network behaviour.
+- **Network lab:** 10 local scenarios (TLS 1.2-only, ALPN, HTTP/2-only, expired, untrusted and mismatched certificates, mutual TLS). They run in real Edge with `devicelab netlab run --browser <path>`: all 20 browser expectations pass, checking the error, the negotiated protocol and the TLS version and cipher. The test CA is trusted only by that one browser instance, never by the system. Results: [`packages/netlab/BROWSER-RESULTS.md`](packages/netlab/BROWSER-RESULTS.md).
 
 ---
 
@@ -130,20 +176,21 @@ A pnpm + Turborepo monorepo. Every package is `private` until v1.0.
 
 | Package | Purpose | Tests |
 |---|---|---:|
-| [`devicelab`](packages/devicelab) | Public entry point: `launch()` and the launch plan | 53 |
+| [`devicelab`](packages/devicelab) | Public entry point: `launch()` and the launch plan | 64 |
 | [`@devicelab/schema`](packages/schema) | Profile, part and report schemas (Zod 4 + JSON Schema) | 69 |
-| [`@devicelab/profiles`](packages/profiles) | Profile repository, composition, matrices, provenance | 58 |
-| [`@devicelab/rules`](packages/rules) | Consistency rules engine | 138 |
-| [`@devicelab/graphics`](packages/graphics) | GPU identity, limits and backend decisions | 82 |
-| [`@devicelab/full`](packages/full) | Full mode: sessions on real browsers | 116 |
+| [`@devicelab/profiles`](packages/profiles) | Profile repository, composition, matrices, provenance | 132 |
+| [`@devicelab/rules`](packages/rules) | Consistency rules engine | 145 |
+| [`@devicelab/graphics`](packages/graphics) | GPU identity, limits and backend decisions | 85 |
+| [`@devicelab/full`](packages/full) | Full mode: sessions on real browsers | 151 |
+| [`@devicelab/lite`](packages/lite) | Lite mode: a browser environment inside Node.js (phase L1) | 77 |
 | [`@devicelab/instrumentation`](packages/instrumentation) | CDP connection, target attach, profile initialisation | 25 |
-| [`@devicelab/perf`](packages/perf) | Resource shaping, calibration, predicted performance | 69 |
-| [`@devicelab/netlab`](packages/netlab) | Network lab scenarios | 37 |
+| [`@devicelab/perf`](packages/perf) | Resource shaping, calibration, predicted performance | 126 |
+| [`@devicelab/netlab`](packages/netlab) | Network lab scenarios, checked with Node and in real Edge | 47 |
 | [`@devicelab/validate`](packages/validate) | Compare captures against records; accuracy checks | 56 |
 | [`@devicelab/data-pipeline`](packages/data-pipeline) | Data harvests and the review queue | 69 |
 | [`@devicelab/submissions`](packages/submissions) | Community capture submissions (signing, checks) | 54 |
-| [`@devicelab/cli`](packages/cli) | The `devicelab` command | 54 |
-| | **Total** | **880** |
+| [`@devicelab/cli`](packages/cli) | The `devicelab` command | 55 |
+| | **Total** | **1155** |
 
 <details>
 <summary><b>Repository layout</b></summary>
@@ -199,8 +246,11 @@ The patched Chromium build isn't distributed. To build it, see [`research/gpu-da
 - [x] Measured RTX 5070 Ti reference and inferred RTX 50 records
 - [ ] Hosted community submission service (capture kit, consent, review)
 - [ ] Lite-engine spike: CSS, layout and painting from Node.js (ADR 4)
-- [ ] 24 validated profiles (20 Windows, 4 Linux)
-- [ ] Firefox (WebDriver BiDi), Brave and WebKit in full mode
+- [x] `launch()` end to end on real Edge and the patched Chromium
+- [x] 20+ validated Windows profiles (Linux: 3 of 4, Firefox part pending)
+- [ ] Lite phase L1 complete (started: profile values, `matchMedia`, Intl, WebGL values)
+- [x] Brave in full mode
+- [ ] Firefox (WebDriver BiDi) and WebKit in full mode
 - [ ] More GPU architectures from community captures
 - [ ] Accuracy and parity scores published per profile
 - [ ] **v1.0**

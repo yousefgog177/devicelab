@@ -1,0 +1,75 @@
+/**
+ * @devicelab/lite: the lite-mode runtime (plans/05-lite-engine.md), phase L1 on jsdom. A browser environment inside
+ * Node.js driven by the same resolved profile as full mode: navigator, screen and window metrics, matchMedia, Intl
+ * defaults, WebGL values, a minimal Page API and an applied report in the ADR 0010 vocabulary; Date local time in
+ * the profile time zone, a virtual clock, feature gating per browser version from compatibility data, stylesheet
+ * `@media` evaluation and Sec-CH-UA* request headers.
+ */
+// Must load before jsdom: stylesheet media queries are evaluated by lite (media-hook.ts).
+import './media-hook.js';
+
+export const packageName = '@devicelab/lite';
+
+export {
+  ClientHintStore,
+  clientHintValues,
+  LOW_ENTROPY_HINTS,
+  parseAcceptCh,
+} from './client-hints.js';
+export { type ClockInstallOptions, type LiteClock, VirtualClock } from './clock.js';
+export {
+  type BcdBrowser,
+  type CompatTable,
+  type CompatTarget,
+  compareVersions,
+  compatData,
+  compatTable,
+  compatTargetFor,
+  type Support,
+  supportAt,
+} from './compat.js';
+export { type InstallOptions, type InstallResult, installPlatform } from './install.js';
+export { installIntlDefaults } from './intl.js';
+export { evaluateMediaQuery, type MediaEnvironment, normalizeMediaQuery } from './media.js';
+export { mediaHookActive } from './media-hook.js';
+export type { ConsoleMessage, GotoOptions, LitePage, LiteResponse } from './page.js';
+export {
+  acceptLanguageHeader,
+  type DeriveOptions,
+  derivePlatform,
+  type EngineFamily,
+  type LitePlanEntry,
+  type LitePlatform,
+  type UserAgentDataValues,
+  type WebGLIdentity,
+  type WebGLValues,
+} from './platform.js';
+export { liteProbe, type ProbeSpec } from './probe.js';
+export {
+  type BuildReportInput,
+  buildReport,
+  type LiteAppliedReport,
+  type LiteEngineInfo,
+  type ProbeObservation,
+  sameValue,
+} from './report.js';
+export { isPotentiallyTrustworthy } from './secure-context.js';
+export {
+  createLiteSession,
+  engineInfo,
+  type LiteProfileInput,
+  type LiteSession,
+  type LiteSessionOptions,
+} from './session.js';
+export {
+  auditSurface,
+  cssDeclarationSupport,
+  cssSelectorSupport,
+  type GateResult,
+  gateSurface,
+  installCssSupports,
+  type SurfaceKindCounts,
+  type SurfaceReport,
+} from './surface.js';
+export { installZonedDate, localToUtc, type ZonedDateOptions, zoneOffset } from './time.js';
+export { GL, installWebGL, type WebGLInstallOptions } from './webgl.js';

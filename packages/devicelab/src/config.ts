@@ -17,7 +17,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { defaultCacheRoot } from '@devicelab/full';
+import { type BrowserBuild, defaultCacheRoot } from '@devicelab/full';
 import { devicelabError } from './errors.js';
 
 export type EngineChoice = 'auto' | 'full' | 'lite';
@@ -36,7 +36,20 @@ export interface FullEngineConfig {
   cdpTransport?: CdpTransport;
   /** Parent directory for session roots (default: the OS temp directory). */
   sessionsDir?: string;
+  /**
+   * The build of the browser executable (default `stock`). `devicelab-chromium` marks `executablePath` as devicelab's
+   * own Chromium build with the GPU profile hooks (docs/adr/0015): the GPU is planned in the `native` tier.
+   */
+  build?: BrowserBuild;
+  /**
+   * How the profile's cameras, microphones and speakers are presented (default `virtual`: OS-level virtual devices,
+   * delegated to @devicelab/vdev). `fake` opts in to Chromium's fake capture devices
+   * (`--use-fake-device-for-media-stream`), which the report marks `simulated`.
+   */
+  mediaDevices?: MediaDevicesMode;
 }
+
+export type MediaDevicesMode = 'virtual' | 'fake';
 
 /** Lite engine defaults. Accepted for forward compatibility; the lite engine is not part of this release. */
 export interface LiteEngineConfig {
@@ -77,6 +90,8 @@ export interface ResolvedConfigValues {
     executablePath?: string;
     cdpTransport: CdpTransport;
     sessionsDir?: string;
+    build?: BrowserBuild;
+    mediaDevices?: MediaDevicesMode;
   };
   lite: LiteEngineConfig;
   clock: ClockMode;
@@ -126,6 +141,8 @@ export const CONFIG_KEYS: readonly KeySpec[] = [
   { key: 'full.executablePath', type: { kind: 'path' }, env: ['DEVICELAB_EXECUTABLE_PATH'] },
   { key: 'full.cdpTransport', type: { kind: 'enum', values: ['pipe', 'websocket'] }, env: ['DEVICELAB_CDP_TRANSPORT'] },
   { key: 'full.sessionsDir', type: { kind: 'path' }, env: ['DEVICELAB_SESSIONS_DIR'] },
+  { key: 'full.build', type: { kind: 'enum', values: ['stock', 'devicelab-chromium'] }, env: ['DEVICELAB_BUILD'] },
+  { key: 'full.mediaDevices', type: { kind: 'enum', values: ['virtual', 'fake'] }, env: ['DEVICELAB_MEDIA_DEVICES'] },
   {
     key: 'lite.realm',
     type: { kind: 'enum', values: ['auto', 'pinned-v8', 'spidermonkey', 'javascriptcore', 'node-v8'] },
@@ -376,6 +393,8 @@ export async function resolveConfig(input: ResolveConfigInput = {}): Promise<Res
     'defaultProfile',
     'full.executablePath',
     'full.sessionsDir',
+    'full.build',
+    'full.mediaDevices',
     'lite.realm',
     'lite.gpu',
     'lite.transport',

@@ -674,7 +674,7 @@ describe('kit 0.2.1 capture (metadata.host.gpu, metadata.profile)', () => {
     expect(switchCheck(rep)).toEqual({
       check: 'profile-switch',
       ok: true,
-      expected: `--devicelab-profile or --devicelab-gpu-profile: record ${RTX_5070_TI_PILOT_RECORD}, sha256 ${sha}`,
+      expected: `--envbuild-profile or --envbuild-gpu-profile: record ${RTX_5070_TI_PILOT_RECORD}, sha256 ${sha}`,
       actual: `--envbuild-profile: record ${RTX_5070_TI_PILOT_RECORD}, sha256 ${sha}`,
       note: 'capture was launched with this exact profile file (record id and SHA-256 match)',
     });

@@ -80,6 +80,32 @@ export class FakeBrowser implements BrowserProcess {
     this.send(m.sessionId ? { id: m.id, result, sessionId: m.sessionId } : { id: m.id, result });
   }
 
+  /** Browser.setPermission calls: `origin|name` -> setting (`*` for every origin). */
+  private readonly permissions = new Map<string, string>();
+  private readonly urls = new Map<string, string>();
+
+  private deviceValues(m: Msg, marker: RegExpExecArray): Record<string, unknown> {
+    const probeOrigin = 'https://probe.devicelab.invalid';
+    const origin = (this.urls.get(m.sessionId ?? '') ?? '').startsWith(probeOrigin) ? probeOrigin : 'null';
+    const state = (name: string) =>
+      this.permissions.get(`${origin}|${name}`) ?? this.permissions.get(`*|${name}`) ?? 'prompt';
+    const spec = JSON.parse(marker[2] as string);
+    if (marker[1] === 'permissions') {
+      return { origin, permissions: Object.fromEntries((spec as string[]).map((n) => [n, state(n)])) };
+    }
+    const geo = this.overrides.get('Emulation.setGeolocationOverride');
+    return {
+      origin,
+      ...(spec.geolocation
+        ? { geolocation: state('geolocation') === 'granted' && geo ? { ...geo } : { error: 1, message: 'denied' } }
+        : {}),
+      sensors: Object.fromEntries(
+        (spec.sensors as { type: string }[]).map((x) => [x.type, { state: 'absent', error: 'NotReadableError' }]),
+      ),
+      settings: { doNotTrack: false, globalPrivacyControl: null, defaultFontSize: 16 },
+    };
+  }
+
   private handle(m: Msg) {
     this.received.push(m);
     if (this.opts.failMethods?.includes(m.method)) {
@@ -89,6 +115,11 @@ export class FakeBrowser implements BrowserProcess {
     if (m.sessionId && (m.method.startsWith('Emulation.') || m.method === 'Browser.setPermission')) {
       this.overrides.set(m.method, m.params);
     }
+    if (m.method === 'Browser.setPermission') {
+      const name = (m.params.permission as { name: string }).name;
+      this.permissions.set(`${(m.params.origin as string | undefined) ?? '*'}|${name}`, m.params.setting as string);
+    }
+    if (m.method === 'Page.navigate' && m.sessionId) this.urls.set(m.sessionId, m.params.url as string);
     switch (m.method) {
       case 'Browser.getVersion':
         return this.reply(m, {
@@ -122,10 +153,14 @@ export class FakeBrowser implements BrowserProcess {
         return this.reply(m, { frameTree: { frame: { id: `F-${m.sessionId}` } } });
       case 'Page.createIsolatedWorld':
         return this.reply(m, { executionContextId: 7 });
-      case 'Runtime.evaluate':
+      case 'Runtime.evaluate': {
+        // The device read-back on devicelab's probe origin (@devicelab/full probe.ts): permissions, then devices.
+        const marker = /^\/\*devicelab:(permissions|devices) (.*?)\*\//.exec(m.params.expression as string);
+        if (marker) return this.reply(m, { result: { type: 'object', value: this.deviceValues(m, marker) } });
         return this.reply(m, {
           result: { type: 'object', value: { ...this.probeValues(), ...this.opts.probeOverride } },
         });
+      }
       case 'Browser.close':
         this.reply(m);
         if (!this.opts.ignoreClose) setTimeout(() => this.end(0, null), 1);

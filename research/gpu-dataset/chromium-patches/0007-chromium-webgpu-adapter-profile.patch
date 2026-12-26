@@ -1,4 +1,4 @@
-DRAFT - not applied, not compiled. devicelab native-tier GPU hooks for Chromium 159.0.8154.112
+DRAFT - not applied, not compiled. envbuild native-tier GPU hooks for Chromium 159.0.8154.112
 (src 320e043c27115e490236803d38a3bac84239eff5, ANGLE a7c669049dfa4981aa817c3132148d7e765645e2,
 Dawn 0538bada48babf48af3401c0a34706536fd46a3d). See PLAN.md in this folder.
 Repo: chromium/src (apply from src/). Requires 0001 and Dawn 0006.
@@ -23,7 +23,7 @@ index 6d94a4f..99767bc 100644
  #include "gpu/command_buffer/service/shared_image/shared_image_representation.h"
  #include "gpu/command_buffer/service/skia_utils.h"
  #include "gpu/command_buffer/service/webgpu_decoder.h"
-+#include "gpu/config/devicelab_gpu_profile.h"
++#include "gpu/config/envbuild_gpu_profile.h"
  #include "gpu/config/gpu_feature_info.h"
  #include "gpu/config/gpu_finch_features.h"
  #include "gpu/config/gpu_preferences.h"
@@ -31,16 +31,16 @@ index 6d94a4f..99767bc 100644
  
  namespace {
  
-+// devicelab: web-exposed WebGPU feature names at this Dawn revision (the
++// envbuild: web-exposed WebGPU feature names at this Dawn revision (the
 +// untagged values of "feature name" in third_party/dawn/src/dawn/dawn.json).
 +// Only these can be hidden by a profile; Dawn/Chromium-internal features are
 +// never touched.
-+// TODO(devicelab): regenerate from dawn.json per milestone (rebase hot spot).
-+struct DeviceLabFeatureName {
++// TODO(envbuild): regenerate from dawn.json per milestone (rebase hot spot).
++struct EnvbuildFeatureName {
 +  std::string_view name;
 +  wgpu::FeatureName feature;
 +};
-+constexpr DeviceLabFeatureName kDeviceLabWebGPUFeatures[] = {
++constexpr EnvbuildFeatureName kEnvbuildWebGPUFeatures[] = {
 +    {"core-features-and-limits", wgpu::FeatureName::CoreFeaturesAndLimits},
 +    {"depth-clip-control", wgpu::FeatureName::DepthClipControl},
 +    {"depth32float-stencil8", wgpu::FeatureName::Depth32FloatStencil8},
@@ -71,15 +71,15 @@ index 6d94a4f..99767bc 100644
 +    {"atomic-vec2u-min-max", wgpu::FeatureName::AtomicVec2uMinMax},
 +};
 +
-+// devicelab: the profile's WebGPU adapter values, built once per process from
-+// --devicelab-gpu-profile. nullopt when no profile is active.
++// envbuild: the profile's WebGPU adapter values, built once per process from
++// --envbuild-gpu-profile. nullopt when no profile is active.
 +const std::optional<dawn::native::AdapterProfileOverride>&
-+GetDeviceLabAdapterProfile() {
++GetEnvbuildAdapterProfile() {
 +  static const base::NoDestructor<
 +      std::optional<dawn::native::AdapterProfileOverride>>
 +      cached([]() -> std::optional<dawn::native::AdapterProfileOverride> {
-+        const DeviceLabGpuProfile* profile =
-+            DeviceLabGpuProfile::GetForCurrentProcess();
++        const EnvbuildGpuProfile* profile =
++            EnvbuildGpuProfile::GetForCurrentProcess();
 +        if (!profile) {
 +          return std::nullopt;
 +        }
@@ -121,7 +121,7 @@ index 6d94a4f..99767bc 100644
 +        }
 +        if (const base::ListValue* features =
 +                profile->FindList("webgpu.features")) {
-+          for (const DeviceLabFeatureName& known : kDeviceLabWebGPUFeatures) {
++          for (const EnvbuildFeatureName& known : kEnvbuildWebGPUFeatures) {
 +            bool listed = false;
 +            for (const base::Value& feature : *features) {
 +              const std::string* name = feature.GetIfString();
@@ -132,7 +132,7 @@ index 6d94a4f..99767bc 100644
 +            }
 +          }
 +        }
-+        // TODO(devicelab): compare profile->webgpu_backend() with the adapter's
++        // TODO(envbuild): compare profile->webgpu_backend() with the adapter's
 +        // backendType and report a mismatch; limits/features stay safe to
 +        // apply (lower only), identity does not depend on the backend.
 +        return out;
@@ -147,12 +147,12 @@ index 6d94a4f..99767bc 100644
      for (dawn::native::Adapter& native_adapter :
           dawn_instance_->EnumerateAdapters(&adapter_options)) {
        native_adapter.SetUseTieredLimits(tiered_adapter_limits_);
-+      // devicelab: profile identity, limits and features (lower only). Applied
++      // envbuild: profile identity, limits and features (lower only). Applied
 +      // before CanUseAdapter() so the WebGPU adapter blocklist evaluates the
 +      // profile GPU. Not applied to the fallback adapter below: a fallback
 +      // adapter is never the profile's GPU.
-+      if (const auto& devicelab_profile = GetDeviceLabAdapterProfile()) {
-+        native_adapter.SetProfileOverride(*devicelab_profile);
++      if (const auto& envbuild_profile = GetEnvbuildAdapterProfile()) {
++        native_adapter.SetProfileOverride(*envbuild_profile);
 +      }
  
        if (!CanUseAdapter(native_adapter)) {

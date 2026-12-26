@@ -1,5 +1,8 @@
+import { copyFile, mkdir, mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BASE_PROFILE, PROFILE, RTX_HOST_GPU, run } from './helpers.js';
+import { BASE_PROFILE, PROFILE, RTX_HOST_GPU, repoRoot, run } from './helpers.js';
 
 describe('devicelab part show', () => {
   it('prints a GPU part with its name, label counts and per-value provenance', async () => {
@@ -38,10 +41,13 @@ describe('devicelab part where-used', () => {
       matrices: unknown[];
     };
     expect(j.ref).toBe('gpu/nvidia-rtx-5070-ti');
-    // the one direct user, plus profiles that extend it (example-win11-edge-rtx5070ti-1440p-full, ...)
-    expect(j.profiles.filter((p) => p.via === 'direct')).toEqual([
-      { profile: PROFILE, file: `composed/${PROFILE}.json`, at: ['gpu.ref'], via: 'direct' },
-    ]);
+    // direct users (the example, and any other composed profile on this card), plus profiles that extend them
+    expect(j.profiles).toContainEqual({
+      profile: PROFILE,
+      file: `composed/${PROFILE}.json`,
+      at: ['gpu.ref'],
+      via: 'direct',
+    });
     expect(j.profiles).toContainEqual({
       profile: `${PROFILE}-full`,
       file: `composed/${PROFILE}-full.json`,
@@ -66,10 +72,23 @@ describe('devicelab part where-used', () => {
   });
 
   it('reports parts nothing uses', async () => {
-    const r = await run(['part', 'where-used', 'display/4k-150pct']);
-    expect(r.code).toBe(0);
-    expect(r.stdout).toContain('profiles: none');
-    expect(r.stdout).toContain('matrices: none');
+    // A repository holding only the part, so the answer doesn't depend on which profiles the real repository has.
+    const dir = await mkdtemp(path.join(tmpdir(), 'devicelab-where-used-'));
+    try {
+      await mkdir(path.join(dir, 'parts', 'display'), { recursive: true });
+      await mkdir(path.join(dir, 'composed'));
+      await mkdir(path.join(dir, 'matrices'));
+      await copyFile(
+        path.join(repoRoot, 'profiles', 'parts', 'display', '4k-150pct.json'),
+        path.join(dir, 'parts', 'display', '4k-150pct.json'),
+      );
+      const r = await run(['part', 'where-used', 'display/4k-150pct', '--profiles-dir', dir]);
+      expect(r.code).toBe(0);
+      expect(r.stdout).toContain('profiles: none');
+      expect(r.stdout).toContain('matrices: none');
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 });
 

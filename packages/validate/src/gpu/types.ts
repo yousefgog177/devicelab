@@ -9,6 +9,7 @@
  */
 
 /** Dataset layers (gpu-dataset-record.schema.json `$defs/layer`). */
+import type { Basis } from '@devicelab/schema';
 export const GPU_LAYERS = ['A', 'B', 'render', 'C', 'D', 'E', 'meta'] as const;
 export type GpuLayer = (typeof GPU_LAYERS)[number];
 
@@ -18,7 +19,8 @@ export type FieldStatus = (typeof FIELD_STATUSES)[number];
 export type Verdict = 'pass' | 'pass-host-limited' | 'fail';
 export type Metric = 'exact' | 'set' | 'limit' | 'hash' | 'relative-error' | 'none';
 export type LimitClass = 'max' | 'min' | 'alignment';
-export type ProvenanceLabel = 'measured' | 'public' | 'inferred';
+/** The dataset labels (ADR 10 basis, minus `authored` and `none`, which records never carry). */
+export type ProvenanceLabel = Extract<Basis, 'measured' | 'public' | 'inferred'>;
 
 // ---------------------------------------------------------------------------------------------------------------
 // Capture (the fields the comparison reads)

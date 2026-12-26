@@ -6,14 +6,16 @@
  * - for an inferred profile GPU (a dataset part scaled from an anchor card), the predicted GPU microbenchmark
  *   expectations, whose fidelity is `predicted` (ADR 0010 section 5).
  *
- * Nothing in this module runs a command or changes the system: every `PlannedCommand` has `executed: false`. Host
- * facts come from what launch already knows (the planning host, `node:os`); inputs nobody supplied (core-type sets,
+ * Nothing in this module runs a command or changes the system by default: every `PlannedCommand` has
+ * `executed: false`. With launch's opt-in `perf: { apply: true }`, {@link perfContainer} applies the plan's Windows job
+ * object (cores, memory, CPU rate cap) to the browser's main process through @devicelab/perf's `prepareWindowsJob`
+ * and the report carries the read-back per limit. Host facts come from what launch already knows (the planning host, `node:os`); inputs nobody supplied (core-type sets,
  * cgroup delegation, elevation, the session disk) are left undefined so the plan marks them `unknown-input`.
  */
 import { readFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import type { HostInfo } from '@devicelab/full';
+import type { HostInfo, ResourceContainer } from '@devicelab/full';
 import {
   type GpuClockHost,
   type GpuClockPlan,
@@ -22,17 +24,22 @@ import {
   type GpuVendor,
   type HostOs,
   type HostResources,
+  type JobLimitResult,
   type PerfPlanEntry,
   type PlannedCommand,
   type PredictedMetric,
+  type PreparedWindowsJob,
   type ProfileResources,
   planGpuClocks,
   planResources,
   predictGpuPerf,
+  prepareWindowsJob,
   type ResourcePlan,
+  type WindowsJobHandle,
+  type WindowsJobOptions,
 } from '@devicelab/perf';
 import type { Resolution } from '@devicelab/profiles';
-import { type Basis, fidelityOf, type ReportEntry, type ReportStatus } from '@devicelab/schema';
+import { type Basis, type EvidenceRecord, fidelityOf, type ReportEntry, type ReportStatus } from '@devicelab/schema';
 import { reportBasis } from './report.js';
 
 const GIB = 1024 ** 3;
@@ -97,13 +104,20 @@ const vendorOf = (pciVendor: unknown): GpuVendor =>
   (typeof pciVendor === 'string' && VENDORS[pciVendor.toLowerCase()]) || 'other';
 
 /** The profile's resource requests (plans/07 B2, C2, A2) from the resolved profile. */
-export function profileResources(value: Obj): { resources: ProfileResources; notes: string[] } {
+export function profileResources(
+  value: Obj,
+  hostLogicalProcessors?: number,
+): { resources: ProfileResources; notes: string[]; logicalFromProfile: boolean } {
   const notes: string[] = [];
   const cpu = obj(value.cpu) ?? {};
   const memory = obj(value.memory) ?? {};
   const performance = obj(value.performance) ?? {};
   const threads = posNum(cpu.threads);
-  const logical = posNum(cpu.enforceCores) ?? posNum(cpu.hardwareConcurrency) ?? threads ?? 1;
+  const given = posNum(cpu.enforceCores) ?? posNum(cpu.hardwareConcurrency) ?? threads;
+  // A profile without a logical processor count keeps the host's: nothing is confined, nothing is overridden.
+  const logical = given ?? hostLogicalProcessors ?? 1;
+  if (given === undefined)
+    notes.push("cpu: the profile gives no logical processor count; the host's stays (no confinement, no override)");
   const resources: ProfileResources = { logicalProcessors: logical };
   const hybrid = obj(cpu.hybrid);
   const eCores = posNum(hybrid?.efficiency);
@@ -122,8 +136,11 @@ export function profileResources(value: Obj): { resources: ProfileResources; not
   const throttle = performance.cpuThrottle;
   if (throttle === 'calibrated') resources.cpu = { mode: 'calibrated' };
   else if (typeof throttle === 'number') resources.cpu = { mode: 'rate', rate: throttle };
-  return { resources, notes };
+  return { resources, notes, logicalFromProfile: given !== undefined };
 }
+
+/** Perf entries that state a profile CPU count; left out when the profile has none (it would be invented). */
+const CPU_COUNT_FIELDS = new Set(['cpu.hardwareConcurrency', 'performance.cores']);
 
 /** Facts about the planning host: launch's `host` option, then the detected platform, then `node:os`. */
 export function perfHostFacts(host: HostInfo, extra: PerfHostOptions = {}): PerfHostFacts {
@@ -299,7 +316,7 @@ export async function planPerformance(input: PlanPerformanceInput): Promise<Perf
   const { resolution } = input;
   const value = (obj(resolution.resolved.value) ?? {}) as Obj;
   const facts = perfHostFacts(input.host, input.hostExtra);
-  const { resources: wanted, notes } = profileResources(value);
+  const { resources: wanted, notes, logicalFromProfile } = profileResources(value, facts.logicalProcessors);
   const entries: PerfPlanEntry[] = [];
   const commands: PlannedCommand[] = [];
   const out: PerformancePlan = { kind: 'devicelab-performance-plan', host: facts, commands, entries, notes };
@@ -309,7 +326,7 @@ export async function planPerformance(input: PlanPerformanceInput): Promise<Perf
     const hostRes: HostResources = { os: osName, logicalProcessors: facts.logicalProcessors, memoryGB: facts.memoryGB };
     const resources = planResources(wanted, hostRes, { sessionId: input.sessionId ?? 'planned' });
     out.resources = resources;
-    entries.push(...resources.entries);
+    entries.push(...resources.entries.filter((e) => logicalFromProfile || !CPU_COUNT_FIELDS.has(e.field)));
     if (resources.linux) commands.push(resources.linux.command);
   } else {
     notes.push(`resources: no resource-shaping technique for host OS ${facts.os}`);
@@ -352,15 +369,106 @@ const PROFILE_PATH: Record<string, string> = {
 
 export type PerfPhase = 'planned' | 'session';
 
+/** What launch's opt-in executor (`perf: { apply: true }`) did for the session. */
+export interface PerfApplied {
+  /** The job handle with one result per limit; undefined when the browser process had no PID. */
+  job?: WindowsJobHandle;
+  /** ISO time of the assignment. */
+  at?: string;
+}
+
+/** Report fields a job limit (or the Linux cgroup scope) serves; other host entries (GPU clocks) are not applied. */
+const JOB_FIELDS = new Set(['performance.cores', 'memory.enforceGB', 'performance.cpuThrottle', 'storage.throughput']);
+
+/** Evidence id of one applied limit (`ev_perf_affinity`, `ev_perf_job-memory`, ...). */
+const evidenceId = (r: JobLimitResult) => `ev_perf_${r.limit}`;
+
+/**
+ * Evidence records for the applied limits: one per limit the executor set and read back (`match` false for a
+ * read-back mismatch). Entries cite them by id; an entry is `exact` only with a matching record (ADR 0010 section 4).
+ */
+export function perfEvidence(applied: PerfApplied | undefined, profileHash?: string): EvidenceRecord[] {
+  const job = applied?.job;
+  if (!job) return [];
+  return job.results
+    .filter((r) => r.observed !== undefined && r.status !== 'unsupported')
+    .map((r) => ({
+      id: evidenceId(r),
+      kind: 'probe' as const,
+      subject: r.field,
+      ...(profileHash === undefined ? {} : { profileHash }),
+      engineConfig: { executor: '@devicelab/perf applyWindowsJob', via: r.via },
+      realms: ['host:job-object'],
+      expected: r.requested,
+      observed: r.observed,
+      match: r.status === 'exact',
+      ...(applied?.at === undefined ? {} : { at: applied.at }),
+    }));
+}
+
+/** The session status of a job-served entry from the executor's per-limit results. */
+function appliedStatus(
+  e: PerfPlanEntry,
+  applied: PerfApplied,
+): Pick<ReportEntry, 'status' | 'reason' | 'observed' | 'evidence' | 'verifiedBy' | 'note' | 'deviation'> {
+  if (!applied.job) {
+    return {
+      status: 'unsupported',
+      reason: { code: 'not-applied', detail: 'perf.apply: the browser process has no PID; no job was applied' },
+    };
+  }
+  const results = applied.job.results.filter((r) => r.field === e.field);
+  if (results.length === 0) {
+    return {
+      status: 'unsupported',
+      reason: { code: 'not-applied', detail: 'perf.apply: the plan has no job limit the executor can apply here' },
+    };
+  }
+  const failed = results.find((r) => r.status === 'unsupported');
+  if (failed) return { status: 'unsupported', ...(failed.reason ? { reason: failed.reason } : {}) };
+  const evidence = results.filter((r) => r.observed !== undefined).map(evidenceId);
+  const observed =
+    results.length === 1 ? results[0]?.observed : Object.fromEntries(results.map((r) => [r.limit, r.observed]));
+  const proof = {
+    ...(observed === undefined ? {} : { observed }),
+    ...(evidence.length ? { evidence, verifiedBy: ['probe' as const] } : {}),
+  };
+  const off = results.find((r) => r.status === 'approximate');
+  if (off) {
+    const deviation = `${off.limit}: set ${JSON.stringify(off.requested)}, read back ${JSON.stringify(off.observed)}`;
+    return { status: 'approximate', ...(off.reason ? { reason: off.reason } : {}), ...proof, deviation };
+  }
+  const cdp = e.via.endsWith('+cdp')
+    ? { note: 'the job CPU rate cap is set and read back; the CDP half (Emulation.setCPUThrottlingRate) is the engine' }
+    : {};
+  if (e.expected === 'exact') return { status: 'exact', ...proof, ...cdp };
+  if (e.expected === 'close') {
+    return {
+      status: 'approximate',
+      reason: {
+        code: 'no-evidence',
+        detail: 'the job limit is set and read back; the calibrated bound is not measured in this session',
+      },
+      ...proof,
+      ...cdp,
+    };
+  }
+  return { status: e.expected, ...(e.reason ? { reason: e.reason } : {}), ...proof, ...cdp };
+}
+
 /**
  * Report entries for the perf plan. Planned `exact` and `close` are `approximate` / `no-evidence` (nothing is read
- * back); in a session, host-mechanism entries are `unsupported` / `not-applied`, because launch() never executes the
- * resource-shaping or clock commands (a grid agent does). Predicted GPU metrics are `reported` in both phases.
+ * back). In a session, host-mechanism entries are `unsupported` / `not-applied`, because launch() does not execute the
+ * resource-shaping or clock commands by default (a grid agent does), unless `applied` is given (launch option
+ * `perf: { apply: true }`): then the cores, memory, CPU rate and disk entries take the executor's per-limit results,
+ * `exact` only when the planned status is `exact` and the read-back matched (with an `ev_perf_*` evidence id, see
+ * {@link perfEvidence}). Predicted GPU metrics are `reported` in both phases.
  */
 export function perfReportEntries(
   plan: PerformancePlan,
   resolution: Resolution,
   phase: PerfPhase,
+  applied?: PerfApplied,
 ): Record<string, ReportEntry> {
   const out: Record<string, ReportEntry> = {};
   for (const e of plan.entries) {
@@ -369,7 +477,20 @@ export function perfReportEntries(
     let status: ReportStatus = e.expected;
     let reason = e.reason;
     let mechanism = e.mechanism;
-    if (e.mechanism === 'host' && phase === 'session' && e.expected !== 'unsupported') {
+    let extra: Partial<ReportEntry> = {};
+    const executed = applied !== undefined && phase === 'session' && JOB_FIELDS.has(e.field);
+    if (executed && e.mechanism === 'host' && e.expected !== 'unsupported') {
+      const a = appliedStatus(e, applied);
+      status = a.status;
+      reason = a.reason;
+      extra = {
+        ...(a.observed === undefined ? {} : { observed: a.observed }),
+        ...(a.evidence ? { evidence: a.evidence } : {}),
+        ...(a.verifiedBy ? { verifiedBy: a.verifiedBy } : {}),
+        ...(a.note ? { note: a.note } : {}),
+        ...(a.deviation ? { deviation: a.deviation } : {}),
+      };
+    } else if (e.mechanism === 'host' && phase === 'session' && e.expected !== 'unsupported') {
       status = 'unsupported';
       mechanism = 'none';
       reason = { code: 'not-applied', detail: 'launch() plans resource shaping but never executes it' };
@@ -387,13 +508,85 @@ export function perfReportEntries(
       basis,
       fidelity: fidelityOf(status, basis),
     };
-    if (e.mechanism === 'host') r.delegatedTo = 'grid agent (plans/04 section 11)';
+    if (e.mechanism === 'host' && !executed) r.delegatedTo = 'grid agent (plans/04 section 11)';
     if (e.applied !== undefined) r.applied = e.applied;
     if (reason) r.reason = reason;
     if (e.note) r.note = e.note;
     if (e.sources?.length) r.sources = [...e.sources];
     if (e.mechanism === 'data') r.dataStatus = 'unverified';
+    Object.assign(r, extra);
+    if (e.note && extra.note) r.note = `${e.note}; ${extra.note}`;
     out[e.field] = r;
   }
   return out;
+}
+
+/** The executor summary the report document carries next to the plan (`performanceApplied`). */
+export interface PerfAppliedSummary {
+  requested: true;
+  applied: boolean;
+  pid?: number;
+  results: JobLimitResult[];
+  children?: WindowsJobHandle['children'];
+  elevated?: boolean;
+  lifetime?: WindowsJobHandle['lifetime'];
+  killOnJobClose?: false;
+  notes: string[];
+}
+
+export function perfAppliedSummary(applied: PerfApplied): PerfAppliedSummary {
+  const job = applied.job;
+  if (!job) return { requested: true, applied: false, results: [], notes: ['the browser process has no PID'] };
+  return {
+    requested: true,
+    applied: job.applied,
+    pid: job.pid,
+    results: job.results.map((r) => ({ ...r })),
+    ...(job.children ? { children: job.children } : {}),
+    ...(job.elevated === undefined ? {} : { elevated: job.elevated }),
+    lifetime: job.lifetime,
+    killOnJobClose: job.killOnJobClose,
+    notes: [...job.notes],
+  };
+}
+
+/**
+ * The resource container launch passes to @devicelab/full's session when `perf: { apply: true }`: the job helper
+ * starts (and compiles) now; launch awaits `ready` before it spawns the browser, and `assign(pid)` — called by the session right after spawn —
+ * applies the plan's Windows job to the browser's main process. Children it starts afterwards inherit the job; children
+ * that already existed are assigned by the helper when they can be (see @devicelab/perf windows-job.ts).
+ * `dispose()` stops the helper; the job's limits end with the browser's process tree.
+ */
+export function perfContainer(
+  plan: PerformancePlan,
+  opts: WindowsJobOptions = {},
+): { container: ResourceContainer; ready: Promise<void>; applied: () => PerfApplied } {
+  const state: PerfApplied = {};
+  let prepared: PreparedWindowsJob | undefined;
+  const resources = plan.resources;
+  if (resources) prepared = prepareWindowsJob(resources, opts);
+  return {
+    ready: prepared?.ready ?? Promise.resolve(),
+    container: {
+      assign: async (pid) => {
+        state.at = new Date().toISOString();
+        state.job = prepared
+          ? await prepared.apply(pid)
+          : {
+              pid,
+              applied: false,
+              results: [],
+              lifetime: 'process-tree',
+              killOnJobClose: false,
+              notes: ['no resource plan for this host OS'],
+              release: async () => undefined,
+            };
+      },
+      dispose: async () => {
+        prepared?.dispose();
+        await state.job?.release();
+      },
+    },
+    applied: () => state,
+  };
 }

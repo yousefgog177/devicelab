@@ -1,0 +1,67 @@
+{
+  "$schema": "../../../packages/schema/json-schema/part.schema.json",
+  "kind": "browser",
+  "id": "brave",
+  "version": 1,
+  "data": {
+    "name": "brave",
+    "family": "chromium",
+    "displayName": "Brave",
+    "version": "1.101.67",
+    "engine": {
+      "chromium": "159"
+    },
+    "settings": {
+      "shields": {
+        "level": "up",
+        "fingerprinting": "standard"
+      }
+    }
+  },
+  "provenance": {
+    "data.name": {
+      "record": "research/pins.json#browsers.brave",
+      "note": "subject definition: Brave is one of the browsers of the M1 profile set"
+    },
+    "data.family": {
+      "record": "research/browsers/brave.md",
+      "note": "Brave is built on Chromium (brave-core patches chromium/src; brave-diff.json chromiumMajor)"
+    },
+    "data.displayName": {
+      "record": "research/browsers/brave-diff.json#brave-user-agent-brand",
+      "note": "the product brand Brave reports in UA-CH (hard-coded \"Brave\")"
+    },
+    "data.version": {
+      "record": "research/pins.json#browsers.brave.stable",
+      "note": "pinned Brave release, read from Brave's GitHub latest release on 2026-12-20 (research/decisions.md D-001)"
+    },
+    "data.engine.chromium": {
+      "record": "research/browsers/brave-diff.json#chromiumMajor",
+      "note": "Brave 1.101.67 is built on Chromium 159 (brave.md title; research/browsers/ua-ch.json ua-ch-brave-stable)"
+    },
+    "data.settings.shields.level": {
+      "record": "research/browsers/brave-diff.json#brave-shields-default-BRAVE_SHIELDS",
+      "note": "registered default CONTENT_SETTING_ALLOW, which is Shields up (brave.md \"Shields defaults\")"
+    },
+    "data.settings.shields.fingerprinting": {
+      "record": "research/browsers/brave-diff.json#brave-farbling-farbling-level-mapping",
+      "note": "BRAVE_FINGERPRINTING_V2 registered CONTENT_SETTING_ASK -> ControlType::DEFAULT -> farbling BALANCED, shown as \"standard\""
+    }
+  },
+  "meta": {
+    "status": "draft",
+    "label": "Brave 1.101.67 (Chromium 159), default Shields; built from research/browsers/brave.md and brave-diff.json (review state: draft)",
+    "note": "Only values research records are set. Not set, because research has no value: vendor (no research record names it), the default third-party cookie mode (brave.md: needs-probe, diff-third-party-cookies-default), the ads and trackers blocking level shown in the Shields panel, and the Global Privacy Control preference default (only the kBraveGlobalPrivacyControl feature is recorded). Brave changes some values the page reads (farbling, per-site token reset every session; brave-diff.json area farbling): the full-mode report marks them, the part does not model them.",
+    "missing": {
+      "data.vendor": {
+        "status": "not-in-research",
+        "reason": "no research record names Brave's vendor"
+      },
+      "data.settings.thirdPartyCookies": {
+        "status": "needs-probe",
+        "reason": "Brave's default third-party cookie mode was not found in the fetched brave-core files",
+        "record": "research/browsers/brave.md#shields-defaults"
+      }
+    }
+  }
+}

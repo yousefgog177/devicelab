@@ -1,0 +1,97 @@
+/**
+ * Intl defaults for a window realm: the profile's locale becomes the default locale of every Intl constructor and
+ * toLocale*String method, and its time zone the default `timeZone` of Intl.DateTimeFormat and the Date toLocale
+ * methods.
+ *
+ * Covered: Intl.Collator, DateTimeFormat, DisplayNames, DurationFormat, ListFormat, NumberFormat, PluralRules,
+ * RelativeTimeFormat and Segmenter (where the host has them), Date.prototype.toLocaleString / toLocaleDateString /
+ * toLocaleTimeString, Number / BigInt.prototype.toLocaleString, String.prototype.localeCompare (and so the Array and
+ * TypedArray toLocaleString that call them). An explicit `locales` or `timeZone` argument still wins.
+ *
+ * Not covered: Date local time. `getHours()`, `getTimezoneOffset()`, `toString()`, `new Date(y, m, d)` and
+ * `Date.parse` of local-time strings use the host process's time zone (V8 reads it once per process; changing
+ * `process.env.TZ` would change it for the whole test runner). String.prototype.toLocaleUpperCase / LowerCase keep
+ * the host default. Formatting uses Node's ICU and CLDR, not the browser's.
+ */
+
+type Win = Window & typeof globalThis;
+type AnyCtor = (new (...args: unknown[]) => object) & Record<string, unknown>;
+
+const LOCALE_CTORS = [
+  'Collator',
+  'DateTimeFormat',
+  'DisplayNames',
+  'DurationFormat',
+  'ListFormat',
+  'NumberFormat',
+  'PluralRules',
+  'RelativeTimeFormat',
+  'Segmenter',
+] as const;
+
+export function installIntlDefaults(win: Win, locale: string, timeZone: string): void {
+  const realm = win as unknown as { Intl?: Record<string, unknown>; Date: DateConstructor; Number: NumberConstructor };
+  const intl = realm.Intl;
+  if (!intl) return;
+  const objectCtor = (win as unknown as { Object: ObjectConstructor }).Object;
+  const withZone = (options: unknown): unknown => {
+    if (options === undefined) return { timeZone };
+    if (options === null || typeof options !== 'object') return options;
+    const o = options as Record<string, unknown>;
+    return o.timeZone === undefined ? objectCtor.assign(objectCtor.create(null), o, { timeZone }) : options;
+  };
+  const defLocale = (locales: unknown) => (locales === undefined ? locale : locales);
+
+  for (const name of LOCALE_CTORS) {
+    const Orig = intl[name] as AnyCtor | undefined;
+    if (typeof Orig !== 'function') continue;
+    const zoned = name === 'DateTimeFormat';
+    const Wrapped = function (this: unknown, locales?: unknown, options?: unknown) {
+      const args = [defLocale(locales), zoned ? withZone(options) : options];
+      // Intl.DateTimeFormat, NumberFormat and Collator may be called without new.
+      return Reflect.construct(Orig, args, new.target ?? Wrapped);
+    } as unknown as AnyCtor;
+    Object.defineProperty(Wrapped, 'name', { value: name });
+    Object.defineProperty(Wrapped, 'length', { value: (Orig as unknown as { length: number }).length });
+    Object.defineProperty(Wrapped, 'prototype', { value: Orig.prototype, writable: false });
+    for (const key of Object.getOwnPropertyNames(Orig)) {
+      if (key === 'prototype' || key === 'name' || key === 'length') continue;
+      const desc = Object.getOwnPropertyDescriptor(Orig, key);
+      if (desc) Object.defineProperty(Wrapped, key, desc);
+    }
+    Object.defineProperty(Orig.prototype, 'constructor', { value: Wrapped, writable: true, configurable: true });
+    Object.defineProperty(intl, name, { value: Wrapped, writable: true, configurable: true, enumerable: false });
+  }
+
+  const patch = (proto: object, method: string, zone: boolean) => {
+    const orig = (proto as Record<string, unknown>)[method] as ((...a: unknown[]) => unknown) | undefined;
+    if (typeof orig !== 'function') return;
+    const fn = {
+      [method](this: unknown, locales?: unknown, options?: unknown) {
+        return orig.call(this, defLocale(locales), zone ? withZone(options) : options);
+      },
+    }[method] as (...a: unknown[]) => unknown;
+    Object.defineProperty(fn, 'length', { value: 0 });
+    Object.defineProperty(proto, method, { value: fn, writable: true, configurable: true, enumerable: false });
+  };
+  const DateProto = realm.Date.prototype;
+  patch(DateProto, 'toLocaleString', true);
+  patch(DateProto, 'toLocaleDateString', true);
+  patch(DateProto, 'toLocaleTimeString', true);
+  patch(realm.Number.prototype, 'toLocaleString', false);
+  const BigIntCtor = (win as unknown as { BigInt?: { prototype: object } }).BigInt;
+  if (BigIntCtor) patch(BigIntCtor.prototype, 'toLocaleString', false);
+
+  const StringProto = (win as unknown as { String: StringConstructor }).String.prototype;
+  const origCompare = StringProto.localeCompare;
+  const localeCompare = function localeCompare(this: string, that: string, locales?: unknown, options?: unknown) {
+    return origCompare.call(this, that, defLocale(locales) as string, options as Intl.CollatorOptions);
+  };
+  Object.defineProperty(localeCompare, 'length', { value: 1 });
+  Object.defineProperty(StringProto, 'localeCompare', {
+    value: localeCompare,
+    writable: true,
+    configurable: true,
+    enumerable: false,
+  });
+}

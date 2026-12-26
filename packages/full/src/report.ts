@@ -21,7 +21,7 @@ import {
   type ReportEntry as SchemaReportEntry,
   STATUS_RANK,
 } from '@devicelab/schema';
-import type { LaunchPlan, MechanismKind, PlanEntry } from './types.js';
+import type { BrowserBuild, LaunchPlan, MechanismKind, PlanEntry } from './types.js';
 
 export type { ReportMechanism } from '@devicelab/schema';
 
@@ -34,7 +34,7 @@ export interface AppliedReport {
   profile: { id: string };
   engine: {
     kind: 'full';
-    browser: { name: string; version: string; build: 'stock'; product?: string; source: string };
+    browser: { name: string; version: string; build: BrowserBuild; product?: string; source: string };
     gpu: { tier: string };
   };
   entries: Record<string, ReportEntry>;
@@ -116,6 +116,7 @@ export function toReportEntry(e: PlanEntry, opts: ReportEntryOptions = {}): Repo
   if (reason) r.reason = reason;
   if (e.note) r.note = e.note;
   if (e.delegatedTo) r.delegatedTo = e.delegatedTo;
+  if (e.simulatedBy) r.simulatedBy = e.simulatedBy;
   if (e.dataStatus) r.dataStatus = e.dataStatus;
   if (e.sources?.length) r.sources = [...e.sources];
   return r;

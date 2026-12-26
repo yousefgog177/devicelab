@@ -3,6 +3,7 @@
  * is data: no job object, cgroup, scope or process is created. The caller (a grid agent) executes the plan.
  */
 import { type Basis, lowerStatus, type ReportStatus } from '@devicelab/schema';
+import type { CalibratedRate } from './calibrated-rate.js';
 import { cdpThrottlingRate, cpuQuota } from './calibration.js';
 import { type FrequencyCapHost, type FrequencyCapPlan, planFrequencyCap } from './frequency-cap.js';
 import { type PerfPlanEntry, type PlannedCommand, reason } from './plan.js';
@@ -38,6 +39,12 @@ export interface ProfileResources {
     technique?: 'quota' | 'frequency-cap';
     /** Frequency cap the closed loop converged to (plans/07 A2 step 5, A3), MHz. */
     capMHz?: number;
+    /**
+     * Opt-in: the rate derived from a host calibration record and the target CPU's benchmark evidence
+     * (`deriveCalibratedRate`). With `mode: 'calibrated'` it replaces `rate` and sets the entry's status
+     * (`close` / `approximate` / `unsupported`) and reason from the derivation.
+     */
+    calibration?: CalibratedRate;
   };
   /** Provenance of the profile's values, when known. */
   basis?: Basis;
@@ -353,6 +360,64 @@ export function planResources(profile: ProfileResources, host: HostResources, id
         : {}),
     });
     if ('commands' in fc) frequencyCap = fc;
+  } else if (cpu && cpu.mode === 'calibrated' && cpu.calibration) {
+    const cal = cpu.calibration;
+    const field = 'performance.cpuThrottle';
+    const recordNote = cpu.calibrationRecord ? `record ${cpu.calibrationRecord}` : undefined;
+    if (cal.status === 'unsupported') {
+      entries.push({
+        field,
+        requested: 'calibrated',
+        mechanism: 'none',
+        via: 'none',
+        expected: 'unsupported',
+        reason: cal.reason,
+        ...base,
+        ...(recordNote ? { note: recordNote } : {}),
+        sources: [SRC_07_A],
+      });
+    } else {
+      rate = cdpThrottlingRate(cal.rate);
+      const slower = cal.rate < 1;
+      const status = slower ? 'unsupported' : lowerStatus(cal.status, gate.status);
+      const fmt = (v: number) => v.toFixed(3);
+      const note = [
+        `rate ${fmt(cal.rate)}${cal.interval ? `, ${Math.round(cal.confidence * 100)}% CI [${fmt(cal.interval[0])}, ${fmt(cal.interval[1])}]` : ', no interval'}`,
+        `categories ${Object.values(cal.categories)
+          .map((c) => `${c.category} ${fmt(c.rate)} (${c.method})`)
+          .join(', ')}`,
+        recordNote,
+      ]
+        .filter(Boolean)
+        .join('; ');
+      let code: Parameters<typeof reason>[0] | undefined;
+      let detail: string | undefined;
+      if (slower) {
+        code = 'host-limited';
+        detail = `host is slower than the target (rate ${fmt(cal.rate)} < 1); throttling cannot speed it up`;
+      } else if (cal.status === 'approximate' && cal.reason) {
+        code = cal.reason.code;
+        detail = cal.reason.detail;
+      } else if (gate.status !== 'exact') {
+        code = gate.code;
+        detail = gate.detail;
+      }
+      const entry = withReason(
+        {
+          field,
+          requested: 'calibrated',
+          applied: rate,
+          mechanism: 'host',
+          via: host.os === 'linux' ? 'cgroup:cpu.max+cdp' : 'job:JobObjectCpuRateControlInformation+cdp',
+          expected: status,
+          ...base,
+          sources: [SRC_04, SRC_07_A],
+        },
+        code,
+        detail,
+      );
+      entries.push({ ...entry, note: entry.note ? `${entry.note}; ${note}` : note });
+    }
   } else if (cpu && cpu.mode !== 'none') {
     const field = 'performance.cpuThrottle';
     if (cpu.rate === undefined) {

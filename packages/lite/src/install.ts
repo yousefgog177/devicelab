@@ -1,0 +1,317 @@
+/**
+ * Installs a {@link LitePlatform} on a jsdom window before any page script runs (jsdom's `beforeParse` hook).
+ *
+ * Values are placed where browsers define them: accessors on `Navigator.prototype` and `Screen.prototype`, replaceable
+ * accessors on the window for its metrics, `matchMedia` and `MediaQueryList`, `ScreenOrientation`, `NavigatorUAData`,
+ * the WebGL interfaces, and the realm's Intl defaults. Secure-context-only members (`navigator.deviceMemory`,
+ * `navigator.userAgentData`) are defined only in secure contexts, as in Chromium.
+ *
+ * Then the realm's `Date` follows the profile time zone (time.ts) and the session clock (clock.ts), stylesheet media
+ * queries use the profile's media environment (media-hook.ts), and the surface is gated for the browser version from
+ * compatibility data (surface.ts): built-ins and interfaces the version lacks are removed, secure-context-only features
+ * are removed from insecure windows, and `CSS.supports()` answers for the version.
+ *
+ * This is parity for testing. It does not try to hide that the page runs in lite mode (jsdom, Node.js).
+ */
+import type { VirtualClock } from './clock.js';
+import { compatTable } from './compat.js';
+
+import { installIntlDefaults } from './intl.js';
+import { evaluateMediaQuery, normalizeMediaQuery } from './media.js';
+import { registerMediaEnvironment } from './media-hook.js';
+import type { LitePlatform, UserAgentDataValues } from './platform.js';
+import { isPotentiallyTrustworthy } from './secure-context.js';
+import { type GateResult, gateSurface, installCssSupports } from './surface.js';
+import { installZonedDate } from './time.js';
+import { installWebGL } from './webgl.js';
+
+type Win = Window & typeof globalThis;
+
+const ILLEGAL = 'Illegal constructor';
+
+function defineGetter(target: object, name: string, get: () => unknown): void {
+  Object.defineProperty(target, name, { get, enumerable: true, configurable: true });
+}
+
+/** A replaceable window attribute (`innerWidth`): reads the value; assigning replaces the property, as in browsers. */
+function defineReplaceable(win: Win, name: string, value: unknown): void {
+  Object.defineProperty(win, name, {
+    get: () => value,
+    set(v: unknown) {
+      Object.defineProperty(win, name, { value: v, writable: true, enumerable: true, configurable: true });
+    },
+    enumerable: true,
+    configurable: true,
+  });
+}
+
+/** Deep-freezes plain data into the window realm (arrays and objects of the page's own realm). */
+function toRealm(win: Win, value: unknown, freeze = false): unknown {
+  if (Array.isArray(value)) {
+    const arr = win.Array.from(value, (x) => toRealm(win, x, freeze));
+    return freeze ? win.Object.freeze(arr) : arr;
+  }
+  if (value && typeof value === 'object') {
+    const o: Record<string, unknown> = new win.Object() as Record<string, unknown>;
+    for (const [k, v] of Object.entries(value)) o[k] = toRealm(win, v, freeze);
+    return freeze ? win.Object.freeze(o) : o;
+  }
+  return value;
+}
+
+function installNavigator(win: Win, p: LitePlatform, secure: boolean): void {
+  const proto = win.Navigator.prototype;
+  const n = p.navigator;
+  if (n.userAgent !== undefined) defineGetter(proto, 'userAgent', () => n.userAgent);
+  if (n.appVersion !== undefined) defineGetter(proto, 'appVersion', () => n.appVersion);
+  defineGetter(proto, 'platform', () => n.platform);
+  defineGetter(proto, 'vendor', () => n.vendor);
+  defineGetter(proto, 'language', () => n.language);
+  const languages = toRealm(win, n.languages, true);
+  defineGetter(proto, 'languages', () => languages);
+  if (n.hardwareConcurrency !== undefined) defineGetter(proto, 'hardwareConcurrency', () => n.hardwareConcurrency);
+  defineGetter(proto, 'maxTouchPoints', () => n.maxTouchPoints);
+  if (secure && n.deviceMemory !== undefined) defineGetter(proto, 'deviceMemory', () => n.deviceMemory);
+  if (secure && n.userAgentData) {
+    const data = createUserAgentData(win, n.userAgentData);
+    defineGetter(proto, 'userAgentData', () => data);
+  }
+}
+
+const HIGH_ENTROPY_HINTS = [
+  'architecture',
+  'bitness',
+  'formFactors',
+  'fullVersionList',
+  'model',
+  'platformVersion',
+  'uaFullVersion',
+  'wow64',
+] as const;
+
+function createUserAgentData(win: Win, d: UserAgentDataValues): object {
+  let constructing = false;
+  const NavigatorUAData = function NavigatorUAData() {
+    if (!constructing) throw new win.TypeError(ILLEGAL);
+  } as unknown as { new (): object; prototype: object };
+  const proto = Object.create(win.Object.prototype) as Record<string, unknown>;
+  NavigatorUAData.prototype = proto;
+  Object.defineProperty(proto, 'constructor', { value: NavigatorUAData, writable: true, configurable: true });
+  Object.defineProperty(proto, Symbol.toStringTag, { value: 'NavigatorUAData', configurable: true });
+  const brands = toRealm(win, d.brands, true);
+  defineGetter(proto, 'brands', () => brands);
+  defineGetter(proto, 'mobile', () => d.mobile);
+  defineGetter(proto, 'platform', () => d.platform);
+  const lowEntropy = () => ({ brands: toRealm(win, d.brands), mobile: d.mobile, platform: d.platform });
+  Object.defineProperty(proto, 'getHighEntropyValues', {
+    value: function getHighEntropyValues(hints: unknown) {
+      if (hints === undefined) {
+        return win.Promise.reject(new win.TypeError("Failed to execute 'getHighEntropyValues': 1 argument required."));
+      }
+      const asked = new Set(Array.from(hints as Iterable<unknown>, String));
+      const out: Record<string, unknown> = lowEntropy();
+      for (const h of HIGH_ENTROPY_HINTS) {
+        const v = d.highEntropy[h];
+        if (asked.has(h) && v !== undefined) out[h] = v;
+      }
+      return win.Promise.resolve(toRealm(win, out));
+    },
+    writable: true,
+    enumerable: true,
+    configurable: true,
+  });
+  Object.defineProperty(proto, 'toJSON', {
+    value: function toJSON() {
+      return toRealm(win, lowEntropy());
+    },
+    writable: true,
+    enumerable: true,
+    configurable: true,
+  });
+  Object.defineProperty(win, 'NavigatorUAData', { value: NavigatorUAData, writable: true, configurable: true });
+  constructing = true;
+  try {
+    return new NavigatorUAData();
+  } finally {
+    constructing = false;
+  }
+}
+
+function installScreen(win: Win, p: LitePlatform): void {
+  const s = p.screen;
+  const proto = win.Screen.prototype;
+  for (const k of [
+    'width',
+    'height',
+    'availWidth',
+    'availHeight',
+    'availLeft',
+    'availTop',
+    'colorDepth',
+    'pixelDepth',
+  ] as const) {
+    defineGetter(proto, k, () => s[k]);
+  }
+  // ScreenOrientation (an EventTarget; lock() is not available on desktop browsers or in lite).
+  let constructing = false;
+  class ScreenOrientation extends win.EventTarget {
+    #onchange: unknown = null;
+    constructor() {
+      if (!constructing) throw new win.TypeError(ILLEGAL);
+      super();
+    }
+    get type() {
+      return s.orientation.type;
+    }
+    get angle() {
+      return s.orientation.angle;
+    }
+    get onchange() {
+      return this.#onchange;
+    }
+    set onchange(v: unknown) {
+      this.#onchange = typeof v === 'function' ? v : null;
+    }
+    lock(_orientation?: string) {
+      return win.Promise.reject(
+        new win.DOMException('screen.orientation.lock() is not available on this device.', 'NotSupportedError'),
+      );
+    }
+    unlock() {}
+  }
+  Object.defineProperty(win, 'ScreenOrientation', { value: ScreenOrientation, writable: true, configurable: true });
+  constructing = true;
+  const orientation = new ScreenOrientation();
+  constructing = false;
+  defineGetter(proto, 'orientation', () => orientation);
+}
+
+function installWindowMetrics(win: Win, p: LitePlatform): void {
+  const w = p.window;
+  defineReplaceable(win, 'innerWidth', w.innerWidth);
+  defineReplaceable(win, 'innerHeight', w.innerHeight);
+  defineReplaceable(win, 'outerWidth', w.outerWidth);
+  defineReplaceable(win, 'outerHeight', w.outerHeight);
+  defineReplaceable(win, 'screenX', w.screenX);
+  defineReplaceable(win, 'screenLeft', w.screenX);
+  defineReplaceable(win, 'screenY', w.screenY);
+  defineReplaceable(win, 'screenTop', w.screenY);
+  defineReplaceable(win, 'devicePixelRatio', w.devicePixelRatio);
+}
+
+function installMatchMedia(win: Win, p: LitePlatform): void {
+  let constructing = false;
+  class MediaQueryList extends win.EventTarget {
+    readonly #media: string;
+    #onchange: unknown = null;
+    #listeners = new Map<unknown, EventListener>();
+    constructor(media: string) {
+      if (!constructing) throw new win.TypeError(ILLEGAL);
+      super();
+      this.#media = media;
+    }
+    get media() {
+      return normalizeMediaQuery(this.#media);
+    }
+    get matches() {
+      return evaluateMediaQuery(this.#media, p.media);
+    }
+    get onchange() {
+      return this.#onchange;
+    }
+    set onchange(v: unknown) {
+      this.#onchange = typeof v === 'function' ? v : null;
+    }
+    /** Deprecated alias of addEventListener('change'). */
+    addListener(cb: unknown) {
+      if (typeof cb !== 'function' || this.#listeners.has(cb)) return;
+      const l = cb as EventListener;
+      this.#listeners.set(cb, l);
+      this.addEventListener('change', l);
+    }
+    removeListener(cb: unknown) {
+      const l = this.#listeners.get(cb);
+      if (!l) return;
+      this.#listeners.delete(cb);
+      this.removeEventListener('change', l);
+    }
+  }
+  Object.defineProperty(win, 'MediaQueryList', { value: MediaQueryList, writable: true, configurable: true });
+  const matchMedia = function matchMedia(...args: unknown[]) {
+    const [query] = args;
+    if (args.length === 0) {
+      throw new win.TypeError("Failed to execute 'matchMedia' on 'Window': 1 argument required, but only 0 present.");
+    }
+    constructing = true;
+    try {
+      return new MediaQueryList(String(query));
+    } finally {
+      constructing = false;
+    }
+  };
+  Object.defineProperty(matchMedia, 'length', { value: 1 });
+  Object.defineProperty(win, 'matchMedia', { value: matchMedia, writable: true, enumerable: true, configurable: true });
+}
+
+const TOUCH_HANDLERS = ['ontouchstart', 'ontouchend', 'ontouchmove', 'ontouchcancel'];
+
+/** Without a touch screen, desktop browsers do not expose the ontouch* handlers (feature detection relies on it). */
+function removeTouchHandlers(win: Win): void {
+  const targets: object[] = [win, win.Document.prototype, win.HTMLElement.prototype, win.SVGElement.prototype];
+  const winProto = Object.getPrototypeOf(win) as object | null;
+  if (winProto) targets.push(winProto);
+  for (const t of targets) {
+    for (const h of TOUCH_HANDLERS) {
+      if (Object.getOwnPropertyDescriptor(t, h)?.configurable) delete (t as Record<string, unknown>)[h];
+    }
+  }
+}
+
+export interface InstallResult {
+  secureContext: boolean;
+  /** What feature gating removed (absent without compatibility data for the browser). */
+  gate?: GateResult;
+  /** Whether stylesheet media queries use the profile's media environment. */
+  stylesheetMedia: boolean;
+  /** Detaches the window from the session clock (call when the window closes). */
+  detach?: () => void;
+}
+
+export interface InstallOptions {
+  /** The session clock (default: real time, no virtual clock). */
+  clock?: VirtualClock;
+}
+
+/** Installs the platform on a window whose document has not been parsed yet. */
+export function installPlatform(win: Win, p: LitePlatform, url: string, options: InstallOptions = {}): InstallResult {
+  const secure = isPotentiallyTrustworthy(url, p.treatAsSecure);
+  Object.defineProperty(win, 'isSecureContext', { get: () => secure, enumerable: true, configurable: true });
+  installNavigator(win, p, secure);
+  installScreen(win, p);
+  installWindowMetrics(win, p);
+  installMatchMedia(win, p);
+  if (p.navigator.maxTouchPoints === 0) removeTouchHandlers(win);
+  installIntlDefaults(win, p.intl.locale, p.intl.timeZone);
+  const clock = options.clock;
+  const detach = clock?.attach(win);
+  installZonedDate(win, {
+    timeZone: p.intl.timeZone,
+    locale: p.intl.locale,
+    now: clock ? () => clock.now() : () => Date.now(),
+  });
+  const stylesheetMedia = registerMediaEnvironment(win, p.media);
+  if (p.webgl) {
+    installWebGL(win, {
+      identity: p.webgl.identity,
+      ...(p.webgl.webgl1 ? { webgl1: p.webgl.webgl1 } : {}),
+      ...(p.webgl.webgl2 ? { webgl2: p.webgl.webgl2 } : {}),
+    });
+  }
+  let gate: GateResult | undefined;
+  if (p.compat) {
+    const table = compatTable(p.compat);
+    installCssSupports(win, table);
+    gate = gateSurface(win, table, secure);
+  }
+  return { secureContext: secure, stylesheetMedia, ...(gate ? { gate } : {}), ...(detach ? { detach } : {}) };
+}

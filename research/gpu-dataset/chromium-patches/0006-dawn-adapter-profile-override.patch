@@ -1,4 +1,4 @@
-DRAFT - not applied, not compiled. devicelab native-tier GPU hooks for Chromium 159.0.8154.112
+DRAFT - not applied, not compiled. envbuild native-tier GPU hooks for Chromium 159.0.8154.112
 (src 320e043c27115e490236803d38a3bac84239eff5, ANGLE a7c669049dfa4981aa817c3132148d7e765645e2,
 Dawn 0538bada48babf48af3401c0a34706536fd46a3d). See PLAN.md in this folder.
 Repo: third_party/dawn (apply with git -C third_party/dawn apply).
@@ -25,7 +25,7 @@ index 1c4ac19..5f28f55 100644
      FeatureState featureState;
  };
  
-+// devicelab ("native tier"): a device profile applied to one adapter by the
++// envbuild ("native tier"): a device profile applied to one adapter by the
 +// embedder. Lower-only: limits move toward the profile only when that makes
 +// them stricter, and features can only be hidden, never added, so every value
 +// the adapter reports is also what Dawn validates against.
@@ -62,7 +62,7 @@ index 1c4ac19..5f28f55 100644
  
      void SetUseTieredLimits(bool useTieredLimits);
  
-+    // devicelab: apply a profile to this adapter (see AdapterProfileOverride).
++    // envbuild: apply a profile to this adapter (see AdapterProfileOverride).
 +    // Call after SetUseTieredLimits(); limits are recomputed.
 +    void SetProfileOverride(const AdapterProfileOverride& profile);
 +
@@ -107,7 +107,7 @@ index 4617ad7..9188098 100644
          LimitGLTextureImageUnits(&mLimits);
      }
 +
-+    // devicelab: the profile's limits, applied after tiering (the profile values
++    // envbuild: the profile's limits, applied after tiering (the profile values
 +    // were captured with tiering on) and only where they are stricter.
 +    if (mProfileOverride) {
 +        ApplyLimitProfile(&mLimits, mProfileOverride->limits);
@@ -123,7 +123,7 @@ index 4617ad7..9188098 100644
 -    info->architecture = AllocateStringView(mPhysicalDevice->GetArchitectureName());
 -    info->device = AllocateStringView(mPhysicalDevice->GetName());
 -    info->description = AllocateStringView(mPhysicalDevice->GetDriverDescription());
-+    // devicelab: profile identity where set. Chromium's WebGPU adapter blocklist
++    // envbuild: profile identity where set. Chromium's WebGPU adapter blocklist
 +    // (IsWebGPUAdapterBlocklisted) reads this info too, so it evaluates the
 +    // profile GPU, like the GPU lists do in the GPU process.
 +    auto Pick = [&](const std::string& real, std::string AdapterProfileOverride::* field) {
@@ -150,7 +150,7 @@ index 4617ad7..9188098 100644
 +    info->deviceID = (mProfileOverride && mProfileOverride->deviceID != 0)
 +                         ? mProfileOverride->deviceID
 +                         : mPhysicalDevice->GetDeviceId();
-+    // TODO(devicelab): subgroupMinSize/subgroupMaxSize describe how shaders
++    // TODO(envbuild): subgroupMinSize/subgroupMaxSize describe how shaders
 +    // really execute on this device; they are deliberately not overridden. A
 +    // profile whose sizes differ from the host's is reported as host-limited.
      info->subgroupMinSize = mPhysicalDevice->GetSubgroupMinSize();
@@ -160,7 +160,7 @@ index 4617ad7..9188098 100644
                          result.errorMessage.c_str());
      }
  
-+    // devicelab: features hidden by the profile cannot be required either
++    // envbuild: features hidden by the profile cannot be required either
 +    // (Blink already checks the adapter's features; this keeps the GPU process
 +    // consistent if a request bypasses that check).
 +    if (mProfileOverride) {
@@ -189,7 +189,7 @@ index 684b10c..fdefbef 100644
      const CombinedLimits& GetLimits() const;
      // Set if the adapter uses tiered limits, may result in a change in the adapter's limits.
      void SetUseTieredLimits(bool useTieredLimits);
-+    // devicelab: see dawn::native::AdapterProfileOverride.
++    // envbuild: see dawn::native::AdapterProfileOverride.
 +    void SetProfileOverride(const AdapterProfileOverride& profile);
  
      // Return the underlying PhysicalDevice.
@@ -198,7 +198,7 @@ index 684b10c..fdefbef 100644
      // Supported features under adapter toggles.
      FeaturesSet mSupportedFeatures;
  
-+    // devicelab: profile applied by the embedder, if any.
++    // envbuild: profile applied by the embedder, if any.
 +    std::optional<AdapterProfileOverride> mProfileOverride;
 +
      // Adapter toggles state.
@@ -277,10 +277,10 @@ index b435250..7b01697 100644
 +        LIMITS(X)
 +#undef X
 +        if (!known) {
-+            // TODO(devicelab): limits outside LIMITS() (for example
++            // TODO(envbuild): limits outside LIMITS() (for example
 +            // DawnTexelCopyBufferRowAlignmentLimits) are not web-exposed and
 +            // are not expected in a profile.
-+            dawn::WarningLog() << "devicelab: unknown limit in profile: " << name;
++            dawn::WarningLog() << "envbuild: unknown limit in profile: " << name;
 +        }
 +    }
 +}
@@ -307,7 +307,7 @@ index f0c8d8f..99d7a36 100644
  // Apply limit tiers to |limits|
  void ApplyLimitTiers(CombinedLimits* limits);
  
-+// devicelab: lower |limits| toward the profile values (WebGPU limit names).
++// envbuild: lower |limits| toward the profile values (WebGPU limit names).
 +// A value is applied only if it is stricter than the current one; for
 +// alignments it must also be a power of two and a multiple of the current
 +// value. Unknown names are ignored with a warning.

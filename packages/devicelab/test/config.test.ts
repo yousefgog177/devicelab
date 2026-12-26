@@ -35,6 +35,9 @@ describe('resolveConfig layering: defaults < config file < cli < env < launch op
     expect(c.sources.engine).toBe('default');
     expect(c.file).toBeUndefined();
     expect(c.sources.defaultProfile).toBeUndefined();
+    // No build unless one is set: a stock browser.
+    expect(c.values.full.build).toBeUndefined();
+    expect(c.sources['full.build']).toBeUndefined();
   });
 
   it('finds devicelab.config.json in cwd and resolves its paths against the file directory', async () => {
@@ -113,6 +116,7 @@ describe('resolveConfig layering: defaults < config file < cli < env < launch op
     await configError(resolveConfig({ cwd: dir, env: cleanEnv(), config: { engine: 'turbo' } as never }));
     await configError(resolveConfig({ cwd: dir, env: cleanEnv(), config: { full: { headless: 'yes' } } as never }));
     await configError(resolveConfig({ cwd: dir, env: cleanEnv({ DEVICELAB_TIMEOUT: 'soon' }) }));
+    await configError(resolveConfig({ cwd: dir, env: cleanEnv({ DEVICELAB_BUILD: 'patched' }) }));
     const e = await configError(resolveConfig({ cwd: dir, env: cleanEnv(), config: 'missing.json' }));
     expect(e.message).toContain('file not found');
     expect(e.details.fix).toBeTypeOf('string');

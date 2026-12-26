@@ -31,7 +31,24 @@ export interface FakeBrowserOptions {
   failMethods?: string[];
   /** Answer these methods with -32601 ("wasn't found"), as a browser without them would. */
   unsupportedMethods?: string[];
+  /** A stock build: `--envbuild-gpu-profile` has no effect on the WebGL identity. */
+  ignoreGpuProfile?: boolean;
+  /** Overrides the device read-back result on the probe origin (merged over the computed values). */
+  deviceProbeOverride?: Record<string, unknown>;
+  /**
+   * Overrides the window read-back on the probe origin (merged over the computed values), as a browser that changes
+   * values for sites would (Brave's farbling).
+   */
+  siteProbeOverride?: Record<string, unknown>;
+  /** Permission names `navigator.permissions.query` rejects with TypeError. */
+  permissionErrors?: string[];
+  /** Host sensors present without an override (desktop default: none). */
+  hostSensors?: string[];
 }
+
+const PROBE_ORIGIN = 'https://probe.devicelab.invalid';
+/** Chromium's motion-sensor rounding (0.1 m/s^2), half away from zero. */
+const round01 = (v: number) => Number((Math.sign(v) * Math.round(Math.abs(v) / 0.1) * 0.1).toFixed(12)) + 0;
 
 const WORKER_DOMAINS = new Set(['Runtime', 'Target', 'Network']);
 
@@ -48,6 +65,13 @@ export class FakeBrowser implements BrowserProcess {
   private targetCount = 0;
   private readonly overrides = new Map<string, Record<string, unknown>>();
   private readonly framed = new Set<string>();
+  /** Browser.setPermission calls: `origin|name` -> setting (`*` for every origin). */
+  readonly permissions = new Map<string, string>();
+  /** Per-session sensor overrides: type -> params of setSensorOverrideEnabled and the last reading. */
+  private readonly sensors = new Map<string, { enabled: Record<string, unknown>; reading?: Record<string, unknown> }>();
+  /** Current URL of each page session. */
+  private readonly urls = new Map<string, string>();
+  private readonly fetching = new Set<string>();
   /** Isolated worlds created: `{ sessionId, frameId, worldName }`. */
   readonly worlds: { sessionId: string | undefined; frameId: unknown; worldName: unknown }[] = [];
 
@@ -108,6 +132,18 @@ export class FakeBrowser implements BrowserProcess {
     if (m.sessionId && (m.method.startsWith('Emulation.') || m.method === 'Browser.setPermission')) {
       this.overrides.set(m.method, m.params);
     }
+    if (m.method === 'Browser.setPermission') {
+      const name = (m.params.permission as { name: string }).name;
+      this.permissions.set(`${(m.params.origin as string | undefined) ?? '*'}|${name}`, m.params.setting as string);
+    }
+    if (m.method === 'Browser.setGlobalPrivacyControl') this.gpc = m.params.gpc as boolean;
+    if (m.method === 'Emulation.setSensorOverrideEnabled') {
+      this.sensors.set(m.params.type as string, { enabled: m.params });
+    }
+    if (m.method === 'Emulation.setSensorOverrideReadings') {
+      const s = this.sensors.get(m.params.type as string);
+      if (s) s.reading = m.params.reading as Record<string, unknown>;
+    }
     switch (m.method) {
       case 'Browser.getVersion':
         return this.reply(m, {
@@ -161,10 +197,50 @@ export class FakeBrowser implements BrowserProcess {
       case 'Page.createIsolatedWorld':
         this.worlds.push({ sessionId: m.sessionId, frameId: m.params.frameId, worldName: m.params.worldName });
         return this.reply(m, { executionContextId: 7 });
-      case 'Runtime.evaluate':
+      case 'Fetch.enable':
+        if (m.sessionId) this.fetching.add(m.sessionId);
+        return this.reply(m);
+      case 'Fetch.disable':
+        if (m.sessionId) this.fetching.delete(m.sessionId);
+        return this.reply(m);
+      case 'Page.navigate': {
+        const url = m.params.url as string;
+        if (m.sessionId && url.startsWith(PROBE_ORIGIN) && this.fetching.has(m.sessionId)) {
+          this.send({
+            method: 'Fetch.requestPaused',
+            sessionId: m.sessionId,
+            params: { requestId: 'R1', request: { url } },
+          });
+        }
+        if (m.sessionId) this.urls.set(m.sessionId, url);
+        return this.reply(m, { frameId: 'F' });
+      }
+      case 'Runtime.evaluate': {
+        const expr = m.params.expression as string;
+        const marker = /^\/\*devicelab:(permissions|devices) (.*?)\*\//.exec(expr);
+        if (marker) {
+          const url = this.urls.get(m.sessionId ?? '') ?? 'about:blank';
+          const origin = url.startsWith(PROBE_ORIGIN) ? PROBE_ORIGIN : 'null';
+          const value =
+            marker[1] === 'permissions'
+              ? { origin, permissions: this.permissionStates(origin, JSON.parse(marker[2] as string) as string[]) }
+              : {
+                  origin,
+                  ...this.deviceValues(origin, JSON.parse(marker[2] as string)),
+                  ...this.opts.deviceProbeOverride,
+                };
+          return this.reply(m, { result: { type: 'object', value } });
+        }
+        if (expr.startsWith('/*devicelab:site*/')) {
+          const url = this.urls.get(m.sessionId ?? '') ?? 'about:blank';
+          const origin = url.startsWith(PROBE_ORIGIN) ? PROBE_ORIGIN : 'null';
+          const values = { ...this.probeValues(), ...this.opts.probeOverride, ...this.opts.siteProbeOverride };
+          return this.reply(m, { result: { type: 'object', value: { origin, values } } });
+        }
         return this.reply(m, {
           result: { type: 'object', value: { ...this.probeValues(), ...this.opts.probeOverride } },
         });
+      }
       case 'Browser.close':
         this.reply(m);
         if (!this.opts.ignoreClose) setTimeout(() => this.end(0, null), 1);
@@ -195,6 +271,112 @@ export class FakeBrowser implements BrowserProcess {
       devicePixelRatio: metrics.deviceScaleFactor ?? 1,
       colorScheme: feature('prefers-color-scheme') ?? 'light',
       reducedMotion: feature('prefers-reduced-motion') === 'reduce',
+      // CDP's `landscapePrimary` is `landscape-primary` in screen.orientation.type.
+      orientation: ((metrics.screenOrientation as { type?: string } | undefined)?.type ?? 'landscapePrimary').replace(
+        /[A-Z]/g,
+        (c) => `-${c.toLowerCase()}`,
+      ),
+      contrast: feature('prefers-contrast') ?? 'no-preference',
+      reducedTransparency: feature('prefers-reduced-transparency') === 'reduce',
+      forcedColors: 'none',
+      pointer: feature('pointer') ?? 'fine',
+      hover: (feature('hover') ?? 'hover') === 'hover',
+      // The page reads the override's metadata back as given (no override: the probe page has no userAgentData).
+      clientHints: o('Emulation.setUserAgentOverride').userAgentMetadata ?? null,
+      // WebGL identity: the host's unless the devicelab build's GPU profile switch names other strings.
+      webgl: this.webgl(),
+      canvasModified: 0,
+    };
+  }
+
+  private permissionState(origin: string, name: string): string {
+    if (origin === 'null') return 'denied';
+    return this.permissions.get(`${origin}|${name}`) ?? this.permissions.get(`*|${name}`) ?? 'prompt';
+  }
+
+  private permissionStates(origin: string, names: string[]): Record<string, string> {
+    return Object.fromEntries(
+      names.map((n) => [
+        n,
+        this.opts.permissionErrors?.includes(n) ? 'error: TypeError' : this.permissionState(origin, n),
+      ]),
+    );
+  }
+
+  /** What the device read-back sees on the probe origin, computed from the overrides and switches received. */
+  private deviceValues(
+    origin: string,
+    spec: { geolocation: boolean; sensors: { type: string; reading: boolean }[]; media: boolean; settings: string[] },
+  ): Record<string, unknown> {
+    const out: Record<string, unknown> = {};
+    if (spec.geolocation) {
+      const g = this.overrides.get('Emulation.setGeolocationOverride');
+      out.geolocation =
+        this.permissionState(origin, 'geolocation') !== 'granted'
+          ? { error: 1, message: 'User denied Geolocation' }
+          : g
+            ? { altitude: null, altitudeAccuracy: null, heading: null, speed: null, ...g }
+            : { error: 2, message: 'Position unavailable' };
+    }
+    if (spec.sensors.length) {
+      const sensors: Record<string, unknown> = {};
+      for (const { type, reading: want } of spec.sensors) {
+        const s = this.sensors.get(type);
+        const extra = type === 'magnetometer' || type === 'ambient-light';
+        if (extra) sensors[type] = { state: 'no-api' };
+        else if (!s?.enabled.enabled) {
+          sensors[type] = this.opts.hostSensors?.includes(type)
+            ? { state: 'available' }
+            : { state: 'absent', error: 'NotReadableError' };
+        } else if ((s.enabled.metadata as { available?: boolean } | undefined)?.available === false) {
+          sensors[type] = { state: 'absent', error: 'NotReadableError' };
+        } else if (!want || !s.reading) sensors[type] = want ? { state: 'timeout' } : { state: 'available' };
+        else {
+          const r = s.reading;
+          const xyz = r.xyz as { x: number; y: number; z: number } | undefined;
+          const q = r.quaternion as { x: number; y: number; z: number; w: number } | undefined;
+          sensors[type] = {
+            state: 'reading',
+            reading: xyz
+              ? { x: round01(xyz.x), y: round01(xyz.y), z: round01(xyz.z) }
+              : q
+                ? { quaternion: [q.x, q.y, q.z, q.w] }
+                : { illuminance: (r.single as { value: number }).value },
+          };
+        }
+      }
+      out.sensors = sensors;
+    }
+    if (spec.media) {
+      const arg = this.spec.args.find((a) => a.startsWith('--use-fake-device-for-media-stream'));
+      const cams = arg ? Number(/device-count=(\d+)/.exec(arg)?.[1] ?? 1) : 1;
+      out.media = { videoinput: cams, audioinput: arg ? 2 : 1, audiooutput: arg ? 2 : 1, labels: [] };
+    }
+    if (spec.settings.length) {
+      const gpc = this.gpc ?? null;
+      out.settings = { doNotTrack: false, globalPrivacyControl: gpc, defaultFontSize: 16 };
+    }
+    return out;
+  }
+
+  private gpc: boolean | undefined;
+
+  /** The WebGL identity a browser would report: `--envbuild-gpu-profile` strings when present, else the host's. */
+  private webgl(): Record<string, unknown> {
+    const host = {
+      vendor: 'WebKit',
+      renderer: 'WebKit WebGL',
+      unmaskedVendor: 'Google Inc. (Intel)',
+      unmaskedRenderer: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+      ...(this.opts.host?.webgl as Record<string, unknown> | undefined),
+    };
+    const arg = this.spec.args.find((a) => a.startsWith('--envbuild-gpu-profile='));
+    if (!arg || this.opts.ignoreGpuProfile) return host;
+    const fields = JSON.parse(Buffer.from(arg.slice(arg.indexOf('=') + 1), 'base64').toString()).fields ?? {};
+    return {
+      ...host,
+      unmaskedVendor: fields['identity.webgl.unmaskedVendor'] ?? host.unmaskedVendor,
+      unmaskedRenderer: fields['identity.webgl.unmaskedRenderer'] ?? host.unmaskedRenderer,
     };
   }
 }

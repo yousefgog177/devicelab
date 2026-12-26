@@ -1,0 +1,22 @@
+{
+  "$schema": "../../packages/schema/json-schema/profile.schema.json",
+  "id": "win11-26200-edge-core-ultra7-155h-1440p",
+  "extends": "win11-26200-chromium-base",
+  "description": "Windows 11 build 26200, Microsoft Edge, Intel Core Ultra 7 155H laptop (CPU part: vendor-stated values), 2560x1440 at 125%. INCOMPLETE: the integrated GPU part (intel-arc-graphics-mtl) does not exist in profiles/parts, so the profile has no GPU section and the host GPU is not replaced; memory values come from the host; the browser part is a hand-written example with no version data.",
+  "tags": [
+    "windows",
+    "desktop",
+    "m1",
+    "intel-laptop",
+    "gpu-missing"
+  ],
+  "browser": {
+    "ref": "browser/edge"
+  },
+  "cpu": {
+    "ref": "cpu/intel-core-ultra-7-155h"
+  },
+  "display": {
+    "ref": "display/1440p-125pct-generated"
+  }
+}

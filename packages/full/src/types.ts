@@ -14,7 +14,7 @@ import type {
   GpuPlanInput,
   GpuTier,
   HostGpu as GraphicsHostGpu,
-  PlanEntry,
+  PlanEntry as GraphicsPlanEntry,
   ScriptOverlayValue,
   SupersetResult,
   SwitchSpec,
@@ -45,7 +45,6 @@ export type {
   GpuPlanInput,
   GpuTier,
   MechanismKind,
-  PlanEntry,
   ScriptOverlayValue,
   SupersetResult,
   SwitchSpec,
@@ -155,7 +154,8 @@ export interface FullProfile {
   /** Permission name -> setting, plus the optional `prompts` key. */
   permissions?: Record<string, string>;
   devices?: {
-    geolocation?: { latitude: number; longitude: number; accuracy?: number | undefined };
+    /** A fixed position (`Emulation.setGeolocationOverride`), or a route file replayed at run time. */
+    geolocation?: GeolocationPosition | { route: string };
     authenticators?: Record<string, unknown>[];
     sensors?: Record<string, { available?: boolean; readings?: Record<string, number> | undefined }>;
     battery?: Record<string, unknown>;
@@ -171,6 +171,17 @@ export interface FullProfile {
     xr?: unknown[];
   };
   performance?: PerformanceSection;
+}
+
+/** A fixed geolocation position (`devices.geolocation`); the optional keys are passed to the override when set. */
+export interface GeolocationPosition {
+  latitude: number;
+  longitude: number;
+  accuracy?: number | undefined;
+  altitude?: number | undefined;
+  altitudeAccuracy?: number | undefined;
+  heading?: number | undefined;
+  speed?: number | undefined;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -193,8 +204,14 @@ export interface HostInfo {
 // Plan entries (the applied report's per-field record before launch)
 // ---------------------------------------------------------------------------------------------------------------
 
-// `MechanismKind`, `DataStatus`, `PlanEntry`, `SwitchSpec` and `ScriptOverlayValue` are @devicelab/graphics' types
-// (re-exported above): the GPU plan's entries and switches go into the launch plan unchanged.
+// `MechanismKind`, `DataStatus`, `SwitchSpec` and `ScriptOverlayValue` are @devicelab/graphics' types (re-exported
+// above): the GPU plan's entries and switches go into the launch plan unchanged.
+
+/** @devicelab/graphics' plan entry, plus what only @devicelab/full plans. */
+export interface PlanEntry extends GraphicsPlanEntry {
+  /** For `expected: simulated` (ADR 0010): the launch option that turned the test double on. */
+  simulatedBy?: string;
+}
 
 // ---------------------------------------------------------------------------------------------------------------
 // Graphics interface
@@ -249,9 +266,23 @@ export interface BrowserResolution {
   /** Where the build comes from. */
   source: 'chrome-for-testing' | 'edge-update-api' | 'brave-github-releases' | 'mozilla-archive' | 'local-install';
   executablePath?: string;
+  /**
+   * The version of the executable that runs, when it was read and differs from `version` (planLaunch
+   * `hostBrowser` of the same browser). Brave's `Browser.getVersion` reports only its Chromium build, so the session
+   * compares Brave's own version with this.
+   */
+  runningVersion?: string;
+  /**
+   * The browser build that runs: absent for a stock build; `devicelab-chromium` for devicelab's own Chromium build with
+   * the GPU profile hooks (docs/adr/0015), which plans the GPU in the `native` tier.
+   */
+  build?: BrowserBuild;
   /** True when the research data's revision equals this browser's engine major. */
   mechanismDataMatchesVersion: boolean;
 }
+
+/** `stock`: a vendor build; `devicelab-chromium`: devicelab's Chromium build with the profile hooks (ADR 0015). */
+export type BrowserBuild = 'stock' | 'devicelab-chromium';
 
 export interface LaunchPlan {
   schemaVersion: '1';

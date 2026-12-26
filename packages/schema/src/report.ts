@@ -93,13 +93,18 @@ export function fidelityOf(status: ReportStatus, basis: Basis, opts: { validated
 // ---------------------------------------------------------------------------------------------------------------
 
 /**
- * Stable reason codes for `approximate` and `unsupported`. The first nine are ADR 0010 section 3's; the last three
+ * Stable reason codes for `approximate` and `unsupported`. The first nine are ADR 0010 section 3's; the next three
  * were added when the vocabulary was implemented (2026-12-25):
  * - `mechanism-limited`: the mechanism cannot express the requested value; the nearest value it supports applies
  *   (a snapped zoom step, a clamped device memory, hdr10 for Rec. 2020);
  * - `unknown-input`: the plan depends on an input nobody supplied (host capabilities, conditional list entries);
  * - `host-workaround`: a reviewed host-GPU stability workaround is kept on a cross-vendor profile (owner decision 7
  *   in docs/OWNER-QUESTIONS.md), so the profile vendor's workaround set is not delivered alone.
+ *
+ * Added 2026-12-26 for Brave in full mode:
+ * - `browser-modified`: the browser itself changes the value pages read, on purpose and outside devicelab's control
+ *   (Brave's farbling randomises some values per site and per browser session; its language reduction keeps only the
+ *   first language), so no read-back can make the entry `exact`.
  */
 export const REASON_CODES = [
   'host-limited',
@@ -114,6 +119,7 @@ export const REASON_CODES = [
   'mechanism-limited',
   'unknown-input',
   'host-workaround',
+  'browser-modified',
 ] as const;
 export const ReasonCode = z.enum(REASON_CODES).meta({ id: 'ReasonCode', description: 'ADR 0010 section 3' });
 export type ReasonCode = z.infer<typeof ReasonCode>;

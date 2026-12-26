@@ -376,7 +376,19 @@ function planField(fp: FirefoxPlan, profile: FullProfile, field: string, request
         return;
       }
       if (field === 'devices.geolocation') {
-        const g = requested as { latitude: number; longitude: number; accuracy?: number };
+        const g = requested as { latitude: number; longitude: number; accuracy?: number } | { route: string };
+        if ('route' in g) {
+          fp.b.entry({
+            field,
+            requested,
+            mechanism: 'host',
+            via: 'host:geolocation-route',
+            expected: 'exact',
+            delegatedTo: '@devicelab/vdev',
+            note: 'a route is replayed at run time',
+          });
+          return;
+        }
         fp.command(field, requested, method, {
           coordinates: { latitude: g.latitude, longitude: g.longitude, accuracy: g.accuracy ?? 1 },
         });

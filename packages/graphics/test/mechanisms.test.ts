@@ -316,7 +316,7 @@ describe('planGpuMechanisms (the @devicelab/full entry point)', () => {
     expect(plan.args).toEqual([]);
   });
 
-  it('native tier: builds the --devicelab-gpu-profile payload with the make-profile.mjs keys', () => {
+  it('native tier: builds the --envbuild-gpu-profile payload with the make-profile.mjs keys', () => {
     const native = buildNativeTierProfile(part('nvidia-rtx-5070-ti'));
     expect(native.gpu.backends).toEqual({ webgl: 'd3d11', webgpu: 'd3d12' });
     expect(native.gpu.fields['identity.pci']).toEqual({ vendor: '0x10de', device: '0x2c05' });
@@ -326,7 +326,7 @@ describe('planGpuMechanisms (the @devicelab/full entry point)', () => {
     expect(native.gpu.fields['webgl2.params.MAX_TEXTURE_SIZE']).toBe(16384);
     expect(native.gpu.fields['webgpu.limits.maxBufferSize']).toBe(2147483648);
     const sw = nativeTierSwitch(native);
-    expect(sw.name).toBe('devicelab-gpu-profile');
+    expect(sw.name).toBe('envbuild-gpu-profile');
     expect(JSON.parse(Buffer.from(sw.value ?? '', 'base64').toString()).fields['identity.pci']).toEqual({
       vendor: '0x10de',
       device: '0x2c05',
@@ -342,8 +342,70 @@ describe('planGpuMechanisms (the @devicelab/full entry point)', () => {
       tier: 'native',
     });
     expect(plan.tier).toBe('native');
-    expect(plan.switches.map((s) => s.name)).toEqual(['use-angle', 'devicelab-gpu-profile']);
+    expect(plan.switches.map((s) => s.name)).toEqual(['use-angle', 'envbuild-gpu-profile']);
     expect(entry(plan, 'gpu.webgl')?.dataStatus).toBe('unverified');
+  });
+
+  it('native tier: plans the WebGL identity strings for read-back, exact with the switch as mechanism', () => {
+    const plan = planGpuMechanisms({
+      profileGpu: { backend: 'd3d11', part: part('nvidia-rtx-5080') },
+      hostGpu: { vendorId: '0x10de', deviceId: '0x2c05', part: part('nvidia-rtx-5070-ti') },
+      browser: { family: 'chromium', name: 'chromium', major: 159 },
+      os: 'windows',
+      tier: 'native',
+    });
+    const renderer = entry(plan, 'gpu.webgl.unmaskedRenderer');
+    expect(renderer).toMatchObject({
+      requested: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+      mechanism: 'switch',
+      via: 'switch:--envbuild-gpu-profile',
+      expected: 'exact',
+      basis: 'inferred',
+    });
+    expect(entry(plan, 'gpu.webgl.unmaskedVendor')?.requested).toBe('Google Inc. (NVIDIA)');
+    // No script overlay in the native tier: the build reports the values itself.
+    expect(plan.scriptOverlay).toEqual([]);
+  });
+
+  it('native tier: capability groups above the host are approximate/host-limited (lower-only hooks)', () => {
+    const big = part('nvidia-rtx-5080');
+    const caps = big.data.webgl2?.d3d11;
+    if (!caps) throw new Error('fixture part has WebGL 2 caps');
+    caps.MAX_TEXTURE_SIZE = 65536;
+    const plan = planGpuMechanisms({
+      profileGpu: { backend: 'd3d11', part: big },
+      hostGpu: { vendorId: '0x10de', deviceId: '0x2c05', part: part('nvidia-rtx-5070-ti') },
+      browser: { family: 'chromium', name: 'chromium', major: 159 },
+      os: 'windows',
+      tier: 'native',
+    });
+    expect(plan.hostSuperset?.ok).toBe(false);
+    expect(entry(plan, 'gpu.webgl2')).toMatchObject({ expected: 'approximate', reason: { code: 'host-limited' } });
+    expect(entry(plan, 'gpu.webgl2')?.reason?.detail).toContain('gpu.webgl2.params.MAX_TEXTURE_SIZE');
+    expect(entry(plan, 'gpu.webgl')?.expected).toBe('exact');
+  });
+
+  it('native tier: plans without a host GPU, noting that the superset check was skipped', () => {
+    const plan = planGpuMechanisms({
+      profileGpu: { backend: 'd3d11', part: part('nvidia-rtx-5080') },
+      hostGpu: undefined,
+      browser: { family: 'chromium', name: 'chromium', major: 159 },
+      os: 'windows',
+      tier: 'native',
+    });
+    expect(plan.tier).toBe('native');
+    expect(plan.hostSuperset?.verified).toBe(false);
+    expect(plan.notes.join('\n')).toMatch(/without a host GPU/);
+    expect(entry(plan, 'gpu.webgl')?.note).toMatch(/host GPU unknown/);
+    expect(() =>
+      planGpuMechanisms({
+        profileGpu: { backend: 'd3d11', part: part('nvidia-rtx-5080') },
+        hostGpu: undefined,
+        browser: { family: 'chromium', name: 'chromium', major: 159 },
+        os: 'windows',
+        tier: 'hardware',
+      }),
+    ).toThrow(/needs the host GPU/);
   });
 
   it('renders switches and classifies WebGL parameters', () => {

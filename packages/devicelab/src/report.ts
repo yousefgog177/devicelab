@@ -13,6 +13,7 @@
  * - the engine choice and the resolved configuration with the layer of every value.
  */
 import {
+  type BrowserBuild,
   entriesFromPlan,
   type AppliedReport as FullAppliedReport,
   type ReportEntry as FullReportEntry,
@@ -29,7 +30,7 @@ import {
   type RuleFinding,
 } from '@devicelab/schema';
 import type { ConfigLayer, EngineChoice, ResolvedConfig } from './config.js';
-import type { PerformancePlan } from './perf.js';
+import type { PerfAppliedSummary, PerformancePlan } from './perf.js';
 import { profileHash } from './profile-ref.js';
 import { DEVICELAB_VERSION } from './version.js';
 
@@ -64,7 +65,8 @@ export interface AppliedReportDocument {
     browser: {
       name: string;
       version: string;
-      build: 'stock';
+      /** `stock`, or `devicelab-chromium` for devicelab's own Chromium build (docs/adr/0015). */
+      build: BrowserBuild;
       source: string;
       product?: string;
       executablePath?: string;
@@ -80,6 +82,11 @@ export interface AppliedReportDocument {
    * `executed: false`, never run by launch()), predicted GPU metrics. Its entries are merged into `entries`.
    */
   performance?: PerformancePlan;
+  /**
+   * What launch's opt-in executor (`perf: { apply: true }`) applied to the browser process: one result per job limit
+   * with the read-back, children that existed before the assignment, the job lifetime. Absent when not requested.
+   */
+  performanceApplied?: PerfAppliedSummary;
   summary: Record<ReportStatus, number>;
   /** Launching-side record of the protocol and the launch switches with the fields each serves. */
   automation: {
@@ -136,7 +143,13 @@ export interface ReportInput {
   executablePath?: string;
   warnings?: string[];
   /** The performance plan and its report entries (perf.ts `perfReportEntries`), merged into the engine's entries. */
-  performance?: { plan: PerformancePlan; entries: Record<string, FullReportEntry> };
+  performance?: {
+    plan: PerformancePlan;
+    entries: Record<string, FullReportEntry>;
+    /** Evidence of the applied job limits (perf.ts `perfEvidence`), cited by the perf entries. */
+    evidence?: EvidenceRecord[];
+    applied?: PerfAppliedSummary;
+  };
 }
 
 /** A perf entry replaces an engine entry only when the engine delegated that field to @devicelab/perf. */
@@ -175,7 +188,7 @@ export function buildReportDocument(input: ReportInput): AppliedReportDocument {
   const browser: AppliedReportDocument['engine']['browser'] = {
     name: plan.browser.name,
     version: plan.browser.version,
-    build: 'stock',
+    build: plan.browser.build ?? 'stock',
     source: plan.browser.source,
     ...(session?.engine.browser.product === undefined ? {} : { product: session.engine.browser.product }),
     ...(input.executablePath === undefined ? {} : { executablePath: input.executablePath }),
@@ -205,8 +218,9 @@ export function buildReportDocument(input: ReportInput): AppliedReportDocument {
       sources: config.sources,
     },
     entries,
-    evidence: session ? [...session.evidence] : [],
+    evidence: [...(session ? session.evidence : []), ...(input.performance?.evidence ?? [])],
     ...(input.performance ? { performance: structuredClone(input.performance.plan) } : {}),
+    ...(input.performance?.applied ? { performanceApplied: structuredClone(input.performance.applied) } : {}),
     summary: countStatuses(entries),
     automation: session?.automation ?? {
       protocol: 'cdp',

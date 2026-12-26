@@ -1,4 +1,4 @@
-DRAFT - not applied, not compiled. devicelab native-tier GPU hooks for Chromium 159.0.8154.112
+DRAFT - not applied, not compiled. envbuild native-tier GPU hooks for Chromium 159.0.8154.112
 (src 320e043c27115e490236803d38a3bac84239eff5, ANGLE a7c669049dfa4981aa817c3132148d7e765645e2,
 Dawn 0538bada48babf48af3401c0a34706536fd46a3d). See PLAN.md in this folder.
 Repo: third_party/angle (apply with git -C third_party/angle apply). Requires 0003.
@@ -31,14 +31,14 @@ index 9bb231c..4e052a8 100644
      GLsizei mOriginalDrawBufferCount;
  };
 +
-+// devicelab: lower-only application of the profile's WebGL-visible caps
-+// (EGL_PLATFORM_ANGLE_DEVICELAB_PROFILE_ANGLEX). A profile value may lower a
++// envbuild: lower-only application of the profile's WebGL-visible caps
++// (EGL_PLATFORM_ANGLE_ENVBUILD_PROFILE_ANGLEX). A profile value may lower a
 +// cap, never raise it above what the backend reports, so everything the page
 +// is told is also what ANGLE validates against (texImage2D sizes, shader
 +// resource limits, renderbuffer samples).
-+using DeviceLabProfile = std::map<std::string, std::string>;
++using EnvbuildProfile = std::map<std::string, std::string>;
 +
-+bool DeviceLabParseNumber(const DeviceLabProfile &profile, const std::string &key, double *out)
++bool EnvbuildParseNumber(const EnvbuildProfile &profile, const std::string &key, double *out)
 +{
 +    auto it = profile.find(key);
 +    if (it == profile.end() || it->second.empty())
@@ -57,83 +57,83 @@ index 9bb231c..4e052a8 100644
 +
 +// For limits where larger is better: cap = min(cap, profile).
 +template <typename T>
-+void DeviceLabLowerMax(const DeviceLabProfile &profile, const char *name, T *cap)
++void EnvbuildLowerMax(const EnvbuildProfile &profile, const char *name, T *cap)
 +{
 +    double value = 0;
-+    if (DeviceLabParseNumber(profile, std::string("cap.") + name, &value) && value >= 0 &&
++    if (EnvbuildParseNumber(profile, std::string("cap.") + name, &value) && value >= 0 &&
 +        value < static_cast<double>(*cap))
 +    {
 +        *cap = static_cast<T>(value);
 +    }
 +}
 +
-+void ApplyDeviceLabCaps(const DeviceLabProfile &profile, Caps *caps)
++void ApplyEnvbuildCaps(const EnvbuildProfile &profile, Caps *caps)
 +{
 +    if (profile.empty())
 +    {
 +        return;
 +    }
-+    // TODO(devicelab): keep this table in sync with the webgl*.params.* fields
++    // TODO(envbuild): keep this table in sync with the webgl*.params.* fields
 +    // the capture kit reads. Parameters that are not limits (RED_BITS,
 +    // SUBPIXEL_BITS, IMPLEMENTATION_COLOR_READ_*) are not touched here: they
 +    // describe formats the host really uses, and a mismatch is reported by the
 +    // capture-kit diff instead.
-+    DeviceLabLowerMax(profile, "MAX_TEXTURE_SIZE", &caps->max2DTextureSize);
-+    DeviceLabLowerMax(profile, "MAX_CUBE_MAP_TEXTURE_SIZE", &caps->maxCubeMapTextureSize);
-+    DeviceLabLowerMax(profile, "MAX_3D_TEXTURE_SIZE", &caps->max3DTextureSize);
-+    DeviceLabLowerMax(profile, "MAX_ARRAY_TEXTURE_LAYERS", &caps->maxArrayTextureLayers);
-+    DeviceLabLowerMax(profile, "MAX_RENDERBUFFER_SIZE", &caps->maxRenderbufferSize);
-+    DeviceLabLowerMax(profile, "MAX_VIEWPORT_DIMS", &caps->maxViewportWidth);
-+    DeviceLabLowerMax(profile, "MAX_VIEWPORT_DIMS", &caps->maxViewportHeight);
-+    DeviceLabLowerMax(profile, "MAX_SAMPLES", &caps->maxSamples);
-+    DeviceLabLowerMax(profile, "MAX_COLOR_ATTACHMENTS", &caps->maxColorAttachments);
-+    DeviceLabLowerMax(profile, "MAX_DRAW_BUFFERS", &caps->maxDrawBuffers);
-+    DeviceLabLowerMax(profile, "MAX_VERTEX_ATTRIBS", &caps->maxVertexAttributes);
-+    DeviceLabLowerMax(profile, "MAX_VERTEX_UNIFORM_VECTORS", &caps->maxVertexUniformVectors);
-+    DeviceLabLowerMax(profile, "MAX_FRAGMENT_UNIFORM_VECTORS", &caps->maxFragmentUniformVectors);
-+    DeviceLabLowerMax(profile, "MAX_VARYING_VECTORS", &caps->maxVaryingVectors);
-+    DeviceLabLowerMax(profile, "MAX_VARYING_COMPONENTS", &caps->maxVaryingComponents);
-+    DeviceLabLowerMax(profile, "MAX_VERTEX_UNIFORM_COMPONENTS",
++    EnvbuildLowerMax(profile, "MAX_TEXTURE_SIZE", &caps->max2DTextureSize);
++    EnvbuildLowerMax(profile, "MAX_CUBE_MAP_TEXTURE_SIZE", &caps->maxCubeMapTextureSize);
++    EnvbuildLowerMax(profile, "MAX_3D_TEXTURE_SIZE", &caps->max3DTextureSize);
++    EnvbuildLowerMax(profile, "MAX_ARRAY_TEXTURE_LAYERS", &caps->maxArrayTextureLayers);
++    EnvbuildLowerMax(profile, "MAX_RENDERBUFFER_SIZE", &caps->maxRenderbufferSize);
++    EnvbuildLowerMax(profile, "MAX_VIEWPORT_DIMS", &caps->maxViewportWidth);
++    EnvbuildLowerMax(profile, "MAX_VIEWPORT_DIMS", &caps->maxViewportHeight);
++    EnvbuildLowerMax(profile, "MAX_SAMPLES", &caps->maxSamples);
++    EnvbuildLowerMax(profile, "MAX_COLOR_ATTACHMENTS", &caps->maxColorAttachments);
++    EnvbuildLowerMax(profile, "MAX_DRAW_BUFFERS", &caps->maxDrawBuffers);
++    EnvbuildLowerMax(profile, "MAX_VERTEX_ATTRIBS", &caps->maxVertexAttributes);
++    EnvbuildLowerMax(profile, "MAX_VERTEX_UNIFORM_VECTORS", &caps->maxVertexUniformVectors);
++    EnvbuildLowerMax(profile, "MAX_FRAGMENT_UNIFORM_VECTORS", &caps->maxFragmentUniformVectors);
++    EnvbuildLowerMax(profile, "MAX_VARYING_VECTORS", &caps->maxVaryingVectors);
++    EnvbuildLowerMax(profile, "MAX_VARYING_COMPONENTS", &caps->maxVaryingComponents);
++    EnvbuildLowerMax(profile, "MAX_VERTEX_UNIFORM_COMPONENTS",
 +                     &caps->maxShaderUniformComponents[ShaderType::Vertex]);
-+    DeviceLabLowerMax(profile, "MAX_FRAGMENT_UNIFORM_COMPONENTS",
++    EnvbuildLowerMax(profile, "MAX_FRAGMENT_UNIFORM_COMPONENTS",
 +                     &caps->maxShaderUniformComponents[ShaderType::Fragment]);
-+    DeviceLabLowerMax(profile, "MAX_VERTEX_UNIFORM_BLOCKS",
++    EnvbuildLowerMax(profile, "MAX_VERTEX_UNIFORM_BLOCKS",
 +                     &caps->maxShaderUniformBlocks[ShaderType::Vertex]);
-+    DeviceLabLowerMax(profile, "MAX_FRAGMENT_UNIFORM_BLOCKS",
++    EnvbuildLowerMax(profile, "MAX_FRAGMENT_UNIFORM_BLOCKS",
 +                     &caps->maxShaderUniformBlocks[ShaderType::Fragment]);
-+    DeviceLabLowerMax(profile, "MAX_COMBINED_UNIFORM_BLOCKS", &caps->maxCombinedUniformBlocks);
-+    DeviceLabLowerMax(profile, "MAX_UNIFORM_BUFFER_BINDINGS", &caps->maxUniformBufferBindings);
-+    DeviceLabLowerMax(profile, "MAX_UNIFORM_BLOCK_SIZE", &caps->maxUniformBlockSize);
-+    DeviceLabLowerMax(profile, "MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS",
++    EnvbuildLowerMax(profile, "MAX_COMBINED_UNIFORM_BLOCKS", &caps->maxCombinedUniformBlocks);
++    EnvbuildLowerMax(profile, "MAX_UNIFORM_BUFFER_BINDINGS", &caps->maxUniformBufferBindings);
++    EnvbuildLowerMax(profile, "MAX_UNIFORM_BLOCK_SIZE", &caps->maxUniformBlockSize);
++    EnvbuildLowerMax(profile, "MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS",
 +                     &caps->maxCombinedShaderUniformComponents[ShaderType::Vertex]);
-+    DeviceLabLowerMax(profile, "MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS",
++    EnvbuildLowerMax(profile, "MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS",
 +                     &caps->maxCombinedShaderUniformComponents[ShaderType::Fragment]);
-+    DeviceLabLowerMax(profile, "MAX_TEXTURE_IMAGE_UNITS",
++    EnvbuildLowerMax(profile, "MAX_TEXTURE_IMAGE_UNITS",
 +                     &caps->maxShaderTextureImageUnits[ShaderType::Fragment]);
-+    DeviceLabLowerMax(profile, "MAX_VERTEX_TEXTURE_IMAGE_UNITS",
++    EnvbuildLowerMax(profile, "MAX_VERTEX_TEXTURE_IMAGE_UNITS",
 +                     &caps->maxShaderTextureImageUnits[ShaderType::Vertex]);
-+    DeviceLabLowerMax(profile, "MAX_COMBINED_TEXTURE_IMAGE_UNITS",
++    EnvbuildLowerMax(profile, "MAX_COMBINED_TEXTURE_IMAGE_UNITS",
 +                     &caps->maxCombinedTextureImageUnits);
-+    DeviceLabLowerMax(profile, "MAX_VERTEX_OUTPUT_COMPONENTS", &caps->maxVertexOutputComponents);
-+    DeviceLabLowerMax(profile, "MAX_FRAGMENT_INPUT_COMPONENTS", &caps->maxFragmentInputComponents);
-+    DeviceLabLowerMax(profile, "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS",
++    EnvbuildLowerMax(profile, "MAX_VERTEX_OUTPUT_COMPONENTS", &caps->maxVertexOutputComponents);
++    EnvbuildLowerMax(profile, "MAX_FRAGMENT_INPUT_COMPONENTS", &caps->maxFragmentInputComponents);
++    EnvbuildLowerMax(profile, "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS",
 +                     &caps->maxTransformFeedbackInterleavedComponents);
-+    DeviceLabLowerMax(profile, "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS",
++    EnvbuildLowerMax(profile, "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS",
 +                     &caps->maxTransformFeedbackSeparateAttributes);
-+    DeviceLabLowerMax(profile, "MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS",
++    EnvbuildLowerMax(profile, "MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS",
 +                     &caps->maxTransformFeedbackSeparateComponents);
-+    DeviceLabLowerMax(profile, "MAX_ELEMENT_INDEX", &caps->maxElementIndex);
-+    DeviceLabLowerMax(profile, "MAX_ELEMENTS_INDICES", &caps->maxElementsIndices);
-+    DeviceLabLowerMax(profile, "MAX_ELEMENTS_VERTICES", &caps->maxElementsVertices);
-+    DeviceLabLowerMax(profile, "MAX_PROGRAM_TEXEL_OFFSET", &caps->maxProgramTexelOffset);
-+    DeviceLabLowerMax(profile, "MAX_TEXTURE_LOD_BIAS", &caps->maxLODBias);
-+    DeviceLabLowerMax(profile, "MAX_TEXTURE_MAX_ANISOTROPY_EXT", &caps->maxTextureAnisotropy);
-+    DeviceLabLowerMax(profile, "ALIASED_POINT_SIZE_RANGE", &caps->maxAliasedPointSize);
-+    DeviceLabLowerMax(profile, "ALIASED_LINE_WIDTH_RANGE", &caps->maxAliasedLineWidth);
++    EnvbuildLowerMax(profile, "MAX_ELEMENT_INDEX", &caps->maxElementIndex);
++    EnvbuildLowerMax(profile, "MAX_ELEMENTS_INDICES", &caps->maxElementsIndices);
++    EnvbuildLowerMax(profile, "MAX_ELEMENTS_VERTICES", &caps->maxElementsVertices);
++    EnvbuildLowerMax(profile, "MAX_PROGRAM_TEXEL_OFFSET", &caps->maxProgramTexelOffset);
++    EnvbuildLowerMax(profile, "MAX_TEXTURE_LOD_BIAS", &caps->maxLODBias);
++    EnvbuildLowerMax(profile, "MAX_TEXTURE_MAX_ANISOTROPY_EXT", &caps->maxTextureAnisotropy);
++    EnvbuildLowerMax(profile, "ALIASED_POINT_SIZE_RANGE", &caps->maxAliasedPointSize);
++    EnvbuildLowerMax(profile, "ALIASED_LINE_WIDTH_RANGE", &caps->maxAliasedLineWidth);
 +
 +    // Smaller (more negative) is better for MIN_PROGRAM_TEXEL_OFFSET.
 +    double minTexelOffset = 0;
-+    if (DeviceLabParseNumber(profile, "cap.MIN_PROGRAM_TEXEL_OFFSET", &minTexelOffset) &&
++    if (EnvbuildParseNumber(profile, "cap.MIN_PROGRAM_TEXEL_OFFSET", &minTexelOffset) &&
 +        minTexelOffset <= 0 && minTexelOffset > caps->minProgramTexelOffset)
 +    {
 +        caps->minProgramTexelOffset = static_cast<GLint>(minTexelOffset);
@@ -143,7 +143,7 @@ index 9bb231c..4e052a8 100644
 +    // backend's value, so buffers the page aligns to the profile value are
 +    // also aligned for the backend.
 +    double uboAlignment = 0;
-+    if (DeviceLabParseNumber(profile, "cap.UNIFORM_BUFFER_OFFSET_ALIGNMENT", &uboAlignment) &&
++    if (EnvbuildParseNumber(profile, "cap.UNIFORM_BUFFER_OFFSET_ALIGNMENT", &uboAlignment) &&
 +        caps->uniformBufferOffsetAlignment > 0 &&
 +        uboAlignment > caps->uniformBufferOffsetAlignment &&
 +        static_cast<GLint>(uboAlignment) % caps->uniformBufferOffsetAlignment == 0)
@@ -181,7 +181,7 @@ index 9bb231c..4e052a8 100644
 +            continue;
 +        }
 +        GLint rangeMin = 0, rangeMax = 0, bits = 0;
-+        // TODO(devicelab): use a stricter parser than sscanf.
++        // TODO(envbuild): use a stricter parser than sscanf.
 +        if (sscanf(it->second.c_str(), "%d,%d,%d", &rangeMin, &rangeMax, &bits) != 3)
 +        {
 +            continue;
@@ -192,9 +192,9 @@ index 9bb231c..4e052a8 100644
 +    }
 +}
 +
-+// devicelab: lower-only clamp of the per-format sample counts
++// envbuild: lower-only clamp of the per-format sample counts
 +// (keys "samples.0x<internal format>" = "8,4,2,1").
-+void ApplyDeviceLabSampleCounts(const DeviceLabProfile &profile,
++void ApplyEnvbuildSampleCounts(const EnvbuildProfile &profile,
 +                               GLenum sizedInternalFormat,
 +                               TextureCaps *formatCaps)
 +{
@@ -207,7 +207,7 @@ index 9bb231c..4e052a8 100644
 +    auto it = profile.find(key.str());
 +    if (it == profile.end())
 +    {
-+        // TODO(devicelab): decide whether formats absent from the profile keep
++        // TODO(envbuild): decide whether formats absent from the profile keep
 +        // the host's sample counts (current behaviour) or lose multisampling.
 +        return;
 +    }
@@ -231,9 +231,9 @@ index 9bb231c..4e052a8 100644
          getShareGroup()->getFrameCaptureShared()->determineMemoryProtectionSupport(this);
      }
  
-+    // devicelab: clamp to the profile (lower only). After the implementation
++    // envbuild: clamp to the profile (lower only). After the implementation
 +    // limits and the capture limits above, before PLS caps are derived below.
-+    ApplyDeviceLabCaps(mDisplay->getState().devicelabProfile, caps);
++    ApplyEnvbuildCaps(mDisplay->getState().envbuildProfile, caps);
 +
      // Disable support for OES_get_program_binary
      if (mDisplay->getFrontendFeatures().disableProgramBinary.enabled)
@@ -242,10 +242,10 @@ index 9bb231c..4e052a8 100644
          formatCaps.blendable = formatCaps.blendable &&
                                 formatInfo.blendSupport(getClientVersion(), mState.getExtensions());
  
-+        // devicelab: per-format sample counts from the profile (lower only).
++        // envbuild: per-format sample counts from the profile (lower only).
 +        // Done before MAX_SAMPLES is derived from the required formats below,
 +        // so MAX_SAMPLES and getInternalformatParameter(GL_SAMPLES) agree.
-+        ApplyDeviceLabSampleCounts(mDisplay->getState().devicelabProfile, sizedInternalFormat,
++        ApplyEnvbuildSampleCounts(mDisplay->getState().envbuildProfile, sizedInternalFormat,
 +                                  &formatCaps);
 +
          const bool isIntColorFormat = formatInfo.isInt() && formatInfo.stencilBits == 0;

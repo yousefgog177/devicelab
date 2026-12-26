@@ -10,7 +10,15 @@ import { hostPlatform } from '../acquisition/platform.js';
 import { PINNED } from '../data/index.js';
 import { DeviceLabError } from '../errors.js';
 import { fullProfileFromResolved, isResolvedProfile } from '../profile.js';
-import type { ChromiumBrowserName, FullProfile, GraphicsPlanner, HostInfo, LaunchPlan, SwitchSpec } from '../types.js';
+import type {
+  BrowserBuild,
+  ChromiumBrowserName,
+  FullProfile,
+  GraphicsPlanner,
+  HostInfo,
+  LaunchPlan,
+  SwitchSpec,
+} from '../types.js';
 import { PlanBuilder } from './builder.js';
 import { planChromiumFields } from './chromium.js';
 import { planFirefoxLaunch } from './firefox.js';
@@ -38,10 +46,29 @@ export interface PlanOptions {
   enableAutomationSwitch?: boolean;
   /**
    * The browser binary that actually runs, when it is not the profile's resolved build (for example a local install
-   * given by `executablePath` at another version). When it differs from the profile's browser, the profile's user
-   * agent and client hints are generated and sent with `Emulation.setUserAgentOverride`.
+   * given by `executablePath` at another version). When it is another browser or major, the profile's user agent and
+   * client hints are generated and sent with `Emulation.setUserAgentOverride`; another build of the same major keeps
+   * the browser's own values (an override would replace the real platformVersion with a placeholder) and the entry is
+   * `approximate` / `version-mismatch`.
    */
-  hostBrowser?: { name: ChromiumBrowserName; version: string };
+  hostBrowser?: {
+    name: ChromiumBrowserName;
+    version: string;
+    /** The Chromium major of the running build, when its version does not carry it (Brave: `159.1.101.68` -> 159). */
+    chromiumMajor?: number;
+  };
+  /**
+   * The build of the executable (default `stock`). `devicelab-chromium` (docs/adr/0015) plans the GPU in the `native`
+   * tier: the build reads the profile GPU from `--envbuild-gpu-profile` (@devicelab/graphics
+   * `CHROMIUM_GPU_PROFILE_SWITCH`). The build is Chromium-branded, so unless `hostBrowser` says otherwise it runs as
+   * `chromium` at the profile's version, and a profile of another Chromium browser gets a generated user agent.
+   */
+  build?: BrowserBuild;
+  /**
+   * How the profile's cameras, microphones and speakers are presented (default `virtual`: OS-level virtual devices from
+   * @devicelab/vdev). `fake` opts in to Chromium's fake capture devices, reported `simulated` (ADR 0010).
+   */
+  mediaDevices?: 'virtual' | 'fake';
 }
 
 export const USER_DATA_DIR_PLACEHOLDER = '<session-root>/user-data';
@@ -61,6 +88,16 @@ export function planLaunch(input: FullProfile | ResolvedProfile, options: PlanOp
     warnings,
     ...(options.executablePath ? { executablePath: options.executablePath } : {}),
   });
+  const build = options.build ?? 'stock';
+  if (build === 'devicelab-chromium') {
+    if (browser.family !== 'chromium') {
+      throw new DeviceLabError(
+        'EB_PROFILE_INVALID',
+        `the devicelab Chromium build cannot run a ${browser.name} profile; use a Chromium-family profile`,
+      );
+    }
+    browser.build = build;
+  }
   if (browser.family === 'gecko') {
     return planFirefoxLaunch(profile, browser, {
       host,
@@ -112,12 +149,18 @@ export function planLaunch(input: FullProfile | ResolvedProfile, options: PlanOp
     expected: 'exact',
   });
 
+  if (options.hostBrowser?.name === browser.name && options.hostBrowser.version !== browser.version) {
+    browser.runningVersion = options.hostBrowser.version;
+  }
+  const hostBrowser =
+    options.hostBrowser ??
+    (build === 'devicelab-chromium' ? { name: 'chromium' as const, version: browser.version } : undefined);
   planUserAgent(b, profile, host, {
     browser,
     ...(options.headless ? { headless: true } : {}),
-    ...(options.hostBrowser ? { hostBrowser: options.hostBrowser } : {}),
+    ...(hostBrowser ? { hostBrowser } : {}),
   });
-  planChromiumFields(b, profile, host);
+  planChromiumFields(b, profile, host, options.mediaDevices ? { mediaDevices: options.mediaDevices } : {});
 
   // GPU: from the graphics planner.
   const gpu = planGpu(b, profile, host, browser, options.graphics ?? defaultGraphics);

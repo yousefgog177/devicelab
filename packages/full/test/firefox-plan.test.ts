@@ -237,3 +237,16 @@ describe('Firefox 162 on Linux', () => {
     expect(entry(p, 'os.name')).toMatchObject({ expected: 'unsupported', reason: { code: 'host-limited' } });
   });
 });
+
+describe('Firefox: a geolocation route', () => {
+  it('is delegated to the run-time replayer instead of sending an empty position', () => {
+    const p = planLaunch(win11FirefoxProfile({ devices: { geolocation: { route: 'fixtures/walk.gpx' } } }), {
+      host: windowsHostOther,
+    });
+    expect(p.firefox?.bidi.some((c) => c.method === 'emulation.setGeolocationOverride')).toBe(false);
+    expect(p.entries.find((e) => e.field === 'devices.geolocation')).toMatchObject({
+      mechanism: 'host',
+      delegatedTo: '@devicelab/vdev',
+    });
+  });
+});
