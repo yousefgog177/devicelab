@@ -4,7 +4,7 @@
   "generated": "2026-12-26",
   "profile": {
     "id": "win11-26200-chrome-core-i7-1165g7-1080p",
-    "hash": "sha256:b0aef78776ae71992566d062b658c7f73bd343ae4c7ce83046c6b29942b1a331",
+    "hash": "sha256:bea8eaf9b19b18ad5e7ac2c63bd7c2b15efc1bfd52acba4365edaf6eba428ba8",
     "browser": "chrome"
   },
   "engines": {
@@ -12,10 +12,10 @@
       "label": "full (planned)",
       "verified": false,
       "counts": {
-        "exact": 50,
+        "exact": 49,
         "close": 0,
         "reported": 96,
-        "approximate": 21,
+        "approximate": 22,
         "simulated": 0,
         "unsupported": 3
       },
@@ -936,10 +936,9 @@
         },
         "input.keyboardLayout": {
           "area": "input",
-          "status": "exact",
-          "reportStatus": "approximate",
-          "reason": "no-evidence",
-          "mechanism": "host",
+          "status": "approximate",
+          "reason": "mechanism-limited",
+          "mechanism": "script-override",
           "basis": "authored"
         },
         "input.pointer": {
@@ -1170,12 +1169,12 @@
       "label": "lite",
       "verified": true,
       "counts": {
-        "exact": 10,
+        "exact": 11,
         "close": 0,
-        "reported": 99,
-        "approximate": 6,
+        "reported": 100,
+        "approximate": 10,
         "simulated": 0,
-        "unsupported": 42
+        "unsupported": 39
       },
       "cells": {
         "area.canvas2d": {
@@ -1191,6 +1190,20 @@
           "reason": "no-mechanism",
           "mechanism": "none",
           "basis": "none"
+        },
+        "area.fetch": {
+          "area": "surface-engine",
+          "status": "approximate",
+          "reason": "mechanism-limited",
+          "mechanism": "implementation",
+          "basis": "authored"
+        },
+        "area.frames": {
+          "area": "surface-engine",
+          "status": "approximate",
+          "reason": "mechanism-limited",
+          "mechanism": "implementation",
+          "basis": "authored"
         },
         "area.layout": {
           "area": "surface-engine",
@@ -1226,6 +1239,13 @@
           "reason": "no-mechanism",
           "mechanism": "none",
           "basis": "none"
+        },
+        "area.windows": {
+          "area": "surface-engine",
+          "status": "approximate",
+          "reason": "mechanism-limited",
+          "mechanism": "implementation",
+          "basis": "authored"
         },
         "area.workers": {
           "area": "surface-engine",
@@ -1264,9 +1284,8 @@
         },
         "browser.settings.doNotTrack": {
           "area": "browser-settings",
-          "status": "unsupported",
-          "reason": "no-mechanism",
-          "mechanism": "none",
+          "status": "exact",
+          "mechanism": "implementation",
           "basis": "authored"
         },
         "browser.settings.energySaver": {
@@ -1951,9 +1970,9 @@
         },
         "input.keyboardLayout": {
           "area": "input",
-          "status": "unsupported",
-          "reason": "no-mechanism",
-          "mechanism": "none",
+          "status": "approximate",
+          "reason": "mechanism-limited",
+          "mechanism": "implementation",
           "basis": "authored"
         },
         "input.pen": {
@@ -2094,9 +2113,8 @@
         },
         "permissions.prompts": {
           "area": "permissions",
-          "status": "unsupported",
-          "reason": "no-mechanism",
-          "mechanism": "none",
+          "status": "reported",
+          "mechanism": "implementation",
           "basis": "authored"
         },
         "surface.builtins": {

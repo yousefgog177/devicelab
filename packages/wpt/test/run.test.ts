@@ -90,6 +90,16 @@ describe('lite session on the fixture tree', () => {
     const again = await lite.run(`${server.origin}/suite/pass-fail.html`, 5_000);
     expect(again.kind === 'ran' && again.subtests.length).toBe(2);
   }, 30_000);
+
+  it('keeps running when a page rejection escapes to the process, and notes it on the test', async () => {
+    const t = await lite.run(`${server.origin}/escape/unhandled-rejection.html`, 5_000);
+    expect(summary(t)).toEqual({ harness: 'OK', subtests: [['runs after the rejection', 'PASS']] });
+    // the rejection is reported to the process asynchronously; give it a turn before the next test reads it
+    await new Promise((r) => setTimeout(r, 50));
+    const next = await lite.run(`${server.origin}/escape/unhandled-rejection.html`, 5_000);
+    const notes = [t, next].map((o) => (o.kind === 'ran' ? o.harnessMessage : null));
+    expect(notes.some((m) => m?.includes('lite: 1 error escaped the page (fixture rejection)'))).toBe(true);
+  }, 30_000);
 });
 
 describe.skipIf(!E2E || !existsSync(EDGE))('full mode on the installed Microsoft Edge (DEVICELAB_E2E=1)', () => {

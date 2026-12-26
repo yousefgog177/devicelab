@@ -20,6 +20,8 @@ export interface RunOptions extends DiscoverOptions {
   root: string;
   /** Only tests whose id contains one of these strings (default: all). */
   filter?: readonly string[];
+  /** Leaves out tests whose id contains one of these strings (after `filter`). */
+  exclude?: readonly string[];
   /** Scales the runner's timeouts (default 1; see `testTimeoutMs`). */
   timeoutMultiplier?: number;
   /** Called after each test, for progress output. */
@@ -49,11 +51,13 @@ export async function runEngine(
   return { engine: driver.engine, label: driver.label, outcomes };
 }
 
-/** Discovers the tests, applies `filter`. */
+/** Discovers the tests, applies `filter`, then `exclude`. */
 export function selectTests(options: RunOptions): WptTest[] {
   const all = discoverTests(options.root, options);
   const f = options.filter;
-  return f?.length ? all.filter((t) => f.some((s) => t.id.includes(s))) : all;
+  const x = options.exclude;
+  const kept = f?.length ? all.filter((t) => f.some((s) => t.id.includes(s))) : all;
+  return x?.length ? kept.filter((t) => !x.some((s) => t.id.includes(s))) : kept;
 }
 
 /**

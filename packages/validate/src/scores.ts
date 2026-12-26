@@ -13,6 +13,7 @@
  */
 import type { Fidelity } from '@devicelab/schema';
 import type { CaptureResult, FieldResult, GpuCompareReport, GpuLayer, LayerScore } from './gpu/types.js';
+import { type ParityBar, type ParityBarConditionId, type ParityBarInputs, parityBar } from './parity-bar.js';
 import {
   type BootstrapStratum,
   effectiveN,
@@ -24,6 +25,8 @@ import {
   Z_95,
 } from './stats.js';
 import { round } from './util.js';
+
+export * from './parity-bar.js';
 
 // ---------------------------------------------------------------------------------------------------------------
 // Checks and weighted pass rates
@@ -273,109 +276,25 @@ export const PARITY_AREA_CHECKS: Readonly<Record<ParityArea, string>> = {
   'developer-experience': 'Contract tests, the accessibility tree, the report, DevTools',
 };
 
-/**
- * Measured inputs of the parity bar (plans/08 "Engines, profiles and terms"). Each is undefined until its suite exists:
- * the probe comparison (lite vs full), WPT agreement, reference-suite geometry and screenshots, the interaction
- * suite's event logs, the network lab, and the bug tracker.
- */
-export interface ParityBarInputs {
-  /** Share of probe values equal between lite and full mode. Bar: 100%. */
-  probeMatchRate?: number;
-  /** Agreement with full mode on the included web-platform-tests. Bar: ≥ 99%. */
-  wptAgreement?: number;
-  /** Share of reference-suite elements whose geometry is within 1 CSS px. Bar: ≥ 99.5%. */
-  geometryWithin1pxRate?: number;
-  /** Share of reference pages whose screenshots are within threshold. Bar: ≥ 98%. */
-  screenshotPassRate?: number;
-  /** Event-order logs identical on the interaction suite. */
-  eventLogsIdentical?: boolean;
-  /** Identical outcomes on every network lab scenario. */
-  netlabIdentical?: boolean;
-  /** Open high-severity parity bugs. Bar: 0. */
-  openHighSeverityParityBugs?: number;
-}
-
-export type ParityBarConditionId =
-  'probe' | 'wpt' | 'geometry' | 'screenshots' | 'events' | 'netlab' | 'high-severity-bugs';
-
-export interface ParityBarCondition {
-  id: ParityBarConditionId;
-  requirement: string;
-  value: number | boolean | null;
-  /** null while the input has not been measured. */
-  met: boolean | null;
-}
-
-export interface ParityBar {
-  conditions: ParityBarCondition[];
-  met: number;
-  total: number;
-  /** All seven conditions met: full mode becomes optional for the profile. */
-  meetsBar: boolean;
-}
-
-/** Evaluates the seven parity-bar conditions (plans/08 "Parity bar"). */
-export function parityBar(inputs: ParityBarInputs): ParityBar {
-  const atLeast = (v: number | undefined, t: number) => (v === undefined ? null : v >= t);
-  const conditions: ParityBarCondition[] = [
-    {
-      id: 'probe',
-      requirement: '100% of probe values match',
-      value: inputs.probeMatchRate ?? null,
-      met: atLeast(inputs.probeMatchRate, 1),
-    },
-    {
-      id: 'wpt',
-      requirement: '≥ 99% agreement with full mode on the included WPT',
-      value: inputs.wptAgreement ?? null,
-      met: atLeast(inputs.wptAgreement, 0.99),
-    },
-    {
-      id: 'geometry',
-      requirement: 'geometry within 1 CSS px on ≥ 99.5% of reference elements',
-      value: inputs.geometryWithin1pxRate ?? null,
-      met: atLeast(inputs.geometryWithin1pxRate, 0.995),
-    },
-    {
-      id: 'screenshots',
-      requirement: 'screenshots within threshold on ≥ 98% of reference pages',
-      value: inputs.screenshotPassRate ?? null,
-      met: atLeast(inputs.screenshotPassRate, 0.98),
-    },
-    {
-      id: 'events',
-      requirement: 'identical event-order logs on the interaction suite',
-      value: inputs.eventLogsIdentical ?? null,
-      met: inputs.eventLogsIdentical ?? null,
-    },
-    {
-      id: 'netlab',
-      requirement: 'identical outcomes on every network lab scenario',
-      value: inputs.netlabIdentical ?? null,
-      met: inputs.netlabIdentical ?? null,
-    },
-    {
-      id: 'high-severity-bugs',
-      requirement: 'no open high-severity parity bug',
-      value: inputs.openHighSeverityParityBugs ?? null,
-      met: inputs.openHighSeverityParityBugs === undefined ? null : inputs.openHighSeverityParityBugs === 0,
-    },
-  ];
-  const met = conditions.filter((c) => c.met === true).length;
-  return { conditions, met, total: conditions.length, meetsBar: met === conditions.length };
-}
-
 export interface ParityResult extends WeightedScore<ParityArea> {
   bar: ParityBar;
 }
 
-/** P(p) with its areas, interval and the parity bar side by side (plans/08: the dashboard shows both). */
+/**
+ * P(p) with its areas, interval and the parity bar side by side (plans/08: the dashboard shows both). Bar condition 8
+ * (coverage) is taken from the score's areas unless `bar.coverage` is given: 0 for an area with no checks, null for
+ * an area whose defined checks are unknown.
+ */
 export function parityScore(
   checks: readonly Check<ParityArea>[],
   bar: ParityBarInputs = {},
   options: ScoreOptions<ParityArea> = {},
+  notes: Partial<Record<ParityBarConditionId, string>> = {},
 ): ParityResult {
-  return { ...weightedScore(PARITY_WEIGHTS, checks, PARITY_WEIGHTS_VERSION, options), bar: parityBar(bar) };
+  const score = weightedScore(PARITY_WEIGHTS, checks, PARITY_WEIGHTS_VERSION, options);
+  const coverage =
+    bar.coverage ?? Object.fromEntries(score.areas.map((a) => [a.area, a.checks === 0 ? 0 : a.coverage] as const));
+  return { ...score, bar: parityBar({ ...bar, coverage }, notes) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------

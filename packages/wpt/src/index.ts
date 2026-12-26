@@ -40,9 +40,12 @@ export {
   buildWptReport,
   type EngineInfo,
   METHOD,
+  WPT_DEFAULT_INCLUDE,
   WPT_REPOSITORY,
+  WPT_RUN_PROTOCOL,
   type WptReportDocument,
   type WptReportInput,
+  type WptRunProtocol,
   wptMarkdown,
 } from './report.js';
 export { READ_RESULTS_EXPRESSION, RESULT_GLOBAL, TESTHARNESS_REPORT_JS } from './report-script.js';

@@ -1,6 +1,6 @@
 # Capability matrix
 
-Generated 2026-12-26 by `devicelab report matrix` (`capabilityMatrix` in `packages/validate`). For each profile and engine: which report fields devicelab delivers and at what status, with the reason codes behind every `approximate` and `unsupported` cell. 33 profiles (every composed profile except the base profiles), 225 report fields in 18 areas.
+Generated 2026-12-26 by `devicelab report matrix` (`capabilityMatrix` in `packages/validate`). For each profile and engine: which report fields devicelab delivers and at what status, with the reason codes behind every `approximate` and `unsupported` cell. 33 profiles (every composed profile except the base profiles), 233 report fields in 18 areas.
 
 > **full (planned): planned, not verified.** These columns come from dry runs: no browser was started and nothing was read back. They show what the launch plan expects (the entry's `expected` status). In the applied report itself every planned `exact` entry is `approximate` with reason `no-evidence` until a session reads it back (ADR 0010 §2). A planned `exact` is a claim about the mechanism, not a measurement.
 
@@ -20,7 +20,7 @@ Fields that an engine does not report for a profile have no cell (`-`, or "not r
 
 ### full (planned)
 
-33 profiles, 4978 cells (field x profile). Top reason codes: `unknown-input` (200), `host-limited` (168), `no-mechanism` (39). Planned, not verified: the table counts the expected statuses; the planned reports themselves give reported 2973, approximate 1915, unsupported 90.
+33 profiles, 5075 cells (field x profile). Top reason codes: `unknown-input` (200), `host-limited` (192), `no-mechanism` (39). Planned, not verified: the table counts the expected statuses; the planned reports themselves give reported 3048, approximate 1937, unsupported 90.
 
 | Area | Fields reported | exact | close | reported | approximate | simulated | unsupported | Top reason codes |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
@@ -28,8 +28,8 @@ Fields that an engine does not report for a profile have no cell (`-`, or "not r
 | Browser settings | 14/14 | 375 | 0 | 0 | 0 | 0 | 6 | `no-mechanism` (4), `not-applied` (2) |
 | Display | 7/10 | 102 | 0 | 1 | 0 | 0 | 31 | `no-mechanism` (31) |
 | Locale and time zone | 2/2 | 66 | 0 | 0 | 0 | 0 | 0 | - |
-| Theme and media queries | 7/8 | 226 | 0 | 0 | 2 | 0 | 0 | `mechanism-limited` (2) |
-| Input | 5/5 | 130 | 0 | 0 | 0 | 0 | 4 | `not-applied` (4) |
+| Theme and media queries | 8/9 | 227 | 0 | 0 | 2 | 0 | 0 | `mechanism-limited` (2) |
+| Input | 5/5 | 99 | 0 | 3 | 28 | 0 | 4 | `mechanism-limited` (28), `not-applied` (4) |
 | CPU and memory | 4/4 | 45 | 0 | 2 | 0 | 0 | 0 | - |
 | Performance shaping | 11/11 | 70 | 0 | 90 | 3 | 0 | 37 | `no-evidence` (31), `unknown-input` (7), `no-mechanism` (2) |
 | Fonts | 3/4 | 32 | 0 | 0 | 2 | 0 | 0 | `browser-modified` (2) |
@@ -39,54 +39,54 @@ Fields that an engine does not report for a profile have no cell (`-`, or "not r
 | WebGL | 35/35 | 0 | 0 | 972 | 0 | 0 | 0 | - |
 | WebGL 2 | 60/60 | 0 | 0 | 1664 | 0 | 0 | 0 | - |
 | WebGPU | 11/12 | 0 | 0 | 220 | 76 | 0 | 0 | `unknown-input` (76) |
-| GPU rendering and video | 5/6 | 0 | 0 | 24 | 112 | 0 | 0 | `host-limited` (112) |
-| Platform surface and engine areas | 0/12 | 0 | 0 | 0 | 0 | 0 | 0 | - |
+| GPU rendering and video | 9/10 | 0 | 0 | 96 | 136 | 0 | 0 | `host-limited` (136) |
+| Platform surface and engine areas | 0/15 | 0 | 0 | 0 | 0 | 0 | 0 | - |
 | Automation and session | 1/2 | 33 | 0 | 0 | 0 | 0 | 0 | - |
-| **All areas** | | 1547 | 0 | 2973 | 368 | 0 | 90 | `unknown-input` (200), `host-limited` (168), `no-mechanism` (39) |
+| **All areas** | | 1517 | 0 | 3048 | 420 | 0 | 90 | `unknown-input` (200), `host-limited` (192), `no-mechanism` (39) |
 
 <details><summary>Per profile</summary>
 
 | Profile | Cells | exact | close | reported | approximate | simulated | unsupported |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| example-win11-edge-rtx5070ti-1440p | 173 | 52 | 0 | 106 | 13 | 0 | 2 |
-| example-win11-edge-rtx5070ti-1440p-full | 173 | 53 | 0 | 105 | 13 | 0 | 2 |
-| ubuntu-24-04-chrome-1080p | 46 | 44 | 0 | 0 | 0 | 0 | 2 |
-| ubuntu-24-04-chrome-1440p | 46 | 44 | 0 | 0 | 0 | 0 | 2 |
-| ubuntu-24-04-chrome-4k | 46 | 44 | 0 | 0 | 0 | 0 | 2 |
+| example-win11-edge-rtx5070ti-1440p | 177 | 51 | 0 | 109 | 15 | 0 | 2 |
+| example-win11-edge-rtx5070ti-1440p-full | 178 | 53 | 0 | 108 | 15 | 0 | 2 |
+| ubuntu-24-04-chrome-1080p | 46 | 43 | 0 | 1 | 0 | 0 | 2 |
+| ubuntu-24-04-chrome-1440p | 46 | 43 | 0 | 1 | 0 | 0 | 2 |
+| ubuntu-24-04-chrome-4k | 46 | 43 | 0 | 1 | 0 | 0 | 2 |
 | ubuntu-24-04-firefox-1080p | 51 | 38 | 0 | 0 | 1 | 0 | 12 |
-| win11-26100-chrome-core-ultra7-155h-1080p | 170 | 49 | 0 | 96 | 22 | 0 | 3 |
-| win11-26100-chrome-rtx5060ti-1440p | 169 | 46 | 0 | 109 | 12 | 0 | 2 |
-| win11-26100-chrome-rtx5070-1080p | 169 | 46 | 0 | 109 | 12 | 0 | 2 |
-| win11-26100-chrome-rtx5070ti-1080p | 164 | 46 | 0 | 104 | 12 | 0 | 2 |
-| win11-26100-chrome-rtx5080-1080p | 169 | 46 | 0 | 109 | 12 | 0 | 2 |
-| win11-26100-chrome-rtx5080-1440p | 169 | 46 | 0 | 109 | 12 | 0 | 2 |
-| win11-26100-edge-core-i7-1165g7-1080p | 171 | 51 | 0 | 96 | 21 | 0 | 3 |
-| win11-26100-edge-rtx5060ti-1080p | 170 | 47 | 0 | 109 | 12 | 0 | 2 |
-| win11-26100-edge-rtx5060ti-1440p | 170 | 47 | 0 | 109 | 12 | 0 | 2 |
-| win11-26100-edge-rtx5070-1440p | 170 | 47 | 0 | 109 | 12 | 0 | 2 |
-| win11-26100-edge-rtx5080-1080p | 170 | 47 | 0 | 109 | 12 | 0 | 2 |
-| win11-26100-edge-rtx5080-4k | 170 | 47 | 0 | 109 | 12 | 0 | 2 |
-| win11-26200-brave-rtx5070ti-1440p | 165 | 47 | 0 | 104 | 12 | 0 | 2 |
-| win11-26200-brave-rtx5080-1080p | 170 | 47 | 0 | 109 | 12 | 0 | 2 |
-| win11-26200-chrome-core-i7-1165g7-1080p | 170 | 50 | 0 | 96 | 21 | 0 | 3 |
-| win11-26200-chrome-rtx5060ti-1080p | 169 | 47 | 0 | 109 | 11 | 0 | 2 |
-| win11-26200-chrome-rtx5060ti-1440p | 169 | 47 | 0 | 109 | 11 | 0 | 2 |
-| win11-26200-chrome-rtx5070-1440p | 169 | 47 | 0 | 109 | 11 | 0 | 2 |
-| win11-26200-chrome-rtx5070ti-4k | 164 | 47 | 0 | 104 | 11 | 0 | 2 |
-| win11-26200-chrome-rtx5080-1440p | 169 | 47 | 0 | 109 | 11 | 0 | 2 |
-| win11-26200-edge-core-ultra7-155h-1440p | 171 | 50 | 0 | 96 | 22 | 0 | 3 |
-| win11-26200-edge-rtx5060ti-1080p | 170 | 48 | 0 | 109 | 11 | 0 | 2 |
-| win11-26200-edge-rtx5070-1080p | 170 | 48 | 0 | 109 | 11 | 0 | 2 |
-| win11-26200-edge-rtx5070-1440p | 170 | 48 | 0 | 109 | 11 | 0 | 2 |
-| win11-26200-edge-rtx5070ti-1440p | 165 | 48 | 0 | 104 | 11 | 0 | 2 |
-| win11-26200-edge-rtx5080-1440p | 170 | 48 | 0 | 109 | 11 | 0 | 2 |
+| win11-26100-chrome-core-ultra7-155h-1080p | 170 | 48 | 0 | 96 | 23 | 0 | 3 |
+| win11-26100-chrome-rtx5060ti-1440p | 173 | 45 | 0 | 112 | 14 | 0 | 2 |
+| win11-26100-chrome-rtx5070-1080p | 173 | 45 | 0 | 112 | 14 | 0 | 2 |
+| win11-26100-chrome-rtx5070ti-1080p | 168 | 45 | 0 | 107 | 14 | 0 | 2 |
+| win11-26100-chrome-rtx5080-1080p | 173 | 45 | 0 | 112 | 14 | 0 | 2 |
+| win11-26100-chrome-rtx5080-1440p | 173 | 45 | 0 | 112 | 14 | 0 | 2 |
+| win11-26100-edge-core-i7-1165g7-1080p | 171 | 50 | 0 | 96 | 22 | 0 | 3 |
+| win11-26100-edge-rtx5060ti-1080p | 174 | 46 | 0 | 112 | 14 | 0 | 2 |
+| win11-26100-edge-rtx5060ti-1440p | 174 | 46 | 0 | 112 | 14 | 0 | 2 |
+| win11-26100-edge-rtx5070-1440p | 174 | 46 | 0 | 112 | 14 | 0 | 2 |
+| win11-26100-edge-rtx5080-1080p | 174 | 46 | 0 | 112 | 14 | 0 | 2 |
+| win11-26100-edge-rtx5080-4k | 174 | 46 | 0 | 112 | 14 | 0 | 2 |
+| win11-26200-brave-rtx5070ti-1440p | 169 | 46 | 0 | 107 | 14 | 0 | 2 |
+| win11-26200-brave-rtx5080-1080p | 174 | 46 | 0 | 112 | 14 | 0 | 2 |
+| win11-26200-chrome-core-i7-1165g7-1080p | 170 | 49 | 0 | 96 | 22 | 0 | 3 |
+| win11-26200-chrome-rtx5060ti-1080p | 173 | 46 | 0 | 112 | 13 | 0 | 2 |
+| win11-26200-chrome-rtx5060ti-1440p | 173 | 46 | 0 | 112 | 13 | 0 | 2 |
+| win11-26200-chrome-rtx5070-1440p | 173 | 46 | 0 | 112 | 13 | 0 | 2 |
+| win11-26200-chrome-rtx5070ti-4k | 168 | 46 | 0 | 107 | 13 | 0 | 2 |
+| win11-26200-chrome-rtx5080-1440p | 173 | 46 | 0 | 112 | 13 | 0 | 2 |
+| win11-26200-edge-core-ultra7-155h-1440p | 171 | 49 | 0 | 96 | 23 | 0 | 3 |
+| win11-26200-edge-rtx5060ti-1080p | 174 | 47 | 0 | 112 | 13 | 0 | 2 |
+| win11-26200-edge-rtx5070-1080p | 174 | 47 | 0 | 112 | 13 | 0 | 2 |
+| win11-26200-edge-rtx5070-1440p | 174 | 47 | 0 | 112 | 13 | 0 | 2 |
+| win11-26200-edge-rtx5070ti-1440p | 169 | 47 | 0 | 107 | 13 | 0 | 2 |
+| win11-26200-edge-rtx5080-1440p | 174 | 47 | 0 | 112 | 13 | 0 | 2 |
 | win11-26200-firefox-1080p | 51 | 38 | 0 | 0 | 1 | 0 | 12 |
 
 </details>
 
 ### full (session)
 
-14 profiles, 2383 cells (field x profile). Top reason codes: `no-evidence` (276), `delegate-missing` (144), `unknown-input` (100).
+14 profiles, 2432 cells (field x profile). Top reason codes: `no-evidence` (276), `delegate-missing` (119), `unknown-input` (100).
 
 | Area | Fields reported | exact | close | reported | approximate | simulated | unsupported | Top reason codes |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
@@ -94,8 +94,8 @@ Fields that an engine does not report for a profile have no cell (`-`, or "not r
 | Browser settings | 12/14 | 42 | 0 | 0 | 98 | 0 | 28 | `no-evidence` (98), `not-applied` (28) |
 | Display | 6/10 | 42 | 0 | 0 | 1 | 0 | 15 | `no-mechanism` (14), `delegate-missing` (1), `no-evidence` (1) |
 | Locale and time zone | 2/2 | 28 | 0 | 0 | 0 | 0 | 0 | - |
-| Theme and media queries | 7/8 | 70 | 0 | 0 | 14 | 0 | 13 | `no-evidence` (14), `delegate-missing` (13) |
-| Input | 4/5 | 42 | 0 | 0 | 0 | 0 | 14 | `delegate-missing` (14) |
+| Theme and media queries | 8/9 | 70 | 0 | 0 | 14 | 0 | 14 | `delegate-missing` (14), `no-evidence` (14) |
+| Input | 4/5 | 42 | 0 | 0 | 14 | 0 | 0 | `mechanism-limited` (14) |
 | CPU and memory | 4/4 | 4 | 0 | 0 | 0 | 0 | 20 | `delegate-missing` (20) |
 | Performance shaping | 11/11 | 0 | 0 | 45 | 14 | 0 | 35 | `no-evidence` (28), `delegate-missing` (15), `not-applied` (4) |
 | Fonts | 1/4 | 0 | 0 | 0 | 0 | 0 | 13 | `delegate-missing` (13) |
@@ -105,95 +105,95 @@ Fields that an engine does not report for a profile have no cell (`-`, or "not r
 | WebGL | 35/35 | 0 | 0 | 484 | 2 | 0 | 0 | `host-limited` (2) |
 | WebGL 2 | 60/60 | 0 | 0 | 826 | 6 | 0 | 0 | `host-limited` (6) |
 | WebGPU | 11/12 | 0 | 0 | 110 | 38 | 0 | 0 | `unknown-input` (38) |
-| GPU rendering and video | 5/6 | 0 | 0 | 0 | 56 | 0 | 12 | `host-limited` (56), `delegate-missing` (12) |
-| Platform surface and engine areas | 0/12 | 0 | 0 | 0 | 0 | 0 | 0 | - |
+| GPU rendering and video | 9/10 | 0 | 0 | 48 | 68 | 0 | 0 | `host-limited` (68) |
+| Platform surface and engine areas | 0/15 | 0 | 0 | 0 | 0 | 0 | 0 | - |
 | Automation and session | 1/2 | 0 | 0 | 0 | 14 | 0 | 0 | `no-evidence` (14) |
-| **All areas** | | 232 | 0 | 1465 | 466 | 0 | 220 | `no-evidence` (276), `delegate-missing` (144), `unknown-input` (100) |
+| **All areas** | | 232 | 0 | 1513 | 492 | 0 | 195 | `no-evidence` (276), `delegate-missing` (119), `unknown-input` (100) |
 
 <details><summary>Per profile</summary>
 
 | Profile | Cells | exact | close | reported | approximate | simulated | unsupported |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| example-win11-edge-rtx5070ti-1440p | 173 | 19 | 0 | 103 | 33 | 0 | 18 |
-| example-win11-edge-rtx5070ti-1440p-full | 173 | 19 | 0 | 103 | 33 | 0 | 18 |
-| win11-26100-edge-core-i7-1165g7-1080p | 171 | 17 | 0 | 92 | 45 | 0 | 17 |
-| win11-26100-edge-rtx5060ti-1080p | 170 | 16 | 0 | 108 | 31 | 0 | 15 |
-| win11-26100-edge-rtx5060ti-1440p | 170 | 16 | 0 | 108 | 31 | 0 | 15 |
-| win11-26100-edge-rtx5070-1440p | 170 | 16 | 0 | 108 | 31 | 0 | 15 |
-| win11-26100-edge-rtx5080-1080p | 170 | 16 | 0 | 108 | 31 | 0 | 15 |
-| win11-26100-edge-rtx5080-4k | 170 | 16 | 0 | 108 | 31 | 0 | 15 |
-| win11-26200-edge-core-ultra7-155h-1440p | 171 | 17 | 0 | 92 | 45 | 0 | 17 |
-| win11-26200-edge-rtx5060ti-1080p | 170 | 16 | 0 | 108 | 31 | 0 | 15 |
-| win11-26200-edge-rtx5070-1080p | 170 | 16 | 0 | 108 | 31 | 0 | 15 |
-| win11-26200-edge-rtx5070-1440p | 170 | 16 | 0 | 108 | 31 | 0 | 15 |
-| win11-26200-edge-rtx5070ti-1440p | 165 | 16 | 0 | 103 | 31 | 0 | 15 |
-| win11-26200-edge-rtx5080-1440p | 170 | 16 | 0 | 108 | 31 | 0 | 15 |
+| example-win11-edge-rtx5070ti-1440p | 177 | 19 | 0 | 107 | 35 | 0 | 16 |
+| example-win11-edge-rtx5070ti-1440p-full | 178 | 19 | 0 | 107 | 35 | 0 | 17 |
+| win11-26100-edge-core-i7-1165g7-1080p | 171 | 17 | 0 | 92 | 46 | 0 | 16 |
+| win11-26100-edge-rtx5060ti-1080p | 174 | 16 | 0 | 112 | 33 | 0 | 13 |
+| win11-26100-edge-rtx5060ti-1440p | 174 | 16 | 0 | 112 | 33 | 0 | 13 |
+| win11-26100-edge-rtx5070-1440p | 174 | 16 | 0 | 112 | 33 | 0 | 13 |
+| win11-26100-edge-rtx5080-1080p | 174 | 16 | 0 | 112 | 33 | 0 | 13 |
+| win11-26100-edge-rtx5080-4k | 174 | 16 | 0 | 112 | 33 | 0 | 13 |
+| win11-26200-edge-core-ultra7-155h-1440p | 171 | 17 | 0 | 92 | 46 | 0 | 16 |
+| win11-26200-edge-rtx5060ti-1080p | 174 | 16 | 0 | 112 | 33 | 0 | 13 |
+| win11-26200-edge-rtx5070-1080p | 174 | 16 | 0 | 112 | 33 | 0 | 13 |
+| win11-26200-edge-rtx5070-1440p | 174 | 16 | 0 | 112 | 33 | 0 | 13 |
+| win11-26200-edge-rtx5070ti-1440p | 169 | 16 | 0 | 107 | 33 | 0 | 13 |
+| win11-26200-edge-rtx5080-1440p | 174 | 16 | 0 | 112 | 33 | 0 | 13 |
 
 </details>
 
 ### lite
 
-33 profiles, 4886 cells (field x profile). Top reason codes: `no-mechanism` (1389), `mechanism-limited` (163), `unknown-input` (33).
+33 profiles, 4986 cells (field x profile). Top reason codes: `no-mechanism` (1287), `mechanism-limited` (290), `unknown-input` (33).
 
 | Area | Fields reported | exact | close | reported | approximate | simulated | unsupported | Top reason codes |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | Browser and OS identity | 2/7 | 0 | 0 | 33 | 31 | 0 | 2 | `mechanism-limited` (31), `no-mechanism` (2) |
-| Browser settings | 14/14 | 33 | 0 | 33 | 0 | 0 | 315 | `no-mechanism` (315) |
+| Browser settings | 14/14 | 68 | 0 | 33 | 0 | 0 | 280 | `no-mechanism` (280) |
 | Display | 9/10 | 132 | 0 | 36 | 33 | 0 | 0 | `unknown-input` (33) |
 | Locale and time zone | 2/2 | 66 | 0 | 0 | 0 | 0 | 0 | - |
-| Theme and media queries | 7/8 | 0 | 0 | 196 | 33 | 0 | 2 | `mechanism-limited` (33), `no-mechanism` (2) |
-| Input | 5/5 | 33 | 0 | 66 | 0 | 0 | 66 | `no-mechanism` (66) |
+| Theme and media queries | 8/9 | 0 | 0 | 196 | 33 | 0 | 3 | `mechanism-limited` (33), `no-mechanism` (3) |
+| Input | 5/5 | 33 | 0 | 69 | 28 | 0 | 35 | `no-mechanism` (35), `mechanism-limited` (28) |
 | CPU and memory | 4/4 | 8 | 0 | 0 | 0 | 0 | 39 | `no-mechanism` (39) |
 | Performance shaping | 4/11 | 0 | 0 | 0 | 0 | 0 | 100 | `no-mechanism` (100) |
 | Fonts | 1/4 | 0 | 0 | 0 | 0 | 0 | 32 | `no-mechanism` (32) |
 | Network | 11/11 | 0 | 0 | 0 | 0 | 0 | 363 | `no-mechanism` (363) |
-| Permissions | 3/3 | 0 | 0 | 0 | 0 | 0 | 37 | `no-mechanism` (37) |
+| Permissions | 3/3 | 2 | 0 | 35 | 0 | 0 | 0 | - |
 | GPU identity and decisions | 2/19 | 0 | 0 | 0 | 0 | 0 | 52 | `no-mechanism` (52) |
 | WebGL | 35/35 | 0 | 0 | 968 | 0 | 0 | 4 | `no-mechanism` (4) |
 | WebGL 2 | 60/60 | 0 | 0 | 1664 | 0 | 0 | 0 | - |
 | WebGPU | 1/12 | 0 | 0 | 0 | 0 | 0 | 28 | `no-mechanism` (28) |
-| GPU rendering and video | 1/6 | 0 | 0 | 0 | 0 | 0 | 24 | `no-mechanism` (24) |
-| Platform surface and engine areas | 12/12 | 33 | 0 | 0 | 99 | 0 | 259 | `no-mechanism` (259), `mechanism-limited` (99) |
+| GPU rendering and video | 1/10 | 0 | 0 | 0 | 0 | 0 | 24 | `no-mechanism` (24) |
+| Platform surface and engine areas | 15/15 | 33 | 0 | 0 | 198 | 0 | 259 | `no-mechanism` (259), `mechanism-limited` (198) |
 | Automation and session | 2/2 | 0 | 0 | 0 | 0 | 0 | 66 | `no-mechanism` (66) |
-| **All areas** | | 305 | 0 | 2996 | 196 | 0 | 1389 | `no-mechanism` (1389), `mechanism-limited` (163), `unknown-input` (33) |
+| **All areas** | | 342 | 0 | 3034 | 323 | 0 | 1287 | `no-mechanism` (1287), `mechanism-limited` (290), `unknown-input` (33) |
 
 <details><summary>Per profile</summary>
 
 | Profile | Cells | exact | close | reported | approximate | simulated | unsupported |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| example-win11-edge-rtx5070ti-1440p | 172 | 11 | 0 | 109 | 6 | 0 | 46 |
-| example-win11-edge-rtx5070ti-1440p-full | 169 | 11 | 0 | 106 | 6 | 0 | 46 |
-| ubuntu-24-04-chrome-1080p | 63 | 9 | 0 | 11 | 6 | 0 | 37 |
-| ubuntu-24-04-chrome-1440p | 63 | 9 | 0 | 11 | 6 | 0 | 37 |
-| ubuntu-24-04-chrome-4k | 63 | 9 | 0 | 11 | 6 | 0 | 37 |
-| ubuntu-24-04-firefox-1080p | 64 | 9 | 0 | 10 | 5 | 0 | 40 |
-| win11-26100-chrome-core-ultra7-155h-1080p | 157 | 10 | 0 | 99 | 6 | 0 | 42 |
-| win11-26100-chrome-rtx5060ti-1440p | 163 | 9 | 0 | 106 | 6 | 0 | 42 |
-| win11-26100-chrome-rtx5070-1080p | 163 | 9 | 0 | 106 | 6 | 0 | 42 |
-| win11-26100-chrome-rtx5070ti-1080p | 163 | 9 | 0 | 106 | 6 | 0 | 42 |
-| win11-26100-chrome-rtx5080-1080p | 163 | 9 | 0 | 106 | 6 | 0 | 42 |
-| win11-26100-chrome-rtx5080-1440p | 163 | 9 | 0 | 106 | 6 | 0 | 42 |
-| win11-26100-edge-core-i7-1165g7-1080p | 158 | 10 | 0 | 99 | 6 | 0 | 43 |
-| win11-26100-edge-rtx5060ti-1080p | 164 | 9 | 0 | 106 | 6 | 0 | 43 |
-| win11-26100-edge-rtx5060ti-1440p | 164 | 9 | 0 | 106 | 6 | 0 | 43 |
-| win11-26100-edge-rtx5070-1440p | 164 | 9 | 0 | 106 | 6 | 0 | 43 |
-| win11-26100-edge-rtx5080-1080p | 164 | 9 | 0 | 106 | 6 | 0 | 43 |
-| win11-26100-edge-rtx5080-4k | 164 | 9 | 0 | 106 | 6 | 0 | 43 |
-| win11-26200-brave-rtx5070ti-1440p | 164 | 9 | 0 | 106 | 6 | 0 | 43 |
-| win11-26200-brave-rtx5080-1080p | 164 | 9 | 0 | 106 | 6 | 0 | 43 |
-| win11-26200-chrome-core-i7-1165g7-1080p | 157 | 10 | 0 | 99 | 6 | 0 | 42 |
-| win11-26200-chrome-rtx5060ti-1080p | 163 | 9 | 0 | 106 | 6 | 0 | 42 |
-| win11-26200-chrome-rtx5060ti-1440p | 163 | 9 | 0 | 106 | 6 | 0 | 42 |
-| win11-26200-chrome-rtx5070-1440p | 163 | 9 | 0 | 106 | 6 | 0 | 42 |
-| win11-26200-chrome-rtx5070ti-4k | 163 | 9 | 0 | 106 | 6 | 0 | 42 |
-| win11-26200-chrome-rtx5080-1440p | 163 | 9 | 0 | 106 | 6 | 0 | 42 |
-| win11-26200-edge-core-ultra7-155h-1440p | 158 | 10 | 0 | 99 | 6 | 0 | 43 |
-| win11-26200-edge-rtx5060ti-1080p | 164 | 9 | 0 | 106 | 6 | 0 | 43 |
-| win11-26200-edge-rtx5070-1080p | 164 | 9 | 0 | 106 | 6 | 0 | 43 |
-| win11-26200-edge-rtx5070-1440p | 164 | 9 | 0 | 106 | 6 | 0 | 43 |
-| win11-26200-edge-rtx5070ti-1440p | 164 | 9 | 0 | 106 | 6 | 0 | 43 |
-| win11-26200-edge-rtx5080-1440p | 164 | 9 | 0 | 106 | 6 | 0 | 43 |
-| win11-26200-firefox-1080p | 64 | 9 | 0 | 10 | 5 | 0 | 40 |
+| example-win11-edge-rtx5070ti-1440p | 175 | 13 | 0 | 111 | 10 | 0 | 41 |
+| example-win11-edge-rtx5070ti-1440p-full | 173 | 13 | 0 | 108 | 10 | 0 | 42 |
+| ubuntu-24-04-chrome-1080p | 66 | 10 | 0 | 13 | 9 | 0 | 34 |
+| ubuntu-24-04-chrome-1440p | 66 | 10 | 0 | 13 | 9 | 0 | 34 |
+| ubuntu-24-04-chrome-4k | 66 | 10 | 0 | 13 | 9 | 0 | 34 |
+| ubuntu-24-04-firefox-1080p | 67 | 11 | 0 | 11 | 8 | 0 | 37 |
+| win11-26100-chrome-core-ultra7-155h-1080p | 160 | 11 | 0 | 100 | 10 | 0 | 39 |
+| win11-26100-chrome-rtx5060ti-1440p | 166 | 10 | 0 | 107 | 10 | 0 | 39 |
+| win11-26100-chrome-rtx5070-1080p | 166 | 10 | 0 | 107 | 10 | 0 | 39 |
+| win11-26100-chrome-rtx5070ti-1080p | 166 | 10 | 0 | 107 | 10 | 0 | 39 |
+| win11-26100-chrome-rtx5080-1080p | 166 | 10 | 0 | 107 | 10 | 0 | 39 |
+| win11-26100-chrome-rtx5080-1440p | 166 | 10 | 0 | 107 | 10 | 0 | 39 |
+| win11-26100-edge-core-i7-1165g7-1080p | 161 | 11 | 0 | 100 | 10 | 0 | 40 |
+| win11-26100-edge-rtx5060ti-1080p | 167 | 10 | 0 | 107 | 10 | 0 | 40 |
+| win11-26100-edge-rtx5060ti-1440p | 167 | 10 | 0 | 107 | 10 | 0 | 40 |
+| win11-26100-edge-rtx5070-1440p | 167 | 10 | 0 | 107 | 10 | 0 | 40 |
+| win11-26100-edge-rtx5080-1080p | 167 | 10 | 0 | 107 | 10 | 0 | 40 |
+| win11-26100-edge-rtx5080-4k | 167 | 10 | 0 | 107 | 10 | 0 | 40 |
+| win11-26200-brave-rtx5070ti-1440p | 167 | 10 | 0 | 107 | 10 | 0 | 40 |
+| win11-26200-brave-rtx5080-1080p | 167 | 10 | 0 | 107 | 10 | 0 | 40 |
+| win11-26200-chrome-core-i7-1165g7-1080p | 160 | 11 | 0 | 100 | 10 | 0 | 39 |
+| win11-26200-chrome-rtx5060ti-1080p | 166 | 10 | 0 | 107 | 10 | 0 | 39 |
+| win11-26200-chrome-rtx5060ti-1440p | 166 | 10 | 0 | 107 | 10 | 0 | 39 |
+| win11-26200-chrome-rtx5070-1440p | 166 | 10 | 0 | 107 | 10 | 0 | 39 |
+| win11-26200-chrome-rtx5070ti-4k | 166 | 10 | 0 | 107 | 10 | 0 | 39 |
+| win11-26200-chrome-rtx5080-1440p | 166 | 10 | 0 | 107 | 10 | 0 | 39 |
+| win11-26200-edge-core-ultra7-155h-1440p | 161 | 11 | 0 | 100 | 10 | 0 | 40 |
+| win11-26200-edge-rtx5060ti-1080p | 167 | 10 | 0 | 107 | 10 | 0 | 40 |
+| win11-26200-edge-rtx5070-1080p | 167 | 10 | 0 | 107 | 10 | 0 | 40 |
+| win11-26200-edge-rtx5070-1440p | 167 | 10 | 0 | 107 | 10 | 0 | 40 |
+| win11-26200-edge-rtx5070ti-1440p | 167 | 10 | 0 | 107 | 10 | 0 | 40 |
+| win11-26200-edge-rtx5080-1440p | 167 | 10 | 0 | 107 | 10 | 0 | 40 |
+| win11-26200-firefox-1080p | 67 | 11 | 0 | 11 | 8 | 0 | 37 |
 
 </details>
 
@@ -221,15 +221,15 @@ Profiles are grouped by browser: one column per browser x engine, with the numbe
 
 - full (planned): exact 375, unsupported 6; reasons `no-mechanism` (4), `not-applied` (2)
 - full (session): exact 42, approximate 98, unsupported 28; reasons `no-evidence` (98), `not-applied` (28); 2 of 14 fields not reported
-- lite: exact 33, reported 33, unsupported 315; reasons `no-mechanism` (315)
+- lite: exact 68, reported 33, unsupported 280; reasons `no-mechanism` (280)
 
 | Field | brave (2)<br>full (planned) | chrome (15)<br>full (planned) | edge (14)<br>full (planned) | firefox (2)<br>full (planned) | edge (14)<br>full (session) | brave (2)<br>lite | chrome (15)<br>lite | edge (14)<br>lite | firefox (2)<br>lite | Reason codes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `browser.settings.autoplay` | exact | exact | exact | exact | approximate | unsupported | unsupported | unsupported | unsupported | full (session): no-evidence; lite: no-mechanism |
 | `browser.settings.defaultFontSize` | exact | exact | exact | exact | exact | unsupported | unsupported | unsupported | unsupported | lite: no-mechanism |
-| `browser.settings.doNotTrack` | exact | exact | exact | exact | exact | unsupported | unsupported | unsupported | unsupported | lite: no-mechanism |
+| `browser.settings.doNotTrack` | exact | exact | exact | exact | exact | exact | exact | exact | exact | - |
 | `browser.settings.energySaver` | exact | exact | exact | unsupported | approximate | unsupported | unsupported | unsupported | unsupported | full (planned): no-mechanism; full (session): no-evidence; lite: no-mechanism |
-| `browser.settings.globalPrivacyControl` | - | - | - | exact | - | - | - | - | unsupported | lite: no-mechanism |
+| `browser.settings.globalPrivacyControl` | - | - | - | exact | - | - | - | - | exact | - |
 | `browser.settings.languages` | exact | exact | exact | exact | exact | exact | exact | exact | exact | - |
 | `browser.settings.memorySaver` | exact | exact | exact | exact | approximate | unsupported | unsupported | unsupported | unsupported | full (session): no-evidence; lite: no-mechanism |
 | `browser.settings.minimumFontSize` | exact | exact | exact | exact | approximate | unsupported | unsupported | unsupported | unsupported | full (session): no-evidence; lite: no-mechanism |
@@ -272,13 +272,14 @@ Profiles are grouped by browser: one column per browser x engine, with the numbe
 
 ### Theme and media queries
 
-- full (planned): exact 226, approximate 2; reasons `mechanism-limited` (2); 1 of 8 fields not reported
-- full (session): exact 70, approximate 14, unsupported 13; reasons `no-evidence` (14), `delegate-missing` (13); 1 of 8 fields not reported
-- lite: reported 196, approximate 33, unsupported 2; reasons `mechanism-limited` (33), `no-mechanism` (2); 1 of 8 fields not reported
+- full (planned): exact 227, approximate 2; reasons `mechanism-limited` (2); 1 of 9 fields not reported
+- full (session): exact 70, approximate 14, unsupported 14; reasons `delegate-missing` (14), `no-evidence` (14); 1 of 9 fields not reported
+- lite: reported 196, approximate 33, unsupported 3; reasons `mechanism-limited` (33), `no-mechanism` (3); 1 of 9 fields not reported
 
 | Field | brave (2)<br>full (planned) | chrome (15)<br>full (planned) | edge (14)<br>full (planned) | firefox (2)<br>full (planned) | edge (14)<br>full (session) | brave (2)<br>lite | chrome (15)<br>lite | edge (14)<br>lite | firefox (2)<br>lite | Reason codes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `css.media` | - | - | - | - | - | approximate | approximate | approximate | approximate | lite: mechanism-limited |
+| `theme.accentColor` | - | - | exact 1, not reported 13 | - | unsupported 1, not reported 13 | - | - | unsupported 1, not reported 13 | - | full (session): delegate-missing; lite: no-mechanism |
 | `theme.colorScheme` | exact | exact | exact | exact | exact | reported | reported | reported | reported | - |
 | `theme.contrast` | exact | exact | exact | approximate | exact | reported | reported | reported | reported | full (planned): mechanism-limited |
 | `theme.forcedColors` | exact | exact | exact | exact | exact | reported | reported | reported | reported | - |
@@ -289,14 +290,14 @@ Profiles are grouped by browser: one column per browser x engine, with the numbe
 
 ### Input
 
-- full (planned): exact 130, unsupported 4; reasons `not-applied` (4)
-- full (session): exact 42, unsupported 14; reasons `delegate-missing` (14); 1 of 5 fields not reported
-- lite: exact 33, reported 66, unsupported 66; reasons `no-mechanism` (66)
+- full (planned): exact 99, reported 3, approximate 28, unsupported 4; reasons `mechanism-limited` (28), `not-applied` (4)
+- full (session): exact 42, approximate 14; reasons `mechanism-limited` (14); 1 of 5 fields not reported
+- lite: exact 33, reported 69, approximate 28, unsupported 35; reasons `no-mechanism` (35), `mechanism-limited` (28)
 
 | Field | brave (2)<br>full (planned) | chrome (15)<br>full (planned) | edge (14)<br>full (planned) | firefox (2)<br>full (planned) | edge (14)<br>full (session) | brave (2)<br>lite | chrome (15)<br>lite | edge (14)<br>lite | firefox (2)<br>lite | Reason codes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `input.hover` | exact | exact | exact | unsupported | exact | reported | reported | reported | reported | full (planned): not-applied |
-| `input.keyboardLayout` | exact | exact | exact | exact | unsupported | unsupported | unsupported | unsupported | unsupported | full (session): delegate-missing; lite: no-mechanism |
+| `input.keyboardLayout` | approximate | reported 3, approximate 12 | approximate | exact | approximate | approximate | reported 3, approximate 12 | approximate | unsupported | full (planned): mechanism-limited; full (session): mechanism-limited; lite: mechanism-limited, no-mechanism |
 | `input.pen` | - | - | - | exact | - | unsupported | unsupported | unsupported | unsupported | lite: no-mechanism |
 | `input.pointer` | exact | exact | exact | unsupported | exact | reported | reported | reported | reported | full (planned): not-applied |
 | `input.touch` | exact | exact | exact | exact | exact | exact | exact | exact | exact | - |
@@ -368,13 +369,13 @@ Profiles are grouped by browser: one column per browser x engine, with the numbe
 
 - full (planned): exact 37
 - full (session): exact 4, approximate 14; reasons `no-evidence` (14)
-- lite: unsupported 37; reasons `no-mechanism` (37)
+- lite: exact 2, reported 35
 
 | Field | brave (2)<br>full (planned) | chrome (15)<br>full (planned) | edge (14)<br>full (planned) | firefox (2)<br>full (planned) | edge (14)<br>full (session) | brave (2)<br>lite | chrome (15)<br>lite | edge (14)<br>lite | firefox (2)<br>lite | Reason codes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `permissions.geolocation` | - | - | exact 2, not reported 12 | - | exact 2, not reported 12 | - | - | unsupported 2, not reported 12 | - | lite: no-mechanism |
-| `permissions.notifications` | - | - | exact 2, not reported 12 | - | exact 2, not reported 12 | - | - | unsupported 2, not reported 12 | - | lite: no-mechanism |
-| `permissions.prompts` | exact | exact | exact | exact | approximate | unsupported | unsupported | unsupported | unsupported | full (session): no-evidence; lite: no-mechanism |
+| `permissions.geolocation` | - | - | exact 2, not reported 12 | - | exact 2, not reported 12 | - | - | exact 2, not reported 12 | - | - |
+| `permissions.notifications` | - | - | exact 2, not reported 12 | - | exact 2, not reported 12 | - | - | reported 2, not reported 12 | - | - |
+| `permissions.prompts` | exact | exact | exact | exact | approximate | reported | reported | reported | reported | full (session): no-evidence |
 
 ### GPU identity and decisions
 
@@ -448,9 +449,9 @@ Profiles are grouped by browser: one column per browser x engine, with the numbe
 
 ### GPU rendering and video
 
-- full (planned): reported 24, approximate 112; reasons `host-limited` (112); 1 of 6 fields not reported
-- full (session): approximate 56, unsupported 12; reasons `host-limited` (56), `delegate-missing` (12); 1 of 6 fields not reported
-- lite: unsupported 24; reasons `no-mechanism` (24); 5 of 6 fields not reported
+- full (planned): reported 96, approximate 136; reasons `host-limited` (136); 1 of 10 fields not reported
+- full (session): reported 48, approximate 68; reasons `host-limited` (68); 1 of 10 fields not reported
+- lite: unsupported 24; reasons `no-mechanism` (24); 9 of 10 fields not reported
 
 | Field | brave (2)<br>full (planned) | chrome (15)<br>full (planned) | edge (14)<br>full (planned) | firefox (2)<br>full (planned) | edge (14)<br>full (session) | brave (2)<br>lite | chrome (15)<br>lite | edge (14)<br>lite | firefox (2)<br>lite | Reason codes |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -458,24 +459,31 @@ Profiles are grouped by browser: one column per browser x engine, with the numbe
 | `gpu.render.precision` | approximate | approximate 12, not reported 3 | approximate | - | approximate | - | - | - | - | full (planned): host-limited; full (session): host-limited |
 | `gpu.render.timing` | approximate | approximate 12, not reported 3 | approximate | - | approximate | - | - | - | - | full (planned): host-limited; full (session): host-limited |
 | `gpu.video` | - | - | - | - | - | unsupported | unsupported 10, not reported 5 | unsupported 12, not reported 2 | - | lite: no-mechanism |
-| `gpu.video.capabilities` | reported | reported 10, not reported 5 | reported 12, not reported 2 | - | unsupported 12, not reported 2 | - | - | - | - | full (session): delegate-missing |
+| `gpu.video.decodingInfo` | reported | reported 10, not reported 5 | reported 12, not reported 2 | - | reported 12, not reported 2 | - | - | - | - | - |
+| `gpu.video.encodingInfo` | reported | reported 10, not reported 5 | reported 12, not reported 2 | - | reported 12, not reported 2 | - | - | - | - | - |
 | `gpu.video.hardwareDecode` | approximate | approximate 12, not reported 3 | approximate | - | approximate | - | - | - | - | full (planned): host-limited; full (session): host-limited |
+| `gpu.video.systemInfoVideoDecoding` | approximate | approximate 10, not reported 5 | approximate 12, not reported 2 | - | approximate 12, not reported 2 | - | - | - | - | full (planned): host-limited; full (session): host-limited |
+| `gpu.video.videoDecoderConfig` | reported | reported 10, not reported 5 | reported 12, not reported 2 | - | reported 12, not reported 2 | - | - | - | - | - |
+| `gpu.video.videoEncoderConfig` | reported | reported 10, not reported 5 | reported 12, not reported 2 | - | reported 12, not reported 2 | - | - | - | - | - |
 
 ### Platform surface and engine areas
 
-- full (planned): no cells; 12 of 12 fields not reported
-- full (session): no cells; 12 of 12 fields not reported
-- lite: exact 33, approximate 99, unsupported 259; reasons `no-mechanism` (259), `mechanism-limited` (99)
+- full (planned): no cells; 15 of 15 fields not reported
+- full (session): no cells; 15 of 15 fields not reported
+- lite: exact 33, approximate 198, unsupported 259; reasons `no-mechanism` (259), `mechanism-limited` (198)
 
 | Field | brave (2)<br>full (planned) | chrome (15)<br>full (planned) | edge (14)<br>full (planned) | firefox (2)<br>full (planned) | edge (14)<br>full (session) | brave (2)<br>lite | chrome (15)<br>lite | edge (14)<br>lite | firefox (2)<br>lite | Reason codes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `area.canvas2d` | - | - | - | - | - | unsupported | unsupported | unsupported | unsupported | lite: no-mechanism |
 | `area.css` | - | - | - | - | - | unsupported | unsupported | unsupported | unsupported | lite: no-mechanism |
+| `area.fetch` | - | - | - | - | - | approximate | approximate | approximate | approximate | lite: mechanism-limited |
+| `area.frames` | - | - | - | - | - | approximate | approximate | approximate | approximate | lite: mechanism-limited |
 | `area.layout` | - | - | - | - | - | unsupported | unsupported | unsupported | unsupported | lite: no-mechanism |
 | `area.paint` | - | - | - | - | - | unsupported | unsupported | unsupported | unsupported | lite: no-mechanism |
 | `area.realm` | - | - | - | - | - | unsupported | unsupported | unsupported | unsupported | lite: no-mechanism |
 | `area.surface` | - | - | - | - | - | unsupported | unsupported | unsupported | unsupported | lite: no-mechanism |
 | `area.webgl.rendering` | - | - | - | - | - | unsupported | unsupported 12, not reported 3 | unsupported | - | lite: no-mechanism |
+| `area.windows` | - | - | - | - | - | approximate | approximate | approximate | approximate | lite: mechanism-limited |
 | `area.workers` | - | - | - | - | - | unsupported | unsupported | unsupported | unsupported | lite: no-mechanism |
 | `surface.builtins` | - | - | - | - | - | approximate | approximate | approximate | approximate | lite: mechanism-limited |
 | `surface.css` | - | - | - | - | - | approximate | approximate | approximate | approximate | lite: mechanism-limited |

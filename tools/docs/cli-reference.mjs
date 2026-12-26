@@ -40,7 +40,16 @@ const EXAMPLES = {
   compare: [
     'devicelab compare research/gpu-dataset/reference/captures/cap-2026-12-25-nvidia-2c05-edge159-d3d11-042113.json --profile example-win11-edge-rtx5070ti-1440p',
   ],
-  'perf plan': ['devicelab perf plan example-win11-edge-rtx5070ti-1440p-full'],
+  doctor: ['devicelab doctor', 'devicelab doctor --json --out doctor.json'],
+  'perf plan': [
+    'devicelab perf plan example-win11-edge-rtx5070ti-1440p-full',
+    'devicelab perf plan example-win11-edge-rtx5070ti-1440p-full --cap-mhz 2400 --doctor doctor.json',
+  ],
+  'profile lint': ['devicelab profile lint --all', 'devicelab profile lint example-win11-chromium-base --fix'],
+  'rules list': ['devicelab rules list --category network/TLS'],
+  'rules explain': ['devicelab rules explain net.tls-version-supported'],
+  'profile diff': ['devicelab profile diff win11-26200-edge-rtx5070-1440p win11-26200-edge-rtx5080-1440p --only gpu'],
+  'profile export': ['devicelab profile export example-win11-edge-rtx5070ti-1440p --out <file>'],
   'perf calibrate': ['devicelab perf calibrate --quick --out <file>'],
   'netlab list': ['devicelab netlab list', 'devicelab netlab list --packs'],
   'netlab run': ['devicelab netlab run alpn-negotiation'],

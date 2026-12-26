@@ -8,12 +8,40 @@ import type { Feature, WptTest } from './discover.js';
 import type { EngineResults, TestOutcome } from './results.js';
 
 export const WPT_REPOSITORY = 'https://github.com/web-platform-tests/wpt';
+
+/**
+ * The directories `devicelab report wpt` runs by default (those present in the checkout): the lite L1 scope of
+ * plans/05 ("Acceptance numbers per phase": `dom/`, `html/syntax/`, `webidl/`, idlharness) with the L1-relevant
+ * `domparsing/`, `html/dom/` and `encoding/`.
+ */
+export const WPT_DEFAULT_INCLUDE: readonly string[] = [
+  'dom',
+  'domparsing',
+  'encoding',
+  'html/dom',
+  'html/syntax',
+  'webidl',
+];
+
+/** How the run was made, for the ADR 6 condition 2 rules (2 retries, a full-mode stability baseline). */
+export interface WptRunProtocol {
+  /** Runs per engine over the same tests. */
+  runsPerEngine: number;
+  /** Retries of a test whose result differs between the engines (ADR 6: 2). */
+  retries: number;
+  /** Full-mode runs used to find unstable subtests (plans/08: 10 per new test); 1 means no stability baseline. */
+  fullModeStabilityRuns: number;
+}
+
+export const WPT_RUN_PROTOCOL: WptRunProtocol = { runsPerEngine: 1, retries: 0, fullModeStabilityRuns: 1 };
 const ALL_FEATURES: readonly Feature[] = ['fetch', 'iframe', 'window-open', 'worker'];
 
 export interface EngineInfo {
   engine: 'lite' | 'full';
   label: string;
   features: Feature[];
+  /** The browser that ran the tests (full mode): name and product version, e.g. `edge` `159.0.4402.78`. */
+  browser?: { name: string; version: string };
 }
 
 export interface WptReportInput {
@@ -23,11 +51,16 @@ export interface WptReportInput {
   checkout: readonly string[];
   include: readonly string[];
   filter?: readonly string[];
+  /** Tests left out by id, with the reason (`--exclude`). */
+  exclude?: readonly string[];
+  excludeReason?: string;
   profile: string;
   tests: readonly WptTest[];
   lite: EngineResults;
   full: EngineResults | null;
   engines: EngineInfo[];
+  /** Default `WPT_RUN_PROTOCOL` (one run, no retries, no stability baseline). */
+  protocol?: WptRunProtocol;
 }
 
 type TestCell =
@@ -38,9 +71,10 @@ export interface WptReportDocument {
   version: 1;
   generated: string;
   wpt: { repository: string; revision: string | null; checkout: string[] };
-  subset: { include: string[]; filter?: string[] };
+  subset: { include: string[]; filter?: string[]; exclude?: string[]; excludeReason?: string };
   profile: string;
   engines: EngineInfo[];
+  protocol: WptRunProtocol;
   method: string[];
   summary: Omit<AgreementSummary, 'disagreements'> & { disagreements: number };
   causes: ReturnType<typeof disagreementCauses>;
@@ -106,9 +140,16 @@ export function buildWptReport(input: WptReportInput): {
     version: 1,
     generated: input.generated,
     wpt: { repository: WPT_REPOSITORY, revision: input.revision, checkout: [...input.checkout] },
-    subset: { include: [...input.include], ...(input.filter?.length ? { filter: [...input.filter] } : {}) },
+    subset: {
+      include: [...input.include],
+      ...(input.filter?.length ? { filter: [...input.filter] } : {}),
+      ...(input.exclude?.length
+        ? { exclude: [...input.exclude], ...(input.excludeReason ? { excludeReason: input.excludeReason } : {}) }
+        : {}),
+    },
     profile: input.profile,
     engines: input.engines,
+    protocol: { ...(input.protocol ?? WPT_RUN_PROTOCOL) },
     method: [...METHOD],
     summary: { ...rest, disagreements: disagreements.length },
     causes: disagreementCauses(disagreements),
@@ -147,7 +188,7 @@ export function wptMarkdown(doc: WptReportDocument): string {
     '',
     `- WPT: ${doc.wpt.repository} at \`${doc.wpt.revision ?? 'unknown'}\` (the \`epochs/weekly\` commit research/prior-art.md pins).`,
     `- Checkout: blobless, shallow, sparse; only ${doc.wpt.checkout.map((p) => `\`${p}/\``).join(', ')} (and the root files git's cone mode adds), under \`.cache/sources/wpt/\`. No WPT file is in this repository.`,
-    `- Tests run: ${doc.subset.include.map((p) => `\`${p}/\``).join(', ')}${doc.subset.filter ? `, filtered to ids containing ${doc.subset.filter.map((f) => `\`${f}\``).join(', ')}` : ''}.`,
+    `- Tests run: ${doc.subset.include.map((p) => `\`${p}/\``).join(', ')}${doc.subset.filter ? `, filtered to ids containing ${doc.subset.filter.map((f) => `\`${f}\``).join(', ')}` : ''}${doc.subset.exclude ? `; tests whose id contains ${doc.subset.exclude.map((f) => `\`${f}\``).join(', ')} are left out${doc.subset.excludeReason ? ` (${doc.subset.excludeReason})` : ''}` : ''}.`,
     `- Profile: \`${doc.profile}\` in both engines.`,
     `- Lite: ${lite?.label ?? '-'}. Full: ${full?.label ?? 'not run'}.`,
     '',
@@ -201,7 +242,7 @@ export function wptMarkdown(doc: WptReportDocument): string {
     '',
     '## Largest disagreement causes',
     '',
-    'Grouped by the failing engine’s status and first message line (numbers and quoted strings folded). Every row is in `disagreements.json`.',
+    'Grouped by the failing engine’s status and first message line (numbers and quoted strings folded), over every disagreeing row. `disagreements.json` keeps up to 20 rows per test file.',
     '',
     ...table(
       ['fails in', 'cause', 'rows', 'files', 'example'],
@@ -234,13 +275,13 @@ export function wptMarkdown(doc: WptReportDocument): string {
     '## Not measured',
     '',
     ...doc.method.map((m) => `- ${m}`),
-    '- The subset is small: `dom/` top-level files and `dom/nodes/`, and `webidl/`. `html/syntax/` and the rest of `dom/` are not checked out.',
+    `- The subset is small: the checkout holds ${doc.wpt.checkout.map((p) => `\`${p}/\``).join(', ')} only. Tests that load a file outside it are skipped (listed above); the CSS, canvas, fetch and other directories of the ADR 6 scope are not checked out.`,
     '- Lite failures here are lite phase L1 (jsdom) behaviour; the report does not judge whether a full-mode result is right, only whether the engines agree.',
     '',
     '## Files',
     '',
     '- `wpt-report.json`: this summary, per-test outcomes per engine, the skipped and not-run lists.',
-    '- `disagreements.json`: every disagreeing row, with both engines’ statuses and messages (cut at 300 characters).',
+    '- `disagreements.json`: the disagreement count per test file and up to 20 disagreeing rows per file, with both engines’ statuses and messages (cut at 300 characters).',
     '',
     'Regenerate (downloads nothing; needs the checkout under `.cache/sources/wpt/`, see packages/wpt/README.md):',
     '',

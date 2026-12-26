@@ -192,8 +192,10 @@ describe('the parity score (plans/08)', () => {
     const r = parityScore([]);
     expect(r.areas.map((a) => a.area)).toEqual(Object.keys(PARITY_WEIGHTS));
     expect(r.score).toBeNull();
-    expect(r.bar).toMatchObject({ met: 0, total: 7, meetsBar: false });
-    expect(r.bar.conditions.every((c) => c.met === null)).toBe(true);
+    expect(r.bar).toMatchObject({ met: 0, total: 10, meetsBar: false });
+    // condition 8 comes from the score: areas with no checks have coverage 0
+    expect(r.bar.conditions.find((c) => c.id === 'coverage')).toMatchObject({ status: 'unmet', value: '0 of 8 areas' });
+    expect(r.bar.conditions.filter((c) => c.id !== 'coverage').every((c) => c.status === 'not-measured')).toBe(true);
   });
 
   it('computes P and the bar side by side', () => {
@@ -210,6 +212,8 @@ describe('the parity score (plans/08)', () => {
     });
     expect(r.score).toBeCloseTo(100 * (1 - 0.15 * 0.5), 10);
     expect(r.bar.met).toBe(4);
+    // no defined counts: coverage unknown, so condition 8 is not measurable
+    expect(r.bar.conditions.find((c) => c.id === 'coverage')?.status).toBe('not-measurable');
     expect(r.bar.conditions.filter((c) => c.met === false).map((c) => c.id)).toEqual([
       'wpt',
       'geometry',

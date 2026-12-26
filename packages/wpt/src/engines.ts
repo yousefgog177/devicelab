@@ -11,6 +11,10 @@
  *
  * Both poll every 25 ms and give up at the test's timeout (testharness.js's own 10 s or 60 s plus a margin), which
  * records `EXTERNAL-TIMEOUT`, as wptrunner does.
+ *
+ * Lite pages run in this process: a page's unhandled promise rejection (or an exception jsdom does not catch)
+ * reaches Node's process handlers instead of the page's `unhandledrejection` event. While a lite driver is open it
+ * catches those, so one test cannot end the run, and adds them to that test's harness message. Statuses are kept.
  */
 import { mkdtemp, rm } from 'node:fs/promises';
 import os from 'node:os';
@@ -27,6 +31,8 @@ export interface EngineDriver {
   readonly label: string;
   /** The features of `Feature` this engine has. */
   readonly features: ReadonlySet<Feature>;
+  /** The browser that ran the tests, as it reports itself (full mode only): name and product version. */
+  readonly browser?: { name: string; version: string };
   /** Runs one test URL; resolves with its outcome (never rejects for a test's own failure). */
   run(url: string, timeoutMs: number): Promise<TestOutcome>;
   close(): Promise<void>;
@@ -91,7 +97,12 @@ const FEATURE_PROBE = `(function () {
   return JSON.stringify(out);
 })()`;
 
-const message = (e: unknown) => (e instanceof Error ? e.message : String(e)).split('\n')[0] ?? '';
+/** The first line of an error's message; also for errors from a page's realm, which are not `instanceof Error` here. */
+const message = (e: unknown) =>
+  (typeof e === 'object' && e !== null && typeof (e as { message?: unknown }).message === 'string'
+    ? (e as { message: string }).message
+    : String(e)
+  ).split('\n')[0] ?? '';
 
 /** A lite-mode driver: an in-process lite session of the profile. */
 export async function openLiteDriver(options: SessionOptions): Promise<EngineDriver> {
@@ -102,6 +113,17 @@ export async function openLiteDriver(options: SessionOptions): Promise<EngineDri
     config: false,
     lite: { forwardConsole: false },
   });
+  // Errors that escape a lite page to the process (see the file comment), collected per test.
+  let escaped: string[] = [];
+  const onEscape = (e: unknown) => {
+    escaped.push(message(e));
+  };
+  process.on('unhandledRejection', onEscape);
+  process.on('uncaughtException', onEscape);
+  const release = () => {
+    process.off('unhandledRejection', onEscape);
+    process.off('uncaughtException', onEscape);
+  };
   try {
     const { page } = await env.newPage();
     await page.goto('<!doctype html><html><body></body></html>', { url: 'http://127.0.0.1/' });
@@ -116,19 +138,36 @@ export async function openLiteDriver(options: SessionOptions): Promise<EngineDri
       features,
       run: async (url, timeoutMs) => {
         const t0 = performance.now();
+        escaped = [];
+        let outcome: TestOutcome;
         try {
           const res = await page.goto(url);
-          if (res && !res.ok) return { kind: 'not-run', reason: `HTTP ${res.status}` };
+          outcome =
+            res && !res.ok
+              ? { kind: 'not-run', reason: `HTTP ${res.status}` }
+              : await poll(() => page.evaluate<string | null>(READ_RESULTS_EXPRESSION), url, t0, timeoutMs);
         } catch (e) {
-          return { kind: 'not-run', reason: `page did not load: ${message(e)}` };
+          outcome = { kind: 'not-run', reason: `page did not load: ${message(e)}` };
         }
-        return poll(() => page.evaluate<string | null>(READ_RESULTS_EXPRESSION), url, t0, timeoutMs);
+        if (escaped.length && outcome.kind === 'ran') {
+          const note = `lite: ${escaped.length} error${escaped.length === 1 ? '' : 's'} escaped the page (${escaped[0]})`;
+          outcome = {
+            ...outcome,
+            harnessMessage: outcome.harnessMessage ? `${outcome.harnessMessage}; ${note}` : note,
+          };
+        }
+        return outcome;
       },
       close: async () => {
-        await env.close();
+        try {
+          await env.close();
+        } finally {
+          release();
+        }
       },
     };
   } catch (e) {
+    release();
     await env.close();
     throw e;
   }
@@ -182,6 +221,7 @@ export async function openFullDriver(options: FullSessionOptions): Promise<Engin
     return {
       engine: 'full',
       label,
+      browser: { name: browser.name, version: browser.product?.split('/')[1] ?? browser.version },
       features: new Set<Feature>(['fetch', 'worker', 'iframe', 'window-open']),
       run: async (url, timeoutMs) => {
         const t0 = performance.now();

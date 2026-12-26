@@ -98,7 +98,10 @@ export function documentReferences(html: string): string[] {
       const rel = (attr(tag, 'rel') ?? '').toLowerCase();
       if (rel === 'match' || rel === 'mismatch' || rel === 'help' || rel === 'author') continue;
     }
-    const v = attr(tag, 'src') ?? attr(tag, 'xlink:href') ?? attr(tag, 'href') ?? attr(tag, 'data');
+    // Markup quoted in script code (`"<script src=\"data:...\">"`) leaves escaped quotes around the value: drop them.
+    const v = (attr(tag, 'src') ?? attr(tag, 'xlink:href') ?? attr(tag, 'href') ?? attr(tag, 'data'))
+      ?.replace(/^[\\"']+/, '')
+      .replace(/\\?["']+$/, '');
     if (v && !/^(?:[a-z][a-z0-9+.-]*:|#|\/\/)/i.test(v) && !/\$\{|\{\{/.test(v)) out.push(v);
   }
   return out;

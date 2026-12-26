@@ -19,9 +19,14 @@ git sparse-checkout set resources dom/nodes webidl interfaces common
 git fetch --depth=1 --filter=blob:none origin c154e12b61df783fb65da501f1b414c4a35db3bb
 git checkout -q FETCH_HEAD
 git count-objects -vH   # about 6.5 MiB in total
+# the wider L1 subset (about 1 MiB more, 7.5 MiB in total)
+git sparse-checkout add dom/abort dom/collections dom/events dom/lists dom/ranges dom/traversal domparsing \
+  html/syntax/parsing html/syntax/parsing-html-fragments html/syntax/parsing-xml-fragments \
+  html/syntax/serializing-html-fragments html/syntax/serializing-xml-fragments html/dom html/resources \
+  encoding/resources encoding/streams
 ```
 
-`resources/` holds testharness.js and idlharness.js, `interfaces/` the IDL files idlharness fetches, and `common/` the small shared helpers several tests load (`/common/subset-tests-by-key.js` for `dom/idlharness.window.js`, `/common/dummy.xml` and others). Cone mode also checks out the files directly under `dom/`.
+`resources/` holds testharness.js and idlharness.js, `interfaces/` the IDL files idlharness fetches, and `common/` the small shared helpers several tests load (`/common/subset-tests-by-key.js` for `dom/idlharness.window.js`, `/common/dummy.xml` and others); `html/resources/` holds `common.js`, which `html/dom/` and `html/syntax/` tests load. Cone mode also checks out the files directly under each added directory's parents (`dom/`, `html/syntax/`, `encoding/`). The legacy multi-byte encoding directories (`encoding/legacy-mb-*`, several MiB of test data) are left out. Do not run `git ls-tree -l` or other commands that read blob sizes in this blobless checkout: they download the blobs.
 
 ## Running
 
@@ -31,7 +36,7 @@ node packages/cli/dist/bin.js report wpt --executable-path "C:\Program Files (x8
 node packages/cli/dist/bin.js report wpt --lite-only --filter /dom/nodes/Node-
 ```
 
-`devicelab report wpt [<profile>]` runs `dom/` and `webidl/` by default (`--include` changes that, `--filter` keeps tests whose id contains a string) and writes `reports/wpt/wpt-report.json`, `disagreements.json` and `README.md`. The full-mode session uses a fresh temporary user-data-dir, removed after the run.
+`devicelab report wpt [<profile>]` runs `dom/`, `domparsing/`, `encoding/`, `html/dom/`, `html/syntax/` and `webidl/` by default, those the checkout holds (`--include` changes that, `--filter` keeps tests whose id contains a string) and writes `reports/wpt/wpt-report.json`, `disagreements.json` and `README.md`. The full-mode session uses a fresh temporary user-data-dir, removed after the run.
 
 From code:
 

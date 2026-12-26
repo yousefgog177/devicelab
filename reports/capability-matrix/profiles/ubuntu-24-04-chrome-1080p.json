@@ -4,7 +4,7 @@
   "generated": "2026-12-26",
   "profile": {
     "id": "ubuntu-24-04-chrome-1080p",
-    "hash": "sha256:32d07ac219e2995f4bc15ce32081347a0bd2f54a89ec89ffb0cff01fab8297e3",
+    "hash": "sha256:841fca43a204e1b538c63ab2257529e7d4c1a140cd0809d553065305c42ec75b",
     "browser": "chrome"
   },
   "engines": {
@@ -12,9 +12,9 @@
       "label": "full (planned)",
       "verified": false,
       "counts": {
-        "exact": 44,
+        "exact": 43,
         "close": 0,
-        "reported": 0,
+        "reported": 1,
         "approximate": 0,
         "simulated": 0,
         "unsupported": 2
@@ -189,10 +189,8 @@
         },
         "input.keyboardLayout": {
           "area": "input",
-          "status": "exact",
-          "reportStatus": "approximate",
-          "reason": "no-evidence",
-          "mechanism": "host",
+          "status": "reported",
+          "mechanism": "script-override",
           "basis": "authored"
         },
         "input.pointer": {
@@ -392,12 +390,12 @@
       "label": "lite",
       "verified": true,
       "counts": {
-        "exact": 9,
+        "exact": 10,
         "close": 0,
-        "reported": 11,
-        "approximate": 6,
+        "reported": 13,
+        "approximate": 9,
         "simulated": 0,
-        "unsupported": 37
+        "unsupported": 34
       },
       "cells": {
         "area.canvas2d": {
@@ -413,6 +411,20 @@
           "reason": "no-mechanism",
           "mechanism": "none",
           "basis": "none"
+        },
+        "area.fetch": {
+          "area": "surface-engine",
+          "status": "approximate",
+          "reason": "mechanism-limited",
+          "mechanism": "implementation",
+          "basis": "authored"
+        },
+        "area.frames": {
+          "area": "surface-engine",
+          "status": "approximate",
+          "reason": "mechanism-limited",
+          "mechanism": "implementation",
+          "basis": "authored"
         },
         "area.layout": {
           "area": "surface-engine",
@@ -441,6 +453,13 @@
           "reason": "no-mechanism",
           "mechanism": "none",
           "basis": "none"
+        },
+        "area.windows": {
+          "area": "surface-engine",
+          "status": "approximate",
+          "reason": "mechanism-limited",
+          "mechanism": "implementation",
+          "basis": "authored"
         },
         "area.workers": {
           "area": "surface-engine",
@@ -479,9 +498,8 @@
         },
         "browser.settings.doNotTrack": {
           "area": "browser-settings",
-          "status": "unsupported",
-          "reason": "no-mechanism",
-          "mechanism": "none",
+          "status": "exact",
+          "mechanism": "implementation",
           "basis": "authored"
         },
         "browser.settings.energySaver": {
@@ -604,9 +622,8 @@
         },
         "input.keyboardLayout": {
           "area": "input",
-          "status": "unsupported",
-          "reason": "no-mechanism",
-          "mechanism": "none",
+          "status": "reported",
+          "mechanism": "implementation",
           "basis": "authored"
         },
         "input.pen": {
@@ -747,9 +764,8 @@
         },
         "permissions.prompts": {
           "area": "permissions",
-          "status": "unsupported",
-          "reason": "no-mechanism",
-          "mechanism": "none",
+          "status": "reported",
+          "mechanism": "implementation",
           "basis": "authored"
         },
         "surface.builtins": {

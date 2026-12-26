@@ -9,6 +9,7 @@ import {
   parseMeta,
   pythonHandlerIn,
   RESULT_GLOBAL,
+  selectTests,
   startWptServer,
   testTimeoutMs,
   type WptServer,
@@ -19,6 +20,15 @@ import { fixtureRoot } from './helpers.js';
 describe('discovery', () => {
   const tests = discoverTests(fixtureRoot, { include: ['suite'] });
   const byId = Object.fromEntries(tests.map((t) => [t.id, t]));
+
+  it('selects by filter, then leaves out by exclude', () => {
+    const ids = (o: { filter?: string[]; exclude?: string[] }) =>
+      selectTests({ root: fixtureRoot, include: ['suite'], ...o }).map((t) => t.id);
+    expect(ids({ exclude: ['/suite/never-', 'uses-fetch'] })).toEqual(
+      tests.map((t) => t.id).filter((id) => !id.includes('never-') && !id.includes('uses-fetch')),
+    );
+    expect(ids({ filter: ['pass-fail', 'never-'], exclude: ['never-'] })).toEqual(['/suite/pass-fail.html']);
+  });
 
   it('finds testharness tests, window scopes of .any.js and .window.js, and variants', () => {
     expect(tests.map((t) => t.id)).toEqual([
@@ -81,6 +91,9 @@ describe('discovery', () => {
         '<script src="/r/a.js"></script><link rel=match href="ref.html"><img src=x.png><a href="/no.html"><script src="https://example.test/x.js"></script>',
       ),
     ).toEqual(['/r/a.js', 'x.png']);
+    // markup quoted in script code: the escaped quote before a data: URL is not part of the reference
+    expect(documentReferences('d.write("<script src=\\"data:text/javascript,1\\"></script>")')).toEqual([]);
+    expect(documentReferences("d.write('<script src=\\'/r/b.js\\'></script>')")).toEqual(['/r/b.js']);
     expect(pythonHandlerIn('iframe.src = "encoding.py?label=" + label;')).toBe('encoding.py');
     expect(pythonHandlerIn("fetch('/common/redirect.py')")).toBe('/common/redirect.py');
     expect(pythonHandlerIn('const copy = "x.pyc"; // python')).toBeNull();

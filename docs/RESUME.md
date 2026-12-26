@@ -76,7 +76,7 @@ Every finished item leaves the repo green, so the work can stop at any moment an
 | H38 | `devicelab doctor`: read-only host self-check (browsers vs pins, patched build, GPU, resource-limit capability, OpenSSL, caches), feeding `perf plan` | **done**: 20 checks with fixes (this PC: 14 ok, 6 warn, 0 fail); `perf plan --doctor <file>` replaces the "not checked" reasons; `--cap-mhz` added |
 | H37 | Draft ADRs 11–14, 16, 18, 19 from plans/02 and the current code (17, 20, 21 stay out of scope) | **done**: seven proposed ADRs (lite CDP endpoint, harvest pipeline, render farm, grid, snapshots and replay, TLS libraries, HTTP stacks); index now 8 accepted, 10 proposed |
 | H36 | Harvest Intl and encoding data from real Edge 159; unblock the rules that need it; lite answers `Intl.supportedValuesOf` from it | **done**: `research/intl/edge-159/` (418 time zones, 470 formatting locales, 228 encoding labels, …); rules `locale.supported-by-icu`, `locale.zone-in-tzdata`, `settings.encoding-label` (75 rules); lite answers supported values and locales from it (formatting still uses Node's ICU) |
-| H35 | Parity bar evaluated where inputs exist (WPT agreement, probe and report parity); wider WPT subset (download capped at about 20 MB) | running |
+| H35 | Parity bar evaluated where inputs exist (WPT agreement, probe and report parity); wider WPT subset (download capped at about 20 MB) | **done**: all 10 parity-bar conditions evaluated or naming their missing input (none met yet); WPT subset widened by about 1 MB to dom/, domparsing/, encoding/, html/dom/, html/syntax/, webidl/: 85.5% agreement over 149,055 subtests; weakest: domparsing 17%, encoding 66%, html/dom 80%, dom/events 66% |
 | H34 | Lite: geolocation, permissions, sensors, battery, gamepads, network information, keyboard layout map and settings from the profile | **done**: all supplied in every window and frame, gated per version, with `env.update()` events; offline makes lite's requests fail; shared data moved to `@devicelab/surface`; lite matrix: exact 305 → 342, unsupported 1,389 → 1,287 |
 | H33 | Error-codes page (`docs/errors.md`, links fixed), `clock` option comment, installed-browser fallback for patch-level version differences | **done**: `docs/errors.md` generated (`pnpm docs:errors`), error links point to it; `clock` documented per engine; `launch()` falls back to an installed build on the same release line (Brave 1.101.68 for the pinned .67), marked `version-mismatch` |
 | H32 | Linux resource limits: start the browser in a systemd user scope (cgroup v2), read back, honest fallback | **done (untested on real Linux)**: `systemd-run --user --scope` (or a writable child cgroup), read back from `/proc` and the cgroup files, processes outside the scope named; precise fallback reasons. The real-scope test skips where user systemd is missing (likely on hosted CI) |
@@ -115,6 +115,8 @@ The README progress figures get updated after these land.
 3. Community submission service: hosting, signing key, consent text.
 
 ## Follow-ups
+
+- **Lite gaps from the wider WPT run:** `domparsing` (17%), `encoding` (66%, streams 7%), `html/dom` (80%), `dom/events` (66%); the html5lib tree-construction variants are excluded (about 35 s each in lite) and `adoption-agency-remove-steps.html` loops jsdom forever.
 
 - **Timing collector:** `tools/collectors/timing-records/index.mjs` regenerates `research/timing/` with review states reset to `draft`; the committed files carry later review updates, so don't rerun it without carrying those over.
 

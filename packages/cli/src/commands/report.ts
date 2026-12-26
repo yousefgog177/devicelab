@@ -8,6 +8,9 @@
  *   and once in lite mode, compares the applied reports (@devicelab/validate `engineParityReport`) and writes
  *   `<out>/parity/<label>/<profile>.json`, then rewrites `<out>/parity/README.md` from every run directory. Every
  *   full-mode launch gets a fresh temporary sessions directory (which holds the user-data-dir), removed afterwards.
+ *   The WPT report (`--wpt-report`, default `<out>/wpt/wpt-report.json`) is added to the profile it ran on when its
+ *   full-mode browser is the run's (ADR 6 bar condition 2 and the platform-surface area); `--without-wpt` leaves it
+ *   out.
  * - `report accuracy [<profile>...] [--dataset <dir>]`: compares the GPU dataset captures with each profile
  *   (@devicelab/validate `accuracyReport`) and writes `<out>/accuracy/<profile>.json` and `<out>/accuracy/README.md`.
  * - `report matrix [<profile>...] [--reports <dir>] [--executable-path <exe>]`: plans each profile in full mode (dry
@@ -15,15 +18,18 @@
  *   reports when given (saved applied reports, or full-mode sessions on `--executable-path`), builds the matrix
  *   (@devicelab/validate `capabilityMatrix`) and writes `<out>/capability-matrix/capability-matrix.json`, one
  *   `profiles/<profile>.json` per profile and `README.md`. Without arguments: every profile except the base profiles.
- * - `report wpt [<profile>] [--wpt-dir <dir>] [--include <path>...] [--filter <text>...] [--executable-path <exe>]
+ * - `report wpt [<profile>] [--wpt-dir <dir>] [--include <path>...] [--filter <text>...] [--exclude <text>...]
+ *   [--executable-path <exe>]
  *   [--lite-only]`: runs the testharness.js tests of a web-platform-tests checkout (default `.cache/sources/wpt`,
- *   directories `dom` and `webidl`) in a lite session and in a full-mode session of the profile (@devicelab/wpt),
- *   and writes the agreement (plans/08, ADR 6) to `<out>/wpt/wpt-report.json`, `disagreements.json` and `README.md`.
+ *   directories `WPT_DEFAULT_INCLUDE` that the checkout holds) in a lite session and in a full-mode session of the
+ *   profile (@devicelab/wpt), and writes the agreement (plans/08, ADR 6) to `<out>/wpt/wpt-report.json`,
+ *   `disagreements.json` and `README.md`.
  *   The full-mode session gets a fresh temporary sessions directory (which holds the user-data-dir), removed afterwards.
  *
  * The files never carry machine names, user names or paths: the reports keep browser names and versions only, and
  * every string is checked (`redact`) before it is written.
  */
+import { existsSync } from 'node:fs';
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -43,6 +49,7 @@ import {
   matrixIndex,
   matrixMarkdown,
   type ParityRun,
+  type ParityWptInput,
   parityMarkdown,
   profileMatrixDocument,
 } from '@devicelab/validate';
@@ -55,6 +62,7 @@ import {
   openLiteDriver,
   runWpt,
   sparsePaths,
+  WPT_DEFAULT_INCLUDE,
   wptMarkdown,
 } from '@devicelab/wpt';
 import { type DeviceLabConfig, launch } from 'devicelab';
@@ -62,15 +70,18 @@ import { type CliContext, UsageError } from '../context.js';
 import { table } from '../format.js';
 import { type Command, HOST_OPTIONS, hostFromFlags, resolveForCommand, str, strs, type Values } from './shared.js';
 
+/** Rows per test file kept in reports/wpt/disagreements.json (the totals per test are always written). */
+const DISAGREEMENTS_PER_TEST = 20;
+
 const parityUsage =
-  'devicelab report parity [<profile>...] [--browser <name>] [--out <dir>] [--label <name>] [--description <text>] [--executable-path <exe>] [--headed] [--host-gpu vendor:device[:driver]] [--json]';
+  'devicelab report parity [<profile>...] [--browser <name>] [--out <dir>] [--label <name>] [--description <text>] [--executable-path <exe>] [--headed] [--host-gpu vendor:device[:driver]] [--wpt-report <file>] [--without-wpt] [--json]';
 const accuracyUsage =
   'devicelab report accuracy [<profile>...] [--out <dir>] [--dataset <dir>] [--include-inferred] [--json]';
 const matrixUsage =
   'devicelab report matrix [<profile>...] [--out <dir>] [--reports <dir>] [--executable-path <exe>] [--browser <name>] [--headed] [--host-gpu vendor:device[:driver]] [--json]';
 
 const wptUsage =
-  'devicelab report wpt [<profile>] [--out <dir>] [--wpt-dir <dir>] [--include <path>...] [--filter <text>...] [--executable-path <exe>] [--headed] [--lite-only] [--timeout-multiplier <n>] [--json]';
+  'devicelab report wpt [<profile>] [--out <dir>] [--wpt-dir <dir>] [--include <path>...] [--filter <text>...] [--exclude <text>...] [--exclude-reason <text>] [--executable-path <exe>] [--headed] [--lite-only] [--timeout-multiplier <n>] [--json]';
 
 /** The profile `report wpt` uses without an argument: the repository's example Edge profile. */
 export const WPT_DEFAULT_PROFILE = 'example-win11-edge-rtx5070ti-1440p';
@@ -272,6 +283,58 @@ async function liteSessionReport(ctx: CliContext, id: string) {
   }
 }
 
+/** The WPT report the parity run uses: the document, where it was read from, or why there is none. */
+async function readWptReport(
+  ctx: CliContext,
+  out: string,
+  values: Values,
+): Promise<{ doc: ParityWptInput; source: string } | { unavailable: string }> {
+  if (values['without-wpt'] === true) return { unavailable: 'WPT input not used for this run (--without-wpt)' };
+  const file = path.resolve(ctx.cwd, str(values['wpt-report']) ?? path.join(out, 'wpt', 'wpt-report.json'));
+  // Named relative to the working directory, else to --out (`<out>/...`), else by file name: never an absolute path.
+  const rel = (from: string) => {
+    const r = path.relative(from, file);
+    return r && !r.startsWith('..') && !path.isAbsolute(r) ? r.split(path.sep).join('/') : null;
+  };
+  const source = rel(ctx.cwd) ?? (rel(out) === null ? path.basename(file) : `<out>/${rel(out)}`);
+  let doc: ParityWptInput & { kind?: string };
+  try {
+    doc = JSON.parse(await readFile(file, 'utf8')) as ParityWptInput & { kind?: string };
+  } catch {
+    if (values['wpt-report'] !== undefined) throw new UsageError(`cannot read the WPT report ${source}`, parityUsage);
+    return { unavailable: `no WPT report at ${source}` };
+  }
+  if (doc.kind !== 'devicelab-wpt-report') throw new UsageError(`${source} is not a devicelab WPT report`, parityUsage);
+  return { doc, source };
+}
+
+/** The browser that ran a WPT report's full mode: its structured field, or the product in its label. */
+function wptFullBrowser(doc: ParityWptInput): { name: string; version: string } | null {
+  const e = doc.engines.find((x) => x.engine === 'full');
+  if (!e) return null;
+  if (e.browser) return e.browser;
+  const m = /^(\S+) \([^/]+\/([^)]+)\)/.exec(e.label);
+  return m ? { name: m[1] as string, version: m[2] as string } : null;
+}
+
+/** Whether the WPT report applies to this profile and full-mode browser; the reason when it does not. */
+function wptFor(
+  wpt: { doc: ParityWptInput; source: string } | { unavailable: string },
+  id: string,
+  browser: { name: string; version: string },
+): { wpt: ParityWptInput; wptSource: string } | { wptUnavailable: string } {
+  if ('unavailable' in wpt) return { wptUnavailable: wpt.unavailable };
+  if (wpt.doc.profile !== id)
+    return { wptUnavailable: `the WPT report (${wpt.source}) ran profile ${wpt.doc.profile} only` };
+  const b = wptFullBrowser(wpt.doc);
+  if (!b || b.name !== browser.name || b.version !== browser.version) {
+    return {
+      wptUnavailable: `the WPT report (${wpt.source}) ran full mode on ${b ? `${b.name} ${b.version}` : 'no browser'}, this run on ${browser.name} ${browser.version}`,
+    };
+  }
+  return { wpt: wpt.doc, wptSource: wpt.source };
+}
+
 async function parity(ctx: CliContext, args: string[], values: Values): Promise<number> {
   const out = path.resolve(ctx.cwd, str(values.out) ?? 'reports');
   const executablePath = str(values['executable-path']);
@@ -284,6 +347,7 @@ async function parity(ctx: CliContext, args: string[], values: Values): Promise<
     only === undefined ? b !== undefined && CHROMIUM_BROWSERS.has(b) : b === only,
   );
   if (ids.length === 0) throw new UsageError('no profiles to compare', parityUsage);
+  const wptReport = await readWptReport(ctx, out, values);
   const reports: EngineParityReport[] = [];
   const failed: { id: string; error: string }[] = [];
   for (const id of ids) {
@@ -293,7 +357,11 @@ async function parity(ctx: CliContext, args: string[], values: Values): Promise<
       const full = await fullRun();
       const fullRepeat = await fullRun();
       const lite = await liteSessionReport(ctx, id);
-      reports.push(engineParityReport(lite, full, { fullRepeat }));
+      const browser = {
+        name: full.engine.browser.name,
+        version: full.engine.browser.product?.split('/')[1] ?? full.engine.browser.version,
+      };
+      reports.push(engineParityReport(lite, full, { fullRepeat, ...wptFor(wptReport, id, browser) }));
     } catch (e) {
       failed.push({ id, error: (e as Error).message });
     }
@@ -323,19 +391,23 @@ async function parity(ctx: CliContext, args: string[], values: Values): Promise<
         partialScore: r.partialScore,
         areas: Object.fromEntries(r.areas.filter((a) => a.measured).map((a) => [a.area, a.score])),
         failed: r.totals.failed,
+        wpt: r.wpt !== null,
+        bar: Object.fromEntries(r.bar.conditions.map((c) => [c.id, c.status])),
       })),
       failed,
     });
   } else {
     ctx.out(
       table([
-        ['profile', 'profile values', 'report parity', 'partial P', 'failed'],
+        ['profile', 'platform surface (WPT)', 'profile values', 'report parity', 'partial P', 'failed', 'bar'],
         ...reports.map((r) => [
           r.profile.id,
+          pct(r.areas.find((a) => a.area === 'platform-surface')?.score),
           pct(r.areas.find((a) => a.area === 'profile-values')?.score),
           pct(r.areas.find((a) => a.area === 'developer-experience')?.score),
           r.partialScore === null ? '-' : r.partialScore.toFixed(2),
           String(r.totals.failed),
+          `${r.bar.met}/${r.bar.total} met, ${r.bar.counts.unmet} unmet`,
         ]),
       ]),
     );
@@ -631,8 +703,13 @@ async function wpt(ctx: CliContext, args: string[], values: Values): Promise<num
     );
   }
   const profile = args[0] ?? WPT_DEFAULT_PROFILE;
-  const include = strs(values.include);
+  const includeFlag = strs(values.include);
+  // Without --include: the default directories that the checkout holds.
+  const include = includeFlag.length ? includeFlag : WPT_DEFAULT_INCLUDE.filter((d) => existsSync(path.join(root, d)));
+  if (include.length === 0) throw new UsageError('none of the default WPT directories is checked out', wptUsage);
   const filter = strs(values.filter);
+  const exclude = strs(values.exclude);
+  const excludeReason = str(values['exclude-reason']);
   const multiplierText = str(values['timeout-multiplier']);
   const timeoutMultiplier = multiplierText === undefined ? 1 : Number(multiplierText);
   if (!(timeoutMultiplier > 0)) throw new UsageError('--timeout-multiplier must be a number > 0', wptUsage);
@@ -640,7 +717,12 @@ async function wpt(ctx: CliContext, args: string[], values: Values): Promise<num
   const liteOnly = values['lite-only'] === true;
   const engines: EngineInfo[] = [];
   const opened = (d: EngineDriver) => {
-    engines.push({ engine: d.engine, label: d.label, features: [...d.features].sort() });
+    engines.push({
+      engine: d.engine,
+      label: d.label,
+      features: [...d.features].sort(),
+      ...(d.browser ? { browser: { ...d.browser } } : {}),
+    });
     ctx.info(`wpt: ${d.engine} mode: ${d.label}`);
     return d;
   };
@@ -663,8 +745,9 @@ async function wpt(ctx: CliContext, args: string[], values: Values): Promise<num
   const { tests, results } = await runWpt(
     {
       root,
-      include: include.length ? include : ['dom', 'webidl'],
+      include,
       ...(filter.length ? { filter } : {}),
+      ...(exclude.length ? { exclude } : {}),
       timeoutMultiplier,
       onTest: (engine, _test, _outcome, i, n) => {
         if (i % 50 === 0 || i === n) ctx.info(`wpt: ${engine} ${i}/${n}`);
@@ -679,8 +762,9 @@ async function wpt(ctx: CliContext, args: string[], values: Values): Promise<num
     generated: today(),
     revision: checkoutRevision(root),
     checkout: sparsePaths(root) ?? ['(full checkout)'],
-    include: include.length ? include : ['dom', 'webidl'],
+    include,
     ...(filter.length ? { filter } : {}),
+    ...(exclude.length ? { exclude, ...(excludeReason ? { excludeReason } : {}) } : {}),
     profile,
     tests,
     lite,
@@ -689,7 +773,26 @@ async function wpt(ctx: CliContext, args: string[], values: Values): Promise<num
   });
   const dir = path.join(out, 'wpt');
   await writeJson(path.join(dir, 'wpt-report.json'), redact(document, ctx.cwd));
-  await writeJson(path.join(dir, 'disagreements.json'), redact(disagreements, ctx.cwd));
+  // Keep the committed file small: at most DISAGREEMENTS_PER_TEST rows per test file, with the totals.
+  const perTest = new Map<string, number>();
+  const rows = disagreements.filter((d) => {
+    const n = (perTest.get(d.test) ?? 0) + 1;
+    perTest.set(d.test, n);
+    return n <= DISAGREEMENTS_PER_TEST;
+  });
+  await writeJson(
+    path.join(dir, 'disagreements.json'),
+    redact(
+      {
+        total: disagreements.length,
+        perTestLimit: DISAGREEMENTS_PER_TEST,
+        omitted: disagreements.length - rows.length,
+        tests: [...perTest.entries()].map(([test, count]) => ({ test, disagreements: count })),
+        rows,
+      },
+      ctx.cwd,
+    ),
+  );
   await writeText(path.join(dir, 'README.md'), redact(wptMarkdown(document), ctx.cwd));
 
   const s = document.summary;
@@ -741,6 +844,8 @@ export const reportParityCommand: Command = {
     browser: { type: 'string' },
     'executable-path': { type: 'string' },
     headed: { type: 'boolean' },
+    'wpt-report': { type: 'string' },
+    'without-wpt': { type: 'boolean' },
   },
   run: (ctx, args, values) => parity(ctx, args, values),
 };
@@ -784,6 +889,8 @@ export const reportWptCommand: Command = {
     out: { type: 'string' },
     'wpt-dir': { type: 'string' },
     include: { type: 'string', multiple: true },
+    exclude: { type: 'string', multiple: true },
+    'exclude-reason': { type: 'string' },
     filter: { type: 'string', multiple: true },
     'executable-path': { type: 'string' },
     headed: { type: 'boolean' },

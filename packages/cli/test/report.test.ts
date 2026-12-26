@@ -151,11 +151,104 @@ describe('devicelab report parity (full mode on the fake browser)', () => {
     const pv = doc.areas.find((a) => a.area === 'profile-values');
     expect(pv?.checks).toBeGreaterThanOrEqual(8);
     expect(doc.fields.find((f) => f.id === 'timezone@window')?.pass).toBe(true);
-    expect(doc.bar.conditions.every((c) => c.met === null)).toBe(true);
+    // ten ADR 6 conditions: coverage is unmet (areas with no checks), 3 runs are "1 of 3", no WPT report in this run
+    expect(doc.bar.total).toBe(10);
+    expect(doc.bar.meetsBar).toBe(false);
+    expect(doc.bar.conditions.find((c) => c.id === 'coverage')?.status).toBe('unmet');
+    expect(doc.bar.conditions.find((c) => c.id === 'stability')?.value).toBe('1 of 3 runs');
+    expect(doc.bar.conditions.find((c) => c.id === 'wpt')?.note).toMatch(/^not measured: no WPT report at /);
+    expect(doc.wpt).toBeNull();
 
     const md = await readFile(path.join(dir, 'parity', 'README.md'), 'utf8');
     expect(md).toContain('## fake-browser');
     expect(md).toContain('Full mode on the fake browser process.');
+    await expectNoMachineStrings(dir);
+  }, 120_000);
+
+  it('adds the WPT report to the profile and full-mode browser it ran on (ADR 6 condition 2)', async () => {
+    // A WPT report of PROFILE on edge 159.0.4402.78: counts only, written for this test (no WPT file).
+    const wpt = {
+      kind: 'devicelab-wpt-report',
+      version: 1,
+      generated: '2026-12-26',
+      wpt: { repository: 'https://github.com/web-platform-tests/wpt', revision: 'abc', checkout: ['dom/nodes'] },
+      subset: { include: ['dom'] },
+      profile: PROFILE,
+      engines: [
+        { engine: 'lite', label: 'lite L1', features: [] },
+        {
+          engine: 'full',
+          label: 'edge (Edg/159.0.4402.78) presenting edge 159.0.4402.72',
+          features: [],
+          browser: { name: 'edge', version: '159.0.4402.78' },
+        },
+      ],
+      protocol: { runsPerEngine: 1, retries: 0, fullModeStabilityRuns: 1 },
+      summary: {
+        tests: { discovered: 3, skipped: 0, compared: 3, liteNotRun: 0, fullNotRun: 0 },
+        rows: { compared: 200, agree: 190 },
+        agreement: 0.95,
+        directories: [
+          { directory: 'dom', compared: 100, agree: 90 },
+          { directory: 'dom/nodes', compared: 100, agree: 100 },
+        ],
+      },
+    };
+    await mkdir(path.join(dir, 'wpt'), { recursive: true });
+    await writeFile(path.join(dir, 'wpt', 'wpt-report.json'), JSON.stringify(wpt));
+    const other = 'win11-26200-chrome-rtx5070ti-4k';
+    const parity = (extra: string[]) =>
+      run(
+        [
+          'report',
+          'parity',
+          ...extra,
+          '--out',
+          dir,
+          '--label',
+          'fake-browser',
+          '--executable-path',
+          'C:\\fake\\msedge.exe',
+          '--json',
+          '-q',
+        ],
+        {
+          env: { DEVICELAB_TIMEOUT: '2000' },
+          deps: fakeDeps(new FakeLauncher({ product: 'Edg/159.0.4402.78' })),
+        },
+      );
+    const r = await parity([PROFILE, other]);
+    expect(r.code, r.stderr).toBe(0);
+    const summary = r.json() as { profiles: { id: string; wpt: boolean; bar: Record<string, string> }[] };
+    expect(summary.profiles.map((p) => [p.id, p.wpt, p.bar.wpt])).toEqual([
+      [PROFILE, true, 'not-measurable'],
+      [other, false, 'not-measured'],
+    ]);
+    const runDir = path.join(dir, 'parity', 'fake-browser');
+    const doc = await readJson<EngineParityReport>(path.join(runDir, `${PROFILE}.json`));
+    expect(doc.wpt).toMatchObject({ source: '<out>/wpt/wpt-report.json', agreement: 0.95, include: ['dom'] });
+    expect(doc.areas.find((a) => a.area === 'platform-surface')).toMatchObject({
+      measured: true,
+      checks: 200,
+      score: 0.95,
+    });
+    expect(doc.bar.conditions.find((c) => c.id === 'stability')?.value).toBe('1 of 3 runs');
+    const otherDoc = await readJson<EngineParityReport>(path.join(runDir, `${other}.json`));
+    expect(otherDoc.wpt).toBeNull();
+    expect(otherDoc.bar.conditions.find((c) => c.id === 'wpt')?.note).toBe(
+      `not measured: the WPT report (<out>/wpt/wpt-report.json) ran profile ${PROFILE} only`,
+    );
+    const md = await readFile(path.join(dir, 'parity', 'README.md'), 'utf8');
+    expect(md).toContain('## Web-platform-tests input');
+    expect(md).toContain(`Used for: \`fake-browser/${PROFILE}\``);
+
+    // --without-wpt leaves it out; a --wpt-report that cannot be read is a usage error
+    const without = await parity([PROFILE, '--without-wpt']);
+    expect(without.code, without.stderr).toBe(0);
+    expect((without.json() as { profiles: { wpt: boolean }[] }).profiles[0]?.wpt).toBe(false);
+    const missing = await parity([PROFILE, '--wpt-report', path.join(dir, 'none.json')]);
+    expect(missing.code).toBe(2);
+    expect(missing.stderr).toMatch(/cannot read the WPT report/);
     await expectNoMachineStrings(dir);
   }, 120_000);
 
@@ -182,9 +275,10 @@ describe('devicelab report parity (full mode on the fake browser)', () => {
           '--label',
           'fake-browser',
           '--description',
-          "Full mode on the test suite's fake browser process (packages/cli/test/fake-browser.ts), which answers the session's CDP commands and computes the read-back probe from the overrides it received: it shows that both engines plan and read back the same values, not what a real browser does. Every Chromium-family composed profile.",
+          "Full mode on the test suite's fake browser process (packages/cli/test/fake-browser.ts), which answers the session's CDP commands and computes the read-back probe from the overrides it received: it shows that both engines plan and read back the same values, not what a real browser does. Every Chromium-family composed profile. The WPT report is not used for this run (its full mode ran on a real browser).",
           '--executable-path',
           'C:\\fake\\msedge.exe',
+          '--without-wpt',
           '-q',
         ],
         { env: { DEVICELAB_TIMEOUT: '2000' }, deps: fakeDeps(new FakeLauncher({ product: 'Edg/159.0.4402.78' })) },

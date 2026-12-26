@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset=utf-8>
+<title>devicelab fixture: a rejection nobody handles</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+// In a lite page this rejection reaches the Node process, not the page's unhandledrejection event.
+Promise.reject(new Error('fixture rejection'));
+test(() => { assert_true(true); }, 'runs after the rejection');
+</script>

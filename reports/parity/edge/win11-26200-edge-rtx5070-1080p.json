@@ -4,7 +4,7 @@
   "weightsVersion": "plans/08@draft",
   "profile": {
     "id": "win11-26200-edge-rtx5070-1080p",
-    "hash": "sha256:6c48ce4024981b947b74b3bdfe179705c191afbfe771977eea0be4a34a582cc5"
+    "hash": "sha256:166200b7c00d9c1121d0367c91aebe66947a87c6776d56f43addeeb4c6b33dfe"
   },
   "engines": {
     "lite": {
@@ -20,8 +20,9 @@
     }
   },
   "fullModeStabilityFilter": true,
+  "wpt": null,
   "score": null,
-  "partialScore": 87.13,
+  "partialScore": 86.86,
   "publishable": false,
   "status": "incomplete",
   "areas": [
@@ -35,22 +36,22 @@
       "score": null,
       "coverage": null,
       "interval": null,
-      "basis": "not measured: no platform-surface probe runs in full mode (lite reports its own feature gating only)"
+      "basis": "not measured: no platform-surface probe runs in full mode (lite reports its own feature gating only), and no WPT report of this profile"
     },
     {
       "area": "profile-values",
       "weight": 0.15,
       "checksWhat": "Probe values in every realm",
       "measured": true,
-      "checks": 109,
-      "passed": 109,
+      "checks": 111,
+      "passed": 111,
       "score": 1,
-      "coverage": 0.8385,
+      "coverage": 0.8473,
       "interval": {
-        "lower": 0.966,
+        "lower": 0.9665,
         "upper": 1
       },
-      "basis": "109 probe keys read back by both engines, window realm only, exact comparison"
+      "basis": "111 probe keys read back by both engines, window realm only, exact comparison"
     },
     {
       "area": "css-layout",
@@ -62,7 +63,7 @@
       "score": null,
       "coverage": null,
       "interval": null,
-      "basis": "not measured: no reference suite, computed-style or geometry comparison, and no WPT runs"
+      "basis": "not measured: no reference suite, computed-style or geometry comparison, and no WPT CSS directory run"
     },
     {
       "area": "rendering",
@@ -117,15 +118,15 @@
       "weight": 0.1,
       "checksWhat": "Contract tests, the accessibility tree, the report, DevTools",
       "measured": true,
-      "checks": 202,
+      "checks": 204,
       "passed": 137,
-      "score": 0.6782,
+      "score": 0.6716,
       "coverage": 1,
       "interval": {
-        "lower": 0.611,
-        "upper": 0.7388
+        "lower": 0.6045,
+        "upper": 0.7323
       },
-      "basis": "202 report subjects: presence in both reports and equal requested values (ADR 6 report parity)"
+      "basis": "204 report subjects: presence in both reports and equal requested values (ADR 6 report parity)"
     }
   ],
   "notMeasured": [
@@ -139,64 +140,208 @@
   "bar": {
     "meetsBar": false,
     "met": 0,
-    "total": 7,
+    "total": 10,
+    "counts": {
+      "met": 0,
+      "unmet": 1,
+      "not-measurable": 2,
+      "not-measured": 7
+    },
     "conditions": [
       {
         "id": "probe",
-        "requirement": "100% of probe values match",
-        "value": null,
+        "number": 1,
+        "requirement": "100% of probe values match (every probe key x realm, at least 300 keys)",
+        "value": 1,
         "met": null,
-        "note": "not measured: ADR 6 condition 1 counts every probe key x realm over window, same-origin-iframe, cross-origin-iframe, worker with at least 300 keys; the applied reports carry window-realm read-backs only"
+        "status": "not-measurable",
+        "requirements": [
+          {
+            "id": "match",
+            "requirement": "100% of compared (key x realm) pairs equal",
+            "value": 1,
+            "met": true
+          },
+          {
+            "id": "keys",
+            "requirement": "at least 300 probe keys",
+            "value": 131,
+            "met": false
+          },
+          {
+            "id": "realms",
+            "requirement": "every realm: window, same-origin-iframe, cross-origin-iframe, worker",
+            "value": "1 of 4 (window)",
+            "met": false
+          },
+          {
+            "id": "not-run",
+            "requirement": "every defined pair compared (nothing excluded but reviewed tolerances and unstable checks)",
+            "value": 20,
+            "met": false
+          }
+        ],
+        "note": "not measurable: 131 keys, fewer than 300; realms not probed: same-origin-iframe, cross-origin-iframe, worker; 20 defined pairs not compared"
       },
       {
         "id": "wpt",
-        "requirement": "≥ 99% agreement with full mode on the included WPT",
+        "number": 2,
+        "requirement": "≥ 99% WPT agreement with full mode, every included directory at or above its floor",
         "value": null,
         "met": null,
-        "note": "not measured: no web-platform-tests run in either engine"
+        "status": "not-measured",
+        "requirements": [],
+        "note": "not measured: the WPT report (reports/wpt/wpt-report.json) ran profile example-win11-edge-rtx5070ti-1440p only"
       },
       {
         "id": "geometry",
-        "requirement": "geometry within 1 CSS px on ≥ 99.5% of reference elements",
+        "number": 3,
+        "requirement": "geometry within 1 CSS px on ≥ 99.5% of reference elements, no page below 95%",
         "value": null,
         "met": null,
-        "note": "not measured: no reference suite"
+        "status": "not-measured",
+        "requirements": [],
+        "note": "not measured: no reference suite (needs at least 300 applicable pages with capture.elements geometry)"
       },
       {
         "id": "screenshots",
-        "requirement": "screenshots within threshold on ≥ 98% of reference pages",
+        "number": 4,
+        "requirement": "viewport and full-page screenshots within threshold on ≥ 98% of reference pages",
         "value": null,
         "met": null,
-        "note": "not measured: no reference suite or screenshot comparators"
+        "status": "not-measured",
+        "requirements": [],
+        "note": "not measured: no reference suite or screenshot comparators (pixelmatch, SSIM, FLIP)"
       },
       {
         "id": "events",
-        "requirement": "identical event-order logs on the interaction suite",
+        "number": 5,
+        "requirement": "identical event-order logs on 100% of the interaction suite",
         "value": null,
         "met": null,
-        "note": "not measured: no event-order suite"
+        "status": "not-measured",
+        "requirements": [],
+        "note": "not measured: no event-order suite (120 interaction scripts) or interaction step files"
       },
       {
         "id": "netlab",
+        "number": 6,
         "requirement": "identical outcomes on every network lab scenario",
         "value": null,
         "met": null,
-        "note": "not measured: no network lab scenarios run on both engines"
+        "status": "not-measured",
+        "requirements": [],
+        "note": "not measured: no network lab scenarios run on both engines on the profile family's transport"
       },
       {
         "id": "high-severity-bugs",
+        "number": 7,
         "requirement": "no open high-severity parity bug",
         "value": null,
         "met": null,
+        "status": "not-measured",
+        "requirements": [],
         "note": "not measured: no issue tracker with parity severity labels"
+      },
+      {
+        "id": "coverage",
+        "number": 8,
+        "requirement": "every parity area has coverage C_a ≥ 0.9",
+        "value": "1 of 8 areas",
+        "met": false,
+        "status": "unmet",
+        "requirements": [
+          {
+            "id": "area:platform-surface",
+            "requirement": "platform-surface C_a ≥ 0.9",
+            "value": 0,
+            "met": false
+          },
+          {
+            "id": "area:profile-values",
+            "requirement": "profile-values C_a ≥ 0.9",
+            "value": 0.8473,
+            "met": false
+          },
+          {
+            "id": "area:css-layout",
+            "requirement": "css-layout C_a ≥ 0.9",
+            "value": 0,
+            "met": false
+          },
+          {
+            "id": "area:rendering",
+            "requirement": "rendering C_a ≥ 0.9",
+            "value": 0,
+            "met": false
+          },
+          {
+            "id": "area:events-timing",
+            "requirement": "events-timing C_a ≥ 0.9",
+            "value": 0,
+            "met": false
+          },
+          {
+            "id": "area:networking-storage",
+            "requirement": "networking-storage C_a ≥ 0.9",
+            "value": 0,
+            "met": false
+          },
+          {
+            "id": "area:media-devices",
+            "requirement": "media-devices C_a ≥ 0.9",
+            "value": 0,
+            "met": false
+          },
+          {
+            "id": "area:developer-experience",
+            "requirement": "developer-experience C_a ≥ 0.9",
+            "value": 1,
+            "met": true
+          }
+        ],
+        "note": "coverage below 0.9 (0 for an area with no checks): platform-surface, profile-values, css-layout, rendering, events-timing, networking-storage, media-devices"
+      },
+      {
+        "id": "contract-tests",
+        "number": 9,
+        "requirement": "100% of contract tests pass on both engines",
+        "value": null,
+        "met": null,
+        "status": "not-measured",
+        "requirements": [],
+        "note": "not measured: no shared contract suite runs on both engines (full-mode tests exist per package)"
+      },
+      {
+        "id": "stability",
+        "number": 10,
+        "requirement": "conditions 1–9 hold in each of the last 3 nightly runs before a release",
+        "value": "1 of 3 runs",
+        "met": null,
+        "status": "not-measurable",
+        "requirements": [
+          {
+            "id": "runs",
+            "requirement": "3 nightly runs evaluated",
+            "value": "1 of 3 runs",
+            "met": false
+          },
+          {
+            "id": "held",
+            "requirement": "conditions 1–9 met in each of the last 3 runs",
+            "value": "0 of 1 (this run: not met)",
+            "met": null
+          }
+        ],
+        "note": "not measurable: 1 of 3 runs; conditions 1–9 are not all met in this run"
       }
     ]
   },
   "totals": {
-    "checks": 311,
-    "passed": 246,
-    "failed": 65,
-    "excluded": 21
+    "checks": 315,
+    "passed": 248,
+    "failed": 67,
+    "excluded": 20
   },
   "failures": [
     {
@@ -218,6 +363,15 @@
     {
       "id": "area.fetch",
       "field": "area.fetch",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": "edge 159.0.4402.72",
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "area.frames",
+      "field": "area.frames",
       "area": "developer-experience",
       "kind": "report-subject",
       "pass": false,
@@ -265,6 +419,15 @@
       "note": "reported by lite mode only"
     },
     {
+      "id": "area.windows",
+      "field": "area.windows",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": "edge 159.0.4402.72",
+      "note": "reported by lite mode only"
+    },
+    {
       "id": "area.workers",
       "field": "area.workers",
       "area": "developer-experience",
@@ -298,7 +461,7 @@
       "area": "developer-experience",
       "kind": "report-subject",
       "pass": false,
-      "full": "stable",
+      "full": "159.0.4402.72",
       "note": "reported by full mode only"
     },
     {
@@ -993,11 +1156,6 @@
       "reason": "not run: only full mode read the value back"
     },
     {
-      "id": "browser.settings.doNotTrack@window",
-      "area": "profile-values",
-      "reason": "not run: only full mode read the value back"
-    },
-    {
       "id": "browser.userAgent@window",
       "area": "profile-values",
       "reason": "not run: only lite mode read the value back"
@@ -1094,6 +1252,15 @@
     }
   ],
   "fields": [
+    {
+      "id": "browser.settings.doNotTrack@window",
+      "field": "browser.settings.doNotTrack",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": false,
+      "full": false
+    },
     {
       "id": "browser.settings.languages@window",
       "field": "browser.settings.languages",
@@ -2665,6 +2832,166 @@
       "full": true
     },
     {
+      "id": "input.keyboardLayout@window",
+      "field": "input.keyboardLayout",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": {
+        "layoutMap": {
+          "Backquote": "`",
+          "Digit1": "1",
+          "Digit2": "2",
+          "Digit3": "3",
+          "Digit4": "4",
+          "Digit5": "5",
+          "Digit6": "6",
+          "Digit7": "7",
+          "Digit8": "8",
+          "Digit9": "9",
+          "Digit0": "0",
+          "Minus": "-",
+          "Equal": "=",
+          "KeyQ": "q",
+          "KeyW": "w",
+          "KeyE": "e",
+          "KeyR": "r",
+          "KeyT": "t",
+          "KeyY": "y",
+          "KeyU": "u",
+          "KeyI": "i",
+          "KeyO": "o",
+          "KeyP": "p",
+          "BracketLeft": "[",
+          "BracketRight": "]",
+          "Backslash": "\\",
+          "KeyA": "a",
+          "KeyS": "s",
+          "KeyD": "d",
+          "KeyF": "f",
+          "KeyG": "g",
+          "KeyH": "h",
+          "KeyJ": "j",
+          "KeyK": "k",
+          "KeyL": "l",
+          "Semicolon": ";",
+          "Quote": "'",
+          "KeyZ": "z",
+          "KeyX": "x",
+          "KeyC": "c",
+          "KeyV": "v",
+          "KeyB": "b",
+          "KeyN": "n",
+          "KeyM": "m",
+          "Comma": ",",
+          "Period": ".",
+          "Slash": "/"
+        }
+      },
+      "full": {
+        "layoutMap": {
+          "Backquote": "`",
+          "Digit1": "1",
+          "Digit2": "2",
+          "Digit3": "3",
+          "Digit4": "4",
+          "Digit5": "5",
+          "Digit6": "6",
+          "Digit7": "7",
+          "Digit8": "8",
+          "Digit9": "9",
+          "Digit0": "0",
+          "Minus": "-",
+          "Equal": "=",
+          "KeyQ": "q",
+          "KeyW": "w",
+          "KeyE": "e",
+          "KeyR": "r",
+          "KeyT": "t",
+          "KeyY": "y",
+          "KeyU": "u",
+          "KeyI": "i",
+          "KeyO": "o",
+          "KeyP": "p",
+          "BracketLeft": "[",
+          "BracketRight": "]",
+          "Backslash": "\\",
+          "KeyA": "a",
+          "KeyS": "s",
+          "KeyD": "d",
+          "KeyF": "f",
+          "KeyG": "g",
+          "KeyH": "h",
+          "KeyJ": "j",
+          "KeyK": "k",
+          "KeyL": "l",
+          "Semicolon": ";",
+          "Quote": "'",
+          "KeyZ": "z",
+          "KeyX": "x",
+          "KeyC": "c",
+          "KeyV": "v",
+          "KeyB": "b",
+          "KeyN": "n",
+          "KeyM": "m",
+          "Comma": ",",
+          "Period": ".",
+          "Slash": "/"
+        },
+        "browserLayoutMap": {
+          "KeyK": "k",
+          "KeyG": "g",
+          "Digit2": "2",
+          "Digit0": "0",
+          "KeyV": "v",
+          "KeyA": "a",
+          "Backquote": "`",
+          "KeyL": "l",
+          "IntlBackslash": "\\",
+          "Quote": "'",
+          "KeyW": "w",
+          "Digit8": "8",
+          "KeyM": "m",
+          "KeyH": "h",
+          "Period": ".",
+          "Digit7": "7",
+          "Digit1": "1",
+          "KeyP": "p",
+          "KeyD": "d",
+          "KeyF": "f",
+          "KeyO": "o",
+          "KeyQ": "q",
+          "KeyC": "c",
+          "KeyN": "n",
+          "BracketLeft": "[",
+          "KeyZ": "z",
+          "KeyY": "y",
+          "Digit3": "3",
+          "Digit6": "6",
+          "Digit5": "5",
+          "KeyX": "x",
+          "Slash": "/",
+          "Backslash": "\\",
+          "Comma": ",",
+          "Minus": "-",
+          "Digit4": "4",
+          "KeyB": "b",
+          "KeyT": "t",
+          "Digit9": "9",
+          "KeyS": "s",
+          "KeyI": "i",
+          "KeyU": "u",
+          "Equal": "=",
+          "KeyJ": "j",
+          "Semicolon": ";",
+          "KeyR": "r",
+          "BracketRight": "]",
+          "KeyE": "e"
+        }
+      },
+      "note": "compared the layoutMap part of both"
+    },
+    {
       "id": "input.pointer@window",
       "field": "input.pointer",
       "area": "profile-values",
@@ -2771,6 +3098,15 @@
       "note": "reported by lite mode only"
     },
     {
+      "id": "area.frames",
+      "field": "area.frames",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": "edge 159.0.4402.72",
+      "note": "reported by lite mode only"
+    },
+    {
       "id": "area.layout",
       "field": "area.layout",
       "area": "developer-experience",
@@ -2808,6 +3144,15 @@
       "area": "developer-experience",
       "kind": "report-subject",
       "pass": false,
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "area.windows",
+      "field": "area.windows",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": "edge 159.0.4402.72",
       "note": "reported by lite mode only"
     },
     {
@@ -2944,7 +3289,7 @@
       "area": "developer-experience",
       "kind": "report-subject",
       "pass": false,
-      "full": "stable",
+      "full": "159.0.4402.72",
       "note": "reported by full mode only"
     },
     {

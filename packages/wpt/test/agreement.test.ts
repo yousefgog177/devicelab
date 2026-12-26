@@ -256,6 +256,8 @@ describe('report', () => {
       revision: 'c154e12b61df783fb65da501f1b414c4a35db3bb',
       checkout: ['resources', 'dom/nodes'],
       include: ['dom'],
+      exclude: ['/dom/slow-'],
+      excludeReason: 'too slow here',
       profile: 'p',
       tests,
       lite,
@@ -267,6 +269,9 @@ describe('report', () => {
     });
     expect(document.summary.agreement).toBe(0);
     expect(document.summary.disagreements).toBe(1);
+    // one run, no retries, no stability baseline unless the caller says otherwise (ADR 6 condition 2 reads this)
+    expect(document.protocol).toEqual({ runsPerEngine: 1, retries: 0, fullModeStabilityRuns: 1 });
+    expect(document.subset).toEqual({ include: ['dom'], exclude: ['/dom/slow-'], excludeReason: 'too slow here' });
     expect(disagreements[0]?.liteMessage).toBe('at http://127.0.0.1:<port>/dom/a.html');
     expect(document.notRun).toEqual({ lite: [{ test: '/dom/b.html', reason: 'engine lacks fetch' }], full: [] });
     expect(document.skipped).toEqual([{ reason: 'needs wpt serve substitution (.sub.)', tests: 1 }]);
@@ -281,5 +286,7 @@ describe('report', () => {
     expect(md).toContain('Features found missing in lite: `fetch`, `window-open`, `worker`.');
     expect(md).toContain('| lite | engine lacks fetch | 1 |');
     expect(md).not.toContain('\r');
+    expect(md).toContain('the checkout holds `resources/`, `dom/nodes/` only');
+    expect(md).toContain('tests whose id contains `/dom/slow-` are left out (too slow here).');
   });
 });

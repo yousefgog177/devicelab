@@ -13,6 +13,7 @@ your choice.
 
 | Command | Summary |
 |---|---|
+| [`doctor`](#devicelab-doctor) | Check this host (read-only): Node, browsers vs pins, GPU, resource controls, OpenSSL, caches, data |
 | [`profile show`](#devicelab-profile-show) | Print the resolved profile, optionally with the source of each value |
 | [`profile resolve`](#devicelab-profile-resolve) | Print the resolved profile as JSON (--provenance: with provenance, sources, parts and layers) |
 | [`profile check`](#devicelab-profile-check) | Validate a profile against the schema and every consistency rule (exit 1 on errors) |
@@ -49,6 +50,7 @@ devicelab 0.0.0: device-profile emulation for testing
 usage: devicelab <command> [options]
 
 commands:
+  doctor           Check this host (read-only): Node, browsers vs pins, GPU, resource controls, OpenSSL, caches, data
   profile show     Print the resolved profile, optionally with the source of each value
   profile resolve  Print the resolved profile as JSON (--provenance: with provenance, sources, parts and layers)
   profile check    Validate a profile against the schema and every consistency rule (exit 1 on errors)
@@ -86,6 +88,23 @@ global options:
   -h, --help           help for a command
 
 exit codes: 0 success, 1 validation or gate failure, 2 usage error, 3 environment error
+```
+
+## doctor
+
+### devicelab doctor
+
+Check this host (read-only): Node, browsers vs pins, GPU, resource controls, OpenSSL, caches, data
+
+```text
+usage: devicelab doctor [--out <file>] [--json]
+```
+
+Examples:
+
+```bash
+devicelab doctor
+devicelab doctor --json --out doctor.json
 ```
 
 ## profile
@@ -159,6 +178,13 @@ Lint profile files: schema, rules, key order, unknown keys, redundant values, pr
 usage: devicelab profile lint <id|file> | --all [--fix] [--rules <id,id>] [--json]
 ```
 
+Examples:
+
+```bash
+devicelab profile lint --all
+devicelab profile lint example-win11-chromium-base --fix
+```
+
 ### devicelab profile new
 
 Compose a new profile file from parts, extends and --set values (no prompts); checks it before writing
@@ -175,12 +201,24 @@ Field-by-field difference of two resolved profiles, with the source of each valu
 usage: devicelab profile diff <a> <b> [--only <path>] [--provenance] [--json]
 ```
 
+Examples:
+
+```bash
+devicelab profile diff win11-26200-edge-rtx5070-1440p win11-26200-edge-rtx5080-1440p --only gpu
+```
+
 ### devicelab profile export
 
 Write the resolved profile as a standalone profile file for sharing (--provenance keeps the sources)
 
 ```text
 usage: devicelab profile export <id|file> [--format json] [--provenance] [--out <file>]
+```
+
+Examples:
+
+```bash
+devicelab profile export example-win11-edge-rtx5070ti-1440p --out <file>
 ```
 
 ## part
@@ -232,12 +270,24 @@ List the built-in consistency rules (id, severity, category, what each checks)
 usage: devicelab rules list [--category <category>] [--severity error|warning|info] [--json]
 ```
 
+Examples:
+
+```bash
+devicelab rules list --category network/TLS
+```
+
 ### devicelab rules explain
 
 Explain one rule (citations, applicability) and, with --profile, its outcome and fix on that profile
 
 ```text
 usage: devicelab rules explain <rule> [--profile <id|file>] [--json]
+```
+
+Examples:
+
+```bash
+devicelab rules explain net.tls-version-supported
 ```
 
 ## gpu
@@ -315,13 +365,14 @@ devicelab compare research/gpu-dataset/reference/captures/cap-2026-12-25-nvidia-
 Resource-shaping plan of a profile (CPU, cores, memory, job object, cgroup, GPU clocks); runs nothing
 
 ```text
-usage: devicelab perf plan <profile> [--host-cores n] [--host-memory-gb n] [--host-gpu vendor:device[:driver]] [--calibration <record> [--evidence <target-scores>] [--verification <record>]] [--json]
+usage: devicelab perf plan <profile> [--host-cores n] [--host-memory-gb n] [--host-gpu vendor:device[:driver]] [--doctor <doctor-result>] [--cap-mhz <MHz>] [--calibration <record> [--evidence <target-scores>] [--verification <record>]] [--json]
 ```
 
 Examples:
 
 ```bash
 devicelab perf plan example-win11-edge-rtx5070ti-1440p-full
+devicelab perf plan example-win11-edge-rtx5070ti-1440p-full --cap-mhz 2400 --doctor doctor.json
 ```
 
 ### devicelab perf calibrate
@@ -380,7 +431,7 @@ devicelab netlab run alpn-negotiation
 Regenerate the parity reports (lite mode against full mode, ADR 6) under reports/parity
 
 ```text
-usage: devicelab report parity [<profile>...] [--browser <name>] [--out <dir>] [--label <name>] [--description <text>] [--executable-path <exe>] [--headed] [--host-gpu vendor:device[:driver]] [--json]
+usage: devicelab report parity [<profile>...] [--browser <name>] [--out <dir>] [--label <name>] [--description <text>] [--executable-path <exe>] [--headed] [--host-gpu vendor:device[:driver]] [--wpt-report <file>] [--without-wpt] [--json]
 ```
 
 Launches each profile twice in full mode and once in lite mode. Without `--out` it rewrites `reports/parity/`.
@@ -422,7 +473,7 @@ devicelab report matrix example-win11-edge-rtx5070ti-1440p --out <dir>
 Run web-platform-tests in lite and full mode and write the agreement (plans/08, ADR 6) under reports/wpt
 
 ```text
-usage: devicelab report wpt [<profile>] [--out <dir>] [--wpt-dir <dir>] [--include <path>...] [--filter <text>...] [--executable-path <exe>] [--headed] [--lite-only] [--timeout-multiplier <n>] [--json]
+usage: devicelab report wpt [<profile>] [--out <dir>] [--wpt-dir <dir>] [--include <path>...] [--filter <text>...] [--exclude <text>...] [--exclude-reason <text>] [--executable-path <exe>] [--headed] [--lite-only] [--timeout-multiplier <n>] [--json]
 ```
 
 Needs a sparse web-platform-tests checkout (`--wpt-dir`, default `.cache/sources/wpt`) and, unless `--lite-only`, a browser. Without `--out` it rewrites `reports/wpt/`.

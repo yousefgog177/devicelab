@@ -4,7 +4,7 @@
   "generated": "2026-12-26",
   "profile": {
     "id": "example-win11-edge-rtx5070ti-1440p-full",
-    "hash": "sha256:bd8bf4d5db67cc880c17e253dd691ad6e49b9f1f71a4fd581003cc13b1e0d650",
+    "hash": "sha256:b07083eeb1ea91a52c6545612b2ac12459b95fe60ae6404527974827b31a2484",
     "browser": "edge"
   },
   "engines": {
@@ -14,8 +14,8 @@
       "counts": {
         "exact": 53,
         "close": 0,
-        "reported": 105,
-        "approximate": 13,
+        "reported": 108,
+        "approximate": 15,
         "simulated": 0,
         "unsupported": 2
       },
@@ -275,7 +275,13 @@
           "mechanism": "host",
           "basis": "authored"
         },
-        "gpu.video.capabilities": {
+        "gpu.video.decodingInfo": {
+          "area": "gpu-render-video",
+          "status": "reported",
+          "mechanism": "script-override",
+          "basis": "measured"
+        },
+        "gpu.video.encodingInfo": {
           "area": "gpu-render-video",
           "status": "reported",
           "mechanism": "script-override",
@@ -287,6 +293,25 @@
           "reason": "host-limited",
           "mechanism": "host",
           "basis": "authored"
+        },
+        "gpu.video.systemInfoVideoDecoding": {
+          "area": "gpu-render-video",
+          "status": "approximate",
+          "reason": "host-limited",
+          "mechanism": "host",
+          "basis": "measured"
+        },
+        "gpu.video.videoDecoderConfig": {
+          "area": "gpu-render-video",
+          "status": "reported",
+          "mechanism": "script-override",
+          "basis": "measured"
+        },
+        "gpu.video.videoEncoderConfig": {
+          "area": "gpu-render-video",
+          "status": "reported",
+          "mechanism": "script-override",
+          "basis": "measured"
         },
         "gpu.webgl.contextAttributes": {
           "area": "webgl",
@@ -937,10 +962,9 @@
         },
         "input.keyboardLayout": {
           "area": "input",
-          "status": "exact",
-          "reportStatus": "approximate",
-          "reason": "no-evidence",
-          "mechanism": "host",
+          "status": "approximate",
+          "reason": "mechanism-limited",
+          "mechanism": "script-override",
           "basis": "authored"
         },
         "input.pointer": {
@@ -1115,6 +1139,14 @@
           "mechanism": "real-component",
           "basis": "authored"
         },
+        "theme.accentColor": {
+          "area": "theme",
+          "status": "exact",
+          "reportStatus": "approximate",
+          "reason": "no-evidence",
+          "mechanism": "host",
+          "basis": "measured"
+        },
         "theme.colorScheme": {
           "area": "theme",
           "status": "exact",
@@ -1187,10 +1219,10 @@
       "counts": {
         "exact": 19,
         "close": 0,
-        "reported": 103,
-        "approximate": 33,
+        "reported": 107,
+        "approximate": 35,
         "simulated": 0,
-        "unsupported": 18
+        "unsupported": 17
       },
       "cells": {
         "automation.protocol": {
@@ -1417,11 +1449,16 @@
           "mechanism": "host",
           "basis": "authored"
         },
-        "gpu.video.capabilities": {
+        "gpu.video.decodingInfo": {
           "area": "gpu-render-video",
-          "status": "unsupported",
-          "reason": "delegate-missing",
-          "mechanism": "none",
+          "status": "reported",
+          "mechanism": "script-override",
+          "basis": "measured"
+        },
+        "gpu.video.encodingInfo": {
+          "area": "gpu-render-video",
+          "status": "reported",
+          "mechanism": "script-override",
           "basis": "measured"
         },
         "gpu.video.hardwareDecode": {
@@ -1430,6 +1467,25 @@
           "reason": "host-limited",
           "mechanism": "host",
           "basis": "authored"
+        },
+        "gpu.video.systemInfoVideoDecoding": {
+          "area": "gpu-render-video",
+          "status": "approximate",
+          "reason": "host-limited",
+          "mechanism": "host",
+          "basis": "measured"
+        },
+        "gpu.video.videoDecoderConfig": {
+          "area": "gpu-render-video",
+          "status": "reported",
+          "mechanism": "script-override",
+          "basis": "measured"
+        },
+        "gpu.video.videoEncoderConfig": {
+          "area": "gpu-render-video",
+          "status": "reported",
+          "mechanism": "script-override",
+          "basis": "measured"
         },
         "gpu.webgl.contextAttributes": {
           "area": "webgl",
@@ -2078,9 +2134,9 @@
         },
         "input.keyboardLayout": {
           "area": "input",
-          "status": "unsupported",
-          "reason": "delegate-missing",
-          "mechanism": "none",
+          "status": "approximate",
+          "reason": "mechanism-limited",
+          "mechanism": "script-override",
           "basis": "authored"
         },
         "input.pointer": {
@@ -2232,6 +2288,13 @@
           "mechanism": "real-component",
           "basis": "authored"
         },
+        "theme.accentColor": {
+          "area": "theme",
+          "status": "unsupported",
+          "reason": "delegate-missing",
+          "mechanism": "none",
+          "basis": "measured"
+        },
         "theme.colorScheme": {
           "area": "theme",
           "status": "exact",
@@ -2288,12 +2351,12 @@
       "label": "lite",
       "verified": true,
       "counts": {
-        "exact": 11,
+        "exact": 13,
         "close": 0,
-        "reported": 106,
-        "approximate": 6,
+        "reported": 108,
+        "approximate": 10,
         "simulated": 0,
-        "unsupported": 46
+        "unsupported": 42
       },
       "cells": {
         "area.canvas2d": {
@@ -2309,6 +2372,20 @@
           "reason": "no-mechanism",
           "mechanism": "none",
           "basis": "none"
+        },
+        "area.fetch": {
+          "area": "surface-engine",
+          "status": "approximate",
+          "reason": "mechanism-limited",
+          "mechanism": "implementation",
+          "basis": "authored"
+        },
+        "area.frames": {
+          "area": "surface-engine",
+          "status": "approximate",
+          "reason": "mechanism-limited",
+          "mechanism": "implementation",
+          "basis": "authored"
         },
         "area.layout": {
           "area": "surface-engine",
@@ -2344,6 +2421,13 @@
           "reason": "no-mechanism",
           "mechanism": "none",
           "basis": "none"
+        },
+        "area.windows": {
+          "area": "surface-engine",
+          "status": "approximate",
+          "reason": "mechanism-limited",
+          "mechanism": "implementation",
+          "basis": "authored"
         },
         "area.workers": {
           "area": "surface-engine",
@@ -2382,9 +2466,8 @@
         },
         "browser.settings.doNotTrack": {
           "area": "browser-settings",
-          "status": "unsupported",
-          "reason": "no-mechanism",
-          "mechanism": "none",
+          "status": "exact",
+          "mechanism": "implementation",
           "basis": "authored"
         },
         "browser.settings.energySaver": {
@@ -3125,9 +3208,9 @@
         },
         "input.keyboardLayout": {
           "area": "input",
-          "status": "unsupported",
-          "reason": "no-mechanism",
-          "mechanism": "none",
+          "status": "approximate",
+          "reason": "mechanism-limited",
+          "mechanism": "implementation",
           "basis": "authored"
         },
         "input.pen": {
@@ -3274,23 +3357,20 @@
         },
         "permissions.geolocation": {
           "area": "permissions",
-          "status": "unsupported",
-          "reason": "no-mechanism",
-          "mechanism": "none",
+          "status": "exact",
+          "mechanism": "implementation",
           "basis": "authored"
         },
         "permissions.notifications": {
           "area": "permissions",
-          "status": "unsupported",
-          "reason": "no-mechanism",
-          "mechanism": "none",
+          "status": "reported",
+          "mechanism": "implementation",
           "basis": "authored"
         },
         "permissions.prompts": {
           "area": "permissions",
-          "status": "unsupported",
-          "reason": "no-mechanism",
-          "mechanism": "none",
+          "status": "reported",
+          "mechanism": "implementation",
           "basis": "authored"
         },
         "surface.builtins": {
@@ -3319,6 +3399,13 @@
           "status": "exact",
           "mechanism": "implementation",
           "basis": "authored"
+        },
+        "theme.accentColor": {
+          "area": "theme",
+          "status": "unsupported",
+          "reason": "no-mechanism",
+          "mechanism": "none",
+          "basis": "measured"
         },
         "theme.colorScheme": {
           "area": "theme",

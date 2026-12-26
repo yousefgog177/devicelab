@@ -4,7 +4,7 @@
   "generated": "2026-12-26",
   "profile": {
     "id": "win11-26100-edge-core-i7-1165g7-1080p",
-    "hash": "sha256:326ba059e415255c43316446bf1d952ec0785456b563bbc09b4461a982021f08",
+    "hash": "sha256:2efcf90f5482e3d6ac6c82ced04316dc3c9e78cbd62bfd920c12ce1569499736",
     "browser": "edge"
   },
   "engines": {
@@ -12,10 +12,10 @@
       "label": "full (planned)",
       "verified": false,
       "counts": {
-        "exact": 51,
+        "exact": 50,
         "close": 0,
         "reported": 96,
-        "approximate": 21,
+        "approximate": 22,
         "simulated": 0,
         "unsupported": 3
       },
@@ -944,10 +944,9 @@
         },
         "input.keyboardLayout": {
           "area": "input",
-          "status": "exact",
-          "reportStatus": "approximate",
-          "reason": "no-evidence",
-          "mechanism": "host",
+          "status": "approximate",
+          "reason": "mechanism-limited",
+          "mechanism": "script-override",
           "basis": "authored"
         },
         "input.pointer": {
@@ -1181,9 +1180,9 @@
         "exact": 17,
         "close": 0,
         "reported": 92,
-        "approximate": 45,
+        "approximate": 46,
         "simulated": 0,
-        "unsupported": 17
+        "unsupported": 16
       },
       "cells": {
         "automation.protocol": {
@@ -2082,9 +2081,9 @@
         },
         "input.keyboardLayout": {
           "area": "input",
-          "status": "unsupported",
-          "reason": "delegate-missing",
-          "mechanism": "none",
+          "status": "approximate",
+          "reason": "mechanism-limited",
+          "mechanism": "script-override",
           "basis": "authored"
         },
         "input.pointer": {
@@ -2280,12 +2279,12 @@
       "label": "lite",
       "verified": true,
       "counts": {
-        "exact": 10,
+        "exact": 11,
         "close": 0,
-        "reported": 99,
-        "approximate": 6,
+        "reported": 100,
+        "approximate": 10,
         "simulated": 0,
-        "unsupported": 43
+        "unsupported": 40
       },
       "cells": {
         "area.canvas2d": {
@@ -2301,6 +2300,20 @@
           "reason": "no-mechanism",
           "mechanism": "none",
           "basis": "none"
+        },
+        "area.fetch": {
+          "area": "surface-engine",
+          "status": "approximate",
+          "reason": "mechanism-limited",
+          "mechanism": "implementation",
+          "basis": "authored"
+        },
+        "area.frames": {
+          "area": "surface-engine",
+          "status": "approximate",
+          "reason": "mechanism-limited",
+          "mechanism": "implementation",
+          "basis": "authored"
         },
         "area.layout": {
           "area": "surface-engine",
@@ -2336,6 +2349,13 @@
           "reason": "no-mechanism",
           "mechanism": "none",
           "basis": "none"
+        },
+        "area.windows": {
+          "area": "surface-engine",
+          "status": "approximate",
+          "reason": "mechanism-limited",
+          "mechanism": "implementation",
+          "basis": "authored"
         },
         "area.workers": {
           "area": "surface-engine",
@@ -2374,9 +2394,8 @@
         },
         "browser.settings.doNotTrack": {
           "area": "browser-settings",
-          "status": "unsupported",
-          "reason": "no-mechanism",
-          "mechanism": "none",
+          "status": "exact",
+          "mechanism": "implementation",
           "basis": "authored"
         },
         "browser.settings.energySaver": {
@@ -3068,9 +3087,9 @@
         },
         "input.keyboardLayout": {
           "area": "input",
-          "status": "unsupported",
-          "reason": "no-mechanism",
-          "mechanism": "none",
+          "status": "approximate",
+          "reason": "mechanism-limited",
+          "mechanism": "implementation",
           "basis": "authored"
         },
         "input.pen": {
@@ -3211,9 +3230,8 @@
         },
         "permissions.prompts": {
           "area": "permissions",
-          "status": "unsupported",
-          "reason": "no-mechanism",
-          "mechanism": "none",
+          "status": "reported",
+          "mechanism": "implementation",
           "basis": "authored"
         },
         "surface.builtins": {
