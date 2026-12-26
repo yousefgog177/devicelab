@@ -21,7 +21,7 @@
   },
   "fullModeStabilityFilter": true,
   "score": null,
-  "partialScore": 83.53,
+  "partialScore": 87.13,
   "publishable": false,
   "status": "incomplete",
   "areas": [
@@ -42,15 +42,15 @@
       "weight": 0.15,
       "checksWhat": "Probe values in every realm",
       "measured": true,
-      "checks": 14,
-      "passed": 13,
-      "score": 0.9286,
-      "coverage": 0.1186,
+      "checks": 109,
+      "passed": 109,
+      "score": 1,
+      "coverage": 0.8385,
       "interval": {
-        "lower": 0.6853,
-        "upper": 0.9873
+        "lower": 0.966,
+        "upper": 1
       },
-      "basis": "14 probe keys read back by both engines, window realm only, exact comparison"
+      "basis": "109 probe keys read back by both engines, window realm only, exact comparison"
     },
     {
       "area": "css-layout",
@@ -117,15 +117,15 @@
       "weight": 0.1,
       "checksWhat": "Contract tests, the accessibility tree, the report, DevTools",
       "measured": true,
-      "checks": 197,
+      "checks": 202,
       "passed": 137,
-      "score": 0.6954,
+      "score": 0.6782,
       "coverage": 1,
       "interval": {
-        "lower": 0.6279,
-        "upper": 0.7555
+        "lower": 0.611,
+        "upper": 0.7388
       },
-      "basis": "197 report subjects: presence in both reports and equal requested values (ADR 6 report parity)"
+      "basis": "202 report subjects: presence in both reports and equal requested values (ADR 6 report parity)"
     }
   ],
   "notMeasured": [
@@ -193,25 +193,12 @@
     ]
   },
   "totals": {
-    "checks": 211,
-    "passed": 150,
-    "failed": 61,
-    "excluded": 104
+    "checks": 311,
+    "passed": 246,
+    "failed": 65,
+    "excluded": 21
   },
   "failures": [
-    {
-      "id": "display.orientation@window",
-      "field": "display.orientation",
-      "area": "profile-values",
-      "kind": "probe-value",
-      "pass": false,
-      "lite": {
-        "type": "landscape-primary",
-        "angle": 0
-      },
-      "full": "landscape-primary",
-      "note": "values differ"
-    },
     {
       "id": "area.canvas2d",
       "field": "area.canvas2d",
@@ -226,6 +213,15 @@
       "area": "developer-experience",
       "kind": "report-subject",
       "pass": false,
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "area.fetch",
+      "field": "area.fetch",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": "edge 159.0.4402.72",
       "note": "reported by lite mode only"
     },
     {
@@ -469,140 +465,125 @@
       "note": "reported by lite mode only"
     },
     {
-      "id": "gpu.video.capabilities",
-      "field": "gpu.video.capabilities",
+      "id": "gpu.video.decodingInfo",
+      "field": "gpu.video.decodingInfo",
       "area": "developer-experience",
       "kind": "report-subject",
       "pass": false,
       "full": {
-        "decodingInfo": {
-          "av1-main-10bit@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "av1-main-10bit@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "av1-main-8bit@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "av1-main-8bit@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "h264-high@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "h264-high@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "hevc-main10@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "hevc-main10@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "hevc-main@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "hevc-main@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "vp9-p0@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "vp9-p0@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "vp9-p2-10bit@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "vp9-p2-10bit@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          }
+        "av1-main-10bit@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
         },
-        "encodingInfo": {
-          "record:av1@1080p30": {
-            "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
-          },
-          "record:h264@1080p30": {
-            "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
-          },
-          "record:vp9@1080p30": {
-            "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
-          },
-          "webrtc:av1@1080p30": {
-            "powerEfficient": false,
-            "smooth": true,
-            "supported": true
-          },
-          "webrtc:h264@1080p30": {
-            "powerEfficient": false,
-            "smooth": true,
-            "supported": true
-          },
-          "webrtc:hevc@1080p30": {
-            "powerEfficient": false,
-            "smooth": false,
-            "supported": false
-          },
-          "webrtc:vp8@1080p30": {
-            "powerEfficient": false,
-            "smooth": true,
-            "supported": true
-          },
-          "webrtc:vp9@1080p30": {
-            "powerEfficient": false,
-            "smooth": true,
-            "supported": true
-          }
+        "av1-main-10bit@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
         },
-        "systemInfoVideoDecoding": [],
-        "videoDecoderConfig": {
-          "av1:prefer-hardware": true,
-          "av1:prefer-software": true,
-          "h264:prefer-hardware": true,
-          "h264:prefer-software": true,
-          "hevc:prefer-hardware": true,
-          "hevc:prefer-software": false,
-          "vp9:prefer-hardware": true,
-          "vp9:prefer-software": true
+        "av1-main-8bit@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
         },
-        "videoEncoderConfig": {
-          "av1:prefer-hardware": true,
-          "av1:prefer-software": true,
-          "h264:prefer-hardware": true,
-          "h264:prefer-software": true,
-          "hevc:prefer-hardware": false,
-          "hevc:prefer-software": false,
-          "vp9:prefer-hardware": false,
-          "vp9:prefer-software": true
+        "av1-main-8bit@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "h264-high@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "h264-high@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "hevc-main10@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "hevc-main10@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "hevc-main@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "hevc-main@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "vp9-p0@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "vp9-p0@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "vp9-p2-10bit@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "vp9-p2-10bit@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        }
+      },
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "gpu.video.encodingInfo",
+      "field": "gpu.video.encodingInfo",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": {
+        "record:av1@1080p30": {
+          "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+        },
+        "record:h264@1080p30": {
+          "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+        },
+        "record:vp9@1080p30": {
+          "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+        },
+        "webrtc:av1@1080p30": {
+          "powerEfficient": false,
+          "smooth": true,
+          "supported": true
+        },
+        "webrtc:h264@1080p30": {
+          "powerEfficient": false,
+          "smooth": true,
+          "supported": true
+        },
+        "webrtc:hevc@1080p30": {
+          "powerEfficient": false,
+          "smooth": false,
+          "supported": false
+        },
+        "webrtc:vp8@1080p30": {
+          "powerEfficient": false,
+          "smooth": true,
+          "supported": true
+        },
+        "webrtc:vp9@1080p30": {
+          "powerEfficient": false,
+          "smooth": true,
+          "supported": true
         }
       },
       "note": "reported by full mode only"
@@ -614,6 +595,51 @@
       "kind": "report-subject",
       "pass": false,
       "full": "hardware decode and encode paths",
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "gpu.video.systemInfoVideoDecoding",
+      "field": "gpu.video.systemInfoVideoDecoding",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": [],
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "gpu.video.videoDecoderConfig",
+      "field": "gpu.video.videoDecoderConfig",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": {
+        "av1:prefer-hardware": true,
+        "av1:prefer-software": true,
+        "h264:prefer-hardware": true,
+        "h264:prefer-software": true,
+        "hevc:prefer-hardware": true,
+        "hevc:prefer-software": false,
+        "vp9:prefer-hardware": true,
+        "vp9:prefer-software": true
+      },
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "gpu.video.videoEncoderConfig",
+      "field": "gpu.video.videoEncoderConfig",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": {
+        "av1:prefer-hardware": true,
+        "av1:prefer-software": true,
+        "h264:prefer-hardware": true,
+        "h264:prefer-software": true,
+        "hevc:prefer-hardware": false,
+        "hevc:prefer-software": false,
+        "vp9:prefer-hardware": false,
+        "vp9:prefer-software": true
+      },
       "note": "reported by full mode only"
     },
     {
@@ -992,479 +1018,64 @@
       "reason": "not run: only lite mode read the value back"
     },
     {
-      "id": "gpu.webgl.contextAttributes@window",
+      "id": "gpu.video.decodingInfo@window",
       "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
+      "reason": "not run: only full mode read the value back"
     },
     {
-      "id": "gpu.webgl.extensions@window",
+      "id": "gpu.video.encodingInfo@window",
       "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
+      "reason": "not run: only full mode read the value back"
     },
     {
-      "id": "gpu.webgl.params.ALIASED_LINE_WIDTH_RANGE@window",
+      "id": "gpu.video.videoDecoderConfig@window",
       "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
+      "reason": "not run: only full mode read the value back"
     },
     {
-      "id": "gpu.webgl.params.ALIASED_POINT_SIZE_RANGE@window",
+      "id": "gpu.video.videoEncoderConfig@window",
       "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
+      "reason": "not run: only full mode read the value back"
     },
     {
-      "id": "gpu.webgl.params.ALPHA_BITS@window",
+      "id": "gpu.webgpu.adapterInfo.architecture@window",
       "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
+      "reason": "not run: only full mode read the value back"
     },
     {
-      "id": "gpu.webgl.params.BLUE_BITS@window",
+      "id": "gpu.webgpu.adapterInfo.description@window",
       "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
+      "reason": "not run: only full mode read the value back"
     },
     {
-      "id": "gpu.webgl.params.DEPTH_BITS@window",
+      "id": "gpu.webgpu.adapterInfo.device@window",
       "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
+      "reason": "not run: only full mode read the value back"
     },
     {
-      "id": "gpu.webgl.params.GREEN_BITS@window",
+      "id": "gpu.webgpu.adapterInfo.vendor@window",
       "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
+      "reason": "not run: only full mode read the value back"
     },
     {
-      "id": "gpu.webgl.params.IMPLEMENTATION_COLOR_READ_FORMAT@window",
+      "id": "gpu.webgpu.features@window",
       "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
+      "reason": "not run: only full mode read the value back"
     },
     {
-      "id": "gpu.webgl.params.IMPLEMENTATION_COLOR_READ_TYPE@window",
+      "id": "gpu.webgpu.limits@window",
       "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
+      "reason": "not run: only full mode read the value back"
     },
     {
-      "id": "gpu.webgl.params.MAX_COMBINED_TEXTURE_IMAGE_UNITS@window",
+      "id": "gpu.webgpu.preferredCanvasFormat@window",
       "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
+      "reason": "not run: only full mode read the value back"
     },
     {
-      "id": "gpu.webgl.params.MAX_CUBE_MAP_TEXTURE_SIZE@window",
+      "id": "gpu.webgpu.wgslLanguageFeatures@window",
       "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.params.MAX_DRAW_BUFFERS_WEBGL@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.params.MAX_FRAGMENT_UNIFORM_VECTORS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.params.MAX_RENDERBUFFER_SIZE@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.params.MAX_TEXTURE_IMAGE_UNITS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.params.MAX_TEXTURE_MAX_ANISOTROPY_EXT@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.params.MAX_TEXTURE_SIZE@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.params.MAX_VARYING_VECTORS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.params.MAX_VERTEX_ATTRIBS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.params.MAX_VERTEX_TEXTURE_IMAGE_UNITS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.params.MAX_VERTEX_UNIFORM_VECTORS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.params.MAX_VIEWPORT_DIMS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.params.QUERY_COUNTER_BITS_TIME_ELAPSED@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.params.RED_BITS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.params.SAMPLES@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.params.SAMPLE_BUFFERS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.params.STENCIL_BITS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.params.SUBPIXEL_BITS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.precision@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.renderer@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.unmaskedRenderer@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.unmaskedVendor@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.vendor@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl.version@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.contextAttributes@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.extensions@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.ALIASED_LINE_WIDTH_RANGE@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.ALIASED_POINT_SIZE_RANGE@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.ALPHA_BITS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.BLUE_BITS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.DEPTH_BITS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.GREEN_BITS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.IMPLEMENTATION_COLOR_READ_FORMAT@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.IMPLEMENTATION_COLOR_READ_TYPE@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_3D_TEXTURE_SIZE@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_ARRAY_TEXTURE_LAYERS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_CLIENT_WAIT_TIMEOUT_WEBGL@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_COLOR_ATTACHMENTS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_COMBINED_TEXTURE_IMAGE_UNITS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_COMBINED_UNIFORM_BLOCKS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_CUBE_MAP_TEXTURE_SIZE@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_DRAW_BUFFERS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_ELEMENTS_INDICES@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_ELEMENTS_VERTICES@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_ELEMENT_INDEX@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_FRAGMENT_INPUT_COMPONENTS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_FRAGMENT_UNIFORM_BLOCKS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_FRAGMENT_UNIFORM_COMPONENTS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_FRAGMENT_UNIFORM_VECTORS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_PROGRAM_TEXEL_OFFSET@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_RENDERBUFFER_SIZE@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_SAMPLES@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_SERVER_WAIT_TIMEOUT@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_TEXTURE_IMAGE_UNITS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_TEXTURE_LOD_BIAS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_TEXTURE_MAX_ANISOTROPY_EXT@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_TEXTURE_SIZE@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_UNIFORM_BLOCK_SIZE@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_UNIFORM_BUFFER_BINDINGS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_VARYING_COMPONENTS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_VARYING_VECTORS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_VERTEX_ATTRIBS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_VERTEX_OUTPUT_COMPONENTS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_VERTEX_TEXTURE_IMAGE_UNITS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_VERTEX_UNIFORM_BLOCKS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_VERTEX_UNIFORM_COMPONENTS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_VERTEX_UNIFORM_VECTORS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MAX_VIEWPORT_DIMS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.MIN_PROGRAM_TEXEL_OFFSET@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.QUERY_COUNTER_BITS_TIME_ELAPSED@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.RED_BITS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.SAMPLES@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.SAMPLE_BUFFERS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.STENCIL_BITS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.SUBPIXEL_BITS@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.params.UNIFORM_BUFFER_OFFSET_ALIGNMENT@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.precision@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.renderbufferSampleCounts@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
-    },
-    {
-      "id": "gpu.webgl2.version@window",
-      "area": "profile-values",
-      "reason": "not run: only lite mode read the value back"
+      "reason": "not run: only full mode read the value back"
     },
     {
       "id": "surface.builtins@window",
@@ -1501,13 +1112,9 @@
       "field": "display.orientation",
       "area": "profile-values",
       "kind": "probe-value",
-      "pass": false,
-      "lite": {
-        "type": "landscape-primary",
-        "angle": 0
-      },
-      "full": "landscape-primary",
-      "note": "values differ"
+      "pass": true,
+      "lite": "landscape-primary",
+      "full": "landscape-primary"
     },
     {
       "id": "display.scaleFactor@window",
@@ -1531,6 +1138,1521 @@
       "full": {
         "width": 1920,
         "height": 1080
+      }
+    },
+    {
+      "id": "gpu.webgl.contextAttributes@window",
+      "field": "gpu.webgl.contextAttributes",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": {
+        "alpha": true,
+        "antialias": true,
+        "depth": true,
+        "desynchronized": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "default",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "stencil": false,
+        "xrCompatible": false
+      },
+      "full": {
+        "alpha": true,
+        "antialias": true,
+        "depth": true,
+        "desynchronized": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "default",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "stencil": false,
+        "xrCompatible": false
+      }
+    },
+    {
+      "id": "gpu.webgl.extensions@window",
+      "field": "gpu.webgl.extensions",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": [
+        "ANGLE_instanced_arrays",
+        "EXT_blend_minmax",
+        "EXT_clip_control",
+        "EXT_color_buffer_half_float",
+        "EXT_depth_clamp",
+        "EXT_disjoint_timer_query",
+        "EXT_float_blend",
+        "EXT_frag_depth",
+        "EXT_polygon_offset_clamp",
+        "EXT_shader_texture_lod",
+        "EXT_texture_compression_bptc",
+        "EXT_texture_compression_rgtc",
+        "EXT_texture_filter_anisotropic",
+        "EXT_texture_mirror_clamp_to_edge",
+        "EXT_sRGB",
+        "KHR_parallel_shader_compile",
+        "OES_element_index_uint",
+        "OES_fbo_render_mipmap",
+        "OES_standard_derivatives",
+        "OES_texture_float",
+        "OES_texture_float_linear",
+        "OES_texture_half_float",
+        "OES_texture_half_float_linear",
+        "OES_vertex_array_object",
+        "WEBGL_blend_func_extended",
+        "WEBGL_color_buffer_float",
+        "WEBGL_compressed_texture_s3tc",
+        "WEBGL_compressed_texture_s3tc_srgb",
+        "WEBGL_debug_renderer_info",
+        "WEBGL_debug_shaders",
+        "WEBGL_depth_texture",
+        "WEBGL_draw_buffers",
+        "WEBGL_lose_context",
+        "WEBGL_multi_draw",
+        "WEBGL_polygon_mode"
+      ],
+      "full": [
+        "ANGLE_instanced_arrays",
+        "EXT_blend_minmax",
+        "EXT_clip_control",
+        "EXT_color_buffer_half_float",
+        "EXT_depth_clamp",
+        "EXT_disjoint_timer_query",
+        "EXT_float_blend",
+        "EXT_frag_depth",
+        "EXT_polygon_offset_clamp",
+        "EXT_shader_texture_lod",
+        "EXT_texture_compression_bptc",
+        "EXT_texture_compression_rgtc",
+        "EXT_texture_filter_anisotropic",
+        "EXT_texture_mirror_clamp_to_edge",
+        "EXT_sRGB",
+        "KHR_parallel_shader_compile",
+        "OES_element_index_uint",
+        "OES_fbo_render_mipmap",
+        "OES_standard_derivatives",
+        "OES_texture_float",
+        "OES_texture_float_linear",
+        "OES_texture_half_float",
+        "OES_texture_half_float_linear",
+        "OES_vertex_array_object",
+        "WEBGL_blend_func_extended",
+        "WEBGL_color_buffer_float",
+        "WEBGL_compressed_texture_s3tc",
+        "WEBGL_compressed_texture_s3tc_srgb",
+        "WEBGL_debug_renderer_info",
+        "WEBGL_debug_shaders",
+        "WEBGL_depth_texture",
+        "WEBGL_draw_buffers",
+        "WEBGL_lose_context",
+        "WEBGL_multi_draw",
+        "WEBGL_polygon_mode"
+      ]
+    },
+    {
+      "id": "gpu.webgl.params.ALIASED_LINE_WIDTH_RANGE@window",
+      "field": "gpu.webgl.params.ALIASED_LINE_WIDTH_RANGE",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": [
+        1,
+        1
+      ],
+      "full": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "gpu.webgl.params.ALIASED_POINT_SIZE_RANGE@window",
+      "field": "gpu.webgl.params.ALIASED_POINT_SIZE_RANGE",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": [
+        1,
+        1024
+      ],
+      "full": [
+        1,
+        1024
+      ]
+    },
+    {
+      "id": "gpu.webgl.params.ALPHA_BITS@window",
+      "field": "gpu.webgl.params.ALPHA_BITS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 8,
+      "full": 8
+    },
+    {
+      "id": "gpu.webgl.params.BLUE_BITS@window",
+      "field": "gpu.webgl.params.BLUE_BITS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 8,
+      "full": 8
+    },
+    {
+      "id": "gpu.webgl.params.DEPTH_BITS@window",
+      "field": "gpu.webgl.params.DEPTH_BITS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 24,
+      "full": 24
+    },
+    {
+      "id": "gpu.webgl.params.GREEN_BITS@window",
+      "field": "gpu.webgl.params.GREEN_BITS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 8,
+      "full": 8
+    },
+    {
+      "id": "gpu.webgl.params.IMPLEMENTATION_COLOR_READ_FORMAT@window",
+      "field": "gpu.webgl.params.IMPLEMENTATION_COLOR_READ_FORMAT",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 6408,
+      "full": 6408
+    },
+    {
+      "id": "gpu.webgl.params.IMPLEMENTATION_COLOR_READ_TYPE@window",
+      "field": "gpu.webgl.params.IMPLEMENTATION_COLOR_READ_TYPE",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 5121,
+      "full": 5121
+    },
+    {
+      "id": "gpu.webgl.params.MAX_COMBINED_TEXTURE_IMAGE_UNITS@window",
+      "field": "gpu.webgl.params.MAX_COMBINED_TEXTURE_IMAGE_UNITS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 32,
+      "full": 32
+    },
+    {
+      "id": "gpu.webgl.params.MAX_CUBE_MAP_TEXTURE_SIZE@window",
+      "field": "gpu.webgl.params.MAX_CUBE_MAP_TEXTURE_SIZE",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 16384,
+      "full": 16384
+    },
+    {
+      "id": "gpu.webgl.params.MAX_DRAW_BUFFERS_WEBGL@window",
+      "field": "gpu.webgl.params.MAX_DRAW_BUFFERS_WEBGL",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 8,
+      "full": 8
+    },
+    {
+      "id": "gpu.webgl.params.MAX_FRAGMENT_UNIFORM_VECTORS@window",
+      "field": "gpu.webgl.params.MAX_FRAGMENT_UNIFORM_VECTORS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 1024,
+      "full": 1024
+    },
+    {
+      "id": "gpu.webgl.params.MAX_RENDERBUFFER_SIZE@window",
+      "field": "gpu.webgl.params.MAX_RENDERBUFFER_SIZE",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 16384,
+      "full": 16384
+    },
+    {
+      "id": "gpu.webgl.params.MAX_TEXTURE_IMAGE_UNITS@window",
+      "field": "gpu.webgl.params.MAX_TEXTURE_IMAGE_UNITS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 16,
+      "full": 16
+    },
+    {
+      "id": "gpu.webgl.params.MAX_TEXTURE_MAX_ANISOTROPY_EXT@window",
+      "field": "gpu.webgl.params.MAX_TEXTURE_MAX_ANISOTROPY_EXT",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 16,
+      "full": 16
+    },
+    {
+      "id": "gpu.webgl.params.MAX_TEXTURE_SIZE@window",
+      "field": "gpu.webgl.params.MAX_TEXTURE_SIZE",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 16384,
+      "full": 16384
+    },
+    {
+      "id": "gpu.webgl.params.MAX_VARYING_VECTORS@window",
+      "field": "gpu.webgl.params.MAX_VARYING_VECTORS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 30,
+      "full": 30
+    },
+    {
+      "id": "gpu.webgl.params.MAX_VERTEX_ATTRIBS@window",
+      "field": "gpu.webgl.params.MAX_VERTEX_ATTRIBS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 16,
+      "full": 16
+    },
+    {
+      "id": "gpu.webgl.params.MAX_VERTEX_TEXTURE_IMAGE_UNITS@window",
+      "field": "gpu.webgl.params.MAX_VERTEX_TEXTURE_IMAGE_UNITS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 16,
+      "full": 16
+    },
+    {
+      "id": "gpu.webgl.params.MAX_VERTEX_UNIFORM_VECTORS@window",
+      "field": "gpu.webgl.params.MAX_VERTEX_UNIFORM_VECTORS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 4095,
+      "full": 4095
+    },
+    {
+      "id": "gpu.webgl.params.MAX_VIEWPORT_DIMS@window",
+      "field": "gpu.webgl.params.MAX_VIEWPORT_DIMS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": [
+        32767,
+        32767
+      ],
+      "full": [
+        32767,
+        32767
+      ]
+    },
+    {
+      "id": "gpu.webgl.params.QUERY_COUNTER_BITS_TIME_ELAPSED@window",
+      "field": "gpu.webgl.params.QUERY_COUNTER_BITS_TIME_ELAPSED",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 64,
+      "full": 64
+    },
+    {
+      "id": "gpu.webgl.params.RED_BITS@window",
+      "field": "gpu.webgl.params.RED_BITS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 8,
+      "full": 8
+    },
+    {
+      "id": "gpu.webgl.params.SAMPLES@window",
+      "field": "gpu.webgl.params.SAMPLES",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 4,
+      "full": 4
+    },
+    {
+      "id": "gpu.webgl.params.SAMPLE_BUFFERS@window",
+      "field": "gpu.webgl.params.SAMPLE_BUFFERS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 1,
+      "full": 1
+    },
+    {
+      "id": "gpu.webgl.params.STENCIL_BITS@window",
+      "field": "gpu.webgl.params.STENCIL_BITS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 0,
+      "full": 0
+    },
+    {
+      "id": "gpu.webgl.params.SUBPIXEL_BITS@window",
+      "field": "gpu.webgl.params.SUBPIXEL_BITS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 4,
+      "full": 4
+    },
+    {
+      "id": "gpu.webgl.precision@window",
+      "field": "gpu.webgl.precision",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": {
+        "VERTEX_SHADER.LOW_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "VERTEX_SHADER.MEDIUM_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "VERTEX_SHADER.HIGH_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "VERTEX_SHADER.LOW_INT": [
+          31,
+          30,
+          0
+        ],
+        "VERTEX_SHADER.MEDIUM_INT": [
+          31,
+          30,
+          0
+        ],
+        "VERTEX_SHADER.HIGH_INT": [
+          31,
+          30,
+          0
+        ],
+        "FRAGMENT_SHADER.LOW_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "FRAGMENT_SHADER.MEDIUM_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "FRAGMENT_SHADER.HIGH_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "FRAGMENT_SHADER.LOW_INT": [
+          31,
+          30,
+          0
+        ],
+        "FRAGMENT_SHADER.MEDIUM_INT": [
+          31,
+          30,
+          0
+        ],
+        "FRAGMENT_SHADER.HIGH_INT": [
+          31,
+          30,
+          0
+        ]
+      },
+      "full": {
+        "FRAGMENT_SHADER.HIGH_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "FRAGMENT_SHADER.HIGH_INT": [
+          31,
+          30,
+          0
+        ],
+        "FRAGMENT_SHADER.LOW_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "FRAGMENT_SHADER.LOW_INT": [
+          31,
+          30,
+          0
+        ],
+        "FRAGMENT_SHADER.MEDIUM_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "FRAGMENT_SHADER.MEDIUM_INT": [
+          31,
+          30,
+          0
+        ],
+        "VERTEX_SHADER.HIGH_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "VERTEX_SHADER.HIGH_INT": [
+          31,
+          30,
+          0
+        ],
+        "VERTEX_SHADER.LOW_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "VERTEX_SHADER.LOW_INT": [
+          31,
+          30,
+          0
+        ],
+        "VERTEX_SHADER.MEDIUM_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "VERTEX_SHADER.MEDIUM_INT": [
+          31,
+          30,
+          0
+        ]
+      }
+    },
+    {
+      "id": "gpu.webgl.renderer@window",
+      "field": "gpu.webgl.renderer",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": "WebKit WebGL",
+      "full": "WebKit WebGL"
+    },
+    {
+      "id": "gpu.webgl.unmaskedRenderer@window",
+      "field": "gpu.webgl.unmaskedRenderer",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Ti (0x00002D04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "full": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Ti (0x00002D04) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "gpu.webgl.unmaskedVendor@window",
+      "field": "gpu.webgl.unmaskedVendor",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": "Google Inc. (NVIDIA)",
+      "full": "Google Inc. (NVIDIA)"
+    },
+    {
+      "id": "gpu.webgl.vendor@window",
+      "field": "gpu.webgl.vendor",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": "WebKit",
+      "full": "WebKit"
+    },
+    {
+      "id": "gpu.webgl.version@window",
+      "field": "gpu.webgl.version",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": {
+        "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+        "shadingLanguageVersion": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)"
+      },
+      "full": {
+        "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+        "shadingLanguageVersion": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)"
+      }
+    },
+    {
+      "id": "gpu.webgl2.contextAttributes@window",
+      "field": "gpu.webgl2.contextAttributes",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": {
+        "alpha": true,
+        "antialias": true,
+        "depth": true,
+        "desynchronized": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "default",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "stencil": false,
+        "xrCompatible": false
+      },
+      "full": {
+        "alpha": true,
+        "antialias": true,
+        "depth": true,
+        "desynchronized": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "default",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "stencil": false,
+        "xrCompatible": false
+      }
+    },
+    {
+      "id": "gpu.webgl2.extensions@window",
+      "field": "gpu.webgl2.extensions",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": [
+        "EXT_clip_control",
+        "EXT_color_buffer_float",
+        "EXT_color_buffer_half_float",
+        "EXT_conservative_depth",
+        "EXT_depth_clamp",
+        "EXT_disjoint_timer_query_webgl2",
+        "EXT_float_blend",
+        "EXT_polygon_offset_clamp",
+        "EXT_render_snorm",
+        "EXT_texture_compression_bptc",
+        "EXT_texture_compression_rgtc",
+        "EXT_texture_filter_anisotropic",
+        "EXT_texture_mirror_clamp_to_edge",
+        "EXT_texture_norm16",
+        "KHR_parallel_shader_compile",
+        "NV_shader_noperspective_interpolation",
+        "OES_draw_buffers_indexed",
+        "OES_sample_variables",
+        "OES_shader_multisample_interpolation",
+        "OES_texture_float_linear",
+        "OVR_multiview2",
+        "WEBGL_blend_func_extended",
+        "WEBGL_clip_cull_distance",
+        "WEBGL_compressed_texture_s3tc",
+        "WEBGL_compressed_texture_s3tc_srgb",
+        "WEBGL_debug_renderer_info",
+        "WEBGL_debug_shaders",
+        "WEBGL_lose_context",
+        "WEBGL_multi_draw",
+        "WEBGL_polygon_mode",
+        "WEBGL_provoking_vertex",
+        "WEBGL_shader_pixel_local_storage",
+        "WEBGL_stencil_texturing"
+      ],
+      "full": [
+        "EXT_clip_control",
+        "EXT_color_buffer_float",
+        "EXT_color_buffer_half_float",
+        "EXT_conservative_depth",
+        "EXT_depth_clamp",
+        "EXT_disjoint_timer_query_webgl2",
+        "EXT_float_blend",
+        "EXT_polygon_offset_clamp",
+        "EXT_render_snorm",
+        "EXT_texture_compression_bptc",
+        "EXT_texture_compression_rgtc",
+        "EXT_texture_filter_anisotropic",
+        "EXT_texture_mirror_clamp_to_edge",
+        "EXT_texture_norm16",
+        "KHR_parallel_shader_compile",
+        "NV_shader_noperspective_interpolation",
+        "OES_draw_buffers_indexed",
+        "OES_sample_variables",
+        "OES_shader_multisample_interpolation",
+        "OES_texture_float_linear",
+        "OVR_multiview2",
+        "WEBGL_blend_func_extended",
+        "WEBGL_clip_cull_distance",
+        "WEBGL_compressed_texture_s3tc",
+        "WEBGL_compressed_texture_s3tc_srgb",
+        "WEBGL_debug_renderer_info",
+        "WEBGL_debug_shaders",
+        "WEBGL_lose_context",
+        "WEBGL_multi_draw",
+        "WEBGL_polygon_mode",
+        "WEBGL_provoking_vertex",
+        "WEBGL_shader_pixel_local_storage",
+        "WEBGL_stencil_texturing"
+      ]
+    },
+    {
+      "id": "gpu.webgl2.params.ALIASED_LINE_WIDTH_RANGE@window",
+      "field": "gpu.webgl2.params.ALIASED_LINE_WIDTH_RANGE",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": [
+        1,
+        1
+      ],
+      "full": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "gpu.webgl2.params.ALIASED_POINT_SIZE_RANGE@window",
+      "field": "gpu.webgl2.params.ALIASED_POINT_SIZE_RANGE",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": [
+        1,
+        1024
+      ],
+      "full": [
+        1,
+        1024
+      ]
+    },
+    {
+      "id": "gpu.webgl2.params.ALPHA_BITS@window",
+      "field": "gpu.webgl2.params.ALPHA_BITS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 8,
+      "full": 8
+    },
+    {
+      "id": "gpu.webgl2.params.BLUE_BITS@window",
+      "field": "gpu.webgl2.params.BLUE_BITS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 8,
+      "full": 8
+    },
+    {
+      "id": "gpu.webgl2.params.DEPTH_BITS@window",
+      "field": "gpu.webgl2.params.DEPTH_BITS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 24,
+      "full": 24
+    },
+    {
+      "id": "gpu.webgl2.params.GREEN_BITS@window",
+      "field": "gpu.webgl2.params.GREEN_BITS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 8,
+      "full": 8
+    },
+    {
+      "id": "gpu.webgl2.params.IMPLEMENTATION_COLOR_READ_FORMAT@window",
+      "field": "gpu.webgl2.params.IMPLEMENTATION_COLOR_READ_FORMAT",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 6408,
+      "full": 6408
+    },
+    {
+      "id": "gpu.webgl2.params.IMPLEMENTATION_COLOR_READ_TYPE@window",
+      "field": "gpu.webgl2.params.IMPLEMENTATION_COLOR_READ_TYPE",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 5121,
+      "full": 5121
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_3D_TEXTURE_SIZE@window",
+      "field": "gpu.webgl2.params.MAX_3D_TEXTURE_SIZE",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 2048,
+      "full": 2048
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_ARRAY_TEXTURE_LAYERS@window",
+      "field": "gpu.webgl2.params.MAX_ARRAY_TEXTURE_LAYERS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 2048,
+      "full": 2048
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_CLIENT_WAIT_TIMEOUT_WEBGL@window",
+      "field": "gpu.webgl2.params.MAX_CLIENT_WAIT_TIMEOUT_WEBGL",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 0,
+      "full": 0
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_COLOR_ATTACHMENTS@window",
+      "field": "gpu.webgl2.params.MAX_COLOR_ATTACHMENTS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 8,
+      "full": 8
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS@window",
+      "field": "gpu.webgl2.params.MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 200704,
+      "full": 200704
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_COMBINED_TEXTURE_IMAGE_UNITS@window",
+      "field": "gpu.webgl2.params.MAX_COMBINED_TEXTURE_IMAGE_UNITS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 32,
+      "full": 32
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_COMBINED_UNIFORM_BLOCKS@window",
+      "field": "gpu.webgl2.params.MAX_COMBINED_UNIFORM_BLOCKS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 24,
+      "full": 24
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS@window",
+      "field": "gpu.webgl2.params.MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 212988,
+      "full": 212988
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_CUBE_MAP_TEXTURE_SIZE@window",
+      "field": "gpu.webgl2.params.MAX_CUBE_MAP_TEXTURE_SIZE",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 16384,
+      "full": 16384
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_DRAW_BUFFERS@window",
+      "field": "gpu.webgl2.params.MAX_DRAW_BUFFERS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 8,
+      "full": 8
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_ELEMENTS_INDICES@window",
+      "field": "gpu.webgl2.params.MAX_ELEMENTS_INDICES",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 2147483647,
+      "full": 2147483647
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_ELEMENTS_VERTICES@window",
+      "field": "gpu.webgl2.params.MAX_ELEMENTS_VERTICES",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 2147483647,
+      "full": 2147483647
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_ELEMENT_INDEX@window",
+      "field": "gpu.webgl2.params.MAX_ELEMENT_INDEX",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 4294967294,
+      "full": 4294967294
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_FRAGMENT_INPUT_COMPONENTS@window",
+      "field": "gpu.webgl2.params.MAX_FRAGMENT_INPUT_COMPONENTS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 120,
+      "full": 120
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_FRAGMENT_UNIFORM_BLOCKS@window",
+      "field": "gpu.webgl2.params.MAX_FRAGMENT_UNIFORM_BLOCKS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 12,
+      "full": 12
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_FRAGMENT_UNIFORM_COMPONENTS@window",
+      "field": "gpu.webgl2.params.MAX_FRAGMENT_UNIFORM_COMPONENTS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 4096,
+      "full": 4096
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_FRAGMENT_UNIFORM_VECTORS@window",
+      "field": "gpu.webgl2.params.MAX_FRAGMENT_UNIFORM_VECTORS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 1024,
+      "full": 1024
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_PROGRAM_TEXEL_OFFSET@window",
+      "field": "gpu.webgl2.params.MAX_PROGRAM_TEXEL_OFFSET",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 7,
+      "full": 7
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_RENDERBUFFER_SIZE@window",
+      "field": "gpu.webgl2.params.MAX_RENDERBUFFER_SIZE",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 16384,
+      "full": 16384
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_SAMPLES@window",
+      "field": "gpu.webgl2.params.MAX_SAMPLES",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 8,
+      "full": 8
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_SERVER_WAIT_TIMEOUT@window",
+      "field": "gpu.webgl2.params.MAX_SERVER_WAIT_TIMEOUT",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 0,
+      "full": 0
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_TEXTURE_IMAGE_UNITS@window",
+      "field": "gpu.webgl2.params.MAX_TEXTURE_IMAGE_UNITS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 16,
+      "full": 16
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_TEXTURE_LOD_BIAS@window",
+      "field": "gpu.webgl2.params.MAX_TEXTURE_LOD_BIAS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 2,
+      "full": 2
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_TEXTURE_MAX_ANISOTROPY_EXT@window",
+      "field": "gpu.webgl2.params.MAX_TEXTURE_MAX_ANISOTROPY_EXT",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 16,
+      "full": 16
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_TEXTURE_SIZE@window",
+      "field": "gpu.webgl2.params.MAX_TEXTURE_SIZE",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 16384,
+      "full": 16384
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS@window",
+      "field": "gpu.webgl2.params.MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 120,
+      "full": 120
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS@window",
+      "field": "gpu.webgl2.params.MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 4,
+      "full": 4
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS@window",
+      "field": "gpu.webgl2.params.MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 4,
+      "full": 4
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_UNIFORM_BLOCK_SIZE@window",
+      "field": "gpu.webgl2.params.MAX_UNIFORM_BLOCK_SIZE",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 65536,
+      "full": 65536
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_UNIFORM_BUFFER_BINDINGS@window",
+      "field": "gpu.webgl2.params.MAX_UNIFORM_BUFFER_BINDINGS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 24,
+      "full": 24
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_VARYING_COMPONENTS@window",
+      "field": "gpu.webgl2.params.MAX_VARYING_COMPONENTS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 120,
+      "full": 120
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_VARYING_VECTORS@window",
+      "field": "gpu.webgl2.params.MAX_VARYING_VECTORS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 30,
+      "full": 30
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_VERTEX_ATTRIBS@window",
+      "field": "gpu.webgl2.params.MAX_VERTEX_ATTRIBS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 16,
+      "full": 16
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_VERTEX_OUTPUT_COMPONENTS@window",
+      "field": "gpu.webgl2.params.MAX_VERTEX_OUTPUT_COMPONENTS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 120,
+      "full": 120
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_VERTEX_TEXTURE_IMAGE_UNITS@window",
+      "field": "gpu.webgl2.params.MAX_VERTEX_TEXTURE_IMAGE_UNITS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 16,
+      "full": 16
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_VERTEX_UNIFORM_BLOCKS@window",
+      "field": "gpu.webgl2.params.MAX_VERTEX_UNIFORM_BLOCKS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 12,
+      "full": 12
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_VERTEX_UNIFORM_COMPONENTS@window",
+      "field": "gpu.webgl2.params.MAX_VERTEX_UNIFORM_COMPONENTS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 16380,
+      "full": 16380
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_VERTEX_UNIFORM_VECTORS@window",
+      "field": "gpu.webgl2.params.MAX_VERTEX_UNIFORM_VECTORS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 4095,
+      "full": 4095
+    },
+    {
+      "id": "gpu.webgl2.params.MAX_VIEWPORT_DIMS@window",
+      "field": "gpu.webgl2.params.MAX_VIEWPORT_DIMS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": [
+        32767,
+        32767
+      ],
+      "full": [
+        32767,
+        32767
+      ]
+    },
+    {
+      "id": "gpu.webgl2.params.MIN_PROGRAM_TEXEL_OFFSET@window",
+      "field": "gpu.webgl2.params.MIN_PROGRAM_TEXEL_OFFSET",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": -8,
+      "full": -8
+    },
+    {
+      "id": "gpu.webgl2.params.QUERY_COUNTER_BITS_TIME_ELAPSED@window",
+      "field": "gpu.webgl2.params.QUERY_COUNTER_BITS_TIME_ELAPSED",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 64,
+      "full": 64
+    },
+    {
+      "id": "gpu.webgl2.params.RED_BITS@window",
+      "field": "gpu.webgl2.params.RED_BITS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 8,
+      "full": 8
+    },
+    {
+      "id": "gpu.webgl2.params.SAMPLES@window",
+      "field": "gpu.webgl2.params.SAMPLES",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 4,
+      "full": 4
+    },
+    {
+      "id": "gpu.webgl2.params.SAMPLE_BUFFERS@window",
+      "field": "gpu.webgl2.params.SAMPLE_BUFFERS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 1,
+      "full": 1
+    },
+    {
+      "id": "gpu.webgl2.params.STENCIL_BITS@window",
+      "field": "gpu.webgl2.params.STENCIL_BITS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 0,
+      "full": 0
+    },
+    {
+      "id": "gpu.webgl2.params.SUBPIXEL_BITS@window",
+      "field": "gpu.webgl2.params.SUBPIXEL_BITS",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 4,
+      "full": 4
+    },
+    {
+      "id": "gpu.webgl2.params.UNIFORM_BUFFER_OFFSET_ALIGNMENT@window",
+      "field": "gpu.webgl2.params.UNIFORM_BUFFER_OFFSET_ALIGNMENT",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 256,
+      "full": 256
+    },
+    {
+      "id": "gpu.webgl2.precision@window",
+      "field": "gpu.webgl2.precision",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": {
+        "VERTEX_SHADER.LOW_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "VERTEX_SHADER.MEDIUM_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "VERTEX_SHADER.HIGH_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "VERTEX_SHADER.LOW_INT": [
+          31,
+          30,
+          0
+        ],
+        "VERTEX_SHADER.MEDIUM_INT": [
+          31,
+          30,
+          0
+        ],
+        "VERTEX_SHADER.HIGH_INT": [
+          31,
+          30,
+          0
+        ],
+        "FRAGMENT_SHADER.LOW_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "FRAGMENT_SHADER.MEDIUM_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "FRAGMENT_SHADER.HIGH_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "FRAGMENT_SHADER.LOW_INT": [
+          31,
+          30,
+          0
+        ],
+        "FRAGMENT_SHADER.MEDIUM_INT": [
+          31,
+          30,
+          0
+        ],
+        "FRAGMENT_SHADER.HIGH_INT": [
+          31,
+          30,
+          0
+        ]
+      },
+      "full": {
+        "FRAGMENT_SHADER.HIGH_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "FRAGMENT_SHADER.HIGH_INT": [
+          31,
+          30,
+          0
+        ],
+        "FRAGMENT_SHADER.LOW_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "FRAGMENT_SHADER.LOW_INT": [
+          31,
+          30,
+          0
+        ],
+        "FRAGMENT_SHADER.MEDIUM_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "FRAGMENT_SHADER.MEDIUM_INT": [
+          31,
+          30,
+          0
+        ],
+        "VERTEX_SHADER.HIGH_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "VERTEX_SHADER.HIGH_INT": [
+          31,
+          30,
+          0
+        ],
+        "VERTEX_SHADER.LOW_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "VERTEX_SHADER.LOW_INT": [
+          31,
+          30,
+          0
+        ],
+        "VERTEX_SHADER.MEDIUM_FLOAT": [
+          127,
+          127,
+          23
+        ],
+        "VERTEX_SHADER.MEDIUM_INT": [
+          31,
+          30,
+          0
+        ]
+      }
+    },
+    {
+      "id": "gpu.webgl2.renderbufferSampleCounts@window",
+      "field": "gpu.webgl2.renderbufferSampleCounts",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": {
+        "DEPTH24_STENCIL8": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "DEPTH32F_STENCIL8": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "DEPTH_COMPONENT16": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "DEPTH_COMPONENT24": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "DEPTH_COMPONENT32F": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "R11F_G11F_B10F": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "R8": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "RG8": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "RGB10_A2": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "RGB565": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "RGBA16F": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "RGBA32F": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "RGBA4": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "RGBA8": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "RGBA8UI": [],
+        "SRGB8_ALPHA8": [
+          8,
+          4,
+          2,
+          1
+        ]
+      },
+      "full": {
+        "DEPTH24_STENCIL8": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "DEPTH32F_STENCIL8": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "DEPTH_COMPONENT16": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "DEPTH_COMPONENT24": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "DEPTH_COMPONENT32F": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "R11F_G11F_B10F": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "R8": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "RG8": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "RGB10_A2": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "RGB565": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "RGBA16F": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "RGBA32F": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "RGBA4": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "RGBA8": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "RGBA8UI": [],
+        "SRGB8_ALPHA8": [
+          8,
+          4,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "id": "gpu.webgl2.version@window",
+      "field": "gpu.webgl2.version",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)"
+      },
+      "full": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)"
       }
     },
     {
@@ -1637,6 +2759,15 @@
       "area": "developer-experience",
       "kind": "report-subject",
       "pass": false,
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "area.fetch",
+      "field": "area.fetch",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": "edge 159.0.4402.72",
       "note": "reported by lite mode only"
     },
     {
@@ -2008,140 +3139,125 @@
       "note": "reported by lite mode only"
     },
     {
-      "id": "gpu.video.capabilities",
-      "field": "gpu.video.capabilities",
+      "id": "gpu.video.decodingInfo",
+      "field": "gpu.video.decodingInfo",
       "area": "developer-experience",
       "kind": "report-subject",
       "pass": false,
       "full": {
-        "decodingInfo": {
-          "av1-main-10bit@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "av1-main-10bit@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "av1-main-8bit@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "av1-main-8bit@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "h264-high@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "h264-high@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "hevc-main10@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "hevc-main10@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "hevc-main@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "hevc-main@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "vp9-p0@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "vp9-p0@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "vp9-p2-10bit@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "vp9-p2-10bit@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          }
+        "av1-main-10bit@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
         },
-        "encodingInfo": {
-          "record:av1@1080p30": {
-            "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
-          },
-          "record:h264@1080p30": {
-            "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
-          },
-          "record:vp9@1080p30": {
-            "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
-          },
-          "webrtc:av1@1080p30": {
-            "powerEfficient": false,
-            "smooth": true,
-            "supported": true
-          },
-          "webrtc:h264@1080p30": {
-            "powerEfficient": false,
-            "smooth": true,
-            "supported": true
-          },
-          "webrtc:hevc@1080p30": {
-            "powerEfficient": false,
-            "smooth": false,
-            "supported": false
-          },
-          "webrtc:vp8@1080p30": {
-            "powerEfficient": false,
-            "smooth": true,
-            "supported": true
-          },
-          "webrtc:vp9@1080p30": {
-            "powerEfficient": false,
-            "smooth": true,
-            "supported": true
-          }
+        "av1-main-10bit@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
         },
-        "systemInfoVideoDecoding": [],
-        "videoDecoderConfig": {
-          "av1:prefer-hardware": true,
-          "av1:prefer-software": true,
-          "h264:prefer-hardware": true,
-          "h264:prefer-software": true,
-          "hevc:prefer-hardware": true,
-          "hevc:prefer-software": false,
-          "vp9:prefer-hardware": true,
-          "vp9:prefer-software": true
+        "av1-main-8bit@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
         },
-        "videoEncoderConfig": {
-          "av1:prefer-hardware": true,
-          "av1:prefer-software": true,
-          "h264:prefer-hardware": true,
-          "h264:prefer-software": true,
-          "hevc:prefer-hardware": false,
-          "hevc:prefer-software": false,
-          "vp9:prefer-hardware": false,
-          "vp9:prefer-software": true
+        "av1-main-8bit@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "h264-high@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "h264-high@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "hevc-main10@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "hevc-main10@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "hevc-main@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "hevc-main@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "vp9-p0@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "vp9-p0@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "vp9-p2-10bit@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "vp9-p2-10bit@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        }
+      },
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "gpu.video.encodingInfo",
+      "field": "gpu.video.encodingInfo",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": {
+        "record:av1@1080p30": {
+          "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+        },
+        "record:h264@1080p30": {
+          "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+        },
+        "record:vp9@1080p30": {
+          "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+        },
+        "webrtc:av1@1080p30": {
+          "powerEfficient": false,
+          "smooth": true,
+          "supported": true
+        },
+        "webrtc:h264@1080p30": {
+          "powerEfficient": false,
+          "smooth": true,
+          "supported": true
+        },
+        "webrtc:hevc@1080p30": {
+          "powerEfficient": false,
+          "smooth": false,
+          "supported": false
+        },
+        "webrtc:vp8@1080p30": {
+          "powerEfficient": false,
+          "smooth": true,
+          "supported": true
+        },
+        "webrtc:vp9@1080p30": {
+          "powerEfficient": false,
+          "smooth": true,
+          "supported": true
         }
       },
       "note": "reported by full mode only"
@@ -2153,6 +3269,51 @@
       "kind": "report-subject",
       "pass": false,
       "full": "hardware decode and encode paths",
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "gpu.video.systemInfoVideoDecoding",
+      "field": "gpu.video.systemInfoVideoDecoding",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": [],
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "gpu.video.videoDecoderConfig",
+      "field": "gpu.video.videoDecoderConfig",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": {
+        "av1:prefer-hardware": true,
+        "av1:prefer-software": true,
+        "h264:prefer-hardware": true,
+        "h264:prefer-software": true,
+        "hevc:prefer-hardware": true,
+        "hevc:prefer-software": false,
+        "vp9:prefer-hardware": true,
+        "vp9:prefer-software": true
+      },
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "gpu.video.videoEncoderConfig",
+      "field": "gpu.video.videoEncoderConfig",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": {
+        "av1:prefer-hardware": true,
+        "av1:prefer-software": true,
+        "h264:prefer-hardware": true,
+        "h264:prefer-software": true,
+        "hevc:prefer-hardware": false,
+        "hevc:prefer-software": false,
+        "vp9:prefer-hardware": false,
+        "vp9:prefer-software": true
+      },
       "note": "reported by full mode only"
     },
     {

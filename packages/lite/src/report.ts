@@ -88,6 +88,8 @@ export interface BuildReportInput {
   stylesheetMedia?: boolean;
   /** Whether Sec-CH-UA* request headers are sent. */
   clientHints?: boolean;
+  /** Whether the probed window has lite's session-scoped `fetch` (fetch.ts). */
+  fetch?: boolean;
 }
 
 function basisFor(resolved: ResolvedProfile, e: LitePlanEntry): Basis {
@@ -396,4 +398,20 @@ function addSurfaceEntries(
           },
         }),
   });
+  if (input.fetch) {
+    put('area.fetch', {
+      expected: 'approximate',
+      status: 'approximate',
+      mechanism: 'implementation',
+      mechanismDetail: 'lite:window.fetch over Node fetch (undici), scoped to the session',
+      realms: ['window'],
+      reason: {
+        code: 'mechanism-limited',
+        detail:
+          "same-origin, loopback and data: URLs only (others reject with a TypeError that says so), with the profile's User-Agent, Accept-Language, client hints and the session's cookies",
+      },
+      deviation:
+        'no CORS checks, HTTP cache, streaming bodies or Request/Response constructors; the response is read whole before the promise resolves',
+    });
+  }
 }

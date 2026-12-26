@@ -985,7 +985,7 @@ const AREAS: [string, string][] = [
   ],
   [
     'area.surface',
-    "the Web IDL surface is jsdom's and V8's, gated per browser version from compatibility data; members the version has that jsdom lacks are not implemented (see surface.*; L1 follow-up: @devicelab/surface)",
+    "the Web IDL surface is jsdom's and V8's with lite's DOM additions (moveBefore, ProcessingInstruction attributes, fetch: dom.ts, fetch.ts), gated per browser version from compatibility data; other members the version has that jsdom lacks are not implemented (see surface.*; L1 follow-up: @devicelab/surface)",
   ],
   [
     'area.realm',

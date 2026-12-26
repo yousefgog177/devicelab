@@ -24,25 +24,26 @@ Full mode on edge 159.0.4402.78 (stock build), headless, a fresh temporary user-
 
 | Profile | Profile values | Report parity | Partial P (2 of 8 areas) | P(p) | Checks (failed) | Excluded | Parity bar |
 |---|---|---|---|---|---|---|---|
-| example-win11-edge-rtx5070ti-1440p-full | 93.3% (14/15, coverage 12.3%) | 71.9% (143/199) | 84.74 | null (incomplete) | 214 (57) | 107 | 0/7 met, 7 not measured |
-| example-win11-edge-rtx5070ti-1440p | 93.3% (14/15, coverage 12.1%) | 73.4% (146/199) | 85.35 | null (incomplete) | 214 (54) | 109 | 0/7 met, 7 not measured |
-| win11-26100-edge-core-i7-1165g7-1080p | 93.3% (14/15, coverage 13.4%) | 67.3% (132/196) | 82.94 | null (incomplete) | 211 (65) | 97 | 0/7 met, 7 not measured |
-| win11-26100-edge-rtx5060ti-1080p | 92.9% (13/14, coverage 11.9%) | 69.5% (137/197) | 83.53 | null (incomplete) | 211 (61) | 104 | 0/7 met, 7 not measured |
-| win11-26100-edge-rtx5060ti-1440p | 92.9% (13/14, coverage 11.9%) | 69.5% (137/197) | 83.53 | null (incomplete) | 211 (61) | 104 | 0/7 met, 7 not measured |
-| win11-26100-edge-rtx5070-1440p | 92.9% (13/14, coverage 11.9%) | 69.5% (137/197) | 83.53 | null (incomplete) | 211 (61) | 104 | 0/7 met, 7 not measured |
-| win11-26100-edge-rtx5080-1080p | 92.9% (13/14, coverage 11.9%) | 69.5% (137/197) | 83.53 | null (incomplete) | 211 (61) | 104 | 0/7 met, 7 not measured |
-| win11-26100-edge-rtx5080-4k | 92.9% (13/14, coverage 11.9%) | 69.5% (137/197) | 83.53 | null (incomplete) | 211 (61) | 104 | 0/7 met, 7 not measured |
-| win11-26200-edge-core-ultra7-155h-1440p | 93.3% (14/15, coverage 13.4%) | 67.3% (132/196) | 82.94 | null (incomplete) | 211 (65) | 97 | 0/7 met, 7 not measured |
-| win11-26200-edge-rtx5060ti-1080p | 92.9% (13/14, coverage 11.9%) | 69.5% (137/197) | 83.53 | null (incomplete) | 211 (61) | 104 | 0/7 met, 7 not measured |
-| win11-26200-edge-rtx5070-1080p | 92.9% (13/14, coverage 11.9%) | 69.5% (137/197) | 83.53 | null (incomplete) | 211 (61) | 104 | 0/7 met, 7 not measured |
-| win11-26200-edge-rtx5070-1440p | 92.9% (13/14, coverage 11.9%) | 69.5% (137/197) | 83.53 | null (incomplete) | 211 (61) | 104 | 0/7 met, 7 not measured |
-| win11-26200-edge-rtx5070ti-1440p | 92.9% (13/14, coverage 11.9%) | 71.4% (137/192) | 84.26 | null (incomplete) | 206 (56) | 104 | 0/7 met, 7 not measured |
-| win11-26200-edge-rtx5080-1440p | 92.9% (13/14, coverage 11.9%) | 69.5% (137/197) | 83.53 | null (incomplete) | 211 (61) | 104 | 0/7 met, 7 not measured |
+| example-win11-edge-rtx5070ti-1440p-full | 100.0% (110/110, coverage 82.1%) | 70.2% (144/205) | 88.10 | null (incomplete) | 315 (61) | 24 | 0/7 met, 7 not measured |
+| example-win11-edge-rtx5070ti-1440p | 100.0% (110/110, coverage 80.9%) | 71.6% (146/204) | 88.63 | null (incomplete) | 314 (58) | 26 | 0/7 met, 7 not measured |
+| win11-26100-edge-core-i7-1165g7-1080p | 96.1% (99/103, coverage 86.6%) | 67.0% (132/197) | 84.47 | null (incomplete) | 300 (69) | 16 | 0/7 met, 7 not measured |
+| win11-26100-edge-rtx5060ti-1080p | 100.0% (109/109, coverage 83.9%) | 67.8% (137/202) | 87.13 | null (incomplete) | 311 (65) | 21 | 0/7 met, 7 not measured |
+| win11-26100-edge-rtx5060ti-1440p | 100.0% (109/109, coverage 83.9%) | 67.8% (137/202) | 87.13 | null (incomplete) | 311 (65) | 21 | 0/7 met, 7 not measured |
+| win11-26100-edge-rtx5070-1440p | 100.0% (109/109, coverage 83.9%) | 67.8% (137/202) | 87.13 | null (incomplete) | 311 (65) | 21 | 0/7 met, 7 not measured |
+| win11-26100-edge-rtx5080-1080p | 100.0% (109/109, coverage 83.9%) | 67.8% (137/202) | 87.13 | null (incomplete) | 311 (65) | 21 | 0/7 met, 7 not measured |
+| win11-26100-edge-rtx5080-4k | 100.0% (109/109, coverage 83.9%) | 67.8% (137/202) | 87.13 | null (incomplete) | 311 (65) | 21 | 0/7 met, 7 not measured |
+| win11-26200-edge-core-ultra7-155h-1440p | 96.1% (99/103, coverage 86.6%) | 67.0% (132/197) | 84.47 | null (incomplete) | 300 (69) | 16 | 0/7 met, 7 not measured |
+| win11-26200-edge-rtx5060ti-1080p | 100.0% (109/109, coverage 83.9%) | 67.8% (137/202) | 87.13 | null (incomplete) | 311 (65) | 21 | 0/7 met, 7 not measured |
+| win11-26200-edge-rtx5070-1080p | 100.0% (109/109, coverage 83.9%) | 67.8% (137/202) | 87.13 | null (incomplete) | 311 (65) | 21 | 0/7 met, 7 not measured |
+| win11-26200-edge-rtx5070-1440p | 100.0% (109/109, coverage 83.9%) | 67.8% (137/202) | 87.13 | null (incomplete) | 311 (65) | 21 | 0/7 met, 7 not measured |
+| win11-26200-edge-rtx5070ti-1440p | 100.0% (109/109, coverage 83.9%) | 69.5% (137/197) | 87.82 | null (incomplete) | 306 (60) | 21 | 0/7 met, 7 not measured |
+| win11-26200-edge-rtx5080-1440p | 100.0% (109/109, coverage 83.9%) | 67.8% (137/202) | 87.13 | null (incomplete) | 311 (65) | 21 | 0/7 met, 7 not measured |
 
 Failing checks, by field (count of profiles):
 
 - `developer-experience area.canvas2d` (14): reported by lite mode only
 - `developer-experience area.css` (14): reported by lite mode only
+- `developer-experience area.fetch` (14): reported by lite mode only
 - `developer-experience area.layout` (14): reported by lite mode only
 - `developer-experience area.paint` (14): reported by lite mode only
 - `developer-experience area.realm` (14): reported by lite mode only
@@ -82,8 +83,12 @@ Failing checks, by field (count of profiles):
 - `developer-experience gpu.render.precision` (14): reported by full mode only
 - `developer-experience gpu.render.timing` (14): reported by full mode only
 - `developer-experience gpu.video` (12): reported by lite mode only
-- `developer-experience gpu.video.capabilities` (12): reported by full mode only
+- `developer-experience gpu.video.decodingInfo` (12): reported by full mode only
+- `developer-experience gpu.video.encodingInfo` (12): reported by full mode only
 - `developer-experience gpu.video.hardwareDecode` (14): reported by full mode only
+- `developer-experience gpu.video.systemInfoVideoDecoding` (12): reported by full mode only
+- `developer-experience gpu.video.videoDecoderConfig` (12): reported by full mode only
+- `developer-experience gpu.video.videoEncoderConfig` (12): reported by full mode only
 - `developer-experience gpu.webgl.unmaskedRenderer` (2): requested values differ
 - `developer-experience gpu.webgpu` (14): reported by lite mode only
 - `developer-experience gpu.webgpu.adapterInfo.architecture` (14): reported by full mode only
@@ -118,7 +123,10 @@ Failing checks, by field (count of profiles):
 - `developer-experience surface.interfaces` (14): reported by lite mode only
 - `developer-experience surface.secureContext` (14): reported by lite mode only
 - `developer-experience theme.ref` (13): reported by full mode only
-- `profile-values display.orientation@window` (14): values differ
+- `profile-values gpu.webgl.params.MAX_VERTEX_UNIFORM_VECTORS@window` (2): values differ
+- `profile-values gpu.webgl2.params.MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS@window` (2): values differ
+- `profile-values gpu.webgl2.params.MAX_VERTEX_UNIFORM_COMPONENTS@window` (2): values differ
+- `profile-values gpu.webgl2.params.MAX_VERTEX_UNIFORM_VECTORS@window` (2): values differ
 
 ## fake-browser
 
@@ -126,46 +134,47 @@ Full mode on the test suite's fake browser process (packages/cli/test/fake-brows
 
 | Profile | Profile values | Report parity | Partial P (2 of 8 areas) | P(p) | Checks (failed) | Excluded | Parity bar |
 |---|---|---|---|---|---|---|---|
-| example-win11-chromium-base | 83.3% (5/6, coverage 37.5%) | 61.7% (37/60) | 74.67 | null (incomplete) | 66 (24) | 10 | 0/7 met, 7 not measured |
-| example-win11-edge-rtx5070ti-1440p-full | 88.9% (8/9, coverage 7.6%) | 71.9% (143/199) | 82.08 | null (incomplete) | 208 (57) | 109 | 0/7 met, 7 not measured |
-| example-win11-edge-rtx5070ti-1440p | 88.9% (8/9, coverage 7.5%) | 73.4% (146/199) | 82.68 | null (incomplete) | 208 (54) | 111 | 0/7 met, 7 not measured |
-| ubuntu-24-04-chrome-1080p | 77.8% (7/9, coverage 42.9%) | 60.3% (41/68) | 70.78 | null (incomplete) | 77 (29) | 12 | 0/7 met, 7 not measured |
-| ubuntu-24-04-chrome-1440p | 77.8% (7/9, coverage 42.9%) | 60.3% (41/68) | 70.78 | null (incomplete) | 77 (29) | 12 | 0/7 met, 7 not measured |
-| ubuntu-24-04-chrome-4k | 77.8% (7/9, coverage 42.9%) | 60.3% (41/68) | 70.78 | null (incomplete) | 77 (29) | 12 | 0/7 met, 7 not measured |
-| ubuntu-24-04-chromium-base | 71.4% (5/7, coverage 43.8%) | 59.7% (37/62) | 66.73 | null (incomplete) | 69 (27) | 9 | 0/7 met, 7 not measured |
-| win11-26100-chrome-core-ultra7-155h-1080p | 88.9% (8/9, coverage 8.2%) | 67.2% (131/195) | 80.21 | null (incomplete) | 204 (65) | 101 | 0/7 met, 7 not measured |
-| win11-26100-chrome-rtx5060ti-1440p | 87.5% (7/8, coverage 6.9%) | 69.4% (136/196) | 80.26 | null (incomplete) | 204 (61) | 108 | 0/7 met, 7 not measured |
-| win11-26100-chrome-rtx5070-1080p | 87.5% (7/8, coverage 6.9%) | 69.4% (136/196) | 80.26 | null (incomplete) | 204 (61) | 108 | 0/7 met, 7 not measured |
-| win11-26100-chrome-rtx5070ti-1080p | 87.5% (7/8, coverage 6.9%) | 71.2% (136/191) | 80.98 | null (incomplete) | 199 (56) | 108 | 0/7 met, 7 not measured |
-| win11-26100-chrome-rtx5080-1080p | 87.5% (7/8, coverage 6.9%) | 69.4% (136/196) | 80.26 | null (incomplete) | 204 (61) | 108 | 0/7 met, 7 not measured |
-| win11-26100-chrome-rtx5080-1440p | 87.5% (7/8, coverage 6.9%) | 69.4% (136/196) | 80.26 | null (incomplete) | 204 (61) | 108 | 0/7 met, 7 not measured |
-| win11-26100-chromium-base | 83.3% (5/6, coverage 37.5%) | 58.7% (37/63) | 73.49 | null (incomplete) | 69 (27) | 10 | 0/7 met, 7 not measured |
-| win11-26100-edge-core-i7-1165g7-1080p | 88.9% (8/9, coverage 8.2%) | 67.3% (132/196) | 80.27 | null (incomplete) | 205 (65) | 101 | 0/7 met, 7 not measured |
-| win11-26100-edge-rtx5060ti-1080p | 87.5% (7/8, coverage 6.9%) | 69.5% (137/197) | 80.32 | null (incomplete) | 205 (61) | 108 | 0/7 met, 7 not measured |
-| win11-26100-edge-rtx5060ti-1440p | 87.5% (7/8, coverage 6.9%) | 69.5% (137/197) | 80.32 | null (incomplete) | 205 (61) | 108 | 0/7 met, 7 not measured |
-| win11-26100-edge-rtx5070-1440p | 87.5% (7/8, coverage 6.9%) | 69.5% (137/197) | 80.32 | null (incomplete) | 205 (61) | 108 | 0/7 met, 7 not measured |
-| win11-26100-edge-rtx5080-1080p | 87.5% (7/8, coverage 6.9%) | 69.5% (137/197) | 80.32 | null (incomplete) | 205 (61) | 108 | 0/7 met, 7 not measured |
-| win11-26100-edge-rtx5080-4k | 87.5% (7/8, coverage 6.9%) | 69.5% (137/197) | 80.32 | null (incomplete) | 205 (61) | 108 | 0/7 met, 7 not measured |
-| win11-26200-brave-rtx5070ti-1440p | 87.5% (7/8, coverage 6.9%) | 71.4% (137/192) | 81.04 | null (incomplete) | 200 (56) | 108 | 0/7 met, 7 not measured |
-| win11-26200-brave-rtx5080-1080p | 87.5% (7/8, coverage 6.9%) | 69.5% (137/197) | 80.32 | null (incomplete) | 205 (61) | 108 | 0/7 met, 7 not measured |
-| win11-26200-chrome-core-i7-1165g7-1080p | 88.9% (8/9, coverage 8.2%) | 67.2% (131/195) | 80.21 | null (incomplete) | 204 (65) | 101 | 0/7 met, 7 not measured |
-| win11-26200-chrome-rtx5060ti-1080p | 87.5% (7/8, coverage 6.9%) | 69.4% (136/196) | 80.26 | null (incomplete) | 204 (61) | 108 | 0/7 met, 7 not measured |
-| win11-26200-chrome-rtx5060ti-1440p | 87.5% (7/8, coverage 6.9%) | 69.4% (136/196) | 80.26 | null (incomplete) | 204 (61) | 108 | 0/7 met, 7 not measured |
-| win11-26200-chrome-rtx5070-1440p | 87.5% (7/8, coverage 6.9%) | 69.4% (136/196) | 80.26 | null (incomplete) | 204 (61) | 108 | 0/7 met, 7 not measured |
-| win11-26200-chrome-rtx5070ti-4k | 87.5% (7/8, coverage 6.9%) | 71.2% (136/191) | 80.98 | null (incomplete) | 199 (56) | 108 | 0/7 met, 7 not measured |
-| win11-26200-chrome-rtx5080-1440p | 87.5% (7/8, coverage 6.9%) | 69.4% (136/196) | 80.26 | null (incomplete) | 204 (61) | 108 | 0/7 met, 7 not measured |
-| win11-26200-chromium-base | 83.3% (5/6, coverage 37.5%) | 58.7% (37/63) | 73.49 | null (incomplete) | 69 (27) | 10 | 0/7 met, 7 not measured |
-| win11-26200-edge-core-ultra7-155h-1440p | 88.9% (8/9, coverage 8.2%) | 67.3% (132/196) | 80.27 | null (incomplete) | 205 (65) | 101 | 0/7 met, 7 not measured |
-| win11-26200-edge-rtx5060ti-1080p | 87.5% (7/8, coverage 6.9%) | 69.5% (137/197) | 80.32 | null (incomplete) | 205 (61) | 108 | 0/7 met, 7 not measured |
-| win11-26200-edge-rtx5070-1080p | 87.5% (7/8, coverage 6.9%) | 69.5% (137/197) | 80.32 | null (incomplete) | 205 (61) | 108 | 0/7 met, 7 not measured |
-| win11-26200-edge-rtx5070-1440p | 87.5% (7/8, coverage 6.9%) | 69.5% (137/197) | 80.32 | null (incomplete) | 205 (61) | 108 | 0/7 met, 7 not measured |
-| win11-26200-edge-rtx5070ti-1440p | 87.5% (7/8, coverage 6.9%) | 71.4% (137/192) | 81.04 | null (incomplete) | 200 (56) | 108 | 0/7 met, 7 not measured |
-| win11-26200-edge-rtx5080-1440p | 87.5% (7/8, coverage 6.9%) | 69.5% (137/197) | 80.32 | null (incomplete) | 205 (61) | 108 | 0/7 met, 7 not measured |
+| example-win11-chromium-base | 83.3% (5/6, coverage 37.5%) | 60.7% (37/61) | 74.26 | null (incomplete) | 67 (25) | 10 | 0/7 met, 7 not measured |
+| example-win11-edge-rtx5070ti-1440p-full | 88.9% (8/9, coverage 7.6%) | 70.2% (144/205) | 81.43 | null (incomplete) | 214 (62) | 109 | 0/7 met, 7 not measured |
+| example-win11-edge-rtx5070ti-1440p | 88.9% (8/9, coverage 7.5%) | 71.6% (146/204) | 81.96 | null (incomplete) | 213 (59) | 111 | 0/7 met, 7 not measured |
+| ubuntu-24-04-chrome-1080p | 77.8% (7/9, coverage 42.9%) | 59.4% (41/69) | 70.43 | null (incomplete) | 78 (30) | 12 | 0/7 met, 7 not measured |
+| ubuntu-24-04-chrome-1440p | 77.8% (7/9, coverage 42.9%) | 59.4% (41/69) | 70.43 | null (incomplete) | 78 (30) | 12 | 0/7 met, 7 not measured |
+| ubuntu-24-04-chrome-4k | 77.8% (7/9, coverage 42.9%) | 59.4% (41/69) | 70.43 | null (incomplete) | 78 (30) | 12 | 0/7 met, 7 not measured |
+| ubuntu-24-04-chromium-base | 71.4% (5/7, coverage 43.8%) | 58.7% (37/63) | 66.35 | null (incomplete) | 70 (28) | 9 | 0/7 met, 7 not measured |
+| win11-26100-chrome-core-ultra7-155h-1080p | 88.9% (8/9, coverage 8.2%) | 66.8% (131/196) | 80.07 | null (incomplete) | 205 (66) | 101 | 0/7 met, 7 not measured |
+| win11-26100-chrome-rtx5060ti-1440p | 87.5% (7/8, coverage 6.9%) | 67.7% (136/201) | 79.56 | null (incomplete) | 209 (66) | 108 | 0/7 met, 7 not measured |
+| win11-26100-chrome-rtx5070-1080p | 87.5% (7/8, coverage 6.9%) | 67.7% (136/201) | 79.56 | null (incomplete) | 209 (66) | 108 | 0/7 met, 7 not measured |
+| win11-26100-chrome-rtx5070ti-1080p | 87.5% (7/8, coverage 6.9%) | 69.4% (136/196) | 80.26 | null (incomplete) | 204 (61) | 108 | 0/7 met, 7 not measured |
+| win11-26100-chrome-rtx5080-1080p | 87.5% (7/8, coverage 6.9%) | 67.7% (136/201) | 79.56 | null (incomplete) | 209 (66) | 108 | 0/7 met, 7 not measured |
+| win11-26100-chrome-rtx5080-1440p | 87.5% (7/8, coverage 6.9%) | 67.7% (136/201) | 79.56 | null (incomplete) | 209 (66) | 108 | 0/7 met, 7 not measured |
+| win11-26100-chromium-base | 83.3% (5/6, coverage 37.5%) | 57.8% (37/64) | 73.13 | null (incomplete) | 70 (28) | 10 | 0/7 met, 7 not measured |
+| win11-26100-edge-core-i7-1165g7-1080p | 88.9% (8/9, coverage 8.2%) | 67.0% (132/197) | 80.14 | null (incomplete) | 206 (66) | 101 | 0/7 met, 7 not measured |
+| win11-26100-edge-rtx5060ti-1080p | 87.5% (7/8, coverage 6.9%) | 67.8% (137/202) | 79.63 | null (incomplete) | 210 (66) | 108 | 0/7 met, 7 not measured |
+| win11-26100-edge-rtx5060ti-1440p | 87.5% (7/8, coverage 6.9%) | 67.8% (137/202) | 79.63 | null (incomplete) | 210 (66) | 108 | 0/7 met, 7 not measured |
+| win11-26100-edge-rtx5070-1440p | 87.5% (7/8, coverage 6.9%) | 67.8% (137/202) | 79.63 | null (incomplete) | 210 (66) | 108 | 0/7 met, 7 not measured |
+| win11-26100-edge-rtx5080-1080p | 87.5% (7/8, coverage 6.9%) | 67.8% (137/202) | 79.63 | null (incomplete) | 210 (66) | 108 | 0/7 met, 7 not measured |
+| win11-26100-edge-rtx5080-4k | 87.5% (7/8, coverage 6.9%) | 67.8% (137/202) | 79.63 | null (incomplete) | 210 (66) | 108 | 0/7 met, 7 not measured |
+| win11-26200-brave-rtx5070ti-1440p | 87.5% (7/8, coverage 6.9%) | 69.5% (137/197) | 80.32 | null (incomplete) | 205 (61) | 108 | 0/7 met, 7 not measured |
+| win11-26200-brave-rtx5080-1080p | 87.5% (7/8, coverage 6.9%) | 67.8% (137/202) | 79.63 | null (incomplete) | 210 (66) | 108 | 0/7 met, 7 not measured |
+| win11-26200-chrome-core-i7-1165g7-1080p | 88.9% (8/9, coverage 8.2%) | 66.8% (131/196) | 80.07 | null (incomplete) | 205 (66) | 101 | 0/7 met, 7 not measured |
+| win11-26200-chrome-rtx5060ti-1080p | 87.5% (7/8, coverage 6.9%) | 67.7% (136/201) | 79.56 | null (incomplete) | 209 (66) | 108 | 0/7 met, 7 not measured |
+| win11-26200-chrome-rtx5060ti-1440p | 87.5% (7/8, coverage 6.9%) | 67.7% (136/201) | 79.56 | null (incomplete) | 209 (66) | 108 | 0/7 met, 7 not measured |
+| win11-26200-chrome-rtx5070-1440p | 87.5% (7/8, coverage 6.9%) | 67.7% (136/201) | 79.56 | null (incomplete) | 209 (66) | 108 | 0/7 met, 7 not measured |
+| win11-26200-chrome-rtx5070ti-4k | 87.5% (7/8, coverage 6.9%) | 69.4% (136/196) | 80.26 | null (incomplete) | 204 (61) | 108 | 0/7 met, 7 not measured |
+| win11-26200-chrome-rtx5080-1440p | 87.5% (7/8, coverage 6.9%) | 67.7% (136/201) | 79.56 | null (incomplete) | 209 (66) | 108 | 0/7 met, 7 not measured |
+| win11-26200-chromium-base | 83.3% (5/6, coverage 37.5%) | 57.8% (37/64) | 73.13 | null (incomplete) | 70 (28) | 10 | 0/7 met, 7 not measured |
+| win11-26200-edge-core-ultra7-155h-1440p | 88.9% (8/9, coverage 8.2%) | 67.0% (132/197) | 80.14 | null (incomplete) | 206 (66) | 101 | 0/7 met, 7 not measured |
+| win11-26200-edge-rtx5060ti-1080p | 87.5% (7/8, coverage 6.9%) | 67.8% (137/202) | 79.63 | null (incomplete) | 210 (66) | 108 | 0/7 met, 7 not measured |
+| win11-26200-edge-rtx5070-1080p | 87.5% (7/8, coverage 6.9%) | 67.8% (137/202) | 79.63 | null (incomplete) | 210 (66) | 108 | 0/7 met, 7 not measured |
+| win11-26200-edge-rtx5070-1440p | 87.5% (7/8, coverage 6.9%) | 67.8% (137/202) | 79.63 | null (incomplete) | 210 (66) | 108 | 0/7 met, 7 not measured |
+| win11-26200-edge-rtx5070ti-1440p | 87.5% (7/8, coverage 6.9%) | 69.5% (137/197) | 80.32 | null (incomplete) | 205 (61) | 108 | 0/7 met, 7 not measured |
+| win11-26200-edge-rtx5080-1440p | 87.5% (7/8, coverage 6.9%) | 67.8% (137/202) | 79.63 | null (incomplete) | 210 (66) | 108 | 0/7 met, 7 not measured |
 
 Failing checks, by field (count of profiles):
 
 - `developer-experience area.canvas2d` (35): reported by lite mode only
 - `developer-experience area.css` (35): reported by lite mode only
+- `developer-experience area.fetch` (35): reported by lite mode only
 - `developer-experience area.layout` (35): reported by lite mode only
 - `developer-experience area.paint` (35): reported by lite mode only
 - `developer-experience area.realm` (35): reported by lite mode only
@@ -205,8 +214,12 @@ Failing checks, by field (count of profiles):
 - `developer-experience gpu.render.precision` (28): reported by full mode only
 - `developer-experience gpu.render.timing` (28): reported by full mode only
 - `developer-experience gpu.video` (24): reported by lite mode only
-- `developer-experience gpu.video.capabilities` (24): reported by full mode only
+- `developer-experience gpu.video.decodingInfo` (24): reported by full mode only
+- `developer-experience gpu.video.encodingInfo` (24): reported by full mode only
 - `developer-experience gpu.video.hardwareDecode` (28): reported by full mode only
+- `developer-experience gpu.video.systemInfoVideoDecoding` (24): reported by full mode only
+- `developer-experience gpu.video.videoDecoderConfig` (24): reported by full mode only
+- `developer-experience gpu.video.videoEncoderConfig` (24): reported by full mode only
 - `developer-experience gpu.webgl.unmaskedRenderer` (4): requested values differ
 - `developer-experience gpu.webgpu` (28): reported by lite mode only
 - `developer-experience gpu.webgpu.adapterInfo.architecture` (28): reported by full mode only

@@ -48,7 +48,7 @@ describe('lite session on the fixture tree', () => {
     expect(lite.engine).toBe('lite');
     expect(lite.label).toMatch(/^lite L1 \(jsdom /);
     expect(lite.features.has('iframe')).toBe(true);
-    expect(lite.features.has('fetch')).toBe(false);
+    expect(lite.features.has('fetch')).toBe(true);
   });
 
   it('collects every subtest from the completion callback', async () => {
@@ -74,8 +74,11 @@ describe('lite session on the fixture tree', () => {
     });
     const failed = r.outcomes['/suite/pass-fail.html'];
     expect(failed?.kind === 'ran' && failed.subtests[1]?.message).toMatch(/^assert_equals: expected something else/);
-    // lite has no fetch(): not run, not failed
-    expect(r.outcomes['/suite/uses-fetch.window.html?a']).toEqual({ kind: 'not-run', reason: 'engine lacks fetch' });
+    // lite's fetch() covers same-origin test resources
+    expect(summary(r.outcomes['/suite/uses-fetch.window.html?a'])).toEqual({
+      harness: 'OK',
+      subtests: [['fetch a support file ?a', 'PASS']],
+    });
     expect(r.outcomes['/suite/needs-sub.sub.html']?.kind).toBe('skipped');
   }, 120_000);
 

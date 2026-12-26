@@ -194,6 +194,7 @@ export async function createLiteSession(
       surface: surfaceOf((page as InternalPage | undefined) ?? first),
       stylesheetMedia: ((page as InternalPage | undefined) ?? first).installResult.stylesheetMedia && mediaHookActive(),
       clientHints: clientHints !== undefined,
+      fetch: ((page as InternalPage | undefined) ?? first).installResult.fetch === true,
     });
 
   const startMs = performance.now() - t0;

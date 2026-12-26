@@ -4,7 +4,7 @@ The first parity and accuracy reports (PLAN.md M3) and the capability matrix (PL
 
 - [parity/](parity/README.md): lite mode against full mode on the same profile (docs/adr/0006-parity-score-and-parity-bar.md). Two runs: full mode on the installed Microsoft Edge (`parity/edge/`) and full mode on the test suite's fake browser process (`parity/fake-browser/`).
 - [accuracy/](accuracy/README.md): profiles and devicelab sessions against real hardware (docs/adr/0005-accuracy-score-definition.md), from the GPU dataset captures in research/gpu-dataset.
-- [wpt/](wpt/README.md): web-platform-tests agreement between lite mode and full mode on real Edge, on a small subset (dom/, webidl/) at a pinned revision (plans/08 conformance suites). First run: 85.7% of 15,855 compared subtests agree.
+- [wpt/](wpt/README.md): web-platform-tests agreement between lite mode and full mode on real Edge, on a small subset (dom/, webidl/) at a pinned revision (plans/08 conformance suites). Latest run: 94.7% of 18,000 compared subtests agree (98.3% on the tests of the first run, which gave 85.7%).
 - [capability-matrix/](capability-matrix/README.md): per profile and engine, which report fields devicelab delivers and at what status (`exact`, `close`, `reported`, `approximate`, `simulated`, `unsupported`; docs/adr/0010-applied-report-statuses-mechanisms-evidence.md), with the reason codes, per-area counts and top reasons (plans/08 "The capability matrix"). Columns: full mode planned (dry runs, so planned and not verified), lite sessions, and full-mode sessions on the installed Microsoft Edge for the Edge profiles.
 
 Neither score is publishable yet: most areas have no input, and each summary says which areas are measured, on what, and which are not.

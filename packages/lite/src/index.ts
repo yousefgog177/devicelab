@@ -28,6 +28,9 @@ export {
   type Support,
   supportAt,
 } from './compat.js';
+export { type DomFixes, installDomFixes, parsePseudoAttributes } from './dom.js';
+export { type FetchContext, installFetch, isLoopbackHost } from './fetch.js';
+export { enableHtmlProcessingInstructions, htmlProcessingInstructionsActive } from './html-pi.js';
 export { type InstallOptions, type InstallResult, installPlatform } from './install.js';
 export { installIntlDefaults } from './intl.js';
 export { evaluateMediaQuery, type MediaEnvironment, normalizeMediaQuery } from './media.js';

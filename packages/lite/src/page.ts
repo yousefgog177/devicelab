@@ -179,6 +179,12 @@ class Page implements LitePage {
       beforeParse: (win) => {
         this.#install = installPlatform(win as unknown as Win, platform, url, {
           ...(this.#opts.clock ? { clock: this.#opts.clock } : {}),
+          fetch: {
+            ...(platform.navigator.userAgent !== undefined ? { userAgent: platform.navigator.userAgent } : {}),
+            acceptLanguage: platform.acceptLanguage,
+            cookieJar,
+            ...(this.#opts.clientHints ? { clientHints: this.#opts.clientHints } : {}),
+          },
         });
         this.#secure = this.#install.secureContext;
       },

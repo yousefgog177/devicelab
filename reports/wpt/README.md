@@ -16,27 +16,27 @@ Generated 2026-12-26 by `devicelab report wpt` (packages/wpt). The first WPT run
 | --- | --- |
 | test files discovered | 512 |
 | skipped by the runner (both engines) | 40 |
-| not run in lite | 5 |
+| not run in lite | 2 |
 | not run in full | 0 |
-| compared (ran in both) | 467 |
-| compared subtest rows | 15855 |
-| agreement | 85.7% (13594 of 15855) |
-| lite-only pass / full-only pass / other | 81 / 2180 / 0 |
-| files agreeing on every subtest | 343 of 467 |
-| mean per-file agreement | 78.2% |
-| harness status agreement (per file) | 96.4% |
-| lite pass rate (all its subtests) | 84.3% (13363 of 15851) |
+| compared (ran in both) | 470 |
+| compared subtest rows | 18000 |
+| agreement | 94.7% (17038 of 18000) |
+| lite-only pass / full-only pass / other | 98 / 864 / 0 |
+| files agreeing on every subtest | 369 of 470 |
+| mean per-file agreement | 85.3% |
+| harness status agreement (per file) | 96.6% |
+| lite pass rate (all its subtests) | 93.5% (16810 of 17983) |
 | full pass rate (all its subtests) | 97.7% (17577 of 17993) |
-| lite pass rate (compared rows) | 84.3% |
-| full pass rate (compared rows) | 97.5% |
+| lite pass rate (compared rows) | 93.4% |
+| full pass rate (compared rows) | 97.6% |
 
 ## Per directory
 
 | directory | rows | agree | agreement | lite pass | full pass | lite-only pass | full-only pass |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| dom | 141 | 137 | 97.2% | 141 | 137 | 4 | 0 |
-| dom/nodes | 15368 | 13176 | 85.7% | 12954 | 15010 | 68 | 2124 |
-| webidl | 33 | 15 | 45.5% | 15 | 33 | 0 | 18 |
+| dom | 2127 | 1438 | 67.6% | 1411 | 2092 | 4 | 685 |
+| dom/nodes | 15368 | 15166 | 98.7% | 14978 | 15010 | 85 | 117 |
+| webidl | 192 | 168 | 87.5% | 168 | 192 | 0 | 24 |
 | webidl/ecmascript-binding | 313 | 266 | 85.0% | 253 | 282 | 9 | 38 |
 
 ## Largest disagreement causes
@@ -45,29 +45,28 @@ Grouped by the failing engine’s status and first message line (numbers and quo
 
 | fails in | cause | rows | files | example |
 | --- | --- | --- | --- | --- |
-| lite | FAIL: assert_equals: expected N but got N | 1250 | 6 | /dom/nodes/Node-compareDocumentPosition.html \| paras[0].compareDocumentPosition(foreignPara1) |
-| lite | FAIL: pi.hasAttributes is not a function | 215 | 2 | /dom/nodes/processing-instruction-attributes.html \| Processing instruction attribute parsing rejects unquoted attributes from html-dom |
-| lite | FAIL: pi.setAttribute is not a function | 181 | 3 | /dom/nodes/processing-instruction-attributes.html \| Valid attribute value: "" (source: html-dom) |
-| lite | FAIL: assert_throws_dom: function "() => { | 97 | 3 | /dom/nodes/processing-instruction-attributes.html \| Invalid attribute name: "" (source: html-dom) |
-| lite | FAIL: pi.getAttributeNames is not a function | 66 | 1 | /dom/nodes/processing-instruction-attributes-clone-and-range.html \| cloneNode() preserves processing instruction attributes (source: html-dom) |
-| lite | FAIL: assert_equals: data is preserved verbatim expected "…" but got "…" | 64 | 1 | /dom/nodes/processing-instruction-attributes.html \| Malformed pseudo-attributes "name=\"p\" name=\"q\"" yield no attributes (source: html-parser) |
-| lite | FAIL: promise_test: Unhandled rejection with value: object "…" | 35 | 18 | /dom/nodes/moveBefore/custom-element-move-reactions.html \| the disconnected/connected callbacks should be called when no other callback is defined |
+| lite | FAIL: assert_throws_js: Called with N arguments function "function() { | 278 | 2 | /dom/idlharness.window.html?exclude=Node \| Event interface: calling initEvent(DOMString, optional boolean, optional boolean) on document.createEvent("Event") with too few arguments must throw TypeError |
+| lite | FAIL: assert_throws_js: calling operation with this = null didn't throw TypeError function "function() { | 174 | 2 | /dom/idlharness.window.html?exclude=Node \| Event interface: operation composedPath() |
+| lite | FAIL: assert_throws_js: calling getter on wrong object type must throw TypeError function "…" threw object "…" ("…") expected instance of function "function TypeError | 106 | 3 | /dom/idlharness.window.html?exclude=Node \| Event interface: attribute srcElement |
 | full | FAIL: Failed to execute '…' on '…': The target provided ('…') is not a valid name. | 20 | 2 | /dom/nodes/Document-createProcessingInstruction-xhtml.xhtml \| Should get a ProcessingInstruction for target "A‿" and data "x". |
-| full | FAIL: assert_equals: expected "…" but got "…" | 17 | 6 | /dom/nodes/processing-instruction-attributes-clone-and-range.html \| cloneNode() does not normalize whitespace in data (source: html-parser) |
-| lite | FAIL: get(...).moveBefore is not a function | 11 | 2 | /dom/nodes/moveBefore/moveBefore-child-list-selector-invalidation.html \| :has(> .marked) on the old and new parents |
-| lite | TIMEOUT: Test timed out | 10 | 10 | /dom/nodes/moveBefore/continue-css-animation-left.html \| Node.moveBefore should preserve CSS animation state (left) |
-| lite | FAIL: assert_equals: expected (string) "…" but got (undefined) undefined | 9 | 1 | /dom/nodes/processing-instruction-attributes-clone-and-range.html \| cloneNode() preserves processing instruction attributes (source: html-parser) |
-| lite | FAIL: newParent.moveBefore is not a function | 9 | 4 | /dom/nodes/moveBefore/moveBefore-shadow-host-id-map.html \| moveBefore() of a shadow host leaves the id map of its shadow tree alone |
+| lite | FAIL: assert_inherits: property "…" not found in prototype chain | 19 | 1 | /dom/idlharness.window.html?exclude=Node \| Document interface: new Document() must inherit property "fullscreenEnabled" with the proper type |
+| lite | FAIL: assert_equals: prototype of self's property "…" is not Function.prototype expected function "…" but got function "…" | 17 | 2 | /dom/idlharness.window.html?exclude=Node \| Event interface: existence and properties of interface object |
+| lite | MISSING: (no message) | 17 | 3 | /dom/idlharness.window.html?exclude=Node \| Event must be primary interface of document.createEvent("Event") |
+| lite | FAIL: assert_true: The prototype object must have a property "…" expected true got false | 15 | 1 | /dom/idlharness.window.html?exclude=Node \| Document interface: attribute fullscreenEnabled |
+| lite | FAIL: assert_own_property: self does not have own property "…" expected property "…" missing | 12 | 1 | /dom/idlharness.window.html?exclude=Node \| NodeRange interface: existence and properties of interface object |
+| lite | TIMEOUT: Test timed out | 11 | 11 | /dom/nodes/moveBefore/continue-css-animation-left.html \| Node.moveBefore should preserve CSS animation state (left) |
+| lite | FAIL: promise_test: Unhandled rejection with value: object "…" | 10 | 9 | /dom/nodes/moveBefore/moveBefore-image-map.html \| An image stops using a map that is moved into a shadow root |
+| lite | FAIL: assert_throws_js: interface object didn't throw TypeError when called as a constructor function "function() { | 9 | 2 | /dom/idlharness.window.html?exclude=Node \| AbortSignal interface: existence and properties of interface object |
 | lite | FAIL: assert_array_equals: lengths differ, expected array ["…", "…"] length N, got ["…"] length N | 8 | 2 | /dom/nodes/MutationObserver-transient-registered-observers.window.html \| Mutations in a removed subtree are observed until mutation observers are notified |
 | lite | FAIL: assert_equals: the img is associated with the form by the parser expected (object) Element node <img id="…" name="…"></img> but got (undefined) undefined | 8 | 1 | /dom/nodes/moveBefore/form-owner-after-move.html \| Moving a table containing both a parser-associated img and its form keeps the association |
+| lite | FAIL: assert_equals: the input is associated with the form by the parser expected Element node <form id="…"></form> but got null | 8 | 1 | /dom/nodes/moveBefore/form-owner-after-move.html \| Moving a table containing both a parser-associated input and its form keeps the association |
 
 ## Not run, and why
 
-Features found missing in lite: `fetch`, `window-open`, `worker`. Tests that need one are "not run" in lite (not failures) and are left out of the agreement.
+Features found missing in lite: `window-open`, `worker`. Tests that need one are "not run" in lite (not failures) and are left out of the agreement.
 
 | engine | reason | tests |
 | --- | --- | --- |
-| lite | engine lacks fetch | 3 |
 | lite | engine lacks window-open | 2 |
 
 Skipped by the runner in both engines (the parts of wpt serve and wptrunner this runner does not have):

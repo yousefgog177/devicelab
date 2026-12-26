@@ -21,7 +21,7 @@
   },
   "fullModeStabilityFilter": true,
   "score": null,
-  "partialScore": 80.98,
+  "partialScore": 80.26,
   "publishable": false,
   "status": "incomplete",
   "areas": [
@@ -117,15 +117,15 @@
       "weight": 0.1,
       "checksWhat": "Contract tests, the accessibility tree, the report, DevTools",
       "measured": true,
-      "checks": 191,
+      "checks": 196,
       "passed": 136,
-      "score": 0.712,
+      "score": 0.6939,
       "coverage": 1,
       "interval": {
-        "lower": 0.6441,
-        "upper": 0.7716
+        "lower": 0.6261,
+        "upper": 0.7542
       },
-      "basis": "191 report subjects: presence in both reports and equal requested values (ADR 6 report parity)"
+      "basis": "196 report subjects: presence in both reports and equal requested values (ADR 6 report parity)"
     }
   ],
   "notMeasured": [
@@ -193,9 +193,9 @@
     ]
   },
   "totals": {
-    "checks": 199,
+    "checks": 204,
     "passed": 143,
-    "failed": 56,
+    "failed": 61,
     "excluded": 108
   },
   "failures": [
@@ -228,6 +228,15 @@
       "area": "developer-experience",
       "kind": "report-subject",
       "pass": false,
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "area.fetch",
+      "field": "area.fetch",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": "chrome 159.0.8154.112",
       "note": "reported by lite mode only"
     },
     {
@@ -471,140 +480,125 @@
       "note": "reported by lite mode only"
     },
     {
-      "id": "gpu.video.capabilities",
-      "field": "gpu.video.capabilities",
+      "id": "gpu.video.decodingInfo",
+      "field": "gpu.video.decodingInfo",
       "area": "developer-experience",
       "kind": "report-subject",
       "pass": false,
       "full": {
-        "decodingInfo": {
-          "av1-main-10bit@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "av1-main-10bit@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "av1-main-8bit@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "av1-main-8bit@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "h264-high@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "h264-high@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "hevc-main10@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "hevc-main10@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "hevc-main@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "hevc-main@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "vp9-p0@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "vp9-p0@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "vp9-p2-10bit@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "vp9-p2-10bit@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          }
+        "av1-main-10bit@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
         },
-        "encodingInfo": {
-          "record:av1@1080p30": {
-            "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
-          },
-          "record:h264@1080p30": {
-            "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
-          },
-          "record:vp9@1080p30": {
-            "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
-          },
-          "webrtc:av1@1080p30": {
-            "powerEfficient": false,
-            "smooth": true,
-            "supported": true
-          },
-          "webrtc:h264@1080p30": {
-            "powerEfficient": false,
-            "smooth": true,
-            "supported": true
-          },
-          "webrtc:hevc@1080p30": {
-            "powerEfficient": false,
-            "smooth": false,
-            "supported": false
-          },
-          "webrtc:vp8@1080p30": {
-            "powerEfficient": false,
-            "smooth": true,
-            "supported": true
-          },
-          "webrtc:vp9@1080p30": {
-            "powerEfficient": false,
-            "smooth": true,
-            "supported": true
-          }
+        "av1-main-10bit@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
         },
-        "systemInfoVideoDecoding": [],
-        "videoDecoderConfig": {
-          "av1:prefer-hardware": true,
-          "av1:prefer-software": true,
-          "h264:prefer-hardware": true,
-          "h264:prefer-software": true,
-          "hevc:prefer-hardware": true,
-          "hevc:prefer-software": false,
-          "vp9:prefer-hardware": true,
-          "vp9:prefer-software": true
+        "av1-main-8bit@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
         },
-        "videoEncoderConfig": {
-          "av1:prefer-hardware": true,
-          "av1:prefer-software": true,
-          "h264:prefer-hardware": true,
-          "h264:prefer-software": true,
-          "hevc:prefer-hardware": false,
-          "hevc:prefer-software": false,
-          "vp9:prefer-hardware": false,
-          "vp9:prefer-software": true
+        "av1-main-8bit@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "h264-high@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "h264-high@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "hevc-main10@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "hevc-main10@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "hevc-main@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "hevc-main@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "vp9-p0@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "vp9-p0@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "vp9-p2-10bit@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "vp9-p2-10bit@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        }
+      },
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "gpu.video.encodingInfo",
+      "field": "gpu.video.encodingInfo",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": {
+        "record:av1@1080p30": {
+          "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+        },
+        "record:h264@1080p30": {
+          "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+        },
+        "record:vp9@1080p30": {
+          "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+        },
+        "webrtc:av1@1080p30": {
+          "powerEfficient": false,
+          "smooth": true,
+          "supported": true
+        },
+        "webrtc:h264@1080p30": {
+          "powerEfficient": false,
+          "smooth": true,
+          "supported": true
+        },
+        "webrtc:hevc@1080p30": {
+          "powerEfficient": false,
+          "smooth": false,
+          "supported": false
+        },
+        "webrtc:vp8@1080p30": {
+          "powerEfficient": false,
+          "smooth": true,
+          "supported": true
+        },
+        "webrtc:vp9@1080p30": {
+          "powerEfficient": false,
+          "smooth": true,
+          "supported": true
         }
       },
       "note": "reported by full mode only"
@@ -616,6 +610,51 @@
       "kind": "report-subject",
       "pass": false,
       "full": "hardware decode and encode paths",
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "gpu.video.systemInfoVideoDecoding",
+      "field": "gpu.video.systemInfoVideoDecoding",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": [],
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "gpu.video.videoDecoderConfig",
+      "field": "gpu.video.videoDecoderConfig",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": {
+        "av1:prefer-hardware": true,
+        "av1:prefer-software": true,
+        "h264:prefer-hardware": true,
+        "h264:prefer-software": true,
+        "hevc:prefer-hardware": true,
+        "hevc:prefer-software": false,
+        "vp9:prefer-hardware": true,
+        "vp9:prefer-software": true
+      },
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "gpu.video.videoEncoderConfig",
+      "field": "gpu.video.videoEncoderConfig",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": {
+        "av1:prefer-hardware": true,
+        "av1:prefer-software": true,
+        "h264:prefer-hardware": true,
+        "h264:prefer-software": true,
+        "hevc:prefer-hardware": false,
+        "hevc:prefer-software": false,
+        "vp9:prefer-hardware": false,
+        "vp9:prefer-software": true
+      },
       "note": "reported by full mode only"
     },
     {
@@ -1561,6 +1600,15 @@
       "note": "reported by lite mode only"
     },
     {
+      "id": "area.fetch",
+      "field": "area.fetch",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": "chrome 159.0.8154.112",
+      "note": "reported by lite mode only"
+    },
+    {
       "id": "area.layout",
       "field": "area.layout",
       "area": "developer-experience",
@@ -1922,140 +1970,125 @@
       "note": "reported by lite mode only"
     },
     {
-      "id": "gpu.video.capabilities",
-      "field": "gpu.video.capabilities",
+      "id": "gpu.video.decodingInfo",
+      "field": "gpu.video.decodingInfo",
       "area": "developer-experience",
       "kind": "report-subject",
       "pass": false,
       "full": {
-        "decodingInfo": {
-          "av1-main-10bit@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "av1-main-10bit@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "av1-main-8bit@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "av1-main-8bit@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "h264-high@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "h264-high@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "hevc-main10@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "hevc-main10@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "hevc-main@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "hevc-main@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "vp9-p0@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "vp9-p0@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "vp9-p2-10bit@1080p30": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          },
-          "vp9-p2-10bit@2160p60": {
-            "powerEfficient": true,
-            "smooth": true,
-            "supported": true
-          }
+        "av1-main-10bit@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
         },
-        "encodingInfo": {
-          "record:av1@1080p30": {
-            "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
-          },
-          "record:h264@1080p30": {
-            "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
-          },
-          "record:vp9@1080p30": {
-            "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
-          },
-          "webrtc:av1@1080p30": {
-            "powerEfficient": false,
-            "smooth": true,
-            "supported": true
-          },
-          "webrtc:h264@1080p30": {
-            "powerEfficient": false,
-            "smooth": true,
-            "supported": true
-          },
-          "webrtc:hevc@1080p30": {
-            "powerEfficient": false,
-            "smooth": false,
-            "supported": false
-          },
-          "webrtc:vp8@1080p30": {
-            "powerEfficient": false,
-            "smooth": true,
-            "supported": true
-          },
-          "webrtc:vp9@1080p30": {
-            "powerEfficient": false,
-            "smooth": true,
-            "supported": true
-          }
+        "av1-main-10bit@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
         },
-        "systemInfoVideoDecoding": [],
-        "videoDecoderConfig": {
-          "av1:prefer-hardware": true,
-          "av1:prefer-software": true,
-          "h264:prefer-hardware": true,
-          "h264:prefer-software": true,
-          "hevc:prefer-hardware": true,
-          "hevc:prefer-software": false,
-          "vp9:prefer-hardware": true,
-          "vp9:prefer-software": true
+        "av1-main-8bit@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
         },
-        "videoEncoderConfig": {
-          "av1:prefer-hardware": true,
-          "av1:prefer-software": true,
-          "h264:prefer-hardware": true,
-          "h264:prefer-software": true,
-          "hevc:prefer-hardware": false,
-          "hevc:prefer-software": false,
-          "vp9:prefer-hardware": false,
-          "vp9:prefer-software": true
+        "av1-main-8bit@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "h264-high@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "h264-high@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "hevc-main10@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "hevc-main10@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "hevc-main@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "hevc-main@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "vp9-p0@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "vp9-p0@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "vp9-p2-10bit@1080p30": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        },
+        "vp9-p2-10bit@2160p60": {
+          "powerEfficient": true,
+          "smooth": true,
+          "supported": true
+        }
+      },
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "gpu.video.encodingInfo",
+      "field": "gpu.video.encodingInfo",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": {
+        "record:av1@1080p30": {
+          "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+        },
+        "record:h264@1080p30": {
+          "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+        },
+        "record:vp9@1080p30": {
+          "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+        },
+        "webrtc:av1@1080p30": {
+          "powerEfficient": false,
+          "smooth": true,
+          "supported": true
+        },
+        "webrtc:h264@1080p30": {
+          "powerEfficient": false,
+          "smooth": true,
+          "supported": true
+        },
+        "webrtc:hevc@1080p30": {
+          "powerEfficient": false,
+          "smooth": false,
+          "supported": false
+        },
+        "webrtc:vp8@1080p30": {
+          "powerEfficient": false,
+          "smooth": true,
+          "supported": true
+        },
+        "webrtc:vp9@1080p30": {
+          "powerEfficient": false,
+          "smooth": true,
+          "supported": true
         }
       },
       "note": "reported by full mode only"
@@ -2067,6 +2100,51 @@
       "kind": "report-subject",
       "pass": false,
       "full": "hardware decode and encode paths",
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "gpu.video.systemInfoVideoDecoding",
+      "field": "gpu.video.systemInfoVideoDecoding",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": [],
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "gpu.video.videoDecoderConfig",
+      "field": "gpu.video.videoDecoderConfig",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": {
+        "av1:prefer-hardware": true,
+        "av1:prefer-software": true,
+        "h264:prefer-hardware": true,
+        "h264:prefer-software": true,
+        "hevc:prefer-hardware": true,
+        "hevc:prefer-software": false,
+        "vp9:prefer-hardware": true,
+        "vp9:prefer-software": true
+      },
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "gpu.video.videoEncoderConfig",
+      "field": "gpu.video.videoEncoderConfig",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": {
+        "av1:prefer-hardware": true,
+        "av1:prefer-software": true,
+        "h264:prefer-hardware": true,
+        "h264:prefer-software": true,
+        "hevc:prefer-hardware": false,
+        "hevc:prefer-software": false,
+        "vp9:prefer-hardware": false,
+        "vp9:prefer-software": true
+      },
       "note": "reported by full mode only"
     },
     {

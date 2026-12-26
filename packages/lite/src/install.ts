@@ -14,7 +14,10 @@
  * This is parity for testing. It does not try to hide that the page runs in lite mode (jsdom, Node.js).
  */
 import type { VirtualClock } from './clock.js';
-import { compatTable } from './compat.js';
+import { available, compatTable } from './compat.js';
+import { type DomFixes, installDomFixes } from './dom.js';
+import { type FetchContext, installFetch } from './fetch.js';
+import { enableHtmlProcessingInstructions } from './html-pi.js';
 
 import { installIntlDefaults } from './intl.js';
 import { evaluateMediaQuery, normalizeMediaQuery } from './media.js';
@@ -275,11 +278,19 @@ export interface InstallResult {
   stylesheetMedia: boolean;
   /** Detaches the window from the session clock (call when the window closes). */
   detach?: () => void;
+  /** DOM behaviour lite adds or corrects for the version (dom.ts). */
+  dom?: DomFixes;
+  /** Whether the HTML parser makes processing instructions (html-pi.ts). */
+  htmlProcessingInstructions?: boolean;
+  /** Whether `fetch` was installed (fetch.ts). */
+  fetch?: boolean;
 }
 
 export interface InstallOptions {
   /** The session clock (default: real time, no virtual clock). */
   clock?: VirtualClock;
+  /** Install `fetch` (fetch.ts) with this session context, for versions that have it. */
+  fetch?: FetchContext;
 }
 
 /** Installs the platform on a window whose document has not been parsed yet. */
@@ -307,11 +318,25 @@ export function installPlatform(win: Win, p: LitePlatform, url: string, options:
       ...(p.webgl.webgl2 ? { webgl2: p.webgl.webgl2 } : {}),
     });
   }
+  // Lite's additions go in before gating, so the version's data also decides what of them stays.
+  const table = p.compat ? compatTable(p.compat) : undefined;
+  const has = (id: string) => !!table && available(table.support.get(id) ?? 'no');
+  const dom = installDomFixes(win, table);
+  const htmlProcessingInstructions = has('api.ProcessingInstruction.doc_html') && enableHtmlProcessingInstructions(win);
+  const fetch = !!options.fetch && has('api.fetch');
+  if (fetch && options.fetch) installFetch(win, options.fetch);
   let gate: GateResult | undefined;
-  if (p.compat) {
-    const table = compatTable(p.compat);
+  if (table) {
     installCssSupports(win, table);
     gate = gateSurface(win, table, secure);
   }
-  return { secureContext: secure, stylesheetMedia, ...(gate ? { gate } : {}), ...(detach ? { detach } : {}) };
+  return {
+    secureContext: secure,
+    stylesheetMedia,
+    dom,
+    htmlProcessingInstructions,
+    fetch,
+    ...(gate ? { gate } : {}),
+    ...(detach ? { detach } : {}),
+  };
 }
