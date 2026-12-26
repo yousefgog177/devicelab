@@ -100,16 +100,19 @@ function zoneName(timeZone: string, locale: string, t: number): string {
 const pad = (n: number, w = 2) => String(Math.abs(n)).padStart(w, '0');
 
 export interface ZonedDateOptions {
-  timeZone: string;
+  /** The zone, or a function read at each call (a runtime update changes it from the next call on). */
+  timeZone: string | (() => string);
   /** Locale of the zone name in `toString()`. */
-  locale: string;
+  locale: string | (() => string);
   /** Current time in ms since the epoch (the session clock). */
   now: () => number;
 }
 
 /** Replaces the realm's `Date` with one whose local time is in `timeZone`. */
 export function installZonedDate(win: Win, opts: ZonedDateOptions): void {
-  const { timeZone, locale, now } = opts;
+  const { now } = opts;
+  const zone = () => (typeof opts.timeZone === 'function' ? opts.timeZone() : opts.timeZone);
+  const zoneLocale = () => (typeof opts.locale === 'function' ? opts.locale() : opts.locale);
   const realm = win as unknown as { Date: DateConstructor; TypeError: TypeErrorConstructor };
   const OrigDate = realm.Date;
   const proto = OrigDate.prototype as unknown as Record<string, unknown>;
@@ -117,8 +120,8 @@ export function installZonedDate(win: Win, opts: ZonedDateOptions): void {
   const setTime = proto.setTime as (this: unknown, t: number) => number;
   const origParse = OrigDate.parse;
   const origUTC = OrigDate.UTC as (...a: number[]) => number;
-  const off = (t: number) => zoneOffset(timeZone, t);
-  const toUtc = (local: number) => localToUtc(timeZone, local);
+  const off = (t: number) => zoneOffset(zone(), t);
+  const toUtc = (local: number) => localToUtc(zone(), local);
   /** Host Date at local time (read with UTC getters). */
   const localDate = (t: number) => new Date(t + off(t));
 
@@ -169,7 +172,7 @@ export function installZonedDate(win: Win, opts: ZonedDateOptions): void {
     const d = localDate(t);
     const o = Math.round(off(t) / 60_000);
     const sign = o < 0 ? '-' : '+';
-    return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())} GMT${sign}${pad(Math.trunc(o / 60))}${pad(o % 60)} (${zoneName(timeZone, locale, t)})`;
+    return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())} GMT${sign}${pad(Math.trunc(o / 60))}${pad(o % 60)} (${zoneName(zone(), zoneLocale(), t)})`;
   };
   const toStringAt = (t: number) => (Number.isNaN(t) ? 'Invalid Date' : `${dateString(t)} ${timeString(t)}`);
 

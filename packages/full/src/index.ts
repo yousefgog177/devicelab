@@ -184,6 +184,8 @@ export {
   type ContextOptions,
   type FullContext,
   type FullSession,
+  type RuntimeUpdateOptions,
+  type RuntimeUpdateResult,
   type SessionInstrumentation,
   type SessionOptions,
   startSession,
@@ -221,4 +223,10 @@ export {
   nodeLauncher,
   type ResourceContainer,
 } from './session/process.js';
+export {
+  changedFieldMatcher,
+  LIVE_METHODS,
+  type RuntimeCommandDiff,
+  runtimeCommandDiff,
+} from './session/runtime.js';
 export type * from './types.js';

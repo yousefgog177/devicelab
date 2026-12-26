@@ -29,7 +29,7 @@ import { type CookieJar, JSDOM, VirtualConsole } from 'jsdom';
 import type { ClientHintStore } from './client-hints.js';
 import type { VirtualClock } from './clock.js';
 import type { FrameHost } from './frames.js';
-import { type InstallOptions, type InstallResult, installPlatform } from './install.js';
+import { type InstallOptions, type InstallResult, installPlatform, type LiveWindow } from './install.js';
 import type { LitePlatform } from './platform.js';
 import { isPotentiallyTrustworthy } from './secure-context.js';
 import type { OpenFeatures, WindowOps } from './windows.js';
@@ -118,6 +118,8 @@ export interface PageFactoryOptions {
   /** Serves `window.open()` (absent: jsdom's "not implemented" `open`). */
   open?(request: OpenRequest): unknown;
   onClose(page: LitePage): void;
+  /** Every window installed for the page (its documents and their frames), for runtime updates. */
+  onLive?(live: LiveWindow): void;
 }
 
 /** A frame's viewport without layout: its `width` and `height` attributes in CSS px (default 300 x 150). */
@@ -282,6 +284,7 @@ class Page implements LitePage {
             }
           : {}),
         frameHost: this.#frameHost(secure),
+        ...(this.#opts.onLive ? { onLive: (live: LiveWindow) => this.#opts.onLive?.(live) } : {}),
       });
       return result.detach;
     };
@@ -341,6 +344,7 @@ class Page implements LitePage {
               }
             : {}),
           frameHost: this.#frameHost(secure),
+          ...(this.#opts.onLive ? { onLive: (live: LiveWindow) => this.#opts.onLive?.(live) } : {}),
         });
         this.#secure = this.#install.secureContext;
       },

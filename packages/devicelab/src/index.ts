@@ -149,4 +149,5 @@ export {
   reasonText,
   reportBasis,
 } from './report.js';
+export { type RuntimeUpdateRecord, resolveRuntimeUpdate, UPDATABLE_FIELDS } from './runtime.js';
 export { DEVICELAB_VERSION } from './version.js';

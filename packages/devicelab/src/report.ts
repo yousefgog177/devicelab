@@ -33,6 +33,7 @@ import {
   type ReportEntry,
   type ReportStatus,
   type RuleFinding,
+  type RuntimeUpdateRecord,
 } from '@devicelab/schema';
 import type { CaptureSummary } from './capture.js';
 import type { ConfigLayer, EngineChoice, ResolvedConfig } from './config.js';
@@ -135,6 +136,12 @@ export interface AppliedReportDocument {
   context?: ContextReport;
   /** Lite engine: feature gating of the probed window (counts and the ids removed and missing). */
   surface?: SurfaceReport;
+  /**
+   * `env.update()` history, oldest first (schema `RuntimeUpdateRecord`): the patch, its provenance source
+   * (`runtime:<n>`), the profile paths that changed, the entries rebuilt and read back, how the change was delivered
+   * and the evidence of its read-back. `entries` show the latest values. Absent when nothing was updated.
+   */
+  runtimeUpdates?: RuntimeUpdateRecord[];
   notes: string[];
   warnings: string[];
 }
@@ -389,6 +396,11 @@ export class Report {
       if (k === prefix || k.startsWith(`${prefix}.`)) out[k] = structuredClone(e);
     }
     return out;
+  }
+
+  /** The `env.update()` history, oldest first (empty when nothing was updated). */
+  runtimeUpdates(): RuntimeUpdateRecord[] {
+    return structuredClone(this.#doc.runtimeUpdates ?? []);
   }
 
   /** Counts per status, plus the total and counts per mechanism. */

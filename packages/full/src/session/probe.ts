@@ -73,6 +73,7 @@ export const PROBE_EXPRESSION = `(async () => {
     forcedColors: mm('(forced-colors: active)') ? 'active' : 'none',
     pointer: pick('pointer', ['fine', 'coarse'], 'none'),
     hover: mm('(hover: hover)'),
+    onLine: navigator.onLine,
     webgl,
     canvasModified,
   };
@@ -113,6 +114,8 @@ export interface ProbeValues {
   forcedColors?: 'active' | 'none';
   pointer?: 'fine' | 'coarse' | 'none';
   hover?: boolean;
+  /** `navigator.onLine` (false while the network is emulated offline). */
+  onLine?: boolean;
   /** WebGL 1 identity strings; null when no WebGL context could be created. */
   webgl?: { vendor: string; renderer: string; unmaskedVendor: string | null; unmaskedRenderer: string | null } | null;
   /**
@@ -239,6 +242,13 @@ export function compareProbe(plan: LaunchPlan, v: ProbeValues): ProbeCheck[] {
   if (dpr) check('display.scaleFactor', dpr.requested, v.devicePixelRatio);
   const touch = requested('input.touch');
   if (touch) check('input.touch', touch.applied ?? touch.requested, v.maxTouchPoints);
+  // Network conditions: what a page can read of them is whether it is online (`network.shaping` offline; other
+  // links are approximate by mechanism, and `navigator.onLine` says nothing about their rates).
+  const shaping = requested('network.shaping');
+  const link = shaping?.applied as { offline?: unknown } | undefined;
+  if (shaping?.mechanism === 'cdp' && link?.offline === true && v.onLine !== undefined) {
+    check('network.shaping', { online: !link.offline }, { online: v.onLine });
+  }
   // WebGL identity: only where a browser mechanism sets it (the devicelab build's hooks, or the host's own value). A
   // script-override entry is delivered by the overlay package, which this read-back does not cover.
   if (v.webgl !== undefined) {

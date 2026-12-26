@@ -29,18 +29,25 @@ const LOCALE_CTORS = [
   'Segmenter',
 ] as const;
 
-export function installIntlDefaults(win: Win, locale: string, timeZone: string): void {
+export function installIntlDefaults(
+  win: Win,
+  localeValue: string | (() => string),
+  timeZoneValue: string | (() => string),
+): void {
+  // Read at each call, so a runtime update (session.update) applies from the next Intl object on.
+  const current = (v: string | (() => string)) => (typeof v === 'function' ? v() : v);
   const realm = win as unknown as { Intl?: Record<string, unknown>; Date: DateConstructor; Number: NumberConstructor };
   const intl = realm.Intl;
   if (!intl) return;
   const objectCtor = (win as unknown as { Object: ObjectConstructor }).Object;
   const withZone = (options: unknown): unknown => {
+    const timeZone = current(timeZoneValue);
     if (options === undefined) return { timeZone };
     if (options === null || typeof options !== 'object') return options;
     const o = options as Record<string, unknown>;
     return o.timeZone === undefined ? objectCtor.assign(objectCtor.create(null), o, { timeZone }) : options;
   };
-  const defLocale = (locales: unknown) => (locales === undefined ? locale : locales);
+  const defLocale = (locales: unknown) => (locales === undefined ? current(localeValue) : locales);
 
   for (const name of LOCALE_CTORS) {
     const Orig = intl[name] as AnyCtor | undefined;

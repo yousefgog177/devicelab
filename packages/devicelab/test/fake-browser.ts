@@ -132,7 +132,12 @@ export class FakeBrowser implements BrowserProcess {
       this.send({ id: m.id, error: { code: -32000, message: `${m.method} failed` } });
       return;
     }
-    if (m.sessionId && (m.method.startsWith('Emulation.') || m.method === 'Browser.setPermission')) {
+    if (
+      m.sessionId &&
+      (m.method.startsWith('Emulation.') ||
+        m.method === 'Browser.setPermission' ||
+        m.method === 'Network.emulateNetworkConditions')
+    ) {
       const own = this.overrides.get(m.sessionId) ?? new Map<string, Record<string, unknown>>();
       own.set(m.method, m.params);
       this.overrides.set(m.sessionId, own);
@@ -300,6 +305,8 @@ export class FakeBrowser implements BrowserProcess {
       devicePixelRatio: metrics.deviceScaleFactor ?? 1,
       colorScheme: feature('prefers-color-scheme') ?? 'light',
       reducedMotion: feature('prefers-reduced-motion') === 'reduce',
+      // Network.emulateNetworkConditions({ offline: true }) makes navigator.onLine false.
+      onLine: o('Network.emulateNetworkConditions').offline !== true,
     };
   }
 }

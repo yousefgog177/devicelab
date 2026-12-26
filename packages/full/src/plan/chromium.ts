@@ -1120,7 +1120,11 @@ function planShaping(ctx: Ctx, shaping: NonNullable<NetworkSection['shaping']>) 
     unsupported(ctx, field, shaping, 'none', 'network.shaping has neither a preset nor custom values to apply');
   } else {
     const params = emulateNetworkConditionsParams(link);
-    // Every page, iframe and worker target gets the conditions before it runs (the session's init path).
+    // Every page, iframe and worker target gets the conditions before it runs (the session's init path). The
+    // conditions reach the target's requests only with the Network domain enabled on its session: without it
+    // `navigator.onLine` follows `offline` but requests still go out (observed on Edge 159 by the runtime-update
+    // end-to-end test).
+    b.addCdp({ method: 'Network.enable', params: {}, target: 'page', fields: [field], phase: 'launch' });
     b.addCdp({ method: 'Network.emulateNetworkConditions', params, target: 'page', fields: [field], phase: 'launch' });
     const lost = link.offline
       ? []

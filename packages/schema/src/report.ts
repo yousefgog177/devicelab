@@ -276,6 +276,47 @@ export const ReportEntry = reportEntryShape
   .meta({ id: 'ReportEntry' });
 export type ReportEntry = z.infer<typeof ReportEntry>;
 
+// ---------------------------------------------------------------------------------------------------------------
+// Runtime updates (plans/03 section 3 "Runtime overrides", plans/09 "Runtime changes during a test")
+// ---------------------------------------------------------------------------------------------------------------
+
+/** One profile path a runtime update changed (a leaf, or a whole object that appeared or went). */
+export const RuntimeFieldChange = z
+  .strictObject({ field: z.string().min(1), from: z.unknown(), to: z.unknown() })
+  .meta({ id: 'RuntimeFieldChange' });
+export type RuntimeFieldChange = z.infer<typeof RuntimeFieldChange>;
+
+/**
+ * One `env.update(patch)` of a running session. The patch is the profile's highest layer (`source`, layer `runtime`
+ * in the provenance); the entries it changed are rebuilt and read back, and keep their evidence in `evidence`. The
+ * report's `entries` always show the latest values; this list is the history (ADR 0010 allows extra report keys).
+ */
+export const RuntimeUpdateRecord = z
+  .strictObject({
+    /** 1 for the session's first update. */
+    seq: z.number().int().positive(),
+    /** ISO time the update was applied. */
+    at: z.string(),
+    /** The provenance source of the runtime layer (`runtime:1`). */
+    source: z.string().min(1),
+    /** The layer's label (`runtime update 1`). */
+    label: z.string().optional(),
+    /** The patch as given. */
+    patch: z.unknown(),
+    changes: z.array(RuntimeFieldChange),
+    /** Report entries the update rebuilt. */
+    entries: z.array(z.string()),
+    /** How the change reached the session: `cdp:<method>` (full) or `lite:<surface>` (lite). */
+    mechanisms: z.array(z.string()),
+    /** Existing targets (pages, iframes, workers) or windows (lite: pages and frames) the change was sent to. */
+    targets: z.number().int().nonnegative().optional(),
+    /** Read-back evidence recorded for the update. */
+    evidence: z.array(EvidenceId).optional(),
+    warnings: z.array(z.string()).optional(),
+  })
+  .meta({ id: 'RuntimeUpdateRecord' });
+export type RuntimeUpdateRecord = z.infer<typeof RuntimeUpdateRecord>;
+
 /**
  * The applied report: the shared core of @devicelab/full's session report and the devicelab report document. Other
  * top-level keys (the document's `kind`, `phase`, `config`, ...) are allowed; entries are strict.
@@ -300,6 +341,8 @@ export const AppliedReport = z
     evidence: z.array(EvidenceRecord),
     summary: z.record(ReportStatus, z.number().int().nonnegative()),
     warnings: z.array(z.string()),
+    /** `env.update()` history, oldest first; absent when the session had no runtime update. */
+    runtimeUpdates: z.array(RuntimeUpdateRecord).optional(),
   })
   .meta({ id: 'AppliedReport' });
 export type AppliedReport = z.infer<typeof AppliedReport>;

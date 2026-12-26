@@ -81,6 +81,7 @@ import {
 } from './perf.js';
 import { type ProfileInput, profileHash, profileRepository, resolveProfileInput } from './profile-ref.js';
 import { buildReportDocument, type EngineSelection, Report, reportBasis } from './report.js';
+import { type RuntimeUpdateRecord, resolveRuntimeUpdate, runtimeUpdateRecord, serialised } from './runtime.js';
 
 /** Services @devicelab/full's session uses, injectable for tests and embedders. */
 export interface FullEngineHooks {
@@ -287,6 +288,19 @@ export interface Environment extends AsyncDisposable {
    * Throws in a dry run.
    */
   newContext(profileOrOverrides?: ContextProfile, options?: NewContextOptions): Promise<EnvironmentContext>;
+  /**
+   * Changes profile fields while pages are open (plans/09 "Runtime changes during a test"). `patch` is an overrides
+   * layer of runtime fields only (@devicelab/profiles `RUNTIME_FIELDS`: media features, viewport and orientation,
+   * zoom, screens, network conditions including offline, languages, time zone, permissions, cameras and microphones,
+   * geolocation, sensors, battery, touch); any other field is refused with `EB_PROFILE_INVALID` (reason
+   * `RUNTIME_FIELD`) naming it, and nothing changes. The profile is resolved again with the patch as its `runtime`
+   * layer (`env.profile` is the new resolution); the plan's CDP commands for the changed fields go to the browser and
+   * to every page, iframe and worker already open, and to those opened later; every open context (`newContext()`)
+   * gets the patch on its own profile, and contexts opened later start with it. The changed entries are read back in
+   * a fresh page; the report's entries show the new values, and `runtimeUpdates` keeps the history. Updates run one
+   * after another. Throws in a dry run.
+   */
+  update(patch: ProfileLayer): Promise<RuntimeUpdateRecord>;
   /** The applied report. */
   report(): Report;
   /** Closes the browser (and every open context) and removes the session root; returns the final report. Idempotent. */
@@ -328,6 +342,11 @@ export interface EnvironmentContext extends AsyncDisposable {
   /** Opens a page in the context with its profile applied before the page runs. */
   newPage(url?: string): Promise<FullPageHandle>;
   /**
+   * Changes runtime fields of this context only (see `Environment.update`): its targets get the new values, its
+   * entries are read back in a fresh page of the context, its report keeps the history.
+   */
+  update(patch: ProfileLayer): Promise<RuntimeUpdateRecord>;
+  /**
    * The context's applied report: its own entries, read-back evidence and init results; `context` names the browser's
    * launch profile, the browser-wide differences and the inherited browser-wide settings.
    */
@@ -363,6 +382,15 @@ export interface LiteEnvironment extends AsyncDisposable {
    * content starting with `<`). The first call returns the session's first page. Throws in a dry run.
    */
   newPage(url?: string): Promise<LitePageHandle>;
+  /**
+   * Changes profile fields while pages are open (see `Environment.update`; the same fields are accepted and refused).
+   * The lite session derives its platform values again and updates every open page and frame window in place, with
+   * the events a browser fires (`matchMedia` `change`, `resize`, `languagechange`, `screen.orientation` `change`); the
+   * time zone applies to `Date` and `Intl` from the next call. Fields lite has no mechanism for stay `unsupported`
+   * with their new requested value. The report's next read-back shows the new values; `runtimeUpdates` keeps the
+   * history. Throws in a dry run.
+   */
+  update(patch: ProfileLayer): Promise<RuntimeUpdateRecord>;
   /**
    * The applied report, in the same format as full mode's. In a session it runs the read-back probe in the first
    * page now, so entries expected `exact` are `exact` only when the page observes the profile value.
@@ -827,6 +855,11 @@ function dryRunEnvironment(
         fix: 'launch without dryRun to start the browser',
       });
     },
+    update: async () => {
+      throw devicelabError('EB_BROWSER_LAUNCH', 'a dry-run environment has no running session to update', {
+        fix: 'launch without dryRun, or pass the values as launch() overrides',
+      });
+    },
     report: () => report,
     close: async () => report,
     [Symbol.asyncDispose]: async () => undefined,
@@ -834,8 +867,8 @@ function dryRunEnvironment(
 }
 
 function sessionEnvironment(
-  profile: Resolution,
-  plan: DeviceLabLaunchPlan,
+  launchProfile: Resolution,
+  launchPlan: DeviceLabLaunchPlan,
   engine: EngineSelection,
   config: ResolvedConfig,
   session: FullSession,
@@ -844,6 +877,14 @@ function sessionEnvironment(
   executor: { applied: () => PerfApplied; verify: () => Promise<void> } | undefined,
   contextSupport: ContextSupport,
 ): Environment {
+  // The current profile and plan: runtime updates (env.update) replace them.
+  let profile = launchProfile;
+  let plan = launchPlan;
+  /** Runtime update history (report `runtimeUpdates`) and the patches, which contexts opened later start with. */
+  const history: RuntimeUpdateRecord[] = [];
+  const patches: ProfileLayer[] = [];
+  /** Open contexts' updaters (env.update reaches every one). */
+  const contextUpdaters = new Set<(patch: ProfileLayer) => Promise<unknown>>();
   const applied = executor?.applied();
   const warnings =
     found.source === 'local-install' || found.source === 'configured'
@@ -876,6 +917,7 @@ function sessionEnvironment(
       warnings,
       performance: performance(),
     });
+    if (history.length > 0) doc.runtimeUpdates = structuredClone(history);
     let next = 1;
     const summaries = captures.map((c) => {
       const s = applyCaptureEvidence(doc, c, next);
@@ -921,7 +963,9 @@ function sessionEnvironment(
     if (closing) {
       throw devicelabError('EB_BROWSER_LAUNCH', 'the session is closed', { fix: 'open contexts before close()' });
     }
-    const contextProfile = await contextSupport.resolve(profileOrOverrides, options);
+    let contextProfile = await contextSupport.resolve(profileOrOverrides, options);
+    // Runtime updates made so far apply to contexts opened afterwards too, as runtime layers of their profile.
+    for (const patch of patches) contextProfile = (await resolveRuntimeUpdate(contextProfile, patch)).resolution;
     if (contextSupport.isolation === 'browser') {
       const own = await contextSupport.launchOwn(contextProfile);
       ownCount += 1;
@@ -940,10 +984,12 @@ function sessionEnvironment(
         context: undefined,
         session: own.session,
         newPage: (url) => own.newPage(url),
+        update: (patch) => own.update(patch),
         report: ownReport,
         close: () => {
           ownClosing ??= (async () => {
             ownBrowsers.delete(handle);
+            contextUpdaters.delete(handle.update);
             await own.close();
             return ownReport();
           })();
@@ -954,37 +1000,77 @@ function sessionEnvironment(
         },
       };
       ownBrowsers.add(handle);
+      contextUpdaters.add(handle.update);
       return handle;
     }
-    const contextPlan = contextSupport.plan(contextProfile);
+    let contextPlan = contextSupport.plan(contextProfile);
     const fullContext = await session.newContext(contextPlan, {
       ...(options.browserWide === undefined ? {} : { browserWide: options.browserWide }),
       basisOf: (field) => reportBasis(contextProfile, field).basis,
     });
-    const buildContext = () =>
-      new Report(
-        buildReportDocument({
-          resolution: contextProfile,
-          plan: contextPlan,
-          engine,
-          config,
-          session: fullContext.report(),
-          executablePath: found.executablePath,
-          warnings,
-        }),
-      );
+    const contextHistory: RuntimeUpdateRecord[] = [];
+    const buildContext = () => {
+      const doc = buildReportDocument({
+        resolution: contextProfile,
+        plan: contextPlan,
+        engine,
+        config,
+        session: fullContext.report(),
+        executablePath: found.executablePath,
+        warnings,
+      });
+      if (contextHistory.length > 0) doc.runtimeUpdates = structuredClone(contextHistory);
+      return new Report(doc);
+    };
     let contextClosing: Promise<Report> | undefined;
+    const updateContext = serialised(async (patch: ProfileLayer) => {
+      if (contextClosing || closing) {
+        throw devicelabError('EB_BROWSER_LAUNCH', 'the context is closed', {
+          fix: 'update the context before close()',
+        });
+      }
+      const r = await resolveRuntimeUpdate(contextProfile, patch);
+      const at = new Date();
+      const result =
+        r.changes.length === 0
+          ? undefined
+          : await fullContext.update(
+              contextSupport.plan(r.resolution),
+              r.changes.map((c) => c.field),
+              { basisOf: (field) => reportBasis(r.resolution, field).basis },
+            );
+      contextProfile = r.resolution;
+      contextPlan = fullContext.plan;
+      const record = runtimeUpdateRecord({
+        seq: contextHistory.length + 1,
+        at,
+        ...r,
+        patch,
+        entries: result?.entries ?? [],
+        mechanisms: result?.mechanisms ?? [],
+        targets: result?.targets ?? 0,
+        ...(result ? { evidence: result.evidence, warnings: result.warnings } : {}),
+      });
+      contextHistory.push(record);
+      return structuredClone(record);
+    });
     const handle: EnvironmentContext = {
       id: fullContext.id,
       isolation: 'context',
       browserContextId: fullContext.browserContextId,
-      profile: contextProfile,
-      plan: contextPlan,
+      get profile() {
+        return contextProfile;
+      },
+      get plan() {
+        return contextPlan;
+      },
       context: fullContext,
       session: undefined,
       newPage: async (url) => fullPage(await fullContext.newPage(url), (sid) => fullContext.keyboard(sid)),
+      update: updateContext,
       report: buildContext,
       close: () => {
+        contextUpdaters.delete(updateContext);
         contextClosing ??= fullContext.close().then(buildContext);
         return contextClosing;
       },
@@ -992,17 +1078,57 @@ function sessionEnvironment(
         await handle.close();
       },
     };
+    contextUpdaters.add(updateContext);
     return handle;
   };
+  const update = serialised(async (patch: ProfileLayer): Promise<RuntimeUpdateRecord> => {
+    if (closing) {
+      throw devicelabError('EB_BROWSER_LAUNCH', 'the session is closed', { fix: 'call update() before close()' });
+    }
+    const r = await resolveRuntimeUpdate(profile, patch);
+    const at = new Date();
+    let result: Awaited<ReturnType<FullSession['update']>> | undefined;
+    if (r.changes.length > 0) {
+      const nextPlan = contextSupport.plan(r.resolution);
+      result = await session.update(
+        nextPlan,
+        r.changes.map((c) => c.field),
+        { basisOf: (field) => reportBasis(r.resolution, field).basis },
+      );
+      plan = { ...nextPlan, performance: plan.performance };
+    }
+    profile = r.resolution;
+    patches.push(structuredClone(patch));
+    for (const updateContext of [...contextUpdaters]) await updateContext(patch);
+    const record = runtimeUpdateRecord({
+      seq: history.length + 1,
+      at,
+      ...r,
+      patch,
+      entries: result?.entries ?? [],
+      mechanisms: result?.mechanisms ?? [],
+      targets: result?.targets ?? 0,
+      ...(result ? { evidence: result.evidence, warnings: result.warnings } : {}),
+    });
+    history.push(record);
+    // With an evidence store, the update's read-back evidence is persisted now (as after a capture).
+    if (store) buildDocument();
+    return structuredClone(record);
+  });
   signal?.addEventListener('abort', () => void close().catch(() => undefined), { once: true });
   return {
     id: session.id,
     engine: 'full',
     dryRun: false,
-    profile,
-    plan,
+    get profile() {
+      return profile;
+    },
+    get plan() {
+      return plan;
+    },
     config,
     session,
+    update,
     newPage: async (url) => fullPage(await session.newPage(url), (sid) => session.keyboard(sid)),
     newContext,
     capture: async (options = {}) => {

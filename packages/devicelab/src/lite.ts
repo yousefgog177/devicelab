@@ -25,11 +25,13 @@
 import { type HostInfo, hostPlatform } from '@devicelab/full';
 import type { LiteEngineInfo, LitePage, LiteSession } from '@devicelab/lite';
 import type { Resolution } from '@devicelab/profiles';
+import type { ProfileLayer } from '@devicelab/schema';
 import type { ResolvedConfig } from './config.js';
 import { devicelabError } from './errors.js';
 import { evidenceSettings, liteEvidenceKey, SessionEvidence } from './evidence.js';
 import type { LaunchOptions, LiteEnvironment, LitePageHandle } from './launch.js';
 import { buildLiteReportDocument, type EngineSelection, Report } from './report.js';
+import { type RuntimeUpdateRecord, resolveRuntimeUpdate, runtimeUpdateRecord, serialised } from './runtime.js';
 
 /** Page settings of a lite session (@devicelab/lite `LiteSessionOptions`), as `launch()` option `lite`. */
 export interface LiteLaunchSettings {
@@ -173,6 +175,12 @@ export async function launchLite(
           fix: 'launch without dryRun to open the lite session',
         });
       },
+      update: async () => {
+        throw devicelabError('EB_BROWSER_LAUNCH', 'a dry-run environment has no running session to update', {
+          details: { engine: 'lite' },
+          fix: 'launch without dryRun, or pass the values as launch() overrides',
+        });
+      },
       report: () => report,
       close: async () => report,
       [Symbol.asyncDispose]: async () => undefined,
@@ -189,7 +197,7 @@ export async function launchLite(
 }
 
 function liteSessionEnvironment(
-  profile: Resolution,
+  launchProfile: Resolution,
   engine: EngineSelection,
   config: ResolvedConfig,
   session: LiteSession,
@@ -198,6 +206,9 @@ function liteSessionEnvironment(
   warnings: string[],
   signal: AbortSignal | undefined,
 ): LiteEnvironment {
+  // The current profile: runtime updates (env.update) replace it.
+  let profile = launchProfile;
+  const history: RuntimeUpdateRecord[] = [];
   // The evidence store (opt-in): applied to and fed by every report, after the read-back probe.
   const settings = evidenceSettings(config);
   const store = settings ? new SessionEvidence(settings) : undefined;
@@ -212,6 +223,7 @@ function liteSessionEnvironment(
       session: report,
       warnings,
     });
+    if (history.length > 0) doc.runtimeUpdates = structuredClone(history);
     store?.apply(doc, liteEvidenceKey(profile, doc, liteEngine));
     return new Report(doc);
   };
@@ -243,11 +255,46 @@ function liteSessionEnvironment(
     return { engine: 'lite', targetId: `${session.id}/page-${pageCount}`, sessionId: session.id, page };
   };
 
+  const update = serialised(async (patch: ProfileLayer): Promise<RuntimeUpdateRecord> => {
+    if (closing) {
+      throw devicelabError('EB_PROTOCOL', `the lite session ${session.id} is closed`, {
+        details: { engine: 'lite', session: session.id },
+        fix: 'call update() before env.close()',
+      });
+    }
+    const r = await resolveRuntimeUpdate(profile, patch);
+    const at = new Date();
+    const result = r.changes.length > 0 ? session.update(r.resolution) : undefined;
+    profile = r.resolution;
+    // The read-back of the changed entries: the report's probe runs in the first page now (and again for every
+    // report, so the lite record cites no evidence ids: each report has its own).
+    const doc = build(session.report()).toJSON();
+    const fields = result?.fields ?? [];
+    const warnings = fields
+      .filter((f) => doc.entries[f]?.status === 'unsupported')
+      .map((f) => `runtime update: ${f} has no lite mechanism (${doc.entries[f]?.reason?.detail ?? 'no-mechanism'})`);
+    const record = runtimeUpdateRecord({
+      seq: history.length + 1,
+      at,
+      ...r,
+      patch,
+      entries: fields,
+      mechanisms: result?.mechanisms ?? [],
+      targets: result?.windows ?? 0,
+      warnings,
+    });
+    history.push(record);
+    return structuredClone(record);
+  });
+
   return {
     id: session.id,
     engine: 'lite',
     dryRun: false,
-    profile,
+    get profile() {
+      return profile;
+    },
+    update,
     plan: session.platform,
     config,
     session,

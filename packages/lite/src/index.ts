@@ -32,7 +32,13 @@ export { type DomFixes, installDomFixes, parsePseudoAttributes } from './dom.js'
 export { type FetchContext, installFetch, isLoopbackHost } from './fetch.js';
 export { type FrameHost, type FrameInit, framesHookActive, setFrameHost } from './frames.js';
 export { enableHtmlProcessingInstructions, htmlProcessingInstructionsActive } from './html-pi.js';
-export { type InstallOptions, type InstallResult, installPlatform } from './install.js';
+export {
+  type InstallOptions,
+  type InstallResult,
+  installPlatform,
+  type LiveWindow,
+  type WindowState,
+} from './install.js';
 export { installIntlDefaults } from './intl.js';
 export { evaluateMediaQuery, type MediaEnvironment, normalizeMediaQuery } from './media.js';
 export { mediaHookActive } from './media-hook.js';
@@ -64,6 +70,7 @@ export {
   createLiteSession,
   engineInfo,
   type LiteProfileInput,
+  type LiteRuntimeUpdate,
   type LiteSession,
   type LiteSessionOptions,
 } from './session.js';

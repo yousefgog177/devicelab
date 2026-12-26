@@ -19,9 +19,11 @@ import path from 'node:path';
 import {
   CdpProbeWorld,
   CdpTargetManager,
+  ConnectionClosedError,
   InitApplier,
   type InitCommandResult,
   CdpConnection as InstrumentedConnection,
+  isUnsupportedError,
   planInit,
   realmKind,
   type TrackedTarget,
@@ -39,11 +41,12 @@ import { createKeyboard, findKeyboardLayout, type SessionKeyboard } from '../inp
 import { BRAVE_NOTES, BRAVE_TOKEN_SOURCES, readsBackOnSiteOrigin } from '../plan/brave.js';
 import { USER_DATA_DIR_PLACEHOLDER } from '../plan/index.js';
 import { type AppliedReport, entriesFromPlan, type ReportEntry, setStatus, summarise } from '../report.js';
-import type { LaunchPlan } from '../types.js';
+import type { CdpCommandSpec, LaunchPlan } from '../types.js';
 import { type PolicyWriter, sessionFilePolicyWriter, type WrittenConfig, writeLaunchConfig } from './config-writer.js';
 import {
   applyContextSplit,
   type BrowserWideDifference,
+  CONTEXT_SCOPED_BROWSER_COMMANDS,
   type ContextIncompatibility,
   type ContextPlanSplit,
   type InheritedSetting,
@@ -79,6 +82,7 @@ import {
 } from './probe.js';
 import { type BrowserLauncher, type BrowserProcess, nodeLauncher, type ResourceContainer } from './process.js';
 import { adaptTransport, mapped, SessionCdpClient } from './protocol.js';
+import { changedFieldMatcher, runtimeCommandDiff } from './runtime.js';
 
 export interface SessionOptions {
   executablePath: string;
@@ -107,8 +111,32 @@ export interface SessionInstrumentation {
   readonly init: InitApplier;
 }
 
+/** Options of a runtime update (`FullSession.update`, `FullContext.update`). */
+export interface RuntimeUpdateOptions {
+  /** Read the changed fields back in a fresh page after applying (default: the session's `probe` option). */
+  probe?: boolean;
+  /** Basis of a field of the updated profile (ADR 0010 section 5); default: the one given at start. */
+  basisOf?: (field: string) => Basis | undefined;
+}
+
+/** What a runtime update did (`FullSession.update`, `FullContext.update`). */
+export interface RuntimeUpdateResult {
+  /** One result per command and target the update sent (browser-target commands: `targetId` `browser`). */
+  sent: InitCommandResult[];
+  /** Existing targets (pages, iframes, workers) the per-target commands were sent to. */
+  targets: number;
+  /** Report entries rebuilt from the new plan (and read back). */
+  entries: string[];
+  /** `cdp:<method>` of every command sent. */
+  mechanisms: string[];
+  /** Evidence records the update's read-back added to the report. */
+  evidence: string[];
+  warnings: string[];
+}
+
 export interface FullSession {
   readonly id: string;
+  /** The current plan: the launch plan, or the plan of the latest runtime update. */
   readonly plan: LaunchPlan;
   readonly sessionRoot: string;
   /** Flat-session CDP client over the instrumentation connection (same call shape as full's `CdpConnection`). */
@@ -146,6 +174,18 @@ export interface FullSession {
   newContext(contextPlan: LaunchPlan, options?: ContextOptions): Promise<FullContext>;
   /** Contexts opened with `newContext` and not closed yet. */
   readonly contexts: readonly FullContext[];
+  /**
+   * Runtime update (plans/03 section 3 "Runtime overrides"): `nextPlan` is `planLaunch` of the profile with the update
+   * as its `runtime` layer, `changed` the profile paths that changed (@devicelab/profiles `applyRuntimeUpdate`). The
+   * new plan's commands for the changed fields go to the browser target and to every page, iframe and worker of the
+   * default context now, and to every target attached later (the init path); the changed entries are rebuilt from the
+   * new plan and read back in a fresh page. Contexts are updated with their own `update`.
+   */
+  update(
+    nextPlan: LaunchPlan,
+    changed: readonly string[],
+    options?: RuntimeUpdateOptions,
+  ): Promise<RuntimeUpdateResult>;
   close(): Promise<AppliedReport>;
 }
 
@@ -167,6 +207,7 @@ export interface FullContext {
   readonly id: string;
   /** CDP `browserContextId`. */
   readonly browserContextId: string;
+  /** The context's current plan (after runtime updates, the latest one). */
   readonly plan: LaunchPlan;
   /** Where each of the context profile's values lives (per context, browser-wide, refused). */
   readonly split: ContextPlanSplit;
@@ -180,6 +221,16 @@ export interface FullContext {
   newPage(url?: string): Promise<{ targetId: string; sessionId: string }>;
   /** Keyboard input to a page of the context, with the context profile's layout (see `FullSession.keyboard`). */
   keyboard(sessionId: string): SessionKeyboard;
+  /**
+   * Runtime update of the context (see `FullSession.update`): the context plan's per-context commands for the changed
+   * fields go to the context's targets (browser-target ones with its `browserContextId`), and its changed entries are
+   * rebuilt and read back in a fresh page of the context.
+   */
+  update(
+    nextPlan: LaunchPlan,
+    changed: readonly string[],
+    options?: RuntimeUpdateOptions,
+  ): Promise<RuntimeUpdateResult>;
   /** Disposes the context (`Target.disposeBrowserContext`: its pages, cookies and storage go); returns its report. */
   close(): Promise<AppliedReport>;
 }
@@ -237,7 +288,9 @@ async function defaultConnect(
   return WebSocketTransport.connect(url, timeoutMs);
 }
 
-export async function startSession(plan: LaunchPlan, opts: SessionOptions): Promise<FullSession> {
+export async function startSession(launchPlan: LaunchPlan, opts: SessionOptions): Promise<FullSession> {
+  // The current plan: runtime updates replace it (FullSession.update).
+  let plan = launchPlan;
   if (plan.browser.family !== 'chromium') {
     throw new DeviceLabError(
       'EB_ENGINE_UNAVAILABLE',
@@ -292,7 +345,7 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
     // Launch commands: browser-target ones once, per-target ones in the target manager's apply hook, so every page,
     // iframe and worker gets them while paused, before its first script.
     // Targets of a browser context get that context's commands (newContext); every other target the launch plan's.
-    const init = new InitApplier(planInit(plan.cdp));
+    let init = new InitApplier(planInit(plan.cdp));
     await init.applyBrowser(conn.root);
     const contextAppliers = new Map<string, InitApplier>();
     const applierFor = (target: TrackedTarget) =>
@@ -339,6 +392,135 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
       return { targetId, sessionId: session.sessionId };
     };
     const newPage = (url?: string) => openPage(url);
+
+    /** Sends a runtime update's live commands to the browser target and to every ready target `inScope` accepts. */
+    const sendLive = async (
+      commands: readonly CdpCommandSpec[],
+      inScope: (target: TrackedTarget) => boolean,
+      browserContextId: string | undefined,
+    ): Promise<{ sent: InitCommandResult[]; targets: number }> => {
+      const sent: InitCommandResult[] = [];
+      const sendOne = async (
+        session: { send(method: string, params?: Record<string, unknown>): Promise<unknown> },
+        c: { method: string; fields?: string[] },
+        params: Record<string, unknown>,
+        targetId: string,
+        targetType: string,
+      ) => {
+        const base = { targetId, targetType, method: c.method, fields: c.fields ?? [] };
+        try {
+          await session.send(c.method, params);
+          sent.push({ ...base, status: 'ok' });
+        } catch (e) {
+          if (isUnsupportedError(e)) sent.push({ ...base, status: 'unsupported', detail: (e as Error).message });
+          else {
+            const detail = e instanceof ConnectionClosedError ? `target closed: ${e.reason}` : String(e);
+            sent.push({ ...base, status: 'error', detail });
+          }
+        }
+      };
+      for (const c of commands.filter((x) => x.target === 'browser')) {
+        const params =
+          browserContextId !== undefined && CONTEXT_SCOPED_BROWSER_COMMANDS.has(c.method)
+            ? { ...c.params, browserContextId }
+            : c.params;
+        await sendOne(conn.root, c, params, 'browser', 'browser');
+      }
+      const perTarget = planInit(commands.filter((x) => x.target === 'page'));
+      let count = 0;
+      for (const target of [...ready.values()]) {
+        if (!inScope(target)) continue;
+        const session = targets.sessionFor(target);
+        if (!session || session.detached) continue;
+        const { send } = perTarget.forTarget(target.type);
+        if (send.length === 0) continue;
+        count += 1;
+        for (const c of send) await sendOne(session, c, c.params, target.id, target.type);
+      }
+      return { sent, targets: count };
+    };
+
+    /**
+     * A runtime update of the default context or of one browser context: swap the init applier (targets attached from
+     * now on get the new plan), send the live commands to the targets already there, read the changed fields back in
+     * a fresh page and rebuild their entries.
+     */
+    const runtimeUpdate = async (input: {
+      before: readonly CdpCommandSpec[];
+      after: readonly CdpCommandSpec[];
+      nextPlan: LaunchPlan;
+      changed: readonly string[];
+      options: RuntimeUpdateOptions;
+      current: InitApplier;
+      swap: (applier: InitApplier) => void;
+      inScope: (target: TrackedTarget) => boolean;
+      browserContextId?: string;
+      entries: Record<string, ReportEntry>;
+      evidence: EvidenceRecord[];
+      basisOf: ((field: string) => Basis | undefined) | undefined;
+      finish?: (entries: Record<string, ReportEntry>) => void;
+    }): Promise<RuntimeUpdateResult> => {
+      const affected = changedFieldMatcher(input.changed);
+      const diff = runtimeCommandDiff(input.before, input.after, input.changed);
+      const next = new InitApplier(planInit(input.after));
+      next.results.push(...input.current.results);
+      input.swap(next);
+      const live = await sendLive(diff.send, input.inScope, input.browserContextId);
+      next.results.push(...live.sent);
+      const filtered: LaunchPlan = {
+        ...input.nextPlan,
+        entries: input.nextPlan.entries.filter((e) => affected(e.field)),
+      };
+      let readback: ReadBack | undefined;
+      if (input.options.probe ?? opts.probe ?? true) {
+        const page = await openPage(undefined, input.browserContextId);
+        try {
+          readback = await selfCheck(conn, filtered, page, timeoutMs, input.browserContextId, {
+            gpu: false,
+            keyboard: false,
+            resetProbeGrants: true,
+          });
+        } finally {
+          await conn.send('Target.closeTarget', { targetId: page.targetId }).catch(() => undefined);
+        }
+      }
+      const firstEvidence = input.evidence.length;
+      const built = buildEntries({
+        plan: filtered,
+        readback,
+        version,
+        executablePath: opts.executablePath,
+        initResults: live.sent,
+        config,
+        delegates,
+        basisOf: input.basisOf,
+        now,
+        evidence: input.evidence,
+      });
+      input.finish?.(built.entries);
+      const warnings = readBackWarnings(readback);
+      for (const c of diff.notLive) {
+        const fields = c.fields.filter(affected);
+        warnings.push(
+          `runtime update: ${fields.join(', ')} through ${c.method} applies to pages, frames and workers opened from now on; those already open keep the previous value`,
+        );
+        for (const f of fields) {
+          const e = built.entries[f];
+          if (e)
+            e.note = `${e.note ? `${e.note}; ` : ''}changed at run time: open documents keep the previous value (${c.method} runs when a document starts)`;
+        }
+      }
+      for (const key of Object.keys(input.entries)) if (affected(key)) delete input.entries[key];
+      Object.assign(input.entries, built.entries);
+      return {
+        sent: live.sent,
+        targets: live.targets,
+        entries: Object.keys(built.entries).sort(),
+        mechanisms: [...new Set(diff.send.map((c) => `cdp:${c.method}`))],
+        evidence: input.evidence.slice(firstEvidence).map((r) => r.id),
+        warnings,
+      };
+    };
 
     // 5. Self-check on a fresh page
     const readback = (opts.probe ?? true) ? await selfCheck(conn, plan, await newPage(), timeoutMs) : undefined;
@@ -423,9 +605,11 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
     // Browser contexts (plans/13 §5): isolated sessions in this browser, each with its own profile where it can.
     const contexts = new Set<FullContext>();
     let contextCount = 0;
-    const newContext = async (contextPlan: LaunchPlan, options: ContextOptions = {}): Promise<FullContext> => {
+    const newContext = async (initialPlan: LaunchPlan, options: ContextOptions = {}): Promise<FullContext> => {
       if (closed) throw new DeviceLabError('EB_BROWSER_LAUNCH', 'the session is closed');
-      const split = splitContextPlan(plan, contextPlan);
+      // The context's current plan and split: runtime updates replace them (FullContext.update).
+      let contextPlan = initialPlan;
+      let split = splitContextPlan(plan, contextPlan);
       const refused =
         options.browserWide === 'refuse' ? split.browserWide.filter((d) => d.effect === 'approximate') : [];
       if (split.incompatible.length > 0 || refused.length > 0) {
@@ -444,7 +628,7 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
         }),
       );
       const browserContextId = created.browserContextId;
-      const contextInit = new InitApplier(
+      let contextInit = new InitApplier(
         planInit(
           split.cdp.map((c) => (c.target === 'browser' ? { ...c, params: { ...c.params, browserContextId } } : c)),
         ),
@@ -513,8 +697,12 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
         const context: FullContext = {
           id: contextId,
           browserContextId,
-          plan: contextPlan,
-          split,
+          get plan() {
+            return contextPlan;
+          },
+          get split() {
+            return split;
+          },
           pageSessions: contextPages,
           get initResults() {
             return contextInit.results;
@@ -523,6 +711,35 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
           report: () => contextReport,
           newPage: pageIn,
           keyboard: (sessionId) => sessionKeyboard(contextPlan, client, sessionId),
+          update: async (nextPlan, changed, updateOptions = {}) => {
+            if (contextClosed || closed) throw new DeviceLabError('EB_BROWSER_LAUNCH', 'the context is closed');
+            const nextSplit = splitContextPlan(plan, nextPlan);
+            if (nextSplit.incompatible.length > 0) throw contextRefusal(plan, nextPlan, nextSplit.incompatible, []);
+            const result = await runtimeUpdate({
+              before: split.cdp,
+              after: nextSplit.cdp,
+              nextPlan,
+              changed,
+              options: updateOptions,
+              current: contextInit,
+              swap: (applier) => {
+                contextInit = applier;
+                contextAppliers.set(browserContextId, applier);
+              },
+              inScope: (target) => target.browserContextId === browserContextId,
+              browserContextId,
+              entries: contextReport.entries,
+              evidence: contextReport.evidence,
+              basisOf: updateOptions.basisOf ?? options.basisOf,
+              finish: (entries) => applyContextSplit(entries, nextSplit),
+            });
+            contextPlan = nextPlan;
+            split = nextSplit;
+            contextReport.summary = summarise(contextReport.entries);
+            contextReport.init = [...contextInit.results];
+            contextReport.warnings.push(...result.warnings);
+            return result;
+          },
           close: () => {
             contextClosed ??= (async () => {
               contexts.delete(context);
@@ -544,12 +761,44 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
 
     // 6/7. Hand over; teardown on close
     let closed: Promise<AppliedReport> | undefined;
+    const update = async (
+      nextPlan: LaunchPlan,
+      changed: readonly string[],
+      options: RuntimeUpdateOptions = {},
+    ): Promise<RuntimeUpdateResult> => {
+      if (closed) throw new DeviceLabError('EB_BROWSER_LAUNCH', 'the session is closed');
+      const result = await runtimeUpdate({
+        before: plan.cdp,
+        after: nextPlan.cdp,
+        nextPlan,
+        changed,
+        options,
+        current: init,
+        swap: (applier) => {
+          init = applier;
+        },
+        inScope: (target) => target.browserContextId === undefined || !contextAppliers.has(target.browserContextId),
+        entries,
+        evidence,
+        basisOf: options.basisOf ?? opts.basisOf,
+      });
+      plan = nextPlan;
+      report.summary = summarise(entries);
+      report.init = [...init.results];
+      report.warnings.push(...result.warnings);
+      return result;
+    };
+
     const session: FullSession = {
       id,
-      plan,
+      get plan() {
+        return plan;
+      },
       sessionRoot,
       cdp: client,
-      instrumentation: { connection: conn, targets, init },
+      get instrumentation() {
+        return { connection: conn, targets, init };
+      },
       config,
       pageSessions,
       get initResults() {
@@ -564,6 +813,7 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
       get contexts() {
         return [...contexts];
       },
+      update,
       close: () => {
         closed ??= (async () => {
           const p = proc as BrowserProcess;
@@ -624,6 +874,17 @@ function readBackWarnings(r: ReadBack | undefined): string[] {
   ];
 }
 
+/** Which parts of the self-check run (default all); a runtime update's read-back skips GPU and keyboard. */
+interface SelfCheckParts {
+  gpu?: boolean;
+  keyboard?: boolean;
+  /**
+   * Set the planned permission states again on the probe origin before reading them: an earlier read-back granted
+   * geolocation (and camera and microphone) there, which would hide a permission the update changed.
+   */
+  resetProbeGrants?: boolean;
+}
+
 /**
  * 5. Self-check on a fresh page: the window read-back, the https-origin read-back (Brave), devices and permissions,
  * the GPU values script and the keyboard layout map. `browserContextId` is the context the page belongs to (the
@@ -635,6 +896,7 @@ async function selfCheck(
   page: { targetId: string; sessionId: string },
   timeoutMs: number,
   browserContextId?: string,
+  parts: SelfCheckParts = {},
 ): Promise<ReadBack> {
   let probe: ProbeCheck[] = [];
   let siteProbe: ProbeCheck[] = [];
@@ -662,7 +924,9 @@ async function selfCheck(
   const spec = deviceProbeSpec(plan);
   if (spec) {
     try {
-      const values = await readDevices(conn, session, world, page.targetId, spec, timeoutMs, browserContextId);
+      const values = await readDevices(conn, session, world, page.targetId, spec, timeoutMs, browserContextId, {
+        ...(parts.resetProbeGrants ? { resetFrom: plan } : {}),
+      });
       probe.push(...compareDeviceProbe(plan, values));
     } catch (e) {
       deviceProbeWarning = `device read-back on the probe origin failed: ${(e as Error).message}`;
@@ -672,7 +936,7 @@ async function selfCheck(
   // browser's own values (gpu-readback.ts).
   // Read on devicelab's https probe origin: a new document (the script runs before any page script there) in a
   // secure context, so WebGPU is exposed as on a site.
-  if (plan.gpu.overlay && plan.gpu.overlay.readback.length > 0) {
+  if ((parts.gpu ?? true) && plan.gpu.overlay && plan.gpu.overlay.readback.length > 0) {
     try {
       await openProbeOrigin(session);
       await probeOriginEvaluator(world, page.targetId, timeoutMs)('/*devicelab:origin*/({ origin: location.origin })');
@@ -684,7 +948,7 @@ async function selfCheck(
     }
   }
   // The keyboard layout map script: what the page reads, against the browser's own map (keyboard-readback.ts).
-  if (plan.keyboard) {
+  if ((parts.keyboard ?? true) && plan.keyboard) {
     try {
       await openProbeOrigin(session);
       await probeOriginEvaluator(world, page.targetId, timeoutMs)('/*devicelab:origin*/({ origin: location.origin })');
@@ -715,6 +979,8 @@ interface EntriesInput {
   delegates: ReadonlySet<string>;
   basisOf: ((field: string) => Basis | undefined) | undefined;
   now: () => Date;
+  /** Evidence records so far (a runtime update's read-back appends to the session's, continuing its ids). */
+  evidence?: EvidenceRecord[];
 }
 
 type RecordEvidence = (
@@ -739,7 +1005,7 @@ function buildEntries(input: EntriesInput): {
   const keyboardReadback = input.readback?.keyboardReadback;
   // Report (ADR 0010): every read-back becomes a session evidence record; `exact` only with a matching one.
   const entries = entriesFromPlan(plan, input.basisOf ? { basisOf: input.basisOf } : {});
-  const evidence: EvidenceRecord[] = [];
+  const evidence: EvidenceRecord[] = input.evidence ?? [];
   const engineConfig = {
     browser: plan.browser.name,
     version: plan.browser.version,
@@ -965,10 +1231,26 @@ async function readDevices(
   spec: DeviceProbeSpec,
   timeoutMs: number,
   browserContextId?: string,
+  options: { resetFrom?: LaunchPlan } = {},
 ): Promise<DeviceProbeValues> {
   await openProbeOrigin(session);
   const onProbeOrigin = probeOriginEvaluator(world, frameId, timeoutMs);
   try {
+    if (options.resetFrom) {
+      for (const name of spec.permissions) {
+        const c = options.resetFrom.cdp.find(
+          (x) => x.method === 'Browser.setPermission' && (x.params.permission as { name?: string })?.name === name,
+        );
+        if (!c) continue;
+        await mapped(
+          conn.send('Browser.setPermission', {
+            ...c.params,
+            origin: PROBE_ORIGIN,
+            ...(browserContextId === undefined ? {} : { browserContextId }),
+          }),
+        );
+      }
+    }
     const permissions = spec.permissions.length
       ? (await onProbeOrigin<DeviceProbeValues>(permissionsExpression(spec))).permissions
       : undefined;

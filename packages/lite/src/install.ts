@@ -207,8 +207,19 @@ function installWindowMetrics(win: Win, p: LitePlatform): void {
   defineReplaceable(win, 'devicePixelRatio', w.devicePixelRatio);
 }
 
-function installMatchMedia(win: Win, p: LitePlatform): void {
+/** The window's `MediaQueryList` objects, so a runtime update can fire `change` on those whose result changed. */
+interface MediaLists {
+  /** Each live list and whether it matches now. */
+  snapshot(): Map<object, boolean>;
+  /** Fires `change` (a `MediaQueryListEvent`) on every list whose result differs from `before`; returns how many. */
+  fireChanges(before: Map<object, boolean>): number;
+}
+
+function installMatchMedia(win: Win, p: LitePlatform): MediaLists {
   let constructing = false;
+  // Lists stay collectable: a page that dropped its list cannot observe a change event.
+  const lists = new Set<WeakRef<object>>();
+  const fire = new WeakMap<object, () => void>();
   class MediaQueryList extends win.EventTarget {
     readonly #media: string;
     #onchange: unknown = null;
@@ -217,6 +228,14 @@ function installMatchMedia(win: Win, p: LitePlatform): void {
       if (!constructing) throw new win.TypeError(ILLEGAL);
       super();
       this.#media = media;
+      lists.add(new WeakRef(this));
+      fire.set(this, () => {
+        const event = new win.Event('change');
+        Object.defineProperty(event, 'media', { value: this.media, enumerable: true });
+        Object.defineProperty(event, 'matches', { value: this.matches, enumerable: true });
+        this.dispatchEvent(event);
+        if (typeof this.#onchange === 'function') (this.#onchange as (e: Event) => void).call(this, event);
+      });
     }
     get media() {
       return normalizeMediaQuery(this.#media);
@@ -259,6 +278,102 @@ function installMatchMedia(win: Win, p: LitePlatform): void {
   };
   Object.defineProperty(matchMedia, 'length', { value: 1 });
   Object.defineProperty(win, 'matchMedia', { value: matchMedia, writable: true, enumerable: true, configurable: true });
+  const live = () => {
+    const out: MediaQueryList[] = [];
+    for (const ref of lists) {
+      const list = ref.deref() as MediaQueryList | undefined;
+      if (list) out.push(list);
+      else lists.delete(ref);
+    }
+    return out;
+  };
+  return {
+    snapshot: () => new Map(live().map((list) => [list, list.matches])),
+    fireChanges(before) {
+      let n = 0;
+      for (const [list, matched] of before) {
+        if ((list as MediaQueryList).matches === matched) continue;
+        fire.get(list)?.();
+        n += 1;
+      }
+      return n;
+    },
+  };
+}
+
+/** What a page could observe before a runtime update (`LiveWindow.before`). */
+export interface WindowState {
+  languages: string;
+  metrics: string;
+  orientation: string;
+  media: Map<object, boolean>;
+}
+
+/**
+ * A window lite installed, for runtime updates (session.update): `before()` captures what the page observes, the
+ * session then changes the platform values in place, and `after()` refreshes the window's own copies and fires the
+ * events a browser fires for each change. Values read through getters (navigator, screen, Intl, Date, matchMedia)
+ * follow the shared platform objects without a refresh.
+ */
+export interface LiveWindow {
+  readonly window: Win;
+  /** True once the window's document is gone (navigated away, closed). */
+  closed(): boolean;
+  before(): WindowState;
+  /** `root` is the session's platform after the update; returns the events fired (`resize`, `change`, ...). */
+  after(state: WindowState, root: LitePlatform): string[];
+}
+
+const WINDOW_METRICS = ['innerWidth', 'innerHeight', 'outerWidth', 'outerHeight', 'screenX', 'screenY'] as const;
+
+function liveWindow(win: Win, p: LitePlatform, media: MediaLists): LiveWindow {
+  const metricsOf = () => JSON.stringify(p.window);
+  return {
+    window: win,
+    closed: () => {
+      const doc = (win as unknown as { _document?: { _isDestroyed?: boolean } })._document;
+      return !doc || doc._isDestroyed === true;
+    },
+    before: () => ({
+      languages: JSON.stringify(p.navigator.languages),
+      metrics: metricsOf(),
+      orientation: p.screen.orientation.type,
+      media: media.snapshot(),
+    }),
+    after(state, root) {
+      const fired: string[] = [];
+      // A frame presents the page's values with its own viewport: its copies keep that viewport.
+      if (p !== root) {
+        if (p.window !== root.window) {
+          const { innerWidth, innerHeight } = p.window;
+          Object.assign(p.window, root.window, { innerWidth, innerHeight });
+        }
+        if (p.media !== root.media) Object.assign(p.media, root.media, { viewport: p.media.viewport });
+      }
+      if (metricsOf() !== state.metrics) {
+        const w = p.window;
+        for (const k of WINDOW_METRICS) defineReplaceable(win, k, w[k]);
+        defineReplaceable(win, 'screenLeft', w.screenX);
+        defineReplaceable(win, 'screenTop', w.screenY);
+        defineReplaceable(win, 'devicePixelRatio', w.devicePixelRatio);
+        win.dispatchEvent(new win.Event('resize'));
+        fired.push('resize');
+      }
+      const changed = media.fireChanges(state.media);
+      for (let i = 0; i < changed; i++) fired.push('MediaQueryList change');
+      if (p.screen.orientation.type !== state.orientation) {
+        win.screen.orientation.dispatchEvent(new win.Event('change'));
+        fired.push('screen.orientation change');
+      }
+      if (JSON.stringify(p.navigator.languages) !== state.languages) {
+        const languages = toRealm(win, p.navigator.languages, true);
+        defineGetter(win.Navigator.prototype, 'languages', () => languages);
+        win.dispatchEvent(new win.Event('languagechange'));
+        fired.push('languagechange');
+      }
+      return fired;
+    },
+  };
 }
 
 const TOUCH_HANDLERS = ['ontouchstart', 'ontouchend', 'ontouchmove', 'ontouchcancel'];
@@ -293,6 +408,8 @@ export interface InstallResult {
   frames?: boolean;
   /** Which of `open`, `opener` and `close` lite installed (windows.ts). */
   windows?: WindowOpsResult;
+  /** The window for runtime updates (session.update). */
+  live?: LiveWindow;
 }
 
 export interface InstallOptions {
@@ -306,6 +423,8 @@ export interface InstallOptions {
   windows?: WindowOps;
   /** Installs the window's frame windows (frames.ts). */
   frameHost?: FrameHost;
+  /** Called with the installed window, so the session can update it at run time. */
+  onLive?: (live: LiveWindow) => void;
 }
 
 /** Installs the platform on a window whose document has not been parsed yet. */
@@ -315,14 +434,19 @@ export function installPlatform(win: Win, p: LitePlatform, url: string, options:
   installNavigator(win, p, secure);
   installScreen(win, p);
   installWindowMetrics(win, p);
-  installMatchMedia(win, p);
+  const mediaLists = installMatchMedia(win, p);
   if (p.navigator.maxTouchPoints === 0) removeTouchHandlers(win);
-  installIntlDefaults(win, p.intl.locale, p.intl.timeZone);
+  // Read at each call, so a runtime update applies from the next Intl object or Date method call on.
+  installIntlDefaults(
+    win,
+    () => p.intl.locale,
+    () => p.intl.timeZone,
+  );
   const clock = options.clock;
   const detach = clock?.attach(win);
   installZonedDate(win, {
-    timeZone: p.intl.timeZone,
-    locale: p.intl.locale,
+    timeZone: () => p.intl.timeZone,
+    locale: () => p.intl.locale,
     now: clock ? () => clock.now() : () => Date.now(),
   });
   const stylesheetMedia = registerMediaEnvironment(win, p.media);
@@ -347,7 +471,10 @@ export function installPlatform(win: Win, p: LitePlatform, url: string, options:
     installCssSupports(win, table);
     gate = gateSurface(win, table, secure);
   }
+  const live = liveWindow(win, p, mediaLists);
+  options.onLive?.(live);
   return {
+    live,
     secureContext: secure,
     stylesheetMedia,
     dom,

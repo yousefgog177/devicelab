@@ -164,7 +164,12 @@ export class FakeBrowser implements BrowserProcess {
       this.send({ id: m.id, error: { code: -32601, message: `'${m.method}' wasn't found` }, sessionId: m.sessionId });
       return;
     }
-    if (m.sessionId && (m.method.startsWith('Emulation.') || m.method === 'Browser.setPermission')) {
+    if (
+      m.sessionId &&
+      (m.method.startsWith('Emulation.') ||
+        m.method === 'Browser.setPermission' ||
+        m.method === 'Network.emulateNetworkConditions')
+    ) {
       let own = this.overrides.get(m.sessionId);
       if (!own) {
         own = new Map();
@@ -429,6 +434,8 @@ export class FakeBrowser implements BrowserProcess {
       devicePixelRatio: metrics.deviceScaleFactor ?? 1,
       colorScheme: feature('prefers-color-scheme') ?? 'light',
       reducedMotion: feature('prefers-reduced-motion') === 'reduce',
+      // Network.emulateNetworkConditions({ offline: true }) makes navigator.onLine false.
+      onLine: o('Network.emulateNetworkConditions').offline !== true,
       // CDP's `landscapePrimary` is `landscape-primary` in screen.orientation.type.
       orientation: ((metrics.screenOrientation as { type?: string } | undefined)?.type ?? 'landscapePrimary').replace(
         /[A-Z]/g,

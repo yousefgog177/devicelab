@@ -37,7 +37,7 @@ import {
   tls12Only,
 } from '@devicelab/netlab';
 import { powershellPath } from '@devicelab/perf';
-import type { EvidenceRecord } from '@devicelab/schema';
+import type { EvidenceRecord, ProfileLayer } from '@devicelab/schema';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
   type CaptureDocument,
@@ -335,6 +335,122 @@ describe.skipIf(!E2E || !existsSync(EDGE))('e2e: launch() on the installed Micro
       expect(doc.engine.browser.build).toBe('stock');
       expect(doc.phase).toBe('session');
       expect(doc.session.endedAt).toBeTypeOf('string');
+    },
+    TIMEOUT,
+  );
+});
+
+describe.skipIf(!E2E || !existsSync(EDGE))('e2e: env.update() on the installed Microsoft Edge', () => {
+  it(
+    'changes geolocation, colour scheme and offline mid-session; the open page sees them and the report reads them back',
+    async () => {
+      const launcher = new TrackingLauncher();
+      const env = await launch(PROFILE, options(EDGE, launcher));
+      let before: { colorScheme: string; onLine: boolean };
+      let afterFirst: {
+        colorScheme: string;
+        position: { latitude: number; longitude: number; accuracy: number } | { error: number };
+        events: string[];
+      };
+      let afterSecond: { onLine: boolean; events: string[]; remote: string; loopback: string };
+      let records: Awaited<ReturnType<Environment['update']>>[];
+      try {
+        const page = await env.newPage(pageUrl);
+        const evaluate = await pageEvaluator(env, page);
+        // The page's own listeners, in its main world: what an application under test observes.
+        before = await evaluate(`(() => {
+          window.__events = [];
+          matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => __events.push('color-scheme ' + e.matches));
+          addEventListener('offline', () => __events.push('offline'));
+          addEventListener('online', () => __events.push('online'));
+          return { colorScheme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', onLine: navigator.onLine };
+        })()`);
+        const first = await env.update({
+          theme: { colorScheme: 'dark' },
+          devices: { geolocation: { latitude: 48.8566, longitude: 2.3522, accuracy: 25 } },
+          permissions: { geolocation: 'granted' },
+        } as ProfileLayer);
+        afterFirst = await evaluate(`(async () => ({
+          colorScheme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+          position: await new Promise((res) => navigator.geolocation.getCurrentPosition(
+            (p) => res({ latitude: p.coords.latitude, longitude: p.coords.longitude, accuracy: p.coords.accuracy }),
+            (e) => res({ error: e.code }), { timeout: 5000, maximumAge: 0 })),
+          events: [...__events],
+        }))()`);
+        const second = await env.update({ network: { shaping: { preset: 'offline' } } } as ProfileLayer);
+        afterSecond = await evaluate(`(async () => {
+          await new Promise((r) => setTimeout(r, 200));
+          const attempt = async (url, init) => { try { await fetch(url, init); return 'ok'; } catch (e) { return e.name; } };
+          return {
+            onLine: navigator.onLine,
+            events: [...__events],
+            remote: await attempt('https://example.com/', { mode: 'no-cors', cache: 'no-store' }),
+            loopback: await attempt(location.href, { cache: 'no-store' }),
+          };
+        })()`);
+        records = [first, second];
+      } finally {
+        await closeAndCheck(env, launcher);
+      }
+
+      // The open page: the new values, with the events a real browser fires.
+      expect(before).toEqual({ colorScheme: 'light', onLine: true });
+      expect(afterFirst.colorScheme).toBe('dark');
+      expect(afterFirst.position).toEqual({ latitude: 48.8566, longitude: 2.3522, accuracy: 25 });
+      expect(afterFirst.events).toEqual(['color-scheme true']);
+      expect(afterSecond.onLine).toBe(false);
+      expect(afterSecond.events).toEqual(['color-scheme true', 'offline']);
+      // Requests fail while offline, off the machine and to the loopback test server alike.
+      expect(afterSecond.remote).toBe('TypeError');
+      expect(afterSecond.loopback).toBe('TypeError');
+
+      // The report: entries read back after each update, with evidence, and the update history.
+      const report = env.report();
+      expectHonestStatuses(report);
+      expect(report.entry('theme.colorScheme')).toMatchObject({ status: 'exact', observed: 'dark' });
+      expect(report.entry('devices.geolocation')).toMatchObject({
+        status: 'exact',
+        observed: { latitude: 48.8566, longitude: 2.3522, accuracy: 25 },
+      });
+      expect(report.entry('permissions.geolocation')).toMatchObject({ status: 'exact', observed: 'granted' });
+      expect(report.entry('network.shaping')).toMatchObject({ status: 'exact', observed: { online: false } });
+      const history = report.runtimeUpdates();
+      expect(history).toEqual(records);
+      expect(history.map((u) => u.source)).toEqual(['runtime:1', 'runtime:2']);
+      expect(history[0]?.entries).toEqual(
+        expect.arrayContaining(['theme.colorScheme', 'devices.geolocation', 'permissions.geolocation']),
+      );
+      expect(history[1]?.entries).toEqual(['network.shaping']);
+      expect(history[1]?.mechanisms).toEqual(['cdp:Network.enable', 'cdp:Network.emulateNetworkConditions']);
+      const ids = new Set(report.toJSON().evidence.map((r) => r.id));
+      for (const u of history) {
+        expect(u.evidence?.length, u.source).toBeGreaterThan(0);
+        for (const id of u.evidence ?? []) expect(ids.has(id)).toBe(true);
+      }
+      expect(report.toJSON().profile.layers.slice(-2)).toEqual(['runtime:runtime:1', 'runtime:runtime:2']);
+      // What Edge read back, for the run log.
+      console.log(
+        'env.update() read-back on Edge:',
+        JSON.stringify({
+          page: { afterFirst, afterSecond },
+          entries: Object.fromEntries(
+            ['theme.colorScheme', 'devices.geolocation', 'permissions.geolocation', 'network.shaping'].map((f) => [
+              f,
+              {
+                status: report.entry(f)?.status,
+                observed: report.entry(f)?.observed,
+                evidence: report.entry(f)?.evidence,
+              },
+            ]),
+          ),
+          history: history.map((u) => ({
+            source: u.source,
+            entries: u.entries,
+            mechanisms: u.mechanisms,
+            targets: u.targets,
+          })),
+        }),
+      );
     },
     TIMEOUT,
   );
