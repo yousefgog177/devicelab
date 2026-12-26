@@ -6312,22 +6312,6 @@
     "fullMessage": null
   },
   {
-    "test": "/dom/nodes/moveBefore/Node-moveBefore.html",
-    "subtest": "moveBefore() into a Document throws a HierarchyRequestError",
-    "lite": "FAIL",
-    "full": "PASS",
-    "liteMessage": "assert_throws_dom: function \"() => {\n    // Moving the body into the same place that it already is, which is a valid\n    // action in the normal case, when moving an Element directly under the\n    // document. This is not `moveBefore()`-specific behavior; it is consistent\n    // with traditional Doc…",
-    "fullMessage": null
-  },
-  {
-    "test": "/dom/nodes/moveBefore/Node-moveBefore.html",
-    "subtest": "moveBefore() CharacterData into a Document",
-    "lite": "FAIL",
-    "full": "PASS",
-    "liteMessage": "iframe.contentDocument.moveBefore is not a function",
-    "fullMessage": null
-  },
-  {
     "test": "/dom/nodes/moveBefore/child-style-preserve.html",
     "subtest": "child-style-preserve",
     "lite": "FAIL",
@@ -6928,14 +6912,6 @@
     "fullMessage": null
   },
   {
-    "test": "/dom/nodes/moveBefore/moveBefore-source-in-picture.html",
-    "subtest": "moveBefore() of <source> and <img> with <picture> defers source selection until post-move",
-    "lite": "FAIL",
-    "full": "PASS",
-    "liteMessage": "pic.moveBefore is not a function",
-    "fullMessage": null
-  },
-  {
     "test": "/dom/nodes/moveBefore/moveBefore-style-roots.html",
     "subtest": "moveBefore() with dirty pseudo-element into display:none container clears recalc root",
     "lite": "FAIL",
@@ -7126,6 +7102,14 @@
     "full": "FAIL",
     "liteMessage": null,
     "fullMessage": "assert_equals: [viewbox] should only match HTML elements expected 2 but got 4"
+  },
+  {
+    "test": "/dom/nodes/remove-and-adopt-thcrash.html",
+    "subtest": "Check that removing a node and then adopting its parent into a different window/document doesn't crash.",
+    "lite": "PASS",
+    "full": "FAIL",
+    "liteMessage": null,
+    "fullMessage": "Cannot read properties of null (reading 'document')"
   },
   {
     "test": "/webidl/current-realm.html",

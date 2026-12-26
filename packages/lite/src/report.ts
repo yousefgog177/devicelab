@@ -73,6 +73,13 @@ export interface ProbeObservation {
   url?: string;
 }
 
+/** The read-back probe in a frame window (evidence realm `same-origin-iframe`). */
+export interface FrameProbeObservation extends ProbeObservation {
+  realm: 'same-origin-iframe';
+  /** The frame's viewport: what its `innerWidth` and `innerHeight` should be (there is no layout). */
+  viewport?: { width: number; height: number };
+}
+
 export interface BuildReportInput {
   sessionId: string;
   startedAt: string;
@@ -90,6 +97,20 @@ export interface BuildReportInput {
   clientHints?: boolean;
   /** Whether the probed window has lite's session-scoped `fetch` (fetch.ts). */
   fetch?: boolean;
+  /** The read-back probe in a frame window of the probed page's origin. */
+  frameProbe?: FrameProbeObservation;
+  /** Whether frame windows get the install (frames.ts). */
+  frames?: boolean;
+  /** What of `window.open`, `opener`, `close` and `closed` lite installed in the probed window (windows.ts). */
+  windows?: { open: boolean; opener: boolean; close: boolean; closed: boolean };
+}
+
+/** What a frame window should read for a field: the page's value, with the frame's own viewport. */
+function frameExpected(field: string, expected: unknown, frame: FrameProbeObservation): unknown {
+  if (field === 'display.viewport' && frame.viewport && expected && typeof expected === 'object') {
+    return { ...expected, innerWidth: frame.viewport.width, innerHeight: frame.viewport.height };
+  }
+  return expected;
 }
 
 function basisFor(resolved: ResolvedProfile, e: LitePlanEntry): Basis {
@@ -143,6 +164,8 @@ export function buildReport(input: BuildReportInput): LiteAppliedReport {
   const entries: Record<string, ReportEntry> = {};
   const warnings = [...platform.warnings];
   if (probe.error) warnings.push(`read-back probe failed: ${probe.error}`);
+  const frame = input.frameProbe;
+  if (frame?.error) warnings.push(`read-back probe in a ${frame.realm} failed: ${frame.error}`);
   const engineConfig: Record<string, unknown> = {
     engine: 'lite',
     realm: input.engine.realm.id,
@@ -170,6 +193,7 @@ export function buildReport(input: BuildReportInput): LiteAppliedReport {
     let reason: Reason | undefined = e.reason;
     let deviation = e.deviation;
     let evidenceIds: string[] | undefined;
+    let frameRealm = false;
     const implemented = e.expected !== 'unsupported';
 
     if (implemented && e.probe && probe.values && Object.hasOwn(probe.values, field)) {
@@ -196,6 +220,27 @@ export function buildReport(input: BuildReportInput): LiteAppliedReport {
         reason = { code: 'readback-mismatch', detail: `observed ${JSON.stringify(observed)}` };
         deviation = deviation ?? `the page reads ${JSON.stringify(observed)}`;
       }
+      if (frame?.values && Object.hasOwn(frame.values, field)) {
+        const frameWants = frameExpected(field, expected, frame);
+        const frameObserved = frame.values[field];
+        const frameMatch = sameValue(frameWants, frameObserved);
+        const frameId = `ev_session_${evidence.length + 1}`;
+        evidence.push({
+          ...rec,
+          id: frameId,
+          realms: [frame.realm],
+          expected: frameWants,
+          observed: frameObserved,
+          match: frameMatch,
+        });
+        evidenceIds.push(frameId);
+        frameRealm = true;
+        if (!frameMatch && match) {
+          status = 'approximate';
+          reason = { code: 'readback-mismatch', detail: `${frame.realm} observed ${JSON.stringify(frameObserved)}` };
+          deviation = deviation ?? `a same-origin iframe reads ${JSON.stringify(frameObserved)}`;
+        }
+      }
     } else if (e.expected === 'exact') {
       status = 'approximate';
       reason = { code: 'no-evidence', ...(probe.error ? { detail: probe.error } : {}) };
@@ -212,12 +257,12 @@ export function buildReport(input: BuildReportInput): LiteAppliedReport {
     };
     if (e.applied !== undefined) r.applied = e.applied;
     if (evidenceIds) {
-      const rec = evidence[evidence.length - 1] as EvidenceRecord;
+      const rec = evidence.find((x) => x.id === evidenceIds[0]) as EvidenceRecord;
       r.observed = rec.observed;
       r.verifiedBy = ['probe'];
       r.evidence = evidenceIds;
     }
-    if (implemented) r.realms = ['window'];
+    if (implemented) r.realms = frameRealm && frame ? ['window', frame.realm] : ['window'];
     if (reason && (status === 'approximate' || status === 'unsupported')) r.reason = reason;
     if (deviation) r.deviation = deviation;
     if (e.note) r.note = e.note;
@@ -412,6 +457,57 @@ function addSurfaceEntries(
       },
       deviation:
         'no CORS checks, HTTP cache, streaming bodies or Request/Response constructors; the response is read whole before the promise resolves',
+    });
+  }
+  const frame = input.frameProbe;
+  if (input.frames) {
+    const checked = frame?.values ? evidence.filter((r) => r.realms.includes(frame.realm)) : [];
+    const mismatched = checked.filter((r) => !r.match).map((r) => r.subject);
+    put('area.frames', {
+      expected: 'approximate',
+      status: 'approximate',
+      mechanism: 'implementation',
+      mechanismDetail:
+        "lite:the page's install on every iframe and frame window jsdom creates, before its scripts run; one session clock for all windows",
+      realms: frame?.values ? ['window', frame.realm] : ['window'],
+      reason: {
+        code: 'mechanism-limited',
+        detail:
+          "platform values, feature gating, Date and Intl, the session clock, client hints and fetch for the frame's origin are the page's; a frame's viewport is its width and height attributes (no layout)",
+      },
+      deviation:
+        'jsdom does not enforce cross-origin access between windows, sandbox or srcdoc, and does not navigate frames except by src changes',
+      note: frame?.values
+        ? `read back in a same-origin iframe: ${checked.length - mismatched.length} of ${checked.length} probe fields match${mismatched.length ? ` (mismatch: ${sample(mismatched, 5)})` : ''}`
+        : `no frame read-back${frame?.error ? `: ${frame.error}` : ''}`,
+    });
+  } else {
+    put('area.frames', {
+      expected: 'unsupported',
+      status: 'unsupported',
+      mechanism: 'none',
+      mechanismDetail: 'none',
+      reason: {
+        code: 'no-mechanism',
+        detail: "jsdom's frame loading could not be hooked: frame windows have jsdom's and Node.js's defaults",
+      },
+    });
+  }
+  const w = input.windows;
+  if (w?.open) {
+    put('area.windows', {
+      expected: 'approximate',
+      status: 'approximate',
+      mechanism: 'implementation',
+      mechanismDetail: `lite:window.open() opens a new page of the session; installed: ${(['open', 'opener', 'close', 'closed'] as const).filter((k) => w[k]).join(', ')}`,
+      realms: ['window'],
+      reason: {
+        code: 'mechanism-limited',
+        detail:
+          "open() returns a handle that forwards to the new page's current window and keeps its identity across the navigations lite performs; noopener and noreferrer, named targets, opener, closed, close() and postMessage() with origin and source",
+      },
+      deviation:
+        "inside the opened page its own window is jsdom's, not the handle, so identity checks across that line fail; navigations started by page scripts (location.href) are not performed by jsdom; postMessage data is not cloned; no popup blocking, window features or _self/_parent targets from frames",
     });
   }
 }

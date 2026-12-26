@@ -11,12 +11,16 @@
  * compatibility data (surface.ts): built-ins and interfaces the version lacks are removed, secure-context-only features
  * are removed from insecure windows, and `CSS.supports()` answers for the version.
  *
+ * With a frame host (frames.ts) the window's iframe and frame windows get an install too, and with window ops
+ * (windows.ts) `window.open`, `opener`, `close` and `closed` are lite's, for versions that have them.
+ *
  * This is parity for testing. It does not try to hide that the page runs in lite mode (jsdom, Node.js).
  */
 import type { VirtualClock } from './clock.js';
 import { available, compatTable } from './compat.js';
 import { type DomFixes, installDomFixes } from './dom.js';
 import { type FetchContext, installFetch } from './fetch.js';
+import { type FrameHost, setFrameHost } from './frames.js';
 import { enableHtmlProcessingInstructions } from './html-pi.js';
 
 import { installIntlDefaults } from './intl.js';
@@ -27,6 +31,7 @@ import { isPotentiallyTrustworthy } from './secure-context.js';
 import { type GateResult, gateSurface, installCssSupports } from './surface.js';
 import { installZonedDate } from './time.js';
 import { installWebGL } from './webgl.js';
+import { installWindowOps, type WindowOps, type WindowOpsResult } from './windows.js';
 
 type Win = Window & typeof globalThis;
 
@@ -284,6 +289,10 @@ export interface InstallResult {
   htmlProcessingInstructions?: boolean;
   /** Whether `fetch` was installed (fetch.ts). */
   fetch?: boolean;
+  /** Whether the window's frame windows get the install too (frames.ts). */
+  frames?: boolean;
+  /** Which of `open`, `opener` and `close` lite installed (windows.ts). */
+  windows?: WindowOpsResult;
 }
 
 export interface InstallOptions {
@@ -291,11 +300,17 @@ export interface InstallOptions {
   clock?: VirtualClock;
   /** Install `fetch` (fetch.ts) with this session context, for versions that have it. */
   fetch?: FetchContext;
+  /** Secure context, when the URL alone does not decide it (frames: their ancestors' too). Default: from the URL. */
+  secureContext?: boolean;
+  /** `window.open`, `opener` and `close` (windows.ts), for versions that have them. */
+  windows?: WindowOps;
+  /** Installs the window's frame windows (frames.ts). */
+  frameHost?: FrameHost;
 }
 
 /** Installs the platform on a window whose document has not been parsed yet. */
 export function installPlatform(win: Win, p: LitePlatform, url: string, options: InstallOptions = {}): InstallResult {
-  const secure = isPotentiallyTrustworthy(url, p.treatAsSecure);
+  const secure = options.secureContext ?? isPotentiallyTrustworthy(url, p.treatAsSecure);
   Object.defineProperty(win, 'isSecureContext', { get: () => secure, enumerable: true, configurable: true });
   installNavigator(win, p, secure);
   installScreen(win, p);
@@ -325,6 +340,8 @@ export function installPlatform(win: Win, p: LitePlatform, url: string, options:
   const htmlProcessingInstructions = has('api.ProcessingInstruction.doc_html') && enableHtmlProcessingInstructions(win);
   const fetch = !!options.fetch && has('api.fetch');
   if (fetch && options.fetch) installFetch(win, options.fetch);
+  const windows = options.windows && table ? installWindowOps(win, options.windows, has) : undefined;
+  const frames = options.frameHost ? setFrameHost(win, options.frameHost) : false;
   let gate: GateResult | undefined;
   if (table) {
     installCssSupports(win, table);
@@ -336,6 +353,8 @@ export function installPlatform(win: Win, p: LitePlatform, url: string, options:
     dom,
     htmlProcessingInstructions,
     fetch,
+    frames,
+    ...(windows ? { windows } : {}),
     ...(gate ? { gate } : {}),
     ...(detach ? { detach } : {}),
   };

@@ -1,7 +1,7 @@
 /**
  * Secure contexts for a top-level document (https://w3c.github.io/webappsec-secure-contexts/): a window is a secure
- * context when its creation URL is potentially trustworthy. Lite pages are top-level documents (no iframes in L1),
- * so the ancestor check does not apply.
+ * context when its creation URL is potentially trustworthy. For frame windows page.ts adds the ancestor check (a
+ * frame is secure only when its parent is) and lets `about:` frames inherit.
  */
 
 const LOOPBACK_V4 = /^127(\.\d{1,3}){3}$/;

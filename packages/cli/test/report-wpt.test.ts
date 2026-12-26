@@ -51,10 +51,9 @@ describe('devicelab report wpt', () => {
       pass: 1,
       subtests: 2,
     });
-    expect(doc.notRun.lite).toEqual([
-      { test: '/suite/uses-fetch.window.html?a', reason: 'engine lacks fetch' },
-      { test: '/suite/uses-fetch.window.html?b', reason: 'engine lacks fetch' },
-    ]);
+    // lite's scoped fetch() covers same-origin test resources, so nothing in the fixture is left unrun.
+    expect(doc.notRun.lite).toEqual([]);
+    expect(doc.tests.find((t) => t.id === '/suite/uses-fetch.window.html?a')?.lite).toMatchObject({ harness: 'OK' });
     const text = await readFile(path.join(dir, 'wpt', 'README.md'), 'utf8');
     expect(text).toContain('# web-platform-tests: lite mode against full mode');
     expect(text).not.toContain(repoRoot);

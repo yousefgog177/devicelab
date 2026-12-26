@@ -981,11 +981,11 @@ const AREAS: [string, string][] = [
   ['area.canvas2d', 'canvas.getContext("2d") returns null (L3)'],
   [
     'area.workers',
-    'Worker, SharedWorker and service workers are not implemented; values are set in the window realm only (L4)',
+    'Worker, SharedWorker and service workers are not implemented (jsdom has no workers); values are set in window and frame realms only (L4)',
   ],
   [
     'area.surface',
-    "the Web IDL surface is jsdom's and V8's with lite's DOM additions (moveBefore, ProcessingInstruction attributes, fetch: dom.ts, fetch.ts), gated per browser version from compatibility data; other members the version has that jsdom lacks are not implemented (see surface.*; L1 follow-up: @devicelab/surface)",
+    "the Web IDL surface is jsdom's and V8's with lite's DOM additions (moveBefore, ProcessingInstruction attributes, fetch, window.open and opener: dom.ts, fetch.ts, windows.ts), gated per browser version from compatibility data; other members the version has that jsdom lacks are not implemented (see surface.*; L1 follow-up: @devicelab/surface)",
   ],
   [
     'area.realm',
@@ -995,6 +995,8 @@ const AREAS: [string, string][] = [
 
 const UNSUPPORTED_DETAIL: Record<string, string> = {
   'browser.settings': 'browser preference with no L1 implementation',
+  'browser.settings.popups':
+    'no popup blocker: window.open() always opens a page (lite has no user activation, so blocking as browsers do without a user gesture cannot be modelled)',
   permissions: 'the Permissions API and prompts are not modelled in L1 (L4)',
   network: 'the node transport (undici) does not apply profile network settings (L4: lite-net transports)',
   performance: 'no CPU or GPU shaping in L1 (session.clock controls time, not speed)',
@@ -1014,7 +1016,7 @@ function planUnsupportedSections(entry: (e: LitePlanEntry) => void, v: ResolvedP
       requested,
       expected: 'unsupported',
       mechanismDetail: 'none',
-      reason: why('no-mechanism', UNSUPPORTED_DETAIL[area] ?? 'no L1 implementation'),
+      reason: why('no-mechanism', UNSUPPORTED_DETAIL[field] ?? UNSUPPORTED_DETAIL[area] ?? 'no L1 implementation'),
     });
   };
   for (const [k, val] of Object.entries(v.browser.settings ?? {})) {

@@ -16,16 +16,16 @@ Generated 2026-12-26 by `devicelab report wpt` (packages/wpt). The first WPT run
 | --- | --- |
 | test files discovered | 512 |
 | skipped by the runner (both engines) | 40 |
-| not run in lite | 2 |
+| not run in lite | 0 |
 | not run in full | 0 |
-| compared (ran in both) | 470 |
-| compared subtest rows | 18000 |
-| agreement | 94.7% (17038 of 18000) |
-| lite-only pass / full-only pass / other | 98 / 864 / 0 |
-| files agreeing on every subtest | 369 of 470 |
-| mean per-file agreement | 85.3% |
+| compared (ran in both) | 472 |
+| compared subtest rows | 18002 |
+| agreement | 94.7% (17042 of 18002) |
+| lite-only pass / full-only pass / other | 99 / 861 / 0 |
+| files agreeing on every subtest | 372 of 472 |
+| mean per-file agreement | 85.4% |
 | harness status agreement (per file) | 96.6% |
-| lite pass rate (all its subtests) | 93.5% (16810 of 17983) |
+| lite pass rate (all its subtests) | 93.5% (16815 of 17985) |
 | full pass rate (all its subtests) | 97.7% (17577 of 17993) |
 | lite pass rate (compared rows) | 93.4% |
 | full pass rate (compared rows) | 97.6% |
@@ -35,7 +35,7 @@ Generated 2026-12-26 by `devicelab report wpt` (packages/wpt). The first WPT run
 | directory | rows | agree | agreement | lite pass | full pass | lite-only pass | full-only pass |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | dom | 2127 | 1438 | 67.6% | 1411 | 2092 | 4 | 685 |
-| dom/nodes | 15368 | 15166 | 98.7% | 14978 | 15010 | 85 | 117 |
+| dom/nodes | 15370 | 15170 | 98.7% | 14983 | 15011 | 86 | 114 |
 | webidl | 192 | 168 | 87.5% | 168 | 192 | 0 | 24 |
 | webidl/ecmascript-binding | 313 | 266 | 85.0% | 253 | 282 | 9 | 38 |
 
@@ -63,11 +63,10 @@ Grouped by the failing engine’s status and first message line (numbers and quo
 
 ## Not run, and why
 
-Features found missing in lite: `window-open`, `worker`. Tests that need one are "not run" in lite (not failures) and are left out of the agreement.
+Features found missing in lite: `worker`. Tests that need one are "not run" in lite (not failures) and are left out of the agreement.
 
 | engine | reason | tests |
 | --- | --- | --- |
-| lite | engine lacks window-open | 2 |
 
 Skipped by the runner in both engines (the parts of wpt serve and wptrunner this runner does not have):
 

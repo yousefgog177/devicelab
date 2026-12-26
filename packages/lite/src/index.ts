@@ -30,12 +30,13 @@ export {
 } from './compat.js';
 export { type DomFixes, installDomFixes, parsePseudoAttributes } from './dom.js';
 export { type FetchContext, installFetch, isLoopbackHost } from './fetch.js';
+export { type FrameHost, type FrameInit, framesHookActive, setFrameHost } from './frames.js';
 export { enableHtmlProcessingInstructions, htmlProcessingInstructionsActive } from './html-pi.js';
 export { type InstallOptions, type InstallResult, installPlatform } from './install.js';
 export { installIntlDefaults } from './intl.js';
 export { evaluateMediaQuery, type MediaEnvironment, normalizeMediaQuery } from './media.js';
 export { mediaHookActive } from './media-hook.js';
-export type { ConsoleMessage, GotoOptions, LitePage, LiteResponse } from './page.js';
+export type { ConsoleMessage, GotoOptions, LitePage, LiteResponse, OpenRequest } from './page.js';
 export {
   acceptLanguageHeader,
   type DeriveOptions,
@@ -51,6 +52,7 @@ export { liteProbe, type ProbeSpec } from './probe.js';
 export {
   type BuildReportInput,
   buildReport,
+  type FrameProbeObservation,
   type LiteAppliedReport,
   type LiteEngineInfo,
   type ProbeObservation,
@@ -77,3 +79,13 @@ export {
 } from './surface.js';
 export { installZonedDate, localToUtc, type ZonedDateOptions, zoneOffset } from './time.js';
 export { GL, installWebGL, type WebGLInstallOptions } from './webgl.js';
+export {
+  createWindowHandle,
+  type HandleHolder,
+  type HandleTarget,
+  installWindowOps,
+  type OpenFeatures,
+  parseOpenFeatures,
+  type WindowOps,
+  type WindowOpsResult,
+} from './windows.js';

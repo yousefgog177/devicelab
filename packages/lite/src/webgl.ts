@@ -184,9 +184,16 @@ const ILLEGAL = 'Illegal constructor';
  * Installs `WebGLRenderingContext`, `WebGL2RenderingContext` and `WebGLShaderPrecisionFormat` on the window and makes
  * `HTMLCanvasElement.prototype.getContext` return them for `webgl` / `experimental-webgl` / `webgl2`.
  */
+/** A canvas has one context, whichever realm's `getContext` made it (shared by every installed window). */
+const byCanvas = new WeakMap<object, { type: string; ctx: object }>();
+/** Each installed window's context factory: a context is made in its canvas's realm (a frame canvas: the frame's). */
+const factories = new WeakMap<
+  object,
+  (canvas: HTMLCanvasElement, kind: string, attributes?: unknown) => object | null
+>();
+
 export function installWebGL(win: Win, opts: WebGLInstallOptions): void {
   const states = new WeakMap<object, ContextState>();
-  const byCanvas = new WeakMap<HTMLCanvasElement, { type: string; ctx: object }>();
   let constructing = false;
 
   const stateOf = (self: unknown): ContextState => {
@@ -434,6 +441,12 @@ export function installWebGL(win: Win, opts: WebGLInstallOptions): void {
         existing.type === kind || (version === 1 && ['webgl', 'experimental-webgl'].includes(existing.type));
       return sameKind ? existing.ctx : null;
     }
+    const owner = (this as { ownerDocument?: { defaultView?: object | null } }).ownerDocument?.defaultView;
+    const make = (owner && owner !== win ? factories.get(owner) : undefined) ?? create;
+    return make(this, kind, attributes);
+  }
+  function create(canvas: HTMLCanvasElement, kind: string, attributes?: unknown): object | null {
+    const version = kind === 'webgl2' ? 2 : 1;
     const values = version === 1 ? opts.webgl1 : opts.webgl2;
     if (!values) return null;
     const ctor = version === 1 ? WebGLRenderingContext : WebGL2RenderingContext;
@@ -448,15 +461,16 @@ export function installWebGL(win: Win, opts: WebGLInstallOptions): void {
       version,
       values,
       identity: opts.identity,
-      canvas: this,
-      requested: attributes && typeof attributes === 'object' ? { ...attributes } : {},
+      canvas,
+      requested: attributes && typeof attributes === 'object' ? { ...(attributes as Record<string, unknown>) } : {},
       enabled: new Map(),
       error: GL.NO_ERROR as number,
       lost: false,
     });
-    byCanvas.set(this, { type: kind, ctx });
+    byCanvas.set(canvas, { type: kind, ctx });
     return ctx;
   }
+  factories.set(win, create);
   Object.defineProperty(win.HTMLCanvasElement.prototype, 'getContext', {
     value: getContext,
     writable: true,

@@ -20,12 +20,27 @@ import { CookieJar } from 'jsdom';
 import { ClientHintStore } from './client-hints.js';
 import { type LiteClock, VirtualClock } from './clock.js';
 import { compatTable } from './compat.js';
+import { framesHookActive } from './frames.js';
 import { mediaHookActive } from './media-hook.js';
-import { createPage, type LitePage } from './page.js';
+import {
+  createPage,
+  frameViewport,
+  type LitePage,
+  type OpenRequest,
+  type PageFactoryOptions,
+  type PageInit,
+} from './page.js';
 import { derivePlatform, type LitePlatform } from './platform.js';
 import { liteProbe, type ProbeSpec } from './probe.js';
-import { buildReport, type LiteAppliedReport, type LiteEngineInfo, type ProbeObservation } from './report.js';
+import {
+  buildReport,
+  type FrameProbeObservation,
+  type LiteAppliedReport,
+  type LiteEngineInfo,
+  type ProbeObservation,
+} from './report.js';
 import { auditSurface, type SurfaceReport } from './surface.js';
+import { createWindowHandle } from './windows.js';
 
 type Win = Window & typeof globalThis;
 
@@ -62,10 +77,12 @@ export interface LiteSession extends AsyncDisposable {
    */
   surface(page?: LitePage): SurfaceReport | undefined;
   newPage(): Promise<LitePage>;
+  /** The open pages, including those `window.open()` created (see `page.opener()`). */
   pages(): LitePage[];
   /**
    * The applied report. Runs the read-back probe in the first page (or `page`) now, so entries expected `exact` are
-   * `exact` only when the page observes the profile value.
+   * `exact` only when the page observes the profile value, and again in a same-origin iframe (of a scratch document
+   * at the page's URL, so the page is not changed): a frame that reads another value makes the entry `approximate`.
    */
   report(page?: LitePage): LiteAppliedReport;
   close(): Promise<LiteAppliedReport>;
@@ -129,25 +146,104 @@ export async function createLiteSession(
   let closed = false;
   let finalReport: LiteAppliedReport | undefined;
 
-  const newPage = (html = '', url = 'about:blank'): InternalPage => {
-    if (closed) throw new Error('the session is closed');
-    const page = createPage(
-      {
-        platform,
-        cookieJar,
-        subresources: options.subresources ?? true,
-        forwardConsole: options.forwardConsole ?? false,
-        clock,
-        ...(clientHints ? { clientHints } : {}),
-        onClose: (p) => {
-          const i = open.indexOf(p as InternalPage);
-          if (i >= 0) open.splice(i, 1);
+  // window.open(): handles by (target page, holder). The holder is a page (its window, whatever document it shows)
+  // or a frame window; `postMessage` through a handle comes from its holder.
+  const allPages = new WeakSet<object>();
+  const handles = new WeakMap<InternalPage, WeakMap<object, object>>();
+  const handleFor = (target: InternalPage, holder: InternalPage | Win): object => {
+    let byHolder = handles.get(target);
+    if (!byHolder) {
+      byHolder = new WeakMap();
+      handles.set(target, byHolder);
+    }
+    let h = byHolder.get(holder);
+    if (!h) {
+      const holderPage = allPages.has(holder) ? (holder as InternalPage) : null;
+      h = createWindowHandle(
+        {
+          current: () => (target.closed ? null : target.window),
+          closed: () => target.closedForScripts,
+          close: () => target.scriptClose(),
         },
-      },
-      html,
-      url,
-    );
+        holderPage
+          ? {
+              window: () => (holderPage.closed ? null : holderPage.window),
+              asSeenByTarget: () => handleFor(holderPage, target),
+            }
+          : {
+              window: () => holder as Win,
+              asSeenByTarget: () => holder,
+            },
+      );
+      byHolder.set(holder, h);
+    }
+    return h;
+  };
+  const navigate = (page: InternalPage, url: string, referrer?: string) => {
+    if (url.startsWith('javascript:')) {
+      page.report('jsdomError', 'Not implemented: window.open() with a javascript: URL');
+      return;
+    }
+    // In a task: the opener's script finishes first, as with a browser's navigation.
+    setTimeout(() => {
+      if (page.closed) return;
+      page.goto(url, referrer ? { referrer } : {}).catch((e: unknown) => {
+        page.report('jsdomError', `window.open() navigation to ${url} failed: ${(e as Error).message}`);
+      });
+    }, 0);
+  };
+  const openWindow = (req: OpenRequest): unknown => {
+    const openerPage = req.page as InternalPage;
+    const holder: InternalPage | Win = req.openerWindow === openerPage.window ? openerPage : req.openerWindow;
+    const { noopener, noreferrer } = req.features;
+    let referrer: string | undefined;
+    if (!noreferrer) {
+      const href = req.openerWindow.location.href;
+      if (/^https?:/.test(href)) referrer = href;
+    }
+    const keyword = req.target.toLowerCase();
+    if (keyword === '_self' || keyword === '_parent' || keyword === '_top') {
+      if (holder !== openerPage && keyword !== '_top') {
+        openerPage.report('jsdomError', `Not implemented: window.open() with target ${keyword} in a frame`);
+        return null;
+      }
+      if (req.url) navigate(openerPage, req.url, referrer);
+      return noopener ? null : handleFor(openerPage, holder);
+    }
+    if (keyword !== '_blank') {
+      const named = open.find((p) => !p.closedForScripts && p.window.name === req.target);
+      if (named) {
+        if (req.url) navigate(named, req.url, referrer);
+        return noopener ? null : handleFor(named, holder);
+      }
+    }
+    const child = newPage('', 'about:blank', { name: keyword === '_blank' ? '' : req.target, openedByScript: true });
+    if (!noopener) {
+      child.setOpener(holder === openerPage ? handleFor(openerPage, child) : req.openerWindow, openerPage);
+    }
+    if (req.url && req.url !== 'about:blank') navigate(child, req.url, referrer);
+    return noopener ? null : handleFor(child, holder);
+  };
+
+  const pageOptions = (subresources: boolean): PageFactoryOptions => ({
+    platform,
+    cookieJar,
+    subresources,
+    forwardConsole: options.forwardConsole ?? false,
+    clock,
+    ...(clientHints ? { clientHints } : {}),
+    open: openWindow,
+    onClose: (p) => {
+      const i = open.indexOf(p as InternalPage);
+      if (i >= 0) open.splice(i, 1);
+    },
+  });
+
+  const newPage = (html = '', url = 'about:blank', init: PageInit = {}): InternalPage => {
+    if (closed) throw new Error('the session is closed');
+    const page = createPage(pageOptions(options.subresources ?? true), html, url, init);
     open.push(page);
+    allPages.add(page);
     return page;
   };
 
@@ -168,6 +264,37 @@ export async function createLiteSession(
     }
   };
 
+  /**
+   * The read-back probe in a same-origin iframe: a scratch document at the probed page's URL (built from HTML, so
+   * nothing is fetched and no page script runs) with one `<iframe>`, so the probed page itself is not changed.
+   */
+  const frameProbeIn = (page: InternalPage): FrameProbeObservation | undefined => {
+    if (page.closed || !framesHookActive()) return undefined;
+    let scratch: InternalPage | undefined;
+    try {
+      scratch = createPage(
+        { ...pageOptions(false), onClose: () => {} },
+        '<!doctype html><html><body><iframe></iframe></body></html>',
+        page.url(),
+      );
+      const element = scratch.document.querySelector('iframe');
+      const fw = element?.contentWindow as (Win & { eval(src: string): unknown }) | null | undefined;
+      if (!fw) return { error: 'the probe iframe has no window', realm: 'same-origin-iframe' };
+      const probe = fw.eval(`(${liteProbe.toString()})`) as (s: unknown) => Record<string, unknown>;
+      const values = probe(fw.JSON.parse(JSON.stringify(spec)));
+      return {
+        values: structuredClone(values),
+        url: fw.location.href,
+        realm: 'same-origin-iframe',
+        viewport: frameViewport(element),
+      };
+    } catch (e) {
+      return { error: (e as Error).message, realm: 'same-origin-iframe' };
+    } finally {
+      void scratch?.close();
+    }
+  };
+
   const audits = new WeakMap<object, SurfaceReport>();
   const surfaceOf = (page: InternalPage): SurfaceReport | undefined => {
     const gate = page.installResult.gate;
@@ -181,8 +308,10 @@ export async function createLiteSession(
     return audit;
   };
 
-  const report = (page?: LitePage, endedAt?: string): LiteAppliedReport =>
-    buildReport({
+  const report = (page?: LitePage, endedAt?: string): LiteAppliedReport => {
+    const probed = (page as InternalPage | undefined) ?? first;
+    const frameProbe = frameProbeIn(probed);
+    return buildReport({
       sessionId: id,
       startedAt,
       ...(endedAt ? { endedAt } : {}),
@@ -195,7 +324,11 @@ export async function createLiteSession(
       stylesheetMedia: ((page as InternalPage | undefined) ?? first).installResult.stylesheetMedia && mediaHookActive(),
       clientHints: clientHints !== undefined,
       fetch: ((page as InternalPage | undefined) ?? first).installResult.fetch === true,
+      ...(frameProbe ? { frameProbe } : {}),
+      frames: probed.installResult.frames === true,
+      ...(probed.installResult.windows ? { windows: probed.installResult.windows } : {}),
     });
+  };
 
   const startMs = performance.now() - t0;
 
