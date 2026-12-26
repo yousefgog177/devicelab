@@ -26,6 +26,7 @@ export {
   type DisplayRulesRecord,
 } from './collectors/display.js';
 export * from './collectors/fonts.js';
+export * from './collectors/harvest.js';
 export {
   collectDevHostOs,
   collectOs,

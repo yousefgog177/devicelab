@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devicelab harvest page</title>
+<!--
+  devicelab OS-appearance harvest page (plans/12 section 1, "colors", "controls", "fonts" pages in one file).
+  run.mjs loads it in a fresh browser profile and calls window.harvest(scheme). The page measures only what the DOM
+  reports: computed system colours, control boxes and baselines, scrollbar widths and the focus ring style. Font
+  resolution (CSS.getPlatformFontsForNode) and pixel samples (accent fill, selection, scrollbar arrows) are read by
+  run.mjs over CDP from the elements this page lays out. No value depends on the machine beyond the browser and OS.
+-->
+<style>
+  html, body { margin: 0; padding: 0; }
+  /* no font-family: text uses the browser's standard (default) font, as on a page that sets none */
+  body { font-size: 16px; line-height: normal; }
+  #controls > div { position: relative; margin: 0 0 8px 0; padding: 0; line-height: normal; white-space: nowrap; }
+  .bl { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+  #scroll > div { width: 100px; height: 100px; margin: 0 0 8px 0; }
+  #scroll .content { width: 400px; height: 400px; }
+  #pixels { position: absolute; left: 0; top: 0; }
+  #pixels > * { position: absolute; }
+  #fonts span { display: block; }
+</style>
+</head>
+<body>
+<div id="controls"></div>
+<div id="scroll"></div>
+<div id="fonts"></div>
+<div id="pixels"></div>
+<script>
+'use strict';
+
+/** CSS Color 4 system colours (section 6.2), then the deprecated keywords (appendix A), as the spec spells them. */
+const SYSTEM_COLORS = [
+  'AccentColor', 'AccentColorText', 'ActiveText', 'ButtonBorder', 'ButtonFace', 'ButtonText', 'Canvas', 'CanvasText',
+  'Field', 'FieldText', 'GrayText', 'Highlight', 'HighlightText', 'LinkText', 'Mark', 'MarkText', 'SelectedItem',
+  'SelectedItemText', 'VisitedText',
+];
+const DEPRECATED_SYSTEM_COLORS = [
+  'ActiveBorder', 'ActiveCaption', 'AppWorkspace', 'Background', 'ButtonHighlight', 'ButtonShadow', 'CaptionText',
+  'InactiveBorder', 'InactiveCaption', 'InactiveCaptionText', 'InfoBackground', 'InfoText', 'Menu', 'MenuText',
+  'Scrollbar', 'ThreeDDarkShadow', 'ThreeDFace', 'ThreeDHighlight', 'ThreeDLightShadow', 'ThreeDShadow', 'Window',
+  'WindowFrame', 'WindowText',
+];
+
+/** Control selector -> markup. Every control type of plans/12 section 1 except input[type=image] and hidden. */
+const CONTROLS = {
+  'button': '<button>Button</button>',
+  'input[type=button]': '<input type="button" value="Button">',
+  'input[type=checkbox]': '<input type="checkbox">',
+  'input[type=color]': '<input type="color">',
+  'input[type=date]': '<input type="date">',
+  'input[type=datetime-local]': '<input type="datetime-local">',
+  'input[type=email]': '<input type="email">',
+  'input[type=file]': '<input type="file">',
+  'input[type=month]': '<input type="month">',
+  'input[type=number]': '<input type="number">',
+  'input[type=password]': '<input type="password">',
+  'input[type=radio]': '<input type="radio">',
+  'input[type=range]': '<input type="range">',
+  'input[type=reset]': '<input type="reset">',
+  'input[type=search]': '<input type="search">',
+  'input[type=submit]': '<input type="submit">',
+  'input[type=tel]': '<input type="tel">',
+  'input[type=text]': '<input type="text">',
+  'input[type=time]': '<input type="time">',
+  'input[type=url]': '<input type="url">',
+  'input[type=week]': '<input type="week">',
+  'meter': '<meter value="0.5"></meter>',
+  'progress': '<progress value="0.5"></progress>',
+  'select': '<select><option>Option</option><option>Second option</option></select>',
+  'select[multiple]': '<select multiple><option>Option</option><option>Second option</option></select>',
+  'textarea': '<textarea></textarea>',
+  'details > summary': '<details><summary>Summary</summary>Body</details>',
+};
+const TEXT_LIKE = /type=(text|email|password|search|tel|url|number|date|datetime-local|month|time|week)\]$|^textarea$/;
+const DISABLEABLE = /^(button|input|select|textarea)/;
+
+/** States reachable from the DOM alone; hover and active need pointer input (not harvested here). */
+function statesFor(sel) {
+  const s = ['default'];
+  if (DISABLEABLE.test(sel)) s.push('disabled');
+  if (/checkbox|radio/.test(sel)) s.push('checked');
+  if (/checkbox/.test(sel)) s.push('indeterminate');
+  if (TEXT_LIKE.test(sel)) s.push('read-only', 'invalid');
+  // programmatic focus() before any pointer input matches :focus-visible in Chromium (recorded as focusVisible: 1)
+  if (TEXT_LIKE.test(sel) || /^(button|input\[type=(button|submit|reset|checkbox|radio|range|color)\]|select)/.test(sel)) s.push('focus-visible');
+  return s;
+}
+
+function applyState(el, state) {
+  if (state === 'disabled') el.disabled = true;
+  if (state === 'checked') el.checked = true;
+  if (state === 'indeterminate') el.indeterminate = true;
+  if (state === 'read-only') el.readOnly = true;
+  if (state === 'invalid') { el.required = true; el.value = ''; }
+}
+
+const round = (n) => Math.round(n * 1000) / 1000;
+const px = (v) => round(Number.parseFloat(v) || 0);
+const sides = (cs, prop) => {
+  const v = ['top', 'right', 'bottom', 'left'].map((s) => px(cs.getPropertyValue(prop.replace('%', s))));
+  return v.every((x) => x === v[0]) ? [v[0]] : v;
+};
+
+function measureControl(sel, state) {
+  const host = document.getElementById('controls');
+  const row = document.createElement('div');
+  row.innerHTML = `<span class="bl"></span>${CONTROLS[sel]}`;
+  host.appendChild(row);
+  const el = sel === 'details > summary' ? row.querySelector('summary') : row.lastElementChild;
+  applyState(el, state);
+  if (state === 'focus-visible') el.focus();
+  const r = el.getBoundingClientRect();
+  const probe = row.querySelector('.bl').getBoundingClientRect();
+  const cs = getComputedStyle(el);
+  const out = {
+    width: round(r.width),
+    height: round(r.height),
+    margin: sides(cs, 'margin-%'),
+    padding: sides(cs, 'padding-%'),
+    border: sides(cs, 'border-%-width'),
+    baseline: round(probe.top - r.top),
+  };
+  if (state === 'focus-visible') {
+    out.focusVisible = el.matches(':focus-visible') ? 1 : 0;
+    out.outlineWidth = px(cs.outlineWidth);
+    out.outlineOffset = px(cs.outlineOffset);
+  }
+  if (sel === 'details > summary') {
+    // a block box: its width is the container's and the inline baseline probe does not apply
+    delete out.width;
+    delete out.baseline;
+    out.markerFontSize = px(getComputedStyle(el, '::marker').fontSize);
+  }
+  el.blur();
+  host.removeChild(row);
+  return out;
+}
+
+function systemColors(names) {
+  const probe = document.createElement('div');
+  document.body.appendChild(probe);
+  const out = {};
+  for (const n of names) {
+    probe.style.color = '';
+    probe.style.color = n;
+    out[n] = probe.style.color === '' ? null : getComputedStyle(probe).color;
+  }
+  document.body.removeChild(probe);
+  return out;
+}
+
+function scrollbars() {
+  const host = document.getElementById('scroll');
+  const box = (style, content = true) => {
+    const d = document.createElement('div');
+    d.setAttribute('style', style);
+    if (content) d.innerHTML = '<div class="content"></div>';
+    host.appendChild(d);
+    const v = { vertical: d.offsetWidth - d.clientWidth, horizontal: d.offsetHeight - d.clientHeight };
+    host.removeChild(d);
+    return v;
+  };
+  return {
+    auto: box('overflow: scroll'),
+    thin: box('overflow: scroll; scrollbar-width: thin'),
+    none: box('overflow: scroll; scrollbar-width: none'),
+    gutterStable: box('overflow: auto; scrollbar-gutter: stable', false),
+    overflowAutoWithoutOverflow: box('overflow: auto', false),
+  };
+}
+
+function focusRing() {
+  const host = document.getElementById('controls');
+  const row = document.createElement('div');
+  row.innerHTML = '<input type="text">';
+  host.appendChild(row);
+  const el = row.firstElementChild;
+  el.focus();
+  const cs = getComputedStyle(el);
+  const out = {
+    matchesFocusVisible: el.matches(':focus-visible'),
+    color: cs.outlineColor,
+    style: cs.outlineStyle,
+    width: px(cs.outlineWidth),
+    offset: px(cs.outlineOffset),
+    caretColor: cs.caretColor,
+    textColor: cs.color,
+  };
+  el.blur();
+  host.removeChild(row);
+  return out;
+}
+
+/** Lays out the elements run.mjs samples by pixel; returns their boxes in CSS px. */
+function layoutPixelTargets() {
+  const host = document.getElementById('pixels');
+  host.innerHTML = [
+    '<progress id="px-progress" value="1" max="1" style="left: 10px; top: 10px; width: 200px; height: 40px"></progress>',
+    '<input id="px-range" type="range" value="100" style="left: 10px; top: 60px; width: 200px">',
+    '<input id="px-checkbox" type="checkbox" checked style="left: 10px; top: 100px; width: 40px; height: 40px; margin: 0">',
+    '<div id="px-select" style="left: 10px; top: 150px; font: 40px / 60px serif; width: 300px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>',
+    '<div id="px-scroll" style="left: 10px; top: 230px; width: 150px; height: 150px; overflow: scroll; background: Canvas"><div style="width: 1500px; height: 1500px"></div></div>',
+  ].join('');
+  const box = (id) => { const r = document.getElementById(id).getBoundingClientRect(); return { x: r.left, y: r.top, width: r.width, height: r.height }; };
+  return { progress: box('px-progress'), range: box('px-range'), checkbox: box('px-checkbox'), select: box('px-select'), scroll: box('px-scroll') };
+}
+
+function selectPixelText() {
+  const el = document.getElementById('px-select');
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const sel = getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  const r = range.getBoundingClientRect();
+  return { x: r.left, y: r.top, width: r.width, height: r.height };
+}
+function clearPixelTargets() { getSelection().removeAllRanges(); document.getElementById('pixels').innerHTML = ''; }
+
+/** Lays out one span per font sample; run.mjs reads CSS.getPlatformFontsForNode for each id. */
+function layoutFontSamples(samples) {
+  const host = document.getElementById('fonts');
+  host.innerHTML = '';
+  for (const s of samples) {
+    const span = document.createElement('span');
+    span.id = s.id;
+    if (s.family) span.style.fontFamily = s.family;
+    if (s.lang) span.lang = s.lang;
+    span.textContent = s.text;
+    host.appendChild(span);
+  }
+  return samples.length;
+}
+
+window.harvest = (scheme) => {
+  document.documentElement.style.colorScheme = scheme ?? '';
+  const controls = {};
+  for (const sel of Object.keys(CONTROLS)) {
+    controls[sel] = {};
+    for (const st of statesFor(sel)) controls[sel][st] = measureControl(sel, st);
+  }
+  return {
+    usedColorScheme: getComputedStyle(document.documentElement).colorScheme,
+    media: {
+      prefersColorSchemeDark: matchMedia('(prefers-color-scheme: dark)').matches,
+      forcedColorsActive: matchMedia('(forced-colors: active)').matches,
+      prefersContrastMore: matchMedia('(prefers-contrast: more)').matches,
+      prefersReducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+    },
+    systemColors: systemColors(SYSTEM_COLORS),
+    deprecatedSystemColors: systemColors(DEPRECATED_SYSTEM_COLORS),
+    controls,
+    scrollbars: scrollbars(),
+    focusRing: focusRing(),
+    language: navigator.language,
+  };
+};
+window.harvestHelpers = { layoutPixelTargets, selectPixelText, clearPixelTargets, layoutFontSamples, scrollbars };
+</script>
+</body>
+</html>

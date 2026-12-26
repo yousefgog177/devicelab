@@ -48,6 +48,7 @@ describe('generated parts', () => {
       'theme/ubuntu-24-04-gecko',
       'theme/windows-11-26100-chromium',
       'theme/windows-11-26200-chromium',
+      'theme/windows-11-26300-chromium',
     ]);
   });
 

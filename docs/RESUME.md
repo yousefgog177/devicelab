@@ -65,9 +65,9 @@ Every finished item leaves the repo green, so the work can stop at any moment an
 | H12 | Firefox over WebDriver BiDi in full mode (needs a Firefox download, about 100 MB) | waiting for the owner's OK on the download |
 | H13 | Wire the evidence store into `launch()` (store session evidence, reuse current evidence, mark stale) | **done**: opt-in `evidence: { store, reuse }` (also `DEVICELAB_EVIDENCE_STORE`, `--evidence-store`); sessions store their read-back and capture evidence, later sessions reuse current records and mark stale ones; `devicelab evidence show|list` |
 | H14 | CI on Linux and packaging checks (release engineering groundwork, J10) | **done**: CI on Ubuntu and Windows (OpenSSL 3.4+ step for the netlab certificates, LF via `.gitattributes`), `pnpm run pack:check` (16/16), package metadata and READMEs. The devicelab tests that assumed Windows paths are fixed |
-| H16 | Harvest probe for OS appearance and fonts on this host (Windows 11 build 26300 theme part, measured) | running |
+| H16 | Harvest probe for OS appearance and fonts on this host (Windows 11 build 26300 theme part, measured) | **done**: harvest page and runner (`research/os/harvest/`), measured theme part `windows-11-26300-chromium` (system colours light/dark, controls, scrollbar, focus, fonts per script); found that Edge's `AccentColor` is not the OS accent, and the pipeline now records it that way |
 | H17 | Lite engine selectable from the CLI, environment and config file (`devicelab launch --engine lite`) | **done**: every config layer can pick lite; `devicelab launch --engine lite` prints lite's plan and report; full-only flags are refused with a clear message; `auto` stays full until the parity bar is met |
-| H18 | Media capabilities in real sessions (video decode and encode answers from the GPU part, currently `delegate-missing`) | queued |
+| H18 | Media capabilities in real sessions (video decode and encode answers from the GPU part, currently `delegate-missing`) | running |
 | H19 | Web-platform-tests runner on a small sparse subset (dom, webidl), agreement in both engines; download capped at a few tens of MB | queued |
 | H15 | Real sessions: load the GPU values component so WebGL and WebGPU fields stop being `delegate-missing` on stock browsers, with honest statuses; plan `--force-high-performance-gpu` only when needed | **done**: on real Edge the page reads the profile's WebGL, WebGL 2 and WebGPU values, clamped to the host (`host-limited` where lower); in the capability matrix, `delegate-missing` in sessions fell from 1,572 to 144; the power switch is planned only on multi-GPU hosts |
 
@@ -95,6 +95,9 @@ The README progress figures get updated after these land.
 3. Community submission service: hosting, signing key, consent text.
 
 ## Follow-ups
+
+- **Fonts part 26300:** its family list is the measured machine's whole font inventory, including fonts installed by applications. Filter it to fonts that ship with Windows (the harvest now records that set in `research/os/harvest/windows-11-26300/os-font-families.json`).
+- **Contrast themes:** measuring them needs the OS switched to each contrast theme (a manual step on the reference machine).
 
 - **Patched Chromium, next rebuild:** three values aren't taken from the profile yet: the `trees_in_viz` feature status, HEVC hardware encoding support, and CDP SystemInfo `deviceString` (still the host card's name). Fix them in the patches and rebuild when a rebuild happens anyway.
 

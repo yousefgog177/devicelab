@@ -23,6 +23,7 @@ import {
   R9_VERDICTS_FILE,
   type ResearchVerdict,
 } from './collectors/fonts.js';
+import { type HarvestFile, type HarvestStatusLike, harvestFilesOf } from './collectors/harvest.js';
 import {
   collectDevHostOs,
   collectOs,
@@ -96,7 +97,12 @@ export function collectAll(repoRoot: string): { subjects: CollectedSubject[]; sk
     pins: pins as { assumedM1ProfileSet?: { displays?: string[] } },
     readProbe: (run) => (existsSync(join(repoRoot, run)) ? read<DisplayProbe>(run) : undefined),
   });
-  const harvestStatus = read<{ generated?: string; records?: HarvestStatusRecord[] }>(HARVEST_STATUS_FILE);
+  const harvestStatus = read<{ generated?: string; records?: (HarvestStatusRecord & HarvestStatusLike)[] }>(
+    HARVEST_STATUS_FILE,
+  );
+  const harvests = harvestFilesOf(harvestStatus.records ?? [])
+    .filter((file) => existsSync(join(repoRoot, file)))
+    .map((file) => ({ file, harvest: read<HarvestFile>(file) }));
   const os = collectOs({
     pins: pins as { checked?: string; assumedM1ProfileSet?: { os?: string[] } },
     valueRules: read('research/specs/value-rules.curated.json'),
@@ -121,8 +127,9 @@ export function collectAll(repoRoot: string): { subjects: CollectedSubject[]; sk
       existsSync(join(repoRoot, file)) ? readFileSync(join(repoRoot, file), 'utf8') : undefined,
     verdicts: optional<ResearchVerdict[]>(R9_VERDICTS_FILE) ?? [],
     harvestStatus,
+    harvests,
   });
-  const theme = collectTheme({ harvestStatus });
+  const theme = collectTheme({ harvestStatus, harvests });
   const all = [cpu, display, os, devOs, fonts, theme];
   return { subjects: all.flatMap((c) => c.subjects), skipped: all.flatMap((c) => c.skipped) };
 }

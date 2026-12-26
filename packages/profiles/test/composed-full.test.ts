@@ -18,7 +18,7 @@ describe(ID, () => {
         'cpu/intel-core-ultra-7-155h',
         'os/windows-11-26300',
         'fonts/windows-11-26300',
-        'theme/windows-11-26200-chromium',
+        'theme/windows-11-26300-chromium',
         'display/1440p-125pct-generated',
         'gpu/nvidia-rtx-5070-ti',
         'browser/edge',
@@ -27,7 +27,7 @@ describe(ID, () => {
     expect(r.value.os).toMatchObject({ name: 'windows', version: '11', build: '26300' });
     expect(r.value.cpu).toMatchObject({ threads: 22, hardwareConcurrency: 22 });
     expect(r.value.fonts?.generics?.chromium?.['sans-serif']?.length).toBeGreaterThan(0);
-    expect(r.value.theme).toMatchObject({ os: 'windows-11-26200', family: 'chromium', colorScheme: 'light' });
+    expect(r.value.theme).toMatchObject({ os: 'windows-11-26300', family: 'chromium', colorScheme: 'light' });
   });
 
   it('passes every rule without waivers (the font inventory counts as OS-level)', async () => {

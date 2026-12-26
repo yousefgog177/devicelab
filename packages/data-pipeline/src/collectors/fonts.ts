@@ -8,7 +8,9 @@
  *   public. Chromium's Windows monospace default depends on the host's ClearType setting
  *   (`ShouldUseAlternateDefaultFixedFont`): where a probe recorded the setting, the default is inferred with rule
  *   R-FONT-CLEARTYPE-FIXED; where not, it stays missing (needs-probe).
- * - Per-script fallback and the emoji font need the harvest probe; they stay missing.
+ * - Per-script fallback, the emoji font and the system-ui family need the harvest probe. Where a Chromium-family
+ *   harvest of the OS build has run (harvest.ts), they are measured; the harvest's resolved family for each generic
+ *   is also a second source for the defaults above. Without a harvest they stay missing.
  *
  * Every value goes into the part's `data` (FontsPart: `os`, `families`, `files`, `generics`, `defaultGeneric`,
  * `perScript`, `fallback`) with its provenance entry. `families` is optional: an OS build without an inventory still
@@ -30,6 +32,14 @@ import {
 } from '../records.js';
 import { sourceIdForCitation } from '../registry.js';
 import { type ResearchCitation, type ResearchFile, type ResearchReview, toRecordSources } from '../research.js';
+import {
+  type FoundHarvest,
+  harvestNote,
+  harvestSources,
+  harvestsFor,
+  harvestValidFor,
+  type LoadedHarvest,
+} from './harvest.js';
 import { devHostOsId, HARVEST_STATUS_FILE, type OsInfoProbe } from './os.js';
 import { type CollectedSubject, type CollectorOutput, partIdFor, type SkippedSubject } from './types.js';
 
@@ -105,6 +115,25 @@ export interface FontsCollectorInput {
   readProbeText: (file: string) => string | undefined;
   verdicts?: ResearchVerdict[];
   harvestStatus?: { records?: { os: string; browser?: string; status?: string; probe?: string }[] };
+  /** Harvest files cited by observed harvest-status records (harvest.ts `harvestFilesOf`). */
+  harvests?: readonly LoadedHarvest[];
+}
+
+/** Chromium generics whose browser default the harvest's resolved family cross-checks. */
+const HARVEST_CHECKED_GENERICS = [
+  'standard',
+  'serif',
+  'sans-serif',
+  'monospace',
+  'cursive',
+  'fantasy',
+  'math',
+] as const;
+
+/** Families a harvest saw for one sample, most glyphs first (the harvest record's order). */
+function harvestFamilies(fonts: readonly { family: string }[] | undefined): string[] | undefined {
+  if (fonts === undefined || fonts.length === 0) return undefined;
+  return [...new Set(fonts.map((f) => f.family))];
 }
 
 const ENGINE_FAMILY = { blink: 'chromium', gecko: 'gecko', webkit: 'webkit' } as const;
@@ -302,6 +331,8 @@ function collectOne(
   const smoothingText = fontSmoothing === undefined ? undefined : input.readProbeText(fontSmoothing);
   const smoothingType = smoothingText === undefined ? undefined : parseFontSmoothingType(smoothingText);
   const harvests = (input.harvestStatus?.records ?? []).filter((h) => h.os === osId);
+  const harvest: FoundHarvest | undefined = harvestsFor(input.harvests ?? [], osId, 'chromium')[0];
+  const harvestEmoji = harvestFamilies(harvest?.record.fonts?.generics?.['emoji-text']);
 
   for (const [index, rec] of input.fontDefaults.records.entries()) {
     if (rec.os !== osFamily || rec.defaults === null) continue;
@@ -404,7 +435,7 @@ function collectOne(
         }),
       );
     }
-    if (rec.engine === 'blink' && rec.defaults.emoji === undefined) {
+    if (rec.engine === 'blink' && rec.defaults.emoji === undefined && harvestEmoji === undefined) {
       missing.push(
         missingValue(
           subject,
@@ -456,28 +487,109 @@ function collectOne(
     }
   }
 
-  // Fallback per script: harvest only.
-  missing.push(
-    missingValue(
-      subject,
-      'fallback',
-      'needs-probe',
-      harvests.length > 0
-        ? `the per-script fallback chain needs the harvest (${harvests.map((h) => h.browser).join(', ')}: ${harvests[0]?.status})`
-        : `no harvest of ${osId} is planned in ${HARVEST_STATUS_FILE}; the per-script fallback chain needs the harvest probe`,
-      { file: HARVEST_STATUS_FILE, key: osId, field: 'captures' },
-      harvests[0]?.probe ??
-        'harvest probe: the font chosen for a sample string of every Unicode script (DevTools CSS.getPlatformFontsForNode)',
-    ),
-  );
+  // Harvested values: emoji and system-ui families, per-script fallback, and second sources for the defaults.
+  if (harvest !== undefined) {
+    const h = harvest;
+    const r = h.record;
+    const sources = harvestSources(h);
+    const base = harvestNote(h);
+    const shipped = `fonts that do not ship with Windows are left out (${r.osFonts?.file ?? 'os-fonts.mjs'}${r.fonts?.excludedFaces === undefined ? '' : `, ${r.fonts.excludedFaces} faces left out in this run`})`;
+    const measured = (path: string, value: unknown, field: string, basis: string, note: string) =>
+      measuredValue({
+        subject,
+        path,
+        value,
+        sources,
+        sourceIds: ['S8'],
+        origin: { file: h.file, key: r.run, field },
+        reference: r.host.referenceHost,
+        basis,
+        validFor: harvestValidFor(h),
+        note: `${base}: ${note}`,
+      });
+    if (harvestEmoji !== undefined) {
+      values.push(
+        measured(
+          'generics.chromium.emoji',
+          harvestEmoji,
+          'fonts.generics.emoji-text',
+          'CSS.getPlatformFontsForNode for an emoji sample with font-family: emoji',
+          `the font used for 😀🎉 with font-family: emoji (Chromium has no emoji default; the OS fallback picks it); ${shipped}`,
+        ),
+      );
+    }
+    const systemUi = harvestFamilies(r.fonts?.generics?.['system-ui']);
+    if (systemUi !== undefined) {
+      values.push(
+        measured(
+          'generics.chromium.system-ui',
+          systemUi,
+          'fonts.generics.system-ui',
+          'CSS.getPlatformFontsForNode for a Latin sample with font-family: system-ui',
+          `the font system-ui resolves to for a Latin sample; ${shipped}`,
+        ),
+      );
+    }
+    const fallback: Record<string, string[]> = {};
+    for (const [script, sample] of Object.entries(r.fonts?.scripts ?? {}).sort(([a], [b]) =>
+      a < b ? -1 : a > b ? 1 : 0,
+    )) {
+      const fams = harvestFamilies(sample.fonts);
+      if (fams !== undefined) fallback[script] = fams;
+    }
+    if (Object.keys(fallback).length > 0) {
+      values.push(
+        measured(
+          'fallback.chromium',
+          fallback,
+          'fonts.scripts',
+          'CSS.getPlatformFontsForNode for a sample string of each script, default font (no font-family), Han samples with a lang attribute',
+          `per ISO 15924 script (Han per language): the fonts used for the sample, most glyphs first; the first is the font the fallback chose for the script itself, later ones covered characters it lacks; scripts whose fonts were all left out are absent; ${shipped}`,
+        ),
+      );
+    }
+    for (const g of HARVEST_CHECKED_GENERICS) {
+      const fams = harvestFamilies(r.fonts?.generics?.[g]);
+      if (fams === undefined) continue;
+      seconds.push({
+        subject,
+        path: `generics.chromium.${g}`,
+        value: fams,
+        sources,
+        label: `harvest ${h.file} (${h.browserId}, font resolved for font-family: ${g === 'standard' ? 'none' : g})`,
+      });
+    }
+  }
 
-  const generated = [input.fontDefaults.generated, inventory?.generated ?? ''].sort().at(-1) as string;
+  // Fallback per script: harvest only.
+  if (harvest === undefined)
+    missing.push(
+      missingValue(
+        subject,
+        'fallback',
+        'needs-probe',
+        harvests.length > 0
+          ? `the per-script fallback chain needs the harvest (${harvests.map((h) => h.browser).join(', ')}: ${harvests[0]?.status})`
+          : `no harvest of ${osId} is planned in ${HARVEST_STATUS_FILE}; the per-script fallback chain needs the harvest probe`,
+        { file: HARVEST_STATUS_FILE, key: osId, field: 'captures' },
+        harvests[0]?.probe ??
+          'harvest probe: the font chosen for a sample string of every Unicode script (DevTools CSS.getPlatformFontsForNode)',
+      ),
+    );
+
+  const generated = [input.fontDefaults.generated, inventory?.generated ?? '', harvest?.record.date ?? '']
+    .sort()
+    .at(-1) as string;
   const meta: Record<string, unknown> = {
     label: `Fonts of ${osId} (${host === undefined ? '' : `dev host ${host}, `}generated from research)`,
     subject: { file, id: set.os },
     fontSet: set.fontSet,
     reference,
-    note: 'Generated from research by @devicelab/data-pipeline. families and files are measured where an inventory exists (listed missing otherwise); generic, default-generic and per-script defaults are public (browser source), the Chromium Windows monospace default is inferred from a ClearType reading where one exists, and the per-script fallback chains need the harvest probe.',
+    ...(harvest === undefined ? {} : { harvest: { record: harvest.file, run: harvest.record.run } }),
+    note:
+      harvest === undefined
+        ? 'Generated from research by @devicelab/data-pipeline. families and files are measured where an inventory exists (listed missing otherwise); generic, default-generic and per-script defaults are public (browser source), the Chromium Windows monospace default is inferred from a ClearType reading where one exists, and the per-script fallback chains need the harvest probe.'
+        : `Generated from research by @devicelab/data-pipeline. families and files are measured where an inventory exists; generic, default-generic and per-script defaults are public (browser source), the Chromium Windows monospace default is inferred from a ClearType reading, and the harvest (${harvest.file}) measured the Chromium emoji and system-ui families and the per-script fallback fonts, and cross-checks the Chromium generic defaults.`,
   };
   const collected: CollectedSubject = {
     kind: 'fonts',

@@ -16,6 +16,9 @@ import {
   GENERATOR,
   generateParts,
   getPath,
+  type HarvestFile,
+  harvestFilesOf,
+  type LoadedHarvest,
   mergePart,
   type OsFontSet,
   type OsInfoProbe,
@@ -24,6 +27,7 @@ import {
   type ResearchFile,
   type ResearchVerdict,
   RULE_CLEARTYPE_FIXED,
+  rgbToHex,
   type UaChObservationFile,
 } from '../src/index.js';
 import { REPO_ROOT } from './helpers.js';
@@ -47,6 +51,8 @@ type Meta = Record<string, unknown> & {
 const metaOf = (ref: string) => partOf(ref).part.meta as Meta;
 
 const UA_CH = 'research/gpu-dataset/pilot/ua-ch-dev-host-2026-12-25.json';
+const HARVEST_26300 = 'research/os/harvest/windows-11-26300/edge-159/harvest.json';
+const loadedHarvest = (): LoadedHarvest => ({ file: HARVEST_26300, harvest: readJson<HarvestFile>(HARVEST_26300) });
 const OS_INFO = 'research/os/probes/dev-win11-local/os-info.json';
 
 describe('os/windows-11-26300 (dev host)', () => {
@@ -209,10 +215,37 @@ describe('fonts parts', () => {
     expect((rec.sources as { kind: string }[]).some((s) => s.kind === 'probe')).toBe(false);
   });
 
-  it('keeps the emoji family and the fallback chains missing (needs-probe)', () => {
-    expect(metaOf(ref).missing?.['data.generics.chromium.emoji']?.status).toBe('needs-probe');
-    expect(metaOf(ref).missing?.['data.fallback']?.status).toBe('needs-probe');
-    expect(data).not.toHaveProperty('fallback');
+  it('takes the emoji and system-ui families and the per-script fallback from the Edge harvest (measured)', () => {
+    expect(getPath(data, 'generics.chromium.emoji')).toEqual(['Segoe UI Emoji']);
+    expect(getPath(data, 'generics.chromium.system-ui')).toEqual(['Segoe UI']);
+    expect(getPath(data, 'fallback.chromium.Hani-ja')).toEqual(['Yu Gothic']);
+    expect(getPath(data, 'fallback.chromium.Deva')).toEqual(['Nirmala UI']);
+    for (const p of ['data.generics.chromium.emoji', 'data.generics.chromium.system-ui', 'data.fallback.chromium']) {
+      expect(provenance[p], p).toMatchObject({
+        provenance: 'measured',
+        status: 'unverified',
+        record: `${HARVEST_26300}#harvest/2026-12-26/windows-11-26300-edge-159`,
+        validFor: { os: ['windows-11-26300'], browsers: ['edge-159'] },
+      });
+      expect(provenance[p]?.note).toMatch(/NON-REFERENCE host dev-win11-local/);
+    }
+    expect(metaOf(ref).missing ?? {}).not.toHaveProperty('data.fallback');
+    expect(metaOf(ref).missing ?? {}).not.toHaveProperty('data.generics.chromium.emoji');
+    // Only families that ship with Windows reach the part.
+    const shipped = new Set(
+      readJson<{ families: string[] }>('research/os/harvest/windows-11-26300/os-font-families.json').families,
+    );
+    const fallback = getPath(data, 'fallback.chromium') as Record<string, string[]>;
+    for (const fams of Object.values(fallback)) for (const f of fams) expect(shipped.has(f), f).toBe(true);
+  });
+
+  it('keeps the emoji family and the fallback chains missing without a harvest (needs-probe)', () => {
+    const s = collectFonts(baseInput()).subjects[0];
+    expect(s?.normalised.missing.find((m) => m.path === 'generics.chromium.emoji')?.status).toBe('needs-probe');
+    expect(s?.normalised.missing.find((m) => m.path === 'fallback')?.status).toBe('needs-probe');
+    expect(s?.normalised.values.some((v) => v.record.path.startsWith('fallback'))).toBe(false);
+    const w = collectFonts({ ...baseInput(), harvests: [loadedHarvest()] }).subjects[0];
+    expect(w?.normalised.values.find((v) => v.record.path === 'fallback.chromium')?.record.provenance).toBe('measured');
   });
 
   it('cross-checks the defaults against the independent R9 verdicts', () => {
@@ -225,6 +258,7 @@ describe('fonts parts', () => {
       'generics.chromium.cursive',
       'generics.chromium.fantasy',
       'generics.chromium.math',
+      'generics.chromium.monospace',
       'generics.chromium.sans-serif',
       'generics.chromium.serif',
       'generics.chromium.standard',
@@ -234,6 +268,10 @@ describe('fonts parts', () => {
       'generics.gecko.serif',
     ]);
     expect(g.crossChecks.some((c) => c.verdict === 'conflict')).toBe(false);
+    // The harvest's resolved family is a second source too: it confirms the ClearType-inferred monospace default.
+    expect(g.crossChecks.find((c) => c.path === 'generics.chromium.monospace')?.note).toMatch(
+      /^agrees with harvest research\/os\/harvest\/windows-11-26300\/edge-159\/harvest\.json/,
+    );
   });
 
   it('passes the part checks', () => {
@@ -298,6 +336,7 @@ describe('fonts parts', () => {
 });
 
 describe('theme parts', () => {
+  // Subjects whose harvests are all needs-probe.
   const refs = [
     'theme/ubuntu-24-04-chromium',
     'theme/ubuntu-24-04-gecko',
@@ -305,7 +344,7 @@ describe('theme parts', () => {
     'theme/windows-11-26200-chromium',
   ];
 
-  it('define only the subject and keep every appearance value missing (no harvest has run)', () => {
+  it('define only the subject and keep every appearance value missing when no harvest has run', () => {
     for (const ref of refs) {
       const g = partOf(ref);
       expect(ThemePart.safeParse(g.part).success, ref).toBe(true);
@@ -346,6 +385,78 @@ describe('theme parts', () => {
     });
     expect(out.subjects.map((s) => s.partId)).toEqual(['windows-11-26100-chromium']);
     expect(out.skipped.map((s) => s.status)).toEqual(['unparsed']);
+  });
+
+  it('reads harvest files only from observed harvest-status records', () => {
+    const src = (run: string) => [{ kind: 'probe' as const, run, host: 'h' }];
+    expect(
+      harvestFilesOf([
+        { os: 'a', status: 'observed', sources: src('research/os/harvest/a/edge-159/harvest.json') },
+        { os: 'b', status: 'needs-probe', sources: src('research/os/harvest/b/edge-159/harvest.json') },
+        { os: 'c', status: 'observed', sources: src('research/os/probes/c/os-info.json') },
+      ]),
+    ).toEqual(['research/os/harvest/a/edge-159/harvest.json']);
+    expect(rgbToHex('rgb(0, 117, 255)')).toBe('#0075ff');
+    expect(rgbToHex('AccentColor')).toBeUndefined();
+  });
+
+  it('windows-11-26300-chromium carries the measured Edge harvest values; contrast themes stay missing', () => {
+    const ref = 'theme/windows-11-26300-chromium';
+    const g = partOf(ref);
+    expect(ThemePart.safeParse(g.part).success).toBe(true);
+    expect(checkPart(g.part, ref)).toEqual([]);
+    const d = g.part.data as Record<string, unknown>;
+    expect(Object.keys(d).sort()).toEqual([
+      'accentColor',
+      'colorSchemes',
+      'controls',
+      'family',
+      'focusAndSelection',
+      'os',
+      'scrollbar',
+      'scrollbarWidth',
+      'systemColors',
+    ]);
+    expect(d.os).toBe('windows-11-26300');
+    expect(d.scrollbarWidth).toBe(15);
+    expect(getPath(d, 'scrollbar')).toMatchObject({ style: 'classic', thickness: 15, takesContentWidth: true });
+    expect(getPath(d, 'systemColors.Canvas')).toBe('rgb(255, 255, 255)');
+    expect(getPath(d, 'colorSchemes.dark.Canvas')).toBe('rgb(18, 18, 18)');
+    expect(getPath(d, 'controls.input[type=checkbox].default')).toMatchObject({ width: 13, height: 13 });
+    for (const [p, entry] of Object.entries(g.part.provenance ?? {})) {
+      if (p === 'data.os' || p === 'data.family') {
+        expect(entry.record).toMatch(/^research\/os\/harvest-status\.json#windows-11-26300\/edge-159$/);
+        continue;
+      }
+      expect(entry, p).toMatchObject({
+        provenance: 'measured',
+        status: 'unverified',
+        validFor: { os: ['windows-11-26300'], browsers: ['edge-159'] },
+      });
+      expect(entry.record, p).toMatch(/^research\/os\/harvest\/windows-11-26300\/edge-159\/harvest\.json#/);
+    }
+    const meta = metaOf(ref);
+    expect(Object.keys(meta.missing ?? {})).toEqual(['data.contrastThemes']);
+    expect(meta.missing?.['data.contrastThemes']?.status).toBe('needs-probe');
+    expect(meta.reference).toBe(false);
+  });
+
+  it('keeps AccentColor missing when it could be the host accent setting', () => {
+    const h = loadedHarvest();
+    const rec = structuredClone(h.harvest.records[0]);
+    if (!rec) throw new Error('no harvest record');
+    const status = {
+      generated: '2026-12-20',
+      records: [{ os: 'windows-11-26300', browser: 'edge-159', status: 'observed' }],
+    };
+    const run = (r: typeof rec) =>
+      collectTheme({ harvestStatus: status, harvests: [{ file: h.file, harvest: { ...h.harvest, records: [r] } }] })
+        .subjects[0]?.normalised;
+    expect(run(rec)?.values.find((v) => v.record.path === 'accentColor')?.record.value).toBe('rgb(0, 117, 255)');
+    rec.hostAppearance = { accentColor: '#0075ff', accentIsWindowsDefault: false };
+    const same = run(rec);
+    expect(same?.values.some((v) => v.record.path === 'accentColor')).toBe(false);
+    expect(same?.missing.find((m) => m.path === 'accentColor')?.status).toBe('needs-probe');
   });
 });
 

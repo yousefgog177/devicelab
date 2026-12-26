@@ -202,6 +202,29 @@
         }
       ],
       "review": "cross-checked"
+    },
+    {
+      "os": "windows-11-26300",
+      "browser": "edge-159",
+      "captures": [
+        "system colours (light, dark), CSS Color 4 and deprecated keywords",
+        "emulated forced-colours palette (light, dark); not the OS contrast themes",
+        "form-control boxes, padding, borders and baselines per DOM-reachable state at device pixel ratio 1, 1.25, 1.5 and 2",
+        "scrollbar widths (auto, thin, none, gutter stable), arrows and thumb visibility",
+        "focus ring style and active selection colour",
+        "accent-coloured fills (progress, range, checked checkbox)",
+        "generic family resolution and per-script fallback fonts (fonts that ship with Windows only)"
+      ],
+      "status": "observed",
+      "probe": "node research/os/harvest/os-fonts.mjs, then node research/os/harvest/run.mjs --exe <msedge.exe> --browser edge on the development host (Windows 11 build 26300, not an M1 build and not a reference host): fresh temporary profile, headless=new (a headed run gave identical values), prefers-color-scheme and forced-colors emulated over CDP, no system setting changed. Not captured: contrast themes, hover and active states, zoom steps, inactive selection, caret width, renders, voices, keyboard maps, wheel behaviour.",
+      "sources": [
+        {
+          "kind": "probe",
+          "run": "research/os/harvest/windows-11-26300/edge-159/harvest.json",
+          "host": "dev-win11-local"
+        }
+      ],
+      "review": "draft"
     }
   ]
 }

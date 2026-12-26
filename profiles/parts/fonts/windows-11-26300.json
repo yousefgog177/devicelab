@@ -2,10 +2,198 @@
   "$schema": "../../../packages/schema/json-schema/part.schema.json",
   "kind": "fonts",
   "id": "windows-11-26300",
-  "version": 2,
+  "version": 5,
   "data": {
     "defaultGeneric": {
       "gecko": "serif"
+    },
+    "fallback": {
+      "chromium": {
+        "Adlm": [
+          "Ebrima"
+        ],
+        "Arab": [
+          "Times New Roman"
+        ],
+        "Armn": [
+          "Times New Roman"
+        ],
+        "Bali": [
+          "Sans Serif Collection"
+        ],
+        "Beng": [
+          "Nirmala UI"
+        ],
+        "Bopo": [
+          "Microsoft JhengHei"
+        ],
+        "Brai": [
+          "Segoe UI Symbol"
+        ],
+        "Bugi": [
+          "Leelawadee UI",
+          "Times New Roman"
+        ],
+        "Cans": [
+          "Gadugi"
+        ],
+        "Cher": [
+          "Gadugi"
+        ],
+        "Copt": [
+          "Segoe UI Symbol"
+        ],
+        "Cyrl": [
+          "Times New Roman"
+        ],
+        "Deva": [
+          "Nirmala UI"
+        ],
+        "Ethi": [
+          "Ebrima"
+        ],
+        "Geor": [
+          "Sylfaen"
+        ],
+        "Glag": [
+          "Segoe UI Historic"
+        ],
+        "Goth": [
+          "Segoe UI Historic"
+        ],
+        "Grek": [
+          "Times New Roman"
+        ],
+        "Gujr": [
+          "Nirmala UI"
+        ],
+        "Guru": [
+          "Nirmala UI"
+        ],
+        "Hang": [
+          "Malgun Gothic"
+        ],
+        "Hani-ja": [
+          "Yu Gothic"
+        ],
+        "Hani-ko": [
+          "Malgun Gothic"
+        ],
+        "Hani-zh-Hans": [
+          "Microsoft YaHei"
+        ],
+        "Hani-zh-Hant": [
+          "Microsoft JhengHei"
+        ],
+        "Hebr": [
+          "Times New Roman"
+        ],
+        "Hira": [
+          "Yu Gothic"
+        ],
+        "Java": [
+          "Javanese Text"
+        ],
+        "Kana": [
+          "Yu Gothic"
+        ],
+        "Khmr": [
+          "Leelawadee UI"
+        ],
+        "Knda": [
+          "Nirmala UI"
+        ],
+        "Laoo": [
+          "Leelawadee UI"
+        ],
+        "Latn": [
+          "Times New Roman"
+        ],
+        "Lisu": [
+          "Segoe UI",
+          "Times New Roman"
+        ],
+        "Mlym": [
+          "Nirmala UI"
+        ],
+        "Mong": [
+          "Mongolian Baiti"
+        ],
+        "Mymr": [
+          "Myanmar Text"
+        ],
+        "Nkoo": [
+          "Ebrima"
+        ],
+        "Ogam": [
+          "Segoe UI Historic"
+        ],
+        "Olck": [
+          "Nirmala UI",
+          "Times New Roman"
+        ],
+        "Orya": [
+          "Nirmala UI"
+        ],
+        "Osge": [
+          "Gadugi"
+        ],
+        "Runr": [
+          "Segoe UI Historic"
+        ],
+        "Sinh": [
+          "Nirmala UI"
+        ],
+        "Sund": [
+          "Sans Serif Collection"
+        ],
+        "Syrc": [
+          "Segoe UI Historic"
+        ],
+        "Tale": [
+          "Microsoft Tai Le",
+          "Times New Roman"
+        ],
+        "Talu": [
+          "Microsoft New Tai Lue"
+        ],
+        "Taml": [
+          "Nirmala UI"
+        ],
+        "Telu": [
+          "Nirmala UI"
+        ],
+        "Tfng": [
+          "Ebrima"
+        ],
+        "Tglg": [
+          "Sans Serif Collection"
+        ],
+        "Thaa": [
+          "MV Boli"
+        ],
+        "Thai": [
+          "Tahoma"
+        ],
+        "Tibt": [
+          "Microsoft Himalaya"
+        ],
+        "Vaii": [
+          "Ebrima"
+        ],
+        "Yiii": [
+          "Microsoft Yi Baiti"
+        ],
+        "Zmth": [
+          "Times New Roman"
+        ],
+        "Zsye": [
+          "Segoe UI Emoji"
+        ],
+        "Zsym": [
+          "Segoe UI Symbol"
+        ]
+      }
     },
     "families": [
       "Agency FB",
@@ -2073,6 +2261,9 @@
         "cursive": [
           "Comic Sans MS"
         ],
+        "emoji": [
+          "Segoe UI Emoji"
+        ],
         "fantasy": [
           "Impact"
         ],
@@ -2090,6 +2281,9 @@
         ],
         "standard": [
           "Times New Roman"
+        ],
+        "system-ui": [
+          "Segoe UI"
         ]
       },
       "gecko": {
@@ -2300,6 +2494,29 @@
         ]
       }
     },
+    "data.fallback.chromium": {
+      "confidence": {
+        "band": "high",
+        "basis": "CSS.getPlatformFontsForNode for a sample string of each script, default font (no font-family), Han samples with a lang attribute",
+        "score": 0.9
+      },
+      "field": "fonts.scripts",
+      "note": "NON-REFERENCE host dev-win11-local (windows-11-26300, build 26300.10251), edge 159.0.4402.78 headless=new, harvest 2026-12-26: per ISO 15924 script (Han per language): the fonts used for the sample, most glyphs first; the first is the font the fallback chose for the script itself, later ones covered characters it lacks; scripts whose fonts were all left out are absent; fonts that do not ship with Windows are left out (research/os/harvest/windows-11-26300/os-font-families.json, 0 faces left out in this run)",
+      "provenance": "measured",
+      "record": "research/os/harvest/windows-11-26300/edge-159/harvest.json#harvest/2026-12-26/windows-11-26300-edge-159",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159"
+        ],
+        "os": [
+          "windows-11-26300"
+        ]
+      }
+    },
     "data.families": {
       "confidence": {
         "band": "high",
@@ -2348,6 +2565,29 @@
         "browsers": [
           "chrome-159",
           "brave-1.101"
+        ],
+        "os": [
+          "windows-11-26300"
+        ]
+      }
+    },
+    "data.generics.chromium.emoji": {
+      "confidence": {
+        "band": "high",
+        "basis": "CSS.getPlatformFontsForNode for an emoji sample with font-family: emoji",
+        "score": 0.9
+      },
+      "field": "fonts.generics.emoji-text",
+      "note": "NON-REFERENCE host dev-win11-local (windows-11-26300, build 26300.10251), edge 159.0.4402.78 headless=new, harvest 2026-12-26: the font used for 😀🎉 with font-family: emoji (Chromium has no emoji default; the OS fallback picks it); fonts that do not ship with Windows are left out (research/os/harvest/windows-11-26300/os-font-families.json, 0 faces left out in this run)",
+      "provenance": "measured",
+      "record": "research/os/harvest/windows-11-26300/edge-159/harvest.json#harvest/2026-12-26/windows-11-26300-edge-159",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159"
         ],
         "os": [
           "windows-11-26300"
@@ -2470,6 +2710,29 @@
         "browsers": [
           "chrome-159",
           "brave-1.101"
+        ],
+        "os": [
+          "windows-11-26300"
+        ]
+      }
+    },
+    "data.generics.chromium.system-ui": {
+      "confidence": {
+        "band": "high",
+        "basis": "CSS.getPlatformFontsForNode for a Latin sample with font-family: system-ui",
+        "score": 0.9
+      },
+      "field": "fonts.generics.system-ui",
+      "note": "NON-REFERENCE host dev-win11-local (windows-11-26300, build 26300.10251), edge 159.0.4402.78 headless=new, harvest 2026-12-26: the font system-ui resolves to for a Latin sample; fonts that do not ship with Windows are left out (research/os/harvest/windows-11-26300/os-font-families.json, 0 faces left out in this run)",
+      "provenance": "measured",
+      "record": "research/os/harvest/windows-11-26300/edge-159/harvest.json#harvest/2026-12-26/windows-11-26300-edge-159",
+      "status": "unverified",
+      "validFor": {
+        "backend": [
+          "d3d11"
+        ],
+        "browsers": [
+          "edge-159"
         ],
         "os": [
           "windows-11-26300"
@@ -2770,42 +3033,31 @@
     }
   },
   "meta": {
-    "contentSha256": "eb0cc018eb8826443236d0d428bc621dfce9b93cd0d812aa2a180380fb8dfff3",
+    "contentSha256": "a81760af69902c66543ba54b801218eca7d8a617d7db5cb187fb9f006f0ce463",
     "counts": {
       "inferred": 1,
-      "measured": 3,
-      "missing": 2,
+      "measured": 6,
+      "missing": 0,
       "public": 21,
       "unlabelled": 0
     },
     "crossChecks": {
-      "agree": 11,
-      "single-source": 14
+      "agree": 12,
+      "single-source": 16
     },
     "fontSet": "fonts/dev-win11-local",
-    "generated": "2026-12-20",
+    "generated": "2026-12-26",
     "generator": "packages/data-pipeline (generateParts)",
-    "label": "Fonts of windows-11-26300 (dev host dev-win11-local, generated from research)",
-    "missing": {
-      "data.fallback": {
-        "field": "captures",
-        "probe": "harvest probe: the font chosen for a sample string of every Unicode script (DevTools CSS.getPlatformFontsForNode)",
-        "reason": "no harvest of windows-11-26300 is planned in research/os/harvest-status.json; the per-script fallback chain needs the harvest probe",
-        "record": "research/os/harvest-status.json#windows-11-26300",
-        "status": "needs-probe"
-      },
-      "data.generics.chromium.emoji": {
-        "field": "defaults",
-        "reason": "Chromium sets no default emoji family; the emoji font comes from OS fallback, which the harvest probe records",
-        "record": "research/os/font-defaults.json#blink/windows",
-        "status": "needs-probe"
-      }
+    "harvest": {
+      "record": "research/os/harvest/windows-11-26300/edge-159/harvest.json",
+      "run": "harvest/2026-12-26/windows-11-26300-edge-159"
     },
-    "note": "Generated from research by @devicelab/data-pipeline. families and files are measured where an inventory exists (listed missing otherwise); generic, default-generic and per-script defaults are public (browser source), the Chromium Windows monospace default is inferred from a ClearType reading where one exists, and the per-script fallback chains need the harvest probe.",
+    "label": "Fonts of windows-11-26300 (dev host dev-win11-local, generated from research)",
+    "note": "Generated from research by @devicelab/data-pipeline. families and files are measured where an inventory exists; generic, default-generic and per-script defaults are public (browser source), the Chromium Windows monospace default is inferred from a ClearType reading, and the harvest (research/os/harvest/windows-11-26300/edge-159/harvest.json) measured the Chromium emoji and system-ui families and the per-script fallback fonts, and cross-checks the Chromium generic defaults.",
     "reference": false,
     "review": {
-      "cross-checked": 11,
-      "draft": 14
+      "cross-checked": 12,
+      "draft": 16
     },
     "sources": [
       "S8",
