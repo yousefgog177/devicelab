@@ -70,7 +70,9 @@ Every finished item leaves the repo green, so the work can stop at any moment an
 | H18 | Media capabilities in real sessions (video decode and encode answers from the GPU part, currently `delegate-missing`) | **done**: `decodingInfo`, `encodingInfo` and `Video{De,En}coder.isConfigSupported` answer from the GPU part for the measured configurations, lowering only; all four page-visible media fields `reported` on real Edge, and the session capture matches the part on every media field |
 | H20 | Network profiles in full mode: TLS limits, HTTP/2 and QUIC, DNS, proxy and shaping from the profile, verified with the network lab | **done**: TLS bounds, HTTP/2 off, `--disable-quic`, DNS map, proxy, treat-as-secure and shaping presets applied; `env.verifyNetwork()` checks them against netlab servers (all `exact` on real Edge except shaping, `approximate` by design). DoH, ECH and TLS 1.0/1.1 need policies or are refused by Chromium |
 | H19 | Web-platform-tests runner on a small sparse subset (dom, webidl), agreement in both engines; download capped at a few tens of MB | **done**: `@devicelab/wpt` and `devicelab report wpt` (6.5 MiB download); lite and real Edge agree on 85.7% of 15,855 subtests (93.0% without one file); lite gaps: cross-document `compareDocumentPosition`, processing-instruction attributes, `moveBefore`, `fetch`, `window.open`, workers |
-| H21 | Lite fixes from the WPT findings: cross-document `compareDocumentPosition`, processing-instruction attributes, `moveBefore`, `fetch` for test resources, `window.open`; rerun the WPT report | queued |
+| H21 | Lite fixes from the WPT findings: cross-document `compareDocumentPosition`, processing-instruction attributes, `moveBefore`, `fetch` for test resources, `window.open`; rerun the WPT report | running |
+| H22 | Patched build: plan the video-answers script on the native tier; `trees_in_viz` feature status from the profile if a supported switch allows | **done**: the patched-build capture now passes (153 match, 0 mismatch); `TreesInViz` is set with a standard feature switch, so no rebuild is needed for it |
+| H23 | Start the browser inside the Windows job object from the beginning (the perf e2e test is flaky because a child can start before assignment) | running |
 | H15 | Real sessions: load the GPU values component so WebGL and WebGPU fields stop being `delegate-missing` on stock browsers, with honest statuses; plan `--force-high-performance-gpu` only when needed | **done**: on real Edge the page reads the profile's WebGL, WebGL 2 and WebGPU values, clamped to the host (`host-limited` where lower); in the capability matrix, `delegate-missing` in sessions fell from 1,572 to 144; the power switch is planned only on multi-GPU hosts |
 
 After H12 the work continues toward v1.0, in this order :
@@ -100,7 +102,7 @@ The README progress figures get updated after these land.
 
 - **Contrast themes:** measuring them needs the OS switched to each contrast theme (a manual step on the reference machine).
 
-- **Patched Chromium, next rebuild:** three values aren't taken from the profile yet: the `trees_in_viz` feature status, HEVC hardware encoding support, and CDP SystemInfo `deviceString` (still the host card's name). Fix them in the patches and rebuild when a rebuild happens anyway.
+- **Patched Chromium, next rebuild:** CDP SystemInfo `deviceString` is still the host card's name, and the build itself still answers HEVC hardware encode as supported (pages get the part's answer through the video script, but `canPlayType`, `MediaSource.isTypeSupported` and the encoders are the build's). Fix them in the patches when a rebuild happens anyway.
 
 - **Windows:** map DXGI driver versions to the Vulkan driver version.
 - **Profile resolve speed:** final validation re-checks the 180 KB GPU section, and `@devicelab/schema` takes about 170 ms to load.

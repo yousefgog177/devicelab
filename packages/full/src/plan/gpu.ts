@@ -168,16 +168,23 @@ export function planGpu(
   }
   let entries = plan.entries.filter((e) => !(dropBackend && e.field === 'gpu.backend'));
   let overlay: NonNullable<LaunchPlan['gpu']['overlay']> | undefined;
-  if (!gecko && plan.tier === 'identity' && plan.scriptOverlay.length > 0) {
-    const installed = planGpuOverlay(b, plan.scriptOverlay);
+  // The native tier (devicelab's build) reports the WebGL and WebGPU values itself: of the GPU values script only the
+  // video answers, which the build does not take from the profile, are installed there (lowering only, ADR 0008).
+  const native = plan.tier === 'native';
+  const scriptValues = native
+    ? plan.scriptOverlay.filter((v) => mediaApiOf(v.field) !== undefined)
+    : plan.scriptOverlay;
+  if (!gecko && (plan.tier === 'identity' || native) && scriptValues.length > 0) {
+    const installed = planGpuOverlay(b, scriptValues);
     entries = entries.map((e) => {
       if (!installed.has(e.field) || e.delegatedTo !== OVERLAY_DELEGATE) return e;
       const { delegatedTo: _, ...rest } = e;
-      const how = mediaApiOf(e.field) === undefined ? OVERLAY_NOTE : MEDIA_NOTE;
+      const how = mediaApiOf(e.field) === undefined ? OVERLAY_NOTE : native ? NATIVE_MEDIA_NOTE : MEDIA_NOTE;
       return { ...rest, note: `${e.note ? `${e.note}; ` : ''}${how}` };
     });
     const readback = entries
       .filter((e) => gpuReadbackCovers(e.field) && (installed.has(e.field) || e.mechanism === 'browser-default'))
+      .filter((e) => !native || mediaApiOf(e.field) !== undefined)
       .map((e) => e.field);
     const sampleFormats: Record<string, string[]> = {};
     const rb = entries.find((e) => e.field === 'gpu.webgl2.renderbufferSampleCounts');
@@ -191,7 +198,7 @@ export function planGpu(
     };
   }
   b.entries.push(...entries);
-  b.scriptOverlay.push(...plan.scriptOverlay);
+  b.scriptOverlay.push(...scriptValues);
   b.warnings.push(...(plan.warnings ?? []).map((w) => `gpu: ${w}`));
   const superset = plan.hostSuperset;
   if (superset && !superset.ok) {
@@ -244,10 +251,12 @@ const OVERLAY_NOTE =
   'set in every page, iframe and worker before their scripts by the @devicelab/graphics GPU values script, installed through the session init path; clamped at run time to what the browser itself reports (ADR 0008)';
 const MEDIA_NOTE =
   'answered in every page, iframe and worker by the video answers of the @devicelab/graphics GPU values script (wrapped MediaCapabilities and WebCodecs entry points, installed through the session init path) for the configurations the part lists; the browser is asked first and its answer only lowered, never raised (ADR 0008); other configurations, canPlayType and MediaSource.isTypeSupported get the browser answer';
+const NATIVE_MEDIA_NOTE = `${MEDIA_NOTE}; on the devicelab Chromium build only these video answers come from the script, the WebGL and WebGPU values from the build itself`;
 
 /**
- * The identity tier's GPU values (ADR 0008 sections 1 to 3, research/gpu-identity-options.md section 8): the
- * @devicelab/graphics script, sent to every target while it is paused before its first script, documents through
+ * The identity tier's GPU values, and the native tier's video answers (ADR 0008 sections 1 to 3,
+ * research/gpu-identity-options.md section 8): the @devicelab/graphics script, sent to every target while it is
+ * paused before its first script, documents through
  * `Page.enable` and `Page.addScriptToEvaluateOnNewDocument` (with `runImmediately` for the document a new target
  * already has) and workers through `Runtime.evaluate`. Returns the fields the script delivers.
  */

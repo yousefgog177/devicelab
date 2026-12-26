@@ -654,7 +654,7 @@ describe.skipIf(!E2E || !existsSync(EDGE))('e2e: GPU capture through a session o
       if (c?.sameModel) {
         expect(c.fields.find((f) => f.path === 'decisions.driverBugWorkarounds')?.status).toBe('match');
         // The kit's media answers (layer E) come through the GPU values script's video answers: they match the part,
-        // HEVC encode included (the devicelab build reports its own HEVC encode support; see the RTX 5080 suite).
+        // HEVC encode included (the devicelab build answers its own HEVC encode support; see the suites below).
         for (const p of [
           'media.decodingInfo',
           'media.encodingInfo',
@@ -711,14 +711,25 @@ describe.skipIf(!E2E || !existsSync(DEVICELAB_CHROMIUM))(
         const byPath = new Map(c?.fields.map((f) => [f.path, f.status]));
         for (const p of ['identity.webgl.unmaskedRenderer', 'identity.webgl.unmaskedVendor', 'identity.pci'])
           expect(byPath.get(p), p).toBe('match');
-        // What the build does not take from the profile (observed on the RTX 5070 Ti host with Chromium 159): the
-        // trees_in_viz feature status and HEVC hardware encoding are the build's and the host's.
-        const failing = (compare?.aggregate.failingFields ?? []).map((f) => f.split('#')[1]);
-        expect(
-          failing.filter(
-            (f) => !['decisions.featureStatus', 'media.encodingInfo', 'media.videoEncoderConfig'].includes(f as string),
-          ),
-        ).toEqual([]);
+        // What the build does not take from the profile comes from supported mechanisms: the video answers from the
+        // GPU values script (lowering the build's own HEVC hardware encode answers), the trees_in_viz feature status
+        // from --disable-features=TreesInViz (the build's field trial testing config enables it).
+        expect(env.plan.args).toContain('--disable-features=TreesInViz');
+        expect(env.plan.gpu.overlay?.fields).toEqual([
+          'gpu.video.decodingInfo',
+          'gpu.video.encodingInfo',
+          'gpu.video.videoDecoderConfig',
+          'gpu.video.videoEncoderConfig',
+        ]);
+        for (const p of [
+          'decisions.featureStatus',
+          'media.decodingInfo',
+          'media.encodingInfo',
+          'media.videoDecoderConfig',
+          'media.videoEncoderConfig',
+        ])
+          expect(byPath.get(p), p).toBe('match');
+        expect(compare?.aggregate.failingFields ?? []).toEqual([]);
 
         const report = env.report();
         expectHonestStatuses(report);
@@ -739,6 +750,22 @@ describe.skipIf(!E2E || !existsSync(DEVICELAB_CHROMIUM))(
           }
         }
         expect(report.entry('gpu.webgl2')?.status).toBe('exact');
+        expect(report.entry('gpu.decisions')?.status).toBe('exact');
+        expect(report.entry('gpu.decisions.featureStatus.trees_in_viz')).toMatchObject({
+          status: 'exact',
+          observed: 'disabled_off',
+          verifiedBy: ['probe'],
+        });
+        // The video answers: read back in the session (page against isolated world) and in the capture.
+        for (const api of ['decodingInfo', 'encodingInfo', 'videoDecoderConfig', 'videoEncoderConfig']) {
+          const e = report.entry(`gpu.video.${api}`);
+          expect(e?.mechanism, api).toBe('script-override');
+          expect(e?.verifiedBy, api).toEqual(['probe']);
+          if (e?.status === 'approximate') expect(e.reason?.code, api).toBe('host-limited');
+          else expect(e?.status, api).toBe('reported');
+        }
+        const enc = report.entry('gpu.video.videoEncoderConfig')?.observed as Record<string, unknown> | undefined;
+        expect(enc?.['hevc:prefer-hardware']).toBe(false);
         expect(report.entry('gpu.webgl.unmaskedRenderer')).toMatchObject({ status: 'exact', basis: 'inferred' });
         expect(report.entry('gpu.ref')?.status).not.toBe('exact');
       },
@@ -751,8 +778,8 @@ describe.skipIf(!E2E || !existsSync(DEVICELAB_CHROMIUM))(
   'e2e: video answers lowered to the part on a browser that answers more (devicelab Chromium build, identity tier)',
   () => {
     // The build without `full.build`: a stock Chromium 159 to devicelab, so the identity tier and its GPU values
-    // script. Its own HEVC encode answers are true (the RTX 5080 suite above sees them as capture mismatches); the
-    // RTX 5070 Ti part, measured on Edge, has them false. The script asks the browser and lowers its answer.
+    // script. Its own HEVC encode answers are true; the RTX 5070 Ti part, measured on Edge, has them false. The
+    // script asks the browser and lowers its answer (the native tier above installs the same video answers).
     const profile = {
       id: 'e2e-win11-chromium-rtx5070ti-identity',
       extends: 'example-win11-chromium-base',

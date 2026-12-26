@@ -458,4 +458,55 @@ describe('session: video capability answers read back (identity tier, fake brows
       await s.close();
     }
   });
+
+  it('devicelab build (native tier): the page reads the part answers lowered from the build answers', async () => {
+    const native = { build: 'devicelab-chromium' as const };
+    const planned = planLaunch(win11EdgeProfile(), { host: windowsHostOther, ...native });
+    const requestedNative = (api: string) =>
+      structuredClone(planned.entries.find((x) => x.field === `gpu.video.${api}`)?.requested) as Record<
+        string,
+        unknown
+      >;
+    const decodingInfo = requestedNative('decodingInfo');
+    const encodingInfo = requestedNative('encodingInfo');
+    const videoDecoderConfig = requestedNative('videoDecoderConfig');
+    const videoEncoderConfig = requestedNative('videoEncoderConfig');
+    // The build answers HEVC hardware encode itself; the part says not, and the script lowers the page's answer.
+    const buildEncoder = { ...videoEncoderConfig, 'hevc:prefer-hardware': true };
+    const { s, browser, r } = await session(
+      win11EdgeProfile(),
+      {
+        product: 'Chrome/159.0.8154.112',
+        gpu: {
+          page: { video: { decodingInfo, encodingInfo, videoDecoderConfig, videoEncoderConfig } },
+          host: { video: { decodingInfo, encodingInfo, videoDecoderConfig, videoEncoderConfig: buildEncoder } },
+        },
+      },
+      native,
+    );
+    try {
+      expect(browser.spec.args).toContain('--disable-features=TreesInViz');
+      const doc = AppliedReport.parse(r);
+      expect(doc.engine.gpu?.tier).toBe('native');
+      for (const api of ['decodingInfo', 'encodingInfo', 'videoDecoderConfig', 'videoEncoderConfig']) {
+        expect(doc.entries[`gpu.video.${api}`], api).toMatchObject({
+          status: 'reported',
+          mechanism: 'script-override',
+          verifiedBy: ['probe'],
+        });
+        expect(doc.evidence.find((e) => e.subject === `gpu.video.${api}`)?.match, api).toBe(true);
+      }
+      const enc = doc.entries['gpu.video.videoEncoderConfig']?.observed as Record<string, unknown> | undefined;
+      expect(enc?.['hevc:prefer-hardware']).toBe(false);
+      // Planned exact on the feature switch; nothing in the session reads chrome://gpu, so no evidence yet.
+      expect(doc.entries['gpu.decisions.featureStatus.trees_in_viz']).toMatchObject({
+        expected: 'exact',
+        mechanism: 'native-hook',
+        status: 'approximate',
+        reason: { code: 'no-evidence' },
+      });
+    } finally {
+      await s.close();
+    }
+  });
 });

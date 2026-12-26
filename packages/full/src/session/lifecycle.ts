@@ -271,7 +271,8 @@ export async function startSession(plan: LaunchPlan, opts: SessionOptions): Prom
           deviceProbeWarning = `device read-back on the probe origin failed: ${(e as Error).message}`;
         }
       }
-      // The identity tier's GPU values: what the page reads, against the browser's own values (gpu-readback.ts).
+      // The GPU values script (identity tier; native tier: video answers only): what the page reads, against the
+      // browser's own values (gpu-readback.ts).
       // Read on devicelab's https probe origin: a new document (the script runs before any page script there) in a
       // secure context, so WebGPU is exposed as on a site.
       if (plan.gpu.overlay && plan.gpu.overlay.readback.length > 0) {

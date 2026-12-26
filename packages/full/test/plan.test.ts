@@ -695,9 +695,57 @@ describe('planLaunch: the identity tier installs the @devicelab/graphics GPU val
     expect(plan.gpu.overlay?.readback).toContain('gpu.webgl.unmaskedRenderer');
   });
 
-  it('is not planned for Firefox or the devicelab Chromium build', () => {
+  it('on the devicelab Chromium build installs only the video answers, read back as on the identity tier', () => {
     const native = planLaunch(win11EdgeProfile(), { host: windowsHostOther, build: 'devicelab-chromium' });
-    expect(native.gpu.overlay).toBeUndefined();
-    expect(native.cdp.some((c) => c.method === 'Page.addScriptToEvaluateOnNewDocument')).toBe(false);
+    expect(native.gpu.tier).toBe('native');
+    const apis = ['decodingInfo', 'encodingInfo', 'videoDecoderConfig', 'videoEncoderConfig'];
+    const fields = apis.map((a) => `gpu.video.${a}`);
+    expect(native.gpu.overlay?.fields).toEqual(fields);
+    expect(native.gpu.overlay?.readback).toEqual(fields);
+    expect(native.gpu.overlay?.sampleFormats).toEqual({});
+    expect(Object.keys(native.gpu.overlay?.mediaKeys ?? {}).sort()).toEqual(apis);
+    expect(
+      native.scriptOverlay
+        .map((o) => o.field)
+        .filter((f) => f.startsWith('gpu.'))
+        .sort(),
+    ).toEqual(fields);
+    const add = native.cdp.filter((c) => c.method === 'Page.addScriptToEvaluateOnNewDocument');
+    expect(add).toHaveLength(1);
+    expect(add[0]?.fields).toEqual(fields);
+    expect(add[0]?.params.source).toMatch(/MediaCapabilities/);
+    expect(native.cdp.find((c) => c.method === 'Runtime.evaluate' && c.realms?.includes('worker'))?.fields).toEqual(
+      fields,
+    );
+    for (const api of apis) {
+      const e = entry(native, `gpu.video.${api}`);
+      expect(e, api).toMatchObject({ mechanism: 'script-override', expected: 'reported' });
+      expect(e.delegatedTo, api).toBeUndefined();
+      expect(e.note, api).toMatch(/lowered, never raised/);
+      expect(e.note, api).toMatch(/WebGL and WebGPU values from the build itself/);
+    }
+    // The WebGL and WebGPU values stay the build's: no overlay value, the identity strings planned on the switch.
+    expect(native.scriptOverlay.some((o) => /^gpu\.(webgl|webgpu)/.test(o.field))).toBe(false);
+    expect(entry(native, 'gpu.webgl.unmaskedRenderer')).toMatchObject({
+      mechanism: 'switch',
+      via: 'switch:--envbuild-gpu-profile',
+    });
+    expect(native.entries.some((e) => e.field.startsWith('gpu.webgl.params.'))).toBe(false);
+    // trees_in_viz from the profile's decisions, through the feature switch.
+    expect(native.args).toContain('--disable-features=TreesInViz');
+    expect(entry(native, 'gpu.decisions.featureStatus.trees_in_viz')).toMatchObject({
+      requested: 'disabled_off',
+      mechanism: 'switch',
+      expected: 'exact',
+    });
+    expect(native.warnings.filter((w) => /disable-features|CDP /.test(w))).toEqual([]);
+  });
+
+  it('is not planned for Firefox', () => {
+    const firefox = planLaunch(win11EdgeProfile({ browser: { name: 'firefox', version: 'stable' } }), {
+      host: windowsHostOther,
+    });
+    expect(firefox.gpu.overlay).toBeUndefined();
+    expect(firefox.cdp.some((c) => c.method === 'Page.addScriptToEvaluateOnNewDocument')).toBe(false);
   });
 });

@@ -371,6 +371,54 @@ describe('applyCaptureEvidence (report rules)', () => {
     expect(doc.captures?.[0]?.evidence).toHaveLength(4);
   });
 
+  it('compares each planned feature status on its own; the decisions group covers the whole map', async () => {
+    const statuses = (treesInViz: string) => ({ gpu_compositing: 'enabled', trees_in_viz: treesInViz });
+    const expected = statuses('disabled_off');
+    const doc = await nativeDoc();
+    expect(doc.entries['gpu.decisions.featureStatus.trees_in_viz']).toMatchObject({
+      requested: 'disabled_off',
+      status: 'approximate',
+      reason: { code: 'no-evidence' },
+    });
+    applyCaptureEvidence(doc, {
+      capture,
+      compare: compared([field('decisions.featureStatus', 'match', { expected, actual: expected })]),
+    });
+    expect(doc.entries['gpu.decisions.featureStatus.trees_in_viz']).toMatchObject({
+      status: 'exact',
+      observed: 'disabled_off',
+      verifiedBy: ['probe'],
+    });
+    expect(doc.evidence.find((r) => r.subject === 'gpu.decisions.featureStatus.trees_in_viz')).toMatchObject({
+      expected: 'disabled_off',
+      observed: 'disabled_off',
+      match: true,
+    });
+    // The build's own status (the field trial testing config's TreesInViz): a mismatch, never exact.
+    const other = await nativeDoc();
+    applyCaptureEvidence(other, {
+      capture,
+      compare: compared([field('decisions.featureStatus', 'mismatch', { expected, actual: statuses('enabled_on') })]),
+    });
+    expect(other.entries['gpu.decisions.featureStatus.trees_in_viz']).toMatchObject({
+      status: 'approximate',
+      reason: { code: 'readback-mismatch' },
+      observed: 'enabled_on',
+    });
+    expect(other.entries['gpu.decisions']?.status).toBe('approximate');
+    // An entry that asks for something else than the record's status (a list outcome) gets no evidence from it.
+    const listOutcome = await nativeDoc();
+    const e = listOutcome.entries['gpu.decisions.featureStatus.trees_in_viz'];
+    if (!e) throw new Error('no trees_in_viz entry');
+    e.requested = 'blocklisted';
+    applyCaptureEvidence(listOutcome, {
+      capture,
+      compare: compared([field('decisions.featureStatus', 'match', { expected, actual: expected })]),
+    });
+    expect(e.evidence).toBeUndefined();
+    expect(e.status).toBe('approximate');
+  });
+
   it('lowers an exact entry on a mismatch and keeps reported or unsupported statuses', async () => {
     const doc = await nativeDoc();
     const renderer = doc.entries['gpu.webgl.unmaskedRenderer'];
@@ -433,6 +481,15 @@ describe('applyCaptureEvidence (report rules)', () => {
     ]);
     expect(reportFieldsFor('media.decodingInfo', perApi, 'edge')).toEqual([{ field: 'gpu.video.capabilities' }]);
     expect(reportFieldsFor('spec.tmus', entries, 'edge')).toEqual([]);
+    // Feature statuses: the decisions group, and each feature that has its own entry.
+    const withStatus = { ...entries, 'gpu.decisions': 1, 'gpu.decisions.featureStatus.trees_in_viz': 1 };
+    expect(reportFieldsFor('decisions.featureStatus', withStatus, 'chromium')).toEqual([
+      { field: 'gpu.decisions' },
+      { field: 'gpu.decisions.featureStatus.trees_in_viz', key: 'trees_in_viz' },
+    ]);
+    expect(reportFieldsFor('decisions.driverBugWorkarounds', withStatus, 'chromium')).toEqual([
+      { field: 'gpu.decisions' },
+    ]);
   });
 });
 

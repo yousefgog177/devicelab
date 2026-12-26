@@ -384,13 +384,14 @@ export function compareSessionCapture(
  * Report entries a dataset field path belongs to, most specific first: `webgl2.params.MAX_SAMPLES` ->
  * `gpu.webgl2.params.MAX_SAMPLES`, else `gpu.webgl2.params`, else `gpu.webgl2`. The masked vendor/renderer pair goes
  * to `gpu.webgl.vendor` and `gpu.webgl.renderer` (element 0 and 1). Per-browser media fields count only for the capture's
- * browser.
+ * browser. `decisions.featureStatus` also goes to each `gpu.decisions.featureStatus.<feature>` entry (`key`: that
+ * feature's status alone).
  */
 export function reportFieldsFor(
   datasetPath: string,
   entries: Readonly<Record<string, unknown>>,
   browser: string,
-): { field: string; index?: number }[] {
+): { field: string; index?: number; key?: string }[] {
   const first = (...candidates: string[]) => {
     const f = candidates.find((c) => c in entries);
     return f === undefined ? [] : [{ field: f }];
@@ -414,6 +415,14 @@ export function reportFieldsFor(
   if (head === 'webgl1') return walkUp('gpu.webgl', rest);
   if (head === 'webgl2') return walkUp('gpu.webgl2', rest);
   if (head === 'webgpu') return walkUp('gpu.webgpu', rest);
+  if (datasetPath === 'decisions.featureStatus') {
+    const prefix = 'gpu.decisions.featureStatus.';
+    const perFeature = Object.keys(entries)
+      .filter((f) => f.startsWith(prefix))
+      .sort()
+      .map((field) => ({ field, key: field.slice(prefix.length) }));
+    return [...walkUp('gpu.decisions', rest), ...perFeature];
+  }
   if (head === 'decisions') return walkUp('gpu.decisions', rest);
   if (head === 'media') {
     // `media.<name>@<browser>[+<browser>]` is one browser's value; without `@` it is every browser's. Each video API
@@ -483,7 +492,7 @@ export function applyCaptureEvidence(
   const groups = new Map<string, Part[]>();
   for (const r of c.fields) {
     if (r.scope !== 'profile') continue;
-    for (const { field, index } of reportFieldsFor(r.path, doc.entries, browser)) {
+    for (const { field, index, key } of reportFieldsFor(r.path, doc.entries, browser)) {
       let part: Part = {
         path: r.path,
         status: r.status,
@@ -497,6 +506,17 @@ export function applyCaptureEvidence(
         const a = Array.isArray(r.actual) ? r.actual[index] : undefined;
         const status = COMPARED.has(r.status) ? (same(e, a) ? 'match' : 'mismatch') : r.status;
         part = { path: `${r.path}[${index}]`, status, expected: e, actual: a };
+      }
+      if (key !== undefined) {
+        // one feature of the status map: compared on its own, when the entry asks for the status the record has (the
+        // identity tier's per-feature entries request list outcomes such as `blocklisted`, not reported statuses)
+        const of = (v: unknown) =>
+          v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>)[key] : undefined;
+        const e = of(r.expected);
+        if (e === undefined || !same(e, (doc.entries[field] as ReportEntry | undefined)?.requested)) continue;
+        const a = of(r.actual);
+        const status = COMPARED.has(r.status) ? (same(e, a) ? 'match' : 'mismatch') : r.status;
+        part = { path: `${r.path}.${key}`, status, expected: e, actual: a ?? null };
       }
       groups.set(field, [...(groups.get(field) ?? []), part]);
     }

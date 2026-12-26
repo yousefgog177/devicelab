@@ -343,8 +343,93 @@ describe('planGpuMechanisms (the @devicelab/full entry point)', () => {
       tier: 'native',
     });
     expect(plan.tier).toBe('native');
-    expect(plan.switches.map((s) => s.name)).toEqual(['use-angle', 'envbuild-gpu-profile']);
+    expect(plan.switches.map((s) => s.name)).toEqual(['use-angle', 'envbuild-gpu-profile', 'disable-features']);
     expect(entry(plan, 'gpu.webgl')?.dataStatus).toBe('unverified');
+  });
+
+  it('native tier: the trees_in_viz feature status comes from the profile through the TreesInViz feature switch', () => {
+    const plan = (featureStatus?: string) => {
+      const p = part('nvidia-rtx-5080');
+      const fs = p.data.decisions?.d3d11?.featureStatus;
+      if (!fs) throw new Error('fixture part has feature statuses');
+      if (featureStatus === undefined) delete fs.trees_in_viz;
+      else fs.trees_in_viz = featureStatus;
+      return planGpuMechanisms({
+        profileGpu: { backend: 'd3d11', part: p },
+        hostGpu: undefined,
+        browser: { family: 'chromium', name: 'chromium', major: 159 },
+        os: 'windows',
+        tier: 'native',
+      });
+    };
+    const off = plan('disabled_off');
+    expect(off.args).toContain('--disable-features=TreesInViz');
+    expect(off.switches.find((s) => s.name === 'disable-features')?.fields).toEqual([
+      'gpu.decisions.featureStatus.trees_in_viz',
+    ]);
+    expect(entry(off, 'gpu.decisions.featureStatus.trees_in_viz')).toMatchObject({
+      requested: 'disabled_off',
+      mechanism: 'switch',
+      via: 'switch:--disable-features=TreesInViz',
+      expected: 'exact',
+    });
+    expect(entry(off, 'gpu.decisions.featureStatus.trees_in_viz')?.sources?.join(' ')).toMatch(/compositor_util\.cc/);
+    const on = plan('enabled_on');
+    expect(on.args).toContain('--enable-features=TreesInViz');
+    expect(on.args.some((a) => a.startsWith('--disable-features'))).toBe(false);
+    // A status the feature cannot give: reported unsupported, no switch.
+    const other = plan('unavailable_off');
+    expect(other.args.some((a) => /TreesInViz/.test(a))).toBe(false);
+    expect(entry(other, 'gpu.decisions.featureStatus.trees_in_viz')).toMatchObject({
+      expected: 'unsupported',
+      reason: { code: 'no-mechanism' },
+    });
+    // A part without the status: nothing planned.
+    const none = plan(undefined);
+    expect(none.args.some((a) => /TreesInViz/.test(a))).toBe(false);
+    expect(entry(none, 'gpu.decisions.featureStatus.trees_in_viz')).toBeUndefined();
+    // The identity tier (stock browsers) keeps the browser's own feature configuration.
+    const identity = planGpuMechanisms({
+      profileGpu: { backend: 'd3d11', part: part('nvidia-rtx-5080') },
+      hostGpu: undefined,
+      browser: { family: 'chromium', name: 'chromium', major: 159 },
+      os: 'windows',
+    });
+    expect(identity.args.some((a) => /TreesInViz/.test(a))).toBe(false);
+  });
+
+  it('native tier: the video answers go to the GPU values script (lowering only); no WebGL or WebGPU value does', () => {
+    const plan = planGpuMechanisms({
+      profileGpu: { backend: 'd3d11', part: part('nvidia-rtx-5080') },
+      hostGpu: undefined,
+      browser: { family: 'chromium', name: 'chromium', major: 159 },
+      os: 'windows',
+      tier: 'native',
+    });
+    const apis = ['decodingInfo', 'encodingInfo', 'videoDecoderConfig', 'videoEncoderConfig'];
+    expect(plan.scriptOverlay.map((o) => o.field).sort()).toEqual(apis.map((a) => `gpu.video.${a}`));
+    for (const api of apis) {
+      const e = entry(plan, `gpu.video.${api}`);
+      expect(e, api).toMatchObject({ mechanism: 'script-override', expected: 'reported', basis: 'inferred' });
+      expect(e?.requested, api).toEqual(part('nvidia-rtx-5080').data.video?.[api]);
+    }
+    const enc = plan.scriptOverlay.find((o) => o.field === 'gpu.video.videoEncoderConfig')?.value as Record<
+      string,
+      unknown
+    >;
+    expect(enc['hevc:prefer-hardware']).toBe(false);
+    // Not visible to pages: the host's video engine.
+    expect(entry(plan, 'gpu.video.systemInfoVideoDecoding')?.mechanism).toBe('host');
+    // A host part with the same answers: the browser default, read back, no script value.
+    const same = planGpuMechanisms({
+      profileGpu: { backend: 'd3d11', part: part('nvidia-rtx-5080') },
+      hostGpu: { vendorId: '0x10de', deviceId: '0x2c05', part: part('nvidia-rtx-5070-ti') },
+      browser: { family: 'chromium', name: 'chromium', major: 159 },
+      os: 'windows',
+      tier: 'native',
+    });
+    expect(same.scriptOverlay).toEqual([]);
+    expect(entry(same, 'gpu.video.encodingInfo')).toMatchObject({ mechanism: 'browser-default', expected: 'exact' });
   });
 
   it('native tier: plans the WebGL identity strings for read-back, exact with the switch as mechanism', () => {
@@ -364,7 +449,8 @@ describe('planGpuMechanisms (the @devicelab/full entry point)', () => {
       basis: 'inferred',
     });
     expect(entry(plan, 'gpu.webgl.unmaskedVendor')?.requested).toBe('Google Inc. (NVIDIA)');
-    // No script overlay in the native tier: the build reports the values itself.
+    // No WebGL or WebGPU script value in the native tier: the build reports them itself (the host part has the
+    // profile's video answers, so none of those either).
     expect(plan.scriptOverlay).toEqual([]);
   });
 

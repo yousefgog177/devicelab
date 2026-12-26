@@ -9,7 +9,9 @@
  *
  * `hardware` tier: the host has the profile's GPU and driver; only the backend is selected.
  * `native` tier: the devicelab Chromium build reads the profile at the source (research/gpu-dataset/chromium-patches);
- * this module only builds its --envbuild-gpu-profile payload (see CHROMIUM_GPU_PROFILE_SWITCH).
+ * this module builds its --envbuild-gpu-profile payload (see CHROMIUM_GPU_PROFILE_SWITCH), and plans what the build does
+ * not take from the profile but a supported mechanism gives: the video capability answers of the overlay (lowering
+ * only) and feature statuses set by a base::Feature switch.
  */
 import { type AngleBackendFeatureDiff, type AngleBackendSubject, angleBackendFeatureDiff } from './angle-backends.js';
 import { type AngleFeatureDiff, angleD3D11FeatureDiff } from './angle-features.js';
@@ -143,7 +145,10 @@ export interface GpuMechanismPlan {
   tier: GpuTier;
   switches: SwitchSpec[];
   entries: PlanEntry[];
-  /** Values @devicelab/instrumentation installs in every realm (identity tier only), already clamped to the host. */
+  /**
+   * Values @devicelab/instrumentation installs in every realm, already clamped to the host: the identity tier's, and
+   * on the native tier the video capability answers only.
+   */
   scriptOverlay: ScriptOverlayValue[];
   /** Browser preferences (Firefox `webgl.override-unmasked-*`). */
   preferences: Record<string, string>;
@@ -1596,6 +1601,58 @@ export function nativeTierSwitch(profile: NativeTierProfile): SwitchSpec {
   };
 }
 
+/**
+ * Feature statuses that Chromium reports straight from a base::Feature (content/browser/gpu/compositor_util.cc), with
+ * no GPU list or GPU process involved: `--enable-features` / `--disable-features` turn the feature itself on or off, so
+ * the reported status is what the browser then does. `trees_in_viz` reads `features::kTreesInViz` (cc/base/features.cc,
+ * disabled by default at 159); a development build such as devicelab's applies fieldtrial_testing_config.json, which
+ * enables it on Windows, while the profile's browser reported it off.
+ */
+const FEATURE_FLAG_STATUS: Record<string, { feature: string; on: string; off: string }> = {
+  trees_in_viz: { feature: 'TreesInViz', on: 'enabled_on', off: 'disabled_off' },
+};
+
+/** Native tier: the profile's feature statuses that a base::Feature switch sets (FEATURE_FLAG_STATUS). */
+function planNativeFeatureFlags(
+  b: PlanBuilder,
+  featureStatus: Record<string, string> | undefined,
+  options: PlanOptions,
+): void {
+  if (!featureStatus) return;
+  const sources = [
+    `chromium/src content/browser/gpu/compositor_util.cc @ ${options.chromium ?? chromiumLists().tag}`,
+    `chromium/src cc/base/features.cc @ ${options.chromium ?? chromiumLists().tag}`,
+  ];
+  for (const [name, flag] of Object.entries(FEATURE_FLAG_STATUS)) {
+    const st = featureStatus[name];
+    if (st === undefined) continue;
+    const field = `gpu.decisions.featureStatus.${name}`;
+    const sw = st === flag.on ? 'enable-features' : st === flag.off ? 'disable-features' : undefined;
+    if (!sw) {
+      b.entry({
+        field,
+        requested: st,
+        mechanism: 'none',
+        via: 'none',
+        expected: 'unsupported',
+        reason: why('no-mechanism', `the ${flag.feature} feature gives only ${flag.on} or ${flag.off}`),
+        sources,
+      });
+      continue;
+    }
+    b.addSwitch({ name: sw, value: flag.feature, fields: [field] });
+    b.entry({
+      field,
+      requested: st,
+      mechanism: 'switch',
+      via: `switch:--${sw}=${flag.feature}`,
+      expected: 'exact',
+      note: `the ${flag.feature} feature is turned ${sw === 'enable-features' ? 'on' : 'off'} in the browser itself (a command-line feature override takes precedence over field trial configurations); the reported status follows from it`,
+      sources,
+    });
+  }
+}
+
 export function planNativeTier(profile: GpuSubject, host: GpuSubject, options: PlanOptions = {}): GpuMechanismPlan {
   if (!profile.part) throw new Error('planNativeTier: the profile GPU needs its part');
   const b = new PlanBuilder();
@@ -1675,7 +1732,17 @@ export function planNativeTier(profile: GpuSubject, host: GpuSubject, options: P
       cross,
       chromiumLists(options.chromium ?? chromiumLists().tag).workaroundNames,
     );
-  planPhysical(b, !!(host.part || host.pci) && sameHardware(profile, host), undefined, undefined);
+  planNativeFeatureFlags(b, profile.part.data.decisions?.[pkey]?.featureStatus, options);
+  // Video capability answers: the build's hooks do not cover MediaCapabilities or WebCodecs, so the GPU values
+  // script answers them as on the identity tier (lowering only, ADR 0008); the WebGL and WebGPU values are the
+  // build's own, so this tier plans no other overlay value.
+  planPhysical(
+    b,
+    !!(host.part || host.pci) && sameHardware(profile, host),
+    profile.part.data.video,
+    host.part?.data.video,
+    options.browserName,
+  );
   annotateBasis(b.entries, profile.part, pkey, 'chromium', 'chromium');
   return finish(b, 'native', { decisions: identity.decisions, verified: !!host.part });
 }
