@@ -469,7 +469,7 @@ describe('prepareWindowsJob.launch with an injected helper', () => {
 });
 
 describe('not applied off Windows', () => {
-  it('Linux: the cgroup scope plan is not executed', async () => {
+  it('Linux: the Windows job executor leaves a cgroup scope plan to the Linux executor', async () => {
     const plan = planResources(
       { logicalProcessors: 4, enforceGB: 2 },
       { os: 'linux', logicalProcessors: 8, memoryGB: 16, cgroupDelegation: true },
@@ -489,7 +489,9 @@ describe('not applied off Windows', () => {
       ['performance.cores', 'cgroup:cpuset.cpus', 'unsupported', 'not-applied'],
       ['memory.enforceGB', 'cgroup:memory.max', 'unsupported', 'not-applied'],
     ]);
-    expect(h.results[0]?.reason?.detail).toMatch(/cgroup scope plan is data and is not executed/);
+    expect(h.results[0]?.reason?.detail).toMatch(
+      /does not apply a Linux plan; the cgroup scope is applied by prepareLinuxScope/,
+    );
     expect(notAppliedResults(plan, 'linux')).toEqual(h.results);
   });
 

@@ -1,8 +1,8 @@
 /**
  * Windows job object executor: starts a process inside a job object, or puts a running one (by PID) into it, with the limits a
  * {@link ResourcePlan}'s Windows part describes (plans/04-full-engine.md section 11.3), reads them back, and returns
- * one result per limit with an ADR 0010 status and reason. This is the only module of @devicelab/perf that changes the
- * system; everything else stays data.
+ * one result per limit with an ADR 0010 status and reason. With the Linux executor (linux-scope.ts) it is one of the two
+ * modules of @devicelab/perf that change the system; everything else stays data.
  *
  * How: a child Windows PowerShell process compiles a small C# P/Invoke helper with `Add-Type`
  * (windows-job-helper.ts) and calls `CreateJobObjectW`, `SetInformationJobObject` (`JobObjectExtendedLimitInformation`:
@@ -32,8 +32,8 @@
  * process exits. `release()` therefore frees nothing in the kernel: it stops the helper.
  *
  * Not applied by this executor (reported `unsupported` / `not-applied`): processor-group affinity on hosts with more
- * than 64 logical processors (`JobObjectGroupInformationEx`), the disk rate (`SetIoRateControlInformationJobObject`),
- * and the Linux cgroup scope (the plan exists; it is not executed). macOS has no resource container here.
+ * than 64 logical processors (`JobObjectGroupInformationEx`) and the disk rate (`SetIoRateControlInformationJobObject`).
+ * The Linux cgroup scope has its own executor (linux-scope.ts). macOS has no resource container here.
  */
 import { spawn } from 'node:child_process';
 import path from 'node:path';
@@ -43,8 +43,12 @@ import { reason } from './plan.js';
 import type { ResourcePlan, WindowsJobPlan } from './resources.js';
 import { encodedHelperCommand, HELPER_SOURCE } from './windows-job-helper.js';
 
-export type JobLimitKind =
-  'affinity' | 'group-affinity' | 'job-memory' | 'process-memory' | 'cpu-rate' | 'io-rate' | 'cgroup';
+/** Limits of the Windows job object. */
+export type WindowsLimitKind = 'affinity' | 'group-affinity' | 'job-memory' | 'process-memory' | 'cpu-rate' | 'io-rate';
+/** Limits of the Linux cgroup (linux-scope.ts), named after the cgroup v2 file read back. */
+export type CgroupLimitKind = 'cpuset' | 'memory-max' | 'cpu-max' | 'io-max';
+/** `cgroup`: a limit of a plan no executor applied here (results of {@link notAppliedResults}). */
+export type JobLimitKind = WindowsLimitKind | CgroupLimitKind | 'cgroup';
 
 /** One limit's outcome. `exact` only when the read-back matches what was requested. */
 export interface JobLimitResult {
@@ -97,6 +101,8 @@ export interface OutsideProcess {
   /** `assign` / `open-process` for a child the PID path could not assign. */
   stage?: string;
   error?: number;
+  /** Linux: the cgroup the process is in (`/proc/<pid>/cgroup`). */
+  cgroup?: string;
 }
 
 /**
@@ -214,7 +220,7 @@ const RATE_HARD_CAP = 0x4;
 const ERROR_ACCESS_DENIED = 5;
 const ERROR_INVALID_PARAMETER = 87;
 
-const FIELD: Record<Exclude<JobLimitKind, 'cgroup'>, { field: string; via: string }> = {
+const FIELD: Record<WindowsLimitKind, { field: string; via: string }> = {
   affinity: { field: 'performance.cores', via: 'job:JOB_OBJECT_LIMIT_AFFINITY' },
   'group-affinity': { field: 'performance.cores', via: 'job:JobObjectGroupInformationEx' },
   'job-memory': { field: 'memory.enforceGB', via: 'job:JOB_OBJECT_LIMIT_JOB_MEMORY' },
@@ -224,13 +230,13 @@ const FIELD: Record<Exclude<JobLimitKind, 'cgroup'>, { field: string; via: strin
 };
 
 const result = (
-  limit: Exclude<JobLimitKind, 'cgroup'>,
+  limit: WindowsLimitKind,
   requested: unknown,
   status: JobLimitResult['status'],
   extra: Partial<JobLimitResult> = {},
 ): JobLimitResult => ({ limit, ...FIELD[limit], requested, status, ...extra });
 
-const notApplied = (limit: Exclude<JobLimitKind, 'cgroup'>, requested: unknown, detail: string): JobLimitResult =>
+const notApplied = (limit: WindowsLimitKind, requested: unknown, detail: string): JobLimitResult =>
   result(limit, requested, 'unsupported', { reason: reason('not-applied', detail) });
 
 const isMask = (m: string) => /^0x[0-9a-f]{1,16}$/i.test(m) && BigInt(m) !== 0n;
@@ -496,7 +502,7 @@ function describeOutside(list: OutsideProcess[]): string {
  * `unsupported` with the Win32 cause when not set.
  */
 export function mapJobResults(request: JobRequest, out: HelperOutput, check?: JobTreeCheck): JobLimitResult[] {
-  const wanted: Array<[Exclude<JobLimitKind, 'cgroup'>, unknown]> = [];
+  const wanted: Array<[WindowsLimitKind, unknown]> = [];
   if (request.affinityMask !== undefined) wanted.push(['affinity', request.affinityMask]);
   if (request.jobMemoryLimitBytes !== undefined) wanted.push(['job-memory', request.jobMemoryLimitBytes]);
   if (request.processMemoryLimitBytes !== undefined) wanted.push(['process-memory', request.processMemoryLimitBytes]);
@@ -573,7 +579,7 @@ export function notAppliedResults(plan: ResourcePlan, platform: NodeJS.Platform)
   }
   const detail =
     plan.host === 'linux'
-      ? 'the executor applies Windows job objects only; the Linux cgroup scope plan is data and is not executed'
+      ? 'the Windows job executor does not apply a Linux plan; the cgroup scope is applied by prepareLinuxScope'
       : 'macOS sessions use per-session VMs (plans/04 section 11.4); nothing to apply here';
   return plan.entries
     .filter((e) => e.mechanism === 'host' || (plan.host === 'macos' && e.field !== 'cpu.hardwareConcurrency'))

@@ -8,9 +8,12 @@
  *
  * Nothing in this module runs a command or changes the system by default: every `PlannedCommand` has
  * `executed: false`. With launch's opt-in `perf: { apply: true }`, {@link perfContainer} starts the browser inside the
- * plan's Windows job object (cores, memory, CPU rate cap) through @devicelab/perf's `prepareWindowsJob` (assignment by
- * PID is the fallback) and the report carries the read-back per limit. Host facts come from what launch already knows (the planning host, `node:os`); inputs nobody supplied (core-type sets,
- * cgroup delegation, elevation, the session disk) are left undefined so the plan marks them `unknown-input`.
+ * plan's resource container and the report carries the read-back per limit: on Windows the job object (cores, memory,
+ * CPU rate cap) through @devicelab/perf's `prepareWindowsJob` (assignment by PID is the fallback); on Linux a cgroup v2
+ * scope (a transient systemd user scope, or a child cgroup of a delegated subtree) through `prepareLinuxScope`, or
+ * `unsupported` with the host's reason when neither is available. Host facts come from what launch already knows (the
+ * planning host, `node:os`); inputs nobody supplied (core-type sets, cgroup delegation, elevation, the session disk)
+ * are left undefined so the plan marks them `unknown-input`.
  */
 import { readFile } from 'node:fs/promises';
 import os from 'node:os';
@@ -18,6 +21,7 @@ import path from 'node:path';
 import { createInterface } from 'node:readline';
 import { type BrowserProcess, type HostInfo, nodeLauncher, type ResourceContainer } from '@devicelab/full';
 import {
+  DELEGATION_UNCHECKED,
   type GpuClockHost,
   type GpuClockPlan,
   type GpuClockTarget,
@@ -29,14 +33,20 @@ import {
   type JobTreeCheck,
   type JobVia,
   type LaunchedProcess,
+  type LinuxHostDetection,
+  type LinuxScopeHandle,
+  type LinuxScopeMechanism,
+  type LinuxScopeOptions,
   type PerfPlanEntry,
   type PlannedCommand,
   type PredictedMetric,
+  type PreparedLinuxScope,
   type PreparedWindowsJob,
   type ProfileResources,
   planGpuClocks,
   planResources,
   predictGpuPerf,
+  prepareLinuxScope,
   prepareWindowsJob,
   type ResourcePlan,
   type WindowsJobHandle,
@@ -375,13 +385,19 @@ export type PerfPhase = 'planned' | 'session';
 
 /** What launch's opt-in executor (`perf: { apply: true }`) did for the session. */
 export interface PerfApplied {
-  /** The job handle with one result per limit; undefined when the browser process had no PID. */
+  /** Windows: the job handle with one result per limit; undefined when the browser process had no PID. */
   job?: WindowsJobHandle;
+  /** Linux: the cgroup handle with one result per limit. */
+  scope?: LinuxScopeHandle;
   /** ISO time of the assignment. */
   at?: string;
-  /** Why the browser was not started inside the job (it was assigned by PID instead). */
+  /** Why the browser was not started inside the job or cgroup (it was started normally instead). */
   launchFallback?: string;
 }
+
+/** The handle of whichever executor ran (the Windows job or the Linux cgroup). */
+const executorHandle = (applied: PerfApplied | undefined): WindowsJobHandle | LinuxScopeHandle | undefined =>
+  applied?.job ?? applied?.scope;
 
 /** Report fields a job limit (or the Linux cgroup scope) serves; other host entries (GPU clocks) are not applied. */
 const JOB_FIELDS = new Set(['performance.cores', 'memory.enforceGB', 'performance.cpuThrottle', 'storage.throughput']);
@@ -394,8 +410,9 @@ const evidenceId = (r: JobLimitResult) => `ev_perf_${r.limit}`;
  * read-back mismatch). Entries cite them by id; an entry is `exact` only with a matching record (ADR 0010 section 4).
  */
 export function perfEvidence(applied: PerfApplied | undefined, profileHash?: string): EvidenceRecord[] {
-  const job = applied?.job;
+  const job = executorHandle(applied);
   if (!job) return [];
+  const linux = applied?.job === undefined;
   return job.results
     .filter((r) => r.observed !== undefined && r.status !== 'unsupported')
     .map((r) => ({
@@ -403,8 +420,11 @@ export function perfEvidence(applied: PerfApplied | undefined, profileHash?: str
       kind: 'probe' as const,
       subject: r.field,
       ...(profileHash === undefined ? {} : { profileHash }),
-      engineConfig: { executor: '@devicelab/perf applyWindowsJob', via: r.via },
-      realms: ['host:job-object'],
+      engineConfig: {
+        executor: linux ? '@devicelab/perf prepareLinuxScope' : '@devicelab/perf applyWindowsJob',
+        via: r.via,
+      },
+      realms: [linux ? 'host:cgroup' : 'host:job-object'],
       expected: r.requested,
       observed: r.observed,
       match: r.status === 'exact',
@@ -417,13 +437,15 @@ function appliedStatus(
   e: PerfPlanEntry,
   applied: PerfApplied,
 ): Pick<ReportEntry, 'status' | 'reason' | 'observed' | 'evidence' | 'verifiedBy' | 'note' | 'deviation'> {
-  if (!applied.job) {
+  const handle = executorHandle(applied);
+  if (!handle) {
     return {
       status: 'unsupported',
       reason: { code: 'not-applied', detail: 'perf.apply: the browser process has no PID; no job was applied' },
     };
   }
-  const results = applied.job.results.filter((r) => r.field === e.field);
+  const linux = applied.job === undefined;
+  const results = handle.results.filter((r) => r.field === e.field);
   if (results.length === 0) {
     return {
       status: 'unsupported',
@@ -446,29 +468,44 @@ function appliedStatus(
       : `${off.limit}: set ${JSON.stringify(off.requested)}, read back ${JSON.stringify(off.observed)}`;
     return { status: 'approximate', ...(off.reason ? { reason: off.reason } : {}), ...proof, deviation };
   }
-  const cdp = e.via.endsWith('+cdp')
-    ? { note: 'the job CPU rate cap is set and read back; the CDP half (Emulation.setCPUThrottlingRate) is the engine' }
-    : {};
-  if (e.expected === 'exact') return { status: 'exact', ...proof, ...cdp };
-  if (e.expected === 'close') {
+  const what = linux ? 'cgroup' : 'job';
+  const notes = [
+    ...results.map((r) => r.note).filter((n): n is string => Boolean(n)),
+    ...(e.via.endsWith('+cdp')
+      ? [
+          `the ${linux ? 'cgroup cpu.max quota' : 'job CPU rate cap'} is set and read back; the CDP half (Emulation.setCPUThrottlingRate) is the engine`,
+        ]
+      : []),
+  ];
+  const cdp = notes.length ? { note: notes.join('; ') } : {};
+  // The plan could not know whether the cgroup controllers are delegated; the read-back that matched answers it.
+  const planned: ReportStatus =
+    linux && e.reason?.code === 'unknown-input' && e.reason.detail === DELEGATION_UNCHECKED
+      ? e.requested === 'calibrated'
+        ? 'close'
+        : 'exact'
+      : e.expected;
+  if (planned === 'exact') return { status: 'exact', ...proof, ...cdp };
+  if (planned === 'close') {
     return {
       status: 'approximate',
       reason: {
         code: 'no-evidence',
-        detail: 'the job limit is set and read back; the calibrated bound is not measured in this session',
+        detail: `the ${what} limit is set and read back; the calibrated bound is not measured in this session`,
       },
       ...proof,
       ...cdp,
     };
   }
-  return { status: e.expected, ...(e.reason ? { reason: e.reason } : {}), ...proof, ...cdp };
+  return { status: planned, ...(e.reason ? { reason: e.reason } : {}), ...proof, ...cdp };
 }
 
 /**
  * Report entries for the perf plan. Planned `exact` and `close` are `approximate` / `no-evidence` (nothing is read
  * back). In a session, host-mechanism entries are `unsupported` / `not-applied`, because launch() does not execute the
  * resource-shaping or clock commands by default (a grid agent does), unless `applied` is given (launch option
- * `perf: { apply: true }`): then the cores, memory, CPU rate and disk entries take the executor's per-limit results,
+ * `perf: { apply: true }`): then the cores, memory, CPU rate and disk entries take the executor's per-limit results
+ * (the Windows job or the Linux cgroup),
  * `exact` only when the planned status is `exact` and the read-back matched (with an `ev_perf_*` evidence id, see
  * {@link perfEvidence}). Predicted GPU metrics are `reported` in both phases.
  */
@@ -533,7 +570,17 @@ export function perfReportEntries(
 export interface PerfAppliedSummary {
   requested: true;
   applied: boolean;
+  /** Which executor ran: the Windows job object or the Linux cgroup. */
+  executor?: 'windows-job' | 'linux-cgroup';
   pid?: number;
+  /** Linux: how the browser got into a cgroup (a transient systemd user scope, or a child of a delegated cgroup). */
+  mechanism?: LinuxScopeMechanism;
+  /** Linux: the transient scope unit. */
+  unit?: string;
+  /** Linux: the browser's cgroup. */
+  cgroup?: string;
+  /** Linux: what the host offers (cgroup v2, user manager, delegated controllers). */
+  linuxHost?: LinuxHostDetection;
   /** How the browser got into the job: created inside it (`job-list`, `suspended-assign`) or assigned by PID. */
   via?: JobVia;
   results: JobLimitResult[];
@@ -547,11 +594,29 @@ export interface PerfAppliedSummary {
 }
 
 export function perfAppliedSummary(applied: PerfApplied): PerfAppliedSummary {
+  const scope = applied.job ? undefined : applied.scope;
+  if (scope) {
+    return {
+      requested: true,
+      applied: scope.applied,
+      executor: 'linux-cgroup',
+      pid: scope.pid,
+      ...(scope.mechanism ? { mechanism: scope.mechanism } : {}),
+      ...(scope.unit ? { unit: scope.unit } : {}),
+      ...(scope.cgroup ? { cgroup: scope.cgroup } : {}),
+      results: scope.results.map((r) => ({ ...r })),
+      ...(scope.check ? { check: structuredClone(scope.check) } : {}),
+      ...(scope.host ? { linuxHost: structuredClone(scope.host) } : {}),
+      lifetime: scope.lifetime,
+      notes: [...scope.notes],
+    };
+  }
   const job = applied.job;
   if (!job) return { requested: true, applied: false, results: [], notes: ['the browser process has no PID'] };
   return {
     requested: true,
     applied: job.applied,
+    executor: 'windows-job',
     pid: job.pid,
     ...(job.via ? { via: job.via } : {}),
     results: job.results.map((r) => ({ ...r })),
@@ -578,29 +643,45 @@ function browserProcess(p: LaunchedProcess): BrowserProcess {
   };
 }
 
+/** Options of the opt-in executors: the Windows job helper's, and the Linux cgroup executor's under `linux`. */
+export interface PerfExecutorOptions extends WindowsJobOptions {
+  linux?: LinuxScopeOptions;
+}
+
 /**
- * The resource container launch passes to @devicelab/full's session when `perf: { apply: true }`. The job helper
- * starts (and compiles) now; launch awaits `ready` before the session starts the browser. On Windows the container's
- * launcher has the helper create the browser suspended inside the job (stdio and the debugging pipe passed through),
- * so every child process inherits the job; when that fails, or when the session was given a launcher of its own, the
- * browser is started normally and `assign(pid)` applies the job by PID (children that already existed are assigned
- * when they can be). `verify()` (launch runs it before the session closes) checks every process of the browser's
- * tree: one outside the job makes the limits `approximate`. `dispose()` stops the helper; the job's limits end with
- * the browser's process tree.
+ * The resource container launch passes to @devicelab/full's session when `perf: { apply: true }`. The executor for the
+ * plan's host starts now (the Windows job helper compiles; the Linux executor detects cgroup v2, the user manager and
+ * delegation); launch awaits `ready` before the session starts the browser.
+ *
+ * Windows: the container's launcher has the helper create the browser suspended inside the job (stdio and the
+ * debugging pipe passed through), so every child process inherits the job; when that fails, or when the session was
+ * given a launcher of its own, the browser is started normally and `assign(pid)` applies the job by PID (children that
+ * already existed are assigned when they can be).
+ *
+ * Linux: the container's launcher starts the browser through `systemd-run --user --scope` (or `/bin/sh` moving itself
+ * into a child cgroup of a delegated subtree before exec), so every child process is in the cgroup. When no mechanism
+ * is available, or the start fails, the browser is started normally and its entries are `unsupported` with the reason
+ * (`host-limited`: cgroup v1, no user manager and no delegated subtree; `not-applied`: the start failed, or the session
+ * had its own launcher: a running process is not moved).
+ *
+ * `verify()` (launch runs it before the session closes) reads the limits back again and checks every process of the
+ * browser's tree: one outside the job or cgroup makes the limits `approximate`. `dispose()` stops the helper; the
+ * limits end with the browser's process tree.
  */
 export function perfContainer(
   plan: PerformancePlan,
-  opts: WindowsJobOptions = {},
+  opts: PerfExecutorOptions = {},
 ): {
   container: ResourceContainer;
   ready: Promise<void>;
   applied: () => PerfApplied;
   verify: () => Promise<void>;
 } {
+  const resources = plan.resources;
+  if (resources?.host === 'linux') return linuxContainer(resources, opts);
   const state: PerfApplied = {};
   let prepared: PreparedWindowsJob | undefined;
   let launchedPid: number | undefined;
-  const resources = plan.resources;
   if (resources) prepared = prepareWindowsJob(resources, opts);
   const job = prepared;
   const container: ResourceContainer = {
@@ -652,6 +733,54 @@ export function perfContainer(
     applied: () => state,
     verify: async () => {
       await state.job?.verify().catch(() => undefined);
+    },
+  };
+}
+
+/** The Linux half of {@link perfContainer}: the browser started inside the cgroup by @devicelab/perf's executor. */
+function linuxContainer(resources: ResourcePlan, opts: PerfExecutorOptions): ReturnType<typeof perfContainer> {
+  const state: PerfApplied = {};
+  let launchedPid: number | undefined;
+  const scope: PreparedLinuxScope = prepareLinuxScope(resources, {
+    ...(opts.platform === undefined ? {} : { platform: opts.platform }),
+    ...opts.linux,
+  });
+  const container: ResourceContainer = {
+    ...(scope.canLaunch
+      ? {
+          launcher: {
+            launch: async (spec) => {
+              const r = await scope.launch(spec);
+              if (r.ok) {
+                state.at = new Date().toISOString();
+                state.scope = r.handle;
+                launchedPid = r.process.pid;
+                return browserProcess(r.process);
+              }
+              state.launchFallback = r.error;
+              return nodeLauncher.launch(spec);
+            },
+          },
+        }
+      : {}),
+    assign: async (pid) => {
+      if (pid === launchedPid) return;
+      state.at = new Date().toISOString();
+      state.scope = await scope.apply(pid);
+      if (state.launchFallback)
+        state.scope.notes.unshift(`the browser was not started inside a cgroup (${state.launchFallback})`);
+    },
+    dispose: async () => {
+      scope.dispose();
+      await state.scope?.release();
+    },
+  };
+  return {
+    ready: scope.ready,
+    container,
+    applied: () => state,
+    verify: async () => {
+      await state.scope?.verify().catch(() => undefined);
     },
   };
 }

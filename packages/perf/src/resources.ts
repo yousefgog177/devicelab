@@ -205,6 +205,12 @@ const SRC_07_B = 'plans/07-performance.md#b2-full-mode-technique-core-confinemen
 const SRC_07_C = 'plans/07-performance.md#c2-full-mode-technique-a-hard-limit-on-the-browsers-process-tree';
 const SRC_07_A = 'plans/07-performance.md#a2-calibration';
 
+/**
+ * The reason detail of a Linux entry lowered only because cgroup delegation was not checked at planning time. The Linux
+ * executor (linux-scope.ts) answers that question when it applies the scope and reads it back.
+ */
+export const DELEGATION_UNCHECKED = 'cgroup delegation not checked (devicelab doctor)';
+
 /** memory.high as a share of memory.max (plans/07 C2: 90%; plans/04 section 11.2's example shows 7.5G of 8G). */
 export const MEMORY_HIGH_RATIO = 0.9;
 /** pids.max / TasksMax (plans/04 section 11.2). */
@@ -252,7 +258,7 @@ export function planResources(profile: ProfileResources, host: HostResources, id
       gate = {
         status: 'approximate',
         code: 'unknown-input',
-        detail: 'cgroup delegation not checked (devicelab doctor)',
+        detail: DELEGATION_UNCHECKED,
       };
     }
   }
