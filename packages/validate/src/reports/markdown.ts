@@ -10,6 +10,18 @@ const pct = (x: number | null | undefined) =>
   x === null || x === undefined ? 'not measured' : `${(100 * x).toFixed(1)}%`;
 const num = (x: number | null | undefined) => (x === null || x === undefined ? 'n/a' : x.toFixed(2));
 
+/** What the parity reports do not measure (reports/parity/README.md; the dashboard shows the same words). */
+export const PARITY_NOT_MEASURED =
+  'Not measured (score null, not 0 or 100): CSS and layout, rendering, events and timing, networking and storage, media and devices, and platform surface where no WPT report exists. P(p) therefore stays null for every profile; the partial score is 100·Σ v_a·Q_a / Σ v_a over the measured areas (ADR 6 weights) and is an indicator only, never the published score.';
+
+/** The four parity-bar statuses (ADR 6 §3), as reports/parity/README.md and the dashboard state them. */
+export const PARITY_BAR_STATUSES_TEXT =
+  'The ten conditions of ADR 6 §3 (1–7 from the plans, 8–10 added by the ADR), each with one of four statuses: **met** or **unmet** on an input that satisfies the ADR 6 definition; **not measurable** when the input exists but falls short of the definition (a suite below its minimum size, realms or retries missing, exclusions that cannot be bounded, fewer than 3 runs), with the measured values shown and never counted as met; **not measured** when there is no input, with the input it needs. A 100% condition with a failing check in its denominator is unmet, since measuring more cannot raise it to 100%. No profile meets the bar.';
+
+/** What the accuracy reports do not measure (reports/accuracy/README.md; the dashboard shows the same words). */
+export const ACCURACY_NOT_MEASURED =
+  'Not measured (score null): layout, text, network and consistency. A(p, e) therefore stays null (incomplete) for every profile; the partial score covers `apis`, `graphics` and, where a reference measurement gates it, `performance`, and is an indicator only. The host card is the card the profiles present, so none of this shows that devicelab can make one card look like another.';
+
 /** One parity run: the reports of one full-mode browser (real or fake) over several profiles. */
 export interface ParityRun {
   /** Directory name under reports/parity (`fake-browser`, `edge`). */
@@ -48,15 +60,11 @@ export function parityMarkdown(runs: readonly ParityRun[], generated: string): s
     '- **Full-mode stability** (ADR 6 §1): a check whose full-mode value differs between the two full-mode runs is excluded and listed.',
   );
   out.push('');
-  out.push(
-    'Not measured (score null, not 0 or 100): CSS and layout, rendering, events and timing, networking and storage, media and devices, and platform surface where no WPT report exists. P(p) therefore stays null for every profile; the partial score is 100·Σ v_a·Q_a / Σ v_a over the measured areas (ADR 6 weights) and is an indicator only, never the published score.',
-  );
+  out.push(PARITY_NOT_MEASURED);
   out.push('');
   out.push('## The parity bar');
   out.push('');
-  out.push(
-    'The ten conditions of ADR 6 §3 (1–7 from the plans, 8–10 added by the ADR), each with one of four statuses: **met** or **unmet** on an input that satisfies the ADR 6 definition; **not measurable** when the input exists but falls short of the definition (a suite below its minimum size, realms or retries missing, exclusions that cannot be bounded, fewer than 3 runs), with the measured values shown and never counted as met; **not measured** when there is no input, with the input it needs. A 100% condition with a failing check in its denominator is unmet, since measuring more cannot raise it to 100%. No profile meets the bar.',
-  );
+  out.push(PARITY_BAR_STATUSES_TEXT);
   out.push('');
   out.push(
     '- **1, probe values**: from the profile-values checks. Unmet where a window-realm value differs; otherwise not measurable: the applied reports carry fewer than 300 keys, in 1 of the 4 realms, and some keys only one engine read back.',
@@ -241,9 +249,7 @@ export function accuracyMarkdown(reports: readonly AccuracyProfileReport[], gene
     "- **devicelab-chromium-session**: devicelab's Chromium build with the GPU profile patches, presenting the card through a profile, on the same card model. It shows whether a devicelab session shows what the real device shows. These captures (kit 0.2.1) were launched with the pilot record's profile and are compared with the current part's values; layer D is not comparable with the record's kit 0.2.2 workloads.",
   );
   out.push('');
-  out.push(
-    'Not measured (score null): layout, text, network and consistency. A(p, e) therefore stays null (incomplete) for every profile; the partial score covers `apis`, `graphics` and, where a reference measurement gates it, `performance`, and is an indicator only. The host card is the card the profiles present, so none of this shows that devicelab can make one card look like another.',
-  );
+  out.push(ACCURACY_NOT_MEASURED);
   out.push('');
   out.push('## Scored profiles');
   out.push('');

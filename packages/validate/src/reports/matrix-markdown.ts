@@ -123,6 +123,14 @@ function rowReasons(matrix: CapabilityMatrix, row: Row): string {
 
 const escapeCell = (s: string) => s.replaceAll('|', '\\|');
 
+/**
+ * The warning on planned (dry-run) columns, in Markdown: reports/capability-matrix/README.md and the dashboard show
+ * the same words.
+ */
+export function matrixPlannedNote(labels: readonly string[]): string {
+  return `**${labels.join(' and ')}: planned, not verified.** These columns come from dry runs: no browser was started and nothing was read back. They show what the launch plan expects (the entry's \`expected\` status). In the applied report itself every planned \`exact\` entry is \`approximate\` with reason \`no-evidence\` until a session reads it back (ADR 0010 §2). A planned \`exact\` is a claim about the mechanism, not a measurement.`;
+}
+
 export function matrixMarkdown(matrix: CapabilityMatrix, options: MatrixMarkdownOptions = {}): string {
   const out: string[] = [];
   const { columns: cols, grouped } = columns(matrix, options.maxColumns ?? 12);
@@ -136,9 +144,7 @@ export function matrixMarkdown(matrix: CapabilityMatrix, options: MatrixMarkdown
   );
   out.push('');
   if (planned.length) {
-    out.push(
-      `> **${planned.map((e) => e.label).join(' and ')}: planned, not verified.** These columns come from dry runs: no browser was started and nothing was read back. They show what the launch plan expects (the entry's \`expected\` status). In the applied report itself every planned \`exact\` entry is \`approximate\` with reason \`no-evidence\` until a session reads it back (ADR 0010 §2). A planned \`exact\` is a claim about the mechanism, not a measurement.`,
-    );
+    out.push(`> ${matrixPlannedNote(planned.map((e) => e.label))}`);
     out.push('');
   }
   out.push('## How to read this');

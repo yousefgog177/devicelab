@@ -7,7 +7,7 @@
  * - leave-one-card-out hold-out validation and confidence calibration (research/gpu-dataset/phase0-plan.md §3.4);
  * - the plans/08 score definitions (accuracy, parity, parity bar, coverage, intervals, significance) and the GPU
  *   per-layer sub-scores of research/gpu-identity-options.md §19;
- * - the parity, accuracy and capability-matrix reports (`src/reports/`).
+ * - the parity, accuracy and capability-matrix reports and the dashboard generated from them (`src/reports/`).
  */
 export const packageName = '@devicelab/validate';
 
@@ -75,6 +75,7 @@ export {
   WILSON_CARD_THRESHOLD,
 } from './holdout.js';
 export * from './reports/accuracy.js';
+export * from './reports/dashboard.js';
 export * from './reports/markdown.js';
 export * from './reports/matrix.js';
 export * from './reports/matrix-markdown.js';

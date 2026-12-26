@@ -1,5 +1,5 @@
 /**
- * `devicelab report parity|accuracy|matrix`: regenerates the parity reports (lite mode against full mode, ADR 6), the
+ * `devicelab report parity|accuracy|matrix|wpt|dashboard`: regenerates the parity reports (lite mode against full mode, ADR 6), the
  * accuracy reports (profiles and devicelab sessions against real hardware, ADR 5) and the capability matrix (ADR 10
  * statuses per profile and engine, plans/08) under `reports/` (PLAN.md M3 "first accuracy and parity reports", M4
  * "dashboard and capability matrix").
@@ -25,10 +25,14 @@
  *   profile (@devicelab/wpt), and writes the agreement (plans/08, ADR 6) to `<out>/wpt/wpt-report.json`,
  *   `disagreements.json` and `README.md`.
  *   The full-mode session gets a fresh temporary sessions directory (which holds the user-data-dir), removed afterwards.
+ * - `report dashboard [--out <dir>] [--commit <hash>] [--without-history]`: reads the JSON reports under `<out>` (no
+ *   browser), appends their headline numbers to `<out>/history.json` (with the git commit checked out, when there is
+ *   one) and rewrites the static dashboard `<out>/dashboard/` (@devicelab/validate `generateDashboard`).
  *
  * The files never carry machine names, user names or paths: the reports keep browser names and versions only, and
  * every string is checked (`redact`) before it is written.
  */
+import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
@@ -43,6 +47,7 @@ import {
   type EvidenceCapture,
   type EvidenceSet,
   engineParityReport,
+  generateDashboard,
   gpuProfileFromResolved,
   isBaseProfile,
   type MatrixReportInput,
@@ -79,6 +84,8 @@ const accuracyUsage =
   'devicelab report accuracy [<profile>...] [--out <dir>] [--dataset <dir>] [--include-inferred] [--json]';
 const matrixUsage =
   'devicelab report matrix [<profile>...] [--out <dir>] [--reports <dir>] [--executable-path <exe>] [--browser <name>] [--headed] [--host-gpu vendor:device[:driver]] [--json]';
+
+const dashboardUsage = 'devicelab report dashboard [--out <dir>] [--commit <hash>] [--without-history] [--json]';
 
 const wptUsage =
   'devicelab report wpt [<profile>] [--out <dir>] [--wpt-dir <dir>] [--include <path>...] [--filter <text>...] [--exclude <text>...] [--exclude-reason <text>] [--executable-path <exe>] [--headed] [--lite-only] [--timeout-multiplier <n>] [--json]';
@@ -827,6 +834,70 @@ async function wpt(ctx: CliContext, args: string[], values: Values): Promise<num
   return 0;
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// Dashboard
+// ---------------------------------------------------------------------------------------------------------------
+
+const COMMIT = /^[0-9a-f]{4,40}$/i;
+
+/** The short hash of the commit checked out in `cwd`, or null (no git, not a repository). */
+function gitCommit(cwd: string): Promise<string | null> {
+  return new Promise((resolve) => {
+    execFile('git', ['rev-parse', '--short', 'HEAD'], { cwd, timeout: 10_000, windowsHide: true }, (err, stdout) => {
+      const hash = String(stdout ?? '').trim();
+      resolve(err || !COMMIT.test(hash) ? null : hash);
+    });
+  });
+}
+
+async function dashboard(ctx: CliContext, _args: string[], values: Values): Promise<number> {
+  const out = path.resolve(ctx.cwd, str(values.out) ?? 'reports');
+  const given = str(values.commit);
+  if (given !== undefined && !COMMIT.test(given))
+    throw new UsageError(`--commit takes a git commit hash, not "${given}"`);
+  const commit = given ?? (await gitCommit(ctx.cwd));
+  const result = await generateDashboard(out, {
+    generated: today(),
+    commit,
+    history: values['without-history'] !== true,
+    transform: (input) => redact(input, ctx.cwd),
+  });
+  const e = result.entry;
+  if (ctx.flags.json) {
+    ctx.json({
+      files: result.files,
+      profiles: result.profiles,
+      entry: e,
+      historyEntries: result.history.entries.length,
+    });
+  } else {
+    const rows: string[][] = [['report', 'headline']];
+    for (const [label, p] of Object.entries(e.parity))
+      rows.push([
+        `parity ${label}`,
+        `${p.profiles} profiles, partial P mean ${p.partialMean ?? '-'} (${p.partialMin ?? '-'}-${p.partialMax ?? '-'}), bar ${p.barMetMax}/${p.barTotal} met at most`,
+      ]);
+    if (e.accuracy)
+      rows.push([
+        'accuracy',
+        `${e.accuracy.scored} of ${e.accuracy.profiles} profiles scored, ${e.accuracy.noEvidence} no evidence`,
+      ]);
+    if (e.wpt) rows.push(['wpt', `agreement ${pct(e.wpt.agreement)} of ${e.wpt.subtests} subtests (${e.wpt.profile})`]);
+    if (e.matrix)
+      rows.push([
+        'capability matrix',
+        `${e.matrix.profiles} profiles, ${Object.keys(e.matrix.engines).length} engines`,
+      ]);
+    if (rows.length === 1) rows.push(['-', 'no reports found']);
+    ctx.out(table(rows));
+    const rel = (f: string) => path.relative(ctx.cwd, path.join(out, f)) || f;
+    ctx.info(
+      `wrote ${rel('dashboard')} (${result.profiles + 1} pages)${result.files.includes('history.json') ? ` and ${rel('history.json')} (${result.history.entries.length} entries)` : ''}`,
+    );
+  }
+  return 0;
+}
+
 const REPORT_OPTIONS = {
   out: { type: 'string' },
   description: { type: 'string' },
@@ -898,4 +969,18 @@ export const reportWptCommand: Command = {
     'timeout-multiplier': { type: 'string' },
   },
   run: (ctx, args, values) => wpt(ctx, args, values),
+};
+
+export const reportDashboardCommand: Command = {
+  name: 'report dashboard',
+  summary:
+    'Regenerate the static dashboard (reports/dashboard) and append to reports/history.json from the JSON reports; no browser',
+  usage: dashboardUsage,
+  args: [0, 0],
+  options: {
+    out: { type: 'string' },
+    commit: { type: 'string' },
+    'without-history': { type: 'boolean' },
+  },
+  run: (ctx, args, values) => dashboard(ctx, args, values),
 };

@@ -20,14 +20,14 @@ Generated 2026-12-26 by `devicelab report wpt` (packages/wpt). The first WPT run
 | not run in full | 0 |
 | compared (ran in both) | 1158 |
 | compared subtest rows | 149055 |
-| agreement | 85.5% (127453 of 149055) |
-| lite-only pass / full-only pass / other | 239 / 21363 / 0 |
-| files agreeing on every subtest | 796 of 1158 |
-| mean per-file agreement | 76.8% |
-| harness status agreement (per file) | 96.0% |
-| lite pass rate (all its subtests) | 84.9% (125626 of 148015) |
-| full pass rate (all its subtests) | 98.5% (146750 of 149023) |
-| lite pass rate (compared rows) | 84.3% |
+| agreement | 88.1% (131340 of 149055) |
+| lite-only pass / full-only pass / other | 187 / 17528 / 0 |
+| files agreeing on every subtest | 831 of 1158 |
+| mean per-file agreement | 79.1% |
+| harness status agreement (per file) | 96.1% |
+| lite pass rate (all its subtests) | 87.4% (129408 of 148021) |
+| full pass rate (all its subtests) | 98.5% (146749 of 149023) |
+| lite pass rate (compared rows) | 86.8% |
 | full pass rate (compared rows) | 98.5% |
 
 ## Per directory
@@ -42,11 +42,11 @@ Generated 2026-12-26 by `devicelab report wpt` (packages/wpt). The first WPT run
 | dom/nodes | 15370 | 15170 | 98.7% | 14983 | 15011 | 86 | 114 |
 | dom/ranges | 44692 | 44479 | 99.5% | 44477 | 44690 | 0 | 213 |
 | dom/traversal | 1610 | 1604 | 99.6% | 1604 | 1610 | 0 | 6 |
-| domparsing | 3408 | 588 | 17.3% | 464 | 3236 | 24 | 2796 |
-| encoding | 11431 | 7636 | 66.8% | 7689 | 11366 | 59 | 3736 |
-| encoding/streams | 137 | 9 | 6.6% | 0 | 128 | 0 | 128 |
-| html/dom | 65452 | 52109 | 79.6% | 50587 | 63894 | 18 | 13325 |
-| html/syntax | 3267 | 3200 | 97.9% | 3181 | 3244 | 2 | 65 |
+| domparsing | 3408 | 599 | 17.6% | 475 | 3236 | 24 | 2785 |
+| encoding | 11431 | 11400 | 99.7% | 11339 | 11366 | 2 | 29 |
+| encoding/streams | 137 | 119 | 86.9% | 118 | 128 | 4 | 14 |
+| html/dom | 65452 | 52109 | 79.6% | 50588 | 63893 | 19 | 13324 |
+| html/syntax | 3267 | 3202 | 98.0% | 3183 | 3244 | 2 | 63 |
 | webidl | 192 | 168 | 87.5% | 168 | 192 | 0 | 24 |
 | webidl/ecmascript-binding | 313 | 266 | 85.0% | 253 | 282 | 9 | 38 |
 
@@ -57,20 +57,20 @@ Grouped by the failing engine’s status and first message line (numbers and quo
 | fails in | cause | rows | files | example |
 | --- | --- | --- | --- | --- |
 | lite | FAIL: assert_equals: IDL get expected (boolean) true but got (undefined) undefined | 4484 | 11 | /html/dom/reflection-text.html \| a.autofocus: setAttribute() to "" |
-| lite | FAIL: assert_throws_js: function "…" threw object "…" ("…") expected instance of function "…" ("…") | 3460 | 8 | /encoding/api-invalid-label.any.html?1-1000 \| Invalid label "invalid-invalidLabel" should be rejected by TextDecoder. |
-| lite | FAIL: promise_test: Unhandled rejection with value: object "…" | 1205 | 61 | /domparsing/stream-html-sanitizer.html \| element.streamHTML with sanitizer {removeElements} |
 | lite | FAIL: assert_equals: IDL get expected (boolean) true but got (string) "…" | 1180 | 11 | /html/dom/reflection-text.html \| a.autofocus: IDL set to " foo " |
 | lite | FAIL: assert_equals: hasAttribute() expected false but got true | 1180 | 11 | /html/dom/reflection-text.html \| a.autofocus: IDL set to "" |
 | lite | FAIL: assert_equals: getAttribute() expected "…" but got "…" | 1142 | 8 | /html/dom/reflection-embedded.html \| img.width: IDL set to 2147483648 |
+| lite | FAIL: promise_test: Unhandled rejection with value: object "…" | 1125 | 54 | /domparsing/stream-html-sanitizer.html \| element.streamHTML with sanitizer {removeElements} |
 | lite | FAIL: assert_equals: IDL get expected (string) "…" but got (undefined) undefined | 1119 | 7 | /html/dom/reflection-embedded.html \| img.referrerPolicy: setAttribute() to "" |
 | lite | FAIL: assert_equals: expected (string) "…" but got (undefined) undefined | 859 | 20 | /html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=normal \| Leading white-space should not appear if white-spaces are collapsible |
 | lite | MISSING: trustedTypes is not defined | 838 | 4 | /domparsing/positional-methods-with-trusted-types.html \| Comment.beforeHTMLUnsafe passes a "Node" sink name to the default policy |
 | lite | FAIL: assert_equals: IDL get expected (boolean) true but got (object) object "…" | 708 | 11 | /html/dom/reflection-text.html \| a.autofocus: IDL set to object "[object Object]" |
 | lite | FAIL: assert_equals: IDL get expected (boolean) true but got (number) N | 472 | 11 | /html/dom/reflection-text.html \| a.autofocus: IDL set to 7 |
-| lite | FAIL: assert_equals: expected "…" but got "…" | 404 | 36 | /html/dom/reflection-text.html \| a.autofocus: typeof IDL attribute |
 | lite | FAIL: assert_equals: IDL get expected "…" but got "…" | 380 | 6 | /html/dom/reflection-embedded.html \| img.crossOrigin: setAttribute() to "" |
+| lite | FAIL: assert_equals: expected "…" but got "…" | 377 | 31 | /html/dom/reflection-text.html \| a.autofocus: typeof IDL attribute |
 | lite | FAIL: object[method_name] is not a function | 346 | 1 | /domparsing/positional-methods.html \| Position check: Element.appendHTML (Element) |
 | lite | FAIL: assert_equals: innerText expected (string) "…" but got (undefined) undefined | 282 | 4 | /html/dom/elements/the-innertext-and-outertext-properties/getter.html \| Simplest possible test ("<div>abc") |
+| lite | FAIL: assert_throws_js: Called with N arguments function "function() { | 278 | 2 | /dom/idlharness.window.html?exclude=Node \| Event interface: calling initEvent(DOMString, optional boolean, optional boolean) on document.createEvent("Event") with too few arguments must throw TypeError |
 
 ## Not run, and why
 

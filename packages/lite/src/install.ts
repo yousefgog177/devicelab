@@ -24,8 +24,10 @@ import type { VirtualClock } from './clock.js';
 import { available, compatTable } from './compat.js';
 import { type DeviceLive, type DeviceSnapshot, installDeviceApis } from './devices.js';
 import { type DomFixes, installDomFixes } from './dom.js';
+import { type EncodingFixes, installEncoding } from './encoding.js';
 import { type FetchContext, installFetch } from './fetch.js';
 import { type FrameHost, setFrameHost } from './frames.js';
+import { type HtmlParsingFixes, installHtmlParsing } from './html-parsing.js';
 import { enableHtmlProcessingInstructions } from './html-pi.js';
 
 import { installIntlData, installIntlDefaults } from './intl.js';
@@ -408,6 +410,10 @@ export interface InstallResult {
   detach?: () => void;
   /** DOM behaviour lite adds or corrects for the version (dom.ts). */
   dom?: DomFixes;
+  /** Encoding Standard and Streams interfaces lite corrects or adds for the version (encoding.ts). */
+  encoding?: EncodingFixes;
+  /** HTML parsing and serialization methods lite adds or corrects for the version (html-parsing.ts). */
+  htmlParsing?: HtmlParsingFixes;
   /** Whether the HTML parser makes processing instructions (html-pi.ts). */
   htmlProcessingInstructions?: boolean;
   /** Whether `fetch` was installed (fetch.ts). */
@@ -472,6 +478,8 @@ export function installPlatform(win: Win, p: LitePlatform, url: string, options:
   const table = p.compat ? compatTable(p.compat) : undefined;
   const has = (id: string) => !!table && available(table.support.get(id) ?? 'no');
   const dom = installDomFixes(win, table);
+  const encoding = installEncoding(win, table);
+  const htmlParsing = installHtmlParsing(win, table);
   const htmlProcessingInstructions = has('api.ProcessingInstruction.doc_html') && enableHtmlProcessingInstructions(win);
   const fetch = !!options.fetch && has('api.fetch');
   if (fetch && options.fetch) installFetch(win, options.fetch);
@@ -490,6 +498,8 @@ export function installPlatform(win: Win, p: LitePlatform, url: string, options:
     secureContext: secure,
     stylesheetMedia,
     dom,
+    encoding,
+    htmlParsing,
     htmlProcessingInstructions,
     fetch,
     frames,

@@ -39,6 +39,7 @@ your choice.
 | [`report accuracy`](#devicelab-report-accuracy) | Regenerate the accuracy reports (against real-hardware GPU captures, ADR 5) under reports/accuracy |
 | [`report matrix`](#devicelab-report-matrix) | Regenerate the capability matrix (ADR 10 statuses per profile and engine, with reason codes) under reports/capability-matrix |
 | [`report wpt`](#devicelab-report-wpt) | Run web-platform-tests in lite and full mode and write the agreement (plans/08, ADR 6) under reports/wpt |
+| [`report dashboard`](#devicelab-report-dashboard) | Regenerate the static dashboard (reports/dashboard) and append to reports/history.json from the JSON reports; no browser |
 | [`evidence show`](#devicelab-evidence-show) | Print an evidence record a report entry cites (from the evidence store) |
 | [`evidence list`](#devicelab-evidence-list) | List the records in the evidence store, newest first (filter by profile, subject or kind) |
 
@@ -50,34 +51,35 @@ devicelab 0.0.0: device-profile emulation for testing
 usage: devicelab <command> [options]
 
 commands:
-  doctor           Check this host (read-only): Node, browsers vs pins, GPU, resource controls, OpenSSL, caches, data
-  profile show     Print the resolved profile, optionally with the source of each value
-  profile resolve  Print the resolved profile as JSON (--provenance: with provenance, sources, parts and layers)
-  profile check    Validate a profile against the schema and every consistency rule (exit 1 on errors)
-  profile matrix   Generate a matrix, prune impossible combinations with the rules, optionally write the profiles
-  profile lint     Lint profile files: schema, rules, key order, unknown keys, redundant values, provenance (--fix rewrites)
-  profile new      Compose a new profile file from parts, extends and --set values (no prompts); checks it before writing
-  profile diff     Field-by-field difference of two resolved profiles, with the source of each value
-  profile export   Write the resolved profile as a standalone profile file for sharing (--provenance keeps the sources)
-  part show        Print a part with the provenance of each value
-  part where-used  List every profile and matrix that uses a part
-  part new         Create a draft part skeleton that passes the part schema, with a meta.missing entry per unset field
-  rules list       List the built-in consistency rules (id, severity, category, what each checks)
-  rules explain    Explain one rule (citations, applicability) and, with --profile, its outcome and fix on that profile
-  gpu info         Identity strings, limits, GPU decisions, workarounds and the planned tier of a profile GPU
-  launch           Plan (--dry-run) or open a browser session with the profile applied
-  browsers list    List detected local browsers, the browser cache and the pinned versions (no downloads)
-  compare          Compare GPU dataset captures with a profile (@devicelab/validate); exit 1 on a failing verdict
-  perf plan        Resource-shaping plan of a profile (CPU, cores, memory, job object, cgroup, GPU clocks); runs nothing
-  perf calibrate   Run the CPU calibration suite in an installed Edge/Chromium and write the host calibration record
-  netlab list      Network lab scenarios (TLS, HTTP, faults, shaping) and scenario packs
-  netlab run       Runs network lab scenarios or packs on 127.0.0.1 with a temporary test CA; pass/fail per expectation
-  report parity    Regenerate the parity reports (lite mode against full mode, ADR 6) under reports/parity
-  report accuracy  Regenerate the accuracy reports (against real-hardware GPU captures, ADR 5) under reports/accuracy
-  report matrix    Regenerate the capability matrix (ADR 10 statuses per profile and engine, with reason codes) under reports/capability-matrix
-  report wpt       Run web-platform-tests in lite and full mode and write the agreement (plans/08, ADR 6) under reports/wpt
-  evidence show    Print an evidence record a report entry cites (from the evidence store)
-  evidence list    List the records in the evidence store, newest first (filter by profile, subject or kind)
+  doctor            Check this host (read-only): Node, browsers vs pins, GPU, resource controls, OpenSSL, caches, data
+  profile show      Print the resolved profile, optionally with the source of each value
+  profile resolve   Print the resolved profile as JSON (--provenance: with provenance, sources, parts and layers)
+  profile check     Validate a profile against the schema and every consistency rule (exit 1 on errors)
+  profile matrix    Generate a matrix, prune impossible combinations with the rules, optionally write the profiles
+  profile lint      Lint profile files: schema, rules, key order, unknown keys, redundant values, provenance (--fix rewrites)
+  profile new       Compose a new profile file from parts, extends and --set values (no prompts); checks it before writing
+  profile diff      Field-by-field difference of two resolved profiles, with the source of each value
+  profile export    Write the resolved profile as a standalone profile file for sharing (--provenance keeps the sources)
+  part show         Print a part with the provenance of each value
+  part where-used   List every profile and matrix that uses a part
+  part new          Create a draft part skeleton that passes the part schema, with a meta.missing entry per unset field
+  rules list        List the built-in consistency rules (id, severity, category, what each checks)
+  rules explain     Explain one rule (citations, applicability) and, with --profile, its outcome and fix on that profile
+  gpu info          Identity strings, limits, GPU decisions, workarounds and the planned tier of a profile GPU
+  launch            Plan (--dry-run) or open a browser session with the profile applied
+  browsers list     List detected local browsers, the browser cache and the pinned versions (no downloads)
+  compare           Compare GPU dataset captures with a profile (@devicelab/validate); exit 1 on a failing verdict
+  perf plan         Resource-shaping plan of a profile (CPU, cores, memory, job object, cgroup, GPU clocks); runs nothing
+  perf calibrate    Run the CPU calibration suite in an installed Edge/Chromium and write the host calibration record
+  netlab list       Network lab scenarios (TLS, HTTP, faults, shaping) and scenario packs
+  netlab run        Runs network lab scenarios or packs on 127.0.0.1 with a temporary test CA; pass/fail per expectation
+  report parity     Regenerate the parity reports (lite mode against full mode, ADR 6) under reports/parity
+  report accuracy   Regenerate the accuracy reports (against real-hardware GPU captures, ADR 5) under reports/accuracy
+  report matrix     Regenerate the capability matrix (ADR 10 statuses per profile and engine, with reason codes) under reports/capability-matrix
+  report wpt        Run web-platform-tests in lite and full mode and write the agreement (plans/08, ADR 6) under reports/wpt
+  report dashboard  Regenerate the static dashboard (reports/dashboard) and append to reports/history.json from the JSON reports; no browser
+  evidence show     Print an evidence record a report entry cites (from the evidence store)
+  evidence list     List the records in the evidence store, newest first (filter by profile, subject or kind)
 
 global options:
   --json               machine-readable output
@@ -477,6 +479,14 @@ usage: devicelab report wpt [<profile>] [--out <dir>] [--wpt-dir <dir>] [--inclu
 ```
 
 Needs a sparse web-platform-tests checkout (`--wpt-dir`, default `.cache/sources/wpt`) and, unless `--lite-only`, a browser. Without `--out` it rewrites `reports/wpt/`.
+
+### devicelab report dashboard
+
+Regenerate the static dashboard (reports/dashboard) and append to reports/history.json from the JSON reports; no browser
+
+```text
+usage: devicelab report dashboard [--out <dir>] [--commit <hash>] [--without-history] [--json]
+```
 
 ## evidence
 

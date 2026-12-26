@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile win11-26200-firefox-1080p</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#0b0b0b;--muted:#5c5c5c;--line:#e7e7e7;--axis:#c2c2c2;--panel:#f6f6f6;--link:#1f5fbf;--good:#0aac23;--warn:#fbb315;--crit:#dc3c3d;--note:#fff7e0}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--fg:#ececec;--muted:#a8a8a8;--line:#303030;--axis:#474747;--panel:#222;--link:#8ab4f8;--note:#2b2618}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1440px;margin:0 auto;padding:16px 24px 48px}
+h1{font-size:1.6em;margin:.4em 0 .2em}h2{font-size:1.3em;margin:1.6em 0 .4em;border-bottom:1px solid var(--line);padding-bottom:4px}h3{font-size:1.08em;margin:1.2em 0 .3em}
+a{color:var(--link)}a.n{text-decoration:none;border-bottom:1px dotted var(--link)}a.n:hover{border-bottom-style:solid}
+nav{display:flex;flex-wrap:wrap;gap:4px 16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.meta,.nm,.sub{color:var(--muted)}.nm{font-style:italic;white-space:nowrap}.sub{font-size:.88em}
+td:first-child{white-space:nowrap}td code{white-space:nowrap}
+.note{background:var(--note);border-left:4px solid var(--warn);padding:8px 12px;margin:10px 0}
+.scroll{overflow-x:auto;margin:6px 0 12px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:40%}
+th,td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+th{background:var(--panel);font-weight:600}td.nw{white-space:nowrap}
+table.sortable th{cursor:pointer;user-select:none}table.sortable th:hover{text-decoration:underline}
+th[aria-sort=ascending]::after{content:" \25B2"}th[aria-sort=descending]::after{content:" \25BC"}
+td.wrap{max-width:520px}td.wrap code{white-space:normal;word-break:break-all}td code,li code,p code{font-size:.92em}
+code{background:var(--panel);padding:0 3px;border-radius:3px}
+.pill{display:inline-block;padding:0 6px;border-radius:9px;border:1px solid var(--axis);white-space:nowrap;font-size:.92em}
+.pill::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--axis)}
+.s-met::before{background:var(--good)}.s-unmet::before{background:var(--crit)}.s-not-measurable::before{background:var(--warn)}
+.spark{vertical-align:middle;color:var(--fg)}.spark polyline{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.spark line{stroke:var(--axis);stroke-width:1}
+details{margin:6px 0}summary{cursor:pointer}
+footer{margin-top:32px;color:var(--muted);font-size:.9em}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">Overview</a><a href="#parity">Parity</a><a href="#accuracy">Accuracy</a><a href="#matrix">Capability matrix</a></nav>
+<h1>Profile win11-26200-firefox-1080p</h1>
+<p class="meta">Generated 2026-12-26 by <code>devicelab report dashboard</code> from the JSON reports in <code>reports/</code>, commit <code>b217e02</code>. Every number links to the JSON file it comes from (hover for the field in it).</p>
+<p class="note">Neither score is publishable yet: most areas have no input, and each summary says which areas are measured, on what, and which are not.</p>
+<h2 id="parity">Parity: lite mode against full mode</h2>
+<p class="nm">Not in any parity run.</p>
+
+<h2 id="accuracy">Accuracy: against real hardware</h2>
+<p>Not scored: no evidence (no GPU part; the only real-hardware captures are GPU dataset captures, and none exist for its other parts). Source: <a href="../accuracy/win11-26200-firefox-1080p.json">accuracy/win11-26200-firefox-1080p.json</a>.</p>
+<h2 id="matrix">Capability matrix</h2>
+<p class="note"><strong>full (planned): planned, not verified.</strong> These columns come from dry runs: no browser was started and nothing was read back. They show what the launch plan expects (the entry's <code>expected</code> status). In the applied report itself every planned <code>exact</code> entry is <code>approximate</code> with reason <code>no-evidence</code> until a session reads it back (ADR 0010 §2). A planned <code>exact</code> is a claim about the mechanism, not a measurement.</p>
+<p>Generated <a class="n" href="../capability-matrix/profiles/win11-26200-firefox-1080p.json" title="generated">2026-12-26</a>. Source: <a href="../capability-matrix/profiles/win11-26200-firefox-1080p.json">capability-matrix/profiles/win11-26200-firefox-1080p.json</a>.</p>
+<div class="scroll"><table class="sortable"><thead><tr><th scope="col">Engine</th><th scope="col">Cells</th><th scope="col">exact</th><th scope="col">close</th><th scope="col">reported</th><th scope="col">approximate</th><th scope="col">simulated</th><th scope="col">unsupported</th><th scope="col">Top reason codes (approximate, unsupported)</th></tr></thead><tbody><tr><td data-v="full (planned)">full (planned) <span class="nm">(planned, not verified)</span></td><td data-v="51"><a class="n" href="../capability-matrix/profiles/win11-26200-firefox-1080p.json" title="engines.full-planned.cells">51</a></td><td data-v="38"><a class="n" href="../capability-matrix/profiles/win11-26200-firefox-1080p.json" title="engines.full-planned.counts.exact">38</a></td><td data-v="0"><a class="n" href="../capability-matrix/profiles/win11-26200-firefox-1080p.json" title="engines.full-planned.counts.close">0</a></td><td data-v="0"><a class="n" href="../capability-matrix/profiles/win11-26200-firefox-1080p.json" title="engines.full-planned.counts.reported">0</a></td><td data-v="1"><a class="n" href="../capability-matrix/profiles/win11-26200-firefox-1080p.json" title="engines.full-planned.counts.approximate">1</a></td><td data-v="0"><a class="n" href="../capability-matrix/profiles/win11-26200-firefox-1080p.json" title="engines.full-planned.counts.simulated">0</a></td><td data-v="12"><a class="n" href="../capability-matrix/profiles/win11-26200-firefox-1080p.json" title="engines.full-planned.counts.unsupported">12</a></td><td class="wrap"><code>not-applied</code> (8), <code>no-mechanism</code> (4), <code>mechanism-limited</code> (1)</td></tr>
+<tr><td data-v="lite">lite</td><td data-v="67"><a class="n" href="../capability-matrix/profiles/win11-26200-firefox-1080p.json" title="engines.lite-session.cells">67</a></td><td data-v="11"><a class="n" href="../capability-matrix/profiles/win11-26200-firefox-1080p.json" title="engines.lite-session.counts.exact">11</a></td><td data-v="0"><a class="n" href="../capability-matrix/profiles/win11-26200-firefox-1080p.json" title="engines.lite-session.counts.close">0</a></td><td data-v="11"><a class="n" href="../capability-matrix/profiles/win11-26200-firefox-1080p.json" title="engines.lite-session.counts.reported">11</a></td><td data-v="8"><a class="n" href="../capability-matrix/profiles/win11-26200-firefox-1080p.json" title="engines.lite-session.counts.approximate">8</a></td><td data-v="0"><a class="n" href="../capability-matrix/profiles/win11-26200-firefox-1080p.json" title="engines.lite-session.counts.simulated">0</a></td><td data-v="37"><a class="n" href="../capability-matrix/profiles/win11-26200-firefox-1080p.json" title="engines.lite-session.counts.unsupported">37</a></td><td class="wrap"><code>no-mechanism</code> (37), <code>mechanism-limited</code> (7), <code>unknown-input</code> (1)</td></tr></tbody></table></div>
+<details><summary>Every cell (72 fields)</summary><div class="scroll"><table class="sortable"><thead><tr><th scope="col">Field</th><th scope="col">Area</th><th scope="col">full (planned)</th><th scope="col">lite</th></tr></thead><tbody><tr><td data-v="area.canvas2d"><code>area.canvas2d</code></td><td data-v="surface-engine">Platform surface and engine areas</td><td data-v=""><span class="nm">-</span></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="area.css"><code>area.css</code></td><td data-v="surface-engine">Platform surface and engine areas</td><td data-v=""><span class="nm">-</span></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="area.fetch"><code>area.fetch</code></td><td data-v="surface-engine">Platform surface and engine areas</td><td data-v=""><span class="nm">-</span></td><td data-v="approximate">approximate <code>mechanism-limited</code></td></tr>
+<tr><td data-v="area.frames"><code>area.frames</code></td><td data-v="surface-engine">Platform surface and engine areas</td><td data-v=""><span class="nm">-</span></td><td data-v="approximate">approximate <code>mechanism-limited</code></td></tr>
+<tr><td data-v="area.layout"><code>area.layout</code></td><td data-v="surface-engine">Platform surface and engine areas</td><td data-v=""><span class="nm">-</span></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="area.paint"><code>area.paint</code></td><td data-v="surface-engine">Platform surface and engine areas</td><td data-v=""><span class="nm">-</span></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="area.realm"><code>area.realm</code></td><td data-v="surface-engine">Platform surface and engine areas</td><td data-v=""><span class="nm">-</span></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="area.surface"><code>area.surface</code></td><td data-v="surface-engine">Platform surface and engine areas</td><td data-v=""><span class="nm">-</span></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="area.windows"><code>area.windows</code></td><td data-v="surface-engine">Platform surface and engine areas</td><td data-v=""><span class="nm">-</span></td><td data-v="approximate">approximate <code>mechanism-limited</code></td></tr>
+<tr><td data-v="area.workers"><code>area.workers</code></td><td data-v="surface-engine">Platform surface and engine areas</td><td data-v=""><span class="nm">-</span></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="automation.agentSignature"><code>automation.agentSignature</code></td><td data-v="automation">Automation and session</td><td data-v=""><span class="nm">-</span></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="automation.protocol"><code>automation.protocol</code></td><td data-v="automation">Automation and session</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="browser.name"><code>browser.name</code></td><td data-v="identity">Browser and OS identity</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v=""><span class="nm">-</span></td></tr>
+<tr><td data-v="browser.settings.autoplay"><code>browser.settings.autoplay</code></td><td data-v="browser-settings">Browser settings</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="browser.settings.defaultFontSize"><code>browser.settings.defaultFontSize</code></td><td data-v="browser-settings">Browser settings</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="browser.settings.doNotTrack"><code>browser.settings.doNotTrack</code></td><td data-v="browser-settings">Browser settings</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="exact">exact</td></tr>
+<tr><td data-v="browser.settings.energySaver"><code>browser.settings.energySaver</code></td><td data-v="browser-settings">Browser settings</td><td data-v="unsupported">unsupported <code>no-mechanism</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="browser.settings.globalPrivacyControl"><code>browser.settings.globalPrivacyControl</code></td><td data-v="browser-settings">Browser settings</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="exact">exact</td></tr>
+<tr><td data-v="browser.settings.languages"><code>browser.settings.languages</code></td><td data-v="browser-settings">Browser settings</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="exact">exact</td></tr>
+<tr><td data-v="browser.settings.memorySaver"><code>browser.settings.memorySaver</code></td><td data-v="browser-settings">Browser settings</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="browser.settings.minimumFontSize"><code>browser.settings.minimumFontSize</code></td><td data-v="browser-settings">Browser settings</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="browser.settings.popups"><code>browser.settings.popups</code></td><td data-v="browser-settings">Browser settings</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="browser.settings.spellcheckLanguages"><code>browser.settings.spellcheckLanguages</code></td><td data-v="browser-settings">Browser settings</td><td data-v="unsupported">unsupported <code>not-applied</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="browser.settings.thirdPartyCookies"><code>browser.settings.thirdPartyCookies</code></td><td data-v="browser-settings">Browser settings</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="browser.settings.zoom"><code>browser.settings.zoom</code></td><td data-v="browser-settings">Browser settings</td><td data-v="unsupported">unsupported <code>no-mechanism</code></td><td data-v="reported">reported</td></tr>
+<tr><td data-v="browser.userAgent"><code>browser.userAgent</code></td><td data-v="identity">Browser and OS identity</td><td data-v=""><span class="nm">-</span></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="browser.version"><code>browser.version</code></td><td data-v="identity">Browser and OS identity</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v=""><span class="nm">-</span></td></tr>
+<tr><td data-v="css.media"><code>css.media</code></td><td data-v="theme">Theme and media queries</td><td data-v=""><span class="nm">-</span></td><td data-v="approximate">approximate <code>mechanism-limited</code></td></tr>
+<tr><td data-v="display.availableArea"><code>display.availableArea</code></td><td data-v="display">Display</td><td data-v=""><span class="nm">-</span></td><td data-v="exact">exact</td></tr>
+<tr><td data-v="display.colorDepth"><code>display.colorDepth</code></td><td data-v="display">Display</td><td data-v=""><span class="nm">-</span></td><td data-v="exact">exact</td></tr>
+<tr><td data-v="display.orientation"><code>display.orientation</code></td><td data-v="display">Display</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="exact">exact</td></tr>
+<tr><td data-v="display.scaleFactor"><code>display.scaleFactor</code></td><td data-v="display">Display</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="reported">reported</td></tr>
+<tr><td data-v="display.screen"><code>display.screen</code></td><td data-v="display">Display</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="exact">exact</td></tr>
+<tr><td data-v="display.screens"><code>display.screens</code></td><td data-v="display">Display</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v=""><span class="nm">-</span></td></tr>
+<tr><td data-v="display.viewport"><code>display.viewport</code></td><td data-v="display">Display</td><td data-v=""><span class="nm">-</span></td><td data-v="approximate">approximate <code>unknown-input</code></td></tr>
+<tr><td data-v="fonts"><code>fonts</code></td><td data-v="fonts">Fonts</td><td data-v=""><span class="nm">-</span></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="fonts.addOns"><code>fonts.addOns</code></td><td data-v="fonts">Fonts</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v=""><span class="nm">-</span></td></tr>
+<tr><td data-v="fonts.extra"><code>fonts.extra</code></td><td data-v="fonts">Fonts</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v=""><span class="nm">-</span></td></tr>
+<tr><td data-v="input.hover"><code>input.hover</code></td><td data-v="input">Input</td><td data-v="unsupported">unsupported <code>not-applied</code></td><td data-v="reported">reported</td></tr>
+<tr><td data-v="input.keyboardLayout"><code>input.keyboardLayout</code></td><td data-v="input">Input</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="input.pen"><code>input.pen</code></td><td data-v="input">Input</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="input.pointer"><code>input.pointer</code></td><td data-v="input">Input</td><td data-v="unsupported">unsupported <code>not-applied</code></td><td data-v="reported">reported</td></tr>
+<tr><td data-v="input.touch"><code>input.touch</code></td><td data-v="input">Input</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="exact">exact</td></tr>
+<tr><td data-v="locale"><code>locale</code></td><td data-v="locale-time">Locale and time zone</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="exact">exact</td></tr>
+<tr><td data-v="memory.diskGB"><code>memory.diskGB</code></td><td data-v="cpu-memory">CPU and memory</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="network.dns.dnsOverHttps"><code>network.dns.dnsOverHttps</code></td><td data-v="network">Network</td><td data-v="unsupported">unsupported <code>not-applied</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="network.dns.httpsRecords"><code>network.dns.httpsRecords</code></td><td data-v="network">Network</td><td data-v="unsupported">unsupported <code>not-applied</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="network.dns.map"><code>network.dns.map</code></td><td data-v="network">Network</td><td data-v="unsupported">unsupported <code>not-applied</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="network.protocols.forceQuicOn"><code>network.protocols.forceQuicOn</code></td><td data-v="network">Network</td><td data-v="unsupported">unsupported <code>not-applied</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="network.protocols.http2"><code>network.protocols.http2</code></td><td data-v="network">Network</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="network.protocols.http3"><code>network.protocols.http3</code></td><td data-v="network">Network</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="network.tls.encryptedClientHello"><code>network.tls.encryptedClientHello</code></td><td data-v="network">Network</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="network.tls.postQuantumKeyAgreement"><code>network.tls.postQuantumKeyAgreement</code></td><td data-v="network">Network</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="network.trust.clientCertificates"><code>network.trust.clientCertificates</code></td><td data-v="network">Network</td><td data-v="unsupported">unsupported <code>not-applied</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="network.trust.extraRoots"><code>network.trust.extraRoots</code></td><td data-v="network">Network</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="network.trust.treatAsSecure"><code>network.trust.treatAsSecure</code></td><td data-v="network">Network</td><td data-v="unsupported">unsupported <code>no-mechanism</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="os.name"><code>os.name</code></td><td data-v="identity">Browser and OS identity</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="reported">reported</td></tr>
+<tr><td data-v="performance.clock"><code>performance.clock</code></td><td data-v="performance">Performance shaping</td><td data-v="unsupported">unsupported <code>no-mechanism</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="performance.cpuThrottle"><code>performance.cpuThrottle</code></td><td data-v="performance">Performance shaping</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="performance.gpuClock"><code>performance.gpuClock</code></td><td data-v="performance">Performance shaping</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="permissions.prompts"><code>permissions.prompts</code></td><td data-v="permissions">Permissions</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="reported">reported</td></tr>
+<tr><td data-v="surface.builtins"><code>surface.builtins</code></td><td data-v="surface-engine">Platform surface and engine areas</td><td data-v=""><span class="nm">-</span></td><td data-v="approximate">approximate <code>mechanism-limited</code></td></tr>
+<tr><td data-v="surface.css"><code>surface.css</code></td><td data-v="surface-engine">Platform surface and engine areas</td><td data-v=""><span class="nm">-</span></td><td data-v="approximate">approximate <code>mechanism-limited</code></td></tr>
+<tr><td data-v="surface.interfaces"><code>surface.interfaces</code></td><td data-v="surface-engine">Platform surface and engine areas</td><td data-v=""><span class="nm">-</span></td><td data-v="approximate">approximate <code>mechanism-limited</code></td></tr>
+<tr><td data-v="surface.secureContext"><code>surface.secureContext</code></td><td data-v="surface-engine">Platform surface and engine areas</td><td data-v=""><span class="nm">-</span></td><td data-v="exact">exact</td></tr>
+<tr><td data-v="theme.colorScheme"><code>theme.colorScheme</code></td><td data-v="theme">Theme and media queries</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="reported">reported</td></tr>
+<tr><td data-v="theme.contrast"><code>theme.contrast</code></td><td data-v="theme">Theme and media queries</td><td data-v="approximate">approximate <code>mechanism-limited</code></td><td data-v="reported">reported</td></tr>
+<tr><td data-v="theme.forcedColors"><code>theme.forcedColors</code></td><td data-v="theme">Theme and media queries</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="reported">reported</td></tr>
+<tr><td data-v="theme.invertedColors"><code>theme.invertedColors</code></td><td data-v="theme">Theme and media queries</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="reported">reported</td></tr>
+<tr><td data-v="theme.reducedMotion"><code>theme.reducedMotion</code></td><td data-v="theme">Theme and media queries</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="reported">reported</td></tr>
+<tr><td data-v="theme.reducedTransparency"><code>theme.reducedTransparency</code></td><td data-v="theme">Theme and media queries</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="unsupported">unsupported <code>no-mechanism</code></td></tr>
+<tr><td data-v="timezone"><code>timezone</code></td><td data-v="locale-time">Locale and time zone</td><td data-v="exact">exact <code>no-evidence</code></td><td data-v="exact">exact</td></tr></tbody></table></div></details>
+<footer>Static page: no external assets. Regenerate with <code>devicelab report dashboard</code>.</footer>
+</main>
+<script>
+for (const table of document.querySelectorAll('table.sortable')) {
+  const heads = table.tHead ? [...table.tHead.rows[0].cells] : [];
+  heads.forEach((th, i) => {
+    th.tabIndex = 0;
+    const sort = () => {
+      const dir = th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
+      for (const h of heads) h.removeAttribute('aria-sort');
+      th.setAttribute('aria-sort', dir);
+      const key = (row) => {
+        const cell = row.cells[i];
+        if (!cell) return '';
+        const v = cell.dataset.v !== undefined ? cell.dataset.v : cell.textContent.trim();
+        const x = Number(v);
+        return v !== '' && Number.isFinite(x) ? x : v.toLowerCase();
+      };
+      const body = table.tBodies[0];
+      const rows = [...body.rows].sort((a, b) => {
+        const x = key(a), y = key(b);
+        const c = typeof x === 'number' && typeof y === 'number' ? x - y
+          : typeof x === 'number' ? -1 : typeof y === 'number' ? 1 : String(x).localeCompare(String(y));
+        return dir === 'ascending' ? c : -c;
+      });
+      for (const r of rows) body.appendChild(r);
+    };
+    th.addEventListener('click', sort);
+    th.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sort(); } });
+  });
+}
+</script>
+</body>
+</html>

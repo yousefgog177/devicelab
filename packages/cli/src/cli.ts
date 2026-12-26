@@ -27,6 +27,7 @@ import { profileCheck, profileMatrix, profileResolve, profileShow } from './comm
 import { profileDiff, profileExport, profileLint, profileNew } from './commands/profile-authoring.js';
 import {
   reportAccuracyCommand,
+  reportDashboardCommand,
   reportMatrixCommand,
   reportParityCommand,
   reportWptCommand,
@@ -62,6 +63,7 @@ export const COMMANDS: readonly Command[] = [
   reportAccuracyCommand,
   reportMatrixCommand,
   reportWptCommand,
+  reportDashboardCommand,
   evidenceShow,
   evidenceList,
 ];

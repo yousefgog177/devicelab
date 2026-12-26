@@ -1,6 +1,6 @@
 # @devicelab/lite
 
-The lite-mode runtime: a browser environment inside Node.js driven by the same profile as full mode (plans/05). Phase L1: platform surface gated per browser version, matchMedia and stylesheet @media, Intl and Date in the profile time zone, a virtual clock, WebGL values, client hints, DOM additions jsdom lacks (moveBefore, ProcessingInstruction attributes and processing instructions in HTML), a session-scoped fetch, the same install in every iframe window, window.open with opener and postMessage, and a minimal Page API on jsdom.
+The lite-mode runtime: a browser environment inside Node.js driven by the same profile as full mode (plans/05). Phase L1: platform surface gated per browser version, matchMedia and stylesheet @media, Intl and Date in the profile time zone, a virtual clock, WebGL values, client hints, DOM additions jsdom lacks (moveBefore, ProcessingInstruction attributes and processing instructions in HTML, setHTMLUnsafe, getHTML and Document.parseHTMLUnsafe), the Encoding Standard interfaces corrected (window-realm TextDecoder and TextEncoder, TextDecoderStream and TextEncoderStream on Node.js streams, document encoding sniffing), a session-scoped fetch, the same install in every iframe window, window.open with opener and postMessage, and a minimal Page API on jsdom.
 
 ## Intl data
 

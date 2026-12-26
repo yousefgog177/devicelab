@@ -3,7 +3,7 @@
 Updated 2026-12-26.
 
 **Checks on `main`:**
-- `pnpm turbo run build test typecheck`: 50/50 tasks pass (17 packages, 1,772 tests).
+- `pnpm turbo run build test typecheck`: 50/50 tasks pass (17 packages).
 - `pnpm exec biome check .`: clean.
 - `node tools/collectors/gpu-dataset/validate.mjs`: every record and capture ok.
 
@@ -41,7 +41,7 @@ Updated 2026-12-26.
 
 ## In progress (2026-12-26)
 
-Every finished item leaves the repo green, so the work can stop at any moment and resume from this table.
+Every finished item leaves the repo green, so the work can stop at any moment and resume from this table. **Paused by the owner (2026-12-26).** Nothing is running. To resume, continue with the queued items below (and the J list); the large downloads (Rust toolchain for lite L2, Firefox for WebDriver BiDi) still wait for the owner's OK.
 
 | Item | Work | State |
 |---|---|---|
@@ -72,6 +72,8 @@ Every finished item leaves the repo green, so the work can stop at any moment an
 | H19 | Web-platform-tests runner on a small sparse subset (dom, webidl), agreement in both engines; download capped at a few tens of MB | **done**: `@devicelab/wpt` and `devicelab report wpt` (6.5 MiB download); lite and real Edge agree on 85.7% of 15,855 subtests (93.0% without one file); lite gaps: cross-document `compareDocumentPosition`, processing-instruction attributes, `moveBefore`, `fetch`, `window.open`, workers |
 | H21 | Lite fixes from the WPT findings: cross-document `compareDocumentPosition`, processing-instruction attributes, `moveBefore`, `fetch` for test resources, `window.open`; rerun the WPT report | **done**: agreement 94.7% (98.3% on the original 467 tests); cross-document `compareDocumentPosition`, processing-instruction attributes (Chromium 150+), `moveBefore` (Chromium 133+) and a scoped `fetch` added before version gating; `window.open` and CSS animations still missing |
 | H22 | Patched build: plan the video-answers script on the native tier; `trees_in_viz` feature status from the profile if a supported switch allows | **done**: the patched-build capture now passes (153 match, 0 mismatch); `TreesInViz` is set with a standard feature switch, so no rebuild is needed for it |
+| H41 | Static HTML dashboard from the reports (`reports/dashboard/`), history of headline numbers, `devicelab report dashboard` | **done**: overview plus a page per profile (parity, parity bar, accuracy, WPT, capability matrix), every number linked to its JSON; `reports/history.json` keeps one line per regeneration |
+| H40 | Lite fixes for the weakest WPT areas: `domparsing` and `encoding` | **done**: encoding/ 66.8% → 99.7%, encoding/streams 6.6% → 86.9%, overall 85.5% → 88.1%; domparsing/ stays at 17.6% (Sanitizer API, Trusted Types and streaming HTML methods aren't in lite) |
 | H39 | Release groundwork: version script, generated CHANGELOG, `release:check`, release workflow that stops before publishing | **done**: lockstep code versions and date versions for data packages (`release:version`), `CHANGELOG.md` (`release:changelog`), `release:check` with 12 gates, `release.yml` stopping before publish; the local checkout path removed from 6 tracked files |
 | H38 | `devicelab doctor`: read-only host self-check (browsers vs pins, patched build, GPU, resource-limit capability, OpenSSL, caches), feeding `perf plan` | **done**: 20 checks with fixes (this PC: 14 ok, 6 warn, 0 fail); `perf plan --doctor <file>` replaces the "not checked" reasons; `--cap-mhz` added |
 | H37 | Draft ADRs 11–14, 16, 18, 19 from plans/02 and the current code (17, 20, 21 stay out of scope) | **done**: seven proposed ADRs (lite CDP endpoint, harvest pipeline, render farm, grid, snapshots and replay, TLS libraries, HTTP stacks); index now 8 accepted, 10 proposed |

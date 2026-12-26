@@ -1,5 +1,5 @@
 /**
- * `devicelab report parity|accuracy|matrix`. The parity runs use the fake browser process (fake-browser.ts) for full mode;
+ * `devicelab report parity|accuracy|matrix|dashboard`. The parity runs use the fake browser process (fake-browser.ts) for full mode;
  * two opt-in modes regenerate the committed reports or run full mode on the installed Microsoft Edge:
  *
  *   DEVICELAB_WRITE_REPORTS=1 pnpm --filter @devicelab/cli exec vitest run test/report.test.ts   (fake browser -> reports/)
@@ -443,4 +443,99 @@ describe.skipIf(!E2E || !existsSync(EDGE))('devicelab report parity on the insta
     // every full-mode launch's temporary sessions directory (with its user-data-dir) is removed
     expect((await parityDirs()).filter((f) => !before.has(f))).toEqual([]);
   }, 300_000);
+});
+
+describe('devicelab report dashboard', () => {
+  /** A reports tree from the committed reports (one parity run, two accuracy reports, the matrix of one profile). */
+  async function copyReports(out: string): Promise<void> {
+    const files = [
+      'parity/edge/run.json',
+      `parity/edge/${PROFILE}.json`,
+      `accuracy/${PROFILE}.json`,
+      'accuracy/example-win11-chromium-base.json',
+      'capability-matrix/capability-matrix.json',
+      `capability-matrix/profiles/${PROFILE}.json`,
+    ];
+    for (const f of files) {
+      const to = path.join(out, ...f.split('/'));
+      await mkdir(path.dirname(to), { recursive: true });
+      await writeFile(to, await readFile(path.join(repoRoot, 'reports', ...f.split('/')), 'utf8'), 'utf8');
+    }
+    // A machine path in a report: the dashboard must not carry it.
+    const run = path.join(out, 'parity', 'edge', 'run.json');
+    const info = await readJson<{ description: string }>(run);
+    info.description = `${info.description} Browser at ${path.join(os.homedir(), 'browser', 'app.exe')}.`;
+    await writeFile(run, JSON.stringify(info), 'utf8');
+  }
+
+  it('regenerates the dashboard from the JSON reports and appends the headline numbers to history.json', async () => {
+    await copyReports(dir);
+    const r = await run(['report', 'dashboard', '--out', dir, '--commit', 'abc1234', '--json', '-q']);
+    expect(r.code, r.stderr).toBe(0);
+    const out = r.json() as {
+      files: string[];
+      profiles: number;
+      historyEntries: number;
+      entry: { commit: string; parity: Record<string, { profiles: number }>; wpt: null; accuracy: { scored: number } };
+    };
+    expect(out.files).toEqual(
+      expect.arrayContaining([
+        'dashboard/index.html',
+        `dashboard/profile-${PROFILE}.html`,
+        'dashboard/profile-example-win11-chromium-base.html',
+        'history.json',
+      ]),
+    );
+    expect(out.profiles).toBe(2);
+    expect(out.entry.commit).toBe('abc1234');
+    expect(out.entry.parity.edge?.profiles).toBe(1);
+    expect(out.entry.accuracy.scored).toBe(1);
+    expect(out.entry.wpt).toBeNull();
+    expect(out.historyEntries).toBe(1);
+
+    const index = await readFile(path.join(dir, 'dashboard', 'index.html'), 'utf8');
+    expect(index).toContain(`href="profile-${PROFILE}.html"`);
+    expect(index).toContain('href="../parity/edge/');
+    expect(index).toContain('No WPT report in <code>reports/wpt/</code>.');
+    expect(index).toContain('Browser at &lt;redacted&gt;');
+    // The planted path stays in the copied run.json only: the pages and the history are free of it.
+    await expectNoMachineStrings(path.join(dir, 'dashboard'));
+    expect((await readFile(path.join(dir, 'history.json'), 'utf8')).toLowerCase()).not.toContain(
+      os.homedir().replaceAll('\\', '\\\\').toLowerCase(),
+    );
+
+    // A second commit adds a line; --without-history leaves the file alone.
+    expect((await run(['report', 'dashboard', '--out', dir, '--commit', 'def5678', '-q'])).code).toBe(0);
+    const history = await readFile(path.join(dir, 'history.json'), 'utf8');
+    expect(history.split('\n').filter((l) => l.startsWith('    {"date"'))).toHaveLength(2);
+    expect((await run(['report', 'dashboard', '--out', dir, '--without-history', '-q'])).code).toBe(0);
+    expect(await readFile(path.join(dir, 'history.json'), 'utf8')).toBe(history);
+  }, 60_000);
+
+  it('records the checked-out commit without --commit; human output is a table', async () => {
+    await copyReports(dir);
+    const r = await run(['report', 'dashboard', '--out', dir]);
+    expect(r.code, r.stderr).toBe(0);
+    expect(r.stdout).toMatch(/parity edge\s+1 profiles, partial P mean/);
+    expect(r.stdout).toMatch(/accuracy\s+1 of 2 profiles scored/);
+    expect(r.stderr).toMatch(/wrote .*dashboard \(3 pages\) and .*history\.json \(1 entries\)/);
+    const history = await readJson<{ entries: { commit: string | null }[] }>(path.join(dir, 'history.json'));
+    expect(history.entries[0]?.commit ?? 'none').toMatch(/^([0-9a-f]{4,40}|none)$/);
+  }, 60_000);
+
+  it('rejects a --commit that is not a hash and arguments', async () => {
+    const a = await run(['report', 'dashboard', '--out', dir, '--commit', 'main; rm']);
+    expect(a.code).toBe(2);
+    expect(a.stderr).toMatch(/--commit takes a git commit hash/);
+    expect((await run(['report', 'dashboard', 'extra', '--out', dir])).code).toBe(2);
+  });
+
+  it('writes an overview that says what is missing when there are no reports', async () => {
+    const r = await run(['report', 'dashboard', '--out', dir, '--commit', 'abc1234', '-q']);
+    expect(r.code, r.stderr).toBe(0);
+    expect(await readdir(path.join(dir, 'dashboard'))).toEqual(['index.html']);
+    const index = await readFile(path.join(dir, 'dashboard', 'index.html'), 'utf8');
+    expect(index).toContain('No parity report');
+    expect(index).toContain('No capability matrix');
+  });
 });

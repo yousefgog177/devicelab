@@ -23,6 +23,20 @@ export interface JsdomInternals {
   };
   DOMException: { create(globalObject: unknown, args: [string, string]): Error };
   ProcessingInstruction: { createImpl(globalObject: unknown, args: [], data: Record<string, unknown>): Impl };
+  TextDecoder: { is(value: unknown): boolean };
+  Document: { createImpl(globalObject: unknown, args: [], data: { options: Record<string, unknown> }): Impl };
+  htmlParser: {
+    parseFragment(markup: string, context: Impl, scriptingMode?: 'Inert' | 'Fragment'): Impl;
+    parseIntoDocument(markup: string, document: Impl): void;
+  };
+  serializationAdapter: Record<string, (...args: never[]) => unknown>;
+  /** jsdom's own parse5 (the module its parser and serializer use). */
+  parse5: {
+    Parser: { getFragmentParser(context: unknown, options: unknown): Impl };
+    defaultTreeAdapter: Record<string, (...args: never[]) => unknown>;
+    serialize(node: unknown, options: unknown): string;
+  };
+  TextEncoder: { is(value: unknown): boolean };
   NODE_TYPE: Record<string, number>;
   treeHelpers: {
     appendChild(parent: Impl, node: Impl): void;
@@ -71,6 +85,12 @@ export function jsdomInternals(): JsdomInternals {
     Node: lib('generated/idl/Node.js'),
     DOMException: lib('generated/idl/DOMException.js'),
     ProcessingInstruction: lib('generated/idl/ProcessingInstruction.js'),
+    TextDecoder: lib('generated/idl/TextDecoder.js'),
+    Document: lib('generated/idl/Document.js'),
+    htmlParser: lib('jsdom/browser/parser/html.js'),
+    serializationAdapter: lib('jsdom/living/domparsing/parse5-adapter-serialization.js'),
+    parse5: createRequire(path.join(root, 'package.json'))('parse5'),
+    TextEncoder: lib('generated/idl/TextEncoder.js'),
     NODE_TYPE: lib('jsdom/living/node-type.js'),
     treeHelpers: lib('jsdom/living/helpers/dom-tree.js'),
     mutation: lib('jsdom/living/helpers/mutation-observers.js'),

@@ -297,7 +297,7 @@ class Page implements LitePage {
     };
   }
 
-  #create(html: string, url: string, extra: { contentType?: string; referrer?: string } = {}): JSDOM {
+  #create(html: string | Uint8Array, url: string, extra: { contentType?: string; referrer?: string } = {}): JSDOM {
     const { platform, cookieJar } = this.#opts;
     const virtualConsole = new VirtualConsole();
     if (this.#opts.forwardConsole) virtualConsole.forwardTo(console);
@@ -440,7 +440,9 @@ class Page implements LitePage {
       if (cookie) headers.Cookie = cookie;
     }
     const res = await fetch(u.href, { headers, redirect: 'follow' });
-    const body = await res.text();
+    // The bytes, not text: jsdom decodes them with the HTML encoding sniffing algorithm (BOM, the Content-Type
+    // charset, the <meta> prescan, then windows-1252), as browsers do.
+    const body = new Uint8Array(await res.arrayBuffer());
     const responseHeaders: Record<string, string> = {};
     res.headers.forEach((v, k) => {
       responseHeaders[k] = v;

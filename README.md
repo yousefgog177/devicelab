@@ -129,6 +129,8 @@ Both engines share the same `launch()` API and the same report, so a test switch
 | Developer experience (CLI, API, docs) | `███████████░░░░░░░░░` 55% | CLI for profiles, rules, parts, GPU, launch and capture, compare, perf, netlab, evidence and reports; [docs](docs/README.md): getting started, profiles, reports, CLI and error references; CI on Ubuntu and Windows |
 | Lite engine | `██████░░░░░░░░░░░░░░` 28% | Phase L1 largely done: profile values in every window and frame, per-version gating, Date, virtual clock, `window.open`, scoped `fetch`; 94.7% web-platform-tests agreement with Edge on dom/ and webidl/; same `launch()` API and report as full mode |
 
+Measured numbers (parity, accuracy, web-platform-tests, capability matrix) per profile, with their trend, are in the static [validation dashboard](reports/README.md#dashboard) (`reports/dashboard/`, regenerated with `devicelab report dashboard`).
+
 ---
 
 ## What works today
