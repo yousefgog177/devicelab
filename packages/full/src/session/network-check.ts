@@ -311,14 +311,14 @@ export function networkChecks(
     if (plannedFields.has('network.shaping') && s) {
       const downKbps = s.downloadThroughput > 0 ? (s.downloadThroughput * 8) / 1000 : undefined;
       const expectedType = effectiveTypeFor(s.latency, downKbps);
-      // navigator.connection reports the emulated values with up to ±10% per-host noise, rounded (rtt to 25 ms steps
-      // or coarser, downlink to 25 kbit/s or coarser), with downlink capped at 10 Mbit/s and rtt at 3 s.
+      // navigator.connection reports the emulated values with up to ±10% per-host noise, then rounds them (rtt in steps
+      // of up to 50 ms, downlink in steps of up to 50 kbit/s), with downlink capped at 10 Mbit/s and rtt at 3 s. So a
+      // 300 ms preset can read 250 (300 - 10% = 270, rounded down a step): allow the noise plus one rounding step.
       const rttWant = Math.min(s.latency, 3000);
       const downWant = downKbps === undefined ? undefined : Math.min(downKbps / 1000, 10);
       const c = o.connection;
-      const rttOk = c !== null && Math.abs(c.rtt - rttWant) <= rttWant * 0.1 + 25;
-      const downOk =
-        downWant === undefined || (c !== null && Math.abs(c.downlink - downWant) <= downWant * 0.1 + 0.025);
+      const rttOk = c !== null && Math.abs(c.rtt - rttWant) <= rttWant * 0.1 + 50;
+      const downOk = downWant === undefined || (c !== null && Math.abs(c.downlink - downWant) <= downWant * 0.1 + 0.05);
       // Resource timing: the latency is added before the response head; the rate caps the body transfer.
       const wait = o.timing?.waitMs ?? null;
       const waitOk = s.latency <= 0 || (wait !== null && wait >= s.latency * 0.9);
@@ -342,7 +342,15 @@ export function networkChecks(
           waitMs: wait,
           ...(kbps === null || body < 65_536 ? {} : { downloadKbps: Math.round(kbps) }),
         },
-        match: c?.effectiveType === expectedType && rttOk && downOk && waitOk && rateOk,
+        // effectiveType follows the noisy values the page sees, so a preset near a threshold (3g's 300 ms read as 250)
+        // can report the neighbouring type: accept the preset's type or the one the reported rtt and downlink imply.
+        match:
+          c !== null &&
+          (c.effectiveType === expectedType || c.effectiveType === effectiveTypeFor(c.rtt, c.downlink * 1000)) &&
+          rttOk &&
+          downOk &&
+          waitOk &&
+          rateOk,
         discriminating: true,
       });
     }
