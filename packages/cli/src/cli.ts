@@ -15,6 +15,7 @@ import { type ParseArgsOptionsConfig, parseArgs } from 'node:util';
 import { DEVICELAB_VERSION, describeError, errorCode, isDeviceLabError } from 'devicelab';
 import { browsersList } from './commands/browsers.js';
 import { compareCommand } from './commands/compare.js';
+import { doctorCommand } from './commands/doctor.js';
 import { evidenceList, evidenceShow } from './commands/evidence.js';
 import { gpuInfo } from './commands/gpu.js';
 import { launchCommand } from './commands/launch.js';
@@ -35,6 +36,7 @@ import type { Command, Values } from './commands/shared.js';
 import { CliContext, type CliDeps, type CliIo, UsageError } from './context.js';
 
 export const COMMANDS: readonly Command[] = [
+  doctorCommand,
   profileShow,
   profileResolve,
   profileCheck,

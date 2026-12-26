@@ -68,6 +68,21 @@ export {
   type VersionSource,
   type WantedBrowser,
 } from './acquisition/detect.js';
+export {
+  type AcquisitionCheck,
+  type CachedBrowser,
+  checkDevicelabBuild,
+  comparePins,
+  DEFAULT_DEVICELAB_BUILD_WINDOWS,
+  type DevicelabBuildCheck,
+  type DevicelabBuildOptions,
+  type DirectoryStatus,
+  directoryCheck,
+  directoryStatus,
+  formatBytes,
+  type PinComparison,
+  usableChromium,
+} from './acquisition/doctor.js';
 export type { FetchLike } from './acquisition/http.js';
 export { makeFixedFileInfo, readPeFileVersion } from './acquisition/pe-version.js';
 export {

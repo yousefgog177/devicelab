@@ -5,5 +5,13 @@
 export const packageName = '@devicelab/cli';
 
 export { COMMANDS, EXIT, exitCodeFor, type RunCliOptions, runCli } from './cli.js';
+export {
+  type DoctorArea,
+  type DoctorCheck,
+  type DoctorDeps,
+  type DoctorResult,
+  formatDoctor,
+  runDoctor,
+} from './commands/doctor.js';
 export type { Command } from './commands/shared.js';
 export { type CliDeps, type CliIo, UsageError } from './context.js';

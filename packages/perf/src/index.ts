@@ -4,7 +4,8 @@
  * and the GPU performance model hook. Nothing here executes a command or changes the system, except the Windows job
  * executor (windows-job.ts: `applyWindowsJob`, `prepareWindowsJob`), the Linux cgroup executor (linux-scope.ts:
  * `prepareLinuxScope`) and the calibration runner (calibrate-runner.ts: `runCalibration` starts a browser), which
- * callers opt into explicitly.
+ * callers opt into explicitly. The `devicelab doctor` host checks (host-check.ts) read files and run read-only queries
+ * only.
  */
 export const packageName = '@devicelab/perf';
 
@@ -18,6 +19,7 @@ export * from './cpu-suite.js';
 export * from './frequency-cap.js';
 export * from './gpu-clocks.js';
 export * from './gpu-model.js';
+export * from './host-check.js';
 export * from './linux-scope.js';
 export * from './plan.js';
 export * from './resources.js';

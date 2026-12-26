@@ -9,6 +9,11 @@
  * (`--evidence <file>`, a `devicelab.cpu-evidence/1` document). Without target scores the CPU throttle stays
  * `unsupported` / `no-evidence`: nothing is extrapolated from clocks or core counts. `--verification <file>` is the
  * suite re-run under CDP throttling at the derived rate (`devicelab perf calibrate --throttle-rate <rate>`).
+ *
+ * `--doctor <file>` takes this host's facts from a `devicelab doctor --out <file>` result: cgroup delegation (Linux),
+ * frequency-control access and elevation, and the host GPU when `--host-gpu` is not given. They apply to the plan for
+ * the OS the doctor ran on; the other OS's plan keeps its "not checked" reasons. `--cap-mhz <MHz>` plans the CPU
+ * speed as a frequency cap (plans/07 A3) instead of a quota and CDP throttle.
  */
 import { readdir, readFile } from 'node:fs/promises';
 import os from 'node:os';
@@ -18,12 +23,14 @@ import {
   type CalibratedRate,
   type CalibrationRecord,
   type CpuEvidence,
+  type DoctorHostFacts,
   deriveCalibratedRate,
   type GpuClockPlan,
   type GpuDatasetRecord,
   type GpuVendor,
   type HostOs,
   type HostResources,
+  hostFactsFromDoctor,
   type PerfPlanEntry,
   type PredictedMetric,
   type ProfileResources,
@@ -35,6 +42,7 @@ import {
   type ResourcePlan,
   splitThrottle,
   type ThrottleSplit,
+  withDoctorFacts,
 } from '@devicelab/perf';
 import { parseHostGpu } from 'devicelab';
 import type { CliContext } from '../context.js';
@@ -43,7 +51,7 @@ import { table } from '../format.js';
 import { type Command, intFlag, profileArgument, readJsonFile, resolveForCommand, str } from './shared.js';
 
 const usage =
-  'devicelab perf plan <profile> [--host-cores n] [--host-memory-gb n] [--host-gpu vendor:device[:driver]] [--calibration <record> [--evidence <target-scores>] [--verification <record>]] [--json]';
+  'devicelab perf plan <profile> [--host-cores n] [--host-memory-gb n] [--host-gpu vendor:device[:driver]] [--doctor <doctor-result>] [--cap-mhz <MHz>] [--calibration <record> [--evidence <target-scores>] [--verification <record>]] [--json]';
 
 /** Exponent share of the CPU rate given to CDP; the container quota applies the rest (perf `splitThrottle`). */
 export const CDP_SHARE = 0.5;
@@ -158,6 +166,16 @@ function fileFlag(values: Record<string, unknown>, name: string): string | undef
   return v;
 }
 
+/** The planning facts of a `devicelab doctor --out <file>` result (a usage error when the file is not one). */
+async function readDoctorFacts(ctx: CliContext, file: string): Promise<DoctorHostFacts> {
+  const doc = await readJsonFile(path.resolve(ctx.cwd, file), 'doctor result');
+  try {
+    return hostFactsFromDoctor(doc);
+  } catch (e) {
+    throw new UsageError(`--doctor ${file}: ${(e as Error).message}; write one with devicelab doctor --out <file>`);
+  }
+}
+
 async function readRecord(ctx: CliContext, file: string, what: string): Promise<CalibrationRecord> {
   return parseCalibrationRecord(await readJsonFile(path.resolve(ctx.cwd, file), what));
 }
@@ -206,6 +224,17 @@ function calibrationLines(input: CalibrationInput, cal: CalibratedRate): string[
   return lines;
 }
 
+/** The planned frequency-cap commands of one OS's plan (none unless `--cap-mhz`). */
+function frequencyCapLines(plan: ResourcePlan): string[] {
+  const fc = plan.frequencyCap;
+  if (!fc) return [];
+  return [
+    `  frequency cap ${fc.appliedMHz} MHz${fc.cpus.length ? ` on cpus ${fc.cpus.join(',')}` : ' (machine-wide)'}: ${fc.commands.length} commands (needs admin, not executed)`,
+    ...fc.commands.slice(0, 3).map((c) => `    ${c.argv.join(' ')}`),
+    ...(fc.commands.length > 3 ? [`    ... ${fc.commands.length - 3} more (--json lists them with their undo)`] : []),
+  ];
+}
+
 function entryLine(e: PerfPlanEntry): string[] {
   const applied = e.applied === undefined ? '' : ` -> ${JSON.stringify(e.applied)}`;
   const why = e.reason ? ` (${e.reason.code}${e.reason.detail ? `: ${e.reason.detail}` : ''})` : '';
@@ -225,14 +254,19 @@ export const perfPlan: Command = {
     calibration: { type: 'string' },
     evidence: { type: 'string' },
     verification: { type: 'string' },
+    doctor: { type: 'string' },
+    'cap-mhz': { type: 'string' },
   },
   async run(ctx, args, values) {
     const id = await profileArgument(ctx, args, values, usage);
     const hostCores = intFlag(values['host-cores'], 'host-cores', 1) ?? os.cpus().length;
     const hostMemoryGB =
       positiveNumber(values['host-memory-gb'], 'host-memory-gb') ?? Math.round((os.totalmem() / GIB) * 10) / 10;
+    const doctorFile = fileFlag(values, 'doctor');
+    const facts = doctorFile ? await readDoctorFacts(ctx, doctorFile) : undefined;
+    const capMHz = positiveNumber(values['cap-mhz'], 'cap-mhz');
     const hostGpuSpec = str(values['host-gpu']);
-    const hostGpu = hostGpuSpec === undefined ? undefined : parseHostGpu(hostGpuSpec);
+    const hostGpu = hostGpuSpec === undefined ? (facts?.gpu ?? undefined) : parseHostGpu(hostGpuSpec);
     const calFile = fileFlag(values, 'calibration');
     const evidenceFile = fileFlag(values, 'evidence');
     const verificationFile = fileFlag(values, 'verification');
@@ -309,6 +343,23 @@ export const perfPlan: Command = {
       cpuMode = { mode: 'none' };
       if (throttle === undefined) notes.push('profile sets no performance.cpuThrottle: no CPU throttle planned');
     }
+    if (capMHz !== undefined) {
+      // plans/07 A3: the frequency cap replaces the quota and CDP throttle as the CPU speed technique.
+      cpuMode = {
+        ...(cpuMode ?? {}),
+        mode: cpuMode?.mode === 'calibrated' ? 'calibrated' : 'rate',
+        technique: 'frequency-cap',
+        capMHz,
+      };
+      split = undefined;
+      splitRate = undefined;
+    }
+    if (facts) {
+      notes.push(
+        `doctor result ${doctorFile} (${facts.os}${facts.createdAt ? `, ${facts.createdAt}` : ''}) applies to the ${facts.os} plan`,
+      );
+      if (hostGpuSpec === undefined && facts.gpu) notes.push('host GPU from the doctor result');
+    }
     const enforceGB = num(memory.enforceGB);
     if (enforceGB === undefined) notes.push('profile sets no memory.enforceGB: no memory limit planned');
 
@@ -328,7 +379,7 @@ export const perfPlan: Command = {
       };
       for (const hostOs of ['windows', 'linux'] as const) {
         const host: HostResources = { os: hostOs, logicalProcessors: hostCores, memoryGB: hostMemoryGB };
-        plans[hostOs] = planResources(resources, host, { sessionId: res.id });
+        plans[hostOs] = planResources(resources, withDoctorFacts(host, facts), { sessionId: res.id });
       }
     }
 
@@ -365,6 +416,7 @@ export const perfPlan: Command = {
           : {
               vendor: vendorOf(hostGpu.vendorId),
               model: sameDevice ? (gpuRef as string) : `${hostGpu.vendorId}:${hostGpu.deviceId}`,
+              ...(facts?.admin === undefined ? {} : { admin: facts.admin }),
             },
       );
     } else {
@@ -376,6 +428,7 @@ export const perfPlan: Command = {
       logicalProcessors: hostCores,
       memoryGB: hostMemoryGB,
       gpu: hostGpu ?? null,
+      doctor: facts ? { file: doctorFile, ...facts } : null,
     };
     if (ctx.flags.json) {
       ctx.json({
@@ -426,6 +479,8 @@ export const perfPlan: Command = {
       lines.push(
         `cpu throttle: rate ${shown} = quota x${split.quotaRate.toFixed(3)} * CDP x${split.cdpRate.toFixed(3)} (CDP share ${CDP_SHARE})`,
       );
+    } else if (capMHz !== undefined) {
+      lines.push(`cpu speed: frequency cap ${capMHz} MHz (plans/07 A3; replaces the quota and CDP throttle)`);
     } else if (cpuMode?.mode === 'calibrated' && calibration) {
       lines.push(
         `cpu throttle: calibrated, ${calibration.status === 'unsupported' ? `unsupported (${calibration.reason.code})` : `host slower than the target (rate ${calibration.rate.toFixed(3)} < 1): not throttled`}`,
@@ -447,6 +502,7 @@ export const perfPlan: Command = {
       if (win?.jobMemoryLimitBytes !== undefined) rows.push(['job memory limit', `${win.jobMemoryLimitBytes} bytes`]);
       lines.push(table(rows));
       lines.push(table(plans.windows.entries.map(entryLine)));
+      lines.push(...frequencyCapLines(plans.windows));
     }
     const linux = plans.linux?.linux;
     if (plans.linux && linux) {
@@ -459,6 +515,7 @@ export const perfPlan: Command = {
       );
       lines.push(`  command (not executed): ${linux.command.argv.join(' ')}`);
       lines.push(table(plans.linux.entries.map(entryLine)));
+      lines.push(...frequencyCapLines(plans.linux));
     }
     if (clocks) {
       const e = clocks.entry;

@@ -12,6 +12,7 @@ import {
   type ResolvedConfig,
   resolveConfig,
 } from 'devicelab';
+import type { DoctorDeps } from './commands/doctor.js';
 
 export interface CliIo {
   stdout(text: string): void;
@@ -30,6 +31,8 @@ export interface CliDeps {
   executableVersion?: (executablePath: string) => Promise<string | undefined>;
   /** CPU calibration runner for `devicelab perf calibrate` (default @devicelab/perf's `runCalibration`). */
   calibrate?: (options: CalibrationRunOptions) => Promise<CalibrationRecord>;
+  /** Host access of `devicelab doctor` (default: the real, read-only checks). */
+  doctor?: Partial<DoctorDeps>;
 }
 
 export interface GlobalFlags {

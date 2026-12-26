@@ -49,6 +49,13 @@ export {
   routeBody,
   tlsAlertRecord,
 } from './faults.js';
+export {
+  checkOpenssl,
+  OPENSSL_MIN_VERSION,
+  type OpensslCheck,
+  type OpensslVersionRunner,
+  parseOpensslVersion,
+} from './openssl-check.js';
 export { packScenarios, type ScenarioPack, scenarioPacks } from './packs.js';
 export {
   createLabPki,
