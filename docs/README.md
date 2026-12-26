@@ -21,6 +21,8 @@ A worked example profile is in [`examples/`](examples/).
   - [0005 Accuracy score definition](adr/0005-accuracy-score-definition.md)
   - [0006 Parity score and parity bar](adr/0006-parity-score-and-parity-bar.md)
   - [0010 The applied report: statuses, mechanisms and evidence](adr/0010-applied-report-statuses-mechanisms-evidence.md)
+
+  The index also lists the proposed records for parts that are mostly not built yet: the lite CDP endpoint (0011), the harvest pipeline (0012), the render farm (0013), the grid and device farm (0014), snapshots and record-and-replay (0016), and the TLS, HTTP/2 and HTTP/3 stacks per component (0018, 0019).
 - [Notes](adr/README.md#notes): conflicts between plans, or between a plan and the code, and [CI coverage](adr/notes/ci.md).
 - [Owner questions](OWNER-QUESTIONS.md): decisions asked of the owner, with the answers.
 - [Project status](RESUME.md): the state of `main` and what comes next.
