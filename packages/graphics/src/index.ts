@@ -7,6 +7,7 @@ export * from './decisions.js';
 export * from './host-workarounds.js';
 export * from './identity.js';
 export * from './mechanisms.js';
+export * from './media.js';
 export * from './overlay.js';
 export type * from './types.js';
 export * from './webgpu.js';

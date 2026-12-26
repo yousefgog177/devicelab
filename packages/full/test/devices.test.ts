@@ -401,3 +401,61 @@ describe('session: GPU values read-back (identity tier, fake browser)', () => {
     }
   });
 });
+
+describe('session: video capability answers read back (identity tier, fake browser)', () => {
+  const requested = (api: string) => {
+    const e = planLaunch(win11EdgeProfile(), { host: windowsHostOther }).entries.find(
+      (x) => x.field === `gpu.video.${api}`,
+    );
+    return structuredClone(e?.requested) as Record<string, unknown>;
+  };
+
+  it('keeps matching answers reported, marks answers the browser does not back host-limited, others mismatched', async () => {
+    const decodingInfo = requested('decodingInfo');
+    const encodingInfo = requested('encodingInfo');
+    const videoEncoderConfig = requested('videoEncoderConfig');
+    // The browser: AV1 WebRTC encode is not smooth; HEVC hardware encode is supported (the profile says not).
+    const hostEncoding = {
+      ...encodingInfo,
+      'webrtc:av1@1080p30': { supported: true, smooth: false, powerEfficient: false },
+    };
+    const hostEncoder = { ...videoEncoderConfig, 'hevc:prefer-hardware': true };
+    const { s, r } = await session(win11EdgeProfile(), {
+      gpu: {
+        // What the page reads: the profile's decode answers; encode answers lowered to the browser's; the
+        // WebCodecs encoder answers not lowered (as if the script were missing).
+        page: { video: { decodingInfo, encodingInfo: hostEncoding, videoEncoderConfig: hostEncoder } },
+        host: { video: { decodingInfo, encodingInfo: hostEncoding, videoEncoderConfig: hostEncoder } },
+      },
+    });
+    try {
+      const doc = AppliedReport.parse(r);
+      const ev = (field: string) => doc.evidence.find((e) => e.subject === field);
+      expect(doc.entries['gpu.video.decodingInfo']).toMatchObject({
+        status: 'reported',
+        mechanism: 'script-override',
+        verifiedBy: ['probe'],
+      });
+      expect(ev('gpu.video.decodingInfo')).toMatchObject({ match: true, realms: ['window'] });
+      expect(doc.entries['gpu.video.encodingInfo']).toMatchObject({
+        status: 'approximate',
+        reason: { code: 'host-limited', detail: expect.stringContaining('webrtc:av1@1080p30 (smooth)') },
+        applied: hostEncoding,
+      });
+      expect(doc.entries['gpu.video.encodingInfo']?.deviation).toMatch(/the browser reports/);
+      expect(ev('gpu.video.encodingInfo')?.match).toBe(false);
+      expect(doc.entries['gpu.video.videoEncoderConfig']).toMatchObject({
+        status: 'approximate',
+        reason: { code: 'readback-mismatch' },
+        observed: hostEncoder,
+      });
+      // Not read back: the planned status stays, without evidence.
+      expect(doc.entries['gpu.video.videoDecoderConfig']).toMatchObject({ status: 'reported' });
+      expect(doc.entries['gpu.video.videoDecoderConfig']?.evidence).toBeUndefined();
+      for (const e of Object.entries(doc.entries).filter(([f]) => f.startsWith('gpu.video.')))
+        expect(e[1].reason?.code, e[0]).not.toBe('delegate-missing');
+    } finally {
+      await s.close();
+    }
+  });
+});

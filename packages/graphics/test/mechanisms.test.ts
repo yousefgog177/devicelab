@@ -76,6 +76,7 @@ describe('identity tier: same architecture (RTX 5060 Ti profile on the RTX 5070 
       'gpu.render.precision',
       'gpu.render.timing',
       'gpu.video.hardwareDecode',
+      'gpu.video.systemInfoVideoDecoding',
     ]);
   });
 

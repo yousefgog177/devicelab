@@ -19,17 +19,43 @@
  * `requiredLimits` beyond the reported limits (`OperationError`). Everything else is reported only: the report keeps
  * these entries at `reported` (ADR 0010), or `approximate` / `host-limited` where the host value was lower.
  *
+ * Video capability answers (`gpu.video.decodingInfo`, `encodingInfo`, `videoDecoderConfig`, `videoEncoderConfig`) are a
+ * second part of the same script (media.ts): the wrapped MediaCapabilities and WebCodecs entry points ask the browser
+ * first and only lower its answer, for the configurations the part lists; everything else is the browser's answer.
+ *
  * The script does not hide itself: the wrapped functions are ordinary functions, and the source carries a
  * `sourceURL` naming it. The read-back (`gpuReadbackExpression`) runs the same reads in the page's main world (the
  * values the page sees) and in devicelab's isolated world (the browser's own values, which the script does not
  * touch), and {@link classifyGpuReadback} decides each entry's status from the two.
  */
 import type { ScriptOverlayValue } from './mechanisms.js';
+import {
+  buildMediaSpec,
+  expectedMediaValue,
+  type MediaApi,
+  type MediaOverlaySpec,
+  mediaApiOf,
+  mediaOverlaySource,
+  mediaReadbackPlan,
+  mediaReadbackRuntime,
+  normaliseMediaValue,
+} from './media.js';
 import { deepEqual } from './util.js';
 import { limitClass } from './webgpu.js';
 
 /** How a value is derived from the profile value and the browser's own value (see the module comment). */
-export type OverlayKind = 'replace' | 'max' | 'min' | 'alignment' | 'range' | 'dims' | 'set' | 'precision' | 'keep';
+export type OverlayKind =
+  | 'replace'
+  | 'max'
+  | 'min'
+  | 'alignment'
+  | 'range'
+  | 'dims'
+  | 'set'
+  | 'precision'
+  | 'keep'
+  /** Video capability answers, lowered only (media.ts `lowerMediaAnswer`). */
+  | 'media';
 
 export interface WebglOverlaySpec {
   /** GL parameter name -> profile value and how it is clamped. `keep` parameters are not in the spec. */
@@ -57,6 +83,8 @@ export interface GpuOverlaySpec {
   webgl?: WebglOverlaySpec;
   webgl2?: WebglOverlaySpec;
   webgpu?: WebGpuOverlaySpec;
+  /** Video capability answers (media.ts): canonical configuration -> part answer, per API. */
+  video?: MediaOverlaySpec;
 }
 
 export interface GpuOverlay {
@@ -67,6 +95,8 @@ export interface GpuOverlay {
   fields: string[];
   /** Overlay fields the script does not deliver, with why; their entries stay delegated. */
   notDelivered: { field: string; reason: string }[];
+  /** Per video API field: the part keys the script answers and the ones it leaves to the browser. */
+  media?: Record<string, { answered: string[]; passedThrough: { key: string; reason: string }[] }>;
 }
 
 /** Name of the script in stack traces and the DevTools source list. */
@@ -90,6 +120,7 @@ const webgpuLimitKind = (name: string): OverlayKind => (limitClass(name) === 'Al
 
 /** How a GPU report field (or one key of it) is derived; `undefined` for fields this module does not handle. */
 export function gpuOverlayKind(field: string, key?: string): OverlayKind | undefined {
+  if (mediaApiOf(field) !== undefined) return 'media';
   const m = /^gpu\.(webgl2?|webgpu)\.(.+)$/.exec(field);
   if (!m) return undefined;
   const [, api, rest = ''] = m;
@@ -156,6 +187,7 @@ export function buildGpuOverlay(values: readonly ScriptOverlayValue[]): GpuOverl
   const spec: GpuOverlaySpec = {};
   const fields: string[] = [];
   const notDelivered: GpuOverlay['notDelivered'] = [];
+  const media: NonNullable<GpuOverlay['media']> = {};
   const gl = (api: 'webgl' | 'webgl2'): WebglOverlaySpec => {
     spec[api] ??= { params: {}, strings: {} };
     return spec[api];
@@ -165,10 +197,31 @@ export function buildGpuOverlay(values: readonly ScriptOverlayValue[]): GpuOverl
     return spec.webgpu;
   };
   for (const { field, value } of values) {
+    const mediaApi = mediaApiOf(field);
+    if (mediaApi !== undefined) {
+      const r =
+        value && typeof value === 'object' && !Array.isArray(value)
+          ? buildMediaSpec(mediaApi, value as Record<string, unknown>)
+          : undefined;
+      if (r && r.answered.length > 0) {
+        spec.video ??= {};
+        spec.video[mediaApi as MediaApi] = r.spec;
+        media[field] = { answered: r.answered, passedThrough: r.passedThrough };
+        fields.push(field);
+      } else
+        notDelivered.push({
+          field,
+          reason: 'no answer of the part has a known configuration; the browser answers every configuration',
+        });
+      continue;
+    }
     const m = /^gpu\.(webgl2?|webgpu)\.(.+)$/.exec(field);
     if (!m) {
       if (field.startsWith('gpu.'))
-        notDelivered.push({ field, reason: 'not a WebGL or WebGPU value; the GPU values script does not set it' });
+        notDelivered.push({
+          field,
+          reason: 'not a WebGL, WebGPU or video capability value; the GPU values script does not set it',
+        });
       continue;
     }
     const api = m[1] as 'webgl' | 'webgl2' | 'webgpu';
@@ -216,12 +269,20 @@ export function buildGpuOverlay(values: readonly ScriptOverlayValue[]): GpuOverl
     for (const [k, v] of Object.entries(spec.webgl.strings))
       if (k !== 'version' && k !== 'shadingLanguageVersion') spec.webgl2.strings[k] ??= v;
   }
+  const { video, ...gpuSpec } = spec;
   const source = [
     '/* devicelab: GPU profile values of the device profile (@devicelab/graphics, identity tier; ADR 0008). */',
-    `(${gpuOverlayRuntime.toString()})(${JSON.stringify(spec)}, ${clampOverlayValue.toString()});`,
+    `(${gpuOverlayRuntime.toString()})(${JSON.stringify(gpuSpec)}, ${clampOverlayValue.toString()});`,
+    ...(video ? [mediaOverlaySource(video)] : []),
     `//# sourceURL=${GPU_OVERLAY_SOURCE_URL}`,
   ].join('\n');
-  return { spec, source, fields: [...new Set(fields)].sort(), notDelivered };
+  return {
+    spec,
+    source,
+    fields: [...new Set(fields)].sort(),
+    notDelivered,
+    ...(Object.keys(media).length ? { media } : {}),
+  };
 }
 
 // biome-ignore lint/suspicious/noExplicitAny: wrapped platform methods take and return anything
@@ -577,6 +638,8 @@ export interface GpuReadbackValues {
   webgl?: Record<string, unknown> | null;
   webgl2?: Record<string, unknown> | null;
   webgpu?: Record<string, unknown> | null;
+  /** Video capability answers per API, keyed by the part's keys (the capture kit's shapes). */
+  video?: Partial<Record<string, Record<string, unknown>>> | null;
   errors?: string[];
 }
 
@@ -585,6 +648,7 @@ interface ReadbackPlan {
   webgl?: { params: string[]; formats: string[] };
   webgl2?: { params: string[]; formats: string[] };
   webgpu?: boolean;
+  video?: ReturnType<typeof mediaReadbackPlan>;
 }
 
 /** Report fields the GPU read-back covers. */
@@ -592,14 +656,36 @@ export function gpuReadbackCovers(field: string): boolean {
   return gpuOverlayKind(field) !== undefined || /^gpu\.webgpu\.limits$/.test(field);
 }
 
+/** The part keys of each video API field (`gpu.video.decodingInfo` -> its keys), for the read-back. */
+export function mediaReadbackKeys(
+  entries: readonly { field: string; requested?: unknown }[],
+): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  for (const e of entries) {
+    const api = mediaApiOf(e.field);
+    if (api && e.requested && typeof e.requested === 'object') out[api] = Object.keys(e.requested).sort();
+  }
+  return out;
+}
+
 /**
  * An expression (a promise of {@link GpuReadbackValues}) that reads the given GPU report fields the way the capture
  * kit does (research/gpu-dataset/capture-kit/kit.js `dumpGL`, layer B). Evaluate it in the page's main world for what
  * the page sees and in an isolated world for the browser's own values.
  */
-export function gpuReadbackExpression(fields: readonly string[], sampleFormats: Record<string, string[]> = {}): string {
+export function gpuReadbackExpression(
+  fields: readonly string[],
+  sampleFormats: Record<string, string[]> = {},
+  mediaKeys: Record<string, readonly string[]> = {},
+): string {
   const plan: ReadbackPlan = {};
+  const media: Record<string, readonly string[]> = {};
   for (const f of fields) {
+    const mediaApi = mediaApiOf(f);
+    if (mediaApi !== undefined) {
+      if (mediaKeys[mediaApi]) media[mediaApi] = mediaKeys[mediaApi];
+      continue;
+    }
     const m = /^gpu\.(webgl2?|webgpu)\.(.+)$/.exec(f);
     if (!m) continue;
     const api = m[1] as 'webgl' | 'webgl2' | 'webgpu';
@@ -611,10 +697,15 @@ export function gpuReadbackExpression(fields: readonly string[], sampleFormats: 
     const name = /^params\.(.+)$/.exec(m[2] as string)?.[1];
     if (name) plan[api].params.push(name);
   }
-  return `(${gpuReadbackRuntime.toString()})(${JSON.stringify(plan)})`;
+  const video = mediaReadbackPlan(media);
+  if (Object.keys(video).length) plan.video = video;
+  return `(${gpuReadbackRuntime.toString()})(${JSON.stringify(plan)}, ${mediaReadbackRuntime.toString()})`;
 }
 
-async function gpuReadbackRuntime(plan: ReadbackPlan): Promise<GpuReadbackValues> {
+async function gpuReadbackRuntime(
+  plan: ReadbackPlan,
+  readMedia: typeof mediaReadbackRuntime,
+): Promise<GpuReadbackValues> {
   // biome-ignore lint/suspicious/noExplicitAny: the realm's global
   const G = globalThis as any;
   const errors: string[] = [];
@@ -718,15 +809,23 @@ async function gpuReadbackRuntime(plan: ReadbackPlan): Promise<GpuReadbackValues
       errors.push(`webgpu: ${(e as Error).message}`);
     }
   }
+  if (plan.video) {
+    out.video = null;
+    try {
+      out.video = await readMedia(plan.video);
+    } catch (e) {
+      errors.push(`video: ${(e as Error).message}`);
+    }
+  }
   if (errors.length) out.errors = errors;
   return out;
 }
 
 /** The value of one report field in a read-back, `undefined` when the read-back does not have it. */
 export function gpuReadbackValue(values: GpuReadbackValues | undefined, field: string, requested?: unknown): unknown {
-  const m = /^gpu\.(webgl2?|webgpu)\.(.+)$/.exec(field);
+  const m = /^gpu\.(webgl2?|webgpu|video)\.(.+)$/.exec(field);
   if (!m || !values) return undefined;
-  const api = values[m[1] as 'webgl' | 'webgl2' | 'webgpu'];
+  const api = values[m[1] as 'webgl' | 'webgl2' | 'webgpu' | 'video'];
   if (!api) return undefined;
   const path = (m[2] as string).split('.');
   let v: unknown = api;
@@ -743,6 +842,7 @@ export function gpuReadbackValue(values: GpuReadbackValues | undefined, field: s
 /** The value the page should see for a field (any shape), given the profile and browser values. */
 export function expectedOverlayValue(field: string, requested: unknown, host: unknown): unknown {
   const kind = gpuOverlayKind(field);
+  if (kind === 'media') return expectedMediaValue(requested, host);
   if (kind === 'precision' || (kind === 'set' && field.endsWith('.renderbufferSampleCounts'))) {
     if (!requested || typeof requested !== 'object' || !host || typeof host !== 'object') return host;
     const out: Record<string, unknown> = {};
@@ -765,6 +865,7 @@ function normalise(field: string, v: unknown): unknown {
   const sortArr = (x: unknown) =>
     Array.isArray(x) ? [...x].sort((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0)) : x;
   if (/\.(extensions|features|wgslLanguageFeatures)$/.test(field)) return sortArr(v);
+  if (mediaApiOf(field) !== undefined) return normaliseMediaValue(v);
   if (field.endsWith('.renderbufferSampleCounts') && v && typeof v === 'object') {
     const out: Record<string, unknown> = {};
     for (const [k, x] of Object.entries(v as object)) out[k] = sortArr(x);

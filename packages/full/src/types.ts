@@ -295,7 +295,13 @@ export interface LaunchPlan {
      * realm before its scripts run (`fields` it delivers; the script itself is in `cdp`), and the fields the session
      * reads back in the page and in its isolated world.
      */
-    overlay?: { fields: string[]; readback: string[]; sampleFormats: Record<string, string[]> };
+    overlay?: {
+      fields: string[];
+      readback: string[];
+      sampleFormats: Record<string, string[]>;
+      /** Part keys of each video API the read-back asks (`decodingInfo` -> `h264-high@1080p30`, ...). */
+      mediaKeys?: Record<string, string[]>;
+    };
   };
   /** Ordered switches; `args` is the rendered command line without the executable. */
   switches: SwitchSpec[];

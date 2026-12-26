@@ -288,6 +288,24 @@ describe.skipIf(!E2E || !existsSync(EDGE))('e2e: launch() on the installed Micro
         if (e.mechanism === 'script-override') expect(e.status, f).not.toBe('exact');
         if (e.status === 'approximate') expect(['host-limited', 'unknown-input'], f).toContain(e.reason?.code);
       }
+      // Video capability answers (GPU dataset layer E): the same script answers MediaCapabilities and WebCodecs from
+      // the part, asking the browser first and only lowering; read back in the page against the isolated world.
+      const videoFields = Object.entries(doc.entries).filter(([f]) =>
+        /^gpu\.video\.(decodingInfo|encodingInfo|videoDecoderConfig|videoEncoderConfig)$/.test(f),
+      );
+      expect(videoFields.map(([f]) => f).sort()).toEqual([
+        'gpu.video.decodingInfo',
+        'gpu.video.encodingInfo',
+        'gpu.video.videoDecoderConfig',
+        'gpu.video.videoEncoderConfig',
+      ]);
+      for (const [f, e] of videoFields) {
+        expect(e.reason?.code, f).not.toBe('delegate-missing');
+        expect(e.mechanism, f).toBe('script-override');
+        expect(e.verifiedBy, f).toEqual(['probe']);
+        if (e.status === 'approximate') expect(e.reason?.code, f).toBe('host-limited');
+        else expect(e.status, f).toBe('reported');
+      }
       expect(env.plan.args).not.toContain('--force-high-performance-gpu');
       expect(doc.engine.browser.build).toBe('stock');
       expect(doc.phase).toBe('session');
@@ -622,6 +640,15 @@ describe.skipIf(!E2E || !existsSync(EDGE))('e2e: GPU capture through a session o
       expect(env.plan.args).not.toContain('--force-high-performance-gpu');
       if (c?.sameModel) {
         expect(c.fields.find((f) => f.path === 'decisions.driverBugWorkarounds')?.status).toBe('match');
+        // The kit's media answers (layer E) come through the GPU values script's video answers: they match the part,
+        // HEVC encode included (the devicelab build reports its own HEVC encode support; see the RTX 5080 suite).
+        for (const p of [
+          'media.decodingInfo',
+          'media.encodingInfo',
+          'media.videoDecoderConfig',
+          'media.videoEncoderConfig',
+        ])
+          expect(c.fields.find((f) => f.path === p)?.status, p).toBe('match');
         // The profile's card is the host's (the RTX 5070 Ti reference host): nothing gates the comparison.
         expect(compare?.aggregate.failingFields.map((f) => f.split('#')[1])).toEqual([]);
         expect(c.verdict).not.toBe('fail');
@@ -701,6 +728,81 @@ describe.skipIf(!E2E || !existsSync(DEVICELAB_CHROMIUM))(
         expect(report.entry('gpu.webgl2')?.status).toBe('exact');
         expect(report.entry('gpu.webgl.unmaskedRenderer')).toMatchObject({ status: 'exact', basis: 'inferred' });
         expect(report.entry('gpu.ref')?.status).not.toBe('exact');
+      },
+      TIMEOUT,
+    );
+  },
+);
+
+describe.skipIf(!E2E || !existsSync(DEVICELAB_CHROMIUM))(
+  'e2e: video answers lowered to the part on a browser that answers more (devicelab Chromium build, identity tier)',
+  () => {
+    // The build without `full.build`: a stock Chromium 159 to devicelab, so the identity tier and its GPU values
+    // script. Its own HEVC encode answers are true (the RTX 5080 suite above sees them as capture mismatches); the
+    // RTX 5070 Ti part, measured on Edge, has them false. The script asks the browser and lowers its answer.
+    const profile = {
+      id: 'e2e-win11-chromium-rtx5070ti-identity',
+      extends: 'example-win11-chromium-base',
+      browser: { name: 'chromium', version: '159.0.8154.112' },
+      gpu: { ref: 'gpu/nvidia-rtx-5070-ti', backend: 'd3d11' },
+    } as const;
+
+    it(
+      'the page reads the part answers, the isolated world the build answers; the capture media fields match',
+      async () => {
+        const launcher = new TrackingLauncher();
+        const env = await launch(profile, options(DEVICELAB_CHROMIUM, launcher));
+        let result: Awaited<ReturnType<typeof captureAndCheck>>;
+        try {
+          expect(env.plan.gpu.tier).toBe('identity');
+          expect(env.plan.gpu.overlay?.fields).toContain('gpu.video.videoEncoderConfig');
+          // The same question in the page and in an isolated world (the browser's own answer, no script there).
+          const page = await env.newPage(pageUrl);
+          const cdp = env.session?.cdp;
+          if (!cdp) throw new Error('no session');
+          const { frameTree } = await cdp.send<{ frameTree: { frame: { id: string } } }>(
+            'Page.getFrameTree',
+            {},
+            page.sessionId,
+          );
+          const { executionContextId } = await cdp.send<{ executionContextId: number }>(
+            'Page.createIsolatedWorld',
+            { frameId: frameTree.frame.id, worldName: 'devicelab-e2e-media' },
+            page.sessionId,
+          );
+          const ask = `VideoEncoder.isConfigSupported({ codec: 'hvc1.1.6.L120.90', width: 1920, height: 1080, bitrate: 8e6, framerate: 30, hardwareAcceleration: 'prefer-hardware' }).then((r) => r.supported)`;
+          const answer = async (contextId?: number) =>
+            (
+              await cdp.send<{ result: { value: boolean } }>(
+                'Runtime.evaluate',
+                { expression: ask, awaitPromise: true, returnByValue: true, ...(contextId ? { contextId } : {}) },
+                page.sessionId,
+              )
+            ).result.value;
+          expect(await answer(executionContextId), 'the build itself answers HEVC hardware encode').toBe(true);
+          expect(await answer(), 'the page reads the part answer').toBe(false);
+          result = await captureAndCheck(env);
+        } finally {
+          await closeAndCheck(env, launcher);
+        }
+        const report = env.report();
+        expectHonestStatuses(report);
+        const doc = report.toJSON();
+        for (const api of ['decodingInfo', 'encodingInfo', 'videoDecoderConfig', 'videoEncoderConfig']) {
+          const e = doc.entries[`gpu.video.${api}`];
+          expect(e?.reason?.code, api).not.toBe('delegate-missing');
+          expect(e?.verifiedBy, api).toEqual(['probe']);
+          if (e?.status === 'approximate') expect(e.reason?.code, api).toBe('host-limited');
+          else expect(e?.status, api).toBe('reported');
+        }
+        // HEVC encode: the part's false, whatever the build answers itself.
+        const enc = doc.entries['gpu.video.videoEncoderConfig']?.observed as Record<string, unknown> | undefined;
+        expect(enc?.['hevc:prefer-hardware']).toBe(false);
+        const info = doc.entries['gpu.video.encodingInfo']?.observed as Record<string, { supported?: boolean }>;
+        expect(info?.['webrtc:hevc@1080p30']?.supported).toBe(false);
+        const c = result.compare?.captures[0];
+        for (const p of ['media.encodingInfo', 'media.videoEncoderConfig'])
+          expect(c?.fields.find((f) => f.path === p)?.status, p).toBe('match');
       },
       TIMEOUT,
     );

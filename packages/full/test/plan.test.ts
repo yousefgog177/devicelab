@@ -673,9 +673,23 @@ describe('planLaunch: the identity tier installs the @devicelab/graphics GPU val
       expect(e.delegatedTo, e.field).toBeUndefined();
       expect(e.expected, e.field).not.toBe('exact');
     }
-    // Video capability answers are not set by the script: still the overlay package's.
-    const video = plan.entries.find((e) => e.field === 'gpu.video.capabilities');
-    if (video?.mechanism === 'script-override') expect(video.delegatedTo).toBe('@devicelab/instrumentation');
+    // Video capability answers: the script answers them too (one entry per API), and reads them back.
+    for (const api of ['decodingInfo', 'encodingInfo', 'videoDecoderConfig', 'videoEncoderConfig']) {
+      const video = entry(plan, `gpu.video.${api}`);
+      expect(video, api).toMatchObject({ mechanism: 'script-override', expected: 'reported' });
+      expect(video.delegatedTo, api).toBeUndefined();
+      expect(video.note, api).toMatch(/lowered, never raised/);
+      expect(fields.has(`gpu.video.${api}`), api).toBe(true);
+      expect(plan.gpu.overlay?.readback, api).toContain(`gpu.video.${api}`);
+      expect(plan.gpu.overlay?.mediaKeys?.[api], api).toEqual(Object.keys(video.requested as object).sort());
+    }
+    expect(plan.gpu.overlay?.mediaKeys?.decodingInfo).toContain('h264-high@1080p30');
+    expect(plan.entries.find((e) => e.field === 'gpu.video.capabilities')).toBeUndefined();
+    // Not visible to pages: the host's.
+    expect(entry(plan, 'gpu.video.systemInfoVideoDecoding')).toMatchObject({ mechanism: 'host' });
+    const [add] = cmd('Page.addScriptToEvaluateOnNewDocument');
+    expect(add?.fields).toContain('gpu.video.decodingInfo');
+    expect(add?.params.source).toMatch(/MediaCapabilities/);
     // Non-GPU overlay values (navigator.deviceMemory, screen.avail*) are not part of the GPU script.
     expect(entry(plan, 'memory.deviceMemoryGB').delegatedTo).toBe('@devicelab/instrumentation');
     expect(plan.gpu.overlay?.readback).toContain('gpu.webgl.unmaskedRenderer');

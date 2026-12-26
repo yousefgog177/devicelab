@@ -31,6 +31,15 @@ import {
   type PartIdentityOptions,
   partBackendKey,
 } from './identity.js';
+import {
+  isMediaAnswer,
+  lowerMediaAnswer,
+  MEDIA_APIS,
+  type MediaApi,
+  mediaField,
+  mediaLoweredKeys,
+  videoAnswersFor,
+} from './media.js';
 import type {
   AngleBackend,
   Basis,
@@ -180,6 +189,8 @@ export interface GpuSubject {
 
 export interface PlanOptions {
   family?: BrowserFamily;
+  /** Browser name (`edge`, `chrome`, ...): picks a part's per-browser alternatives (video answers). */
+  browserName?: string;
   /** Chromium tag of the lists (default: the bundled pin). */
   chromium?: string;
   /**
@@ -927,7 +938,7 @@ function planWebGpu(
   }
 }
 
-function planPhysical(b: PlanBuilder, sameDevice: boolean, pVideo: unknown, hVideo: unknown): void {
+function planPhysical(b: PlanBuilder, sameDevice: boolean, pVideo: unknown, hVideo: unknown, browser?: string): void {
   const reason = why('host-limited', 'comes from the real GPU and driver; only matching hardware reproduces it');
   const physical: [string, string][] = [
     ['gpu.render.pixels', 'WebGL, GPU-rasterised Canvas 2D and composited output'],
@@ -957,16 +968,84 @@ function planPhysical(b: PlanBuilder, sameDevice: boolean, pVideo: unknown, hVid
           reason: why('host-limited', 'GPUInfo shows the host GPU on stock browsers (the oracle switches are CI-only)'),
         }),
   });
-  if (pVideo !== undefined) {
-    if (hVideo !== undefined && deepEqual(pVideo, hVideo)) b.native('gpu.video.capabilities', pVideo);
-    else
-      b.report(
-        'gpu.video.capabilities',
-        pVideo,
-        pVideo,
-        'MediaCapabilities.decodingInfo / VideoDecoder.isConfigSupported',
-        'answers reported; actual decode runs on the host',
-      );
+  if (pVideo !== undefined) planVideo(b, sameDevice, pVideo, hVideo, browser);
+}
+
+const MEDIA_GETTERS: Record<MediaApi, string> = {
+  decodingInfo: 'MediaCapabilities.decodingInfo',
+  encodingInfo: 'MediaCapabilities.encodingInfo',
+  videoDecoderConfig: 'VideoDecoder.isConfigSupported',
+  videoEncoderConfig: 'VideoEncoder.isConfigSupported',
+};
+
+/**
+ * Video capability answers (GPU dataset layer E, plans/06 Part K): one entry per page-visible API, answered by the
+ * GPU values script for the configurations the part lists (media.ts) and lowered to what the browser itself answers
+ * (lower-only, ADR 0008). With a host part the lowering is known at plan time: those answers are `host-limited`.
+ */
+function planVideo(b: PlanBuilder, sameDevice: boolean, pVideo: unknown, hVideo: unknown, browser?: string): void {
+  if (!pVideo || typeof pVideo !== 'object') return;
+  const pv = pVideo as Record<string, unknown>;
+  const hv = hVideo && typeof hVideo === 'object' ? (hVideo as Record<string, unknown>) : undefined;
+  for (const name of Object.keys(pv).sort()) {
+    const field = `gpu.video.${name}`;
+    const p = videoAnswersFor(pv[name], browser);
+    const h = hv ? videoAnswersFor(hv[name], browser) : undefined;
+    if (p === undefined) {
+      b.entry({
+        field,
+        requested: pv[name],
+        mechanism: 'none',
+        via: 'none',
+        expected: 'unsupported',
+        reason: why('unknown-input', `the part has no ${name} answers for ${browser ?? 'this browser'}`),
+      });
+      continue;
+    }
+    const api = (MEDIA_APIS as readonly string[]).includes(name) ? (name as MediaApi) : undefined;
+    if (api === undefined) {
+      // Not page-visible (SystemInfo.getInfo's video decode list): the host's video engine shows.
+      b.entry({
+        field,
+        requested: p,
+        mechanism: 'host',
+        via: 'host',
+        expected: sameDevice ? 'exact' : 'approximate',
+        ...(sameDevice
+          ? {}
+          : {
+              reason: why(
+                'host-limited',
+                'not visible to pages; GPUInfo shows the host video engine on stock browsers',
+              ),
+            }),
+      });
+      continue;
+    }
+    if (h !== undefined && deepEqual(p, h)) {
+      b.native(mediaField(api), p);
+      continue;
+    }
+    // Lowered answers the host part already shows (the browser can only lower; it never claims more than it has).
+    let applied = p;
+    let lowered: string[] = [];
+    if (h && typeof h === 'object' && p && typeof p === 'object') {
+      const out: Record<string, unknown> = {};
+      for (const [k, v] of Object.entries(p as Record<string, unknown>)) {
+        const hk = (h as Record<string, unknown>)[k];
+        out[k] = isMediaAnswer(api, v) && isMediaAnswer(api, hk) ? lowerMediaAnswer(v, hk) : v;
+      }
+      lowered = mediaLoweredKeys(p, out);
+      if (lowered.length) applied = out;
+    }
+    b.report(
+      mediaField(api),
+      p,
+      applied,
+      MEDIA_GETTERS[api],
+      'answered from the GPU part for the configurations it lists (other configurations get the browser answer); actual decode and encode run on the host',
+      lowered.length ? `the host browser does not back ${lowered.join(', ')}` : undefined,
+    );
   }
 }
 
@@ -1232,7 +1311,13 @@ export function planIdentityTier(profile: GpuSubject, host: GpuSubject, options:
   );
   const fam = family === 'gecko' ? 'gecko' : 'chromium';
   planWebGpu(b, profile.part.data.webgpu?.[fam], host.part?.data.webgpu?.[fam], hostKnown, pIds, hIds);
-  planPhysical(b, !!hIds && sameHardware(profile, host), profile.part.data.video, host.part?.data.video);
+  planPhysical(
+    b,
+    !!hIds && sameHardware(profile, host),
+    profile.part.data.video,
+    host.part?.data.video,
+    options.browserName,
+  );
 
   annotateBasis(b.entries, profile.part, pKey, fam, family);
   return finish(b, 'identity', { decisions, angleFeatures, angleBackendFeatures, oracle, verified: hostKnown });
@@ -1291,7 +1376,7 @@ function partPathsOf(
     case 'angle':
       return ['data.pci'];
     case 'video':
-      return sub === 'capabilities' ? ['data.video'] : [];
+      return sub === undefined ? [] : [['data.video', sub, ...rest].join('.')];
     default:
       return [];
   }
@@ -1668,7 +1753,7 @@ export function planGpuMechanisms(input: GpuPlanInput): GpuMechanismPlan {
     ...(hg?.d3d11FeatureLevel ? { d3d11FeatureLevel: hg.d3d11FeatureLevel } : {}),
     ...(hg?.description ? { adapterDescription: hg.description } : {}),
   };
-  const options: PlanOptions = { family: input.browser.family, ...input.options };
+  const options: PlanOptions = { family: input.browser.family, browserName: input.browser.name, ...input.options };
   const sameHw =
     !!hg &&
     parseId(hg.vendorId) === parseId(pg.part.data.pci.vendor) &&

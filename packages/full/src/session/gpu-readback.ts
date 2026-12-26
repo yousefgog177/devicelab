@@ -8,6 +8,9 @@
  * - the page reads the profile value clamped to the browser's lower one: `approximate`, `host-limited`, with the
  *   requested value, the ceiling and what the page reads (never silent, ADR 0008 section 5);
  * - anything else: `approximate`, `readback-mismatch`.
+ * Video capability answers (`gpu.video.decodingInfo`, ...) are read the same way: the page's answers come from the
+ * script's wrapped MediaCapabilities / WebCodecs entry points, the isolated world's from the browser itself; an
+ * answer the browser does not back (lowered from true to false) is `host-limited`, naming the configurations.
  */
 
 import {
@@ -15,6 +18,8 @@ import {
   type GpuReadbackValues,
   gpuReadbackExpression,
   gpuReadbackValue,
+  mediaApiOf,
+  mediaLoweredKeys,
 } from '@devicelab/graphics';
 import type { CdpProbeWorld, CdpConnection as InstrumentedConnection } from '@devicelab/instrumentation';
 import type { EvidenceRecord } from '@devicelab/schema';
@@ -36,7 +41,7 @@ export async function readGpuValues(
   frameId: string,
   overlay: NonNullable<LaunchPlan['gpu']['overlay']>,
 ): Promise<GpuReadback> {
-  const expression = `/*devicelab:gpu*/${gpuReadbackExpression(overlay.readback, overlay.sampleFormats)}`;
+  const expression = `/*devicelab:gpu*/${gpuReadbackExpression(overlay.readback, overlay.sampleFormats, overlay.mediaKeys)}`;
   const warnings: string[] = [];
   const out: GpuReadback = { warnings };
   try {
@@ -101,13 +106,16 @@ export function applyGpuReadback(
     if (v.kind === 'host-limited') {
       e.applied = page;
       e.deviation = `the page reads ${show(page)}; the profile has ${show(e.requested)} and the browser reports ${show(host)}`;
+      const media = mediaApiOf(field) !== undefined;
       setStatus(e, 'approximate', {
         code: 'host-limited',
-        detail: v.kept
-          ? "execution property: the browser's own value stays (ADR 0008 section 2)"
-          : fromScript.has(field)
-            ? 'the host GPU does not reach the profile value: the GPU values script reports the host value (clamp-only, ADR 0008 section 2)'
-            : 'the browser reports the host GPU value, below the profile value',
+        detail: media
+          ? `the browser itself does not back ${mediaLoweredKeys(e.requested, page).join(', ')}: the GPU values script only lowers its answers (lower-only, ADR 0008 section 2)`
+          : v.kept
+            ? "execution property: the browser's own value stays (ADR 0008 section 2)"
+            : fromScript.has(field)
+              ? 'the host GPU does not reach the profile value: the GPU values script reports the host value (clamp-only, ADR 0008 section 2)'
+              : 'the browser reports the host GPU value, below the profile value',
       });
       continue;
     }

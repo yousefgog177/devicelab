@@ -416,9 +416,13 @@ export function reportFieldsFor(
   if (head === 'webgpu') return walkUp('gpu.webgpu', rest);
   if (head === 'decisions') return walkUp('gpu.decisions', rest);
   if (head === 'media') {
-    // `media.<name>@<browser>[+<browser>]` is one browser's value; without `@` it is every browser's
-    const scope = datasetPath.split('@')[1];
-    return scope === undefined || scope.split('+').includes(browser) ? first('gpu.video.capabilities') : [];
+    // `media.<name>@<browser>[+<browser>]` is one browser's value; without `@` it is every browser's. Each video API
+    // has its own entry (`gpu.video.decodingInfo`); `gpu.video.capabilities` is the older single entry.
+    const [path, scope] = datasetPath.split('@');
+    const name = (path ?? '').split('.')[1];
+    return scope === undefined || scope.split('+').includes(browser)
+      ? first(...(name ? [`gpu.video.${name}`] : []), 'gpu.video.capabilities')
+      : [];
   }
   return [];
 }

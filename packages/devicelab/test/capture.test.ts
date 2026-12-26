@@ -425,6 +425,13 @@ describe('applyCaptureEvidence (report rules)', () => {
     expect(reportFieldsFor('media.decodingInfo@brave+chrome', entries, 'edge')).toEqual([]);
     expect(reportFieldsFor('media.videoEncoderConfig', entries, 'edge')).toEqual([{ field: 'gpu.video.capabilities' }]);
     expect(reportFieldsFor('identity.pci', entries, 'edge')).toEqual([{ field: 'gpu.gpuInfo' }]);
+    // One entry per video API when the plan has them.
+    const perApi = { ...entries, 'gpu.video.encodingInfo': 1, 'gpu.video.videoEncoderConfig': 1 };
+    expect(reportFieldsFor('media.encodingInfo@edge', perApi, 'edge')).toEqual([{ field: 'gpu.video.encodingInfo' }]);
+    expect(reportFieldsFor('media.videoEncoderConfig', perApi, 'edge')).toEqual([
+      { field: 'gpu.video.videoEncoderConfig' },
+    ]);
+    expect(reportFieldsFor('media.decodingInfo', perApi, 'edge')).toEqual([{ field: 'gpu.video.capabilities' }]);
     expect(reportFieldsFor('spec.tmus', entries, 'edge')).toEqual([]);
   });
 });

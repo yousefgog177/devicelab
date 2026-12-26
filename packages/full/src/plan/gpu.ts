@@ -4,7 +4,13 @@
  * the parts graphics does not own: the backend's existence on the profile OS, `powerPreference`, the secondary GPU and
  * the host placement entry for `gpu.ref`.
  */
-import { buildGpuOverlay, gpuReadbackCovers, planGpuMechanisms } from '@devicelab/graphics';
+import {
+  buildGpuOverlay,
+  gpuReadbackCovers,
+  mediaApiOf,
+  mediaReadbackKeys,
+  planGpuMechanisms,
+} from '@devicelab/graphics';
 import type {
   BrowserResolution,
   FullProfile,
@@ -167,7 +173,8 @@ export function planGpu(
     entries = entries.map((e) => {
       if (!installed.has(e.field) || e.delegatedTo !== OVERLAY_DELEGATE) return e;
       const { delegatedTo: _, ...rest } = e;
-      return { ...rest, note: `${e.note ? `${e.note}; ` : ''}${OVERLAY_NOTE}` };
+      const how = mediaApiOf(e.field) === undefined ? OVERLAY_NOTE : MEDIA_NOTE;
+      return { ...rest, note: `${e.note ? `${e.note}; ` : ''}${how}` };
     });
     const readback = entries
       .filter((e) => gpuReadbackCovers(e.field) && (installed.has(e.field) || e.mechanism === 'browser-default'))
@@ -175,7 +182,13 @@ export function planGpu(
     const sampleFormats: Record<string, string[]> = {};
     const rb = entries.find((e) => e.field === 'gpu.webgl2.renderbufferSampleCounts');
     if (rb?.requested && typeof rb.requested === 'object') sampleFormats.webgl2 = Object.keys(rb.requested);
-    overlay = { fields: [...installed].sort(), readback: [...new Set(readback)].sort(), sampleFormats };
+    const mediaKeys = mediaReadbackKeys(entries.filter((e) => readback.includes(e.field)));
+    overlay = {
+      fields: [...installed].sort(),
+      readback: [...new Set(readback)].sort(),
+      sampleFormats,
+      ...(Object.keys(mediaKeys).length ? { mediaKeys } : {}),
+    };
   }
   b.entries.push(...entries);
   b.scriptOverlay.push(...plan.scriptOverlay);
@@ -229,6 +242,8 @@ export function planGpu(
 const OVERLAY_DELEGATE = '@devicelab/instrumentation';
 const OVERLAY_NOTE =
   'set in every page, iframe and worker before their scripts by the @devicelab/graphics GPU values script, installed through the session init path; clamped at run time to what the browser itself reports (ADR 0008)';
+const MEDIA_NOTE =
+  'answered in every page, iframe and worker by the video answers of the @devicelab/graphics GPU values script (wrapped MediaCapabilities and WebCodecs entry points, installed through the session init path) for the configurations the part lists; the browser is asked first and its answer only lowered, never raised (ADR 0008); other configurations, canPlayType and MediaSource.isTypeSupported get the browser answer';
 
 /**
  * The identity tier's GPU values (ADR 0008 sections 1 to 3, research/gpu-identity-options.md section 8): the
