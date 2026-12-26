@@ -18,7 +18,7 @@
  */
 export const packageName = '@devicelab/surface';
 
-export { DeviceLabError, type DeviceLabErrorCode } from './errors.js';
+export { DeviceLabError, type DeviceLabErrorCode, SURFACE_ERROR_CODES } from './errors.js';
 export { type BrowserPins, PINNED_BROWSERS, type PinnedBrowserVersions, pinnedVersion } from './pins.js';
 export { chromiumDeviceMemory, cssPixels, navigatorPlatform } from './platform.js';
 export type { Arch, OsName, UaBrand, UaClientHints } from './types.js';

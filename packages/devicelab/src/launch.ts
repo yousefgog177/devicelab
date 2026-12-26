@@ -41,6 +41,7 @@ import {
   planLaunch,
   type SessionKeyboard,
   type SessionOptions,
+  selectInstalledBrowser,
   splitBraveVersion,
   startSession,
 } from '@devicelab/full';
@@ -131,7 +132,15 @@ export interface LaunchOptions {
   executablePath?: string;
   /** Default timeout in ms (session start and CDP commands). */
   timeout?: number;
-  /** Only `'real'` is available in this release. */
+  /**
+   * The session clock (default `'real'`). What each engine supports in this release:
+   * - full: `'real'` only; `'virtual'` and `'throttled'` throw `EB_COMPONENT_MISSING` (they need
+   *   @devicelab/instrumentation);
+   * - lite: `'real'` and `'virtual'` (virtual time from the start: `env.clock.advance()`); `'throttled'` throws
+   *   `EB_COMPONENT_MISSING`.
+   * The type is the configuration key's (`clock`, `DEVICELAB_CLOCK`), which does not know the engine; the engine checks
+   * the value when it is selected.
+   */
   clock?: ClockMode;
   /**
    * The host the session runs on, for planning: this machine by default (without a GPU, so the GPU plan uses the
@@ -537,12 +546,17 @@ export function selectEngine(config: ResolvedConfig): EngineSelection {
   };
 }
 
+/** Full mode runs on real time only; `'virtual'` is the lite engine's (lite.ts), `'throttled'` no engine's yet. */
 function checkClock(config: ResolvedConfig): void {
-  if (config.values.clock !== 'real') {
+  const clock = config.values.clock;
+  if (clock !== 'real') {
     throw devicelabError(
       'EB_COMPONENT_MISSING',
-      `clock "${config.values.clock}" needs @devicelab/instrumentation, which is not part of this release`,
-      { fix: "use clock: 'real'" },
+      `clock "${clock}" in full mode needs @devicelab/instrumentation, which is not part of this release`,
+      {
+        details: { option: 'clock', value: clock, engine: 'full' },
+        fix: clock === 'virtual' ? "use clock: 'real', or engine: 'lite' for virtual time" : "use clock: 'real'",
+      },
     );
   }
 }
@@ -556,9 +570,15 @@ function aborted(signal: AbortSignal | undefined): void {
 interface FoundBrowser {
   executablePath: string;
   source: 'configured' | 'cache' | 'local-install';
+  /** A detected local install that is not the pinned version (same release line, ADR 0003): what it is. */
+  installed?: InstalledBrowser;
 }
 
-/** Finds the pinned browser: configured path, then the cache, then a local install of the same version. */
+/**
+ * Finds the pinned browser: configured path, then the cache, then a local install of the same version, then a local
+ * install of the same browser and release line (`selectInstalledBrowser`: the same major for Chrome and Edge, the same
+ * major.minor for Brave), which runs as not the pinned build (`browser.version` `approximate` / `version-mismatch`).
+ */
 async function findBrowser(plan: LaunchPlan, config: ResolvedConfig, hooks: FullEngineHooks): Promise<FoundBrowser> {
   const configured = config.values.full.executablePath;
   if (configured !== undefined) return { executablePath: configured, source: 'configured' };
@@ -568,8 +588,11 @@ async function findBrowser(plan: LaunchPlan, config: ResolvedConfig, hooks: Full
   if (hit) return { executablePath: hit.executablePath, source: 'cache' };
   const detect = hooks.detect ?? (() => detectInstalledBrowsers({ os: hostPlatform().os, browsers: [name] }));
   const local = (await detect()).filter((b) => b.name === name);
-  const match = local.find((b) => b.engineVersion === version || b.version === version);
-  if (match) return { executablePath: match.executablePath, source: 'local-install' };
+  const choice = selectInstalledBrowser(local, { name, version, channel: plan.browser.channel });
+  if (choice?.match === 'exact') return { executablePath: choice.browser.executablePath, source: 'local-install' };
+  if (choice) {
+    return { executablePath: choice.browser.executablePath, source: 'local-install', installed: choice.browser };
+  }
   const others = local.map((b) => `${b.name} ${b.version ?? '?'} (${b.channel}) at ${b.executablePath}`);
   if (config.values.full.build === 'devicelab-chromium') {
     throw devicelabError(
@@ -581,12 +604,13 @@ async function findBrowser(plan: LaunchPlan, config: ResolvedConfig, hooks: Full
       },
     );
   }
+  const installedVersions = local.map((b) => `${b.version ?? 'unknown version'} (${b.channel})`).join(', ');
   throw devicelabError(
     'EB_COMPONENT_MISSING',
-    `${name} ${version} is not available: not in the browser cache (${cache.root}) and no local install of that version`,
+    `${name} ${version} is not available: not in the browser cache (${cache.root}) and no local install of that version${installedVersions ? ` or release line (installed: ${name} ${installedVersions})` : ''}`,
     {
       details: { browser: name, version, cacheRoot: cache.root, localInstalls: others },
-      fix: `install ${name}@${version} into the browser cache, or pass executablePath (--executable-path) to use a local install${others.length ? ` such as ${local[0]?.executablePath}` : ''}`,
+      fix: `install ${name}@${version} into the browser cache, or pass executablePath (--executable-path, DEVICELAB_EXECUTABLE_PATH) to use a local install${others.length ? ` such as ${local[0]?.executablePath}` : ''}`,
     },
   );
 }
@@ -594,9 +618,10 @@ async function findBrowser(plan: LaunchPlan, config: ResolvedConfig, hooks: Full
 /**
  * The browser a configured executable actually is, so the plan can tell when it is not the profile's build (another
  * browser or major: the profile's user agent and client hints are generated and sent, plans/04 §4.1; another build of
- * the same major: the entry says the full-version client hints are the running build's). A detected local
- * install already matches the profile's version. Undefined when the version cannot be read (the plan then assumes
- * the profile's version, and the session's `Browser.getVersion` check reports a mismatch).
+ * the same major: the entry says the full-version client hints are the running build's). A detected local install of
+ * the pinned version needs nothing; one of the same release line (`found.installed`) is described from its detected
+ * version. Undefined when the version cannot be read (the plan then assumes the profile's version, and the session's
+ * `Browser.getVersion` check reports a mismatch).
  */
 async function runningBrowser(
   plan: LaunchPlan,
@@ -604,7 +629,13 @@ async function runningBrowser(
   config: ResolvedConfig,
   hooks: FullEngineHooks,
 ): Promise<{ name: ChromiumBrowserName; version: string; chromiumMajor?: number } | undefined> {
-  if (found.source !== 'configured' || plan.browser.family !== 'chromium') return undefined;
+  if (plan.browser.family !== 'chromium') return undefined;
+  if (found.installed?.version !== undefined) {
+    const name = plan.browser.name as ChromiumBrowserName;
+    const { version, chromiumMajor } = found.installed;
+    return name === 'brave' && chromiumMajor !== undefined ? { name, version, chromiumMajor } : { name, version };
+  }
+  if (found.source !== 'configured') return undefined;
   const read =
     hooks.executableVersion ?? (async (p: string) => (await executableVersion(p, { os: hostPlatform().os }))?.version);
   const raw = await read(found.executablePath).catch(() => undefined);
@@ -888,7 +919,13 @@ function sessionEnvironment(
   const applied = executor?.applied();
   const warnings =
     found.source === 'local-install' || found.source === 'configured'
-      ? [`browser: ${found.source} executable ${found.executablePath} (not a verified cache build)`]
+      ? [
+          `browser: ${found.source} executable ${found.executablePath} (not a verified cache build)${
+            found.installed
+              ? `; no install of the pinned ${plan.browser.name} ${plan.browser.version}, so the installed ${found.installed.version} of the same release line runs`
+              : ''
+          }`,
+        ]
       : [];
   // Rebuilt for every report: the executor's results change when the job membership is checked before close.
   const performance = () => ({

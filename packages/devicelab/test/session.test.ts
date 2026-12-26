@@ -170,6 +170,79 @@ describe('launch() with a browser (fake process and CDP)', () => {
     }
   });
 
+  it('falls back to an installed Edge of the pinned major when the exact pin is not installed', async () => {
+    const launcher = new FakeLauncher({ product: 'Edg/159.0.4402.78' });
+    const planned = await launch(PROFILE, { ...sessionOptions(launcher), dryRun: true });
+    expect(planned.plan.browser.version).toBe('159.0.4402.72');
+    const installed = (version: string, channel: InstalledBrowser['channel'], dirName: string): InstalledBrowser => ({
+      name: 'edge',
+      channel,
+      executablePath: `C:\\fake\\${dirName}\\msedge.exe`,
+      version,
+      engineVersion: version,
+      chromiumMajor: 159,
+      versionSource: 'pe-version-resource',
+    });
+    const detect = async () => [
+      installed('158.0.4300.1', 'stable', 'Edge158'),
+      installed('159.0.4402.90', 'beta', 'Edge Beta'),
+      installed('159.0.4402.78', 'stable', 'Edge'),
+    ];
+    const env = await launch(PROFILE, sessionOptions(launcher, { hooks: { launcher, detect } }));
+    try {
+      // Same channel first (stable 159.0.4402.78), not the newer beta and not another major.
+      expect(launcher.launched[0]?.spec.executable).toBe('C:\\fake\\Edge\\msedge.exe');
+      expect(env.plan.browser).toMatchObject({ source: 'local-install', version: '159.0.4402.72' });
+      const report = env.report();
+      expect(report.entry('browser.version')).toMatchObject({
+        status: 'approximate',
+        reason: { code: 'version-mismatch' },
+        observed: 'Edg/159.0.4402.78',
+      });
+      // Another build of the same major keeps the browser's own user agent (as for an explicit executablePath).
+      expect(env.plan.cdp.some((c) => c.method === 'Emulation.setUserAgentOverride')).toBe(false);
+      expect(report.entry('browser.userAgent')).toMatchObject({ reason: { code: 'version-mismatch' } });
+      expect(
+        report.toJSON().warnings.some((w) => w.includes('the installed 159.0.4402.78 of the same release line')),
+      ).toBe(true);
+    } finally {
+      await env.close();
+    }
+  });
+
+  it('falls back to an installed Brave of the same major.minor (1.101.68 for 1.101.67)', async () => {
+    const BRAVE = 'win11-26200-brave-rtx5070ti-1440p';
+    const launcher = new FakeLauncher({ product: 'Chrome/159.0.8154.113' });
+    const brave: InstalledBrowser = {
+      name: 'brave',
+      channel: 'stable',
+      executablePath: 'C:\\fake\\Brave\\brave.exe',
+      version: '1.101.68',
+      engineVersion: '159.1.101.68',
+      chromiumMajor: 159,
+      versionSource: 'version-directory',
+    };
+    const env = await launch(BRAVE, sessionOptions(launcher, { hooks: { launcher, detect: async () => [brave] } }));
+    try {
+      expect(launcher.launched[0]?.spec.executable).toBe(brave.executablePath);
+      expect(env.plan.browser).toMatchObject({ name: 'brave', version: '1.101.67', runningVersion: '1.101.68' });
+      expect(env.report().entry('browser.version')).toMatchObject({
+        status: 'approximate',
+        reason: { code: 'version-mismatch' },
+      });
+    } finally {
+      await env.close();
+    }
+    // Another Brave minor (another Chromium major) is not a stand-in.
+    const other = { ...brave, version: '1.102.3', engineVersion: '160.1.102.3', chromiumMajor: 160 };
+    const e = (await launch(
+      BRAVE,
+      sessionOptions(launcher, { hooks: { launcher, detect: async () => [other] } }),
+    ).catch((x: unknown) => x)) as DeviceLabError;
+    expect(e.code).toBe('EB_COMPONENT_MISSING');
+    expect(e.message).toContain('installed: brave 1.102.3 (stable)');
+  });
+
   it('throws EB_COMPONENT_MISSING (no download) when the pinned browser is neither cached nor installed', async () => {
     const launcher = new FakeLauncher();
     const other: InstalledBrowser = {
@@ -185,6 +258,7 @@ describe('launch() with a browser (fake process and CDP)', () => {
     ).catch((x: unknown) => x)) as DeviceLabError;
     expect(e.code).toBe('EB_COMPONENT_MISSING');
     expect(e.details.localInstalls).toEqual(['edge 1.0.0.0 (stable) at C:\\fake\\Edge\\msedge.exe']);
+    expect(e.message).toContain('installed: edge 1.0.0.0 (stable)');
     expect(e.details.fix).toMatch(/executablePath/);
     expect(launcher.launched).toHaveLength(0);
     expect(await readdir(dir)).not.toContain('sessions');

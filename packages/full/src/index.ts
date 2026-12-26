@@ -56,13 +56,17 @@ export {
   type ExecutableVersionOptions,
   executableVersion,
   type InstalledBrowser,
+  type InstalledBrowserChoice,
   nodeDetectFs,
   nodeVersionCommand,
   parseIni,
   plistString,
+  releaseLineOf,
+  selectInstalledBrowser,
   splitBraveVersion,
   type VersionCommandRunner,
   type VersionSource,
+  type WantedBrowser,
 } from './acquisition/detect.js';
 export type { FetchLike } from './acquisition/http.js';
 export { makeFixedFileInfo, readPeFileVersion } from './acquisition/pe-version.js';

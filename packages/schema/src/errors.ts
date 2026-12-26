@@ -53,7 +53,7 @@ export interface DeviceLabErrorOptions {
   details?: Readonly<Record<string, unknown>>;
 }
 
-const DOCS_BASE = 'https://devicelab.dev/docs/errors';
+const DOCS_BASE = 'https://github.com/yousefgog177/devicelab/blob/main/docs/errors.md';
 
 export class DeviceLabError extends Error {
   readonly code: ErrorCode;

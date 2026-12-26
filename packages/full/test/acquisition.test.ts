@@ -4,7 +4,10 @@ import {
   type DetectFs,
   detectInstalledBrowsers,
   executableVersion,
+  type InstalledBrowser,
   parseIni,
+  releaseLineOf,
+  selectInstalledBrowser,
   splitBraveVersion,
 } from '../src/acquisition/detect.js';
 import type { FetchLike } from '../src/acquisition/http.js';
@@ -182,6 +185,70 @@ describe('local browser detection', () => {
   it('parses helpers', () => {
     expect(parseIni('[App]\nVersion=1\n[Gecko]\nMinVersion=2').Gecko?.MinVersion).toBe('2');
     expect(splitBraveVersion('1.101.67')).toEqual({ braveVersion: '1.101.67' });
+  });
+});
+
+describe('choosing a local install for a pinned version (ADR 0003, local install)', () => {
+  const at = (
+    name: InstalledBrowser['name'],
+    version: string | undefined,
+    channel: InstalledBrowser['channel'] = 'stable',
+  ): InstalledBrowser => ({
+    name,
+    channel,
+    executablePath: `/fake/${name}-${channel}-${version ?? 'unknown'}`,
+    ...(version === undefined ? {} : { version }),
+    versionSource: version === undefined ? 'unknown' : 'pe-version-resource',
+  });
+
+  it('names the release line per family', () => {
+    expect(releaseLineOf('edge', '159.0.4402.72')).toBe('159');
+    expect(releaseLineOf('chrome', '159.0.8154.112')).toBe('159');
+    expect(releaseLineOf('brave', '1.101.67')).toBe('1.101');
+    expect(releaseLineOf('brave', '159.1.101.68')).toBe('1.101');
+    expect(releaseLineOf('firefox', '162.0.1')).toBeUndefined();
+    expect(releaseLineOf('chrome', '159')).toBeUndefined();
+  });
+
+  it('prefers the exact version, matched by product or engine version', () => {
+    const exact = { ...at('brave', '1.101.67'), engineVersion: '159.1.101.67' };
+    expect(selectInstalledBrowser([at('brave', '1.101.68'), exact], { name: 'brave', version: '1.101.67' })).toEqual({
+      browser: exact,
+      match: 'exact',
+    });
+    const edge = at('edge', '159.0.4402.72');
+    expect(selectInstalledBrowser([edge], { name: 'edge', version: '159.0.4402.72' })?.match).toBe('exact');
+  });
+
+  it('falls back to the same browser and release line: the wanted channel first, then the newest', () => {
+    const installed = [
+      at('edge', '159.0.4402.60'),
+      at('edge', '159.0.4402.78'),
+      at('edge', '159.0.4410.2', 'beta'),
+      at('edge', '160.0.1.1'),
+      at('chrome', '159.0.4402.72'),
+    ];
+    expect(selectInstalledBrowser(installed, { name: 'edge', version: '159.0.4402.72', channel: 'stable' })).toEqual({
+      browser: installed[1],
+      match: 'release-line',
+    });
+    expect(
+      selectInstalledBrowser(installed, { name: 'edge', version: '159.0.4402.72', channel: 'beta' })?.browser,
+    ).toBe(installed[2]);
+    expect(selectInstalledBrowser([at('brave', '1.101.68')], { name: 'brave', version: '1.101.67' })).toMatchObject({
+      match: 'release-line',
+      browser: { version: '1.101.68' },
+    });
+  });
+
+  it('never falls back across majors, Brave minors, unknown versions or for Firefox', () => {
+    expect(selectInstalledBrowser([at('edge', '158.0.4300.1')], { name: 'edge', version: '159.0.4402.72' })).toBe(
+      undefined,
+    );
+    expect(selectInstalledBrowser([at('brave', '1.102.3')], { name: 'brave', version: '1.101.67' })).toBeUndefined();
+    expect(selectInstalledBrowser([at('edge', undefined)], { name: 'edge', version: '159.0.4402.72' })).toBeUndefined();
+    expect(selectInstalledBrowser([at('firefox', '162.0.2')], { name: 'firefox', version: '162.0.1' })).toBeUndefined();
+    expect(selectInstalledBrowser([], { name: 'chrome', version: '159.0.8154.112' })).toBeUndefined();
   });
 });
 

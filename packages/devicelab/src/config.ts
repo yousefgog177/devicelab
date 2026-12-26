@@ -94,7 +94,7 @@ export interface DeviceLabConfig {
   engine?: EngineChoice;
   full?: FullEngineConfig;
   lite?: LiteEngineConfig;
-  /** Default `'real'`. Only `'real'` is available in this release. */
+  /** Default `'real'`. Full mode supports `'real'` only; lite supports `'real'` and `'virtual'` (launch.ts `clock`). */
   clock?: ClockMode;
   /** Default `devicelab-artifacts`. */
   artifactsDir?: string;

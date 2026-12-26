@@ -10,6 +10,7 @@
 | [Profiles](profiles.md) | Profiles, parts and composition (`extends`, refs, overrides), provenance labels and confidence, matrices, the rules engine and its findings, and how to write a new profile |
 | [Reports](reports.md) | The applied report (statuses, basis, fidelity, reason codes), evidence and the evidence store, session capture, and the generated reports in `reports/` |
 | [CLI reference](cli.md) | Every `devicelab` command with its usage line and examples. Generated from the CLI's own help: regenerate with `pnpm docs:cli` after a build |
+| [Error codes](errors.md) | Every `EB_*` error code and reason: meaning, typical causes, fix and CLI exit code. The `docs:` link of an error points at its section. Generated from `packages/devicelab/src/errors.ts`: regenerate with `pnpm docs:errors` after a build |
 
 A worked example profile is in [`examples/`](examples/).
 
@@ -47,4 +48,4 @@ Plans describe the target design. Where the code differs, the ADRs and these pag
 
 ## Not written yet
 
-plans/09 also asks for: an API reference generated from the TypeScript declarations, the configuration keys, the profile and report schema references, the error codes, a profile gallery, and contributing guides. None of these exist yet. Error messages print `docs:` links (`https://devicelab.dev/docs/errors#...`); there is no error-code page in this repository yet.
+plans/09 also asks for: an API reference generated from the TypeScript declarations, the configuration keys, the profile and report schema references, a profile gallery, and contributing guides. None of these exist yet.

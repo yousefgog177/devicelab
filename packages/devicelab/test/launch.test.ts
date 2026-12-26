@@ -248,6 +248,24 @@ describe('engine selection', () => {
     });
   });
 
+  it('clock: full mode takes real time only and points virtual time at lite; lite takes virtual', async () => {
+    const virtual = await rejection(launch(PROFILE, dry({ engine: 'full', clock: 'virtual' })));
+    expect(virtual).toMatchObject({ code: 'EB_COMPONENT_MISSING', details: { option: 'clock', engine: 'full' } });
+    expect(virtual.details.fix).toMatch(/engine: 'lite'/);
+    const throttled = await rejection(launch(PROFILE, dry({ engine: 'full', clock: 'throttled' })));
+    expect(throttled).toMatchObject({ code: 'EB_COMPONENT_MISSING', details: { value: 'throttled' } });
+    expect(throttled.details.fix).not.toMatch(/lite/);
+    // The configuration layers reach the same check.
+    expect(
+      await rejection(launch(PROFILE, dry({ engine: 'full', env: cleanEnv({ DEVICELAB_CLOCK: 'virtual' }) }))),
+    ).toMatchObject({ code: 'EB_COMPONENT_MISSING' });
+    const real = await launch(PROFILE, dry({ engine: 'full', clock: 'real' }));
+    expect(real.config.values.clock).toBe('real');
+    const lite = await launch(PROFILE, { ...dry(), engine: 'lite', clock: 'virtual' });
+    expect(lite.engine).toBe('lite');
+    expect(lite.config.values.clock).toBe('virtual');
+  });
+
   it('stops before resolving when the signal is already aborted', async () => {
     const c = new AbortController();
     c.abort();

@@ -6,9 +6,9 @@
 
 ![Status: not ready for use](https://img.shields.io/badge/status-not%20ready%20for%20use-red)
 ![Version](https://img.shields.io/badge/version-0.0.0-lightgrey)
-![Progress to v1.0](https://img.shields.io/badge/progress%20to%20v1.0-~38%25-orange)
+![Progress to v1.0](https://img.shields.io/badge/progress%20to%20v1.0-~43%25-orange)
 ![v1.0 estimate](https://img.shields.io/badge/v1.0%20estimate-Apr%E2%80%93May%202027-yellow)
-![Tests](https://img.shields.io/badge/tests-1468%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-1772%20passing-brightgreen)
 ![Node](https://img.shields.io/badge/node-%3E%3D24-339933?logo=node.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9%20strict-3178C6?logo=typescript&logoColor=white)
 ![pnpm](https://img.shields.io/badge/pnpm-workspace-F69220?logo=pnpm&logoColor=white)
@@ -72,8 +72,8 @@ Both engines share the same `launch()` API and the same report, so a test switch
 
 | Scope | Progress |
 |---|---|
-| **v1.0** (milestones M0–M4) | `████████░░░░░░░░░░░░` **~38%** |
-| **The full vision** (v1.0 plus lite phases L4–L6) | `████░░░░░░░░░░░░░░░░` **~19%** |
+| **v1.0** (milestones M0–M4) | `█████████░░░░░░░░░░░` **~43%** |
+| **The full vision** (v1.0 plus lite phases L4–L6) | `████░░░░░░░░░░░░░░░░` **~21%** |
 
 ### Estimated timeline
 
@@ -107,10 +107,10 @@ Both engines share the same `launch()` API and the same report, so a test switch
 | Milestone | Scope | Progress |
 |---|---|---|
 | **M0** | Research, architecture, repo skeleton, CI, lite-engine spike | `█████████████░░░░░░░` 65% |
-| **M1** | Profile schema, rules, profiles, full mode for Chrome and Edge, instrumentation, resource limits | `██████████████████░░` 90% |
-| **M2** | More browsers, graphics emulation, CPU calibration, network lab v1, harvest probe, browser settings and simulated devices, lite phase L1 | `██████████████░░░░░░` 70% |
-| **M3** | Lite CSS and layout, network lab v2, spec test runners, first scores | `████░░░░░░░░░░░░░░░░` 18% |
-| **M4** | Lite painting and graphics, real-device validation at scale, docs, **v1.0** | `██░░░░░░░░░░░░░░░░░░` 8% |
+| **M1** | Profile schema, rules, profiles, full mode for Chrome and Edge, instrumentation, resource limits | `███████████████████░` 95% |
+| **M2** | More browsers, graphics emulation, CPU calibration, network lab v1, harvest probe, browser settings and simulated devices, lite phase L1 | `███████████████░░░░░` 75% |
+| **M3** | Lite CSS and layout, network lab v2, spec test runners, first scores | `████░░░░░░░░░░░░░░░░` 22% |
+| **M4** | Lite painting and graphics, real-device validation at scale, docs, **v1.0** | `██░░░░░░░░░░░░░░░░░░` 12% |
 
 ### By area
 
@@ -118,16 +118,16 @@ Both engines share the same `launch()` API and the same report, so a test switch
 |---|---|---|
 | Research and specifications | `█████████████████░░░` 85% | 12 sub-plans; research tracks and data collectors in `research/` and `tools/collectors/` |
 | Architecture decisions (ADRs) | `█████████░░░░░░░░░░░` 45% | 8 accepted, 3 proposed |
-| Profile schema, parts and rules | `███████████████████░` 95% | Schema, composition, matrices, rules engine; 26 Windows and 4 Linux device profiles validated; measured Windows 11 26300 theme part from a harvest probe |
-| **GPU emulation** | `████████████████░░░░` **78%** | Patched Chromium reports a different GPU and refuses values above its limits; stock browsers get the profile's WebGL, WebGPU and video capability values in real sessions, clamped to the host; NVIDIA RTX 50, Intel and AMD parts; session capture compares against the profile ([details](#gpu-emulation)) |
-| Full mode: Chrome and Edge | `████████████████░░░░` 80% | `launch()` end to end on real Edge and the patched Chromium; devices, settings, network profiles (TLS, HTTP/2, DNS, proxy, shaping) applied and read back; every `exact` value is backed by read-back |
+| Profile schema, parts and rules | `███████████████████░` 97% | Schema, composition, matrices, 72 consistency rules ([coverage](packages/rules/RULES.md)); channel aliases resolve to pinned versions; authoring commands (`profile lint|new|diff|export`, `part new`); 26 Windows and 4 Linux device profiles validated |
+| **GPU emulation** | `████████████████░░░░` **80%** | Patched Chromium reports a different GPU, refuses values above its limits and matches the profile on every captured field; stock browsers get the profile's WebGL, WebGPU and video values in real sessions, clamped to the host; NVIDIA RTX 50, Intel and AMD parts ([details](#gpu-emulation)) |
+| Full mode: Chrome and Edge | `█████████████████░░░` 85% | `launch()` end to end on real Edge and the patched Chromium; devices (geolocation, sensors, battery, gamepads), keyboard layouts, settings and network profiles applied and read back; browser contexts; runtime changes with `env.update()` |
 | Full mode: other browsers | `█████░░░░░░░░░░░░░░░` 25% | Brave end to end; Firefox browser part and launch planning (a WebDriver BiDi session is next); WebKit planned |
-| Performance shaping | `████████████░░░░░░░░` 60% | Windows Job Object limits applied and verified; CPU calibration suite with confidence intervals (`devicelab perf calibrate`); frequency caps for hybrid CPUs; Linux plans |
+| Performance shaping | `██████████████░░░░░░` 70% | Resource limits applied and verified on Windows (job object, browser started inside it) and Linux (cgroup v2 scope); CPU calibration with confidence intervals; frequency caps for hybrid CPUs |
 | Network lab | `███████████░░░░░░░░░` 55% | 22 TLS, HTTP, fault and shaping scenarios in 7 packs, verified in real Edge (44/44); HTTP/3, QUIC and ECH blocked on this platform |
-| Validation and scores | `████████████░░░░░░░░` 58% | GPU compare; parity, accuracy, capability-matrix and web-platform-tests reports in [`reports/`](reports/); evidence store wired into `launch()` |
+| Validation and scores | `████████████░░░░░░░░` 62% | GPU compare; parity, accuracy, capability-matrix and web-platform-tests reports in [`reports/`](reports/) (lite vs Edge WPT agreement 94.7%); evidence store wired into `launch()` |
 | Community data submissions | `██████████████░░░░░░` 70% | Capture kit, consent page, signed submissions, privacy checks, review commands, export and retention; runs locally; hosting, signing key and legal review pending |
-| Developer experience (CLI, API, docs) | `████████░░░░░░░░░░░░` 40% | CLI with profile, GPU, launch and capture, compare, perf, netlab, evidence and report commands; lite selectable from every config layer; CI on Ubuntu and Windows; pack check; [getting-started guide](docs/getting-started.md) |
-| Lite engine | `█████░░░░░░░░░░░░░░░` 24% | Phase L1 largely done (profile values, per-version gating, Date, virtual clock); same `launch()` API and report as full mode; 85.7% web-platform-tests agreement with Edge on dom/ and webidl/ |
+| Developer experience (CLI, API, docs) | `███████████░░░░░░░░░` 55% | CLI for profiles, rules, parts, GPU, launch and capture, compare, perf, netlab, evidence and reports; [docs](docs/README.md): getting started, profiles, reports, CLI and error references; CI on Ubuntu and Windows |
+| Lite engine | `██████░░░░░░░░░░░░░░` 28% | Phase L1 largely done: profile values in every window and frame, per-version gating, Date, virtual clock, `window.open`, scoped `fetch`; 94.7% web-platform-tests agreement with Edge on dom/ and webidl/; same `launch()` API and report as full mode |
 
 ---
 
@@ -176,24 +176,24 @@ A pnpm + Turborepo monorepo. Every package is `private` until v1.0.
 
 | Package | Purpose | Tests |
 |---|---|---:|
-| [`devicelab`](packages/devicelab) | Public entry point: `launch()` and the launch plan | 109 |
+| [`devicelab`](packages/devicelab) | Public entry point: `launch()` and the launch plan | 136 |
 | [`@devicelab/schema`](packages/schema) | Profile, part and report schemas (Zod 4 + JSON Schema) | 72 |
 | [`@devicelab/surface`](packages/surface) | Platform values both engines present (user agent, client hints, pinned versions) | 28 |
-| [`@devicelab/profiles`](packages/profiles) | Profile repository, composition, matrices, provenance | 145 |
-| [`@devicelab/rules`](packages/rules) | Consistency rules engine | 151 |
-| [`@devicelab/graphics`](packages/graphics) | GPU identity, limits and backend decisions | 107 |
-| [`@devicelab/full`](packages/full) | Full mode: sessions on real browsers | 150 |
-| [`@devicelab/lite`](packages/lite) | Lite mode: a browser environment inside Node.js (phase L1) | 78 |
-| [`@devicelab/instrumentation`](packages/instrumentation) | CDP connection, target attach, profile initialisation | 26 |
-| [`@devicelab/perf`](packages/perf) | Resource shaping, calibration, predicted performance | 135 |
+| [`@devicelab/profiles`](packages/profiles) | Profile repository, composition, matrices, provenance | 170 |
+| [`@devicelab/rules`](packages/rules) | Consistency rules engine | 233 |
+| [`@devicelab/graphics`](packages/graphics) | GPU identity, limits and backend decisions | 109 |
+| [`@devicelab/full`](packages/full) | Full mode: sessions on real browsers | 222 |
+| [`@devicelab/lite`](packages/lite) | Lite mode: a browser environment inside Node.js (phase L1) | 114 |
+| [`@devicelab/instrumentation`](packages/instrumentation) | CDP connection, target attach, profile initialisation | 27 |
+| [`@devicelab/perf`](packages/perf) | Resource shaping, calibration, predicted performance | 174 |
 | [`@devicelab/netlab`](packages/netlab) | Network lab scenarios, checked with Node and in real Edge | 93 |
 | [`@devicelab/validate`](packages/validate) | Compare captures against records; parity and accuracy reports | 79 |
 | [`@devicelab/evidence`](packages/evidence) | Evidence store: reuse of current evidence, stale-evidence handling | 29 |
 | [`@devicelab/wpt`](packages/wpt) | Web-platform-tests runner in both engines, agreement report | 24 |
 | [`@devicelab/data-pipeline`](packages/data-pipeline) | Data harvests and the review queue | 73 |
 | [`@devicelab/submissions`](packages/submissions) | Community capture submissions (signing, checks) | 72 |
-| [`@devicelab/cli`](packages/cli) | The `devicelab` command | 97 |
-| | **Total** | **1468** |
+| [`@devicelab/cli`](packages/cli) | The `devicelab` command | 117 |
+| | **Total** | **1772** |
 
 <details>
 <summary><b>Repository layout</b></summary>
@@ -261,6 +261,8 @@ The patched Chromium build isn't distributed. To build it, see [`research/gpu-da
 - [x] Stock browsers deliver the profile's GPU and video values in real sessions
 - [x] Network lab v2: faults, shaping, scenario packs (HTTP/3 pending)
 - [x] First web-platform-tests agreement report
+- [x] Browser contexts and runtime changes (`env.update()`) in full mode
+- [x] User documentation: profiles, reports, CLI and error references
 - [ ] Firefox (WebDriver BiDi) and WebKit in full mode
 - [ ] More GPU architectures from community captures
 - [ ] Accuracy and parity scores published per profile

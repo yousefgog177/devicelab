@@ -11,7 +11,7 @@ import { execFile } from 'node:child_process';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import type { BrowserName, Channel, OsName } from '../types.js';
-import { majorOf, newestVersion } from '../version.js';
+import { compareVersions, majorOf, newestVersion, parseVersion } from '../version.js';
 import { readPeFileVersion } from './pe-version.js';
 
 export interface DetectFs {
@@ -312,4 +312,63 @@ export async function executableVersion(
   } catch {
     return undefined;
   }
+}
+
+/** What {@link selectInstalledBrowser} looks for: the planned browser, version and (optionally) channel. */
+export interface WantedBrowser {
+  name: BrowserName;
+  /** Product version as a profile names it (`159.0.4402.72`; Brave `1.101.67`). */
+  version: string;
+  channel?: Channel;
+}
+
+export interface InstalledBrowserChoice {
+  browser: InstalledBrowser;
+  /**
+   * `exact`: the installed version is the wanted one. `release-line`: another build of the same release line
+   * ({@link releaseLineOf}); the caller runs it as not the pinned build (`approximate` / `version-mismatch`).
+   */
+  match: 'exact' | 'release-line';
+}
+
+/**
+ * The release line of a version, within which a local install may stand in for the pinned build: the major for Chrome,
+ * Chromium and Edge (`159`), Brave's major.minor (`1.101`, which follows one Chromium major). Undefined for Firefox,
+ * whose releases are not compared this way, and for a version that does not have those components.
+ */
+export function releaseLineOf(name: BrowserName, version: string): string | undefined {
+  if (name === 'firefox') return undefined;
+  if (name === 'brave') {
+    // An engine-style Brave version (`159.1.101.68`) carries the Chromium major in front of Brave's own version.
+    const parts = parseVersion(splitBraveVersion(version).braveVersion);
+    return parts.length === 3 ? `${parts[0]}.${parts[1]}` : undefined;
+  }
+  const parts = parseVersion(version);
+  return parts.length === 4 ? String(parts[0]) : undefined;
+}
+
+/**
+ * Picks the installed browser to run for a planned browser (ADR 0003 section 3, "Local install"):
+ * 1. an install of exactly the wanted version (its product or engine version);
+ * 2. else an install of the same browser and release line ({@link releaseLineOf}), for example Edge 159.0.4402.78 for
+ *    a pinned 159.0.4402.72 or Brave 1.101.68 for 1.101.67: the wanted channel first, then the newest version.
+ * Firefox, installs of another browser and installs whose version could not be read never match by release line.
+ */
+export function selectInstalledBrowser(
+  installed: readonly InstalledBrowser[],
+  want: WantedBrowser,
+): InstalledBrowserChoice | undefined {
+  const same = installed.filter((b) => b.name === want.name);
+  const exact = same.find((b) => b.engineVersion === want.version || b.version === want.version);
+  if (exact) return { browser: exact, match: 'exact' };
+  const line = releaseLineOf(want.name, want.version);
+  if (line === undefined) return undefined;
+  const candidates = same.filter((b) => b.version !== undefined && releaseLineOf(b.name, b.version) === line);
+  candidates.sort(
+    (a, b) =>
+      Number(b.channel === want.channel) - Number(a.channel === want.channel) ||
+      compareVersions(b.version as string, a.version as string),
+  );
+  const best = candidates[0];
+  return best ? { browser: best, match: 'release-line' } : undefined;
 }

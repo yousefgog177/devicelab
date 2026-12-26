@@ -69,13 +69,21 @@ export {
 export {
   type DeviceLabCode,
   DeviceLabError,
+  type DocumentedCode,
   describeError,
   devicelabError,
   ERROR_CODES,
+  ERROR_REFERENCE,
+  ERRORS_DOCS_URL,
   type ErrorCode,
   type ErrorInfo,
+  type ErrorReference,
   errorCode,
+  errorDocsUrl,
+  githubAnchor,
   isDeviceLabError,
+  REASON_REFERENCE,
+  type ReasonReference,
 } from './errors.js';
 export {
   type EvidenceSettings,
