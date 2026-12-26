@@ -77,11 +77,31 @@ const FORBIDDEN_KEYS = new Set([
   'screensize',
 ]);
 
-const FORBIDDEN_VALUES: [RegExp, string][] = [
+/**
+ * Value patterns refused anywhere in a string value. The allow-list parse drops unknown members, but the measurement
+ * payload (browserCapture) and a few text fields are kept as measured, so their strings are scanned too. The patterns
+ * are heuristics for what a broken or modified kit would leak; none of them occurs in a capture the kit makes (the
+ * tests run them over every pilot and reference capture).
+ */
+export const FORBIDDEN_VALUES: readonly (readonly [RegExp, string])[] = [
   [/[A-Za-z]:\\(Users|Documents and Settings)\\/i, 'a Windows user path'],
-  [/(^|[\s"'(=])\/(home|Users)\/[^/\s]+/, 'a user home path'],
+  [/(^|[^A-Za-z0-9])[A-Za-z]:[\\/][^\s"'<>|*?]/, 'a Windows file path'],
+  [/(^|[\s"'(=:])\/(home|Users|root)\/[^/\s]+/, 'a user home path'],
+  [/(^|[\s"'(=:])\/(tmp|var|etc|opt|private|mnt|media|Volumes|usr|srv|run)\/[^\s]/, 'a file path'],
+  [/(^|[\s"'(=])~[\\/]/, 'a home-relative path'],
+  [/\bfile:\/\//i, 'a file: URL'],
   [/(^|[\s"'(=])\\\\[A-Za-z0-9.-]+\\/, 'a UNC path'],
   [/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b/, 'an e-mail address'],
+  [/\b(DESKTOP|LAPTOP)-[A-Z0-9]{6,8}\b/, 'a machine name (Windows default name)'],
+  [/\bWIN-[A-Z0-9]{8,12}\b/, 'a machine name (Windows Server default name)'],
+  [/\b[A-Za-z0-9][A-Za-z0-9-]*\.local\b/, 'a machine name (.local host name)'],
+  [/\b[A-Za-z0-9]+(?:'s|\u2019s|s)[- ](?:MacBook|iMac|Mac[- ]mini|Mac[- ]Studio|Mac[- ]Pro)\b/, 'a machine name'],
+  [/\b(?:USERNAME|USERPROFILE|COMPUTERNAME|HOSTNAME|LOGNAME|USER|HOME|HOMEPATH)=\S/, 'a user or machine name variable'],
+  [/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i, 'a UUID'],
+  [/\bluid\b/i, 'a LUID'],
+  [/\b0x[0-9a-f]{8}[:_-]0x[0-9a-f]{8}\b/i, 'a LUID'],
+  [/\b(?:PCI|USB|ACPI|HID|DISPLAY)\\(?:VEN|VID)_[0-9A-F]{4}/i, 'a device instance path'],
+  [/\b(?:serial(?:\s*(?:number|no\.?|#))?|s\/n)\s*[:#=]\s*\S/i, 'a serial number'],
 ];
 
 const FORBIDDEN_SWITCH = /user-data-dir|remote-debugging/i;

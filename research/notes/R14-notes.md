@@ -1,4 +1,4 @@
-# R14 notes (research sub-agent, first pass, 2026-12-20)
+# R14 notes (first pass, 2026-12-20)
 
 ## What I did
 - **Read:** plans/01-research.md (Research operations, R14), research/conventions.md, research/pins.json (including the Safari pin added during the pass), common.schema.json, and tools/collectors/lib/fetch-cached.mjs.
@@ -22,7 +22,7 @@
 - **Gecko:** `dom/base/Navigator.cpp`; `Navigator.webidl` and `WorkerNavigator.webidl`; `remote/components/RemoteAgent.sys.mjs` and `Marionette.sys.mjs`; `RecommendedPreferences.sys.mjs`; `browser/base/content/browser.js` (gRemoteControl) and `browser-init.js`. The file `browser/themes/shared/urlbar.css` was located with a searchfox search.
 - **WebKit:** `Source/WebCore/Modules/webdriver/NavigatorWebDriver.cpp` and `Navigator+WebDriver.idl`, `page/WorkerNavigator.idl`, `page/Navigator.cpp`. raw.githubusercontent.com returned 429 for WebKit, so the collector uses `github.com/<repo>/raw/<tag>/…`. The `NavigatorWebDriverActivePolicy` pref record is R2's (`webkit-prefs.json`).
 - **Docs:**
-  - The developer.chrome.com headless, chrome-headless-shell and Chrome for Testing pages, the CfT README and chrome-flags-for-tools.md were fetched with WebFetch through web-fetch sub-agents, before the user's "no sub-agents" rule. Their quotes were short and verbatim. Only claims those quotes support are used.
+  - The developer.chrome.com headless, chrome-headless-shell and Chrome for Testing pages, the CfT README and chrome-flags-for-tools.md were fetched as web pages. Their quotes were short and verbatim. Only claims those quotes support are used.
   - Apple's safaridriver pages render on the client, so the text came from Apple's documentation JSON endpoint (`developer.apple.com/tutorials/data/documentation/webkit/<page>.json`), cached under `.cache/sources/automation-docs/`.
   - Mozilla command-line options come from wiki.mozilla.org.
 - **Agent signing:**

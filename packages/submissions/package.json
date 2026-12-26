@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "license": "Apache-2.0",
-  "description": "Community submission service for GPU captures: consented ingestion, signed kit allow-list, consensus and promotion through the review queue, retention (research/gpu-dataset/phase0-plan.md section 5)",
+  "description": "Community submission service for GPU captures: consented intake with privacy and consistency checks, signed kit allow-list, contributor keys, review queue, consensus, published aggregates, 12-month retention, local run mode (research/gpu-dataset/phase0-plan.md section 5)",
   "type": "module",
   "exports": {
     ".": {
@@ -21,8 +21,12 @@
     "typecheck": "tsc -p tsconfig.test.json",
     "test": "vitest run",
     "serve": "node dist/cli.js serve",
+    "serve:local": "node dist/cli.js serve --dir .local-data",
+    "review": "node dist/cli.js review",
     "consensus": "node dist/cli.js consensus",
-    "retention": "node dist/cli.js retention"
+    "retention": "node dist/cli.js retention",
+    "export": "node dist/cli.js export",
+    "keys": "node dist/cli.js keys"
   },
   "dependencies": {
     "@devicelab/data-pipeline": "workspace:*",

@@ -11,6 +11,7 @@ import { existsSync } from 'node:fs';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { weakerPolicy } from './calibrated-rate.js';
 import { REPETITION_POLICY } from './calibration.js';
 import {
   buildCalibrationRecord,
@@ -31,7 +32,10 @@ export interface CalibrationRunOptions {
   executablePath: string;
   /** Browser name for the record; inferred from the CDP product string when omitted. */
   browserName?: CalibrationBrowser['name'];
-  /** Workload size multiplier (default 1). Scores are per unit of work, but compare records of the same scale. */
+  /**
+   * Workload size multiplier (default {@link DEFAULT_CALIBRATION_SCALE}). Scores are per unit of work, but only
+   * records of the same scale are compared.
+   */
   scale?: number;
   /** Repetition policy (default plans/07 A2 step 3: 1 warm-up, 5..10 runs, CV 3%). */
   policy?: Partial<RepetitionPolicy>;
@@ -43,6 +47,46 @@ export interface CalibrationRunOptions {
   onProgress?: (line: string) => void;
   /** Overall timeout, ms (default 15 minutes). */
   timeoutMs?: number;
+  /** Aborts the run between passes (and the pass in flight); the browser is still closed and its directory removed. */
+  signal?: AbortSignal;
+}
+
+/**
+ * Default workload scale: 2, a pass of about 1.3 s on a desktop Core i9-12900KF in Edge 159. On that host, with other
+ * work running (10 to 30% busy), scale 1 (about 0.65 s a pass) left one or two categories above the plan's 3% CV
+ * after 10 runs in all of five calibrations; scale 2 met it in all three categories in three of five (CV 0.9 to 2.5%
+ * after 5 runs) and left one to three categories at 3.0 to 4.5% in the other two. Short workloads time less steadily
+ * (`js.numeric`, about 20 ms a pass at scale 1, varied 10 to 14% at every scale tried, likely from P-core / E-core
+ * scheduling on that hybrid CPU), so a quiet host matters more than the scale.
+ */
+export const DEFAULT_CALIBRATION_SCALE = 2;
+
+/**
+ * `--quick`: a smaller workload scale and at most 6 measured runs, for a first look. The record says so (its
+ * `policy` and `suite.scale`), and a rate derived from it is never `close` (see `weakerPolicy` in calibrated-rate.ts).
+ */
+export const QUICK_CALIBRATION: Readonly<Pick<CalibrationRunOptions, 'scale'> & { policy: Partial<RepetitionPolicy> }> =
+  Object.freeze({ scale: 0.3, policy: Object.freeze({ minRuns: 5, maxRuns: 6 }) });
+
+/**
+ * Where a record is stored by default, relative to the working directory: plans/07 A2's
+ * `calibration/<hostId>/<engine>/<browser>-<version>/...` without the host id (the record names no host) and, as no
+ * target CPU enters a host record, the suite in place of the CPU part: `calibration/full/edge-159/cpu-suite-v1.json`.
+ * A quick or CDP-shaped run gets its own name so it never replaces a full calibration.
+ */
+export function defaultRecordPath(
+  r: Pick<CalibrationRecord, 'browser' | 'suite' | 'shaping' | 'policy' | 'engine'>,
+): string {
+  const major = /^(\d+)/.exec(r.browser.version)?.[1] ?? r.browser.version;
+  const scale = r.suite.scale === DEFAULT_CALIBRATION_SCALE ? '' : `-scale${r.suite.scale}`;
+  const short = weakerPolicy(r.policy).length ? '-short' : '';
+  const shaped = r.shaping.mechanism === 'none' ? '' : `-cdp${r.shaping.rate}`;
+  return path.posix.join(
+    'calibration',
+    r.engine,
+    `${r.browser.name}-${major}`,
+    `cpu-suite-v${r.suite.version}${scale}${short}${shaped}.json`,
+  );
 }
 
 const GIB = 1024 ** 3;
@@ -142,7 +186,7 @@ async function killTree(child: ChildProcess): Promise<void> {
  * profile directory.
  */
 export async function runCalibration(opts: CalibrationRunOptions): Promise<CalibrationRecord> {
-  const scale = opts.scale ?? 1;
+  const scale = opts.scale ?? DEFAULT_CALIBRATION_SCALE;
   if (!(scale > 0)) throw new RangeError(`scale must be > 0, got ${scale}`);
   if (opts.throttleRate !== undefined && !(opts.throttleRate >= 1)) {
     throw new RangeError(`throttleRate must be >= 1 (CDP cannot speed up), got ${opts.throttleRate}`);
@@ -153,7 +197,13 @@ export async function runCalibration(opts: CalibrationRunOptions): Promise<Calib
   const headless = opts.headless ?? true;
   const progress = opts.onProgress ?? (() => {});
   const deadline = Date.now() + (opts.timeoutMs ?? 15 * 60_000);
+  const signal = opts.signal;
+  if (signal?.aborted) throw new CdpError('calibration aborted');
 
+  // Competing load is sampled before the browser starts: sampled after the launch it would mostly measure the
+  // browser's own start-up work.
+  const busyBefore = await sampleBusy(1000);
+  if (signal?.aborted) throw new CdpError('calibration aborted');
   const userDataDir = await mkdtemp(path.join(os.tmpdir(), 'devicelab-calibrate-'));
   const args = [
     `--user-data-dir=${userDataDir}`,
@@ -174,8 +224,15 @@ export async function runCalibration(opts: CalibrationRunOptions): Promise<Calib
   const child = spawn(opts.executablePath, args, { stdio: 'ignore', windowsHide: true });
   child.on('error', () => {});
   let cdp: CdpClient | undefined;
+  // On abort, closing the CDP connection fails the command in flight; the finally block then closes the browser.
+  const onAbort = () => cdp?.close();
+  signal?.addEventListener('abort', onAbort, { once: true });
+  const checkAbort = () => {
+    if (signal?.aborted) throw new CdpError('calibration aborted');
+  };
   try {
     cdp = await CdpClient.connect(await waitForPort(userDataDir, child, 30_000));
+    checkAbort();
     const version = await cdp.send<{ product: string; userAgent: string }>('Browser.getVersion');
     const fullVersion = /\/([0-9.]+)/.exec(version.product)?.[1] ?? '0';
     const browser: CalibrationBrowser = {
@@ -195,10 +252,10 @@ export async function runCalibration(opts: CalibrationRunOptions): Promise<Calib
       `${browser.name} ${browser.version}${headless ? ' (headless)' : ''}: suite v${CPU_SUITE_VERSION}, scale ${scale}`,
     );
 
-    const busyBefore = await sampleBusy(1000);
     const started = Date.now();
     const passes: WorkloadSample[][] = [];
     do {
+      checkAbort();
       if (Date.now() > deadline) throw new CdpError('calibration timed out');
       await cdp.send('HeapProfiler.collectGarbage', {}, { sessionId });
       const samples = await evaluate<WorkloadSample[]>(
@@ -216,6 +273,7 @@ export async function runCalibration(opts: CalibrationRunOptions): Promise<Calib
           : `pass ${n - policy.warmUpRuns}: ${total.toFixed(0)} ms`,
       );
     } while (needsAnotherPass(passes, policy));
+    checkAbort();
     const durationMs = Date.now() - started;
     const busyAfter = await sampleBusy(500);
     return buildCalibrationRecord({
@@ -229,7 +287,11 @@ export async function runCalibration(opts: CalibrationRunOptions): Promise<Calib
       durationMs,
       createdAt: new Date().toISOString().replace(/\.\d+Z$/, 'Z'),
     });
+  } catch (e) {
+    if (signal?.aborted) throw new CdpError('calibration aborted');
+    throw e;
   } finally {
+    signal?.removeEventListener('abort', onAbort);
     if (cdp) {
       try {
         await cdp.send('Browser.close', {}, { timeoutMs: 5000 });

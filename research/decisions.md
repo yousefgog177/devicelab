@@ -17,13 +17,13 @@ Each entry: date, decision, evidence, and the ADR it feeds (ADR numbers from `pl
 - **Evidence:** the only host available is one Windows 11 x64 development machine; no reference hosts, device farm, render farm or CI exist yet.
 - **Feeds:** `research/exit-checks.json`.
 
-## D-004 (2026-12-20, process): sub-agent grouping and cross-check
-- **Decision:** the plan calls for one research and one cross-check sub-agent per track. This pass ran eight research sub-agents (R1; R2; R3+R4; R5; R8; R6+R7+R9; R10–R13; R14) and grouped cross-check agents that answer a sampled question set per track from independent sources before comparing with the first pass. Every record stays at `review: draft` or `cross-checked`; `approved` is reserved for the human track owner, so the plan's "every record is approved" criterion is open by construction.
+## D-004 (2026-12-20, process): research grouping and cross-check
+- **Decision:** the plan calls for one research and one cross-check pass per track. This round ran eight research passes (R1; R2; R3+R4; R5; R8; R6+R7+R9; R10–R13; R14) and grouped cross-check passes that answer a sampled question set per track from independent sources before comparing with the first pass. Every record stays at `review: draft` or `cross-checked`; `approved` is reserved for the human track owner, so the plan's "every record is approved" criterion is open by construction.
 - **Evidence:** cost and tool limits of a single session; the human reviewer role in the plan's Roles table.
 - **Feeds:** review workflow.
 
 ## D-006 (2026-12-20, process): concurrency limit set by the user
-- **Decision:** at most five sub-agents run at once, and no sub-agent starts agents of its own. The R6+R7+R9, R10–R13 and R14 agents, started in the first wave of eight, were paused when this rule arrived and resumed with their context once slots freed. Cross-check agents run within the same limit.
+- **Decision:** at most five research tasks run at once, and no task starts tasks of its own. The R6+R7+R9, R10–R13 and R14 tasks, started in the first wave of eight, were paused when this rule arrived and resumed with their context once slots freed. Cross-check agents run within the same limit.
 - **Evidence:** user instruction during the run.
 
 ## D-005 (2026-12-20, process): R14 scope in this pass

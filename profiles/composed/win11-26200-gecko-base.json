@@ -1,0 +1,29 @@
+{
+  "$schema": "../../packages/schema/json-schema/profile.schema.json",
+  "id": "win11-26200-gecko-base",
+  "description": "Base profile: Windows 11 build 26200 with the fonts part of that build, Firefox 162, en-US. Not a device profile: it has no GPU, CPU or display part. It has no theme part either: research plans no Windows harvest with Firefox (research/os/harvest-status.json has Windows subjects for chrome-159, edge-159 and brave-1.101 only), so there is no Windows Gecko theme, and the Windows Chromium theme does not apply to Firefox (rule theme.match-family). The OS and fonts parts are preview data generated from research; the browser part is a draft built from research/browsers/firefox.md and gecko-prefs.json.",
+  "tags": [
+    "windows",
+    "base"
+  ],
+  "browser": {
+    "ref": "browser/firefox",
+    "settings": {
+      "memorySaver": "on"
+    }
+  },
+  "os": {
+    "ref": "os/windows-11-26200"
+  },
+  "fonts": {
+    "ref": "fonts/windows-11-26200"
+  },
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "provenance": {
+    "browser.settings.memorySaver": {
+      "record": "research/browsers/gecko-prefs.json#browser.tabs.unloadOnLowMemory",
+      "note": "Firefox 162 default on release-windows-x64: browser.tabs.unloadOnLowMemory = true (firefox.js:1256), the gecko mechanism for this field (research/emulation-support.json); set here because the value differs per OS"
+    }
+  }
+}

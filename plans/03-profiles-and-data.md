@@ -474,7 +474,7 @@ Every normalised value is a record with its provenance:
     { "kind": "probe", "run": "harvest/2027-01-14/win11-chrome-132/probe-0007.json", "host": "pool-win-07", "browser": "chrome 132.0.6834.83", "driver": "566.36" },
     { "kind": "dataset", "name": "gpuinfo.org", "url": "https://opengl.gpuinfo.org/displayreport.php?id=…", "retrieved": "2027-01-10" }
   ],
-  "crossCheck": { "verdict": "agree", "by": "crosscheck-agent", "at": "2027-01-15" },
+  "crossCheck": { "verdict": "agree", "by": "crosscheck", "at": "2027-01-15" },
   "review": { "state": "approved", "by": "data-owner-gpu", "at": "2027-01-15" },
   "validFrom": "2027-01-14"
 }
@@ -485,12 +485,12 @@ Every normalised value is a record with its provenance:
 1 register source ─▶ 2 collect ─▶ 3 normalise ─▶ 4 cross-check ─▶ 5 review ─▶ 6 merge ─▶ 7 CI rules ─▶ 8 freshness
   (licence,            (collector     (units,         (second           (CLI diff)   (parts and     (every composed    (monthly; release
    refresh)             scripts,       names,          source,                        surface)       profile)           day for browsers)
-                        sub-agents)    IDs)            verdict)
+                        importers)     IDs)            verdict)
 ```
 1. Register each source (hardware datasets, browser source trees, network, media, timing and automation research) with its licence and refresh schedule in `data/sources.json`.
-2. Collector sub-agents and collector scripts fetch the data and extract it into normalised records, each with its source and date.
+2. Collector scripts and importers fetch the data and extract it into normalised records, each with its source and date.
 3. Normalisation converts units, maps names to IDs (PCI IDs, IANA zones, BCP 47 tags) and deduplicates.
-4. A verifier sub-agent cross-checks every record against a second source and flags conflicts.
+4. A verification pass cross-checks every record against a second source and flags conflicts.
 5. A person reviews flagged records in the CLI diff view and approves or corrects them.
 6. Approved records are merged into parts and surface files.
 7. The rules engine checks every composed profile in CI.

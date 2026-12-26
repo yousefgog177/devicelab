@@ -24,8 +24,13 @@ describe.skipIf(!enabled)('calibration runner in a real browser (DEVICELAB_E2E=1
     expect(validateCalibrationRecord(r)).toEqual({ ok: true, errors: [] });
     expect(r.measuredPasses).toBeGreaterThanOrEqual(5);
     expect(r.host.cpu.length).toBeGreaterThan(0);
-    expect(JSON.stringify(r)).not.toContain(os.hostname());
-    expect(JSON.stringify(r)).not.toContain(os.userInfo().username + '\\');
+    const text = JSON.stringify(r).toLowerCase();
+    expect(text).not.toContain(os.hostname().toLowerCase());
+    const user = os.userInfo().username.toLowerCase();
+    // A very short user name can occur inside ordinary words; then only its home-directory form is checked.
+    if (user.length >= 4) expect(text).not.toContain(user);
+    expect(text).not.toContain(`users\\\\${user}`);
+    expect(text).not.toContain(os.tmpdir().toLowerCase().replace(/\\/g, '\\\\'));
     for (const w of Object.values(r.workloads)) expect(w.deterministic).toBe(true);
     for (const c of CPU_CATEGORIES) expect(r.categories[c].median).toBeGreaterThan(0);
 

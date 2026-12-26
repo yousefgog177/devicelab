@@ -72,7 +72,7 @@ describe('review queue', () => {
   it('pending -> approved only through a named human decision', () => {
     const v = value('cores', 16);
     queue.enqueue(v.record, collector);
-    for (const by of ['', 'crosscheck-agent', 'data-pipeline', 'ci', 'Claude', 'review-bot']) {
+    for (const by of ['', 'crosscheck-agent', 'data-pipeline', 'ci', 'Assistant', 'review-bot']) {
       expect(() => queue.approve(v.record.id, { by, at: '2026-12-21' })).toThrow(ReviewError);
     }
     expect(queue.get(v.record.id)?.state).toBe('pending');

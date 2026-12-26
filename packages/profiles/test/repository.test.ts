@@ -31,6 +31,9 @@ describe('the repository profiles/ directory', () => {
   it('indexes the seed parts, profiles and matrix', async () => {
     const r = await openRepository(PROFILES_DIR);
     expect(r.listParts('gpu').sort()).toEqual([
+      'gpu/amd-radeon-rx-7600',
+      'gpu/intel-arc-graphics-mtl',
+      'gpu/intel-iris-xe-tgl-gt2',
       'gpu/nvidia-rtx-5060-ti',
       'gpu/nvidia-rtx-5070',
       'gpu/nvidia-rtx-5070-ti',

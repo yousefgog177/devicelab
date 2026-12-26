@@ -12,6 +12,7 @@ import type {
   BrowserName,
   ColorGamut,
   CpuSection,
+  EngineFamily,
   FontsSection,
   GpuBackend,
   GpuPowerPreference,
@@ -200,7 +201,11 @@ export interface RulesProfile {
       | undefined;
     /** Schema `browser.engine`; `chromium` gives the milestone of Brave and Samsung Internet. */
     readonly engine?: { readonly chromium?: string | undefined } | undefined;
-    readonly userAgent?: { readonly clientHints?: RulesClientHints | undefined } | undefined;
+    /** Engine family the browser part declares (schema `browser.family`); `browser.family-matches-name` checks it. */
+    readonly family?: EngineFamily | undefined;
+    readonly userAgent?:
+      | { readonly string?: string | undefined; readonly clientHints?: RulesClientHints | undefined }
+      | undefined;
   };
   readonly os: {
     readonly name: OsName;

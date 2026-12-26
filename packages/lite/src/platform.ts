@@ -2,22 +2,23 @@
  * The platform values a lite session presents, derived from a resolved profile, and the per-field plan the applied
  * report is built from (docs/adr/0010-applied-report-statuses-mechanisms-evidence.md). Pure: no DOM.
  *
- * Values that full mode also derives come from the same code, so both engines present the same values for one
- * profile: the User-Agent string and client hints (`generateUserAgent`), `navigator.platform`, the Device Memory
- * rounding and clamp, CSS screen size from device pixels, and the pinned browser versions behind channel aliases.
- * Those helpers live in `@devicelab/full` today; they belong in a package both engines share (plans/02 puts profile
- * logic below both runtimes), which is a follow-up outside this package.
+ * Values that full mode also derives come from the same code in @devicelab/surface, the package both engines share
+ * (plans/02 "Package dependency graph": the engines import nothing from each other), so both engines present the same
+ * values for one profile: the User-Agent string and client hints (`generateUserAgent`), `navigator.platform`, the
+ * Device Memory rounding and clamp, CSS screen size from device pixels, and the pinned browser versions behind
+ * channel aliases.
  */
+
+import type { Reason, ReportStatus, ResolvedProfile, ResolvedProfileValue } from '@devicelab/schema';
 import {
   chromiumDeviceMemory,
   cssPixels,
   type GeneratedUserAgent,
   generateUserAgent,
   navigatorPlatform,
-  PINNED,
+  pinnedVersion,
   toUserAgentOverride,
-} from '@devicelab/full';
-import type { Reason, ReportStatus, ResolvedProfile, ResolvedProfileValue } from '@devicelab/schema';
+} from '@devicelab/surface';
 import { type CompatTarget, compatTargetFor } from './compat.js';
 import type { MediaEnvironment } from './media.js';
 
@@ -160,9 +161,7 @@ function familyOf(v: ResolvedProfileValue): EngineFamily {
 /** The exact version behind a channel alias, from research/pins.json (the same pins full mode resolves). */
 function resolveVersion(name: string, version: string, warnings: string[]): string {
   if (!CHANNELS.has(version)) return version;
-  const pins = PINNED.browsers as unknown as Record<string, Record<string, string | undefined> | undefined>;
-  const key = name === 'chromium' ? 'chrome' : name;
-  const pinned = pins[key]?.[version];
+  const pinned = pinnedVersion(name, version);
   if (pinned) return pinned;
   warnings.push(`no pinned ${name} ${version} version; browser.version stays "${version}"`);
   return version;
@@ -300,11 +299,7 @@ function deriveUserAgent(
 function navigatorPlatformFor(v: ResolvedProfileValue): string {
   if (v.os.name === 'ios') return 'iPhone';
   if (v.os.name === 'ipados') return 'MacIntel';
-  return navigatorPlatform({
-    name: v.os.name,
-    version: v.os.version,
-    ...(v.os.arch !== undefined ? { arch: v.os.arch } : {}),
-  } as Parameters<typeof navigatorPlatform>[0]);
+  return navigatorPlatform({ name: v.os.name, arch: v.os.arch });
 }
 
 function appVersionFor(ua: string | undefined, family: EngineFamily, os: string): string | undefined {
@@ -375,7 +370,14 @@ export function derivePlatform(resolved: ResolvedProfile, options: DeriveOptions
   const family = familyOf(v);
   const mobile = MOBILE_OS.has(v.os.name);
   const version = resolveVersion(v.browser.name, v.browser.version, warnings);
-  const chromiumMajorText = family === 'chromium' ? version.split('.')[0] : undefined;
+  // Brave's own version (1.x) is not a Chromium milestone: its part names the Chromium major under engine.chromium.
+  const engineChromium = (v.browser as { engine?: { chromium?: string } }).engine?.chromium;
+  const chromiumMajorText =
+    family !== 'chromium'
+      ? undefined
+      : v.browser.name === 'brave'
+        ? engineChromium?.split('.')[0]
+        : version.split('.')[0];
   const chromiumMajor = chromiumMajorText && /^\d+$/.test(chromiumMajorText) ? Number(chromiumMajorText) : undefined;
   const platformName = navigatorPlatformFor(v);
 

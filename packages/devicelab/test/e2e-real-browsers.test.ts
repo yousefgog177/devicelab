@@ -25,7 +25,7 @@ import { type BrowserLauncher, type BrowserProcess, nodeLauncher } from '@device
 import { powershellPath } from '@devicelab/perf';
 import type { EvidenceRecord } from '@devicelab/schema';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { type Environment, type LaunchOptions, launch, type Report } from '../src/index.js';
+import { type Environment, type FullLaunchOptions, launch, type Report } from '../src/index.js';
 import { cleanEnv, PROFILE, repoRoot, repositoryWithTestCameras, TEST_CAMERAS } from './helpers.js';
 
 const E2E = process.env.DEVICELAB_E2E === '1';
@@ -122,7 +122,7 @@ afterEach(async () => {
   sessionsDir = '';
 });
 
-function options(executablePath: string, launcher: TrackingLauncher, extra: LaunchOptions = {}): LaunchOptions {
+function options(executablePath: string, launcher: TrackingLauncher, extra: FullLaunchOptions = {}): FullLaunchOptions {
   return {
     cwd: repoRoot,
     env: cleanEnv(),

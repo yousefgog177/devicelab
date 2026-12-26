@@ -3,8 +3,12 @@
  * view: the same sections, with `display` in CSS px and the GPU part inlined from `ResolvedProfile.partFiles`.
  */
 import { isGpuPart, type ResolvedProfile, type ResolvedProfileValue } from '@devicelab/schema';
+import { cssPixels } from '@devicelab/surface';
 import { DeviceLabError } from './errors.js';
 import type { BrowserName, Channel, DisplaySpec, FullProfile, GpuPart } from './types.js';
+
+/** Shared with @devicelab/lite through @devicelab/surface (re-exported for existing importers). */
+export { cssPixels } from '@devicelab/surface';
 
 const BROWSERS: readonly BrowserName[] = ['chrome', 'chromium', 'edge', 'brave', 'firefox'];
 
@@ -18,11 +22,6 @@ export function isResolvedProfile(p: unknown): p is ResolvedProfile {
     'sources' in p &&
     typeof (p as { value: unknown }).value === 'object'
   );
-}
-
-/** Chromium's screen size for a device-pixel size at a scale factor (gfx::ScaleToEnclosingRect at the origin). */
-export function cssPixels(devicePx: number, scaleFactor: number): number {
-  return Math.ceil(devicePx / scaleFactor - 1e-9);
 }
 
 type GpuSectionValue = NonNullable<ResolvedProfileValue['gpu']>;
@@ -100,7 +99,7 @@ export function fullProfileFromResolved(resolved: ResolvedProfile): FullProfile 
   const browser: FullProfile['browser'] = { name: b.name as BrowserName, version: b.version };
   if (b.channel !== undefined && b.channel !== 'tp') browser.channel = b.channel as Channel;
   if (b.settings) browser.settings = b.settings;
-  // A profile-given UA is passed through; otherwise planLaunch generates one when the host differs (src/ua).
+  // A profile-given UA is passed through; otherwise planLaunch generates one when the host differs (@devicelab/surface).
   if (b.userAgent?.string !== undefined) {
     const ch = b.userAgent.clientHints;
     browser.userAgent = { string: b.userAgent.string };

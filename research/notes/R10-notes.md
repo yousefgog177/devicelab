@@ -1,4 +1,4 @@
-# R10 notes (research sub-agent, 2026-12-20)
+# R10 notes (research pass, 2026-12-20)
 
 ## What was searched and fetched
 - **Chromium 159.0.8154.112.** About 30 files fetched with `fetchCached` into `.cache/sources/media-types/159.0.8154.112/`:

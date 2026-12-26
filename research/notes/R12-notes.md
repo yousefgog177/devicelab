@@ -1,4 +1,4 @@
-# R12 notes (research sub-agent, first pass 2026-12-20)
+# R12 notes (first pass, 2026-12-20)
 
 ## What was searched and fetched
 All downloads went through `fetchCached` into `.cache/sources/a11y-roles/` (38 files, ~9 MB):

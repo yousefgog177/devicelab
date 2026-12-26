@@ -25,7 +25,7 @@ import type { Matrix } from '@devicelab/schema';
 import { describe, type TestContext, test } from 'vitest';
 import { resolveConfig } from './config.js';
 import { devicelabError } from './errors.js';
-import { type Environment, type LaunchOptions, launch } from './launch.js';
+import { type AnyEnvironment, type LaunchOptions, launch } from './launch.js';
 import { type ProfileInput, profileRepository } from './profile-ref.js';
 import type { AppliedReportDocument, ReportSummary } from './report.js';
 
@@ -56,21 +56,22 @@ declare module 'vitest' {
 export interface DeviceLabFixtures {
   /** Options for `launch()`; change them with `devicelabTest.override({ devicelab: { ... } })`. */
   devicelab: DeviceLabFixtureOptions;
-  /** The environment for this test, from `launch()`; closed after the test. */
-  env: Environment;
+  /** The environment for this test, from `launch()`; closed after the test. `env.engine` says which engine ran. */
+  env: AnyEnvironment;
 }
 
 /**
- * The options actually passed to `launch()`: `dryRun` defaults to true unless a browser executable is configured in
- * the options (`executablePath` or `full.executablePath`).
+ * The options actually passed to `launch()`: for the full engine `dryRun` defaults to true unless a browser executable
+ * is configured in the options (`executablePath` or `full.executablePath`); a lite session needs no browser, so with
+ * `engine: 'lite'` it defaults to false.
  */
 export function fixtureLaunchOptions(options: DeviceLabFixtureOptions): LaunchOptions {
   const { profile: _profile, ...launchOptions } = options;
   const browserConfigured = options.executablePath !== undefined || options.full?.executablePath !== undefined;
-  return { ...launchOptions, dryRun: options.dryRun ?? !browserConfigured };
+  return { ...launchOptions, dryRun: options.dryRun ?? (options.engine === 'lite' ? false : !browserConfigured) };
 }
 
-function attachReport(task: TestContext['task'], env: Environment, closed: boolean, matrix?: string): void {
+function attachReport(task: TestContext['task'], env: AnyEnvironment, closed: boolean, matrix?: string): void {
   const report = env.report();
   task.meta.devicelab = {
     profileId: report.profileId,
@@ -89,7 +90,7 @@ function attachReport(task: TestContext['task'], env: Environment, closed: boole
 async function withEnvironment(
   task: TestContext['task'],
   options: DeviceLabFixtureOptions,
-  use: (env: Environment) => Promise<void>,
+  use: (env: AnyEnvironment) => Promise<void>,
   matrix?: string,
 ): Promise<void> {
   const env = await launch(options.profile, fixtureLaunchOptions(options));
@@ -124,7 +125,7 @@ export interface MatrixHelperOptions extends Omit<DeviceLabFixtureOptions, 'prof
 
 /** Context of a matrix test: the usual Vitest context plus the environment and the matrix entry it runs on. */
 export type MatrixTestContext = TestContext & {
-  env: Environment;
+  env: AnyEnvironment;
   profile: Resolution;
   devicelab: DeviceLabFixtureOptions;
 };

@@ -60,6 +60,23 @@ describe('compatibility data', () => {
 });
 
 describe('built-in and interface gating', () => {
+  it('uses the Chromium major for Brave, whose own version is not a milestone', async () => {
+    // Brave 1.101 on Chromium 159: gating at "version 1" would remove nearly every built-in.
+    const brave = await createLiteSession(
+      await resolveWith({
+        browser: { name: 'brave', family: 'chromium', version: '1.101.67', engine: { chromium: '159' } },
+      } as never),
+    );
+    try {
+      expect(await brave.page.evaluate(() => [typeof Symbol, typeof Array.prototype.toSorted])).toEqual([
+        'function',
+        'function',
+      ]);
+    } finally {
+      await brave.close();
+    }
+  });
+
   it('removes what Chrome 100 lacks and keeps what Edge 159 has', async () => {
     const probe = () => ({
       toSorted: typeof (Array.prototype as unknown as Record<string, unknown>).toSorted,

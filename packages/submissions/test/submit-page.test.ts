@@ -10,6 +10,7 @@ import { runInNewContext } from 'node:vm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   CONSENT_TEXTS,
+  ContributorKeyRegistry,
   consentVersions,
   contributorIdOf,
   createSubmissionServer,
@@ -56,6 +57,11 @@ interface SubmitPure {
   newContributorKey(subtle: SubtleCrypto): Promise<KeyPair>;
   contributorHeaders(subtle: SubtleCrypto, keyPair: KeyPair, body: Uint8Array): Promise<Record<string, string>>;
   contributorIdOf(subtle: SubtleCrypto, publicKey: CryptoKey): Promise<string>;
+  revokeEndpointOf(endpoint: string): string;
+  revocationRequest(
+    subtle: SubtleCrypto,
+    keyPair: KeyPair,
+  ): Promise<{ id: string; bytes: Uint8Array; headers: Record<string, string> }>;
 }
 
 function loadPage(): SubmitPure {
@@ -253,6 +259,7 @@ describe('page upload to the submission server', () => {
     store = new SubmissionStore(tmpData());
     const { server } = createSubmissionServer({
       store,
+      keys: new ContributorKeyRegistry(store.dataDir),
       releases: release.releases,
       consentTextVersions: consentVersions(),
       consistency: await loadCheckCaptureChecker(ROOT),
@@ -402,5 +409,25 @@ describe('page upload to the submission server', () => {
     expect(keyOnly.status).toBe(400);
     expect(((await keyOnly.json()) as Doc).error).toBe('bad-contributor-signature');
     expect(store.list().length).toBe(before);
+  });
+
+  it('revokes its contributor key with a request signed by that key; the key is refused afterwards', async () => {
+    const subtle = webcrypto.subtle as SubtleCrypto;
+    const keyPair = await page.newContributorKey(subtle);
+    expect(page.revokeEndpointOf(`${base}/v1/submissions`)).toBe(`${base}/v1/contributor-keys/revoke`);
+    expect(page.revokeEndpointOf(`${base}/v1/submissions/`)).toBe(`${base}/v1/contributor-keys/revoke`);
+    const req = await page.revocationRequest(subtle, keyPair);
+    expect(req.id).toBe(await page.contributorIdOf(subtle, keyPair.publicKey));
+    const r = await fetch(page.revokeEndpointOf(`${base}/v1/submissions`), {
+      method: 'POST',
+      headers: { ...req.headers, Origin: HOSTED_ORIGIN },
+      body: Buffer.from(req.bytes),
+    });
+    expect(r.status).toBe(200);
+    expect(((await r.json()) as Doc).contributor).toBe(req.id);
+
+    const after = await keyedPost(pageDoc({ env: HOSTED_ENV, result: { ...hostedResult(), totalMs: 5301 } }), keyPair);
+    expect(after.status).toBe(403);
+    expect(((await after.json()) as Doc).error).toBe('contributor-key-revoked');
   });
 });

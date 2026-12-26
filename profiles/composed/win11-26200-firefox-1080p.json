@@ -1,0 +1,16 @@
+{
+  "$schema": "../../packages/schema/json-schema/profile.schema.json",
+  "id": "win11-26200-firefox-1080p",
+  "extends": "win11-26200-gecko-base",
+  "description": "Windows 11 build 26200, Firefox 162.0.1, 1920x1080 at 100%. Not part of the M1 set (M1 Windows profiles are Chrome, Edge and Brave). INCOMPLETE: no GPU section (the GPU parts' WebGL values were captured in Chromium browsers through ANGLE; no part has Firefox values), no CPU part (desktop CPUs are needs-decision in research), so GPU, CPU and memory values come from the host; no theme part (research has no Windows harvest with Firefox), so system colours, scrollbars and form controls are the host's; the browser part leaves the default third-party cookie mode, tracking protection category, autoplay and memory-saver values unset (see its meta.missing).",
+  "tags": [
+    "windows",
+    "desktop",
+    "gpu-missing",
+    "cpu-missing",
+    "theme-missing"
+  ],
+  "display": {
+    "ref": "display/1080p-100pct-generated"
+  }
+}

@@ -5,8 +5,10 @@ import {
   deriveCalibratedRate,
   normaliseCpuModel,
   parseCpuEvidence,
+  QUIET_HOST_MAX_BUSY,
   SUITE_BENCHMARK,
   validateCpuEvidence,
+  weakerPolicy,
 } from '../src/calibrated-rate.js';
 import { CPU_CATEGORIES, type CpuCategory } from '../src/calibration.js';
 import type { CalibrationRecord } from '../src/calibration-record.js';
@@ -161,6 +163,46 @@ describe('deriveCalibratedRate: suite runs measured on the device', () => {
     const n = deriveCalibratedRate(noisy, measured());
     expect(n.status).toBe('unsupported');
     expect(n.status === 'unsupported' && n.reason.code).toBe('host-limited');
+  });
+
+  it('keeps a verified rate from close for a scale mismatch, a short policy, unstable checksums or a busy host', () => {
+    const first = deriveCalibratedRate(record, measured());
+    if (first.status === 'unsupported') throw new Error('rate');
+    const verification = shaped(first.rate, RATES);
+    const closeOk = deriveCalibratedRate(record, measured({ scale: 1 }), { verification });
+    expect(closeOk.status).toBe('close');
+
+    const scaled = deriveCalibratedRate(record, measured({ scale: 0.3 }), { verification });
+    expect(scaled.status).toBe('approximate');
+    expect(scaled.status !== 'unsupported' && scaled.reason).toMatchObject({ code: 'version-mismatch' });
+    expect(scaled.status !== 'unsupported' && scaled.reason?.detail).toMatch(/scale 0\.3, the host record scale 1/);
+
+    const noScale = deriveCalibratedRate(record, measured(), { verification });
+    expect(noScale.status).toBe('close');
+    expect(noScale.status !== 'unsupported' && noScale.notes.join(' ')).toMatch(/do not name their scale/);
+
+    const short = syntheticRecord({ policy: { warmUpRuns: 1, minRuns: 5, maxRuns: 6, maxCv: 0.03 } });
+    const s = deriveCalibratedRate(short, measured(), { verification });
+    expect(s.status).toBe('approximate');
+    expect(s.status !== 'unsupported' && s.reason?.detail).toMatch(/shortened repetition policy \(at most 6 runs/);
+    expect(weakerPolicy(record.policy)).toEqual([]);
+    expect(weakerPolicy({ warmUpRuns: 0, minRuns: 3, maxRuns: 4, maxCv: 0.05 })).toHaveLength(4);
+
+    const passes = syntheticPasses(9, { noise: 0.01 });
+    (passes[4]?.[5] as { checksum: number }).checksum += 1;
+    const unstable = deriveCalibratedRate(syntheticRecord({ passes }), measured(), { verification });
+    expect(unstable.status !== 'unsupported' && unstable.reason).toMatchObject({ code: 'unknown-input' });
+    expect(unstable.status !== 'unsupported' && unstable.reason?.detail).toMatch(/different checksums/);
+
+    const busy = syntheticRecord({ load: { busyBefore: QUIET_HOST_MAX_BUSY + 0.2, busyAfter: 0.1 } });
+    const b = deriveCalibratedRate(busy, measured(), { verification });
+    expect(b.status !== 'unsupported' && b.reason).toMatchObject({ code: 'host-limited' });
+    expect(b.status !== 'unsupported' && b.reason?.detail).toMatch(/35% busy before the suite/);
+  });
+
+  it('rejects a non-positive scale in evidence', () => {
+    const ev = measured({ scale: 0 });
+    expect(validateCpuEvidence(ev).ok).toBe(false);
   });
 
   it('a point target score gives a host-only interval and says so', () => {

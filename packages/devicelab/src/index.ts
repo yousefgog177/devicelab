@@ -5,6 +5,7 @@
  * import { defineConfig, launch } from 'devicelab';
  * const env = await launch('example-win11-edge-rtx5070ti-1440p', { dryRun: true });
  * console.log(env.plan.args, env.report().summary());
+ * const lite = await launch('example-win11-edge-rtx5070ti-1440p', { engine: 'lite' });   // same members and report
  * ```
  */
 export const packageName = 'devicelab';
@@ -42,16 +43,23 @@ export {
   isDeviceLabError,
 } from './errors.js';
 export {
+  type AnyEnvironment,
   type DeviceLabLaunchPlan,
   type Environment,
   type FullEngineHooks,
+  type FullEnvironment,
+  type FullLaunchOptions,
   type LaunchOptions,
+  type LiteEnvironment,
+  type LiteLaunchOptions,
+  type LitePageHandle,
   launch,
   type PageHandle,
   type PerfLaunchOptions,
   parseHostGpu,
   selectEngine,
 } from './launch.js';
+export type { LiteLaunchSettings } from './lite.js';
 export {
   type GpuPerfPrediction,
   type PerfApplied,
@@ -81,9 +89,11 @@ export {
 export {
   type AppliedReportDocument,
   type AppliedReportEntry,
+  buildLiteReportDocument,
   buildReportDocument,
   type EngineSelection,
   type EntryBasis,
+  type LiteReportInput,
   Report,
   type ReportDiff,
   type ReportInput,

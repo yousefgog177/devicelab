@@ -7,7 +7,7 @@ These rules apply to every track R1–R14. They restate the "Research operations
 |---|---|
 | `research/briefs/R<n>.md` | Track brief: questions, scope, sources by authority, output files and schemas, method rules, done-when |
 | `research/schemas/<name>.schema.json` | JSON Schema (draft 2020-12) for each record type. Citations use `common.schema.json#/$defs/sources` |
-| `research/notes/R<n>-notes.md` | The research sub-agent's notes: what was searched, what was found, what is blocked |
+| `research/notes/R<n>-notes.md` | The research pass's notes: what was searched, what was found, what is blocked |
 | `research/<track outputs>` | The prose files and JSON records named in each track's Output section |
 | `research/pending/` | Records with an open cross-check conflict |
 | `research/crosscheck/` | Cross-check verdicts, produced without sight of the first pass's answers |

@@ -116,8 +116,16 @@ export function compatTargetFor(name: string, version: string, chromiumMajor?: n
   switch (name) {
     case 'chrome':
       return { browser: 'chrome', version: String(chromiumMajor ?? major) };
-    case 'chromium':
     case 'brave':
+      // Brave's own version is not a Chromium milestone; without the Chromium major there is no data to use.
+      return chromiumMajor === undefined
+        ? undefined
+        : {
+            browser: 'chrome',
+            version: String(chromiumMajor),
+            note: "brave uses Chrome's compatibility data at the same Chromium major",
+          };
+    case 'chromium':
       return chromiumMajor === undefined && !/^\d/.test(major)
         ? undefined
         : {

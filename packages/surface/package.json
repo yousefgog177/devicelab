@@ -1,0 +1,28 @@
+{
+  "name": "@devicelab/surface",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "The platform surface per browser version that both engines present (plans/02 \"Packages\"): User-Agent string and client hints, navigator.platform, the Device Memory clamp, CSS screen size, pinned browser versions",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "generate:pins": "node scripts/generate-pins.mjs"
+  },
+  "dependencies": {
+    "@devicelab/schema": "workspace:*"
+  }
+}

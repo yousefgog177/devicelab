@@ -6,7 +6,7 @@ import * as z from 'zod';
 import { Matrix } from './matrix.js';
 import { GpuPart, PartFile } from './parts.js';
 import { Profile, ProfileLayer, ResolvedProfile, ResolvedProfileValue } from './profile.js';
-import { AppliedReport } from './report.js';
+import { AppliedReport, EvidenceRecord } from './report.js';
 import { SourceRecord } from './source-record.js';
 
 const BASE = 'https://devicelab.dev/schema';
@@ -22,6 +22,7 @@ export const JSON_SCHEMA_TARGETS: Readonly<Record<string, z.ZodType>> = {
   'matrix.schema.json': Matrix,
   'source-record.schema.json': SourceRecord,
   'applied-report.schema.json': AppliedReport,
+  'evidence-record.schema.json': EvidenceRecord,
 };
 
 /** Builds every JSON Schema document. */

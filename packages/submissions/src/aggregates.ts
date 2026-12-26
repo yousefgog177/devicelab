@@ -11,7 +11,8 @@
  *     retiring   transient: ids folded into `retired` whose raw file is not yet deleted (crash safety); emptied in
  *                the same run.
  *
- * Replays and uploads from a key over its rate limit are not counted, as in consensus.
+ * Replays, uploads from a key over its rate limit and submissions of operator-revoked contributor keys (keys.ts) are
+ * not counted, as in consensus.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -46,8 +47,10 @@ export const DEFAULT_MIN_PUBLISH_COUNT = 3;
 
 const emptyPart = (): AggregatePart => ({ submissions: 0, fields: {} });
 
-export const counted = (s: RawSubmission): boolean =>
-  !s.meta.flags.includes('replay') && !s.meta.flags.includes('burst-key');
+export const counted = (s: RawSubmission, exclude?: ReadonlySet<string>): boolean =>
+  !s.meta.flags.includes('replay') &&
+  !s.meta.flags.includes('burst-key') &&
+  !(s.meta.contributor !== null && exclude?.has(s.meta.contributor));
 
 /** Adds one submission's values to an aggregate part (values of every cluster kept; publication filters later). */
 export function fold(part: AggregatePart, s: RawSubmission): void {
@@ -157,11 +160,11 @@ export class AggregateStore {
   }
 
   /** Recomputes `combined` for every group from its retired part and the live raw submissions. */
-  refresh(store: SubmissionStore, date: string): AggregateFile[] {
+  refresh(store: SubmissionStore, date: string, exclude?: ReadonlySet<string>): AggregateFile[] {
     const groups = new Map<string, { group: GroupKey; subs: RawSubmission[] }>();
     for (const a of this.all()) groups.set(groupSlug(a.group), { group: a.group, subs: [] });
     for (const s of store.list()) {
-      if (s.state === 'rejected' || !counted(s)) continue;
+      if (s.state === 'rejected' || !counted(s, exclude)) continue;
       const slug = groupSlug(s.meta.group);
       const e = groups.get(slug) ?? { group: s.meta.group, subs: [] };
       e.subs.push(s);
@@ -196,12 +199,12 @@ export class AggregateStore {
   }
 
   /** Folds submissions into a group's retired part and lists them as retiring (one atomic write). */
-  retire(g: GroupKey, subs: readonly RawSubmission[], date: string): AggregateFile {
+  retire(g: GroupKey, subs: readonly RawSubmission[], date: string, exclude?: ReadonlySet<string>): AggregateFile {
     const a = this.load(g);
     const already = new Set(a.retiring);
     for (const s of subs) {
       if (already.has(s.meta.id)) continue;
-      if (counted(s) && s.state !== 'rejected') fold(a.retired, s);
+      if (counted(s, exclude) && s.state !== 'rejected') fold(a.retired, s);
       a.retiring.push(s.meta.id);
     }
     trimValues(a.retired, this.minPublishCount);

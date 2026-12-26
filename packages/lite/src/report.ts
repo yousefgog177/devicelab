@@ -99,6 +99,42 @@ function basisFor(resolved: ResolvedProfile, e: LitePlanEntry): Basis {
   }
 }
 
+/**
+ * The planned entries of a lite session, before any page exists (a dry run): one entry per field with the plan's
+ * `expected` status. Nothing is read back, so an entry expected `exact` is `approximate` with `no-evidence` (ADR 0010),
+ * as in full mode's planned report. Feature gating and stylesheet media entries need a window and are not planned.
+ */
+export function plannedEntries(resolved: ResolvedProfile, platform: LitePlatform): Record<string, ReportEntry> {
+  const chosen = new Map<string, LitePlanEntry>();
+  for (const e of platform.plan) {
+    const prev = chosen.get(e.field);
+    if (!prev || STATUS_RANK[e.expected] < STATUS_RANK[prev.expected]) chosen.set(e.field, e);
+  }
+  const entries: Record<string, ReportEntry> = {};
+  for (const [field, e] of chosen) {
+    const basis = basisFor(resolved, e);
+    const status: ReportStatus = e.expected === 'exact' ? 'approximate' : e.expected;
+    const r: ReportEntry = {
+      requested: e.requested,
+      expected: e.expected,
+      status,
+      mechanism: status === 'unsupported' ? 'none' : 'implementation',
+      mechanismDetail: e.mechanismDetail,
+      basis,
+      fidelity: fidelityOf(status, basis),
+    };
+    if (e.applied !== undefined) r.applied = e.applied;
+    if (e.expected !== 'unsupported') r.realms = ['window'];
+    if (e.expected === 'exact')
+      r.reason = { code: 'no-evidence', detail: 'planned: nothing is read back in a dry run' };
+    else if (e.reason && (status === 'approximate' || status === 'unsupported')) r.reason = e.reason;
+    if (e.deviation) r.deviation = e.deviation;
+    if (e.note) r.note = e.note;
+    entries[field] = r;
+  }
+  return entries;
+}
+
 export function buildReport(input: BuildReportInput): LiteAppliedReport {
   const { resolved, platform, probe } = input;
   const evidence: EvidenceRecord[] = [];

@@ -7,7 +7,7 @@ import path from 'node:path';
 import type { InstalledBrowser } from '@devicelab/full';
 import { AppliedReport } from '@devicelab/schema';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { type DeviceLabError, type LaunchOptions, launch } from '../src/index.js';
+import { type DeviceLabError, type FullLaunchOptions, launch } from '../src/index.js';
 import { FakeLauncher } from './fake-browser.js';
 import {
   BASE_PROFILE,
@@ -34,7 +34,7 @@ const exists = (p: string) =>
   );
 
 /** Options for a session on the fake browser, with an empty browser cache and session roots under the temp dir. */
-function sessionOptions(launcher: FakeLauncher, extra: LaunchOptions = {}): LaunchOptions {
+function sessionOptions(launcher: FakeLauncher, extra: FullLaunchOptions = {}): FullLaunchOptions {
   return {
     cwd: repoRoot,
     env: cleanEnv(),

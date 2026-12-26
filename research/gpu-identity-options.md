@@ -748,7 +748,7 @@ Native extras (Vulkan dumps, D3D11 format support) are captured when a native ag
 
 - **Prior art:** GraphicsFuzz (`google/graphicsfuzz`, Apache-2.0, archived), "a testing framework for automatically finding and simplifying bugs in graphics shader compilers"; spirv-fuzz in SPIRV-Tools; the WebGL and WebGPU CTS.
 - **Differential fuzzing.** Fuzz vgpu against a real validation card to find divergences. Each divergence becomes a probe and a quirk.
-- **LLMs** can draft probe shaders and scenes for coverage gaps. Every generated probe is validated by running on real cards; it is never trusted on its own.
+- **Generated probes:** probe shaders and scenes for coverage gaps can be generated. Every generated probe is validated by running on real cards; it is never trusted on its own.
 
 **H4: not recommended.** Learned image-to-image "make it look like card X" post-processing. It produces unbacked pixels, breaks determinism and violates principle 4.
 

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { AggregateStore, minusMonths, runRetention } from '../src/index.js';
+import { AggregateStore, minusMonths, type RetentionResult, runRetention, scheduleRetention } from '../src/index.js';
 import { communityCapture, contributor, ingestRig, vary } from './helpers.js';
 
 const FIELD = 'webgl2.params.MAX_TEXTURE_SIZE';
@@ -71,5 +71,32 @@ describe('retention', () => {
     expect(r.deleted).toEqual([s.submissionId]);
     expect(aggregates.all()[0]?.retired.submissions).toBe(1);
     expect(aggregates.all()[0]?.combined.submissions).toBe(1);
+  });
+
+  it('runs on a schedule in the serving process: at once, then each interval, with revoked keys refreshed', async () => {
+    const rig = ingestRig();
+    const s1 = await rig.submit(vary(communityCapture(), { salt: 1 }), '2025-01-10', contributor());
+    await rig.submit(vary(communityCapture(), { salt: 2 }), '2026-12-01', contributor());
+    const runs: RetentionResult[] = [];
+    let refreshed = 0;
+    const stop = scheduleRetention({
+      store: rig.store,
+      clock: () => new Date('2026-12-25T00:00:00Z'),
+      intervalMs: 20,
+      refresh: () => {
+        refreshed++;
+        return { excludeContributors: new Set<string>() };
+      },
+      onRun: (r) => runs.push(r),
+    });
+    expect(runs[0]?.deleted).toEqual([s1.submissionId]);
+    await new Promise((r) => setTimeout(r, 70));
+    stop();
+    const n = runs.length;
+    expect(n).toBeGreaterThanOrEqual(2);
+    expect(refreshed).toBe(n);
+    expect(runs.at(-1)?.kept).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(runs.length).toBe(n);
   });
 });

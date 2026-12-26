@@ -1,7 +1,7 @@
 # ADR 0010: The applied report: statuses, mechanisms and verification evidence
 
 - Status: accepted (owner, 2026-12-25; drafted the same day). Open questions inside take their recommended options
-- Implemented: 2026-12-25 in @devicelab/schema (`report.ts`: statuses, basis, `fidelityOf()`, reason codes, mechanisms, `ReportEntry`, `AppliedReport`, applied-report.schema.json), @devicelab/graphics, @devicelab/full, @devicelab/profiles (`basisAt`), devicelab and the CLI. Three reason codes were added to §3: `mechanism-limited`, `unknown-input`, `host-workaround` (owner decision 7); `browser-modified` followed on 2026-12-26 (Brave in full mode). Not yet done: the evidence store and `stale-evidence`, `close` and `measurements` producers. `simulated` is produced since 2026-12-26 (full mode fake media devices)
+- Implemented: 2026-12-25 in @devicelab/schema (`report.ts`: statuses, basis, `fidelityOf()`, reason codes, mechanisms, `ReportEntry`, `AppliedReport`, applied-report.schema.json), @devicelab/graphics, @devicelab/full, @devicelab/profiles (`basisAt`), devicelab and the CLI. Three reason codes were added to §3: `mechanism-limited`, `unknown-input`, `host-workaround` (owner decision 7); `browser-modified` followed on 2026-12-26 (Brave in full mode). The evidence store followed on 2026-12-26 in @devicelab/evidence: content-addressed records (`ev_<sha256>`) under `<cache root>/evidence` (`DEVICELAB_CACHE`, else `~/.cache/devicelab`), queried by subject and profile hash; `isCurrent()` for the §4 rule; `applyStoredEvidence()`, which makes unverified planned-`exact` entries `exact` from current stored evidence and marks entries whose only evidence is stale `approximate` / `stale-evidence`; `persistSessionEvidence()`, which stores a report's `ev_session_<n>` records. `EvidenceRecord` gained an optional `profile` id, and its JSON Schema is exported (evidence-record.schema.json). Not yet done: calling the store from `launch()` (so sessions write and reuse evidence), `devicelab evidence show`, signed records (plans/08 `attestation`), and `close` and `measurements` producers. `simulated` is produced since 2026-12-26 (full mode fake media devices)
 - Records: what the statuses mean, what counts as evidence, and how evidence is stored and reused (plans/02-architecture.md "ADRs", row 10).
 
 ## Context
@@ -160,7 +160,7 @@ The GPU terms describe how close a value is to the **real card**. The report sta
    - replace the four free-text demotions with `version-mismatch`, `readback-mismatch`, `not-applied` and `delegate-missing`;
    - fill `basis` from the resolved profile's provenance.
 6. `packages/full/src/session/probe.ts`: return realm-qualified observations, so evidence can list `realms`.
-7. `packages/graphics/src/types.ts` and `mechanisms.ts` (in progress by another agent): import `ReportStatus` instead of declaring `FieldStatus`. Planner output uses `expected`.
+7. `packages/graphics/src/types.ts` and `mechanisms.ts` (in progress at the time): import `ReportStatus` instead of declaring `FieldStatus`. Planner output uses `expected`.
 8. `packages/profiles/src/provenance.ts`: add `basisAt(resolved, path)`. It returns the label of the applying labelled entry, else `authored`.
 9. Tests: `packages/full/test/plan.test.ts`, `session.test.ts` and `smoke.test.ts`, and the graphics tests, for the renamed field and the stricter `exact`.
 

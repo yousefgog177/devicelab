@@ -1,0 +1,16 @@
+{
+  "$schema": "../../packages/schema/json-schema/profile.schema.json",
+  "id": "ubuntu-24-04-firefox-1080p",
+  "extends": "ubuntu-24-04-gecko-base",
+  "description": "Ubuntu 24.04, Firefox 162.0.1, 1920x1080 at 100%. INCOMPLETE: no GPU section (every GPU part holds Windows d3d11 data captured in Chromium browsers only; no part has values for a Linux backend or for Firefox), no CPU part (Linux CPUs are needs-decision in research), so GPU, CPU and memory values come from the host; the display part has no Ubuntu work area yet (needs-probe); the browser part leaves the default third-party cookie mode, tracking protection category, autoplay and memory-saver values unset (see its meta.missing).",
+  "tags": [
+    "linux",
+    "desktop",
+    "m1",
+    "gpu-missing",
+    "cpu-missing"
+  ],
+  "display": {
+    "ref": "display/1080p-100pct-generated"
+  }
+}

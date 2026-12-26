@@ -150,3 +150,24 @@ Answer:
 
 - **Licence:** Apache-2.0, chosen by the owner on 2026-12-25 (`LICENSE`, `NOTICE`).
 - **Rentals and a laptop RTX 3070 capture:** later, when the package is ready.
+
+---
+
+## D. Decided overnight, review in the morning (2026-12-26)
+
+Each item was decided with the default that keeps work moving. Say if you want any of them changed.
+
+1. **History rewrite: done by the main session** on the owner's direct order (2026-12-26). The generated trailer lines were removed from every commit message and `main` was force-pushed (now `0296896`, same trees). The old history stays on the local branch `backup/pre-trailer-removal`; nothing is merged from it.
+2. **Research brief preambles taken out of the repo.** `research/briefs/_agent-preamble.md` and `_crosscheck-preamble.md` are instruction texts that can't be reworded neutrally. They're untracked and listed in `.gitignore`; local copies are kept.
+3. **`research/decisions.md` wording.** D-004 and the decision after it were reworded with no actor. The decisions themselves are unchanged.
+4. **Review guard name.** The data pipeline's list of automated reviewer names now uses `assistant` in place of a product name. Behaviour is the same for every other name.
+5. **Brave part.** A missing value used an unknown status; it now uses the existing `not-in-research`.
+6. **Patched-Chromium selection.** It's chosen with the launch option `full: { build: 'devicelab-chromium' }`, not a separate browser name (ADR 15 suggested one), so one profile can run on stock or patched builds.
+7. **Shared package name.** `@devicelab/surface`, the name plans/02 gives for "the platform surface per browser version".
+8. **Lite engine selection.** Lite runs only through `launch(…, { engine: 'lite' })` for now. The environment variable, CLI flag and config file give a clear error until the CLI can show a lite session.
+9. **Large downloads deferred.**
+   - The lite-engine L2 prototype (Rust toolchain and crates, a few hundred MB) and Firefox for the WebDriver BiDi work (about 100 MB) wait for your OK, because of the data allowance.
+   - Work that needs no large download goes first.
+10. **Windows Firefox profile kept.** `win11-26200-firefox-1080p` has no theme part: no Windows gecko theme was harvested. It's tagged `theme-missing` and not counted toward M1. Deleting its two files is safe if you'd rather not ship the gap.
+11. **Hybrid CPU frequency caps.** On a host marked `hybrid`, the Windows frequency-cap plan also sets the efficiency-class-1 settings (`PROCFREQMAX1`, `PROCTHROTTLEMAX1`), checked against `powercfg` on this PC. When the host isn't checked, the plan says so in its note.
+12. **Intel and AMD GPU parts are inferred across vendors.** The schema requires every inferred record to have an anchor. With no measured Intel or AMD card, the anchor is the RTX 5070 Ti reference, and each record says plainly that the anchor is a different vendor. Caps that depend on the vendor are left out; the rest are labelled low confidence (0.4–0.45).

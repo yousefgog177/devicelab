@@ -29,4 +29,4 @@
 - Upstream version numbers for Firefox components whose `moz.yaml` gives only a commit: dav1d, libvpx, libaom, opus, libwebp, freetype and angle.
 - Chromium per-component licence for ANGLE/Dawn/Skia was taken from the upstream LICENSE text, as a heuristic SPDX.
 - WebKit `Source/ThirdParty` versions (ANGLE, libwebrtc) were not extracted, and Safari is not in M1.
-- Requests to `api.github.com` returned 403 (anonymous rate limit, probably shared with other agents), so GitHub tree HTML pages were used for directory listings.
+- Requests to `api.github.com` returned 403 (anonymous rate limit, probably shared with other jobs on the connection), so GitHub tree HTML pages were used for directory listings.

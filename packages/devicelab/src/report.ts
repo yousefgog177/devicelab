@@ -2,8 +2,10 @@
  * The applied report (plans/02 "The applied report", plans/09 "Reading the applied report"), in the vocabulary of
  * docs/adr/0010-applied-report-statuses-mechanisms-evidence.md (@devicelab/schema `ReportEntry`, `AppliedReport`).
  *
- * Entries come from @devicelab/full: from the launch plan in a dry run (`phase: 'planned'`), or from the session's
- * report after launch and read-back (`phase: 'session'`). Each entry carries `expected` (what the plan expects),
+ * Entries come from the engine that ran: @devicelab/full's launch plan in a dry run (`phase: 'planned'`) or its
+ * session's report after launch and read-back (`phase: 'session'`); with `engine: 'lite'`, @devicelab/lite's plan or
+ * its session's report after the read-back probe in the first page. Both engines' entries use the same vocabulary,
+ * so one document format serves both (`engine.kind` says which ran). Each entry carries `expected` (what the plan expects),
  * `status` (what the session delivers; `exact` only with a matching evidence record, so a planned report has none),
  * `basis` (the provenance label behind the profile value) and the derived `fidelity` (`predicted` for inferred
  * values). This module adds what the engine does not know:
@@ -19,6 +21,7 @@ import {
   type ReportEntry as FullReportEntry,
   type LaunchPlan,
 } from '@devicelab/full';
+import type { LiteAppliedReport, LiteEngineInfo, LitePlatform, SurfaceReport } from '@devicelab/lite';
 import { type BasisInfo, basisInfoAt, type Resolution } from '@devicelab/profiles';
 import {
   type Basis,
@@ -26,6 +29,7 @@ import {
   type EvidenceRecord,
   fidelityOf,
   REPORT_STATUSES,
+  type ReportEntry,
   type ReportStatus,
   type RuleFinding,
 } from '@devicelab/schema';
@@ -42,7 +46,7 @@ export type EntryBasis = Basis;
 export type AppliedReportEntry = FullReportEntry;
 
 export interface EngineSelection {
-  kind: 'full';
+  kind: 'full' | 'lite';
   requested: EngineChoice;
   selectedBy: ConfigLayer;
   reason: string;
@@ -65,13 +69,19 @@ export interface AppliedReportDocument {
     browser: {
       name: string;
       version: string;
-      /** `stock`, or `devicelab-chromium` for devicelab's own Chromium build (docs/adr/0015). */
-      build: BrowserBuild;
+      /**
+       * Full engine: `stock`, or `devicelab-chromium` for devicelab's own Chromium build (docs/adr/0015). Absent for the
+       * lite engine, which runs no browser build.
+       */
+      build?: BrowserBuild;
+      /** Full engine: where the executable came from (`cache`, `local-install`, ...); lite engine: `lite`. */
       source: string;
       product?: string;
       executablePath?: string;
     };
     gpu: { tier: string };
+    /** Lite engine: realm, DOM, GPU tier and transport of the session (@devicelab/lite `engineInfo()`). */
+    lite?: LiteEngineInfo;
   };
   config: { file?: string; values: ResolvedConfig['values']; sources: ResolvedConfig['sources'] };
   entries: Record<string, AppliedReportEntry>;
@@ -88,12 +98,17 @@ export interface AppliedReportDocument {
    */
   performanceApplied?: PerfAppliedSummary;
   summary: Record<ReportStatus, number>;
-  /** Launching-side record of the protocol and the launch switches with the fields each serves. */
+  /**
+   * Launching-side record of the protocol and the launch switches with the fields each serves. The lite engine runs
+   * in this process and speaks no protocol: `{ protocol: 'none', transport: 'in-process', launchSwitches: [] }`.
+   */
   automation: {
-    protocol: 'cdp';
-    transport: 'pipe' | 'websocket';
+    protocol: 'cdp' | 'none';
+    transport: 'pipe' | 'websocket' | 'in-process';
     launchSwitches: { switch: string; fields: string[] }[];
   };
+  /** Lite engine: feature gating of the probed window (counts and the ids removed and missing). */
+  surface?: SurfaceReport;
   notes: string[];
   warnings: string[];
 }
@@ -119,7 +134,7 @@ export function reportBasis(resolution: Resolution, field: string): BasisInfo {
 
 /** Adds `source` (the layer that supplied each value); fidelity stays derived from status and basis. */
 function annotate(
-  entries: Record<string, FullReportEntry>,
+  entries: Record<string, FullReportEntry | ReportEntry>,
   resolution: Resolution,
 ): Record<string, AppliedReportEntry> {
   const out: Record<string, AppliedReportEntry> = {};
@@ -167,6 +182,24 @@ function mergePerf(
   return out;
 }
 
+function profileBlock(resolution: Resolution): AppliedReportDocument['profile'] {
+  return {
+    id: resolution.id,
+    hash: profileHash(resolution),
+    parts: resolution.resolved.parts.map((p) => ({ ref: p.ref, version: p.version, usedAt: p.usedAt })),
+    layers: resolution.resolved.layers.map((l) => `${l.layer}:${l.source}`),
+    findings: [...resolution.rules.findings],
+  };
+}
+
+function configBlock(config: ResolvedConfig): AppliedReportDocument['config'] {
+  return {
+    ...(config.file === undefined ? {} : { file: config.file }),
+    values: config.values,
+    sources: config.sources,
+  };
+}
+
 /** Builds the report document from a plan (dry run) or a session report. */
 export function buildReportDocument(input: ReportInput): AppliedReportDocument {
   const { resolution, plan, engine, config, session } = input;
@@ -204,19 +237,9 @@ export function buildReportDocument(input: ReportInput): AppliedReportDocument {
       ...(session?.session.endedAt === undefined ? {} : { endedAt: session.session.endedAt }),
       host: plan.host,
     },
-    profile: {
-      id: resolution.id,
-      hash: profileHash(resolution),
-      parts: resolution.resolved.parts.map((p) => ({ ref: p.ref, version: p.version, usedAt: p.usedAt })),
-      layers: resolution.resolved.layers.map((l) => `${l.layer}:${l.source}`),
-      findings: [...resolution.rules.findings],
-    },
+    profile: profileBlock(resolution),
     engine: { ...engine, browser, gpu: { tier: plan.gpu.tier } },
-    config: {
-      ...(config.file === undefined ? {} : { file: config.file }),
-      values: config.values,
-      sources: config.sources,
-    },
+    config: configBlock(config),
     entries,
     evidence: [...(session ? session.evidence : []), ...(input.performance?.evidence ?? [])],
     ...(input.performance ? { performance: structuredClone(input.performance.plan) } : {}),
@@ -229,6 +252,60 @@ export function buildReportDocument(input: ReportInput): AppliedReportDocument {
     },
     notes,
     warnings: [...(session?.warnings ?? plan.warnings), ...config.warnings, ...(input.warnings ?? [])],
+  };
+}
+
+export interface LiteReportInput {
+  resolution: Resolution;
+  engine: EngineSelection;
+  config: ResolvedConfig;
+  /** The values the lite session presents and its per-field plan. */
+  platform: LitePlatform;
+  liteEngine: LiteEngineInfo;
+  /** The host the session runs on (this process). */
+  host: LaunchPlan['host'];
+  /** The lite session's report; omitted in a dry run. */
+  session?: LiteAppliedReport;
+  /** Planned entries (@devicelab/lite `plannedEntries`) for a dry run. */
+  planned?: Record<string, ReportEntry>;
+  warnings?: string[];
+}
+
+/** Builds the report document of a lite environment: the same format as full mode's, with `engine.kind: 'lite'`. */
+export function buildLiteReportDocument(input: LiteReportInput): AppliedReportDocument {
+  const { resolution, engine, config, platform, session } = input;
+  const entries = annotate(session ? session.entries : (input.planned ?? {}), resolution);
+  const notes = session
+    ? [
+        `lite engine (phase ${input.liteEngine.phase}: ${input.liteEngine.dom.name} on Node's V8): statuses after the read-back probe in the first page; exact only with a matching evidence record (ADR 0010)`,
+      ]
+    : ['dry run: `expected` is what the lite plan expects; nothing is exact until a session reads it back (ADR 0010)'];
+  return {
+    schemaVersion: '1',
+    kind: 'devicelab-applied-report',
+    phase: session ? 'session' : 'planned',
+    devicelabVersion: DEVICELAB_VERSION,
+    session: {
+      id: session?.session.id ?? null,
+      ...(session ? { startedAt: session.session.startedAt } : {}),
+      ...(session?.session.endedAt === undefined ? {} : { endedAt: session.session.endedAt }),
+      host: input.host,
+    },
+    profile: profileBlock(resolution),
+    engine: {
+      ...engine,
+      browser: { name: platform.browser.name, version: platform.browser.version, source: 'lite' },
+      gpu: { tier: input.liteEngine.gpu.tier },
+      lite: input.liteEngine,
+    },
+    config: configBlock(config),
+    entries,
+    evidence: session ? [...session.evidence] : [],
+    summary: countStatuses(entries),
+    automation: { protocol: 'none', transport: 'in-process', launchSwitches: [] },
+    ...(session?.surface ? { surface: structuredClone(session.surface) } : {}),
+    notes,
+    warnings: [...(session?.warnings ?? platform.warnings), ...config.warnings, ...(input.warnings ?? [])],
   };
 }
 

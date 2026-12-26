@@ -19,6 +19,8 @@ export interface RetentionOptions {
   aggregates?: AggregateStore;
   clock?: Clock;
   retentionMonths?: number;
+  /** Contributor ids whose submissions are not folded into aggregates (operator revocations, keys.ts). */
+  excludeContributors?: ReadonlySet<string>;
 }
 
 export interface RetentionResult {
@@ -50,11 +52,41 @@ export function runRetention(opts: RetentionOptions): RetentionResult {
   for (const s of expired) byGroup.set(groupSlug(s.meta.group), [...(byGroup.get(groupSlug(s.meta.group)) ?? []), s]);
   for (const subs of byGroup.values()) {
     const g = (subs[0] as RawSubmission).meta.group;
-    aggregates.retire(g, subs, today);
+    aggregates.retire(g, subs, today, opts.excludeContributors);
     const ids = subs.map((s) => s.meta.id);
     for (const id of ids) if (opts.store.remove(id, purge)) deleted.push(id);
     aggregates.clearRetiring(g, ids);
   }
-  aggregates.refresh(opts.store, today);
+  aggregates.refresh(opts.store, today, opts.excludeContributors);
   return { today, cutoff, deleted: deleted.sort(), kept: opts.store.list().length };
+}
+
+export const DAY_MS = 24 * 3600 * 1000;
+
+/**
+ * Runs the retention job now and then every `intervalMs` (default daily) in this process, for a server that runs
+ * unattended. The timer does not keep the process alive. `onRun` receives each result (counts and dates only).
+ * Returns a function that stops the timer.
+ */
+export function scheduleRetention(
+  opts: RetentionOptions & {
+    intervalMs?: number;
+    onRun?: (r: RetentionResult) => void;
+    onError?: (e: Error) => void;
+    /** Called before each run to refresh options that can change between runs (revoked keys). */
+    refresh?: () => Partial<RetentionOptions>;
+  },
+): () => void {
+  const run = () => {
+    try {
+      const r = runRetention({ ...opts, ...(opts.refresh?.() ?? {}) });
+      opts.onRun?.(r);
+    } catch (e) {
+      opts.onError?.(e as Error);
+    }
+  };
+  run();
+  const t = setInterval(run, opts.intervalMs ?? DAY_MS);
+  t.unref();
+  return () => clearInterval(t);
 }

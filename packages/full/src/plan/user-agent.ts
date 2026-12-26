@@ -4,19 +4,17 @@
  * - The profile gives `browser.userAgent`: it is applied as given with `Emulation.setUserAgentOverride`.
  * - The browser that runs and the host OS match the profile: nothing is sent; the browser's own values are the
  *   profile's.
- * - Otherwise (another OS, CPU architecture, browser or version on the host): the generator (src/ua) produces the
+ * - Otherwise (another OS, CPU architecture, browser or version on the host): the generator (@devicelab/surface) produces the
  *   values the profile's browser reports on the profile's OS, and the override carries them with `userAgentMetadata`.
  *   The entry is `exact` when every value is sourced, `reported` when some are modelled, and `approximate` when some
  *   have no research value (the override then sends a stated placeholder; the entry lists it).
  *
  * In headless mode the generated UA keeps the `HeadlessChrome` product token the browser itself reports in that mode.
  */
+import { generateUserAgent, navigatorPlatform, toUserAgentOverride } from '@devicelab/surface';
 import type { BrowserResolution, ChromiumBrowserName, FullProfile, HostInfo, PlanEntry } from '../types.js';
-import { generateUserAgent } from '../ua/generate.js';
-import { toUserAgentOverride } from '../ua/override.js';
 import { majorOf } from '../version.js';
 import type { PlanBuilder } from './builder.js';
-import { navigatorPlatform } from './chromium.js';
 import { chromiumOsVersion } from './gpu.js';
 
 export interface UserAgentPlanContext {
@@ -239,7 +237,7 @@ export function planUserAgent(b: PlanBuilder, profile: FullProfile, host: HostIn
     status = 'reported';
     reason = `modelled values (unconfirmed until probed): ${gen.modelled.join(', ')}`;
   }
-  const notes = [`generated (src/ua); override needed: ${why}`];
+  const notes = [`generated (@devicelab/surface); override needed: ${why}`];
   if (gen.userAgent.reason) notes.push(gen.userAgent.reason);
   if (ctx.browser.name === 'brave') {
     notes.push(

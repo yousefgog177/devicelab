@@ -8,9 +8,13 @@
  * automation infobar from the page, `automation.sessionBehaviour: ordinary`, `Emulation.setAutomationOverride`)
  * are deliberately not implemented; the browser's own automation indicators stay as the browser sets them.
  */
+import { chromiumDeviceMemory } from '@devicelab/surface';
 import type { FullProfile, HostInfo, PlanEntry, Reason, ReasonCode } from '../types.js';
 import { applyBraveModifications, planBraveShields } from './brave.js';
 import type { PlanBuilder } from './builder.js';
+
+/** Shared with @devicelab/lite through @devicelab/surface (re-exported for existing importers). */
+export { chromiumDeviceMemory, navigatorPlatform } from '@devicelab/surface';
 
 const ZOOM_STEPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5];
 
@@ -19,26 +23,6 @@ const TLS_DEFAULT = { minVersion: '1.2', maxVersion: '1.3' } as const;
 
 const D007 = 'research/decisions.md#d-007';
 const POLICIES_JSON = 'research/emulation/chromium-policies.json';
-
-export function navigatorPlatform(os: FullProfile['os']): string {
-  switch (os.name) {
-    case 'windows':
-      return 'Win32';
-    case 'macos':
-      return 'MacIntel';
-    case 'android':
-      return os.arch === 'x64' ? 'Linux x86_64' : 'Linux armv81';
-    default:
-      return os.arch === 'arm64' ? 'Linux aarch64' : 'Linux x86_64';
-  }
-}
-
-/** Device Memory spec rounding plus the Chromium 159 clamp (desktop 2–32 GiB, Android 1–8 GiB; D-009). */
-export function chromiumDeviceMemory(gb: number, os: FullProfile['os']['name']): number {
-  const p = 2 ** Math.round(Math.log2(Math.max(gb, 0.25)));
-  const [lo, hi] = os === 'android' ? [1, 8] : [2, 32];
-  return Math.min(hi, Math.max(lo, p));
-}
 
 const why = (code: ReasonCode, detail?: string): Reason => (detail ? { code, detail } : { code });
 

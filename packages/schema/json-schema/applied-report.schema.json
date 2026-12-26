@@ -25,15 +25,15 @@
           "$ref": "#/$defs/__schema27"
         },
         "summary": {
-          "$ref": "#/$defs/__schema38"
+          "$ref": "#/$defs/__schema39"
         },
         "warnings": {
-          "$ref": "#/$defs/__schema39"
+          "$ref": "#/$defs/__schema40"
         }
       },
       "required": ["schemaVersion", "session", "profile", "engine", "entries", "evidence", "summary", "warnings"],
       "additionalProperties": {
-        "$ref": "#/$defs/__schema40"
+        "$ref": "#/$defs/__schema41"
       }
     },
     "__schema0": {
@@ -378,29 +378,32 @@
         "subject": {
           "$ref": "#/$defs/__schema28"
         },
-        "profileHash": {
+        "profile": {
           "$ref": "#/$defs/__schema29"
         },
-        "engineConfig": {
+        "profileHash": {
           "$ref": "#/$defs/__schema30"
         },
-        "components": {
+        "engineConfig": {
           "$ref": "#/$defs/__schema31"
         },
-        "realms": {
+        "components": {
           "$ref": "#/$defs/__schema32"
         },
-        "expected": {
-          "$ref": "#/$defs/__schema34"
+        "realms": {
+          "$ref": "#/$defs/__schema33"
         },
-        "observed": {
+        "expected": {
           "$ref": "#/$defs/__schema35"
         },
-        "match": {
+        "observed": {
           "$ref": "#/$defs/__schema36"
         },
-        "at": {
+        "match": {
           "$ref": "#/$defs/__schema37"
+        },
+        "at": {
+          "$ref": "#/$defs/__schema38"
         }
       },
       "required": ["id", "kind", "subject", "engineConfig", "realms", "expected", "observed", "match"],
@@ -414,13 +417,16 @@
       "type": "string"
     },
     "__schema30": {
+      "type": "string"
+    },
+    "__schema31": {
       "type": "object",
       "propertyNames": {
         "type": "string"
       },
       "additionalProperties": {}
     },
-    "__schema31": {
+    "__schema32": {
       "type": "object",
       "propertyNames": {
         "type": "string"
@@ -429,25 +435,25 @@
         "type": "string"
       }
     },
-    "__schema32": {
+    "__schema33": {
       "minItems": 1,
       "type": "array",
       "items": {
-        "$ref": "#/$defs/__schema33"
+        "$ref": "#/$defs/__schema34"
       }
     },
-    "__schema33": {
+    "__schema34": {
       "type": "string"
     },
-    "__schema34": {},
     "__schema35": {},
-    "__schema36": {
+    "__schema36": {},
+    "__schema37": {
       "type": "boolean"
     },
-    "__schema37": {
+    "__schema38": {
       "type": "string"
     },
-    "__schema38": {
+    "__schema39": {
       "type": "object",
       "propertyNames": {
         "$ref": "#/$defs/ReportStatus"
@@ -459,12 +465,12 @@
       },
       "required": ["exact", "close", "reported", "approximate", "simulated", "unsupported"]
     },
-    "__schema39": {
+    "__schema40": {
       "type": "array",
       "items": {
         "type": "string"
       }
     },
-    "__schema40": {}
+    "__schema41": {}
   }
 }

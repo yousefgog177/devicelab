@@ -5,17 +5,43 @@
  *                                 optional DeviceLab-Contributor-Key / DeviceLab-Contributor-Signature (base64url)
  *                                 201 { submissionId, deletionToken, receivedDate, state, flags, checks }
  *   DELETE /v1/submissions/:id    Authorization: Bearer <deletionToken>; 204, or 404 for an unknown id or wrong token
+ *   POST   /v1/contributor-keys/revoke
+ *                                 body {"action":"revoke-contributor-key","contributor":"ck-..."} signed by that key
+ *                                 (contributor headers as above); 200 { contributor, revoked: true, date }
  *   GET    /v1/kit-releases       accepted signed kit builds { releases: [{ version, buildSha256 }] }
  *   GET    /v1/health             { ok: true }
+ *
+ * With `pages` the server also answers GET/HEAD for those paths (the local run mode serves the kit's submit page this
+ * way, with COOP/COEP so the page is cross-origin isolated).
  *
  * Privacy: the handler never reads the peer address, the User-Agent, Cookie or forwarding headers, and it logs
  * nothing. Responses carry no cookies and are not cacheable. Errors are JSON { error, reasons }.
  */
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { type ContributorProof, type IngestOptions, Ingestor } from './ingest.js';
+import { type ContributorProof, type IngestOptions, Ingestor, verifyContributor } from './ingest.js';
+import { parseRevocation } from './keys.js';
 import { DEFAULT_RATE_LIMITS, RateLimiter, type RateLimitOptions } from './ratelimit.js';
 import { SUBMISSION_ID } from './store.js';
+import { isoDate, systemClock } from './util.js';
+
+/** A static file served by the server (local run mode). */
+export interface StaticPage {
+  body: Buffer;
+  type: string;
+}
+
+/** Headers of served pages: same-origin only, cross-origin isolated (COOP/COEP), no referrer, not cached. */
+export const PAGE_HEADERS = {
+  'Cache-Control': 'no-store',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'no-referrer',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Cross-Origin-Embedder-Policy': 'require-corp',
+  'Cross-Origin-Resource-Policy': 'same-origin',
+  'Content-Security-Policy':
+    "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'",
+};
 
 export const DEFAULT_MAX_BODY_BYTES = 8 * 1024 * 1024;
 
@@ -24,6 +50,8 @@ export interface ServerOptions extends Omit<IngestOptions, 'rateLimiter'> {
   rateLimits?: RateLimitOptions;
   /** Origins allowed to call the API from a browser (the hosted kit page). None by default. */
   allowedOrigins?: readonly string[];
+  /** Static files by URL path (for example "/" and "/submit.js"); GET and HEAD only. */
+  pages?: ReadonlyMap<string, StaticPage>;
   nowMs?: () => number;
 }
 
@@ -101,6 +129,14 @@ export function createSubmissionServer(opts: ServerOptions): {
     const path = new URL(req.url ?? '/', 'http://localhost').pathname;
     const method = req.method ?? 'GET';
 
+    const page = opts.pages?.get(path);
+    if (page) {
+      if (method !== 'GET' && method !== 'HEAD') return error(405, 'method-not-allowed', [], { Allow: 'GET, HEAD' });
+      res.writeHead(200, { ...PAGE_HEADERS, 'Content-Type': page.type, 'Content-Length': String(page.body.length) });
+      res.end(method === 'HEAD' ? undefined : page.body);
+      return;
+    }
+
     if (method === 'OPTIONS' && path.startsWith('/v1/')) {
       return send(204, undefined, {
         'Access-Control-Allow-Methods': 'POST, DELETE, GET',
@@ -155,6 +191,40 @@ export function createSubmissionServer(opts: ServerOptions): {
       if (!r.ok) return error(r.status, r.error, r.reasons, r.status === 429 ? { 'Retry-After': '3600' } : {});
       const { ok: _ok, status, ...out } = r;
       return send(status, out);
+    }
+
+    if (path === '/v1/contributor-keys/revoke') {
+      if (method !== 'POST') return error(405, 'method-not-allowed', [], { Allow: 'POST' });
+      if (!opts.keys) {
+        req.resume();
+        return error(404, 'not-found');
+      }
+      if (!rateLimiter.takeGlobal()) {
+        req.resume();
+        return error(429, 'rate-limited', ['the service is busy; try again later'], { 'Retry-After': '60' });
+      }
+      let body: Buffer;
+      try {
+        body = await readBody(req, 4096);
+      } catch (e) {
+        if (e instanceof BodyTooLarge)
+          return error(413, 'body-too-large', ['at most 4096 bytes'], { Connection: 'close' });
+        return error(400, 'bad-request', ['the body could not be read']);
+      }
+      const key = req.headers['devicelab-contributor-key'];
+      const signature = req.headers['devicelab-contributor-signature'];
+      if (typeof key !== 'string' || typeof signature !== 'string')
+        return error(400, 'bad-contributor-signature', ['the request must be signed by the key it revokes']);
+      const v = verifyContributor({ key, signature }, body);
+      if (!v.ok) return error(400, 'bad-contributor-signature', [v.reason]);
+      const r = parseRevocation(body);
+      if (!r.ok) return error(400, 'bad-request', [r.reason]);
+      if (r.contributor !== v.id)
+        return error(400, 'bad-contributor-signature', [
+          'a key can revoke only itself (contributor must be its own id)',
+        ]);
+      const rev = opts.keys.revoke({ id: v.id, date: isoDate((opts.clock ?? systemClock)()), by: 'contributor' });
+      return send(200, { contributor: rev.id, revoked: true, date: rev.date });
     }
 
     const m = /^\/v1\/submissions\/([^/]+)$/.exec(path);

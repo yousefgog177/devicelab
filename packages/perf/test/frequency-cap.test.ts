@@ -67,6 +67,26 @@ describe('planFrequencyCap: Windows', () => {
     expect(() => planFrequencyCap(1200, [], { ...host, schemeGuid: 'not-a-guid' }, 's')).toThrow(RangeError);
   });
 
+  it('caps the efficiency-class-1 (performance) cores too on a hybrid host', () => {
+    const p = assertPlan(planFrequencyCap(1850, [], { ...host, hybrid: true, performanceBaseMHz: 3200 }, 's'));
+    const argvs = p.commands.map((c) => c.argv.join(' '));
+    const s = DEVICELAB_POWER_SCHEME_GUID;
+    expect(argvs).toContain(`powercfg /setacvalueindex ${s} SUB_PROCESSOR PROCFREQMAX1 1850`);
+    expect(argvs).toContain(`powercfg /setdcvalueindex ${s} SUB_PROCESSOR PROCFREQMAX1 1850`);
+    // ceil(100 * 1850 / 3200) = 58
+    expect(argvs).toContain(`powercfg /setacvalueindex ${s} SUB_PROCESSOR PROCTHROTTLEMAX1 58`);
+    const f1 = p.commands.find((c) => c.argv.includes('PROCFREQMAX1'));
+    expect(f1?.undo).toEqual(['powercfg', '/setacvalueindex', s, 'SUB_PROCESSOR', 'PROCFREQMAX1', '0']);
+    expect(p.entry.note).not.toMatch(/hybrid CPU not checked/);
+    const plain = assertPlan(planFrequencyCap(1850, [], { ...host, hybrid: false }, 's'));
+    expect(plain.commands.some((c) => c.argv.includes('PROCFREQMAX1'))).toBe(false);
+    expect(POWERCFG_GUIDS.procFreqMax1).toBe('75b0ae3f-bce0-45a7-8c89-c9611c25e101');
+  });
+
+  it('notes when a hybrid CPU was not checked', () => {
+    expect(plan.entry.note).toMatch(/hybrid CPU not checked/);
+  });
+
   it('reports close for a calibrated cap and notes the machine-wide scope', () => {
     expect(plan.entry).toMatchObject({
       field: 'performance.cpuFrequencyCap',

@@ -423,6 +423,8 @@ export interface ConsensusOptions {
   thresholds?: ConsensusThresholds;
   /** Enqueue candidates in the consensus queue (default true). */
   enqueue?: boolean;
+  /** Contributor ids whose submissions are left out (operator revocations, keys.ts). */
+  excludeContributors?: ReadonlySet<string>;
 }
 
 export const consensusQueue = (dataDir: string): ReviewQueue => new ReviewQueue(join(dataDir, 'queue', 'consensus'));
@@ -445,7 +447,8 @@ export function runConsensus(opts: ConsensusOptions): {
   enqueued: QueueEntry[];
 } {
   const t = opts.thresholds ?? DEFAULT_THRESHOLDS;
-  const all = opts.store.list();
+  const ex = opts.excludeContributors;
+  const all = opts.store.list().filter((s) => !(s.meta.contributor !== null && ex?.has(s.meta.contributor)));
   const groups: GroupReport[] = [];
   const tally = new Map<string, { compared: number; disagree: number; contributor: string | null }>();
   for (const subs of [...groupSubmissions(all).values()]) {

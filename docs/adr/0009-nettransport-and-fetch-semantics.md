@@ -1,6 +1,6 @@
 # ADR 0009: The `NetTransport` interface and the fetch-semantics layer
 
-- Status: proposed (drafted 2026-12-25, needs owner review). No transport and no fetch layer exist yet. `@devicelab/lite-net` is not created. `packages/netlab` was being written by another agent while this ADR was drafted; it was read as it stood, not edited
+- Status: proposed (drafted 2026-12-25, needs owner review). No transport and no fetch layer exist yet. `@devicelab/lite-net` is not created. `packages/netlab` was being written while this ADR was drafted; it was read as it stood, not edited
 - Records: which behaviours live in the transport and which in devicelab's fetch layer, per family, and which Chromium transport replaces the Cronet native API (plans/02-architecture.md "ADRs", row 9; research/decisions.md D-008).
 - Scope: browser-environment emulation for testing. Nothing in this ADR concerns hiding automation or detection.
 

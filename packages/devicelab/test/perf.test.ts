@@ -1,7 +1,7 @@
 import os from 'node:os';
 import { AppliedReport } from '@devicelab/schema';
 import { describe, expect, it } from 'vitest';
-import { type LaunchOptions, launch } from '../src/index.js';
+import { type FullLaunchOptions, launch } from '../src/index.js';
 import { cleanEnv, PROFILE, repoRoot } from './helpers.js';
 
 /** The RTX 5080 part's PCI ids, so the clock plan sees the profile GPU on the host. */
@@ -15,7 +15,7 @@ const overrides = {
   performance: { gpuClock: 'locked' },
 } as const;
 
-const dry = (extra: LaunchOptions = {}): LaunchOptions => ({
+const dry = (extra: FullLaunchOptions = {}): FullLaunchOptions => ({
   dryRun: true,
   cwd: repoRoot,
   env: cleanEnv(),

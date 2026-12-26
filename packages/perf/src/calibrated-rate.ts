@@ -19,7 +19,10 @@
  * Status (ADR 0010 section 2): `close` needs "a measured bound of the target on a named corpus". Here that means all
  * three categories from suite runs measured on the device, in the record's browser, plus a closed-loop verification
  * record (the suite re-run under shaping at this rate) whose category medians land within ±15% of the target
- * (plans/07 A5). Anything less is `approximate`, with the reason that kept it from `close`.
+ * (plans/07 A5). Anything less is `approximate`, with the reason that kept it from `close`. Besides missing
+ * evidence, these keep a rate from `close`: target suite runs at another workload scale or from another browser, a
+ * host record taken with a shortened repetition policy (`devicelab perf calibrate --quick`), workloads whose checksums
+ * changed between passes, and a host that was busy before the suite started.
  */
 import type { Reason, ReasonCode } from '@devicelab/schema';
 import { BOOTSTRAP_DEFAULTS, type BootstrapOptions, mulberry32, quantileSorted } from './bootstrap.js';
@@ -30,6 +33,7 @@ import {
   type CpuCategory,
   DEFAULT_COMBINED_WEIGHTS,
   median,
+  REPETITION_POLICY,
   withinTolerance,
 } from './calibration.js';
 import { type CalibrationRecord, validateAgainstSchema } from './calibration-record.js';
@@ -56,6 +60,8 @@ export interface CpuEvidenceEntry {
   source: string;
   /** Browser the target score was taken in: `edge-159`, `chrome-131`. */
   browser?: string;
+  /** Suite entries: the workload `scale` the target runs used (scores are compared at the same scale). */
+  scale?: number;
   device?: string;
   date?: string;
   target: BenchmarkScore;
@@ -104,6 +110,7 @@ export const CPU_EVIDENCE_JSON_SCHEMA = Object.freeze({
           basis: { enum: ['measured', 'public'] },
           source: { type: 'string', minLength: 1 },
           browser: { type: 'string' },
+          scale: { type: 'number', exclusiveMinimum: 0 },
           device: { type: 'string' },
           date: { type: 'string' },
           target: scoreSchema,
@@ -267,6 +274,22 @@ function side(s: BenchmarkScore): Side {
 function hostSuiteSide(record: CalibrationRecord, c: CpuCategory): Side {
   const cat = record.categories[c];
   return side({ score: cat.median, runs: cat.runs });
+}
+
+/**
+ * Host CPU busy share above which the host is not "quiet" (plans/07 A2 step 2: "no competing load"), sampled over all
+ * logical processors in the second before the suite starts.
+ */
+export const QUIET_HOST_MAX_BUSY = 0.15;
+
+/** The ways a record's repetition policy falls short of plans/07 A2 step 3 (empty when it meets it). */
+export function weakerPolicy(p: CalibrationRecord['policy']): string[] {
+  const out: string[] = [];
+  if (p.warmUpRuns < REPETITION_POLICY.warmUpRuns) out.push(`${p.warmUpRuns} warm-up runs`);
+  if (p.minRuns < REPETITION_POLICY.minRuns) out.push(`at least ${p.minRuns} runs`);
+  if (p.maxRuns < REPETITION_POLICY.maxRuns) out.push(`at most ${p.maxRuns} runs`);
+  if (p.maxCv > REPETITION_POLICY.maxCv) out.push(`CV limit ${(p.maxCv * 100).toFixed(1)}%`);
+  return out;
 }
 
 function reasonFor(code: ReasonCode, detail: string): Reason {
@@ -473,6 +496,40 @@ export function deriveCalibratedRate(
   } else if (suiteEntries.some((e) => e.browser === undefined)) {
     blockers.push({ code: 'no-evidence', detail: 'target suite runs do not name their browser' });
   }
+  const suiteUsed = used.filter((c) => (categories[c] as CategoryRate).method === 'suite-measured');
+  const scaleOff = suiteEntries.filter(
+    (e) => suiteUsed.includes(e.category) && e.scale !== undefined && e.scale !== record.suite.scale,
+  );
+  if (scaleOff.length) {
+    blockers.push({
+      code: 'version-mismatch',
+      detail: `target suite runs used scale ${[...new Set(scaleOff.map((e) => e.scale))].join(', ')}, the host record scale ${record.suite.scale}`,
+    });
+  } else if (suiteEntries.some((e) => suiteUsed.includes(e.category) && e.scale === undefined)) {
+    notes.push(`target suite runs do not name their scale; assumed ${record.suite.scale} as in the host record`);
+  }
+  const weaker = weakerPolicy(record.policy);
+  if (weaker.length) {
+    blockers.push({
+      code: 'no-evidence',
+      detail: `host record used a shortened repetition policy (${weaker.join(', ')}; plans/07 A2 step 3 asks for 1 warm-up, 5 to 10 runs, CV 3%)`,
+    });
+  }
+  const unstable = Object.entries(record.workloads)
+    .filter(([, w]) => used.includes(w.category) && !w.deterministic)
+    .map(([id]) => id);
+  if (unstable.length) {
+    blockers.push({
+      code: 'unknown-input',
+      detail: `workloads gave different checksums across passes (${unstable.join(', ')}): the passes did not do the same work`,
+    });
+  }
+  if (record.load.busyBefore > QUIET_HOST_MAX_BUSY) {
+    blockers.push({
+      code: 'host-limited',
+      detail: `host was ${(record.load.busyBefore * 100).toFixed(0)}% busy before the suite (quiet means at most ${QUIET_HOST_MAX_BUSY * 100}%, plans/07 A2 step 2)`,
+    });
+  }
   if (opts.profileBrowser) {
     const pb = opts.profileBrowser;
     const rm = major(record.browser.version);
@@ -506,7 +563,7 @@ export function deriveCalibratedRate(
     });
   }
 
-  const order: ReasonCode[] = ['version-mismatch', 'readback-mismatch', 'unknown-input', 'no-evidence'];
+  const order: ReasonCode[] = ['version-mismatch', 'readback-mismatch', 'unknown-input', 'host-limited', 'no-evidence'];
   blockers.sort((a, b) => order.indexOf(a.code) - order.indexOf(b.code));
   const top = blockers[0];
   return {

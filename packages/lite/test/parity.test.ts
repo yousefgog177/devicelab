@@ -1,9 +1,9 @@
 /**
  * Parity for example-win11-edge-rtx5070ti-1440p: the probe-style values a page reads in lite mode equal the resolved
- * profile, full mode's launch plan (its own read-back probe runs unchanged in a lite page), a real Edge 159 capture
- * on the profile's GPU, and the UA-CH observation of Edge 159. Also measures session start time.
+ * profile, a real Edge 159 capture on the profile's GPU, and the UA-CH observation of Edge 159. Also measures session
+ * start time. The comparison with full mode (its launch plan and read-back probe) is in
+ * packages/devicelab/test/engine-parity.test.ts: lite and full are siblings and import nothing from each other.
  */
-import { compareProbe, PROBE_EXPRESSION, type ProbeValues, planLaunch } from '@devicelab/full';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createLiteSession, type LiteSession } from '../src/index.js';
 import { readRepoJson, targetProfile } from './fixtures.js';
@@ -80,49 +80,7 @@ describe('lite probe values equal the resolved profile', () => {
   });
 });
 
-describe('lite against full mode', () => {
-  it("passes full mode's own read-back probe against full mode's launch plan", async () => {
-    const p = await targetProfile();
-    // A host browser that differs from the profile makes full mode plan the generated UA (cdp override).
-    const plan = planLaunch(p.resolved, {
-      host: { os: 'windows', arch: 'x64', osVersion: '10.0.26100' } as never,
-      hostBrowser: { name: 'chrome', version: '140.0.7339.0' },
-    });
-    const values = await session.page.evaluate<ProbeValues>(`() => ${PROBE_EXPRESSION}`);
-    const checks = compareProbe(plan, values);
-    expect(checks.map((c) => c.field).sort()).toEqual(
-      expect.arrayContaining([
-        'browser.userAgent',
-        'browser.settings.languages',
-        'cpu.hardwareConcurrency',
-        'display.scaleFactor',
-        'display.screen',
-        'locale',
-        'theme.colorScheme',
-        'theme.reducedMotion',
-        'timezone',
-        'input.touch',
-      ]),
-    );
-    expect(checks.filter((c) => !c.match)).toEqual([]);
-    // Full mode's planned values for fields its probe does not cover.
-    const planned = (field: string) => plan.entries.find((e) => e.field === field && e.mechanism !== 'none');
-    const r = session.report();
-    expect(r.entries['display.availableArea']?.observed).toEqual(planned('display.availableArea')?.requested);
-    expect(r.entries['memory.deviceMemoryGB']?.observed).toBe(planned('memory.deviceMemoryGB')?.requested);
-    expect(r.entries['display.orientation']?.requested).toBe(planned('display.orientation')?.requested);
-    for (const f of [
-      'gpu.webgl.unmaskedVendor',
-      'gpu.webgl.unmaskedRenderer',
-      'gpu.webgl.params.MAX_TEXTURE_SIZE',
-      'gpu.webgl2.params.MAX_SAMPLES',
-    ]) {
-      expect(r.entries[f]?.observed, f).toEqual(planned(f)?.requested);
-      // Both engines report these values without a GPU that enforces them.
-      expect(r.entries[f]?.status, f).toBe(planned(f)?.expected);
-    }
-  });
-
+describe('lite against real Edge 159 observations', () => {
   it('matches a stock Edge 159 capture on the RTX 5070 Ti (research/gpu-dataset/pilot/captures)', () => {
     type Layer = {
       unmaskedVendor: string;

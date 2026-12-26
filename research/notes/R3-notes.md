@@ -1,7 +1,5 @@
 # R3 notes: Hardware and display data (first pass, 2026-12-20)
 
-No sub-agents were used. Midway through, another session relayed a no-sub-agent rule; none had been started.
-
 ## What was searched and fetched
 
 Everything was fetched through `fetchCached` into `.cache/sources/<collector>/`: 73 files, about 7 MB in total. The largest are pci.ids (1.7 MB), ANGLE `Context.cpp` and `vk_renderer.cpp`, and Firefox `StaticPrefList.yaml`.

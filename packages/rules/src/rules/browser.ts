@@ -2,6 +2,7 @@
 
 import { defineRule } from '../engine.js';
 import type { BrowserName, RulesBrand, RulesProfile } from '../types.js';
+import { engineFamily, isChromiumFamily } from '../util.js';
 
 /**
  * The product brand each Chromium browser reports in UA-CH (research/browsers/ua-ch.json brand-list records:
@@ -20,6 +21,8 @@ export const BRAVE_FINGERPRINTING_LEVELS: readonly string[] = ['off', 'standard'
 
 const BRAVE_NOTES = 'research/browsers/brave.md';
 const BRAVE_DIFF = 'research/browsers/brave-diff.json';
+const FIREFOX_NOTES = 'research/browsers/firefox.md';
+const BCD_RANGES = 'research/browsers/bcd-ranges.json';
 
 export const brandInClientHints = defineRule({
   id: 'browser.brand-in-client-hints',
@@ -126,9 +129,100 @@ export const shieldsStrictHidden = defineRule({
   },
 });
 
+export const familyMatchesName = defineRule({
+  id: 'browser.family-matches-name',
+  category: 'browser',
+  severity: 'error',
+  title: "The engine family a browser part declares (`browser.family`) is the browser's own",
+  cites: [`${BCD_RANGES}#currentStable`, FIREFOX_NOTES, BRAVE_NOTES],
+  appliesTo: (p) => p.browser.family !== undefined,
+  check(p, report) {
+    const engine = engineFamily(p.browser.name);
+    if (p.browser.family === engine) return;
+    report.fail(
+      ['browser.family', 'browser.name'],
+      `${p.browser.name} is a ${engine} browser, not ${p.browser.family}`,
+      { fix: { 'browser.family': engine } },
+    );
+  },
+});
+
+/**
+ * Browsers that expose no User-Agent Client Hints: @mdn/browser-compat-data 8.1.14 (research/browsers/bcd-ranges.json)
+ * gives `api.Navigator.userAgentData` and `http.headers.Accept-CH.Sec-CH-UA` as "no" for Firefox 162 and Safari 27.3,
+ * and research/browsers/ua-ch.json has brand-list records for Chromium browsers only. Every non-Chromium browser.
+ */
+export const noClientHints = defineRule({
+  id: 'browser.no-client-hints',
+  category: 'browser',
+  severity: 'error',
+  title: 'A browser without User-Agent Client Hints (Firefox, Safari) has no `browser.userAgent.clientHints`',
+  cites: [
+    `${BCD_RANGES}#api.Navigator.userAgentData`,
+    `${BCD_RANGES}#http.headers.Accept-CH.Sec-CH-UA`,
+    `${FIREFOX_NOTES}#user-agent`,
+    'research/browsers/ua-ch.json',
+  ],
+  appliesTo: (p) => !isChromiumFamily(p) && p.browser.userAgent?.clientHints !== undefined,
+  check(p, report) {
+    const ch = (p.browser.userAgent?.clientHints ?? {}) as Readonly<Record<string, unknown>>;
+    const keys = Object.keys(ch)
+      .filter((k) => ch[k] !== undefined)
+      .sort();
+    if (keys.length === 0) return;
+    report.fail(
+      keys.map((k) => `browser.userAgent.clientHints.${k}`),
+      `${p.browser.name} has no navigator.userAgentData and sends no Sec-CH-UA headers (BCD: "no"), so a profile cannot give it client hints (${keys.join(', ')})`,
+    );
+  },
+});
+
+/** `Firefox/<major>`: the compat token Firefox's UA string ends with (firefox.md "User agent", nsHttpHandler.cpp:464). */
+const FIREFOX_TOKEN = /\bFirefox\/(\d+)/;
+/** `Chrome/<major>`: the product token every Chromium UA string carries (packages/surface UA template). */
+const CHROME_TOKEN = /\bChrome\/\d+/;
+
+export const uaStringProduct = defineRule({
+  id: 'browser.ua-string-product',
+  category: 'browser',
+  severity: 'error',
+  title:
+    "A profile-given UA string carries the product token of the browser's engine family (Firefox: `Firefox/<major>`; Chromium browsers: no `Firefox/` token)",
+  cites: [`${FIREFOX_NOTES}#user-agent`, 'https://www.rfc-editor.org/rfc/rfc9110#field.user-agent'],
+  appliesTo: (p) => p.browser.userAgent?.string !== undefined && engineFamily(p.browser.name) !== 'webkit',
+  check(p, report) {
+    const ua = p.browser.userAgent?.string as string;
+    const path = 'browser.userAgent.string';
+    if (p.browser.name !== 'firefox') {
+      if (FIREFOX_TOKEN.test(ua)) {
+        report.fail(path, `the UA string carries a Firefox/ token, but the browser is ${p.browser.name}`);
+      }
+      return;
+    }
+    const m = FIREFOX_TOKEN.exec(ua);
+    if (!m) {
+      report.fail(path, 'a Firefox UA string ends with the compat token Firefox/<version>, and this one has none');
+      return;
+    }
+    if (CHROME_TOKEN.test(ua)) {
+      report.fail(path, 'the UA string carries a Chrome/ token, which Firefox never sends');
+    }
+    const major = /^(\d+)(?:\.|$)/.exec(p.browser.version)?.[1];
+    if (major !== undefined && m[1] !== major) {
+      report.fail(
+        [path, 'browser.version'],
+        `the UA string says Firefox/${m[1]}, but the profile is Firefox ${p.browser.version}`,
+      );
+    }
+  },
+});
+
 export const browserRules = [
   brandInClientHints,
   braveChromiumMilestone,
+  familyMatchesName,
+  noClientHints,
+  uaStringProduct,
   shieldsBraveOnly,
   shieldsLevelKnown,
   shieldsStrictHidden,

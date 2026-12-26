@@ -51,7 +51,10 @@ export interface FullEngineConfig {
 
 export type MediaDevicesMode = 'virtual' | 'fake';
 
-/** Lite engine defaults. Accepted for forward compatibility; the lite engine is not part of this release. */
+/**
+ * Lite engine defaults. Phase L1 (jsdom) runs on `node-v8` with the `node` transport and no GPU backend: `auto` values
+ * resolve to those with a report warning, and any other value makes a lite launch throw `EB_COMPONENT_MISSING`.
+ */
 export interface LiteEngineConfig {
   realm?: 'auto' | 'pinned-v8' | 'spidermonkey' | 'javascriptcore' | 'node-v8';
   gpu?: 'swiftshader' | 'host' | 'farm' | 'wgpu';
@@ -64,7 +67,11 @@ export interface DeviceLabConfig {
   profilesDir?: string;
   /** The profile used when none is given. */
   defaultProfile?: string;
-  /** Default `'auto'`: lite for profiles that meet the parity bar, full otherwise (today: always full). */
+  /**
+   * Default `'auto'`: lite for profiles that meet the parity bar, full otherwise (today: always full). `'lite'` from
+   * this layer throws `EB_ENGINE_UNAVAILABLE`: lite is selected through `launch({ engine: 'lite' })` (launch.ts
+   * `selectEngine`).
+   */
   engine?: EngineChoice;
   full?: FullEngineConfig;
   lite?: LiteEngineConfig;

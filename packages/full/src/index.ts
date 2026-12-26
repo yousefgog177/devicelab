@@ -1,5 +1,32 @@
 export const packageName = '@devicelab/full';
 
+// User agent and client hints (from @devicelab/surface, shared with @devicelab/lite; re-exported unchanged)
+export {
+  BRAND_LIST_RECORDS,
+  type BrandListRecord,
+  type BrandVersionType,
+  type CdpUserAgentMetadata,
+  type GeneratedUserAgent,
+  GREASED_VERSIONS,
+  GREASEY_CHARS,
+  generateBrandVersionList,
+  generateUserAgent,
+  greasedBrandVersion,
+  PLATFORM_TOKEN,
+  serializeBrandList,
+  toUserAgentOverride,
+  type UaBasis,
+  type UaBrowserName,
+  type UaGeneratorInput,
+  type UaHeader,
+  type UaHeaderName,
+  type UaMissing,
+  type UaOverridePlaceholder,
+  type UaValue,
+  type UaValueStatus,
+  type UserAgentOverride,
+  uaChromiumMajor,
+} from '@devicelab/surface';
 // Acquisition
 export {
   BrowserCache,
@@ -126,30 +153,3 @@ export {
   type ResourceContainer,
 } from './session/process.js';
 export type * from './types.js';
-// User agent and client hints
-export {
-  BRAND_LIST_RECORDS,
-  type BrandListRecord,
-  type BrandVersionType,
-  type CdpUserAgentMetadata,
-  type GeneratedUserAgent,
-  GREASED_VERSIONS,
-  GREASEY_CHARS,
-  generateBrandVersionList,
-  generateUserAgent,
-  greasedBrandVersion,
-  PLATFORM_TOKEN,
-  serializeBrandList,
-  toUserAgentOverride,
-  type UaBasis,
-  type UaBrowserName,
-  type UaGeneratorInput,
-  type UaHeader,
-  type UaHeaderName,
-  type UaMissing,
-  type UaOverridePlaceholder,
-  type UaValue,
-  type UaValueStatus,
-  type UserAgentOverride,
-  uaChromiumMajor,
-} from './ua/index.js';

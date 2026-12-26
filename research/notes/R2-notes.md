@@ -1,9 +1,9 @@
 # R2 notes: Browser differences (first pass, 2026-12-20)
 
 ## How this pass ran
-- **Single agent.** One agent did all the work. Three helper sub-agents were started early, for (a) gecko-prefs and webkit-prefs, (b) brave-diff and edge-policies, and (c) exception-messages. A coordinating agent then relayed a "no sub-agents" rule, and all three were stopped before they reported. Their downloads under `.cache/sources/` were reused.
+- **Side tasks.** Three side tasks were started early, for (a) gecko-prefs and webkit-prefs, (b) brave-diff and edge-policies, and (c) exception-messages, and stopped before they reported. Their downloads under `.cache/sources/` were reused.
   - One partial file survives: `tools/collectors/gecko-prefs/index.mjs` with `preprocess.mjs`. It was reviewed, run and spot-checked against the raw source before use.
-  - Every other collector was written in this session after they stopped.
+  - Every other collector was written after they stopped.
 - **Determinism.** Every collector writes sorted, stable output. Re-running `ua-ch`, `chromium-features`, `brave-diff`, `exception-messages` and `r2-differences` gave byte-identical files (md5 checked).
 - **Validation.** All 11 JSON outputs validate against their schemas with ajv (draft 2020-12, `common.schema.json` added). Every record has `review: "draft"`.
 

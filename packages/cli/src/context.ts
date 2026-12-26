@@ -3,6 +3,7 @@
  * configuration and profile repository, and injectable services (so tests run commands in-process with no browser).
  */
 import type { BrowserLauncher, InstalledBrowser } from '@devicelab/full';
+import type { CalibrationRecord, CalibrationRunOptions } from '@devicelab/perf';
 import type { Repository } from '@devicelab/profiles';
 import {
   type DeviceLabConfig,
@@ -25,6 +26,10 @@ export interface CliDeps {
   detect?: () => Promise<InstalledBrowser[]>;
   /** Resolves when an interactive `devicelab launch` session should end (default: SIGINT or SIGTERM). */
   waitForStop?: (env: Environment) => Promise<void>;
+  /** Reads a browser executable's version for full-mode launches (default @devicelab/full's `executableVersion`). */
+  executableVersion?: (executablePath: string) => Promise<string | undefined>;
+  /** CPU calibration runner for `devicelab perf calibrate` (default @devicelab/perf's `runCalibration`). */
+  calibrate?: (options: CalibrationRunOptions) => Promise<CalibrationRecord>;
 }
 
 export interface GlobalFlags {

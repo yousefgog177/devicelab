@@ -73,5 +73,8 @@ export {
   runHoldOut,
   WILSON_CARD_THRESHOLD,
 } from './holdout.js';
+export * from './reports/accuracy.js';
+export * from './reports/markdown.js';
+export * from './reports/parity.js';
 export * from './scores.js';
 export * from './stats.js';

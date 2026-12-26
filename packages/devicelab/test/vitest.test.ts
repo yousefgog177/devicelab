@@ -30,6 +30,9 @@ describe('fixtureLaunchOptions', () => {
     expect(fixtureLaunchOptions({ full: { executablePath: 'C:/chrome.exe' } }).dryRun).toBe(false);
     expect(fixtureLaunchOptions({ executablePath: 'C:/chrome.exe', dryRun: true }).dryRun).toBe(true);
     expect(fixtureLaunchOptions({ profile: PROFILE })).not.toHaveProperty('profile');
+    // A lite session needs no browser: it runs unless dryRun is asked for.
+    expect(fixtureLaunchOptions({ engine: 'lite' }).dryRun).toBe(false);
+    expect(fixtureLaunchOptions({ engine: 'lite', dryRun: true }).dryRun).toBe(true);
   });
 });
 
@@ -40,6 +43,7 @@ describe('devicelabTest', () => {
     expect(env.dryRun).toBe(true);
     expect(env.session).toBeUndefined();
     expect(env.profile.id).toBe(PROFILE);
+    if (env.engine !== 'full') throw new Error('expected the full engine');
     expect(env.plan.gpu.tier).toBe('hardware');
     const meta = task.meta.devicelab as DeviceLabTaskMeta;
     expect(meta).toMatchObject({ profileId: PROFILE, dryRun: true, closed: false });
@@ -83,6 +87,26 @@ describe('expandDeviceLabMatrix', () => {
     await expect(
       launch(entry, { ...isolated, dryRun: true, overrides: { timezone: 'Europe/Berlin' } as never }),
     ).rejects.toMatchObject({ code: 'EB_CONFIG_INVALID' });
+  });
+});
+
+describe('devicelabTest with engine lite', () => {
+  // Inside the suite, so the override is scoped to it.
+  const liteTest = devicelabTest.override({ devicelab: { ...isolated, profile: PROFILE, engine: 'lite' } });
+
+  liteTest('gives the test a lite session (not a dry run) with the report in task.meta', async ({ env, task }) => {
+    if (env.engine !== 'lite') throw new Error('expected the lite engine');
+    expect(env.dryRun).toBe(false);
+    const { page } = await env.newPage('<p>lite</p>');
+    expect(await page.evaluate(() => 6 * 7)).toBe(42);
+    const meta = task.meta.devicelab as DeviceLabTaskMeta;
+    expect(meta).toMatchObject({ profileId: PROFILE, dryRun: false, closed: false });
+    expect(meta.report.engine.kind).toBe('lite');
+    onTestFinished(({ task: t }) => {
+      const closed = t.meta.devicelab as DeviceLabTaskMeta;
+      expect(closed).toMatchObject({ profileId: PROFILE, dryRun: false, closed: true });
+      expect(closed.report.session.endedAt).toBeTypeOf('string');
+    });
   });
 });
 

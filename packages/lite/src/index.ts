@@ -51,6 +51,7 @@ export {
   type LiteAppliedReport,
   type LiteEngineInfo,
   type ProbeObservation,
+  plannedEntries,
   sameValue,
 } from './report.js';
 export { isPotentiallyTrustworthy } from './secure-context.js';

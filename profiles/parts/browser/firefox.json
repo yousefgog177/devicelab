@@ -1,0 +1,78 @@
+{
+  "$schema": "../../../packages/schema/json-schema/part.schema.json",
+  "kind": "browser",
+  "id": "firefox",
+  "version": 1,
+  "data": {
+    "name": "firefox",
+    "family": "gecko",
+    "displayName": "Firefox",
+    "version": "162.0.1",
+    "settings": {
+      "doNotTrack": false,
+      "globalPrivacyControl": false,
+      "popups": "block"
+    }
+  },
+  "provenance": {
+    "data.name": {
+      "record": "research/pins.json#browsers.firefox",
+      "note": "subject definition: Firefox is one of the browsers of the M1 profile set (pins.json assumedM1ProfileSet: firefox-162)"
+    },
+    "data.family": {
+      "record": "research/browsers/bcd-ranges.json#currentStable.firefox.engine",
+      "note": "Firefox's engine is Gecko (@mdn/browser-compat-data 8.1.14; research/browsers/firefox.md title)"
+    },
+    "data.displayName": {
+      "record": "research/browsers/firefox.md#user-agent",
+      "note": "the product name Firefox reports in its UA compat token Firefox/<version> (netwerk/protocol/http/nsHttpHandler.cpp:464)"
+    },
+    "data.version": {
+      "record": "research/pins.json#browsers.firefox.stable",
+      "note": "pinned Firefox release, read from product-details.mozilla.org on 2026-12-20, tag FIREFOX_162_0_1_RELEASE; bcd-ranges.json currentStable.firefox gives the same major (162)"
+    },
+    "data.settings.doNotTrack": {
+      "record": "research/browsers/gecko-prefs.json#privacy.donottrackheader.enabled",
+      "note": "default false on release-linux-x64, release-windows-x64 and release-macos-arm64 (StaticPrefList.yaml:18725); the gecko mechanism for this field (research/emulation-support.json)"
+    },
+    "data.settings.globalPrivacyControl": {
+      "record": "research/browsers/gecko-prefs.json#privacy.globalprivacycontrol.enabled",
+      "note": "default false on every release target (StaticPrefList.yaml:18736); the gecko mechanism for this field (research/emulation-support.json)"
+    },
+    "data.settings.popups": {
+      "record": "research/browsers/gecko-prefs.json#dom.disable_open_during_load",
+      "note": "default true (pop-ups blocked) on every release target (firefox.js:1342); the gecko mechanism for this field (research/emulation-support.json)"
+    }
+  },
+  "meta": {
+    "status": "draft",
+    "label": "Firefox 162.0.1 (Gecko), default settings; built from research/browsers/firefox.md, gecko-prefs.json and pins.json (review state: draft)",
+    "note": "Only values research records are set, and only those that are the same on every release target (gecko-prefs.json effective values are source-derived for assumed release builds, not an about:config dump: firefox.md \"Gaps\"). Firefox has no navigator.userAgentData and sends no Sec-CH-UA headers (bcd-ranges.json api.Navigator.userAgentData and http.headers.Accept-CH.Sec-CH-UA: firefox \"no\"; firefox.md \"User agent\"; research/browsers/ua-ch.json has no Firefox record), so the part has no userAgent.clientHints and a Firefox profile must not add any (rule browser.no-client-hints). The UA string carries the OS token, so it is not a browser-part value; research records the tokens (rv:, Firefox/<version>, the Windows token Windows NT 10.0; Win64; x64) but no Linux token. No engine versions are set: the schema's browser.engine fields (v8, chromium) are Chromium's, and research has no ICU, CLDR, tzdata or root-store version for Firefox 162. Firefox keeps its automation indicators (navigator.webdriver, the remote-control cue) while Marionette or the Remote Agent listens (research/notes/R14-notes.md); the full-mode planner writes none of those prefs.",
+    "missing": {
+      "data.vendor": {
+        "status": "not-in-research",
+        "reason": "no research record names Firefox's vendor"
+      },
+      "data.settings.thirdPartyCookies": {
+        "status": "needs-decision",
+        "reason": "Firefox 162 defaults network.cookie.cookieBehavior to 5 (BEHAVIOR_PARTITION_FOREIGN, dynamic first-party isolation; firefox.js:2742), which partitions third-party cookies rather than allowing or blocking them; the schema's thirdPartyCookies values (default, allow, block, block-in-incognito) have no partitioned value",
+        "record": "research/browsers/gecko-prefs.json#network.cookie.cookieBehavior"
+      },
+      "data.settings.trackingPrevention": {
+        "status": "needs-probe",
+        "reason": "the gecko mechanism is browser.contentblocking.category, which has no static default (research/emulation-support.json gecko record: noDefault; ContentBlockingPrefs.sys.mjs sets it at run time) and no live about:config dump was taken (firefox.md \"Gaps\")",
+        "record": "research/emulation-support.json#gecko/browser.settings.trackingPrevention"
+      },
+      "data.settings.autoplay": {
+        "status": "not-in-research",
+        "reason": "media.autoplay.default is 1 on every release target (StaticPrefList.yaml:12599), but no research record says which of the schema's autoplay values that number is",
+        "record": "research/browsers/gecko-prefs.json#media.autoplay.default"
+      },
+      "data.settings.memorySaver": {
+        "status": "needs-decision",
+        "reason": "the gecko mechanism browser.tabs.unloadOnLowMemory defaults to false on release-linux-x64 and true on release-windows-x64 (firefox.js:1256); one browser part serves every OS, so the value belongs to an OS-specific layer (the ubuntu-24-04-gecko-base and win11-26200-gecko-base profiles set it)",
+        "record": "research/browsers/gecko-prefs.json#browser.tabs.unloadOnLowMemory"
+      }
+    }
+  }
+}

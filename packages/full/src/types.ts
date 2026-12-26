@@ -6,8 +6,8 @@
  * GPU part inlined as `gpu.part`. `fullProfileFromResolved()` (profile.ts) builds it from a schema `ResolvedProfile`;
  * `planLaunch` accepts either.
  *
- * `browser.userAgent` and client hints are passed through when the profile gives them; otherwise src/ua generates
- * them from the browser version, OS and architecture when the host differs (plan/user-agent.ts).
+ * `browser.userAgent` and client hints are passed through when the profile gives them; otherwise @devicelab/surface's
+ * generator produces them from the browser version, OS and architecture when the host differs (plan/user-agent.ts).
  */
 import type {
   GpuMechanismPlan,
@@ -65,24 +65,10 @@ export type Arch = SchemaArch;
 export type GpuBackendName = GpuBackend;
 export type PermissionSetting = PermissionState;
 
-export interface UaBrand {
-  brand: string;
-  version: string;
-}
+/** User-agent types are @devicelab/surface's (the generator lives there, shared with @devicelab/lite). */
+import type { UaBrand, UaClientHints } from '@devicelab/surface';
 
-/** CDP `Emulation.UserAgentMetadata` shaped client hints. */
-export interface UaClientHints {
-  brands?: UaBrand[];
-  fullVersionList?: UaBrand[];
-  platform: string;
-  platformVersion: string;
-  architecture: string;
-  model: string;
-  mobile: boolean;
-  bitness?: string;
-  wow64?: boolean;
-  formFactors?: string[];
-}
+export type { UaBrand, UaClientHints };
 
 /** Schema `BrowserSettings`. */
 export type BrowserSettings = SchemaBrowserSettings;

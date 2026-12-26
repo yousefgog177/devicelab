@@ -7,7 +7,7 @@ import path from 'node:path';
 import type { HelperOutput, JobHelper } from '@devicelab/perf';
 import { AppliedReport } from '@devicelab/schema';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { type LaunchOptions, launch } from '../src/index.js';
+import { type FullLaunchOptions, launch } from '../src/index.js';
 import { FakeLauncher } from './fake-browser.js';
 import { cleanEnv, PROFILE, repoRoot, rtxHost, tempDir } from './helpers.js';
 
@@ -65,7 +65,7 @@ function fakeHelper(
   });
 }
 
-function sessionOptions(launcher: FakeLauncher, extra: LaunchOptions = {}): LaunchOptions {
+function sessionOptions(launcher: FakeLauncher, extra: FullLaunchOptions = {}): FullLaunchOptions {
   return {
     cwd: repoRoot,
     env: cleanEnv(),

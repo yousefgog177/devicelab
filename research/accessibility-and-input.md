@@ -1,6 +1,6 @@
 # Accessibility and input (track R12, first pass 2026-12-20)
 
-Status: draft, written by the R12 research sub-agent. Every statement below points to a record under `research/accessibility/` or to a pinned source. Pins: Chromium `159.0.8154.112`, Firefox `FIREFOX_162_0_1_RELEASE`, Playwright `v1.66.1` (commit `4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd`), devtools-protocol `0.0.1778351`; W3C editor's drafts retrieved 2026-12-20. WebKit is not covered at source level because `research/pins.json` has no Safari/WebKit tag yet (see notes).
+Status: draft, written in the R12 research pass. Every statement below points to a record under `research/accessibility/` or to a pinned source. Pins: Chromium `159.0.8154.112`, Firefox `FIREFOX_162_0_1_RELEASE`, Playwright `v1.66.1` (commit `4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd`), devtools-protocol `0.0.1778351`; W3C editor's drafts retrieved 2026-12-20. WebKit is not covered at source level because `research/pins.json` has no Safari/WebKit tag yet (see notes).
 
 ## 1. Records written
 

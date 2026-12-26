@@ -250,3 +250,30 @@ describe('Firefox: a geolocation route', () => {
     });
   });
 });
+
+describe('Firefox: permissions.prompts', () => {
+  const withPermissions = (permissions: NonNullable<FullProfile['permissions']>) =>
+    planLaunch({ ...linuxFirefoxProfile(), permissions }, { host: linuxHost });
+
+  it('is how prompts are answered, not a permission named "prompts", and is planned once', () => {
+    const p = withPermissions({ prompts: 'manual', geolocation: 'granted' });
+    const prompts = p.entries.filter((e) => e.field === 'permissions.prompts');
+    expect(prompts).toHaveLength(1);
+    expect(prompts[0]).toMatchObject({ mechanism: 'browser-default', expected: 'exact' });
+    const sent = p.firefox?.bidi.filter((c) => c.method === 'permissions.setPermission') ?? [];
+    expect(sent.map((c) => c.params.descriptor)).toEqual([{ name: 'geolocation' }]);
+    expectWellFormed(p);
+  });
+
+  it('accept, deny and dismiss go to the prompt handler', () => {
+    const p = withPermissions({ prompts: 'accept' });
+    expect(p.entries.filter((e) => e.field === 'permissions.prompts')).toEqual([
+      expect.objectContaining({
+        mechanism: 'host',
+        delegatedTo: '@devicelab/instrumentation',
+        via: 'instrumentation:prompt-handler',
+      }),
+    ]);
+    expect(p.firefox?.bidi.some((c) => c.method === 'permissions.setPermission')).toBe(false);
+  });
+});

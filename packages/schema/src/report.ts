@@ -172,13 +172,18 @@ export const EVIDENCE_ID_PATTERN = /^ev_[A-Za-z0-9_-]+$/;
 /** Evidence-record id (`ev_session_1` for records a session writes before the evidence store exists). */
 export const EvidenceId = z.string().regex(EVIDENCE_ID_PATTERN, 'expected an evidence id such as ev_session_1');
 
-/** One verification observation. Current evidence has the session's profile hash, engine config and components. */
+/**
+ * One verification observation. Current evidence has the session's profile hash, engine config and components.
+ * @devicelab/evidence stores these records content-addressed and decides which are current (ADR 0010 section 4).
+ */
 export const EvidenceRecord = z
   .strictObject({
     id: EvidenceId,
     kind: VerifiedBy,
     /** The report field the observation is about. */
     subject: z.string().min(1),
+    /** Id of the profile the observation was made with, so a later edit of that profile reads as stale evidence. */
+    profile: z.string().optional(),
     profileHash: z.string().optional(),
     /** Browser name, version and executable hash, or the lite realm, GPU backend and transport. */
     engineConfig: z.record(z.string(), z.unknown()),

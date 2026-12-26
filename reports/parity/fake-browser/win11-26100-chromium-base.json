@@ -1,0 +1,1051 @@
+{
+  "kind": "devicelab-parity-report",
+  "schemaVersion": "1",
+  "weightsVersion": "plans/08@draft",
+  "profile": {
+    "id": "win11-26100-chromium-base",
+    "hash": "sha256:bca91d020f5a4252a2c058bf8a333b01d4443861ad3b4873fc9917af2531b2c6"
+  },
+  "engines": {
+    "lite": {
+      "phase": "session"
+    },
+    "full": {
+      "phase": "session",
+      "browser": {
+        "name": "chrome",
+        "version": "159.0.4402.78",
+        "build": "stock"
+      }
+    }
+  },
+  "fullModeStabilityFilter": true,
+  "score": null,
+  "partialScore": 73.49,
+  "publishable": false,
+  "status": "incomplete",
+  "areas": [
+    {
+      "area": "platform-surface",
+      "weight": 0.15,
+      "checksWhat": "Globals, members, descriptors, exception types, CSS feature support",
+      "measured": false,
+      "checks": 0,
+      "passed": 0,
+      "score": null,
+      "coverage": null,
+      "interval": null,
+      "basis": "not measured: no platform-surface probe runs in full mode (lite reports its own feature gating only)"
+    },
+    {
+      "area": "profile-values",
+      "weight": 0.15,
+      "checksWhat": "Probe values in every realm",
+      "measured": true,
+      "checks": 6,
+      "passed": 5,
+      "score": 0.8333,
+      "coverage": 0.375,
+      "interval": {
+        "lower": 0.4365,
+        "upper": 0.9699
+      },
+      "basis": "6 probe keys read back by both engines, window realm only, exact comparison"
+    },
+    {
+      "area": "css-layout",
+      "weight": 0.2,
+      "checksWhat": "Computed styles, geometry, WPT agreement in CSS directories",
+      "measured": false,
+      "checks": 0,
+      "passed": 0,
+      "score": null,
+      "coverage": null,
+      "interval": null,
+      "basis": "not measured: no reference suite, computed-style or geometry comparison, and no WPT runs"
+    },
+    {
+      "area": "rendering",
+      "weight": 0.15,
+      "checksWhat": "Screenshots, Canvas, WebGL, WebGPU, images, colour",
+      "measured": false,
+      "checks": 0,
+      "passed": 0,
+      "score": null,
+      "coverage": null,
+      "interval": null,
+      "basis": "not measured: no screenshot, Canvas, WebGL or WebGPU comparison between the engines"
+    },
+    {
+      "area": "events-timing",
+      "weight": 0.1,
+      "checksWhat": "Event-order logs, the frame loop, observers, performance entries",
+      "measured": false,
+      "checks": 0,
+      "passed": 0,
+      "score": null,
+      "coverage": null,
+      "interval": null,
+      "basis": "not measured: no event-order suite or performance-entry comparison"
+    },
+    {
+      "area": "networking-storage",
+      "weight": 0.1,
+      "checksWhat": "Netlab outcomes, fetch semantics, storage, navigation",
+      "measured": false,
+      "checks": 0,
+      "passed": 0,
+      "score": null,
+      "coverage": null,
+      "interval": null,
+      "basis": "not measured: no network lab scenarios or storage suites run on both engines"
+    },
+    {
+      "area": "media-devices",
+      "weight": 0.05,
+      "checksWhat": "Media answers and playback, simulated devices",
+      "measured": false,
+      "checks": 0,
+      "passed": 0,
+      "score": null,
+      "coverage": null,
+      "interval": null,
+      "basis": "not measured: no media or device contract tests run on both engines"
+    },
+    {
+      "area": "developer-experience",
+      "weight": 0.1,
+      "checksWhat": "Contract tests, the accessibility tree, the report, DevTools",
+      "measured": true,
+      "checks": 63,
+      "passed": 37,
+      "score": 0.5873,
+      "coverage": 1,
+      "interval": {
+        "lower": 0.4642,
+        "upper": 0.7004
+      },
+      "basis": "63 report subjects: presence in both reports and equal requested values (ADR 6 report parity)"
+    }
+  ],
+  "notMeasured": [
+    "platform-surface",
+    "css-layout",
+    "rendering",
+    "events-timing",
+    "networking-storage",
+    "media-devices"
+  ],
+  "bar": {
+    "meetsBar": false,
+    "met": 0,
+    "total": 7,
+    "conditions": [
+      {
+        "id": "probe",
+        "requirement": "100% of probe values match",
+        "value": null,
+        "met": null,
+        "note": "not measured: ADR 6 condition 1 counts every probe key x realm over window, same-origin-iframe, cross-origin-iframe, worker with at least 300 keys; the applied reports carry window-realm read-backs only"
+      },
+      {
+        "id": "wpt",
+        "requirement": "≥ 99% agreement with full mode on the included WPT",
+        "value": null,
+        "met": null,
+        "note": "not measured: no web-platform-tests run in either engine"
+      },
+      {
+        "id": "geometry",
+        "requirement": "geometry within 1 CSS px on ≥ 99.5% of reference elements",
+        "value": null,
+        "met": null,
+        "note": "not measured: no reference suite"
+      },
+      {
+        "id": "screenshots",
+        "requirement": "screenshots within threshold on ≥ 98% of reference pages",
+        "value": null,
+        "met": null,
+        "note": "not measured: no reference suite or screenshot comparators"
+      },
+      {
+        "id": "events",
+        "requirement": "identical event-order logs on the interaction suite",
+        "value": null,
+        "met": null,
+        "note": "not measured: no event-order suite"
+      },
+      {
+        "id": "netlab",
+        "requirement": "identical outcomes on every network lab scenario",
+        "value": null,
+        "met": null,
+        "note": "not measured: no network lab scenarios run on both engines"
+      },
+      {
+        "id": "high-severity-bugs",
+        "requirement": "no open high-severity parity bug",
+        "value": null,
+        "met": null,
+        "note": "not measured: no issue tracker with parity severity labels"
+      }
+    ]
+  },
+  "totals": {
+    "checks": 69,
+    "passed": 42,
+    "failed": 27,
+    "excluded": 10
+  },
+  "failures": [
+    {
+      "id": "browser.settings.languages@window",
+      "field": "browser.settings.languages",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": false,
+      "lite": [
+        "en-US"
+      ],
+      "full": [
+        "en-GB",
+        "en"
+      ],
+      "note": "values differ; full mode read back a value other than the profile value"
+    },
+    {
+      "id": "area.canvas2d",
+      "field": "area.canvas2d",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "area.css",
+      "field": "area.css",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "area.layout",
+      "field": "area.layout",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "area.paint",
+      "field": "area.paint",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "area.realm",
+      "field": "area.realm",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "area.surface",
+      "field": "area.surface",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "area.workers",
+      "field": "area.workers",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "automation.agentSignature",
+      "field": "automation.agentSignature",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": {
+        "enabled": false
+      },
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "browser.name",
+      "field": "browser.name",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": "chrome",
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "browser.version",
+      "field": "browser.version",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": "stable",
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "css.media",
+      "field": "css.media",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": "chrome 159.0.8154.112",
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "fonts",
+      "field": "fonts",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": "fonts/windows-11-26100",
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "fonts.ref",
+      "field": "fonts.ref",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": "fonts/windows-11-26100",
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "input.pen",
+      "field": "input.pen",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": false,
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "network.dns.map",
+      "field": "network.dns.map",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": {},
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "network.protocols.forceQuicOn",
+      "field": "network.protocols.forceQuicOn",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": [],
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "network.trust.clientCertificates",
+      "field": "network.trust.clientCertificates",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": [],
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "network.trust.extraRoots",
+      "field": "network.trust.extraRoots",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": [],
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "network.trust.treatAsSecure",
+      "field": "network.trust.treatAsSecure",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": [],
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "os.build",
+      "field": "os.build",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": "26100",
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "os.version",
+      "field": "os.version",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": "11",
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "surface.builtins",
+      "field": "surface.builtins",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": "chrome 159.0.8154.112",
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "surface.css",
+      "field": "surface.css",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": "chrome 159.0.8154.112",
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "surface.interfaces",
+      "field": "surface.interfaces",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": "chrome 159.0.8154.112",
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "surface.secureContext",
+      "field": "surface.secureContext",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": "chrome 159.0.8154.112",
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "theme.ref",
+      "field": "theme.ref",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": "theme/windows-11-26100-chromium",
+      "note": "reported by full mode only"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "browser.userAgent@window",
+      "area": "profile-values",
+      "reason": "not run: only lite mode read the value back"
+    },
+    {
+      "id": "browser.version@window",
+      "area": "profile-values",
+      "reason": "not run: only full mode read the value back"
+    },
+    {
+      "id": "input.hover@window",
+      "area": "profile-values",
+      "reason": "not run: only lite mode read the value back"
+    },
+    {
+      "id": "input.pointer@window",
+      "area": "profile-values",
+      "reason": "not run: only lite mode read the value back"
+    },
+    {
+      "id": "surface.builtins@window",
+      "area": "profile-values",
+      "reason": "not run: only lite mode read the value back"
+    },
+    {
+      "id": "surface.interfaces@window",
+      "area": "profile-values",
+      "reason": "not run: only lite mode read the value back"
+    },
+    {
+      "id": "surface.secureContext@window",
+      "area": "profile-values",
+      "reason": "not run: only lite mode read the value back"
+    },
+    {
+      "id": "theme.contrast@window",
+      "area": "profile-values",
+      "reason": "not run: only lite mode read the value back"
+    },
+    {
+      "id": "theme.forcedColors@window",
+      "area": "profile-values",
+      "reason": "not run: only lite mode read the value back"
+    },
+    {
+      "id": "theme.reducedTransparency@window",
+      "area": "profile-values",
+      "reason": "not run: only lite mode read the value back"
+    }
+  ],
+  "fields": [
+    {
+      "id": "browser.settings.languages@window",
+      "field": "browser.settings.languages",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": false,
+      "lite": [
+        "en-US"
+      ],
+      "full": [
+        "en-GB",
+        "en"
+      ],
+      "note": "values differ; full mode read back a value other than the profile value"
+    },
+    {
+      "id": "input.touch@window",
+      "field": "input.touch",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": 0,
+      "full": 0
+    },
+    {
+      "id": "locale@window",
+      "field": "locale",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": "en-US",
+      "full": "en-US"
+    },
+    {
+      "id": "theme.colorScheme@window",
+      "field": "theme.colorScheme",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": "light",
+      "full": "light"
+    },
+    {
+      "id": "theme.reducedMotion@window",
+      "field": "theme.reducedMotion",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": false,
+      "full": false
+    },
+    {
+      "id": "timezone@window",
+      "field": "timezone",
+      "area": "profile-values",
+      "kind": "probe-value",
+      "pass": true,
+      "lite": "America/New_York",
+      "full": "America/New_York"
+    },
+    {
+      "id": "area.canvas2d",
+      "field": "area.canvas2d",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "area.css",
+      "field": "area.css",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "area.layout",
+      "field": "area.layout",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "area.paint",
+      "field": "area.paint",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "area.realm",
+      "field": "area.realm",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "area.surface",
+      "field": "area.surface",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "area.workers",
+      "field": "area.workers",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "automation.agentSignature",
+      "field": "automation.agentSignature",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": {
+        "enabled": false
+      },
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "automation.protocol",
+      "field": "automation.protocol",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true,
+      "note": "subject compared; requested describes the engine plan and is not compared"
+    },
+    {
+      "id": "browser.name",
+      "field": "browser.name",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": "chrome",
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "browser.settings.autoplay",
+      "field": "browser.settings.autoplay",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "browser.settings.defaultFontSize",
+      "field": "browser.settings.defaultFontSize",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "browser.settings.doNotTrack",
+      "field": "browser.settings.doNotTrack",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "browser.settings.energySaver",
+      "field": "browser.settings.energySaver",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "browser.settings.languages",
+      "field": "browser.settings.languages",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "browser.settings.memorySaver",
+      "field": "browser.settings.memorySaver",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "browser.settings.minimumFontSize",
+      "field": "browser.settings.minimumFontSize",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "browser.settings.popups",
+      "field": "browser.settings.popups",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "browser.settings.spellcheckLanguages",
+      "field": "browser.settings.spellcheckLanguages",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "browser.settings.thirdPartyCookies",
+      "field": "browser.settings.thirdPartyCookies",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "browser.settings.zoom",
+      "field": "browser.settings.zoom",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "browser.userAgent",
+      "field": "browser.userAgent",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true,
+      "note": "subject compared; requested describes the engine plan and is not compared"
+    },
+    {
+      "id": "browser.version",
+      "field": "browser.version",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": "stable",
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "css.media",
+      "field": "css.media",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": "chrome 159.0.8154.112",
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "fonts",
+      "field": "fonts",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": "fonts/windows-11-26100",
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "fonts.ref",
+      "field": "fonts.ref",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": "fonts/windows-11-26100",
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "input.hover",
+      "field": "input.hover",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "input.keyboardLayout",
+      "field": "input.keyboardLayout",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "input.pen",
+      "field": "input.pen",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": false,
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "input.pointer",
+      "field": "input.pointer",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "input.touch",
+      "field": "input.touch",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "locale",
+      "field": "locale",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "memory.diskGB",
+      "field": "memory.diskGB",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "network.dns.dnsOverHttps",
+      "field": "network.dns.dnsOverHttps",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "network.dns.httpsRecords",
+      "field": "network.dns.httpsRecords",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "network.dns.map",
+      "field": "network.dns.map",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": {},
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "network.protocols.forceQuicOn",
+      "field": "network.protocols.forceQuicOn",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": [],
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "network.protocols.http2",
+      "field": "network.protocols.http2",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "network.protocols.http3",
+      "field": "network.protocols.http3",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "network.tls.encryptedClientHello",
+      "field": "network.tls.encryptedClientHello",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "network.tls.postQuantumKeyAgreement",
+      "field": "network.tls.postQuantumKeyAgreement",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "network.trust.clientCertificates",
+      "field": "network.trust.clientCertificates",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": [],
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "network.trust.extraRoots",
+      "field": "network.trust.extraRoots",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": [],
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "network.trust.treatAsSecure",
+      "field": "network.trust.treatAsSecure",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": [],
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "os.build",
+      "field": "os.build",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": "26100",
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "os.name",
+      "field": "os.name",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "os.version",
+      "field": "os.version",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": "11",
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "performance.clock",
+      "field": "performance.clock",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "performance.cpuThrottle",
+      "field": "performance.cpuThrottle",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "performance.gpuClock",
+      "field": "performance.gpuClock",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "permissions.prompts",
+      "field": "permissions.prompts",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "surface.builtins",
+      "field": "surface.builtins",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": "chrome 159.0.8154.112",
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "surface.css",
+      "field": "surface.css",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": "chrome 159.0.8154.112",
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "surface.interfaces",
+      "field": "surface.interfaces",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": "chrome 159.0.8154.112",
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "surface.secureContext",
+      "field": "surface.secureContext",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "lite": "chrome 159.0.8154.112",
+      "note": "reported by lite mode only"
+    },
+    {
+      "id": "theme.colorScheme",
+      "field": "theme.colorScheme",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "theme.contrast",
+      "field": "theme.contrast",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "theme.forcedColors",
+      "field": "theme.forcedColors",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "theme.invertedColors",
+      "field": "theme.invertedColors",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "theme.reducedMotion",
+      "field": "theme.reducedMotion",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "theme.reducedTransparency",
+      "field": "theme.reducedTransparency",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    },
+    {
+      "id": "theme.ref",
+      "field": "theme.ref",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": false,
+      "full": "theme/windows-11-26100-chromium",
+      "note": "reported by full mode only"
+    },
+    {
+      "id": "timezone",
+      "field": "timezone",
+      "area": "developer-experience",
+      "kind": "report-subject",
+      "pass": true
+    }
+  ]
+}

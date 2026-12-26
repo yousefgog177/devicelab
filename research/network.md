@@ -1,6 +1,6 @@
 # R8: Network stacks, TLS and certificates (first pass, 2026-12-20)
 
-Research sub-agent output for track R8 of `plans/01-research.md`. Review state: **draft** (nothing here is cross-checked yet).
+Research output for track R8 of `plans/01-research.md`. Review state: **draft** (nothing here is cross-checked yet).
 Pins: Chromium `159.0.8154.112` (stable; beta `161.0.8219.4` for error and root-store tables), Firefox `FIREFOX_162_0_1_RELEASE` (ESR `FIREFOX_153_9_0esr_RELEASE` and beta `FIREFOX_163_0b6_RELEASE` for error and root-store tables), BoringSSL `7968531b8f882e3ab4c38fac8d8674231f40442e` (from Chromium `DEPS` line 345), QUICHE `ac027f3065b8dcdf268386040785a5dc759f79a9` (`DEPS` line 447), NSS `NSS_3_134_RTM` (Firefox 162), OpenSSL `openssl-3.6.5`, rustls `v/0.23.49`, Apple documentation retrieved 2026-12-20.
 
 Machine-readable records are in `research/network/*.json` (schemas in `research/schemas/`). This file explains them and cites the same sources in short form: `cr:` = chromium/src at 159.0.8154.112, `ff:` = mozilla-firefox/firefox at FIREFOX_162_0_1_RELEASE, `bs:` = BoringSSL at the DEPS commit, `os:` = openssl-3.6.5, `rs:` = rustls v/0.23.49.

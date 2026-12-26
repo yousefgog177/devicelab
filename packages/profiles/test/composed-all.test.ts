@@ -40,9 +40,15 @@ describe('the M1 desktop set', () => {
     return out;
   };
 
-  it('has 20 Windows and 2 Linux desktop profiles built from existing parts', async () => {
+  it('has 20 Windows and 4 Linux desktop profiles built from existing parts', async () => {
     expect((await desktop('windows')).length).toBeGreaterThanOrEqual(20);
-    expect((await desktop('linux')).length).toBeGreaterThanOrEqual(2);
+    expect((await desktop('linux')).length).toBeGreaterThanOrEqual(4);
+  });
+
+  it('the Linux set has Chrome and Firefox (pins.json assumedM1ProfileSet)', async () => {
+    const browsers = new Set<string>();
+    for (const id of await desktop('linux')) browsers.add((await resolve(id)).value.browser.name);
+    expect([...browsers].sort()).toEqual(['chrome', 'firefox']);
   });
 
   it('a profile without a GPU part says so in its tags (the host GPU is not replaced)', async () => {
@@ -59,6 +65,52 @@ describe('the M1 desktop set', () => {
       expect(value.os.name).toBe('linux');
       expect(value.gpu, id).toBeUndefined();
       expect(Object.keys(value.display?.availByLayout ?? {}), id).toEqual([]);
+    }
+  });
+});
+
+describe('Firefox profiles', () => {
+  const firefoxIds = async () => {
+    const out: string[] = [];
+    for (const id of ids) if ((await resolve(id)).value.browser.name === 'firefox') out.push(id);
+    return out;
+  };
+
+  it('include the Ubuntu 24.04 and Windows 11 1080p profiles', async () => {
+    expect(await firefoxIds()).toEqual(
+      expect.arrayContaining(['ubuntu-24-04-firefox-1080p', 'win11-26200-firefox-1080p']),
+    );
+  });
+
+  it('use the research-pinned Firefox, a gecko theme or none, and no UA client hints', async () => {
+    for (const id of await firefoxIds()) {
+      const { value } = await resolve(id);
+      expect(value.browser, id).toMatchObject({ ref: 'browser/firefox', version: '162.0.1', family: 'gecko' });
+      expect(value.browser.userAgent?.clientHints, id).toBeUndefined();
+      // Device profiles say so in their tags (base profiles carry no device tags, as the Chromium bases).
+      if (value.theme?.ref === undefined)
+        expect(value.tags, id).toContain(value.tags.includes('base') ? 'base' : 'theme-missing');
+      else expect(value.theme.family, id).toBe('gecko');
+    }
+  });
+
+  it('the Ubuntu profile uses the Ubuntu 24.04 gecko theme and fonts', async () => {
+    const { value } = await resolve('ubuntu-24-04-firefox-1080p');
+    expect(value.theme).toMatchObject({ ref: 'theme/ubuntu-24-04-gecko', family: 'gecko', os: 'ubuntu-24.04' });
+    expect(value.fonts?.ref).toBe('fonts/ubuntu-24-04');
+    expect(value.os).toMatchObject({ name: 'linux', version: '24.04' });
+  });
+
+  it('the OS-specific memory-saver default comes from gecko-prefs.json', async () => {
+    for (const [id, want] of [
+      ['ubuntu-24-04-firefox-1080p', 'off'],
+      ['win11-26200-firefox-1080p', 'on'],
+    ] as const) {
+      const r = await resolve(id);
+      expect(r.value.browser.settings?.memorySaver, id).toBe(want);
+      expect(r.provenance('browser.settings.memorySaver')?.chain[0]?.entry, id).toMatchObject({
+        record: 'research/browsers/gecko-prefs.json#browser.tabs.unloadOnLowMemory',
+      });
     }
   });
 });

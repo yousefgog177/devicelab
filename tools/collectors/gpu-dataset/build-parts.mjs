@@ -31,7 +31,15 @@ const BACKENDS = ['d3d11', 'd3d12', 'metal', 'vulkan', 'opengl', 'gles'];
 // When two records describe the same card, the part is built from the strongest one.
 const CLASS_RANK = { 'measured-reference': 0, 'measured-pilot': 1, 'community-accepted': 2, inferred: 3, 'community-submitted': 4 };
 
+// A card listed in research/hardware/gpu.json (the M1 GPU set) keeps that file's id as its part id, so research and
+// profiles name the same part (intel-iris-xe-tgl-gt2, intel-arc-graphics-mtl); other cards are named from the subject.
+const HW_GPU_IDS = new Map(
+  JSON.parse(await readFile(path.join(RESEARCH, 'hardware', 'gpu.json'), 'utf8')).records.map((r) => [`${r.pciVendor}:${r.pciDevice}`, r.gpu]),
+);
+
 function partId(subject) {
+  const listed = HW_GPU_IDS.get(`${subject.pciVendor}:${subject.pciDevice}`);
+  if (listed) return listed;
   return subject.name.toLowerCase().replace(/\bgeforce\b/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
     + (subject.formFactor === 'laptop' ? '-laptop' : '');
 }

@@ -2,11 +2,11 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { AppliedReport, REPORT_STATUSES } from '@devicelab/schema';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { type DeviceLabError, type LaunchOptions, launch, parseHostGpu } from '../src/index.js';
+import { type DeviceLabError, type FullLaunchOptions, launch, parseHostGpu } from '../src/index.js';
 import { BASE_PROFILE, cleanEnv, PROFILE, profilesDir, repoRoot, rtxHost, tempDir } from './helpers.js';
 
 /** Dry-run options against the repository's real profiles, isolated from the host's configuration. */
-const dry = (extra: LaunchOptions = {}): LaunchOptions => ({
+const dry = (extra: FullLaunchOptions = {}): FullLaunchOptions => ({
   dryRun: true,
   cwd: repoRoot,
   env: cleanEnv(),
@@ -157,13 +157,19 @@ describe('launch(profile, { dryRun: true })', () => {
 });
 
 describe('engine selection', () => {
-  it('throws EB_ENGINE_UNAVAILABLE for lite, naming the layer that asked for it', async () => {
-    const e = await rejection(launch(PROFILE, dry({ engine: 'lite' })));
-    expect(e.code).toBe('EB_ENGINE_UNAVAILABLE');
-    expect(e.details).toMatchObject({ requested: 'lite', selectedBy: 'launch-option' });
-    expect(e.details.fix).toMatch(/engine: 'full'/);
+  it('throws EB_ENGINE_UNAVAILABLE for lite from a layer below the launch option, naming that layer', async () => {
     const fromEnv = await rejection(launch(PROFILE, dry({ env: cleanEnv({ DEVICELAB_ENGINE: 'lite' }) })));
-    expect(fromEnv.details.selectedBy).toBe('env');
+    expect(fromEnv.code).toBe('EB_ENGINE_UNAVAILABLE');
+    expect(fromEnv.details).toMatchObject({ requested: 'lite', selectedBy: 'env' });
+    expect(fromEnv.details.fix).toMatch(/engine: 'lite'/);
+    expect(fromEnv.details.fix).toMatch(/engine: 'full'/);
+    const fromCli = await rejection(launch(PROFILE, dry({ cliConfig: { engine: 'lite' } })));
+    expect(fromCli.details).toMatchObject({ requested: 'lite', selectedBy: 'cli' });
+    const fromFile = await rejection(launch(PROFILE, dry({ config: { engine: 'lite' } })));
+    expect(fromFile.details).toMatchObject({ requested: 'lite', selectedBy: 'config-file' });
+    // The launch option is the opt-in (lite.test.ts covers the lite path).
+    const env = await launch(PROFILE, { ...dry(), engine: 'lite' });
+    expect(env.engine).toBe('lite');
   });
 
   it('a launch option beats DEVICELAB_ENGINE', async () => {

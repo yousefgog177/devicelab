@@ -1,0 +1,103 @@
+# Getting started
+
+> devicelab is not ready for use yet: APIs and the profile format still change. This guide follows the code on `main`.
+
+## 1. Build from source
+
+Requirements: Node.js 24 or later, and pnpm through Corepack. Development and testing happen on Windows 11.
+
+```bash
+git clone https://github.com/yousefgog177/devicelab.git
+cd devicelab
+corepack enable
+pnpm install
+pnpm turbo run build test typecheck
+```
+
+## 2. Look at a profile
+
+A profile is one JSON file that describes a whole environment: browser, OS, CPU, GPU, display, fonts, theme, locale and network. Profiles are composed from parts in `profiles/parts/`. The composed profiles live in `profiles/composed/`.
+
+```bash
+node packages/cli/dist/bin.js profile show example-win11-edge-rtx5070ti-1440p
+node packages/cli/dist/bin.js profile check win11-26200-brave-rtx5070ti-1440p
+node packages/cli/dist/bin.js gpu info example-win11-edge-rtx5070ti-1440p
+```
+
+- `profile show --provenance` prints where each value came from: measured, public or inferred.
+- `profile check` runs the consistency rules and exits with 1 on errors.
+
+## 3. Launch it
+
+### Full mode: a real browser
+
+```ts
+import { launch } from 'devicelab';
+
+const env = await launch('example-win11-edge-rtx5070ti-1440p', {
+  executablePath: 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+});
+await env.newPage('https://example.test/');
+console.log(env.report().summary());   // what was applied, and how faithfully
+await env.close();
+```
+
+- **Dry run:** `dryRun: true` returns the plan (switches, preferences, protocol commands, per-field entries) without starting a browser.
+- **Resource limits:** `perf: { apply: true }` runs the browser inside a Windows Job Object limited to the profile's cores, memory and CPU rate. No admin rights are needed.
+- **Patched Chromium:** with `full: { build: 'devicelab-chromium' }` and the build's `executablePath`, the browser itself reports the profile's GPU and refuses values above its limits. See `research/gpu-dataset/chromium-patches/README.md` for building it.
+- **Browser commands:** the browser session is on `env.session` (protocol connection and probe results).
+
+### Lite mode: inside Node.js
+
+```ts
+import { launch } from 'devicelab';
+
+const env = await launch('example-win11-edge-rtx5070ti-1440p', { engine: 'lite' });
+const { page } = await env.newPage();
+await page.goto('<p>hello</p>');
+console.log(await page.evaluate(() => [screen.width, devicePixelRatio, navigator.hardwareConcurrency]));
+await env.close();
+```
+
+- **What lite gives today (phase L1):**
+  - the profile's navigator, screen, `matchMedia`, Intl and `Date` time zone, and WebGL parameter values;
+  - built-ins and `CSS.supports()` gated per browser version;
+  - a virtual clock (`clock: 'virtual'`).
+- **Not yet:** CSS layout, painting and rendering. The report marks these `unsupported`.
+- **How to select it:** lite runs only through the `engine: 'lite'` launch option for now.
+
+## 4. Read the applied report
+
+Every field in the report has a status. A status is `exact` only when the session read the value back and it matched.
+
+| Status | Meaning |
+|---|---|
+| `exact` | Applied and confirmed by read-back |
+| `close` | Within the stated tolerance |
+| `reported` | The page sees the value, but nothing enforces it |
+| `approximate` | Applied with a known difference; the `reason` says why (for example `version-mismatch` or `browser-modified`) |
+| `simulated` | Provided by a stand-in (for example fake media devices) |
+| `unsupported` | Not applied, with a reason |
+
+Values from inferred data are additionally labelled `predicted`, never measured.
+
+## 5. Other commands
+
+```bash
+node packages/cli/dist/bin.js launch example-win11-edge-rtx5070ti-1440p --dry-run
+node packages/cli/dist/bin.js compare research/gpu-dataset/reference/captures --profile example-win11-edge-rtx5070ti-1440p
+node packages/cli/dist/bin.js perf plan example-win11-edge-rtx5070ti-1440p-full
+node packages/cli/dist/bin.js perf calibrate --quick
+node packages/cli/dist/bin.js netlab list
+node packages/cli/dist/bin.js netlab run alpn-negotiation
+```
+
+## 6. Real-browser tests
+
+They are opt-in, so normal test runs stay fast:
+
+```bash
+DEVICELAB_E2E=1 pnpm --filter devicelab exec vitest run test/e2e-real-browsers.test.ts
+```
+
+They use the installed Edge and Brave, and the patched Chromium if it is built. Each launch uses a fresh temporary profile that is removed afterwards.

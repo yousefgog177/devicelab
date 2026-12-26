@@ -1,0 +1,32 @@
+{
+  "$schema": "../../packages/schema/json-schema/profile.schema.json",
+  "id": "ubuntu-24-04-gecko-base",
+  "description": "Base profile: Ubuntu 24.04 with the fonts and Gecko theme parts of that release, Firefox 162, en-US. Not a device profile: it has no GPU, CPU or display part. The OS, fonts and theme parts are preview data generated from research (font inventory and theme appearance values still need the harvest probe); the browser part is a draft built from research/browsers/firefox.md and gecko-prefs.json.",
+  "tags": [
+    "linux",
+    "base"
+  ],
+  "browser": {
+    "ref": "browser/firefox",
+    "settings": {
+      "memorySaver": "off"
+    }
+  },
+  "os": {
+    "ref": "os/ubuntu-24-04"
+  },
+  "fonts": {
+    "ref": "fonts/ubuntu-24-04"
+  },
+  "theme": {
+    "ref": "theme/ubuntu-24-04-gecko"
+  },
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "provenance": {
+    "browser.settings.memorySaver": {
+      "record": "research/browsers/gecko-prefs.json#browser.tabs.unloadOnLowMemory",
+      "note": "Firefox 162 default on release-linux-x64: browser.tabs.unloadOnLowMemory = false (firefox.js:1256), the gecko mechanism for this field (research/emulation-support.json); set here because the value differs per OS"
+    }
+  }
+}

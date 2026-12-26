@@ -20,8 +20,11 @@ function keyWith(part: { provenance: Record<string, { provenance: string }> }, l
 }
 
 describe('GpuPart accepts the generated dataset parts as they are', () => {
-  it('finds the four parts', () => {
+  it('finds the generated parts', () => {
     expect(files.sort()).toEqual([
+      'amd-radeon-rx-7600.json',
+      'intel-arc-graphics-mtl.json',
+      'intel-iris-xe-tgl-gt2.json',
       'nvidia-rtx-5060-ti.json',
       'nvidia-rtx-5070-ti.json',
       'nvidia-rtx-5070.json',

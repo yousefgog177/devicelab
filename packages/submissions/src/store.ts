@@ -13,9 +13,15 @@
  * Deletion goes through ReviewQueue.remove, never through the queue files: a pending submission is removed as asked,
  * a decided (approved or rejected) one only with a stated reason ({@link WITHDRAWN_REASON}, {@link RETENTION_PURGE}).
  */
-import { existsSync, utimesSync } from 'node:fs';
+import { existsSync, readdirSync, utimesSync } from 'node:fs';
 import { join } from 'node:path';
-import { type QueueEntry, type QueueState, type RemoveOptions, ReviewQueue } from '@devicelab/data-pipeline';
+import {
+  QUEUE_STATES,
+  type QueueEntry,
+  type QueueState,
+  type RemoveOptions,
+  ReviewQueue,
+} from '@devicelab/data-pipeline';
 import type { SourceRecord } from '@devicelab/schema';
 import type { GroupKey } from './group.js';
 import { dateMidnight, isRecord, sameDigest, sha256Hex } from './util.js';
@@ -131,6 +137,16 @@ export class SubmissionStore {
       .filter((e) => e.id.startsWith('rec-sub-'))
       .map(toRaw)
       .filter((x): x is RawSubmission => x !== undefined);
+  }
+
+  /** Number of stored raw submissions (file names only; nothing is parsed). */
+  count(state?: QueueState): number {
+    let n = 0;
+    for (const st of state ? [state] : QUEUE_STATES) {
+      const dir = join(this.queueDir, st);
+      if (existsSync(dir)) n += readdirSync(dir).filter((f) => f.startsWith('rec-sub-') && f.endsWith('.json')).length;
+    }
+    return n;
   }
 
   /**

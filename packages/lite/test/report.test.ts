@@ -1,6 +1,6 @@
 import { AppliedReport, fidelityOf, reportEntryIssues } from '@devicelab/schema';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createLiteSession, type LiteAppliedReport, type LiteSession } from '../src/index.js';
+import { createLiteSession, type LiteAppliedReport, type LiteSession, plannedEntries } from '../src/index.js';
 import { targetProfile } from './fixtures.js';
 
 let session: LiteSession;
@@ -113,5 +113,22 @@ describe('applied report (ADR 0010)', () => {
     const s = await createLiteSession(await targetProfile(), { hostTimeZone: 'America/New_York' });
     expect(s.report().entries.timezone).toMatchObject({ status: 'exact', verifiedBy: ['probe'] });
     await s.close();
+  });
+});
+
+describe('plannedEntries (a dry run, before any page exists)', () => {
+  it('has one entry per plan field with its expected status, and nothing exact without a read-back', async () => {
+    const planned = plannedEntries(session.profile, session.platform);
+    const fields = new Set(session.platform.plan.map((e) => e.field));
+    expect(Object.keys(planned).sort()).toEqual([...fields].sort());
+    for (const [field, e] of Object.entries(planned)) {
+      expect(reportEntryIssues(e), field).toEqual([]);
+      expect(e.status, field).not.toBe('exact');
+      expect(e.evidence, field).toBeUndefined();
+      expect(e.fidelity, field).toBe(fidelityOf(e.status, e.basis));
+      // The session's report keeps the same expectation for every planned field.
+      expect(report.entries[field]?.expected, field).toBe(e.expected);
+      if (e.expected === 'exact') expect(e).toMatchObject({ status: 'approximate', reason: { code: 'no-evidence' } });
+    }
   });
 });

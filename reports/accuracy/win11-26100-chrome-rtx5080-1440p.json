@@ -1,0 +1,30 @@
+{
+  "kind": "devicelab-accuracy-report",
+  "schemaVersion": "1",
+  "weightsVersion": "plans/08@draft",
+  "profile": {
+    "id": "win11-26100-chrome-rtx5080-1440p",
+    "browser": "chrome",
+    "gpu": {
+      "ref": "gpu/nvidia-rtx-5080",
+      "record": "gpurec-nvidia-rtx-5080-inferred-from-rtx-5070-ti",
+      "recordClass": "inferred",
+      "name": "NVIDIA GeForce RTX 5080"
+    }
+  },
+  "status": "no-evidence",
+  "reason": "no usable capture on a NVIDIA GeForce RTX 5080 host (2 capture(s) not used, listed with the reason); the gpurec-nvidia-rtx-5080-inferred-from-rtx-5070-ti record is inferred",
+  "evaluations": [],
+  "notUsed": [
+    {
+      "captureId": "cap-2026-12-25-nvidia-2c02-chromium159-d3d11-033630",
+      "set": "patched",
+      "reason": "devicelab Chromium presented this card on a host with another card (0x2c05): no real device of this model was measured"
+    },
+    {
+      "captureId": "cap-2026-12-25-nvidia-2c02-chromium159-d3d11-034922",
+      "set": "patched",
+      "reason": "devicelab Chromium presented this card on a host with another card (0x2c05): no real device of this model was measured"
+    }
+  ]
+}

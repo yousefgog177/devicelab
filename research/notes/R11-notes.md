@@ -1,4 +1,4 @@
-# R11 notes (research sub-agent, first pass 2026-12-20)
+# R11 notes (first pass, 2026-12-20)
 
 ## What was searched and fetched
 - **Chromium 159.0.8154.112** (GitHub mirror raw): `third_party/blink/renderer/core/scheduler/dom_timer.cc` (the file lives under `core/scheduler`, not `core/frame`); `core/timing/time_clamper.{h,cc}`; `platform/scheduler/main_thread/{page_scheduler_impl.{h,cc},frame_scheduler_impl.cc,main_thread_scheduler_impl.cc}`; `platform/scheduler/common/features.{h,cc}`; `third_party/blink/common/features.cc`; `base/task/task_features.{h,cc}`; `base/message_loop/message_pump.cc`; `content/child/runtime_features.cc`; `content/public/common/content_{switches,features}.cc`; `components/viz/common/features.cc` (nothing timer-relevant was found there).

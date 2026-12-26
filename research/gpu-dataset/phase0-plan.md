@@ -237,6 +237,8 @@ All downloads for this plan are in `.cache/sources/gpu-dataset/2026-12-20/`. Ear
 | `R-VIDEO-GEN` | WebCodecs support answers | Same NVDEC/NVENC (or VCN, or Intel media) generation as the anchor, from the vendor matrix | 0.8 |
 | `R-VIDEO-HOSTDEP` | MediaCapabilities `smooth`/`powerEfficient` | Carried over; these also depend on the perf-history database | 0.5 |
 | `R-PUBLIC-DIRECT` (implicit) | Spec facts, PCI ids, Dawn vendor and architecture | Not inference: labelled `public` | 0.9 for vendor, dataset or source; 0.75 for secondary sources |
+| `R-XVENDOR-D3D11-FL` | WebGL 1/2 parameters, extensions, precision formats and context attributes (Windows D3D11) of a card whose vendor and architecture have no measured card | Copy from the measured anchor of another vendor only where ANGLE's `d3d11::GenerateCaps` derives the value from the D3D feature level alone (`renderer11_utils.cpp` 1111-1285, identical for feature levels 11_1 to 12_1) and no vendor-keyed ANGLE D3D11 feature of the target changes it (2118-2235). The NVIDIA-only `skipVSConstantRegisterZero` is undone (vertex uniform vectors +1, components +4). Per-format answers (`MAX_SAMPLES`, `SAMPLES`, `SAMPLE_BUFFERS`, renderbuffer sample counts, format table) are left out. Evidence: WARP and NVIDIA differ in 4 of 47 parameters, all explained by those two exceptions (identity study §6). Feature level 11_1 or higher assumed | 0.4 |
+| `R-WEBGPU-TIER-INVARIANT` | WebGPU limits of a card whose vendor and architecture have no measured card | Only limits whose value is the same in every non-compat Dawn tier (`research/hardware/webgpu-tiers.json`): Chromium reports tier values only, so any core adapter reports that value. Limits whose value depends on the tier are left out | 0.45 |
 
 **Not inferred.** Native host measurements (nvidia-smi clocks and memory, Vulkan driver info), the anchor's own measurement statistics (`perf.*.distribution`) and anything that needs a capture of the exact card for the reported tier. The latter includes byte-exact pixels for a `hardware`-tier claim (identity study §8).
 
@@ -642,6 +644,8 @@ submitted ─▶ quarantined ─▶ corroborated ─▶ reviewed ─▶ accepted
 | `research/gpu-dataset/public-inputs/nvidia-blackwell-desktop.json` | Hand-transcribed public facts with citations |
 | `research/gpu-dataset/records/nvidia-blackwell-pilot.json` | 1 measured-pilot + 3 inferred records |
 | `tools/collectors/gpu-dataset/build-records.mjs`, `validate.mjs` | Record builder (inference rules) and ajv validator |
+| `research/gpu-dataset/records/{intel-gen12lp,intel-xe-lpg,amd-rdna3}-inferred.json` | Inferred records (public + cross-vendor inferred, no measurement) for the Iris Xe (Tiger Lake GT2), the Arc Graphics iGPU (Meteor Lake) and the Radeon RX 7600, anchored on the RTX 5070 Ti reference record |
+| `tools/collectors/gpu-dataset/build-records-xvendor.mjs` | Builder of those records (`R-BROWSER-CONST`, `R-RENDERER-TEMPLATE`, `R-XVENDOR-D3D11-FL`, `R-WEBGPU-TIER-INVARIANT`); `--check` compares without writing |
 | `.cache/sources/gpu-dataset/2026-12-20/` | Downloaded sources: Steam survey and legal pages, gpuinfo about pages, Blender Open Data download page, NVIDIA compare page and terms, Wikipedia RTX 50 page, AWS EC2 Mac and Azure NVads V710 pages, and the Chromium, ANGLE and Dawn LICENSE files |
 
 **Re-run.**
@@ -649,5 +653,6 @@ submitted ─▶ quarantined ─▶ corroborated ─▶ reviewed ─▶ accepted
 ```bash
 node research/gpu-dataset/capture-kit/run-cdp.mjs --exe "<browser exe>" --browser edge --native
 node tools/collectors/gpu-dataset/build-records.mjs
+node tools/collectors/gpu-dataset/build-records-xvendor.mjs
 node tools/collectors/gpu-dataset/validate.mjs
 ```

@@ -100,7 +100,10 @@ export interface CalibrationRecord {
   /** Weighted geometric mean of the category medians (ADR 0005 A6 weights). */
   combined: { score: number; ci95: [number, number] };
   workloads: Record<string, WorkloadResult>;
-  /** Host CPU busy share (all logical processors, 0..1) sampled just before and just after the suite. */
+  /**
+   * Host CPU busy share (all logical processors, 0..1): `busyBefore` over the second before the browser starts
+   * (competing load), `busyAfter` over half a second after the suite, with the browser idle.
+   */
   load: { busyBefore: number; busyAfter: number };
   measuredPasses: number;
   durationMs: number;

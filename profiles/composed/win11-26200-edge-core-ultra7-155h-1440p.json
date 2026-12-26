@@ -2,13 +2,13 @@
   "$schema": "../../packages/schema/json-schema/profile.schema.json",
   "id": "win11-26200-edge-core-ultra7-155h-1440p",
   "extends": "win11-26200-chromium-base",
-  "description": "Windows 11 build 26200, Microsoft Edge, Intel Core Ultra 7 155H laptop (CPU part: vendor-stated values), 2560x1440 at 125%. INCOMPLETE: the integrated GPU part (intel-arc-graphics-mtl) does not exist in profiles/parts, so the profile has no GPU section and the host GPU is not replaced; memory values come from the host; the browser part is a hand-written example with no version data.",
+  "description": "Windows 11 build 26200, Microsoft Edge, Intel Core Ultra 7 155H laptop (CPU part: vendor-stated values), Intel Arc Graphics integrated GPU (INFERRED GPU part intel-arc-graphics-mtl: PCI ids and WebGPU vendor and architecture are public; D3D11 WebGL caps and tier-invariant WebGPU limits are low-confidence cross-vendor predictions from the measured NVIDIA RTX 5070 Ti record; no capture of this GPU exists), 2560x1440 at 125%. Missing: the GPU part has no unmasked WebGL renderer string, driver version, GPU decisions, WebGPU features or video answers, so those are synthesised or follow the host; memory values come from the host; the browser part is a hand-written example with no version data.",
   "tags": [
     "windows",
     "desktop",
     "m1",
     "intel-laptop",
-    "gpu-missing"
+    "gpu-inferred"
   ],
   "browser": {
     "ref": "browser/edge"
@@ -16,7 +16,22 @@
   "cpu": {
     "ref": "cpu/intel-core-ultra-7-155h"
   },
+  "gpu": {
+    "ref": "gpu/intel-arc-graphics-mtl",
+    "backend": "d3d11",
+    "formFactor": "integrated"
+  },
   "display": {
     "ref": "display/1440p-125pct-generated"
+  },
+  "provenance": {
+    "gpu.backend": {
+      "record": "profiles/parts/gpu/intel-arc-graphics-mtl.json#meta.context.backends",
+      "note": "d3d11 (ANGLE) is the only backend the GPU part has WebGL data for"
+    },
+    "gpu.formFactor": {
+      "record": "research/gpu-dataset/records/intel-xe-lpg-inferred.json#gpurec-intel-arc-graphics-mtl-inferred-win11",
+      "note": "subject.formFactor of the dataset record (integrated GPU of the laptop CPU)"
+    }
   }
 }

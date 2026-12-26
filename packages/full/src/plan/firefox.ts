@@ -363,6 +363,26 @@ function planField(fp: FirefoxPlan, profile: FullProfile, field: string, request
     }
     case 'bidi': {
       const method = rec.name ?? '';
+      if (field === 'permissions.prompts') {
+        // How prompts are answered, not a permission named "prompts" (as in the Chromium planner): manual leaves
+        // Firefox's prompts as they are; accept/deny/dismiss are answered by the prompt handler as they open.
+        if (requested === 'manual') {
+          b.entry({ field, requested, mechanism: 'browser-default', via: 'browser-default', expected: 'exact' });
+        } else {
+          b.entry({
+            field,
+            requested,
+            mechanism: 'host',
+            via: 'instrumentation:prompt-handler',
+            expected: 'exact',
+            delegatedTo: '@devicelab/instrumentation',
+            note: 'prompts are answered as they open (needs-probe)',
+            dataStatus: ds,
+            sources,
+          });
+        }
+        return;
+      }
       if (field.startsWith('permissions.')) {
         const name = field.slice('permissions.'.length);
         fp.command(
@@ -517,8 +537,9 @@ function requestedFields(profile: FullProfile): { field: string; value: unknown 
   for (const field of [...names].sort()) {
     if (META_FIELDS.has(field) || field.startsWith('gpu.') || field.startsWith('os.')) continue;
     if (field === 'permissions.<name>') {
+      // `prompts` is its own field (permissions.prompts), planned once from its own record.
       for (const [name, state] of Object.entries(profile.permissions ?? {}))
-        out.push({ field: `permissions.${name}`, value: state });
+        if (name !== 'prompts') out.push({ field: `permissions.${name}`, value: state });
       continue;
     }
     if (field.includes('<')) continue;

@@ -3,12 +3,22 @@
  * (CPU throttle split, core confinement, memory limit, the Windows job object and the Linux cgroup scope, GPU clock
  * locks) and, for a GPU part whose values are inferred, the predicted GPU microbenchmark expectations. Everything is
  * data: no job object, scope or command is created or executed.
+ *
+ * `--calibration <file>` plans the CPU speed from a host calibration record (`devicelab perf calibrate`): the rate is
+ * `host score / target score` per category on the same benchmark, so it also needs the target CPU's scores
+ * (`--evidence <file>`, a `devicelab.cpu-evidence/1` document). Without target scores the CPU throttle stays
+ * `unsupported` / `no-evidence`: nothing is extrapolated from clocks or core counts. `--verification <file>` is the
+ * suite re-run under CDP throttling at the derived rate (`devicelab perf calibrate --throttle-rate <rate>`).
  */
 import { readdir, readFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import type { GpuPart } from '@devicelab/graphics';
 import {
+  type CalibratedRate,
+  type CalibrationRecord,
+  type CpuEvidence,
+  deriveCalibratedRate,
   type GpuClockPlan,
   type GpuDatasetRecord,
   type GpuVendor,
@@ -17,6 +27,8 @@ import {
   type PerfPlanEntry,
   type PredictedMetric,
   type ProfileResources,
+  parseCalibrationRecord,
+  parseCpuEvidence,
   planGpuClocks,
   planResources,
   predictGpuPerf,
@@ -28,10 +40,10 @@ import { parseHostGpu } from 'devicelab';
 import type { CliContext } from '../context.js';
 import { UsageError } from '../context.js';
 import { table } from '../format.js';
-import { type Command, intFlag, profileArgument, resolveForCommand, str } from './shared.js';
+import { type Command, intFlag, profileArgument, readJsonFile, resolveForCommand, str } from './shared.js';
 
 const usage =
-  'devicelab perf plan <profile> [--host-cores n] [--host-memory-gb n] [--host-gpu vendor:device[:driver]] [--json]';
+  'devicelab perf plan <profile> [--host-cores n] [--host-memory-gb n] [--host-gpu vendor:device[:driver]] [--calibration <record> [--evidence <target-scores>] [--verification <record>]] [--json]';
 
 /** Exponent share of the CPU rate given to CDP; the container quota applies the rest (perf `splitThrottle`). */
 export const CDP_SHARE = 0.5;
@@ -138,6 +150,62 @@ async function gpuPerf(ctx: CliContext, file: GpuPart | undefined): Promise<GpuP
   };
 }
 
+/** Reads a file flag (`--calibration`, `--evidence`, `--verification`): a usage error when given empty. */
+function fileFlag(values: Record<string, unknown>, name: string): string | undefined {
+  const v = values[name];
+  if (v === undefined) return undefined;
+  if (typeof v !== 'string' || v === '') throw new UsageError(`--${name} needs a file path`);
+  return v;
+}
+
+async function readRecord(ctx: CliContext, file: string, what: string): Promise<CalibrationRecord> {
+  return parseCalibrationRecord(await readJsonFile(path.resolve(ctx.cwd, file), what));
+}
+
+interface CalibrationInput {
+  file: string;
+  record: CalibrationRecord;
+  evidence?: { file: string; value: CpuEvidence };
+  verification?: { file: string; record: CalibrationRecord };
+}
+
+/** The profile's browser name and major version, for the record's browser check. */
+function profileBrowserOf(v: Obj, partFiles: Record<string, { data?: unknown } | undefined>) {
+  const section = isObj(v.browser) ? v.browser : {};
+  const ref = typeof section.ref === 'string' ? section.ref : undefined;
+  const part = ref && isObj(partFiles[ref]?.data) ? (partFiles[ref]?.data as Obj) : {};
+  const merged: Obj = { ...part, ...section };
+  const name = typeof merged.name === 'string' ? merged.name : undefined;
+  if (!name) return undefined;
+  const ver = typeof merged.version === 'string' || typeof merged.version === 'number' ? String(merged.version) : '';
+  const major = /^(\d+)/.exec(ver)?.[1];
+  return { name, ...(major ? { major: Number(major) } : {}) };
+}
+
+function calibrationLines(input: CalibrationInput, cal: CalibratedRate): string[] {
+  const r = input.record;
+  const f3 = (n: number) => n.toFixed(3);
+  const lines = [
+    `cpu calibration: record ${input.file} (${r.host.cpu}, ${r.browser.name} ${r.browser.version}, suite v${r.suite.version} scale ${r.suite.scale}, ${r.measuredPasses} runs, ${r.createdAt})`,
+    `  target scores: ${input.evidence ? `${input.evidence.file} (${input.evidence.value.cpu}, ${input.evidence.value.entries.length} entries)` : 'none'}; verification: ${input.verification ? input.verification.file : 'none'}`,
+  ];
+  if (cal.status === 'unsupported') {
+    lines.push(`  status unsupported (${cal.reason.code}: ${cal.reason.detail ?? ''})`);
+  } else {
+    lines.push(
+      `  status ${cal.status}: rate ${f3(cal.rate)}${cal.interval ? `, ${Math.round(cal.confidence * 100)}% CI [${f3(cal.interval[0])}, ${f3(cal.interval[1])}]` : ', no interval'}${cal.reason ? ` (${cal.reason.code}: ${cal.reason.detail ?? ''})` : ''}`,
+    );
+    for (const c of Object.values(cal.categories)) {
+      lines.push(
+        `  ${c.category}: rate ${f3(c.rate)}${c.interval ? ` [${f3(c.interval[0])}, ${f3(c.interval[1])}]` : ''} from ${c.benchmark} (${c.method}, ${c.basis}: ${c.source})`,
+      );
+    }
+    for (const n of cal.notes) lines.push(`  note: ${n}`);
+  }
+  for (const s of cal.skipped) lines.push(`  ${s.category}: no rate (${s.code}: ${s.detail})`);
+  return lines;
+}
+
 function entryLine(e: PerfPlanEntry): string[] {
   const applied = e.applied === undefined ? '' : ` -> ${JSON.stringify(e.applied)}`;
   const why = e.reason ? ` (${e.reason.code}${e.reason.detail ? `: ${e.reason.detail}` : ''})` : '';
@@ -154,6 +222,9 @@ export const perfPlan: Command = {
     'host-cores': { type: 'string' },
     'host-memory-gb': { type: 'string' },
     'host-gpu': { type: 'string' },
+    calibration: { type: 'string' },
+    evidence: { type: 'string' },
+    verification: { type: 'string' },
   },
   async run(ctx, args, values) {
     const id = await profileArgument(ctx, args, values, usage);
@@ -162,6 +233,12 @@ export const perfPlan: Command = {
       positiveNumber(values['host-memory-gb'], 'host-memory-gb') ?? Math.round((os.totalmem() / GIB) * 10) / 10;
     const hostGpuSpec = str(values['host-gpu']);
     const hostGpu = hostGpuSpec === undefined ? undefined : parseHostGpu(hostGpuSpec);
+    const calFile = fileFlag(values, 'calibration');
+    const evidenceFile = fileFlag(values, 'evidence');
+    const verificationFile = fileFlag(values, 'verification');
+    if (!calFile && (evidenceFile || verificationFile)) {
+      throw new UsageError('--evidence and --verification go with --calibration <record>');
+    }
 
     const res = await resolveForCommand(ctx, id);
     const v = res.value as unknown as Obj;
@@ -175,13 +252,56 @@ export const perfPlan: Command = {
     const performance = isObj(v.performance) ? v.performance : {};
     const notes: string[] = [];
 
-    // CPU speed: a fixed rate is planned as is; `calibrated` needs a calibration record this command does not have.
+    // CPU speed: a fixed rate is planned as is; `calibrated` needs a calibration record (--calibration).
     const throttle = performance.cpuThrottle;
+    const cpuPartId = cpuRef?.replace(/^cpu\//, '');
+    let calInput: CalibrationInput | undefined;
+    let calibration: CalibratedRate | undefined;
+    if (calFile) {
+      calInput = { file: calFile, record: await readRecord(ctx, calFile, 'calibration record') };
+      if (evidenceFile) {
+        const value = parseCpuEvidence(await readJsonFile(path.resolve(ctx.cwd, evidenceFile), 'CPU evidence'));
+        if (cpuPartId !== undefined && value.cpu !== cpuPartId) {
+          throw new UsageError(`--evidence is for CPU ${value.cpu}, the profile's CPU part is ${cpuPartId}`);
+        }
+        calInput.evidence = { file: evidenceFile, value };
+      }
+      if (verificationFile) {
+        calInput.verification = {
+          file: verificationFile,
+          record: await readRecord(ctx, verificationFile, 'verification record'),
+        };
+      }
+      const profileBrowser = profileBrowserOf(v, partFiles);
+      calibration = deriveCalibratedRate(
+        calInput.record,
+        calInput.evidence?.value ?? { schema: 'devicelab.cpu-evidence/1', cpu: cpuPartId ?? 'unknown', entries: [] },
+        {
+          ...(calInput.verification ? { verification: calInput.verification.record } : {}),
+          ...(profileBrowser ? { profileBrowser } : {}),
+        },
+      );
+    }
     let cpuMode: ProfileResources['cpu'];
     let split: ThrottleSplit | undefined;
+    let splitRate: number | undefined;
     if (typeof throttle === 'number') {
+      splitRate = throttle;
       cpuMode = { mode: 'rate', rate: throttle };
       split = splitThrottle(throttle, CDP_SHARE);
+      if (calibration)
+        notes.push(`profile fixes performance.cpuThrottle at ${throttle}: the calibration is shown, not applied`);
+    } else if (calibration && calInput) {
+      cpuMode = { mode: 'calibrated', calibration, calibrationRecord: calInput.file };
+      if (calibration.status !== 'unsupported' && calibration.rate >= 1) {
+        splitRate = calibration.rate;
+        split = splitThrottle(calibration.rate, CDP_SHARE);
+      }
+      if (throttle !== 'calibrated') {
+        notes.push(
+          `profile sets performance.cpuThrottle ${throttle === undefined ? '(unset)' : String(throttle)}; --calibration plans it as calibrated`,
+        );
+      }
     } else if (throttle === 'calibrated') {
       cpuMode = { mode: 'calibrated' };
       notes.push('performance.cpuThrottle is calibrated: the rate comes from a calibration run on the host');
@@ -263,7 +383,17 @@ export const perfPlan: Command = {
         executed: false,
         host,
         resources: resources ?? null,
-        cpuThrottle: split ? { rate: throttle, cdpShare: CDP_SHARE, ...split } : null,
+        cpuThrottle: split ? { rate: splitRate, cdpShare: CDP_SHARE, ...split } : null,
+        calibration:
+          calInput && calibration
+            ? {
+                record: calInput.file,
+                evidence: calInput.evidence?.file ?? null,
+                verification: calInput.verification?.file ?? null,
+                applied: typeof throttle !== 'number',
+                derived: calibration,
+              }
+            : null,
         plans: { windows: plans.windows ?? null, linux: plans.linux ?? null },
         gpuClocks: clocks
           ? {
@@ -290,9 +420,15 @@ export const perfPlan: Command = {
         `memory: ${enforceGB === undefined ? 'no limit (memory.enforceGB not set)' : `${enforceGB} GB hard limit`}`,
       );
     }
+    if (calInput && calibration) lines.push(...calibrationLines(calInput, calibration));
     if (split) {
+      const shown = typeof throttle === 'number' ? String(throttle) : `calibrated ${(splitRate ?? 0).toFixed(3)}`;
       lines.push(
-        `cpu throttle: rate ${String(throttle)} = quota x${split.quotaRate.toFixed(3)} * CDP x${split.cdpRate.toFixed(3)} (CDP share ${CDP_SHARE})`,
+        `cpu throttle: rate ${shown} = quota x${split.quotaRate.toFixed(3)} * CDP x${split.cdpRate.toFixed(3)} (CDP share ${CDP_SHARE})`,
+      );
+    } else if (cpuMode?.mode === 'calibrated' && calibration) {
+      lines.push(
+        `cpu throttle: calibrated, ${calibration.status === 'unsupported' ? `unsupported (${calibration.reason.code})` : `host slower than the target (rate ${calibration.rate.toFixed(3)} < 1): not throttled`}`,
       );
     } else {
       lines.push(`cpu throttle: ${throttle === undefined ? 'none' : String(throttle)}`);

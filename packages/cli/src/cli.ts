@@ -20,7 +20,9 @@ import { launchCommand } from './commands/launch.js';
 import { netlabList, netlabRun } from './commands/netlab.js';
 import { partShow, partWhereUsed } from './commands/part.js';
 import { perfPlan } from './commands/perf.js';
+import { perfCalibrate } from './commands/perf-calibrate.js';
 import { profileCheck, profileMatrix, profileResolve, profileShow } from './commands/profile.js';
+import { reportAccuracyCommand, reportParityCommand } from './commands/report.js';
 import type { Command, Values } from './commands/shared.js';
 import { CliContext, type CliDeps, type CliIo, UsageError } from './context.js';
 
@@ -36,8 +38,11 @@ export const COMMANDS: readonly Command[] = [
   browsersList,
   compareCommand,
   perfPlan,
+  perfCalibrate,
   netlabList,
   netlabRun,
+  reportParityCommand,
+  reportAccuracyCommand,
 ];
 
 const GLOBAL_OPTIONS: ParseArgsOptionsConfig = {

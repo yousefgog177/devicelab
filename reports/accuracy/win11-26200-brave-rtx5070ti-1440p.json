@@ -1,0 +1,1438 @@
+{
+  "kind": "devicelab-accuracy-report",
+  "schemaVersion": "1",
+  "weightsVersion": "plans/08@draft",
+  "profile": {
+    "id": "win11-26200-brave-rtx5070ti-1440p",
+    "browser": "brave",
+    "gpu": {
+      "ref": "gpu/nvidia-rtx-5070-ti",
+      "record": "gpurec-nvidia-rtx-5070-ti-reference-win11",
+      "recordClass": "measured-reference",
+      "name": "NVIDIA GeForce RTX 5070 Ti"
+    }
+  },
+  "status": "scored",
+  "evaluations": [
+    {
+      "id": "profile-vs-device",
+      "description": "the profile's browser, unmodified, on a card of the profile's GPU model, compared with the profile's values: does the profile say what the real device shows",
+      "captures": [
+        {
+          "captureId": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042205",
+          "set": "reference",
+          "browser": "brave",
+          "browserVersion": "159.0.8154.113",
+          "kit": "0.2.2"
+        },
+        {
+          "captureId": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042219",
+          "set": "reference",
+          "browser": "brave",
+          "browserVersion": "159.0.8154.113",
+          "kit": "0.2.2"
+        },
+        {
+          "captureId": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042236",
+          "set": "reference",
+          "browser": "brave",
+          "browserVersion": "159.0.8154.113",
+          "kit": "0.2.2"
+        }
+      ],
+      "score": null,
+      "partialScore": 86.22,
+      "publishable": false,
+      "status": "incomplete",
+      "incompleteAreas": [
+        "layout",
+        "apis",
+        "graphics",
+        "text",
+        "network",
+        "performance",
+        "consistency"
+      ],
+      "areas": [
+        {
+          "area": "layout",
+          "weight": 0.2,
+          "measured": false,
+          "checks": 0,
+          "passed": 0,
+          "score": null,
+          "interval": null,
+          "gpuFieldCoverage": null,
+          "basis": "not measured: no layout pages captured on real devices"
+        },
+        {
+          "area": "apis",
+          "weight": 0.2,
+          "measured": true,
+          "checks": 465,
+          "passed": 443,
+          "score": 0.9527,
+          "interval": {
+            "lower": 0.9294,
+            "upper": 0.9686
+          },
+          "gpuFieldCoverage": 1,
+          "basis": "GPU layers A (WebGL/WebGPU values), C (decision lists) and E (media support answers), one check per capture x field"
+        },
+        {
+          "area": "graphics",
+          "weight": 0.15,
+          "measured": true,
+          "checks": 117,
+          "passed": 102,
+          "score": 0.8718,
+          "interval": {
+            "lower": 0.7992,
+            "upper": 0.9207
+          },
+          "gpuFieldCoverage": 1,
+          "basis": "GPU layers B (numeric probe hashes) and render (scene hashes), one check per capture x field"
+        },
+        {
+          "area": "text",
+          "weight": 0.15,
+          "measured": false,
+          "checks": 0,
+          "passed": 0,
+          "score": null,
+          "interval": null,
+          "gpuFieldCoverage": null,
+          "basis": "not measured: no typography pages captured on real devices"
+        },
+        {
+          "area": "network",
+          "weight": 0.1,
+          "measured": false,
+          "checks": 0,
+          "passed": 0,
+          "score": null,
+          "interval": null,
+          "gpuFieldCoverage": null,
+          "basis": "not measured: no network lab runs against the real browser"
+        },
+        {
+          "area": "performance",
+          "weight": 0.1,
+          "measured": true,
+          "checks": 15,
+          "passed": 10,
+          "score": 0.6667,
+          "interval": {
+            "lower": 0.4171,
+            "upper": 0.8482
+          },
+          "gpuFieldCoverage": 1,
+          "basis": "GPU layer D microbenchmarks within ±15% of the reference measurement, one check per capture x field"
+        },
+        {
+          "area": "consistency",
+          "weight": 0.1,
+          "measured": false,
+          "checks": 0,
+          "passed": 0,
+          "score": null,
+          "interval": null,
+          "gpuFieldCoverage": null,
+          "basis": "not measured: rules-engine findings are not wired as accuracy checks yet"
+        }
+      ],
+      "leftOut": {
+        "inferred": 0,
+        "informational": 0,
+        "notComparable": 345
+      },
+      "layers": [
+        {
+          "layer": "A",
+          "metric": "share of queried values exactly equal",
+          "value": 0.9632,
+          "target": 1,
+          "compared": 435,
+          "level": "close",
+          "jaccardMean": 1,
+          "reason": "sub-score 0.9632 below 1"
+        },
+        {
+          "layer": "B",
+          "metric": "share of numeric probes bit-exact (output hashes)",
+          "value": 1,
+          "target": null,
+          "compared": 69,
+          "level": "exact"
+        },
+        {
+          "layer": "render",
+          "metric": "share of reference scenes with identical hashes (plan 06 L2 metric set later)",
+          "value": 0.6875,
+          "target": null,
+          "compared": 48,
+          "level": "close",
+          "reason": "sub-score 0.6875 below 1"
+        },
+        {
+          "layer": "C",
+          "metric": "agreement of the active workaround and feature-status lists",
+          "value": 1,
+          "target": 1,
+          "compared": 15,
+          "level": "exact",
+          "jaccardMean": 1
+        },
+        {
+          "layer": "D",
+          "metric": "per-microbenchmark relative error (MAPE, worst case)",
+          "value": null,
+          "target": null,
+          "compared": 15,
+          "level": "close",
+          "mape": 0.4484,
+          "worstRelativeError": 4.2339,
+          "worstField": "perf.webgl.drawCallUs",
+          "reason": "worst relative error 4.2339 above 0.15"
+        },
+        {
+          "layer": "E",
+          "metric": "agreement of support answers",
+          "value": 0.6,
+          "target": 1,
+          "compared": 15,
+          "level": "close",
+          "reason": "sub-score 0.6 below 1"
+        }
+      ],
+      "totals": {
+        "checks": 597,
+        "passed": 555,
+        "failed": 42
+      },
+      "failures": [
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042205#media.encodingInfo",
+          "area": "apis",
+          "layer": "E",
+          "status": "mismatch",
+          "expected": {
+            "record:av1@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "record:h264@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "record:vp9@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "webrtc:av1@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:h264@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:hevc@1080p30": {
+              "powerEfficient": false,
+              "smooth": false,
+              "supported": false
+            },
+            "webrtc:vp8@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:vp9@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            }
+          },
+          "actual": {
+            "record:av1@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "record:h264@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "record:vp9@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "webrtc:av1@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:h264@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:hevc@1080p30": {
+              "powerEfficient": true,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:vp8@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:vp9@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            }
+          },
+          "reason": "differing keys: webrtc:hevc@1080p30"
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042205#media.videoEncoderConfig",
+          "area": "apis",
+          "layer": "E",
+          "status": "mismatch",
+          "expected": {
+            "av1:prefer-hardware": true,
+            "av1:prefer-software": true,
+            "h264:prefer-hardware": true,
+            "h264:prefer-software": true,
+            "hevc:prefer-hardware": false,
+            "hevc:prefer-software": false,
+            "vp9:prefer-hardware": false,
+            "vp9:prefer-software": true
+          },
+          "actual": {
+            "av1:prefer-hardware": true,
+            "av1:prefer-software": true,
+            "h264:prefer-hardware": true,
+            "h264:prefer-software": true,
+            "hevc:prefer-hardware": true,
+            "hevc:prefer-software": false,
+            "vp9:prefer-hardware": false,
+            "vp9:prefer-software": true
+          },
+          "reason": "differing keys: hevc:prefer-hardware"
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042205#perf.webgl.shaderCompileMs",
+          "area": "performance",
+          "layer": "D",
+          "status": "mismatch",
+          "expected": 4.692,
+          "actual": 12.235,
+          "reason": "relative error 1.6076"
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042205#perf.webgpu.copyBandwidthGBs",
+          "area": "performance",
+          "layer": "D",
+          "status": "mismatch",
+          "expected": 753.069,
+          "actual": 616.1791,
+          "reason": "relative error 0.1818"
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042205#render.canvas2d-images-filters.smoothing-and-filters",
+          "area": "graphics",
+          "layer": "render",
+          "status": "mismatch",
+          "expected": {
+            "sha256": "c0b4b6768c57a4dc3fcd364d2ec9c1979c0da6e0fa83aad5d29ee30c190b28d6"
+          },
+          "actual": {
+            "sha256": "0917638435b7c88341a9fb7c3f15662f97a8410df7a1311ff01af57f0b38dcb2"
+          }
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042205#render.canvas2d-p3.p3-swatches",
+          "area": "graphics",
+          "layer": "render",
+          "status": "mismatch",
+          "expected": {
+            "sha256": "7d52238d8a497340ed6462e0a36f1dbc22f08d63aa1b29eedf7729c615981e80"
+          },
+          "actual": {
+            "sha256": "d822127e2e40c88b28768f03c018c618614d3113630e6aae48fda0b6789673a0"
+          }
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042205#render.canvas2d-paths",
+          "area": "graphics",
+          "layer": "render",
+          "status": "mismatch",
+          "expected": {
+            "sha256": "75057e01b312c54b80c06be642588acfb80a4f6d699f995afae8bca65592f539"
+          },
+          "actual": {
+            "sha256": "6ee67e2ed0ad68f65939af98d45a5cc007568465a6ca63573df609b1043a9495"
+          }
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042205#render.color-gradients-banding.canvas2d-gradients",
+          "area": "graphics",
+          "layer": "render",
+          "status": "mismatch",
+          "expected": {
+            "sha256": "f22ba51b6ca1c9bfe75ff185ee86178d7b764b2486081b0ed6d524af6dbd2814"
+          },
+          "actual": {
+            "sha256": "1591c73719c4fd9a2e3fdf0ec403803c03d4a56b584f95ef4fd98611844bd50e"
+          }
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042205#render.compositing-blend-modes.canvas2d-composite-ops",
+          "area": "graphics",
+          "layer": "render",
+          "status": "mismatch",
+          "expected": {
+            "sha256": "d3d2336fc1925daee75fe5bc1658b2a50e74acb49aafbf7423d750732a560a11"
+          },
+          "actual": {
+            "sha256": "402814b3ad03059b96ddf9da339aa769f7df98aee64d4c0f79308b7f8bdefcea"
+          }
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042205#webgl2.params.MAX_COMBINED_UNIFORM_BLOCKS",
+          "area": "apis",
+          "layer": "A",
+          "status": "lower",
+          "expected": 24,
+          "actual": 23
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042205#webgl2.params.MAX_FRAGMENT_UNIFORM_COMPONENTS",
+          "area": "apis",
+          "layer": "A",
+          "status": "lower",
+          "expected": 4096,
+          "actual": 4095
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042205#webgl2.params.MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS",
+          "area": "apis",
+          "layer": "A",
+          "status": "lower",
+          "expected": 120,
+          "actual": 119
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042205#webgl2.params.MAX_VARYING_COMPONENTS",
+          "area": "apis",
+          "layer": "A",
+          "status": "lower",
+          "expected": 120,
+          "actual": 119
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042205#webgl2.params.MAX_VERTEX_OUTPUT_COMPONENTS",
+          "area": "apis",
+          "layer": "A",
+          "status": "lower",
+          "expected": 120,
+          "actual": 119
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042219#media.encodingInfo",
+          "area": "apis",
+          "layer": "E",
+          "status": "mismatch",
+          "expected": {
+            "record:av1@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "record:h264@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "record:vp9@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "webrtc:av1@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:h264@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:hevc@1080p30": {
+              "powerEfficient": false,
+              "smooth": false,
+              "supported": false
+            },
+            "webrtc:vp8@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:vp9@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            }
+          },
+          "actual": {
+            "record:av1@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "record:h264@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "record:vp9@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "webrtc:av1@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:h264@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:hevc@1080p30": {
+              "powerEfficient": true,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:vp8@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:vp9@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            }
+          },
+          "reason": "differing keys: webrtc:hevc@1080p30"
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042219#media.videoEncoderConfig",
+          "area": "apis",
+          "layer": "E",
+          "status": "mismatch",
+          "expected": {
+            "av1:prefer-hardware": true,
+            "av1:prefer-software": true,
+            "h264:prefer-hardware": true,
+            "h264:prefer-software": true,
+            "hevc:prefer-hardware": false,
+            "hevc:prefer-software": false,
+            "vp9:prefer-hardware": false,
+            "vp9:prefer-software": true
+          },
+          "actual": {
+            "av1:prefer-hardware": true,
+            "av1:prefer-software": true,
+            "h264:prefer-hardware": true,
+            "h264:prefer-software": true,
+            "hevc:prefer-hardware": true,
+            "hevc:prefer-software": false,
+            "vp9:prefer-hardware": false,
+            "vp9:prefer-software": true
+          },
+          "reason": "differing keys: hevc:prefer-hardware"
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042219#perf.webgl.drawCallUs",
+          "area": "performance",
+          "layer": "D",
+          "status": "mismatch",
+          "expected": 0.112,
+          "actual": 0.1358,
+          "reason": "relative error 0.2125"
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042219#perf.webgpu.copyBandwidthGBs",
+          "area": "performance",
+          "layer": "D",
+          "status": "mismatch",
+          "expected": 753.069,
+          "actual": 613.786,
+          "reason": "relative error 0.185"
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042219#render.canvas2d-images-filters.smoothing-and-filters",
+          "area": "graphics",
+          "layer": "render",
+          "status": "mismatch",
+          "expected": {
+            "sha256": "c0b4b6768c57a4dc3fcd364d2ec9c1979c0da6e0fa83aad5d29ee30c190b28d6"
+          },
+          "actual": {
+            "sha256": "a3bc36ab995ce2a07004bcaf41e033da399146ebe475bcd9b0491482428af546"
+          }
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042219#render.canvas2d-p3.p3-swatches",
+          "area": "graphics",
+          "layer": "render",
+          "status": "mismatch",
+          "expected": {
+            "sha256": "7d52238d8a497340ed6462e0a36f1dbc22f08d63aa1b29eedf7729c615981e80"
+          },
+          "actual": {
+            "sha256": "cf7751e40b838e621346ca414be701103f770798fc8a61ce9e3753560c000ec5"
+          }
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042219#render.canvas2d-paths",
+          "area": "graphics",
+          "layer": "render",
+          "status": "mismatch",
+          "expected": {
+            "sha256": "75057e01b312c54b80c06be642588acfb80a4f6d699f995afae8bca65592f539"
+          },
+          "actual": {
+            "sha256": "4f92d9a4285f43875d4ff295c063333873a61290b79c42877a2abffa1d3a982b"
+          }
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042219#render.color-gradients-banding.canvas2d-gradients",
+          "area": "graphics",
+          "layer": "render",
+          "status": "mismatch",
+          "expected": {
+            "sha256": "f22ba51b6ca1c9bfe75ff185ee86178d7b764b2486081b0ed6d524af6dbd2814"
+          },
+          "actual": {
+            "sha256": "2ada3b41475f18a88e3d4de72c3e2ffeb6ad4d4ada64d181447fedeaaf62c189"
+          }
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042219#render.compositing-blend-modes.canvas2d-composite-ops",
+          "area": "graphics",
+          "layer": "render",
+          "status": "mismatch",
+          "expected": {
+            "sha256": "d3d2336fc1925daee75fe5bc1658b2a50e74acb49aafbf7423d750732a560a11"
+          },
+          "actual": {
+            "sha256": "4c638d6549faa9ff06ea4f1bc297ffc60d7b11539c16cf653ef09296bc67b38b"
+          }
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042219#webgl2.params.MAX_COMBINED_UNIFORM_BLOCKS",
+          "area": "apis",
+          "layer": "A",
+          "status": "lower",
+          "expected": 24,
+          "actual": 23
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042219#webgl2.params.MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS",
+          "area": "apis",
+          "layer": "A",
+          "status": "lower",
+          "expected": 212988,
+          "actual": 212987
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042219#webgl2.params.MAX_FRAGMENT_INPUT_COMPONENTS",
+          "area": "apis",
+          "layer": "A",
+          "status": "lower",
+          "expected": 120,
+          "actual": 119
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042219#webgl2.params.MAX_FRAGMENT_UNIFORM_COMPONENTS",
+          "area": "apis",
+          "layer": "A",
+          "status": "lower",
+          "expected": 4096,
+          "actual": 4095
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042219#webgl2.params.MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS",
+          "area": "apis",
+          "layer": "A",
+          "status": "lower",
+          "expected": 120,
+          "actual": 119
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042219#webgl2.params.MAX_VARYING_COMPONENTS",
+          "area": "apis",
+          "layer": "A",
+          "status": "lower",
+          "expected": 120,
+          "actual": 119
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042219#webgl2.params.MAX_VERTEX_OUTPUT_COMPONENTS",
+          "area": "apis",
+          "layer": "A",
+          "status": "lower",
+          "expected": 120,
+          "actual": 119
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042236#media.encodingInfo",
+          "area": "apis",
+          "layer": "E",
+          "status": "mismatch",
+          "expected": {
+            "record:av1@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "record:h264@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "record:vp9@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "webrtc:av1@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:h264@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:hevc@1080p30": {
+              "powerEfficient": false,
+              "smooth": false,
+              "supported": false
+            },
+            "webrtc:vp8@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:vp9@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            }
+          },
+          "actual": {
+            "record:av1@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "record:h264@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "record:vp9@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "webrtc:av1@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:h264@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:hevc@1080p30": {
+              "powerEfficient": true,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:vp8@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:vp9@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            }
+          },
+          "reason": "differing keys: webrtc:hevc@1080p30"
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042236#media.videoEncoderConfig",
+          "area": "apis",
+          "layer": "E",
+          "status": "mismatch",
+          "expected": {
+            "av1:prefer-hardware": true,
+            "av1:prefer-software": true,
+            "h264:prefer-hardware": true,
+            "h264:prefer-software": true,
+            "hevc:prefer-hardware": false,
+            "hevc:prefer-software": false,
+            "vp9:prefer-hardware": false,
+            "vp9:prefer-software": true
+          },
+          "actual": {
+            "av1:prefer-hardware": true,
+            "av1:prefer-software": true,
+            "h264:prefer-hardware": true,
+            "h264:prefer-software": true,
+            "hevc:prefer-hardware": true,
+            "hevc:prefer-software": false,
+            "vp9:prefer-hardware": false,
+            "vp9:prefer-software": true
+          },
+          "reason": "differing keys: hevc:prefer-hardware"
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042236#perf.webgl.drawCallUs",
+          "area": "performance",
+          "layer": "D",
+          "status": "mismatch",
+          "expected": 0.112,
+          "actual": 0.5862,
+          "reason": "relative error 4.2339"
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042236#render.canvas2d-images-filters.smoothing-and-filters",
+          "area": "graphics",
+          "layer": "render",
+          "status": "mismatch",
+          "expected": {
+            "sha256": "c0b4b6768c57a4dc3fcd364d2ec9c1979c0da6e0fa83aad5d29ee30c190b28d6"
+          },
+          "actual": {
+            "sha256": "08338c88187b41254fb2bcbe732b040deec4efc5d4d6f85d11acab82c39e199a"
+          }
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042236#render.canvas2d-p3.p3-swatches",
+          "area": "graphics",
+          "layer": "render",
+          "status": "mismatch",
+          "expected": {
+            "sha256": "7d52238d8a497340ed6462e0a36f1dbc22f08d63aa1b29eedf7729c615981e80"
+          },
+          "actual": {
+            "sha256": "f62280701aa86c7bd27a3c4d6f6e2cf699d880ff8ff775aa1fcd4310e0c9c244"
+          }
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042236#render.canvas2d-paths",
+          "area": "graphics",
+          "layer": "render",
+          "status": "mismatch",
+          "expected": {
+            "sha256": "75057e01b312c54b80c06be642588acfb80a4f6d699f995afae8bca65592f539"
+          },
+          "actual": {
+            "sha256": "90ecdd44f5bf93342cfe8a1fba580010a271cafc0e907400c324ada9313c78a6"
+          }
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042236#render.color-gradients-banding.canvas2d-gradients",
+          "area": "graphics",
+          "layer": "render",
+          "status": "mismatch",
+          "expected": {
+            "sha256": "f22ba51b6ca1c9bfe75ff185ee86178d7b764b2486081b0ed6d524af6dbd2814"
+          },
+          "actual": {
+            "sha256": "af049b39f98143fcac1a5b63caaf4416e95d4ad5582c7137366fd7d62410eede"
+          }
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042236#render.compositing-blend-modes.canvas2d-composite-ops",
+          "area": "graphics",
+          "layer": "render",
+          "status": "mismatch",
+          "expected": {
+            "sha256": "d3d2336fc1925daee75fe5bc1658b2a50e74acb49aafbf7423d750732a560a11"
+          },
+          "actual": {
+            "sha256": "4c75f068f29d8b881323d7aec8cbe11ec7b6e13b6e5d7feecab130b533a9dd3a"
+          }
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042236#webgl2.params.MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS",
+          "area": "apis",
+          "layer": "A",
+          "status": "lower",
+          "expected": 212988,
+          "actual": 212987
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042236#webgl2.params.MAX_FRAGMENT_INPUT_COMPONENTS",
+          "area": "apis",
+          "layer": "A",
+          "status": "lower",
+          "expected": 120,
+          "actual": 119
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042236#webgl2.params.MAX_FRAGMENT_UNIFORM_COMPONENTS",
+          "area": "apis",
+          "layer": "A",
+          "status": "lower",
+          "expected": 4096,
+          "actual": 4095
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-brave159-d3d11-042236#webgl2.params.MAX_VERTEX_UNIFORM_COMPONENTS",
+          "area": "apis",
+          "layer": "A",
+          "status": "lower",
+          "expected": 16380,
+          "actual": 16379
+        }
+      ]
+    },
+    {
+      "id": "devicelab-chromium-session",
+      "description": "devicelab's Chromium build presenting the profile's card, on a card of that model, compared with the profile's values: does a devicelab session show what the real device shows",
+      "captures": [
+        {
+          "captureId": "cap-2026-12-25-nvidia-2c05-chromium159-d3d11-033728",
+          "set": "patched",
+          "browser": "chromium",
+          "browserVersion": "159.0.8154.112",
+          "kit": "0.2.1",
+          "sessionProfileRecord": "gpurec-nvidia-rtx-5070-ti-pilot-dev-win11"
+        },
+        {
+          "captureId": "cap-2026-12-25-nvidia-2c05-chromium159-d3d11-034938",
+          "set": "patched",
+          "browser": "chromium",
+          "browserVersion": "159.0.8154.112",
+          "kit": "0.2.1",
+          "sessionProfileRecord": "gpurec-nvidia-rtx-5070-ti-pilot-dev-win11"
+        }
+      ],
+      "score": null,
+      "partialScore": 98.71,
+      "publishable": false,
+      "status": "incomplete",
+      "incompleteAreas": [
+        "layout",
+        "apis",
+        "graphics",
+        "text",
+        "network",
+        "performance",
+        "consistency"
+      ],
+      "areas": [
+        {
+          "area": "layout",
+          "weight": 0.2,
+          "measured": false,
+          "checks": 0,
+          "passed": 0,
+          "score": null,
+          "interval": null,
+          "gpuFieldCoverage": null,
+          "basis": "not measured: no layout pages captured on real devices"
+        },
+        {
+          "area": "apis",
+          "weight": 0.2,
+          "measured": true,
+          "checks": 310,
+          "passed": 303,
+          "score": 0.9774,
+          "interval": {
+            "lower": 0.9541,
+            "upper": 0.989
+          },
+          "gpuFieldCoverage": 1,
+          "basis": "GPU layers A (WebGL/WebGPU values), C (decision lists) and E (media support answers), one check per capture x field"
+        },
+        {
+          "area": "graphics",
+          "weight": 0.15,
+          "measured": true,
+          "checks": 78,
+          "passed": 78,
+          "score": 1,
+          "interval": {
+            "lower": 0.9531,
+            "upper": 1
+          },
+          "gpuFieldCoverage": 1,
+          "basis": "GPU layers B (numeric probe hashes) and render (scene hashes), one check per capture x field"
+        },
+        {
+          "area": "text",
+          "weight": 0.15,
+          "measured": false,
+          "checks": 0,
+          "passed": 0,
+          "score": null,
+          "interval": null,
+          "gpuFieldCoverage": null,
+          "basis": "not measured: no typography pages captured on real devices"
+        },
+        {
+          "area": "network",
+          "weight": 0.1,
+          "measured": false,
+          "checks": 0,
+          "passed": 0,
+          "score": null,
+          "interval": null,
+          "gpuFieldCoverage": null,
+          "basis": "not measured: no network lab runs against the real browser"
+        },
+        {
+          "area": "performance",
+          "weight": 0.1,
+          "measured": false,
+          "checks": 0,
+          "passed": 0,
+          "score": null,
+          "interval": null,
+          "gpuFieldCoverage": null,
+          "basis": "not measured: no gating GPU layer D field (needs a reference measurement on the same model)"
+        },
+        {
+          "area": "consistency",
+          "weight": 0.1,
+          "measured": false,
+          "checks": 0,
+          "passed": 0,
+          "score": null,
+          "interval": null,
+          "gpuFieldCoverage": null,
+          "basis": "not measured: rules-engine findings are not wired as accuracy checks yet"
+        }
+      ],
+      "leftOut": {
+        "inferred": 0,
+        "informational": 0,
+        "notComparable": 240
+      },
+      "layers": [
+        {
+          "layer": "A",
+          "metric": "share of queried values exactly equal",
+          "value": 1,
+          "target": 1,
+          "compared": 290,
+          "level": "exact",
+          "jaccardMean": 1
+        },
+        {
+          "layer": "B",
+          "metric": "share of numeric probes bit-exact (output hashes)",
+          "value": 1,
+          "target": null,
+          "compared": 46,
+          "level": "exact"
+        },
+        {
+          "layer": "render",
+          "metric": "share of reference scenes with identical hashes (plan 06 L2 metric set later)",
+          "value": 1,
+          "target": null,
+          "compared": 32,
+          "level": "exact"
+        },
+        {
+          "layer": "C",
+          "metric": "agreement of the active workaround and feature-status lists",
+          "value": 0.7,
+          "target": 1,
+          "compared": 10,
+          "level": "close",
+          "jaccardMean": 0.75,
+          "reason": "sub-score 0.7 below 1"
+        },
+        {
+          "layer": "D",
+          "metric": "per-microbenchmark relative error (MAPE, worst case)",
+          "value": null,
+          "target": null,
+          "compared": 0,
+          "level": "predicted",
+          "reason": "no performance value compared"
+        },
+        {
+          "layer": "E",
+          "metric": "agreement of support answers",
+          "value": 0.6,
+          "target": 1,
+          "compared": 10,
+          "level": "close",
+          "reason": "sub-score 0.6 below 1"
+        }
+      ],
+      "totals": {
+        "checks": 388,
+        "passed": 381,
+        "failed": 7
+      },
+      "failures": [
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-chromium159-d3d11-033728#decisions.driverBugWorkarounds",
+          "area": "apis",
+          "layer": "C",
+          "status": "mismatch",
+          "extraItems": [
+            "disabled_webgl_extension_WEBGL_compressed_texture_astc",
+            "disabled_webgl_extension_WEBGL_compressed_texture_etc",
+            "disabled_webgl_extension_WEBGL_compressed_texture_etc1",
+            "disabled_webgl_extension_WEBGL_compressed_texture_pvrtc",
+            "disabled_webgl_extension_WEBGL_draw_instanced_base_vertex_base_instance",
+            "disabled_webgl_extension_WEBGL_multi_draw_instanced_base_vertex_base_instance",
+            "disabled_webgl_extension_WEBGL_render_shared_exponent"
+          ]
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-chromium159-d3d11-033728#decisions.featureStatus",
+          "area": "apis",
+          "layer": "C",
+          "status": "mismatch",
+          "expected": {
+            "2d_canvas": "enabled",
+            "direct_rendering_display_compositor": "disabled_off_ok",
+            "gpu_compositing": "enabled",
+            "multiple_raster_threads": "enabled_on",
+            "opengl": "enabled_on",
+            "rasterization": "enabled",
+            "skia_graphite": "enabled_on",
+            "trees_in_viz": "disabled_off",
+            "video_decode": "enabled",
+            "video_encode": "enabled",
+            "webgl": "enabled",
+            "webgpu": "enabled",
+            "webnn": "disabled_off"
+          },
+          "actual": {
+            "2d_canvas": "enabled",
+            "direct_rendering_display_compositor": "disabled_off_ok",
+            "gpu_compositing": "enabled",
+            "multiple_raster_threads": "enabled_on",
+            "opengl": "enabled_on",
+            "rasterization": "enabled",
+            "skia_graphite": "enabled_on",
+            "trees_in_viz": "enabled_on",
+            "video_decode": "enabled",
+            "video_encode": "enabled",
+            "webgl": "enabled",
+            "webgpu": "enabled",
+            "webnn": "disabled_off"
+          },
+          "reason": "differing keys: trees_in_viz"
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-chromium159-d3d11-033728#media.encodingInfo",
+          "area": "apis",
+          "layer": "E",
+          "status": "mismatch",
+          "expected": {
+            "record:av1@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "record:h264@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "record:vp9@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "webrtc:av1@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:h264@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:hevc@1080p30": {
+              "powerEfficient": false,
+              "smooth": false,
+              "supported": false
+            },
+            "webrtc:vp8@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:vp9@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            }
+          },
+          "actual": {
+            "record:av1@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "record:h264@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "record:vp9@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "webrtc:av1@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:h264@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:hevc@1080p30": {
+              "powerEfficient": true,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:vp8@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:vp9@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            }
+          },
+          "reason": "differing keys: webrtc:hevc@1080p30"
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-chromium159-d3d11-033728#media.videoEncoderConfig",
+          "area": "apis",
+          "layer": "E",
+          "status": "mismatch",
+          "expected": {
+            "av1:prefer-hardware": true,
+            "av1:prefer-software": true,
+            "h264:prefer-hardware": true,
+            "h264:prefer-software": true,
+            "hevc:prefer-hardware": false,
+            "hevc:prefer-software": false,
+            "vp9:prefer-hardware": false,
+            "vp9:prefer-software": true
+          },
+          "actual": {
+            "av1:prefer-hardware": true,
+            "av1:prefer-software": true,
+            "h264:prefer-hardware": true,
+            "h264:prefer-software": true,
+            "hevc:prefer-hardware": true,
+            "hevc:prefer-software": false,
+            "vp9:prefer-hardware": false,
+            "vp9:prefer-software": true
+          },
+          "reason": "differing keys: hevc:prefer-hardware"
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-chromium159-d3d11-034938#decisions.featureStatus",
+          "area": "apis",
+          "layer": "C",
+          "status": "mismatch",
+          "expected": {
+            "2d_canvas": "enabled",
+            "direct_rendering_display_compositor": "disabled_off_ok",
+            "gpu_compositing": "enabled",
+            "multiple_raster_threads": "enabled_on",
+            "opengl": "enabled_on",
+            "rasterization": "enabled",
+            "skia_graphite": "enabled_on",
+            "trees_in_viz": "disabled_off",
+            "video_decode": "enabled",
+            "video_encode": "enabled",
+            "webgl": "enabled",
+            "webgpu": "enabled",
+            "webnn": "disabled_off"
+          },
+          "actual": {
+            "2d_canvas": "enabled",
+            "direct_rendering_display_compositor": "disabled_off_ok",
+            "gpu_compositing": "enabled",
+            "multiple_raster_threads": "enabled_on",
+            "opengl": "enabled_on",
+            "rasterization": "enabled",
+            "skia_graphite": "enabled_on",
+            "trees_in_viz": "enabled_on",
+            "video_decode": "enabled",
+            "video_encode": "enabled",
+            "webgl": "enabled",
+            "webgpu": "enabled",
+            "webnn": "disabled_off"
+          },
+          "reason": "differing keys: trees_in_viz"
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-chromium159-d3d11-034938#media.encodingInfo",
+          "area": "apis",
+          "layer": "E",
+          "status": "mismatch",
+          "expected": {
+            "record:av1@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "record:h264@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "record:vp9@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "webrtc:av1@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:h264@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:hevc@1080p30": {
+              "powerEfficient": false,
+              "smooth": false,
+              "supported": false
+            },
+            "webrtc:vp8@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:vp9@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            }
+          },
+          "actual": {
+            "record:av1@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "record:h264@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "record:vp9@1080p30": {
+              "error": "TypeError: Failed to execute 'encodingInfo' on 'MediaCapabilities': The provided value 'record' is not a valid enum value of type MediaEncodingType."
+            },
+            "webrtc:av1@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:h264@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:hevc@1080p30": {
+              "powerEfficient": true,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:vp8@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            },
+            "webrtc:vp9@1080p30": {
+              "powerEfficient": false,
+              "smooth": true,
+              "supported": true
+            }
+          },
+          "reason": "differing keys: webrtc:hevc@1080p30"
+        },
+        {
+          "id": "cap-2026-12-25-nvidia-2c05-chromium159-d3d11-034938#media.videoEncoderConfig",
+          "area": "apis",
+          "layer": "E",
+          "status": "mismatch",
+          "expected": {
+            "av1:prefer-hardware": true,
+            "av1:prefer-software": true,
+            "h264:prefer-hardware": true,
+            "h264:prefer-software": true,
+            "hevc:prefer-hardware": false,
+            "hevc:prefer-software": false,
+            "vp9:prefer-hardware": false,
+            "vp9:prefer-software": true
+          },
+          "actual": {
+            "av1:prefer-hardware": true,
+            "av1:prefer-software": true,
+            "h264:prefer-hardware": true,
+            "h264:prefer-software": true,
+            "hevc:prefer-hardware": true,
+            "hevc:prefer-software": false,
+            "vp9:prefer-hardware": false,
+            "vp9:prefer-software": true
+          },
+          "reason": "differing keys: hevc:prefer-hardware"
+        }
+      ]
+    }
+  ],
+  "notUsed": [
+    {
+      "captureId": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-042113",
+      "set": "reference",
+      "reason": "captured with edge, not the profile's browser (brave)"
+    },
+    {
+      "captureId": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-042136",
+      "set": "reference",
+      "reason": "captured with edge, not the profile's browser (brave)"
+    },
+    {
+      "captureId": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-042151",
+      "set": "reference",
+      "reason": "captured with edge, not the profile's browser (brave)"
+    },
+    {
+      "captureId": "cap-2026-12-25-nvidia-2c05-edge159-d3d11-scenes-042414",
+      "set": "reference",
+      "reason": "captured with edge, not the profile's browser (brave)"
+    },
+    {
+      "captureId": "cap-2026-12-20-nvidia-2c05-brave159-d3d11-011929",
+      "set": "pilot",
+      "reason": "kit 0.1.0 predates the records' scene and numerics workloads (kit 0.2.0 or later needed); its missing scenes would count as failures"
+    },
+    {
+      "captureId": "cap-2026-12-20-nvidia-2c05-chrome158-d3d11-011921",
+      "set": "pilot",
+      "reason": "kit 0.1.0 predates the records' scene and numerics workloads (kit 0.2.0 or later needed); its missing scenes would count as failures"
+    },
+    {
+      "captureId": "cap-2026-12-20-nvidia-2c05-edge159-d3d11-011859",
+      "set": "pilot",
+      "reason": "kit 0.1.0 predates the records' scene and numerics workloads (kit 0.2.0 or later needed); its missing scenes would count as failures"
+    },
+    {
+      "captureId": "cap-2026-12-20-nvidia-2c05-edge159-d3d11-011906",
+      "set": "pilot",
+      "reason": "kit 0.1.0 predates the records' scene and numerics workloads (kit 0.2.0 or later needed); its missing scenes would count as failures"
+    },
+    {
+      "captureId": "cap-2026-12-20-nvidia-2c05-edge159-d3d11-011914",
+      "set": "pilot",
+      "reason": "kit 0.1.0 predates the records' scene and numerics workloads (kit 0.2.0 or later needed); its missing scenes would count as failures"
+    },
+    {
+      "captureId": "cap-2026-12-25-nvidia-2c02-chromium159-d3d11-033630",
+      "set": "patched",
+      "reason": "presents another card (0x2c02)"
+    },
+    {
+      "captureId": "cap-2026-12-25-nvidia-2c02-chromium159-d3d11-034922",
+      "set": "patched",
+      "reason": "presents another card (0x2c02)"
+    },
+    {
+      "captureId": "cap-2026-12-25-nvidia-2c05-chromium159-d3d11-033623",
+      "set": "patched",
+      "reason": "no profile switch: shows the build on the host, not a session presenting a profile"
+    }
+  ]
+}

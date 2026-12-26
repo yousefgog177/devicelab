@@ -1,7 +1,5 @@
 # R4 notes: Rendering pipeline (first pass, 2026-12-20)
 
-No sub-agents were used.
-
 ## What was searched and fetched
 
 The collector `rendering-sources` fetched 37 files and located 82 anchors with none missing. The list is in `research/notes/R4-source-anchors.json`.

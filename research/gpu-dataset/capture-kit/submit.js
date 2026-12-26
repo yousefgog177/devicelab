@@ -9,8 +9,10 @@
 //     each upload body with it: headers DeviceLab-Contributor-Key (raw 32-byte public key) and
 //     DeviceLab-Contributor-Signature (64-byte signature over the exact request body bytes), both base64url, as
 //     packages/submissions/src/server.ts verifies them. The server stores only ck- + a hash of the public key. The key
-//     holds no name or email; only the public key leaves the browser; "Forget my key" deletes the database. Browsers
-//     without Ed25519 in WebCrypto (or without IndexedDB) do not see the option;
+//     holds no name or email; only the public key leaves the browser; "Forget my key" deletes the database; "Revoke
+//     and forget" first asks the server to refuse the key from now on (POST <api>/contributor-keys/revoke, a body naming
+//     the key's own id signed by the key), then deletes it. Browsers without Ed25519 in WebCrypto (or without
+//     IndexedDB) do not see the option;
 //   5 the response's submission id and random deletion token are shown for the contributor to copy.
 // The page reads no personal data: no cookies, user-agent string or high-entropy client hints beyond the browser brand
 // and major version and the OS platform version (cut to major.minor here and again by the server). It uses no storage
@@ -35,6 +37,7 @@
   const CONTRIBUTOR_KEY_HEADER = 'DeviceLab-Contributor-Key';
   const CONTRIBUTOR_SIGNATURE_HEADER = 'DeviceLab-Contributor-Signature';
   const ED25519 = { name: 'Ed25519' };
+  const REVOKE_ACTION = 'revoke-contributor-key';
 
   const PCI_VENDORS = { nvidia: '0x10de', amd: '0x1002', ati: '0x1002', intel: '0x8086', apple: '0x106b', qualcomm: '0x5143', arm: '0x13b5', microsoft: '0x1414' };
 
@@ -208,10 +211,24 @@
     return `ck-${Array.from(digest.slice(0, 16), (x) => x.toString(16).padStart(2, '0')).join('')}`;
   }
 
+  /** The revocation endpoint next to the submissions endpoint (<api>/submissions -> <api>/contributor-keys/revoke). */
+  const revokeEndpointOf = (submissionsEndpoint) =>
+    String(submissionsEndpoint).replace(/\/+$/, '').replace(/\/submissions$/, '') + '/contributor-keys/revoke';
+
+  /** The signed request that revokes the key on the server: a body naming the key's own id, signed by that key. */
+  async function revocationRequest(subtle, keyPair) {
+    const id = await contributorIdOf(subtle, keyPair.publicKey);
+    // ASCII JSON, so char codes are the UTF-8 bytes (no TextEncoder needed outside a browser)
+    const bytes = Uint8Array.from(JSON.stringify({ action: REVOKE_ACTION, contributor: id }), (ch) => ch.charCodeAt(0));
+    const headers = { 'Content-Type': 'application/json', ...(await contributorHeaders(subtle, keyPair, bytes)) };
+    return { id, bytes, headers };
+  }
+
   const pure = {
     SCHEMA_VERSION, LICENCE, KIT_FILES, DEFAULT_ENDPOINT, CONTRIBUTOR_KEY_HEADER, CONTRIBUTOR_SIGNATURE_HEADER,
     parseGpu, browserOf, osOf, isLoopbackHost, pageOriginOf, buildSubmission, summarise, parseConsentText,
-    base64url, contributorKeySupported, newContributorKey, contributorHeaders, contributorIdOf,
+    base64url, contributorKeySupported, newContributorKey, contributorHeaders, contributorIdOf, revokeEndpointOf,
+    revocationRequest,
   };
   if (typeof window === 'undefined') { globalThis.__devicelabSubmitPure = pure; return; }
 
@@ -380,6 +397,7 @@
   async function showKey() {
     const has = !!state.keyPair;
     $('forget-key').disabled = !has;
+    $('revoke-key').disabled = !has;
     setKeyStatus(has ? `your contributor id on the server: ${await contributorIdOf(crypto.subtle, state.keyPair.publicKey)}` : 'no contributor key in this browser');
   }
 
@@ -416,6 +434,19 @@
     setKeyStatus('key deleted from this browser; later uploads cannot be linked to earlier ones');
   }
 
+  async function revokeContributorKey() {
+    if (!state.keyPair) return;
+    try {
+      const { bytes, headers } = await revocationRequest(crypto.subtle, state.keyPair);
+      const res = await fetch(revokeEndpointOf(endpoint()), { method: 'POST', headers, body: bytes, credentials: 'omit', referrerPolicy: 'no-referrer' });
+      if (!res.ok) { setKeyStatus(`the server did not revoke the key (${res.status}); it is still in this browser`); return; }
+      await forgetContributorKey();
+      setKeyStatus('key revoked on the server and deleted from this browser');
+    } catch (e) {
+      setKeyStatus(`could not reach the server: ${e?.message ?? e}`);
+    }
+  }
+
   async function withdraw() {
     const id = $('submission-id').value; const token = $('deletion-token').value;
     if (!id || !token) return;
@@ -436,6 +467,7 @@
     $('withdraw').addEventListener('click', withdraw);
     $('contributor-opt').addEventListener('change', toggleContributorKey);
     $('forget-key').addEventListener('click', forgetContributorKey);
+    $('revoke-key').addEventListener('click', revokeContributorKey);
     initContributorKey().catch(() => { $('contributor').hidden = true; });
   });
 })();

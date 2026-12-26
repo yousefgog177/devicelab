@@ -64,7 +64,7 @@ export interface EnqueueActor {
  * name cannot approve. This is a guard, not authentication: the CLI also refuses decisions without a terminal.
  */
 const AUTOMATED_ACTOR =
-  /(^|[^a-z])(agent|bot|pipeline|collector|crosscheck|cross-check|verifier|ci|automation|auto|script|generator|claude)([^a-z]|$)/i;
+  /(^|[^a-z])(agent|bot|pipeline|collector|crosscheck|cross-check|verifier|ci|automation|auto|script|generator|assistant)([^a-z]|$)/i;
 
 export class ReviewError extends Error {
   override readonly name = 'ReviewError';

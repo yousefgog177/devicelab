@@ -47,10 +47,12 @@
   (reputation). It holds no name, email or other detail about you. The private key never leaves this browser and
   cannot be read out by the page; only the public key is sent with each submission, and the server keeps only a
   hash of it. The key is kept for this site only, and you can delete it at any time with "Forget my key": later
-  submissions then cannot be linked to earlier ones. Without it, submissions are anonymous.</p>
+  submissions then cannot be linked to earlier ones. "Revoke and forget" also asks the server to refuse the key from
+  now on (for example if you think someone else has used it). Without it, submissions are anonymous.</p>
   <label class="agree"><input type="checkbox" id="contributor-opt"> Sign my submissions with a pseudonymous
   contributor key kept in this browser</label>
   <p><button id="forget-key" type="button" disabled>Forget my key</button>
+  <button id="revoke-key" type="button" disabled>Revoke and forget</button>
   <span id="contributor-status" role="status"></span></p>
 </section>
 

@@ -18,13 +18,13 @@ Each track (R1–R14) has the same parts:
 | Role | Who | Responsibility |
 |---|---|---|
 | Track owner | One engineer per track | Writes the brief, reviews every record, signs off the exit checks |
-| Research sub-agent | One per track | Searches sources, writes notes and records with citations |
-| Cross-check sub-agent | One per track | Re-derives every claim from an independent source and flags conflicts |
+| Research pass | One per track | Searches sources, writes notes and records with citations |
+| Cross-check pass | One per track | Re-derives every claim from an independent source and flags conflicts |
 | Collector scripts | `tools/collectors/` | Extract tables from browser source trees per version, deterministically |
 | Probe runs | Full mode on reference hosts | Observe behaviour that no source documents |
 | Reviewer | Track owner or a second engineer | Approves records and records decisions in `research/decisions.md` |
 
-### Sub-agent briefs
+### Research briefs
 Every track starts with a brief in `research/briefs/R<n>.md`:
 ```markdown
 # R8 brief
@@ -35,7 +35,7 @@ Output files and schemas: research/network/*.json (schema: research/schemas/netw
 Method rules: every claim carries a source; tables a collector can extract are extracted by the collector
 Done when: exit checks R8.1–R8.6 pass
 ```
-The research sub-agent receives the brief, the schemas and the list of existing records, and returns new records plus a notes file. The cross-check sub-agent receives the questions and the schemas without the first agent's answers, so its verdicts are independent.
+The research pass receives the brief, the schemas and the list of existing records, and returns new records plus a notes file. The cross-check pass receives the questions and the schemas without the research pass's answers, so its verdicts are independent.
 
 ### Citation format
 Every record carries a `sources` array. Each entry is one of:
@@ -50,9 +50,9 @@ Source revisions are commit hashes or release tags, so every claim can be re-che
 
 ### Review workflow
 ```text
- brief ──▶ research sub-agent ──▶ records + notes ──┐
+ brief ──▶ research pass ──────▶ records + notes ──┐
                                                      ├──▶ diff tool ──▶ conflicts ──▶ reviewer ──▶ merged records
- brief ──▶ cross-check sub-agent ──▶ verdicts ───────┘                                    │
+ brief ──▶ cross-check pass ──────▶ verdicts ───────┘                                    │
                                                                                           ▼
                                                                           research/decisions.md (ADR inputs)
 ```

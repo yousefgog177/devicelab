@@ -26,6 +26,10 @@ export const POWERCFG_GUIDS = Object.freeze({
   procFreqMax: '75b0ae3f-bce0-45a7-8c89-c9611c25e100',
   /** PROCTHROTTLEMAX: maximum processor state, percent */
   procThrottleMax: 'bc5038f7-23e0-4960-96da-33abaf5935ec',
+  /** PROCFREQMAX1: maximum processor frequency for Processor Power Efficiency Class 1 (performance cores), MHz */
+  procFreqMax1: '75b0ae3f-bce0-45a7-8c89-c9611c25e101',
+  /** PROCTHROTTLEMAX1: maximum processor state for Processor Power Efficiency Class 1, percent */
+  procThrottleMax1: 'bc5038f7-23e0-4960-96da-33abaf5935ed',
   /** PERFBOOSTMODE: processor performance boost mode, 0 = disabled */
   perfBoostMode: 'be337238-0d82-4146-a960-4f3749d470c7',
 });
@@ -45,6 +49,14 @@ export interface FrequencyCapHost {
   maxMHz?: number;
   /** Nominal (base) frequency, MHz; used to derive Windows PROCTHROTTLEMAX. */
   baseMHz?: number;
+  /**
+   * Windows: the CPU has more than one Processor Power Efficiency Class (performance and efficiency cores). Windows
+   * keeps separate maximum-frequency and maximum-state settings for class 1, so a hybrid host gets both. Undefined:
+   * not checked.
+   */
+  hybrid?: boolean;
+  /** Windows, hybrid: nominal frequency of the class 1 (performance) cores, MHz; derives PROCTHROTTLEMAX1. */
+  performanceBaseMHz?: number;
   /** Linux cpufreq driver (plans/07 A3 table). */
   driver?: CpufreqDriver;
   /** Linux: plan `cpupower frequency-set` instead of sysfs writes. */
@@ -105,6 +117,13 @@ function windowsCommands(capMHz: number, host: FrequencyCapHost, sessionId: stri
   if (host.baseMHz !== undefined && host.baseMHz > 0) {
     const pct = Math.min(100, Math.max(1, Math.ceil((100 * capMHz) / host.baseMHz)));
     settings.push(['PROCTHROTTLEMAX', pct, 100, `cap the maximum processor state at ${pct}%`]);
+  }
+  if (host.hybrid) {
+    settings.push(['PROCFREQMAX1', capMHz, 0, `cap the performance cores' maximum frequency at ${capMHz} MHz`]);
+    if (host.performanceBaseMHz !== undefined && host.performanceBaseMHz > 0) {
+      const pct1 = Math.min(100, Math.max(1, Math.ceil((100 * capMHz) / host.performanceBaseMHz)));
+      settings.push(['PROCTHROTTLEMAX1', pct1, 100, `cap the performance cores' maximum state at ${pct1}%`]);
+    }
   }
   settings.push(['PERFBOOSTMODE', 0, 2, 'disable processor boost so results do not depend on temperature']);
   for (const [alias, value, restore, purpose] of settings) {
@@ -254,7 +273,16 @@ export function planFrequencyCap(
     expected,
     ...(entryReason ? { reason: entryReason } : {}),
     ...(host.os === 'windows'
-      ? { note: 'power schemes are machine-wide: every core is capped, not only the session cores' }
+      ? {
+          note: [
+            'power schemes are machine-wide: every core is capped, not only the session cores',
+            ...(host.hybrid === undefined
+              ? [
+                  'hybrid CPU not checked: the efficiency-class-1 settings (PROCFREQMAX1, PROCTHROTTLEMAX1) are not planned, so on a CPU with performance and efficiency cores the cap may not reach the performance cores',
+                ]
+              : []),
+          ].join('; '),
+        }
       : {}),
   };
   return { capMHz, appliedMHz, cpus: host.os === 'windows' ? [] : [...cpus], commands, entry };

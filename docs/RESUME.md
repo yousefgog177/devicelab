@@ -1,9 +1,9 @@
 # Project status
 
-Updated 2026-12-26 (pushed to GitHub at the milestone after items A–H2).
+Updated 2026-12-26.
 
 **Checks on `main`:**
-- `pnpm turbo run build test typecheck`: 38/38 tasks pass (13 packages).
+- `pnpm turbo run build test typecheck`: 47/47 tasks pass (16 packages, 1,291 tests).
 - `pnpm exec biome check .`: clean.
 - `node tools/collectors/gpu-dataset/validate.mjs`: every record and capture ok.
 
@@ -14,7 +14,7 @@ Updated 2026-12-26 (pushed to GitHub at the milestone after items A–H2).
 | GPU dataset (`research/gpu-dataset/`) | **RTX 5070 Ti:** measured-reference record, 293 measured + 21 public fields, from 3 identical Edge runs with locked clocks. **RTX 5080 / 5070 / 5060 Ti:** inferred from the reference and labelled as such. **Capture kit:** enforcement probes, canvas2d-text and DOM scenes. **Tools:** checker, compare, list evaluator, part generator |
 | Compare | **Edge reference captures vs the reference record: PASS** with nothing missing (A 145/145, C 5/5, E 5/5, B 23/23, render 16/16). A scenes-only capture also passes, with 78/78 DOM render keys |
 | Patched Chromium 159 | GPU patches 0001–0009 (`research/gpu-dataset/chromium-patches/`). **With an RTX 5080 profile on an RTX 5070 Ti host:** identity and caps 144/144, decisions 4/4, video 3/3, numerics 23/23, **PASS**. **Enforcement probes: 75/75**, so the browser refuses values above the profile, not only reports them. The browser reads `--envbuild-profile` / `--envbuild-gpu-profile` (set in `packages/graphics/src/mechanisms.ts`) |
-| Packages (`packages/`) | schema, profiles, rules, graphics, full, lite, instrumentation, perf, netlab, validate, data-pipeline, submissions, cli, devicelab |
+| Packages (`packages/`) | schema, surface, profiles, rules, graphics, full, lite, instrumentation, perf, netlab, validate, data-pipeline, submissions, cli, devicelab |
 | ADRs (`docs/adr/`) | 0001, 0002, 0003, 0005, 0006, 0008, 0010, 0015 accepted; 0004, 0007, 0009 proposed |
 | CI | `.github/workflows/ci.yml` |
 
@@ -41,7 +41,7 @@ Updated 2026-12-26 (pushed to GitHub at the milestone after items A–H2).
 
 ## In progress (2026-12-26)
 
-At most three sub-agents run at a time (owner, 2026-12-26). Work continues autonomously; every finished item leaves the repo green, so the work can stop at any moment and resume from this table.
+Every finished item leaves the repo green, so the work can stop at any moment and resume from this table.
 
 | Item | Work | State |
 |---|---|---|
@@ -53,16 +53,31 @@ At most three sub-agents run at a time (owner, 2026-12-26). Work continues auton
 | F | Device and settings emulation in full mode (location, sensors, media devices, permissions, colour scheme) | **done**: geolocation, permissions, sensors and settings read back `exact` on real Edge; fake media devices opt-in and `simulated` |
 | H1 | Lite L1 gaps: feature gating from compatibility data, Date offsets in the profile's time zone, virtual clock, stylesheet `@media`, client-hint headers | **done**: built-ins, interface members and `CSS.supports()` gated per browser version from the compatibility data; Date follows the profile's zone with DST (`timezone` now `exact`); `session.clock`; `@media` in style sheets; `Sec-CH-UA` headers. Still missing: WPT runs, gaps in Node's V8 versus Chrome 159, iframes and workers |
 | H2 | Brave in full mode | **done**: `launch()` on real Brave 1.101 headless and headed; Brave's randomised values (core count, languages, screen size on sites, canvas) are `approximate` / `browser-modified`, never `exact`; Brave browser part, 2 profiles, 5 new rules |
-| H3 | `launch({ engine: 'lite' })` and a shared package for helpers both engines use | queued |
-| H4 | First parity (lite vs full) and accuracy (full vs real hardware) reports | queued |
-| H5 | CPU calibration runner | in progress: benchmark suite, runner, record and rate maths in `packages/perf` (green, pushed); the `devicelab perf calibrate` command and the end-to-end run remain |
+| H3 | `launch({ engine: 'lite' })` and a shared package for helpers both engines use | **done**: `launch(profile, { engine: 'lite' })` returns the same environment members and report format as full mode; shared helpers moved to `@devicelab/surface`, so lite no longer depends on full. Lite runs only through the launch option for now (the CLI shows full plans only) |
+| H4 | First parity (lite vs full) and accuracy (full vs real hardware) reports | **done**: `reports/parity` and `reports/accuracy` with `devicelab report parity|accuracy`. Partial scores only; most areas aren't measured yet, and the summaries say so |
+| H5 | CPU calibration runner | **done**: 14-workload suite (dom, js, graphics) in Edge with bootstrap intervals; `devicelab perf calibrate` and `perf plan --calibration`; this host's combined score is steady within about ±4%. The repo's CPU parts have no benchmark scores, so their throttle stays `unsupported` / `no-evidence` |
 | H6 | Capability matrix generator | queued |
-| H7 | validate adopts schema `Basis`/`Fidelity`; per-efficiency-class CPU frequency caps | half done: validate's `ProvenanceLabel` and `GpuSupportLevel` now derive from the schema's `Basis` and `Fidelity`; the CPU caps are left |
-| H8 | Firefox browser part from the research data, plus the 4th Linux profile (Ubuntu + Firefox) | queued |
+| H7 | validate adopts schema `Basis`/`Fidelity`; per-efficiency-class CPU frequency caps | **done**: validate's types derive from the schema; hybrid hosts get `PROCFREQMAX1` / `PROCTHROTTLEMAX1` too |
+| H8 | Firefox browser part from the research data, plus the 4th Linux profile (Ubuntu + Firefox) | **done**: Firefox part (no client hints, unknowns listed), `ubuntu-24-04-firefox-1080p` (M1 Linux: 4 of 4), a Windows Firefox profile without a theme part, 3 new browser-coherence rules, a Firefox planner fix |
 | H9 | Harvest probe through `launch()`: the capture kit's probe page run in a full-mode session, compared against the profile | queued |
-| H10 | Evidence store (ADR 10): evidence records kept with reports, plus `stale-evidence` | queued |
+| H10 | Evidence store (ADR 10): evidence records kept with reports, plus `stale-evidence` | **done**: `@devicelab/evidence` (content-addressed file store, current/stale rule, status upgrade and downgrade). Not yet wired into `launch()` |
 | H11 | Lite engine L2 spike, day 0: Rust toolchain and the vendored crates (downloads, pausable), then the ADR 4 spike steps | queued, after the tasks that need no downloads |
 | H12 | Firefox over WebDriver BiDi in full mode (needs a Firefox download, about 100 MB) | queued, after H11 starts |
+
+After H12 the work continues toward v1.0, in this order :
+
+| Item | Work |
+|---|---|
+| J1 | Lite L2 after the spike: CSS cascade on Stylo through the native core, computed values against Chrome's `getComputedStyle` |
+| J2 | Lite L2 layout: block, flex and grid on Taffy, then inline and text with the profile's fonts; geometry checked against full mode |
+| J3 | Network lab v2: HTTP/3 and QUIC, ECH, fault injection, socket shaping |
+| J4 | Spec test runners: web-platform-tests subsets (dom, html/syntax, webidl, css) in both engines, with agreement scores |
+| J5 | More GPU parts from public data: Intel integrated GPUs for the laptop profiles, AMD; Vulkan and GL backend data for Linux profiles | **done (Windows D3D11)**: inferred records and parts for Intel Iris Xe, Intel Arc (Meteor Lake) and AMD RX 7600 from PCI IDs, ANGLE and Dawn data; low-confidence caps labelled as such; the 4 Intel laptop profiles now have a GPU. Linux backends still open |
+| J6 | Community submission service: server code, hosted kit page, review flow (hosting, key and consent text are owner items) | **done (local)**: runs end to end on 127.0.0.1 (`node packages/submissions/dist/cli.js serve --dir .local-data`); privacy checks on values, key revocation, reviewer commands, export with a 3-submission minimum, daily retention. Owner items: hosting, the real signing key, legal review of `consent/v1.md` |
+| J7 | Lite L3: painting with Skia, screenshots, Canvas 2D; then WebGL and WebGPU on SwiftShader with the profile's limits |
+| J8 | WebKit (Playwright's build) in full mode |
+| J9 | Dashboard and docs: capability matrix pages, parity and accuracy per profile, getting-started guide (guide written: `docs/getting-started.md`) |
+| J10 | Release engineering for v1.0: packaging, versioning, CI on Linux, prebuilt native binaries |
 
 The README progress figures get updated after these land.
 
@@ -76,7 +91,6 @@ The README progress figures get updated after these land.
 
 - **Windows:** map DXGI driver versions to the Vulkan driver version.
 - **Profile resolve speed:** final validation re-checks the 180 KB GPU section, and `@devicelab/schema` takes about 170 ms to load.
-- **perf, hybrid CPUs:** Windows has separate maximum-frequency and maximum-state settings per efficiency class. The planner sets only the base settings, so on P/E CPUs a cap may not reach every core type.
 - **full:** pass a per-version list of available CDP commands to `planInit` once one is generated.
 - Image fixture scenes and the evidence store (ADR 10).
 

@@ -4,7 +4,8 @@
  *
  *   1 JSON object                                                    400 invalid-json
  *   2 contributor key (optional): Ed25519 public key + signature     400 bad-contributor-signature
- *     of the request body; then that key's token bucket              429 rate-limited
+ *     of the request body; not revoked (keys.ts);                    403 contributor-key-revoked
+ *     then that key's token bucket                                   429 rate-limited
  *   3 no personal or machine identifier anywhere                     422 forbidden-field
  *   4 consent: community-opt-in, CDLA-Permissive-2.0, known text     422 consent-* / licence-not-accepted / ...
  *   5 schema version accepted; not a profiled session                422 unsupported-schema-version / profiled-session
@@ -14,7 +15,8 @@
  *     warn is stored with a flag
  *   9 replay: an identical measured payload is stored but flagged
  *
- * The global token bucket is taken by the HTTP layer before the body is read.
+ * The global token bucket is taken by the HTTP layer before the body is read. A store holding
+ * `maxStoredSubmissions` raw submissions refuses more (503 store-full) until review or retention makes room.
  */
 import { createPublicKey, verify } from 'node:crypto';
 import { join } from 'node:path';
@@ -27,6 +29,7 @@ import {
   sanitiseCapture,
 } from './capture.js';
 import { groupOf } from './group.js';
+import type { ContributorKeyRegistry } from './keys.js';
 import type { RateLimiter } from './ratelimit.js';
 import type { KitReleaseAllowList } from './releases.js';
 import type { SubmissionMeta, SubmissionStore } from './store.js';
@@ -73,8 +76,14 @@ export interface IngestOptions {
   acceptedSchemaVersions?: Iterable<string>;
   consistency?: ConsistencyChecker;
   rateLimiter?: RateLimiter;
+  /** Revoked contributor keys; uploads signed with one are refused. */
+  keys?: ContributorKeyRegistry;
+  /** Most raw submissions kept at once (disk guard); default {@link DEFAULT_MAX_STORED_SUBMISSIONS}. */
+  maxStoredSubmissions?: number;
   clock?: Clock;
 }
+
+export const DEFAULT_MAX_STORED_SUBMISSIONS = 100_000;
 
 export interface ContributorProof {
   /** base64url raw Ed25519 public key (32 bytes). */
@@ -94,9 +103,11 @@ export type IngestResult =
       flags: string[];
       checks: SubmissionMeta['checks'];
     }
-  | { ok: false; status: 400 | 422 | 429; error: string; reasons: string[] };
+  | { ok: false; status: FailStatus; error: string; reasons: string[] };
 
-const fail = (status: 400 | 422 | 429, error: string, reasons: string[]): IngestResult => ({
+type FailStatus = 400 | 403 | 422 | 429 | 503;
+
+const fail = (status: FailStatus, error: string, reasons: string[]): IngestResult => ({
   ok: false,
   status,
   error,
@@ -149,6 +160,11 @@ export class Ingestor {
       const v = verifyContributor(proof, body);
       if (!v.ok) return fail(400, 'bad-contributor-signature', [v.reason]);
       contributor = v.id;
+      if (this.opts.keys?.isRevoked(contributor)) {
+        return fail(403, 'contributor-key-revoked', [
+          'this contributor key was revoked; make a new one or submit without',
+        ]);
+      }
       if (this.opts.rateLimiter && !this.opts.rateLimiter.takeKey(contributor)) {
         return fail(429, 'rate-limited', ['too many submissions for this contributor key; try again later']);
       }
@@ -192,6 +208,11 @@ export class Ingestor {
       return fail(422, 'unknown-kit-build', ['kit.signed is false: only signed kit releases are accepted']);
     const kit = this.opts.releases.check(upload.kit);
     if (!kit.ok) return fail(422, kit.code, [kit.reason]);
+
+    const max = this.opts.maxStoredSubmissions ?? DEFAULT_MAX_STORED_SUBMISSIONS;
+    if (this.opts.store.count() >= max) {
+      return fail(503, 'store-full', ['the service is not taking submissions right now; try again later']);
+    }
 
     const receivedDate = isoDate(this.clock());
     const submissionId = `sub-${randomHex(16)}`;

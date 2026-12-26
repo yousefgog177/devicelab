@@ -2,15 +2,20 @@
  * `launch(profile, options)` (plans/09 "The API", plans/02 "`launch()` and the session").
  *
  *   1. resolve the configuration layers (config.ts);
- *   2. pick the engine: `full`, or `auto` (today always full: no profile meets the lite parity bar, because the lite
- *      engine is not part of this release); `lite` throws `EB_ENGINE_UNAVAILABLE`;
+ *   2. pick the engine (`selectEngine`): `full`; `auto` (today always full: no profile meets the lite parity bar); or
+ *      `lite` when the `engine: 'lite'` launch option asks for it (see `selectEngine` for lite from other layers);
  *   3. resolve the profile with @devicelab/profiles (schema and rules; rule errors throw `EB_RULE_VIOLATION`);
- *   4. plan the launch with @devicelab/full (`planLaunch`, GPU section from @devicelab/graphics) and performance shaping
- *      with @devicelab/perf (perf.ts: resource container, GPU clock commands, predicted GPU metrics; planned only by
- *      default: the opt-in `perf: { apply: true }` applies the Windows job object to the browser, nothing else is executed);
- *   5. `dryRun: true` stops here and returns an environment whose `report()` is the planned report;
+ *   4. full: plan the launch with @devicelab/full (`planLaunch`, GPU section from @devicelab/graphics) and performance
+ *      shaping with @devicelab/perf (perf.ts: resource container, GPU clock commands, predicted GPU metrics; planned
+ *      only by default: the opt-in `perf: { apply: true }` applies the Windows job object to the browser, nothing else
+ *      is executed);
+ *   5. full: `dryRun: true` stops here and returns an environment whose `report()` is the planned report;
  *      otherwise find the pinned browser (cache, then a matching local install; never downloads) and start it through
  *      @devicelab/full's session lifecycle (`startSession`), whose report carries the read-back results.
+ *
+ * Lite (`engine: 'lite'`, lite.ts): steps 1-3 are the same; then @devicelab/lite (phase L1 on jsdom) derives the
+ * platform values and opens its in-process session. The environment has the same members (`id`, `engine`, `dryRun`,
+ * `profile`, `plan`, `config`, `session`, `newPage`, `report`, `close`) and the report the same document format.
  */
 
 import path from 'node:path';
@@ -34,6 +39,7 @@ import {
   splitBraveVersion,
   startSession,
 } from '@devicelab/full';
+import type { LiteClock, LitePage, LitePlatform, LiteSession } from '@devicelab/lite';
 import type { WindowsJobOptions } from '@devicelab/perf';
 import type { Repository, Resolution } from '@devicelab/profiles';
 import type { ProfileLayer } from '@devicelab/schema';
@@ -42,10 +48,12 @@ import {
   type DeviceLabConfig,
   type EngineChoice,
   type FullEngineConfig,
+  type LiteEngineConfig,
   type ResolvedConfig,
   resolveConfig,
 } from './config.js';
 import { devicelabError } from './errors.js';
+import { checkLiteOptions, type LiteLaunchSettings, launchLite } from './lite.js';
 import {
   type PerfApplied,
   type PerfHostOptions,
@@ -91,7 +99,10 @@ export interface PerfLaunchOptions {
 }
 
 export interface LaunchOptions {
-  /** `'auto'` (default), `'full'`, or `'lite'` (not available in this release: throws `EB_ENGINE_UNAVAILABLE`). */
+  /**
+   * `'auto'` (default: full mode today), `'full'`, or `'lite'` (@devicelab/lite, phase L1 on jsdom: an in-process
+   * browser environment; `launch()` then returns a `LiteEnvironment`).
+   */
   engine?: EngineChoice;
   /** Per-session changes to profile fields, validated by the schema and the rules engine. */
   overrides?: ProfileLayer;
@@ -126,11 +137,17 @@ export interface LaunchOptions {
   repository?: Repository;
   /** Full engine settings for this launch (same keys as the configuration's `full`). */
   full?: FullEngineConfig;
+  /**
+   * Lite engine settings for this launch: the configuration's `lite` keys (`realm`, `gpu`, `transport`; phase L1 has
+   * realm `node-v8` and transport `node` only) and the session's page settings.
+   */
+  lite?: LiteEngineConfig & LiteLaunchSettings;
   /** Injected services for @devicelab/full's session (tests use a fake browser process). */
   hooks?: FullEngineHooks;
   /** @internal Command-line flags layer, set by @devicelab/cli. */
   cliConfig?: DeviceLabConfig;
-  // plans/09 options whose packages are not part of this release; setting them throws EB_COMPONENT_MISSING.
+  // plans/09 options whose packages are not part of this release; setting them throws EB_COMPONENT_MISSING (`realm`
+  // and `transport` accept lite phase L1's `node-v8` and `node` with engine 'lite').
   netlab?: boolean | Record<string, unknown>;
   snapshot?: string;
   record?: boolean | { path: string };
@@ -144,15 +161,34 @@ export interface LaunchOptions {
   har?: boolean | { path: string };
 }
 
+/** Options of a full-engine launch: `engine` is `'full'`, `'auto'` or unset. `launch()` returns an `Environment`. */
+export type FullLaunchOptions = LaunchOptions & { engine?: 'full' | 'auto' | undefined };
+
+/** Options of a lite-engine launch: `engine: 'lite'`. `launch()` returns a `LiteEnvironment`. */
+export type LiteLaunchOptions = LaunchOptions & { engine: 'lite' };
+
 /** The launch plan with the performance-shaping plan (@devicelab/perf) attached. */
 export type DeviceLabLaunchPlan = LaunchPlan & { performance: PerformancePlan };
 
-/** A page opened in the session: CDP target and session ids (the Playwright-style `Page` is a later package). */
+/**
+ * A page opened in the session. Full engine: the CDP target and session ids (the Playwright-style `Page` is a later
+ * package). Lite engine: `LitePageHandle`, the same ids plus the lite page itself.
+ */
 export interface PageHandle {
   targetId: string;
   sessionId: string;
 }
 
+/**
+ * A page of a lite environment: `targetId` is the page's id in the session, `sessionId` the lite session's id, and
+ * `page` the @devicelab/lite page (`goto`, `evaluate`, `window`, `document`, `console`, `close`).
+ */
+export interface LitePageHandle extends PageHandle {
+  readonly engine: 'lite';
+  readonly page: LitePage;
+}
+
+/** The environment of a full-engine launch (`engine: 'full'`, or `'auto'` today). */
 export interface Environment extends AsyncDisposable {
   /** Session id; null in a dry run. */
   readonly id: string | null;
@@ -176,6 +212,45 @@ export interface Environment extends AsyncDisposable {
   close(): Promise<Report>;
 }
 
+/** The full-engine environment (an alias of `Environment`, which keeps its name for existing callers). */
+export type FullEnvironment = Environment;
+
+/**
+ * The environment of a lite-engine launch (`engine: 'lite'`): the same members as the full environment, with the
+ * lite plan, session and pages. Operations lite phase L1 does not have throw `EB_COMPONENT_MISSING` at `launch()`
+ * (see lite.ts); nothing is silently ignored.
+ */
+export interface LiteEnvironment extends AsyncDisposable {
+  /** Lite session id (`lite_<uuid>`); null in a dry run. */
+  readonly id: string | null;
+  readonly engine: 'lite';
+  readonly dryRun: boolean;
+  /** The resolved profile, with provenance and rule findings. */
+  readonly profile: Resolution;
+  /** The lite plan: the values every page presents and the per-field plan (@devicelab/lite `LitePlatform`). */
+  readonly plan: LitePlatform;
+  readonly config: ResolvedConfig;
+  /** @devicelab/lite's session; undefined in a dry run. */
+  readonly session: LiteSession | undefined;
+  /** The session clock: real time, or virtual time from the start with `clock: 'virtual'`. Undefined in a dry run. */
+  readonly clock: LiteClock | undefined;
+  /**
+   * Opens a page with the profile installed before its document is parsed; with `url`, navigates it (a URL, or HTML
+   * content starting with `<`). The first call returns the session's first page. Throws in a dry run.
+   */
+  newPage(url?: string): Promise<LitePageHandle>;
+  /**
+   * The applied report, in the same format as full mode's. In a session it runs the read-back probe in the first
+   * page now, so entries expected `exact` are `exact` only when the page observes the profile value.
+   */
+  report(): Report;
+  /** Closes every page and returns the final report. Idempotent. */
+  close(): Promise<Report>;
+}
+
+/** Either engine's environment; `env.engine` tells them apart. */
+export type AnyEnvironment = Environment | LiteEnvironment;
+
 // ---------------------------------------------------------------------------------------------------------------
 
 const NOT_AVAILABLE: Record<string, string> = {
@@ -184,19 +259,23 @@ const NOT_AVAILABLE: Record<string, string> = {
   record: '@devicelab/snapshots (record and replay)',
   grid: '@devicelab/grid (remote hosts and devices)',
   seed: '@devicelab/instrumentation (deterministic randomness)',
-  realm: '@devicelab/lite (realm hosts)',
-  gpu: '@devicelab/lite (GPU backends)',
-  transport: '@devicelab/lite (network transports)',
+  realm: "@devicelab/lite's realm hosts (lite engine only)",
+  gpu: "@devicelab/lite's GPU backends (lite engine only)",
+  transport: "@devicelab/lite's network transports (lite engine only)",
   devices: '@devicelab/devices (simulated devices)',
   tracing: '@devicelab/instrumentation (tracing)',
   har: '@devicelab/instrumentation (HAR capture)',
 };
+
+/** Lite engine keys: with engine 'lite' they go to the configuration's `lite` section, which lite.ts checks. */
+const LITE_KEYS = new Set(['realm', 'gpu', 'transport']);
 
 function rejectUnavailableOptions(options: LaunchOptions): void {
   const raw = options as Record<string, unknown>;
   for (const [key, pkg] of Object.entries(NOT_AVAILABLE)) {
     const v = raw[key];
     if (v === undefined || v === false || (key === 'tracing' && v === 'off')) continue;
+    if (options.engine === 'lite' && LITE_KEYS.has(key)) continue;
     throw devicelabError(
       'EB_COMPONENT_MISSING',
       `launch option "${key}" needs ${pkg}, which is not part of this release`,
@@ -245,25 +324,48 @@ function optionsLayer(options: LaunchOptions): DeviceLabConfig {
   const full: FullEngineConfig = { ...(options.full ?? {}) };
   if (options.headless !== undefined) full.headless = options.headless;
   if (options.executablePath !== undefined) full.executablePath = options.executablePath;
+  // Top-level `realm`, `gpu` and `transport` (plans/09) are the lite section's keys; the configuration validates them.
+  const top = options.engine === 'lite' ? options : {};
+  const lite = {
+    ...(top.realm === undefined ? {} : { realm: top.realm }),
+    ...(top.gpu === undefined ? {} : { gpu: top.gpu }),
+    ...(top.transport === undefined ? {} : { transport: top.transport }),
+    ...(options.lite?.realm === undefined ? {} : { realm: options.lite.realm }),
+    ...(options.lite?.gpu === undefined ? {} : { gpu: options.lite.gpu }),
+    ...(options.lite?.transport === undefined ? {} : { transport: options.lite.transport }),
+  } as LiteEngineConfig;
   return {
     ...(options.engine === undefined ? {} : { engine: options.engine }),
     ...(options.timeout === undefined ? {} : { timeout: options.timeout }),
     ...(options.clock === undefined ? {} : { clock: options.clock }),
     ...(Object.keys(full).length === 0 ? {} : { full }),
+    ...(Object.keys(lite).length === 0 ? {} : { lite }),
   };
 }
 
-/** Chooses the engine from the resolved configuration (plans/09 `engine`). */
+/**
+ * Chooses the engine from the resolved configuration (plans/09 `engine`, precedence: launch option, `DEVICELAB_ENGINE`,
+ * CLI flag, configuration file, default `auto`).
+ *
+ * `lite` is selected when the winning layer is the `engine: 'lite'` launch option. Lite named by a lower layer
+ * (`DEVICELAB_ENGINE=lite`, `--engine lite`, the configuration file) throws `EB_ENGINE_UNAVAILABLE`: a lite environment
+ * has no launch plan or browser session, so callers written for the full environment (`launch(p)` is typed
+ * `Environment`, and the CLI renders the full launch plan) cannot take one. Passing `engine: 'lite'` is the opt-in;
+ * a higher layer still wins over a lower one (`engine: 'full'` over `DEVICELAB_ENGINE=lite`, and the reverse).
+ */
 export function selectEngine(config: ResolvedConfig): EngineSelection {
   const requested = config.values.engine;
   const selectedBy = config.sources.engine ?? 'default';
   if (requested === 'lite') {
+    if (selectedBy === 'launch-option') {
+      return { kind: 'lite', requested, selectedBy, reason: 'lite requested (launch-option)' };
+    }
     throw devicelabError(
       'EB_ENGINE_UNAVAILABLE',
-      `the lite engine is not available in this release (engine "lite" set by ${selectedBy}); only the full engine is`,
+      `the lite engine is available through launch({ engine: 'lite' }) only (engine "lite" set by ${selectedBy}); callers that expect the full environment cannot take a lite one`,
       {
         details: { requested, selectedBy },
-        fix: "use engine: 'full' or 'auto' (DEVICELAB_ENGINE=full, --engine full)",
+        fix: "use engine: 'full' or 'auto' (DEVICELAB_ENGINE=full, --engine full), or pass engine: 'lite' to launch() in code that takes a LiteEnvironment",
       },
     );
   }
@@ -273,7 +375,7 @@ export function selectEngine(config: ResolvedConfig): EngineSelection {
     selectedBy,
     reason:
       requested === 'auto'
-        ? 'auto: no profile meets the lite parity bar (the lite engine is not part of this release), so full mode'
+        ? 'auto: no profile meets the lite parity bar yet, so full mode'
         : `full requested (${selectedBy})`,
   };
 }
@@ -361,15 +463,25 @@ async function runningBrowser(
 
 /**
  * Resolves a profile and plans its launch; with `dryRun` returns without starting a browser, otherwise starts the
- * session through @devicelab/full.
+ * session through @devicelab/full. With `engine: 'lite'`, opens a @devicelab/lite session instead and returns a
+ * `LiteEnvironment` with the same members and report format.
  *
  * ```ts
  * const env = await launch('example-win11-edge-rtx5070ti-1440p', { dryRun: true });
  * env.plan.args;                       // the browser command line
  * env.report().summary();              // { exact: 12, close: 0, reported: 2, approximate: 50, ... }
+ *
+ * await using lite = await launch('example-win11-edge-rtx5070ti-1440p', { engine: 'lite' });
+ * const { page } = await lite.newPage('<p>hi</p>');
+ * await page.evaluate(() => navigator.hardwareConcurrency);
+ * lite.report().entry('cpu.hardwareConcurrency')?.status;   // 'exact'
  * ```
  */
-export async function launch(profile: ProfileInput | undefined, options: LaunchOptions = {}): Promise<Environment> {
+export function launch(profile: ProfileInput | undefined, options: LiteLaunchOptions): Promise<LiteEnvironment>;
+export function launch(profile: ProfileInput | undefined, options?: FullLaunchOptions): Promise<Environment>;
+/** With an `engine` only known at run time: narrow the result on `env.engine`. */
+export function launch(profile: ProfileInput | undefined, options?: LaunchOptions): Promise<AnyEnvironment>;
+export async function launch(profile: ProfileInput | undefined, options: LaunchOptions = {}): Promise<AnyEnvironment> {
   aborted(options.signal);
   rejectUnavailableOptions(options);
   const cwd = options.cwd ?? process.cwd();
@@ -381,7 +493,8 @@ export async function launch(profile: ProfileInput | undefined, options: LaunchO
     options: optionsLayer(options),
   });
   const engine = selectEngine(config);
-  checkClock(config);
+  const liteWarnings = engine.kind === 'lite' ? checkLiteOptions(options, config) : [];
+  if (engine.kind === 'full') checkClock(config);
 
   const input = profile ?? config.values.defaultProfile;
   if (input === undefined) {
@@ -398,6 +511,8 @@ export async function launch(profile: ProfileInput | undefined, options: LaunchO
     ...(options.overrides === undefined ? {} : { overrides: options.overrides }),
   });
   aborted(options.signal);
+
+  if (engine.kind === 'lite') return launchLite(resolution, engine, config, options, liteWarnings);
 
   const host = planningHost(options.host);
   const planOptions: PlanOptions = {
