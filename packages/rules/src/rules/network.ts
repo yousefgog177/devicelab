@@ -72,6 +72,7 @@ export const tlsVersionSupported = defineRule({
     'https://chromeenterprise.google/policies/#SSLVersionMin',
     'https://chromeenterprise.google/policies/#SSLVersionMax',
     'research/network/net-knobs.json',
+    'research/emulation/chromium-switches.json',
     'research/decisions.md',
   ],
   appliesTo: (p) =>
@@ -87,6 +88,10 @@ export const tlsVersionSupported = defineRule({
     for (const [field, knob] of fields) {
       const version = p.network?.tls?.[field];
       if (version === undefined) continue;
+      // TLS 1.2 and 1.3 bounds are set with the --ssl-version-min/--ssl-version-max switches, which take tls1.2 and
+      // tls1.3 at every version this rule checks (research/emulation/chromium-switches.json; verified against the
+      // network lab on Edge 159). Only TLS 1.0 and 1.1 depend on the SSLVersionMin/Max policies (D-007).
+      if (version === '1.2' || version === '1.3') continue;
       const k = ctx.data.netKnobs.chromium[knob] as ChromiumPolicyKnob;
       const path = `network.tls.${field}`;
       if (!supportedIn(k.supportedOn, pc.platform, pc.major)) {

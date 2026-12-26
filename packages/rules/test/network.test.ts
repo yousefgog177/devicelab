@@ -37,9 +37,19 @@ describe('net.tls-min-le-max', () => {
   });
 });
 
-describe('net.tls-version-supported (D-007: no TLS version policy at Chromium 159)', () => {
-  it('fails a TLS minimum on Chrome 159, where SSLVersionMin is out of support', () => {
-    const o = outcome('net.tls-version-supported', chromeWith('159.0.8154.112', { minVersion: '1.2' }));
+describe('net.tls-version-supported (switches for TLS 1.2/1.3; D-007: no TLS version policy at Chromium 159)', () => {
+  it('passes TLS 1.2 and 1.3 bounds on Chrome 159 (set with --ssl-version-min/max)', () => {
+    expect(outcome('net.tls-version-supported', chromeWith('159.0.8154.112', { minVersion: '1.2' })).status).toBe(
+      'passed',
+    );
+    expect(
+      outcome('net.tls-version-supported', chromeWith('159.0.8154.112', { minVersion: '1.3', maxVersion: '1.3' }))
+        .status,
+    ).toBe('passed');
+  });
+
+  it('fails TLS 1.1 on Chrome 159, where only the out-of-support SSLVersionMin policy could set it', () => {
+    const o = outcome('net.tls-version-supported', chromeWith('159.0.8154.112', { minVersion: '1.1' }));
     expect(o.status).toBe('failed');
     expect(o.violations[0]?.message).toMatch(/Chromium 159 has no SSLVersionMin policy \(supported 66-97\)/);
   });
@@ -50,12 +60,9 @@ describe('net.tls-version-supported (D-007: no TLS version policy at Chromium 15
     expect(o.violations[0]?.message).toMatch(/SSLVersionMin=tls1 is accepted in Chromium 66-90, not 95/);
   });
 
-  it('fails a value the policy does not accept, and the maximum after its policy ended (74)', () => {
-    expect(
-      outcome('net.tls-version-supported', chromeWith('90', { minVersion: '1.3' })).violations[0]?.message,
-    ).toMatch(/accepts tls1, tls1\.1, tls1\.2, not tls1\.3/);
-    expect(outcome('net.tls-version-supported', chromeWith('70', { maxVersion: '1.3' })).status).toBe('passed');
-    expect(outcome('net.tls-version-supported', chromeWith('80', { maxVersion: '1.3' })).status).toBe('failed');
+  it('passes TLS 1.3 bounds through the switches where the policies never accepted them', () => {
+    expect(outcome('net.tls-version-supported', chromeWith('90', { minVersion: '1.3' })).status).toBe('passed');
+    expect(outcome('net.tls-version-supported', chromeWith('80', { maxVersion: '1.3' })).status).toBe('passed');
   });
 });
 

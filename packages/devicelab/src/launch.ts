@@ -426,6 +426,7 @@ const NOT_AVAILABLE: Record<string, string> = {
   devices: '@devicelab/devices (simulated devices)',
   tracing: '@devicelab/instrumentation (tracing)',
   har: '@devicelab/instrumentation (HAR capture)',
+  devtools: 'the lite-mode DevTools endpoint (docs/adr/0011, not built yet)',
 };
 
 /**

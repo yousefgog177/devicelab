@@ -242,6 +242,10 @@ describe('engine selection', () => {
 
   it('rejects options whose packages are not part of this release', async () => {
     expect(await rejection(launch(PROFILE, dry({ netlab: true })))).toMatchObject({ code: 'EB_COMPONENT_MISSING' });
+    // The lite-mode DevTools endpoint (ADR 0011) isn't built: refused, not silently ignored.
+    expect(await rejection(launch(PROFILE, dry({ devtools: true } as never)))).toMatchObject({
+      code: 'EB_COMPONENT_MISSING',
+    });
     expect(await rejection(launch(PROFILE, dry({ clock: 'virtual' })))).toMatchObject({ code: 'EB_COMPONENT_MISSING' });
     expect(await rejection(launch(PROFILE, dry({ realm: 'pinned-v8' })))).toMatchObject({
       code: 'EB_COMPONENT_MISSING',
