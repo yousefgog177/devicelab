@@ -94,3 +94,54 @@ export function compareOs(p: RulesProfile, partOs: string): 'match' | 'other-bui
   if (partOs.startsWith(`${base}-`)) return full === base ? 'match' : 'other-build';
   return 'other-os';
 }
+
+/** Compares dotted numeric versions (`27.3` < `27.10`); missing parts count as 0. */
+export function compareVersions(a: string, b: string): number {
+  const pa = a.split('.').map(Number);
+  const pb = b.split('.').map(Number);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const d = (pa[i] ?? 0) - (pb[i] ?? 0);
+    if (d !== 0) return d;
+  }
+  return 0;
+}
+
+/**
+ * The @mdn/browser-compat-data browser key and version to look a desktop profile up with (research/browsers/
+ * bcd-ranges.json holds the desktop keys `chrome`, `edge`, `firefox`, `safari`). Chromium-family browsers without their
+ * own key follow Chrome at their Chromium milestone. Undefined where BCD has no answer for the profile: mobile OSes,
+ * Samsung Internet, unresolved version aliases.
+ */
+export function bcdTarget(p: RulesProfile): { readonly browser: string; readonly version: string } | undefined {
+  const os = p.os.name;
+  if (p.browser.name === 'safari') {
+    const m = /^(\d+(?:\.\d+)?)/.exec(p.browser.version);
+    return os === 'macos' && m?.[1] ? { browser: 'safari', version: m[1] } : undefined;
+  }
+  if (!DESKTOP_OSES.has(os)) return undefined;
+  if (p.browser.name === 'firefox') {
+    const m = /^(\d+)(?:\.|$)/.exec(p.browser.version);
+    return m?.[1] ? { browser: 'firefox', version: m[1] } : undefined;
+  }
+  const major = chromiumMajor(p);
+  if (major === undefined || p.browser.name === 'samsung-internet') return undefined;
+  return { browser: p.browser.name === 'edge' ? 'edge' : 'chrome', version: String(major) };
+}
+
+/**
+ * Whether one BCD range list covers `version`: an entry `A-` or `A-B` (B is the release that removed it) counts when it
+ * is enabled by default under the standard name, so entries behind a flag, a prefix or an alternative name do not;
+ * `partial` support counts. `no` covers nothing.
+ */
+export function bcdCovers(ranges: readonly string[], version: string): boolean {
+  for (const entry of ranges) {
+    if (/\b(flag|prefix:|alt:)/.test(entry)) continue;
+    const m = /^(?:<=)?(\d+(?:\.\d+)*)-(?:<=)?(\d+(?:\.\d+)*|preview)?(?:\s+partial)?$/.exec(entry.trim());
+    if (!m?.[1]) continue;
+    const from = m[1];
+    const until = m[2] === undefined || m[2] === 'preview' ? undefined : m[2];
+    if (compareVersions(version, from) >= 0 && (until === undefined || compareVersions(version, until) < 0))
+      return true;
+  }
+  return false;
+}

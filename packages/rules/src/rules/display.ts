@@ -247,6 +247,61 @@ export const viewportWithinAvail = defineRule({
   },
 });
 
+interface ScreenEntry {
+  readonly left?: number;
+  readonly top?: number;
+  readonly width?: number;
+  readonly height?: number;
+  readonly isPrimary?: boolean;
+  readonly avail?: { readonly left: number; readonly top: number; readonly width: number; readonly height: number };
+}
+
+export const screensLayout = defineRule({
+  id: 'display.screens-layout',
+  category: 'display',
+  severity: 'error',
+  title: "A screen list has at most one primary screen, and each screen's available area lies inside the screen",
+  cites: [
+    'https://w3c.github.io/window-management/#dom-screendetailed-isprimary',
+    'https://drafts.csswg.org/cssom-view-1/#web-exposed-available-screen-area',
+    'research/specs/window-management.json',
+  ],
+  appliesTo: (p) => Array.isArray(p.display?.screens),
+  check(p, report) {
+    const screens = (p.display?.screens ?? []) as readonly ScreenEntry[];
+    const primaries = screens.flatMap((s, i) => (s.isPrimary === true ? [i] : []));
+    if (primaries.length > 1) {
+      report.fail(
+        primaries.map((i) => `display.screens.${i}.isPrimary`),
+        `${primaries.length} screens are marked primary; the OS designates one primary screen`,
+      );
+    }
+    screens.forEach((s, i) => {
+      const a = s.avail;
+      if (
+        a === undefined ||
+        s.left === undefined ||
+        s.top === undefined ||
+        s.width === undefined ||
+        s.height === undefined
+      ) {
+        return;
+      }
+      const inside =
+        a.left >= s.left &&
+        a.top >= s.top &&
+        a.left + a.width <= s.left + s.width &&
+        a.top + a.height <= s.top + s.height;
+      if (!inside) {
+        report.fail(
+          `display.screens.${i}.avail`,
+          `screen ${i}'s available area (${a.left},${a.top} ${a.width}x${a.height}) is not inside the screen (${s.left},${s.top} ${s.width}x${s.height})`,
+        );
+      }
+    });
+  },
+});
+
 export const displayRules = [
   availLtFull,
   scaleOffered,
@@ -254,4 +309,5 @@ export const displayRules = [
   gamutHdr,
   orientationMatchesSize,
   viewportWithinAvail,
+  screensLayout,
 ];

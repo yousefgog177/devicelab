@@ -1,0 +1,619 @@
+{
+  "source": [
+    "research/browsers/bcd-ranges.json",
+    "research/emulation-support.json",
+    "research/os/icu-versions.json",
+    "research/os/keyboard-layouts.json",
+    "research/browsers/ua-ch.json",
+    "research/browsers/gecko-prefs.json",
+    "research/pins.json"
+  ],
+  "bcd": {
+    "revision": "8.1.14",
+    "generated": "2026-12-20",
+    "features": {
+      "api.AbsoluteOrientationSensor": {
+        "chrome": ["67-"],
+        "edge": ["79-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Accelerometer": {
+        "chrome": ["67-"],
+        "edge": ["79-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.AmbientLightSensor": {
+        "chrome": ["56- flag"],
+        "edge": ["79- flag"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.GravitySensor": {
+        "chrome": ["91-"],
+        "edge": ["91-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Gyroscope": {
+        "chrome": ["67-"],
+        "edge": ["79-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.HTMLMediaElement.setSinkId": {
+        "chrome": ["49-"],
+        "edge": ["17-"],
+        "firefox": ["116-"],
+        "safari": ["18.4-"]
+      },
+      "api.LinearAccelerationSensor": {
+        "chrome": ["67-"],
+        "edge": ["79-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Magnetometer": {
+        "chrome": ["56- flag"],
+        "edge": ["79- flag"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.MediaDevices.getUserMedia": {
+        "chrome": ["53-"],
+        "edge": ["12-"],
+        "firefox": ["36-"],
+        "safari": ["11-"]
+      },
+      "api.NDEFReader": {
+        "chrome": ["no"],
+        "edge": ["no"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Navigator.bluetooth": {
+        "chrome": ["70- partial", "56-70 partial"],
+        "edge": ["79- partial"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Navigator.geolocation": {
+        "chrome": ["5-"],
+        "edge": ["12-"],
+        "firefox": ["3.5-"],
+        "safari": ["5-"]
+      },
+      "api.Navigator.getBattery": {
+        "chrome": ["38-"],
+        "edge": ["79-"],
+        "firefox": ["43-52"],
+        "safari": ["no"]
+      },
+      "api.Navigator.getGamepads": {
+        "chrome": ["35-", "21- prefix:webkit"],
+        "edge": ["12-"],
+        "firefox": ["29-"],
+        "safari": ["10.1-"]
+      },
+      "api.Navigator.globalPrivacyControl": {
+        "chrome": ["159-"],
+        "edge": ["159-"],
+        "firefox": ["120-"],
+        "safari": ["27.3-"]
+      },
+      "api.Navigator.hid": {
+        "chrome": ["89-"],
+        "edge": ["89-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Navigator.serial": {
+        "chrome": ["89-"],
+        "edge": ["89-"],
+        "firefox": ["151-"],
+        "safari": ["no"]
+      },
+      "api.Navigator.usb": {
+        "chrome": ["61-"],
+        "edge": ["79-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Navigator.xr": {
+        "chrome": ["79-"],
+        "edge": ["79-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Permissions.permission_accelerometer": {
+        "chrome": ["62-"],
+        "edge": ["79-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Permissions.permission_ambient-light-sensor": {
+        "chrome": ["62- flag"],
+        "edge": ["79- flag"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Permissions.permission_background-sync": {
+        "chrome": ["62-"],
+        "edge": ["79-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Permissions.permission_camera": {
+        "chrome": ["64-"],
+        "edge": ["79-"],
+        "firefox": ["132-"],
+        "safari": ["16-"]
+      },
+      "api.Permissions.permission_captured-surface-control": {
+        "chrome": ["136-"],
+        "edge": ["136-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Permissions.permission_clipboard-read": {
+        "chrome": ["64-"],
+        "edge": ["79-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Permissions.permission_clipboard-write": {
+        "chrome": ["64-"],
+        "edge": ["79-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Permissions.permission_geolocation": {
+        "chrome": ["43-"],
+        "edge": ["79-"],
+        "firefox": ["46-"],
+        "safari": ["16-"]
+      },
+      "api.Permissions.permission_gyroscope": {
+        "chrome": ["51-"],
+        "edge": ["79-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Permissions.permission_idle-detection": {
+        "chrome": ["94-"],
+        "edge": ["114-", "94-96"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Permissions.permission_local-fonts": {
+        "chrome": ["103-"],
+        "edge": ["103-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Permissions.permission_local-network": {
+        "chrome": ["145-"],
+        "edge": ["145-"],
+        "firefox": ["153-"],
+        "safari": ["no"]
+      },
+      "api.Permissions.permission_local-network-access": {
+        "chrome": ["142-"],
+        "edge": ["142-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Permissions.permission_loopback-network": {
+        "chrome": ["145-"],
+        "edge": ["145-"],
+        "firefox": ["153-"],
+        "safari": ["no"]
+      },
+      "api.Permissions.permission_magnetometer": {
+        "chrome": ["62- flag"],
+        "edge": ["79- flag"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Permissions.permission_microphone": {
+        "chrome": ["64-"],
+        "edge": ["79-"],
+        "firefox": ["132-"],
+        "safari": ["16-"]
+      },
+      "api.Permissions.permission_midi": {
+        "chrome": ["43-"],
+        "edge": ["79-"],
+        "firefox": ["110-"],
+        "safari": ["no"]
+      },
+      "api.Permissions.permission_notifications": {
+        "chrome": ["43-"],
+        "edge": ["79-"],
+        "firefox": ["46-"],
+        "safari": ["16.4-"]
+      },
+      "api.Permissions.permission_payment-handler": {
+        "chrome": ["66-"],
+        "edge": ["79-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Permissions.permission_periodic-background-sync": {
+        "chrome": ["80-"],
+        "edge": ["80-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Permissions.permission_persistent-storage": {
+        "chrome": ["71-"],
+        "edge": ["79-"],
+        "firefox": ["53-"],
+        "safari": ["no"]
+      },
+      "api.Permissions.permission_push": {
+        "chrome": ["43-"],
+        "edge": ["79-"],
+        "firefox": ["46-"],
+        "safari": ["17-"]
+      },
+      "api.Permissions.permission_screen-wake-lock": {
+        "chrome": ["84-"],
+        "edge": ["84-"],
+        "firefox": ["126-", "122-126 partial"],
+        "safari": ["16.4-"]
+      },
+      "api.Permissions.permission_storage-access": {
+        "chrome": ["119-"],
+        "edge": ["85-"],
+        "firefox": ["117-"],
+        "safari": ["26.2-"]
+      },
+      "api.Permissions.permission_top-level-storage-access": {
+        "chrome": ["113-"],
+        "edge": ["113-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Permissions.permission_web-app-installation": {
+        "chrome": ["158-"],
+        "edge": ["158-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.Permissions.permission_window-management": {
+        "chrome": ["111-"],
+        "edge": ["111-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      },
+      "api.PublicKeyCredential": {
+        "chrome": ["67-"],
+        "edge": ["18-"],
+        "firefox": ["60-"],
+        "safari": ["13-"]
+      },
+      "api.RelativeOrientationSensor": {
+        "chrome": ["67-"],
+        "edge": ["79-"],
+        "firefox": ["no"],
+        "safari": ["no"]
+      }
+    }
+  },
+  "emulation": {
+    "revision": "chromium 159.0.8154.112; firefox FIREFOX_162_0_1_RELEASE; webkit WebKit-7625.2.8.18.3; safari current per BCD 8.1.14: 27.3",
+    "generated": "2026-12-20",
+    "fields": {
+      "browser.settings.thirdPartyCookies": {
+        "chromium": {
+          "status": "documented",
+          "kind": "policy"
+        },
+        "gecko": {
+          "status": "documented",
+          "kind": "gecko-pref"
+        },
+        "webkit": {
+          "status": "needs-probe",
+          "kind": "os-user",
+          "description": "Safari \"Prevent cross-site tracking\" setting in the session OS user's Safari defaults"
+        }
+      },
+      "browser.settings.autoplay": {
+        "chromium": {
+          "status": "documented",
+          "kind": "switch"
+        },
+        "gecko": {
+          "status": "documented",
+          "kind": "gecko-pref"
+        },
+        "webkit": {
+          "status": "needs-probe",
+          "kind": "os-user",
+          "description": "Safari per-website Auto-Play default in the session user's Safari defaults"
+        }
+      },
+      "browser.settings.energySaver": {
+        "chromium": {
+          "status": "documented",
+          "kind": "chromium-pref"
+        },
+        "gecko": {
+          "status": "unverified",
+          "kind": "unsupported",
+          "description": "No Firefox energy-saver pref identified."
+        },
+        "webkit": {
+          "status": "needs-probe",
+          "kind": "os-user",
+          "description": "macOS Low Power Mode of the host"
+        }
+      },
+      "browser.settings.memorySaver": {
+        "chromium": {
+          "status": "documented",
+          "kind": "chromium-pref"
+        },
+        "gecko": {
+          "status": "documented",
+          "kind": "gecko-pref"
+        },
+        "webkit": {
+          "status": "unverified",
+          "kind": "unsupported",
+          "description": "No Safari memory-saver setting identified."
+        }
+      },
+      "network.protocols.http2": {
+        "chromium": {
+          "status": "documented",
+          "kind": "switch"
+        },
+        "gecko": {
+          "status": "documented",
+          "kind": "gecko-pref"
+        },
+        "webkit": {
+          "status": "unverified",
+          "kind": "unsupported",
+          "description": "No Safari HTTP/2 toggle identified"
+        }
+      },
+      "network.protocols.http3": {
+        "chromium": {
+          "status": "documented",
+          "kind": "policy"
+        },
+        "gecko": {
+          "status": "documented",
+          "kind": "gecko-pref"
+        },
+        "webkit": {
+          "status": "unverified",
+          "kind": "unsupported",
+          "description": "No Safari HTTP/3 toggle identified"
+        }
+      },
+      "network.protocols.forceQuicOn": {
+        "chromium": {
+          "status": "documented",
+          "kind": "switch"
+        },
+        "gecko": {
+          "status": "documented",
+          "kind": "gecko-pref"
+        },
+        "webkit": {
+          "status": "unverified",
+          "kind": "unsupported",
+          "description": "No equivalent identified"
+        }
+      },
+      "network.tls.cipherSuites": {
+        "chromium": {
+          "status": "unverified",
+          "kind": "unsupported",
+          "description": "No cipher-suite policy was in the fetched policy subset; Chromium exposes no user cipher-suite control at the pinned tag in the files read."
+        },
+        "gecko": {
+          "status": "documented",
+          "kind": "gecko-pref",
+          "note": "one security.ssl3.<suite> boolean per suite; the example shows one"
+        },
+        "webkit": {
+          "status": "unverified",
+          "kind": "unsupported",
+          "description": "No Safari setting"
+        }
+      },
+      "performance.gpuClock": {
+        "chromium": {
+          "status": "needs-probe",
+          "kind": "host",
+          "description": "Vendor clock locking on the host (nvidia-smi --lock-gpu-clocks; rocm-smi)"
+        },
+        "gecko": {
+          "status": "needs-probe",
+          "kind": "host",
+          "description": "Vendor clock locking on the host (nvidia-smi --lock-gpu-clocks; rocm-smi)"
+        },
+        "webkit": {
+          "status": "needs-probe",
+          "kind": "host",
+          "description": "Vendor clock locking on the host (nvidia-smi --lock-gpu-clocks; rocm-smi)"
+        }
+      },
+      "automation.protocol": {
+        "chromium": {
+          "status": "documented",
+          "kind": "switch"
+        },
+        "gecko": {
+          "status": "documented",
+          "kind": "bidi",
+          "note": "WebDriver BiDi over Firefox's Remote Agent"
+        },
+        "webkit": {
+          "status": "needs-probe",
+          "kind": "webdriver-classic",
+          "note": "safaridriver (WebDriver classic); WebKit's BiDi is declared behind ENABLE(WEBDRIVER_BIDI) at the pinned WebKit tag"
+        }
+      }
+    }
+  },
+  "icu": [
+    {
+      "family": "chromium",
+      "browsers": ["chrome-159"],
+      "icu": "78.2.0.0",
+      "cldr": "48",
+      "tzdata": "2026f"
+    },
+    {
+      "family": "chromium",
+      "browsers": ["edge-159"],
+      "icu": "78.2.0.0",
+      "cldr": "48",
+      "tzdata": "2026f"
+    },
+    {
+      "family": "chromium",
+      "browsers": ["brave-1.101"],
+      "icu": "78.2.0.0",
+      "cldr": "48",
+      "tzdata": "2026f"
+    },
+    {
+      "family": "gecko",
+      "browsers": ["firefox-162"],
+      "icu": "78.3.0.0",
+      "cldr": "48",
+      "tzdata": "2026f"
+    },
+    {
+      "family": "webkit",
+      "browsers": ["safari"],
+      "icu": null,
+      "cldr": null,
+      "tzdata": null
+    }
+  ],
+  "keyboardLayouts": {
+    "kbd-dll": [
+      "de-CH",
+      "de-DE",
+      "en-GB",
+      "en-US",
+      "es-419",
+      "es-ES",
+      "fr-BE",
+      "fr-CA",
+      "fr-FR",
+      "it-IT",
+      "ja-JP-jis",
+      "ko-KR",
+      "nl-NL",
+      "pl-PL",
+      "pt-BR",
+      "pt-PT",
+      "ru-RU",
+      "sv-SE",
+      "tr-TR",
+      "uk-UA"
+    ],
+    "keylayout": [
+      "de-CH",
+      "de-DE",
+      "en-GB",
+      "en-US",
+      "es-419",
+      "es-ES",
+      "fr-BE",
+      "fr-CA",
+      "fr-FR",
+      "it-IT",
+      "ja-JP-jis",
+      "ko-KR",
+      "nl-NL",
+      "pl-PL",
+      "pt-BR",
+      "pt-PT",
+      "ru-RU",
+      "sv-SE",
+      "tr-TR",
+      "uk-UA"
+    ],
+    "xkb": [
+      "de-CH",
+      "de-DE",
+      "en-GB",
+      "en-US",
+      "es-419",
+      "es-ES",
+      "fr-BE",
+      "fr-CA",
+      "fr-FR",
+      "it-IT",
+      "ja-JP-jis",
+      "ko-KR",
+      "nl-NL",
+      "pl-PL",
+      "pt-BR",
+      "pt-PT",
+      "ru-RU",
+      "sv-SE",
+      "tr-TR",
+      "uk-UA"
+    ]
+  },
+  "uaCh": {
+    "greasedVersions": ["8", "99", "24"],
+    "greaseyChars": [" ", "(", ":", "-", ".", "/", ")", ";", "=", "?", "_"]
+  },
+  "geckoCipherSuites": {
+    "revision": "FIREFOX_162_0_1_RELEASE",
+    "suites": [
+      "deprecated.rsa_des_ede3_sha",
+      "dhe_rsa_aes_128_sha",
+      "dhe_rsa_aes_256_sha",
+      "ecdhe_ecdsa_aes_128_gcm_sha256",
+      "ecdhe_ecdsa_aes_128_sha",
+      "ecdhe_ecdsa_aes_256_gcm_sha384",
+      "ecdhe_ecdsa_aes_256_sha",
+      "ecdhe_ecdsa_chacha20_poly1305_sha256",
+      "ecdhe_rsa_aes_128_gcm_sha256",
+      "ecdhe_rsa_aes_128_sha",
+      "ecdhe_rsa_aes_256_gcm_sha384",
+      "ecdhe_rsa_aes_256_sha",
+      "ecdhe_rsa_chacha20_poly1305_sha256",
+      "rsa_aes_128_gcm_sha256",
+      "rsa_aes_128_sha",
+      "rsa_aes_256_gcm_sha384",
+      "rsa_aes_256_sha"
+    ]
+  },
+  "releases": {
+    "chrome": {
+      "stable": "159.0.8154.112",
+      "beta": "161.0.8219.4"
+    },
+    "edge": {
+      "stable": "159.0.4402.72",
+      "beta": "160.0.4443.27"
+    },
+    "brave": {
+      "stable": "1.101.67"
+    },
+    "firefox": {
+      "stable": "162.0.1",
+      "beta": "163.0b6",
+      "esr": "153.9.0esr"
+    },
+    "safari": {
+      "stable": "27.3"
+    }
+  }
+}

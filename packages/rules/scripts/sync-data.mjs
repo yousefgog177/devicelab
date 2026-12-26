@@ -31,6 +31,12 @@ export const inputs = {
   geckoPrefs: 'research/browsers/gecko-prefs.json',
   uaClientHints: 'research/specs/ua-client-hints.json',
   uaChObservation: 'research/gpu-dataset/pilot/ua-ch-dev-host-2026-12-25.json',
+  bcdRanges: 'research/browsers/bcd-ranges.json',
+  emulationSupport: 'research/emulation-support.json',
+  icuVersions: 'research/os/icu-versions.json',
+  keyboardLayouts: 'research/os/keyboard-layouts.json',
+  uaCh: 'research/browsers/ua-ch.json',
+  pins: 'research/pins.json',
 };
 
 function readResearch(rel) {
@@ -477,6 +483,139 @@ function buildCpu() {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
+// Platform data: settings, locale, input, permissions, devices, network, automation and identity rules
+// (plans/03 §1.2-§1.15 and §6)
+
+/** BCD features the rules ask about, besides every `api.Permissions.permission_*` entry. */
+const BCD_FEATURES = [
+  'api.Navigator.globalPrivacyControl',
+  'api.Navigator.getBattery',
+  'api.MediaDevices.getUserMedia',
+  'api.HTMLMediaElement.setSinkId',
+  'api.Navigator.getGamepads',
+  'api.Navigator.bluetooth',
+  'api.Navigator.usb',
+  'api.Navigator.serial',
+  'api.Navigator.hid',
+  'api.NDEFReader',
+  'api.Navigator.xr',
+  'api.PublicKeyCredential',
+  'api.Accelerometer',
+  'api.Gyroscope',
+  'api.Magnetometer',
+  'api.AmbientLightSensor',
+  'api.AbsoluteOrientationSensor',
+  'api.RelativeOrientationSensor',
+  'api.GravitySensor',
+  'api.LinearAccelerationSensor',
+  'api.Navigator.geolocation',
+];
+
+/** Emulation-support fields whose mechanism the rules consult. */
+const EMULATION_FIELDS = [
+  'browser.settings.thirdPartyCookies',
+  'browser.settings.autoplay',
+  'browser.settings.energySaver',
+  'browser.settings.memorySaver',
+  'network.protocols.http2',
+  'network.protocols.http3',
+  'network.protocols.forceQuicOn',
+  'network.tls.cipherSuites',
+  'performance.gpuClock',
+  'automation.protocol',
+];
+
+function buildPlatform() {
+  // BCD version ranges (desktop browsers) for the features above.
+  const bcd = readResearch(inputs.bcdRanges);
+  const features = {};
+  for (const r of bcd.records) {
+    if (BCD_FEATURES.includes(r.id) || r.id.startsWith('api.Permissions.permission_')) features[r.id] = r.ranges;
+  }
+  for (const id of BCD_FEATURES) if (!features[id]) fail(`bcd-ranges.json has no ${id}`);
+
+  // Emulation mechanisms per engine family.
+  const emu = readResearch(inputs.emulationSupport);
+  const fields = {};
+  for (const field of EMULATION_FIELDS) {
+    const byFamily = {};
+    for (const r of emu.records.filter((x) => x.field === field)) {
+      byFamily[r.family] = {
+        status: r.status,
+        kind: r.mechanism?.kind ?? null,
+        ...(r.mechanism?.description ? { description: r.mechanism.description } : {}),
+        ...(r.mechanism?.note ? { note: r.mechanism.note } : {}),
+      };
+    }
+    if (Object.keys(byFamily).length === 0) fail(`emulation-support.json has no ${field}`);
+    fields[field] = sortedObject(Object.entries(byFamily));
+  }
+
+  // ICU, CLDR and tzdata per browser release.
+  const icu = readResearch(inputs.icuVersions).records.map((r) => ({
+    family: r.family,
+    browsers: r.browsers,
+    icu: r.icu,
+    cldr: r.cldr,
+    tzdata: r.tzdata?.version ?? null,
+  }));
+
+  // Keyboard layout ids per layout engine (xkb: Linux, keylayout: macOS, kbd-dll: Windows).
+  const layouts = {};
+  for (const r of readResearch(inputs.keyboardLayouts).records) {
+    if (!layouts[r.engine]) layouts[r.engine] = [];
+    layouts[r.engine].push(r.layout);
+  }
+  for (const k of Object.keys(layouts)) layouts[k] = [...new Set(layouts[k])].sort();
+
+  // UA-CH brand-list constants (the GREASE brand).
+  const uaCh = readResearch(inputs.uaCh);
+  const algo = uaCh.records.find((r) => r.constants?.greasedVersions && r.constants?.greaseyChars);
+  if (!algo) fail('ua-ch.json has no brand-list algorithm record');
+
+  // Firefox cipher-suite preferences (security.ssl3.<suite>).
+  const gecko = readResearch(inputs.geckoPrefs);
+  const suites = gecko.records
+    .filter((r) => r.name.startsWith('security.ssl3.'))
+    .map((r) => r.name.slice('security.ssl3.'.length))
+    .sort();
+  if (suites.length === 0) fail('gecko-prefs.json has no security.ssl3.* preferences');
+
+  // Pinned release versions per channel.
+  const pins = readResearch(inputs.pins).browsers;
+  const releases = {};
+  for (const [browser, entry] of Object.entries(pins)) {
+    const channels = {};
+    for (const ch of ['stable', 'beta', 'dev', 'canary', 'esr']) {
+      if (typeof entry[ch] === 'string') channels[ch] = entry[ch];
+    }
+    releases[browser] = channels;
+  }
+
+  return {
+    source: [
+      inputs.bcdRanges,
+      inputs.emulationSupport,
+      inputs.icuVersions,
+      inputs.keyboardLayouts,
+      inputs.uaCh,
+      inputs.geckoPrefs,
+      inputs.pins,
+    ],
+    bcd: { revision: bcd.revision, generated: bcd.generated, features: sortedObject(Object.entries(features)) },
+    emulation: { revision: emu.revision, generated: emu.generated, fields },
+    icu,
+    keyboardLayouts: sortedObject(Object.entries(layouts)),
+    uaCh: {
+      greasedVersions: algo.constants.greasedVersions,
+      greaseyChars: algo.constants.greaseyChars,
+    },
+    geckoCipherSuites: { revision: gecko.revision, suites },
+    releases,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
 
 export function buildAll() {
   return {
@@ -486,6 +625,7 @@ export function buildAll() {
     'display.json': buildDisplay(),
     'net-knobs.json': buildNetKnobs(),
     'cpu.json': buildCpu(),
+    'platform.json': buildPlatform(),
   };
 }
 

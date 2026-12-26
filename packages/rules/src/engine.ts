@@ -22,6 +22,7 @@ export type RuleCategory =
   | 'permissions'
   | 'input'
   | 'performance'
+  | 'automation'
   | 'provenance';
 
 /** Every rule category, in plans/03 §6 order (for validating a category given on a command line). */
@@ -41,6 +42,7 @@ export const RULE_CATEGORIES: readonly RuleCategory[] = [
   'permissions',
   'input',
   'performance',
+  'automation',
   'provenance',
 ];
 

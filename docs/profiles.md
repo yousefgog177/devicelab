@@ -271,19 +271,26 @@ A profile can waive a rule it breaks on purpose: `"waive": [{ "rule": "display.v
 
 ### The rules
 
-43 rules today, from `builtinRules` in [`packages/rules/src/rules/`](../packages/rules/src/rules/). Each cites a spec or a data source.
+71 rules today, from `builtinRules` in [`packages/rules/src/rules/`](../packages/rules/src/rules/). Each cites a spec or a data source. [`packages/rules/RULES.md`](../packages/rules/RULES.md) maps them to the rules plans/03 names, with the ones not built yet and why.
 
 | Rule | Severity | Checks |
 |---|---|---|
+| `auto.protocol-supported` | error | The automation protocol drives the browser: `cdp` for Chromium browsers, `safaridriver` for Safari, `bidi` for Chromium browsers and Firefox |
+| `auto.signature-agent-https` | error | `agentSignature.signatureAgent` is an absolute `https:` URL with a host (Web Bot Auth `Signature-Agent`) |
 | `browser.brand-in-client-hints` | error | A profile-given UA-CH brand list carries the browser's own product brand |
 | `browser.brave-chromium-milestone` | warning | A Brave profile names the Chromium version it is built on (`browser.engine.chromium`) |
+| `browser.channel-matches-version` | error | The channel is the one the version names: its alias, or the channel research pins that exact version on |
+| `browser.engine-versions-consistent` | error | `browser.engine` ICU, CLDR and tzdata versions are the ones that browser release ships |
 | `browser.family-matches-name` | error | The engine family a browser part declares is the browser's own |
 | `browser.no-client-hints` | error | A browser without UA Client Hints (Firefox, Safari) has no `browser.userAgent.clientHints` |
 | `browser.ua-string-product` | error | A profile-given UA string carries the product token of the browser's engine family |
+| `dev.api-exists` | error | A device is attached only when the browser version exposes the API pages reach it through |
+| `dev.battery-api` | error | A battery is given only to a browser version with `navigator.getBattery()`, and its charging times follow the Battery Status spec |
 | `display.avail-lt-full` | error | The available area is smaller than the full area on desktop OSes with a taskbar or dock |
 | `display.gamut-hdr` | error | Gamut, HDR and colour depth agree with each other and with the display part |
 | `display.orientation-matches-size` | error | The orientation type matches the screen size |
 | `display.scale-offered` | error | The scale factor is one the OS offers |
+| `display.screens-layout` | error | A screen list has at most one primary screen, and each screen's available area lies inside the screen |
 | `display.size-matches-scale` | error | Screen size in CSS px and `devicePixelRatio` follow from the resolution, scale factor and zoom |
 | `display.viewport-within-avail` | error | The viewport fits in the available screen area |
 | `fonts.default-generic-known` | error | The engine family's default generic has a family list in `fonts.generics` |
@@ -299,19 +306,41 @@ A profile can waive a rule it breaks on purpose: `"waive": [{ "rule": "display.v
 | `hw.concurrency-within-threads` | error | `hardwareConcurrency` is at most the CPU's logical threads, within per-browser clamps |
 | `hw.device-memory-reported` | error | `deviceMemory` is a value the browser version reports (rounded, clamped) |
 | `hw.hybrid-sum` | error | Performance plus efficiency cores equal the core count; threads follow SMT per core type |
+| `identity.ch-brands-match` | error | UA-CH brand versions match the browser's Chromium milestone, and the GREASE brand is the one that milestone generates |
+| `identity.ua-matches-reduction` | error | A Chromium UA string follows UA reduction: the frozen platform token and `Chrome/<major>.0.0.0` (Edge also `Edg/<major>.0.0.0`) |
+| `input.layout-known` | warning | The keyboard layout is one research has a key map for on the profile's OS |
+| `input.pointer-hover-agree` | error | Without a pointing device (`pointer: none`) nothing can hover (`hover: false`) |
+| `locale.languages-agree` | warning | The first of `browser.settings.languages` (`navigator.language`, the first `Accept-Language` entry) is the locale |
+| `locale.regional-consistent` | error | `regional` agrees with the `-u-hc-`, `-u-fw-` and `-u-ms-` keywords the locale tag carries |
+| `net.dns-map-valid` | error | `dns.map` maps host names to IPv4 or IPv6 address literals |
+| `net.doh-template` | error | A DNS-over-HTTPS resolver template is an `https:` URI template |
 | `net.ech-needs-https-records` | warning | ECH on with `dns.httpsRecords: false` leaves the browser without an ECH configuration |
 | `net.ech-supported` | error | ECH is a setting in that browser version |
+| `net.force-quic-https` | error | `forceQuicOn` entries are host and port pairs with a valid port, and QUIC is not turned off at the same time |
+| `net.knob-exists` | error | HTTP/2 and QUIC knobs differ from the browser default only where the browser has a mechanism for them |
 | `net.pq-supported` | error | Post-quantum key agreement is a setting in that browser version |
+| `net.suites-configurable` | error | Every cipher suite to disable is one the browser lets a user disable (Firefox: a `security.ssl3.*` preference) |
 | `net.tls-min-le-max` | error | `minVersion` <= `maxVersion` |
 | `net.tls-version-supported` | error | The browser version can be set to the chosen TLS versions |
+| `net.treat-as-secure-format` | error | Every `treatAsSecure` entry is a serialised origin (scheme, host and optional port; no path) |
+| `os.distribution-linux-only` | error | `os.distribution` (Ubuntu, Fedora, Debian) is given only for Linux |
+| `perf.gpu-lock-vendor` | error | `gpuClock: locked` needs a GPU whose vendor has a clock-locking tool (NVIDIA, AMD) |
+| `perf.refresh-matches-display` | error | `performance.refreshRate` is the display's refresh rate: rendering opportunities follow the display |
+| `perm.api-exists` | error | A permission is set only when the browser version's Permissions API knows its name |
+| `perm.name-known` | error | Every permission name is a Permissions Registry name or one a browser recognises |
 | `provenance.inferred-low-confidence` | warning | An inferred value has a confidence of at least 0.5 |
 | `provenance.inferred-not-measured` | error | An inferred value is labelled inferred, names its inference rule and stays at or below 0.9 |
 | `provenance.measured-context-matches` | warning | A measured value was captured in the browser, OS and backend the profile describes |
 | `provenance.measured-has-capture` | error | A measured value carries its capture metadata |
 | `provenance.reference-no-inferred-gpu` | error | A profile used as a reference contains no inferred GPU value |
+| `settings.autoplay-supported` | error | An autoplay policy other than `default` is set only where the browser has a mechanism for it |
+| `settings.gpc-supported` | error | Global Privacy Control is on only in a browser version that exposes `navigator.globalPrivacyControl` |
+| `settings.saver-supported` | error | Energy saver and memory saver are turned on only where the browser has a mechanism for them |
 | `settings.shields-brave-only` | error | Shields settings appear only in Brave profiles |
 | `settings.shields-level-known` | error | Shields levels are ones the Brave version offers |
 | `settings.shields-strict-hidden` | warning | Strict fingerprinting protection takes effect in the Brave version |
+| `settings.tpc-supported` | error | A third-party cookie mode other than `default` is set only where the browser has a mechanism for it |
+| `settings.tracking-prevention-browser` | error | The tracking-prevention value is one of the profile's own browser's levels |
 | `theme.color-scheme-valid` | error | `theme.colorScheme` is `light` or `dark`, with a harvested system-colour set when any is given |
 | `theme.forced-colors-os` | error | `theme.contrastTheme` needs Windows and `forcedColors: active` |
 | `theme.match-family` | error | The native theme is the one of the browser's engine family |

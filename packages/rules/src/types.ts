@@ -9,17 +9,25 @@
 // Tests may build a `RulesProfile` directly.
 
 import type {
+  AutomationSection,
   BrowserName,
+  BrowserSettings,
   ColorGamut,
   CpuSection,
+  DevicesSection,
   EngineFamily,
   FontsSection,
   GpuBackend,
   GpuPowerPreference,
   GpuSection,
+  InputSection,
+  NetworkSection,
   Orientation,
   OsName,
+  PerformanceSection,
+  PermissionsSection,
   ProvenanceLabel,
+  RegionalSection,
   CaptureMeta as SchemaCaptureMeta,
   CpuPartData as SchemaCpuPartData,
   GpuFormFactor as SchemaGpuFormFactor,
@@ -190,17 +198,17 @@ export interface RulesProfile {
     /** Exact (`159.0.4402.72`) or major (`159`) after the resolver has resolved channel aliases. */
     readonly version: string;
     readonly channel?: string | undefined;
-    readonly settings?:
+    /** Schema `browser.settings`; `shields` is Brave only. */
+    readonly settings?: BrowserSettings | undefined;
+    /** Schema `browser.engine`; `chromium` gives the milestone of Brave and Samsung Internet. */
+    readonly engine?:
       | {
-          readonly zoom?: number | undefined;
-          /** Brave only (schema `browser.settings.shields`). */
-          readonly shields?:
-            | { readonly level?: string | undefined; readonly fingerprinting?: string | undefined }
-            | undefined;
+          readonly chromium?: string | undefined;
+          readonly icu?: string | undefined;
+          readonly cldr?: string | undefined;
+          readonly tzdata?: string | undefined;
         }
       | undefined;
-    /** Schema `browser.engine`; `chromium` gives the milestone of Brave and Samsung Internet. */
-    readonly engine?: { readonly chromium?: string | undefined } | undefined;
     /** Engine family the browser part declares (schema `browser.family`); `browser.family-matches-name` checks it. */
     readonly family?: EngineFamily | undefined;
     readonly userAgent?:
@@ -220,19 +228,17 @@ export interface RulesProfile {
   readonly fonts?: RulesFonts | undefined;
   readonly theme?: RulesTheme | undefined;
   readonly memory?: { readonly deviceMemoryGB?: number | undefined } | undefined;
-  readonly network?:
-    | {
-        readonly tls?:
-          | {
-              readonly minVersion?: TlsVersion | undefined;
-              readonly maxVersion?: TlsVersion | undefined;
-              readonly postQuantumKeyAgreement?: TriState | undefined;
-              readonly encryptedClientHello?: TriState | undefined;
-            }
-          | undefined;
-        readonly dns?: { readonly httpsRecords?: boolean | undefined } | undefined;
-      }
-    | undefined;
+  /** BCP 47 tag (schema `locale`). */
+  readonly locale?: string | undefined;
+  /** IANA time zone (schema `timezone`). */
+  readonly timezone?: string | undefined;
+  readonly regional?: RegionalSection | undefined;
+  readonly input?: InputSection | undefined;
+  readonly network?: Omit<NetworkSection, 'ref'> | undefined;
+  readonly permissions?: PermissionsSection | undefined;
+  readonly devices?: DevicesSection | undefined;
+  readonly performance?: PerformanceSection | undefined;
+  readonly automation?: AutomationSection | undefined;
   readonly waive?: readonly Waiver[] | undefined;
   /** Dotted profile path (`gpu.webgl.d3d11.MAX_TEXTURE_SIZE`) to provenance; a path inherits its nearest ancestor. */
   readonly provenance?: Readonly<Record<string, ProvenanceEntry>> | undefined;

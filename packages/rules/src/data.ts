@@ -5,6 +5,7 @@ import cpuJson from './data/cpu.json' with { type: 'json' };
 import deviceMemoryJson from './data/device-memory.json' with { type: 'json' };
 import displayJson from './data/display.json' with { type: 'json' };
 import netKnobsJson from './data/net-knobs.json' with { type: 'json' };
+import platformJson from './data/platform.json' with { type: 'json' };
 import webgpuTiersJson from './data/webgpu-tiers.json' with { type: 'json' };
 
 /** A source entry as the research files write it (research/schemas/common.schema.json). */
@@ -156,6 +157,48 @@ export interface CpuData {
   };
 }
 
+/** A BCD support range list per desktop browser key (`chrome`, `edge`, `firefox`, `safari`), as bcd-ranges.json writes it. */
+export type BcdRanges = Readonly<Record<string, readonly string[]>>;
+
+/** research/emulation-support.json: how one engine family applies one profile field. */
+export interface EmulationMechanism {
+  readonly status: string;
+  /** Mechanism kind; `unsupported` and `not-applied` mean research found no way to apply the field. */
+  readonly kind: string | null;
+  readonly description?: string;
+  readonly note?: string;
+}
+
+export interface IcuRelease {
+  readonly family: string;
+  /** `chrome-159`, `brave-1.101`, `safari`. */
+  readonly browsers: readonly string[];
+  readonly icu: string | null;
+  readonly cldr: string | null;
+  readonly tzdata: string | null;
+}
+
+export interface PlatformData {
+  readonly source: readonly string[];
+  readonly bcd: {
+    readonly revision: string;
+    readonly generated: string;
+    readonly features: Readonly<Record<string, BcdRanges>>;
+  };
+  readonly emulation: {
+    readonly revision: string;
+    readonly generated: string;
+    readonly fields: Readonly<Record<string, Readonly<Record<string, EmulationMechanism>>>>;
+  };
+  readonly icu: readonly IcuRelease[];
+  /** Layout engine (`xkb`, `keylayout`, `kbd-dll`) -> layout ids research has a key map for. */
+  readonly keyboardLayouts: Readonly<Record<string, readonly string[]>>;
+  readonly uaCh: { readonly greasedVersions: readonly string[]; readonly greaseyChars: readonly string[] };
+  readonly geckoCipherSuites: { readonly revision: string; readonly suites: readonly string[] };
+  /** Pinned release version per browser and channel (research/pins.json). */
+  readonly releases: Readonly<Record<string, Readonly<Record<string, string>>>>;
+}
+
 /** Everything the built-in rules read from research/, as bundled at build time. */
 export interface ResearchData {
   readonly angle: AngleData;
@@ -164,6 +207,7 @@ export interface ResearchData {
   readonly display: DisplayData;
   readonly netKnobs: NetKnobsData;
   readonly cpu: CpuData;
+  readonly platform: PlatformData;
 }
 
 export const researchData: ResearchData = {
@@ -173,4 +217,5 @@ export const researchData: ResearchData = {
   display: displayJson as DisplayData,
   netKnobs: netKnobsJson as NetKnobsData,
   cpu: cpuJson as CpuData,
+  platform: platformJson as PlatformData,
 };
