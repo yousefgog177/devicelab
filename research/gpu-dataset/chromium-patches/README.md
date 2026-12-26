@@ -35,7 +35,7 @@ Do not touch `C:\src` while `out\Release` is building. Applying these patches di
 
 ```bat
 cd /d C:\src\chromium\src
-set P=C:\Users\PC\Desktop\tmp\envbuild\research\gpu-dataset\chromium-patches
+set P=<repo>\research\gpu-dataset\chromium-patches
 
 rem optional: work on branches so the patches can be dropped with one command
 git checkout -b envbuild-gpu
@@ -76,7 +76,7 @@ ANGLE and Dawn are separate git repositories under `src`, so their patches use r
 **Capture with the capture kit:**
 
 ```bash
-cd /c/Users/PC/Desktop/tmp/envbuild
+cd <repo>
 node research/gpu-dataset/chromium-patches/make-profile.mjs \
   --records research/gpu-dataset/records/nvidia-blackwell-pilot.json \
   --id gpurec-nvidia-rtx-5070-ti-pilot-dev-win11 --out "$TEMP/p.json"

@@ -1,0 +1,123 @@
+# Release workflow for the devicelab monorepo (plans/09-developer-experience-and-release.md, "Release workflow";
+# docs/release.md). It runs the release check and builds the package tarballs, then stops: nothing is published.
+#
+# Triggers: a manual dispatch (optionally naming the tag to check) or a pushed `v*` tag (code release). Data
+# releases (`data-<YYYY.M.D>` tags) can be checked with a manual dispatch and the tag as input.
+#
+# Not here yet (plans/09): the 8-target native build matrix, signing, SBOMs, provenance, a protected environment
+# with two approvals, and third-party actions pinned by commit SHA. The actions below use the same major-version
+# tags as ci.yml; pin them by SHA before this workflow publishes anything.
+
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to check (v<semver> or data-<YYYY.M.D>); empty checks the current versions only'
+        required: false
+        default: ''
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
+  TURBO_TELEMETRY_DISABLED: '1'
+  DEVICELAB_E2E: '0'
+
+jobs:
+  release:
+    name: Release check and build (no publish)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          # The changelog and the tag checks need the whole history and the tags.
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: tools/collectors/package-lock.json
+
+      - name: Enable corepack (pnpm from the packageManager field)
+        run: |
+          npm install --global corepack@latest
+          corepack enable
+          pnpm --version
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install research collector dependencies
+        working-directory: tools/collectors
+        run: npm ci --ignore-scripts
+
+      # Same as ci.yml: netlab's certificate tests need OpenSSL 3.4 or newer (-not_before / -not_after).
+      - name: OpenSSL 3.4 or newer for the netlab tests
+        run: |
+          ok() { printf '3.4.0\n%s\n' "$1" | sort -V -C; }
+          v=$(openssl version | awk '{print $2}')
+          echo "openssl $v"
+          if ok "$v"; then exit 0; fi
+          brew=/home/linuxbrew/.linuxbrew/bin/brew
+          HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 "$brew" install --quiet openssl@3
+          bin="$("$brew" --prefix openssl@3)/bin"
+          v=$("$bin/openssl" version | awk '{print $2}')
+          echo "openssl $v ($bin/openssl)"
+          ok "$v" || { echo "::error::Homebrew openssl $v is older than 3.4"; exit 1; }
+          echo "$bin" >> "$GITHUB_PATH"
+
+      # Every release gate: clean tree, versions, tag, changelog, licences, machine-specific paths, build, tests,
+      # typecheck, Biome, pack:check, docs:cli --check, docs:errors --check, GPU dataset validation.
+      # On a tag push the check reads the tag from GITHUB_REF_NAME; a dispatch passes its input.
+      - name: Release check
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          if [ -n "$RELEASE_TAG" ]; then
+            pnpm release:check --tag "$RELEASE_TAG"
+          else
+            pnpm release:check
+          fi
+
+      # The check already built everything; turbo replays the build from its cache.
+      - name: Build
+        run: pnpm turbo run build
+
+      - name: Pack every package (tarballs, not published)
+        run: pnpm -r pack --pack-destination "$RUNNER_TEMP/tarballs"
+
+      - name: Upload the tarballs
+        uses: actions/upload-artifact@v4
+        with:
+          name: devicelab-packages-${{ github.ref_name }}
+          path: ${{ runner.temp }}/tarballs/*.tgz
+          if-no-files-found: error
+          retention-days: 14
+
+      # Publishing is deliberately not wired up. Every package is "private": true, and npm refuses to publish a
+      # private package. Publishing needs two things from the owner: an npm token (or, per plans/09, npm trusted
+      # publishing over OIDC, which needs `id-token: write` and the packages registered on npmjs.com), and a
+      # decision to make the packages public (drop "private": true). Until then this workflow ends here.
+      #
+      # - name: Publish to npm
+      #   if: startsWith(github.ref, 'refs/tags/v')
+      #   env:
+      #     NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      #   run: pnpm -r publish --access public --no-git-checks --provenance

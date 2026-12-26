@@ -1,7 +1,8 @@
 // One-off generator for research/timing/<browser>.json (hand-authored R11 records, kept as code to reuse citations).
 import { writeFile } from 'node:fs/promises';
-import { stableStringify } from 'file:///C:/Users/PC/Desktop/tmp/envbuild/tools/collectors/lib/fetch-cached.mjs';
-const OUT = 'C:/Users/PC/Desktop/tmp/envbuild/research/timing/';
+import { fileURLToPath } from 'node:url';
+import { stableStringify } from '../lib/fetch-cached.mjs';
+const OUT = fileURLToPath(new URL('../../../research/timing/', import.meta.url));
 const D = '2026-12-20';
 const CR = '159.0.8154.112', FF = 'FIREFOX_162_0_1_RELEASE', WK = 'WebKit-7625.2.8.18.3', BR = 'v1.101.67';
 const C = (path, lines) => ({ kind: 'source', repo: 'chromium/src', path, revision: CR, lines, checked: D });

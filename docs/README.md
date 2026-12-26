@@ -11,6 +11,7 @@
 | [Reports](reports.md) | The applied report (statuses, basis, fidelity, reason codes), evidence and the evidence store, session capture, and the generated reports in `reports/` |
 | [CLI reference](cli.md) | Every `devicelab` command with its usage line and examples. Generated from the CLI's own help: regenerate with `pnpm docs:cli` after a build |
 | [Error codes](errors.md) | Every `EB_*` error code and reason: meaning, typical causes, fix and CLI exit code. The `docs:` link of an error points at its section. Generated from `packages/devicelab/src/errors.ts`: regenerate with `pnpm docs:errors` after a build |
+| [Releases](release.md) | Versioning rules (lockstep code versions, date-versioned data packages), the generated changelog, the release check and the release workflow. Nothing is published yet |
 
 A worked example profile is in [`examples/`](examples/).
 
