@@ -6,14 +6,16 @@
  * - Fetches `http:`/`https:` URLs that are same-origin with the document or on a loopback host (`localhost`,
  *   `127.0.0.0/8`, `[::1]`), and `data:` URLs. Anything else rejects with a TypeError that says so; redirects are
  *   followed by lite (up to 20) and each hop must stay in that scope.
- * - Sends the profile's `User-Agent`, `Accept-Language` and (Chromium) client hints, `Accept: *\/*`, a `Referer`
- *   (strict-origin-when-cross-origin) and, for cross-origin or non-GET/HEAD requests, `Origin`. Session cookies are
- *   sent and stored by the `credentials` mode (default `same-origin`). Headers scripts may not set (Fetch's
- *   forbidden request headers) are dropped.
+ * - Sends the profile's `User-Agent`, `Accept-Language`, `DNT` and `Sec-GPC` (when those settings are on) and
+ *   (Chromium) client hints, `Accept: *\/*`, a `Referer` (strict-origin-when-cross-origin) and, for cross-origin or
+ *   non-GET/HEAD requests, `Origin`. Session cookies are sent and stored by the `credentials` mode (default
+ *   `same-origin`). Headers scripts may not set (Fetch's forbidden request headers) are dropped.
  * - Supports `method`, `headers`, `body` (string, URLSearchParams, ArrayBuffer and views, Blob), `credentials`,
  *   `redirect` and `signal`. The response is read whole before the promise resolves; it has `ok`, `status`,
  *   `statusText`, `url`, `redirected`, `type`, `headers` (the window's `Headers`), `bodyUsed`, `text()`, `json()`,
  *   `arrayBuffer()`, `blob()` and `clone()`.
+ * - Offline (`network.shaping` offline): every http(s) request rejects with a TypeError (Failed to fetch); `data:` URLs
+ *   still resolve, as in browsers.
  *
  * What it does not do: CORS checks, the HTTP cache, streaming bodies (`body`), `Request`/`Response` constructors
  * (not exposed; the response's class is not a global), FormData bodies, `keepalive`, priorities, service workers.
@@ -31,6 +33,10 @@ export interface FetchContext {
     setCookie(cookie: string, url: string, options?: { ignoreError?: boolean }): Promise<unknown>;
   };
   clientHints?: ClientHintStore;
+  /** Extra headers sent with every request, read at each request (`DNT`, `Sec-GPC`: devices.ts `privacyHeaders`). */
+  extraHeaders?: () => Record<string, string>;
+  /** Whether the session is offline (`network.shaping` offline): requests reject as a browser's do. */
+  offline?: () => boolean;
 }
 
 /** Fetch's forbidden request header names (lower case) and prefixes. */
@@ -274,6 +280,9 @@ export function installFetch(win: Win, ctx: FetchContext): void {
         headers['accept-language'] ??= ctx.acceptLanguage;
         if (currentBody && type && headers['content-type'] === undefined) headers['content-type'] = type;
         if (current.protocol !== 'data:') {
+          // Offline (network.shaping offline): a browser fails the request before it leaves (ERR_INTERNET_DISCONNECTED).
+          if (ctx.offline?.()) throw new win.TypeError('Failed to fetch');
+          Object.assign(headers, ctx.extraHeaders?.() ?? {});
           Object.assign(headers, ctx.clientHints?.headersFor(current.href, docUrl.href) ?? {});
           if (docUrl.protocol === 'http:' || docUrl.protocol === 'https:') {
             const ref = new URL(docUrl.href);

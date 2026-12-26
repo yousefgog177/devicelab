@@ -23,68 +23,14 @@
  * already connected); the events are untrusted (`isTrusted` false); buttons and axes stay at rest.
  */
 
+import type { GamepadValues } from '@devicelab/surface';
+
 export const GAMEPAD_SCRIPT_URL = 'devicelab-gamepads.js';
 /** The symbol the script registers its updater under (on the global object, not enumerable). */
 export const GAMEPAD_HOOK = 'devicelab.gamepads';
 
-/** The standard mapping's 17 buttons and 4 axes (w3c gamepad "Remapping"). */
-export const STANDARD_BUTTONS = 17;
-export const STANDARD_AXES = 4;
-
-/** One pad as `getGamepads()` reports it. */
-export interface GamepadValues {
-  /** The part reference the pad comes from (`gamepad/xbox-series`). */
-  ref: string;
-  index: number;
-  id: string;
-  mapping: 'standard' | '';
-  buttons: number;
-  axes: number;
-  /** `vibrationActuator.effects` (empty: `vibrationActuator` is null). */
-  effects: string[];
-}
-
-const hex4 = (v: unknown): string | undefined =>
-  typeof v === 'string' && /^0x[0-9a-f]{4}$/i.test(v) ? v.slice(2).toLowerCase() : undefined;
-const count = (v: unknown, fallback: number): number =>
-  typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 64 ? v : fallback;
-
-/** The pads a page reads for the profile's `devices.gamepads`, from each part's data (see the module comment). */
-export function gamepadValues(
-  refs: readonly unknown[],
-  parts: Readonly<Record<string, Record<string, unknown> | undefined>> = {},
-): { pads: GamepadValues[]; missing: string[] } {
-  const pads: GamepadValues[] = [];
-  const missing: string[] = [];
-  for (const ref of refs) {
-    const r = String(ref);
-    const data = parts[r];
-    if (!data) missing.push(r);
-    const d = data ?? {};
-    const label = typeof d.label === 'string' && d.label ? d.label : r.replace(/^gamepad\//, '');
-    const mapping = d.mapping === '' ? '' : 'standard';
-    const vid = hex4(d.vendorId);
-    const pid = hex4(d.productId);
-    const ids = vid && pid ? ` Vendor: ${vid} Product: ${pid}` : '';
-    const id =
-      typeof d.gamepadId === 'string' && d.gamepadId
-        ? d.gamepadId
-        : mapping === 'standard'
-          ? `${label} (STANDARD GAMEPAD${ids})`
-          : `${label} (${ids.trim() || 'Vendor: 0000 Product: 0000'})`;
-    const vibration = d.vibration !== false;
-    pads.push({
-      ref: r,
-      index: pads.length,
-      id,
-      mapping,
-      buttons: count(d.buttons, mapping === 'standard' ? STANDARD_BUTTONS : 0),
-      axes: count(d.axes, mapping === 'standard' ? STANDARD_AXES : 0),
-      effects: vibration ? ['dual-rumble', ...(d.triggerRumble === true ? ['trigger-rumble'] : [])] : [],
-    });
-  }
-  return { pads, missing };
-}
+// The pad values are shared with lite mode through @devicelab/surface.
+export { type GamepadValues, gamepadValues, STANDARD_AXES, STANDARD_BUTTONS } from '@devicelab/surface';
 
 /**
  * The page script for `pads`. The first copy in a document wraps `Navigator.prototype.getGamepads` and the getters of

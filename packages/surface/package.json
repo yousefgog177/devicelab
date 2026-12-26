@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "license": "Apache-2.0",
-  "description": "The platform surface per browser version that both engines present (plans/02 \"Packages\"): User-Agent string and client hints, navigator.platform, the Device Memory clamp, CSS screen size, pinned browser versions",
+  "description": "The platform surface per browser version that both engines present (plans/02 \"Packages\"): User-Agent string and client hints, navigator.platform, the Device Memory clamp, CSS screen size, pinned browser versions, device API values (battery, gamepads, sensor rounding), navigator.connection values for a network link, keyboard layout tables and Chromium getLayoutMap() rules",
   "homepage": "https://github.com/yousefgog177/devicelab/tree/main/packages/surface#readme",
   "repository": {
     "type": "git",
@@ -34,7 +34,8 @@
     "build": "tsc -b",
     "typecheck": "tsc -p tsconfig.test.json",
     "test": "vitest run",
-    "generate:pins": "node scripts/generate-pins.mjs"
+    "generate:pins": "node scripts/generate-pins.mjs",
+    "generate:keyboard-layouts": "node scripts/generate-keyboard-layouts.mjs"
   },
   "dependencies": {
     "@devicelab/schema": "workspace:*"

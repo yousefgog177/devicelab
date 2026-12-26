@@ -16,6 +16,7 @@ import './media-hook.js';
 import { randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
 import type { ResolvedProfile } from '@devicelab/schema';
+import { SENSOR_CLASSES } from '@devicelab/surface';
 import { CookieJar } from 'jsdom';
 import { ClientHintStore } from './client-hints.js';
 import { type LiteClock, VirtualClock } from './clock.js';
@@ -32,7 +33,13 @@ import {
   type PageInit,
 } from './page.js';
 import { derivePlatform, type LitePlatform } from './platform.js';
-import { liteProbe, type ProbeSpec } from './probe.js';
+import {
+  type DeviceProbeSpec,
+  liteDevicePermissionsProbe,
+  liteDeviceProbe,
+  liteProbe,
+  type ProbeSpec,
+} from './probe.js';
 import {
   buildReport,
   type FrameProbeObservation,
@@ -86,13 +93,24 @@ export interface LiteSession extends AsyncDisposable {
    * page and frame window, firing what a browser fires: `resize` for window metrics, `change` on each
    * `MediaQueryList` whose result changed, `change` on `screen.orientation`, `languagechange`. The time zone and
    * locale apply to `Date` and `Intl` from the next call. Documents opened later get the new values. The next
-   * `report()` reads them back.
+   * `report()` reads them back. Device APIs, permissions and network conditions change too, with their events
+   * (`PermissionStatus` `change`, battery change events, `gamepadconnected` / `gamepaddisconnected`, `online` /
+   * `offline`, `change` on `navigator.connection`, `devicechange`); their asynchronous read-back runs again in the
+   * background (see `settle()`).
    */
   update(profile: LiteProfileInput): LiteRuntimeUpdate;
+  /**
+   * Waits for the asynchronous read-back of the device APIs (permissions, geolocation, sensors, battery, gamepads,
+   * the keyboard layout map, media devices), which answer with promises and events: it runs when the session starts
+   * and again after `update()`. A `report()` made before it finishes has no evidence for the entries it reads.
+   */
+  settle(): Promise<void>;
   /**
    * The applied report. Runs the read-back probe in the first page (or `page`) now, so entries expected `exact` are
    * `exact` only when the page observes the profile value, and again in a same-origin iframe (of a scratch document
    * at the page's URL, so the page is not changed): a frame that reads another value makes the entry `approximate`.
+   * The device APIs that answer asynchronously are read back beforehand in a scratch page at the first page's URL
+   * (see `settle()`), and the report uses that read-back while it matches the session's current values and URL.
    */
   report(page?: LitePage): LiteAppliedReport;
   close(): Promise<LiteAppliedReport>;
@@ -111,7 +129,7 @@ export interface LiteRuntimeUpdate {
 }
 
 /** Platform sections the windows' getters read through: changed in place so installed windows see the new values. */
-const IN_PLACE = new Set(['navigator', 'screen', 'window', 'media', 'intl']);
+const IN_PLACE = new Set(['navigator', 'screen', 'window', 'media', 'intl', 'apis']);
 
 function replaceContents(target: Record<string, unknown>, next: Record<string, unknown>): void {
   for (const k of Object.keys(target)) if (!(k in next)) delete target[k];
@@ -126,7 +144,10 @@ function updatePlatformInPlace(target: LitePlatform, next: LitePlatform): void {
   for (const [k, v] of Object.entries(n)) {
     const cur = t[k];
     if (IN_PLACE.has(k) && cur && typeof cur === 'object' && v && typeof v === 'object') {
+      // Prompt answers are session state, not profile values: they survive a runtime update.
+      const decisions = k === 'apis' ? (cur as LitePlatform['apis']).decisions : undefined;
       replaceContents(cur as Record<string, unknown>, v as Record<string, unknown>);
+      if (decisions) (cur as LitePlatform['apis']).decisions = decisions;
     } else t[k] = v;
   }
 }
@@ -299,6 +320,54 @@ export async function createLiteSession(
     webgl2Params: Object.keys(platform.webgl?.webgl2?.params ?? {}),
     renderbufferFormats: Object.keys(platform.webgl?.webgl2?.renderbufferSampleCounts ?? {}),
   };
+  const planned = (field: string) => platform.plan.some((e) => e.field === field && e.expected !== 'unsupported');
+  /** The parts of the probe that follow the plan (recomputed after a runtime update). */
+  const refreshSpec = () => {
+    const settings = ['doNotTrack', 'globalPrivacyControl'].filter((k) => planned(`browser.settings.${k}`));
+    if (settings.length) spec.settings = settings;
+    else delete spec.settings;
+    if (planned('network.shaping')) spec.network = platform.apis.network.onLine ? 'link' : 'offline';
+    else delete spec.network;
+  };
+  refreshSpec();
+  const deviceSpec = (): DeviceProbeSpec | undefined => {
+    const active = platform.plan.filter((e) => e.expected !== 'unsupported' && e.probe);
+    const fields = new Set(active.map((e) => e.field));
+    const geo = active.find((e) => e.field === 'devices.geolocation');
+    const ds: DeviceProbeSpec = {
+      permissions: active.filter((e) => e.field.startsWith('permissions.')).map((e) => e.field.slice(12)),
+      ...(geo ? { geolocation: Object.keys((geo.applied ?? geo.requested) as object) } : {}),
+      sensors: active
+        .filter((e) => e.field.startsWith('devices.sensors.'))
+        .map((e) => {
+          const type = e.field.slice('devices.sensors.'.length);
+          return {
+            type,
+            className: SENSOR_CLASSES[type] as string,
+            reading: platform.apis.sensors[type]?.reading !== undefined,
+          };
+        }),
+      battery: fields.has('devices.battery'),
+      gamepads: fields.has('devices.gamepads'),
+      keyboard: fields.has('input.keyboardLayout'),
+      media: (
+        [
+          ['devices.cameras', 'videoinput'],
+          ['devices.microphones', 'audioinput'],
+          ['devices.speakers', 'audiooutput'],
+        ] as [string, string][]
+      ).filter(([f]) => fields.has(f)),
+    };
+    const empty =
+      !ds.permissions.length &&
+      !ds.geolocation &&
+      !ds.sensors.length &&
+      !ds.battery &&
+      !ds.gamepads &&
+      !ds.keyboard &&
+      !ds.media.length;
+    return empty ? undefined : ds;
+  };
 
   const probeIn = (page: InternalPage): ProbeObservation => {
     if (page.closed) return { error: 'the page is closed' };
@@ -342,6 +411,76 @@ export async function createLiteSession(
     }
   };
 
+  /**
+   * The asynchronous device read-back, in a scratch page at `url` (built from HTML: nothing is fetched and no page
+   * script runs) with real timers. Step 1 reads the permission states; then the scratch window alone gets the
+   * geolocation, camera and microphone grants full mode makes on its probe origin, and step 2 reads the rest.
+   */
+  let generation = 0;
+  let devices: { generation: number; url: string; values?: Record<string, unknown>; error?: string } | undefined;
+  let pending: Promise<void> | undefined;
+  const readDevices = async (url: string): Promise<void> => {
+    const ds = deviceSpec();
+    const gen = generation;
+    if (!ds) {
+      devices = { generation: gen, url, values: {} };
+      return;
+    }
+    const scratchPlatform: LitePlatform = {
+      ...platform,
+      apis: { ...platform.apis, decisions: { ...platform.apis.decisions } },
+    };
+    const {
+      onLive: _scratchWindowsAreNotUpdated,
+      clock: _scratchUsesRealTimers,
+      ...scratchOptions
+    } = pageOptions(false);
+    const scratch = createPage(
+      { ...scratchOptions, platform: scratchPlatform, onClose: () => {} },
+      '<!doctype html><html><head><title>devicelab probe</title></head></html>',
+      url,
+    );
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      const win = scratch.window as Win & { eval(src: string): unknown };
+      const input = win.JSON.parse(JSON.stringify(ds)) as DeviceProbeSpec;
+      const run = async () => {
+        const step1 = win.eval(`(${liteDevicePermissionsProbe.toString()})`) as typeof liteDevicePermissionsProbe;
+        const permissions = await step1(input);
+        Object.assign(scratchPlatform.apis.decisions, {
+          geolocation: 'granted',
+          camera: 'granted',
+          microphone: 'granted',
+        });
+        const step2 = win.eval(`(${liteDeviceProbe.toString()})`) as typeof liteDeviceProbe;
+        return { ...permissions, ...(await step2(input)) };
+      };
+      const timeout = new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error('the device read-back did not finish within 5 s')), 5000);
+      });
+      const values = await Promise.race([run(), timeout]);
+      devices = { generation: gen, url, values: structuredClone(values) };
+    } catch (e) {
+      devices = { generation: gen, url, error: (e as Error).message };
+    } finally {
+      if (timer) clearTimeout(timer);
+      await scratch.close();
+    }
+  };
+  const startDeviceReadback = (url: string): Promise<void> => {
+    const run = (pending ?? Promise.resolve()).then(() => readDevices(url));
+    pending = run.finally(() => {
+      if (pending === tracked) pending = undefined;
+    });
+    const tracked = pending;
+    return run;
+  };
+  const settle = async (): Promise<void> => {
+    while (pending) await pending;
+    const url = first.closed ? 'about:blank' : first.url();
+    if (!devices || devices.generation !== generation || devices.url !== url) await startDeviceReadback(url);
+  };
+
   const audits = new WeakMap<object, SurfaceReport>();
   const surfaceOf = (page: InternalPage): SurfaceReport | undefined => {
     const gate = page.installResult.gate;
@@ -358,14 +497,28 @@ export async function createLiteSession(
   const report = (page?: LitePage, endedAt?: string): LiteAppliedReport => {
     const probed = (page as InternalPage | undefined) ?? first;
     const frameProbe = frameProbeIn(probed);
-    return buildReport({
+    const probe = probeIn(probed);
+    const warnings: string[] = [];
+    if (deviceSpec()) {
+      const url = probed.closed ? '' : probed.url();
+      if (devices && devices.generation === generation && devices.url === url) {
+        if (devices.values && probe.values) probe.values = { ...devices.values, ...probe.values };
+        if (devices.error) warnings.push(`device API read-back failed: ${devices.error}`);
+      } else {
+        warnings.push(
+          'the device API read-back (permissions, geolocation, sensors, battery, gamepads, layout map, media devices) has not run for the current values and URL yet: await session.settle() before report() for its evidence',
+        );
+        if (!closed && !pending) void startDeviceReadback(url);
+      }
+    }
+    const built = buildReport({
       sessionId: id,
       startedAt,
       ...(endedAt ? { endedAt } : {}),
       resolved,
       platform,
       engine: engineInfo(),
-      probe: probeIn((page as InternalPage | undefined) ?? first),
+      probe,
       host: hostInfo(),
       surface: surfaceOf((page as InternalPage | undefined) ?? first),
       stylesheetMedia: ((page as InternalPage | undefined) ?? first).installResult.stylesheetMedia && mediaHookActive(),
@@ -375,7 +528,12 @@ export async function createLiteSession(
       frames: probed.installResult.frames === true,
       ...(probed.installResult.windows ? { windows: probed.installResult.windows } : {}),
     });
+    built.warnings.push(...warnings);
+    return built;
   };
+
+  // The device APIs answer with promises and events: read them back once before the session is handed out.
+  if (deviceSpec()) await startDeviceReadback(first.url());
 
   const startMs = performance.now() - t0;
 
@@ -397,6 +555,9 @@ export async function createLiteSession(
     const states = windows.map((w) => w.before());
     updatePlatformInPlace(platform, nextPlatform);
     resolved = nextResolved;
+    refreshSpec();
+    generation += 1;
+    if (deviceSpec()) void startDeviceReadback(first.closed ? 'about:blank' : first.url());
     const events = windows.flatMap((w, i) => w.after(states[i] as ReturnType<LiveWindow['before']>, platform));
     const mechanisms = platform.plan.filter((e) => fields.has(e.field)).map((e) => e.mechanismDetail);
     return {
@@ -424,11 +585,14 @@ export async function createLiteSession(
     newPage: async () => newPage(),
     pages: () => [...open],
     update,
+    settle,
     report: (page?: LitePage) => {
       if (finalReport) return finalReport;
       return report(page);
     },
     async close() {
+      if (finalReport) return finalReport;
+      await settle().catch(() => undefined);
       if (finalReport) return finalReport;
       finalReport = report(first, new Date().toISOString());
       closed = true;

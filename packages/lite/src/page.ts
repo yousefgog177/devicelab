@@ -28,6 +28,7 @@ import { fileURLToPath } from 'node:url';
 import { type CookieJar, JSDOM, VirtualConsole } from 'jsdom';
 import type { ClientHintStore } from './client-hints.js';
 import type { VirtualClock } from './clock.js';
+import { privacyHeaders } from './devices.js';
 import type { FrameHost } from './frames.js';
 import { type InstallOptions, type InstallResult, installPlatform, type LiveWindow } from './install.js';
 import type { LitePlatform } from './platform.js';
@@ -148,22 +149,26 @@ function frameSecure(url: string, parentSecure: boolean, treatAsSecure: readonly
 }
 
 /**
- * An undici dispatcher interceptor for a document's subresource requests: replaces jsdom's fixed
- * `Accept-Language: en` with the profile's and adds the client hint headers for the request URL.
+ * An undici dispatcher interceptor for a document's subresource and XMLHttpRequest requests: replaces jsdom's fixed
+ * `Accept-Language: en` with the profile's, adds `DNT` / `Sec-GPC` for the profile's privacy settings and the client
+ * hint headers for the request URL, and fails every request while the session is offline.
  */
 function requestHeaderInterceptor(
   acceptLanguage: string,
   hints: ((url: string) => Record<string, string>) | undefined,
+  platform?: LitePlatform,
 ) {
   type Dispatch = (opts: { headers?: unknown; origin?: unknown; path?: unknown }, handler: unknown) => boolean;
   return (dispatch: Dispatch): Dispatch =>
     (opts, handler) => {
-      let extra: Record<string, string> = {};
+      // Offline (network.shaping offline): the request fails before it leaves, as a browser's does.
+      if (platform && !platform.apis.network.onLine) throw new TypeError('net::ERR_INTERNET_DISCONNECTED');
+      let extra: Record<string, string> = platform ? privacyHeaders(platform) : {};
       if (hints && opts.origin !== undefined) {
         try {
-          extra = hints(new URL(String(opts.path ?? '/'), String(opts.origin)).href);
+          extra = { ...extra, ...hints(new URL(String(opts.path ?? '/'), String(opts.origin)).href) };
         } catch {
-          extra = {};
+          // A URL that does not parse gets no client hints.
         }
       }
       const h = opts.headers;
@@ -257,6 +262,8 @@ class Page implements LitePage {
       acceptLanguage: platform.acceptLanguage,
       cookieJar,
       ...(this.#opts.clientHints ? { clientHints: this.#opts.clientHints } : {}),
+      extraHeaders: () => privacyHeaders(platform),
+      offline: () => !platform.apis.network.onLine,
     };
   }
 
@@ -311,6 +318,7 @@ class Page implements LitePage {
               this.#opts.clientHints
                 ? (target: string) => this.#opts.clientHints?.headersFor(target, url) ?? {}
                 : undefined,
+              platform,
             ),
           ],
         }
@@ -416,9 +424,13 @@ class Page implements LitePage {
       return { url: u.href, status: 200, ok: true, headers: {} };
     }
     const { platform, cookieJar } = this.#opts;
+    if (!platform.apis.network.onLine && (u.protocol === 'http:' || u.protocol === 'https:')) {
+      throw new Error(`net::ERR_INTERNET_DISCONNECTED at ${u.href} (network.shaping is offline)`);
+    }
     const headers: Record<string, string> = {
       Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
       'Accept-Language': platform.acceptLanguage,
+      ...privacyHeaders(platform),
     };
     if (platform.navigator.userAgent !== undefined) headers['User-Agent'] = platform.navigator.userAgent;
     if (options.referrer) headers.Referer = options.referrer;

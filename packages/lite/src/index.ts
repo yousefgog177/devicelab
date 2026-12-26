@@ -3,7 +3,8 @@
  * Node.js driven by the same resolved profile as full mode: navigator, screen and window metrics, matchMedia, Intl
  * defaults, WebGL values, a minimal Page API and an applied report in the ADR 0010 vocabulary; Date local time in
  * the profile time zone, a virtual clock, feature gating per browser version from compatibility data, stylesheet
- * `@media` evaluation and Sec-CH-UA* request headers.
+ * `@media` evaluation, Sec-CH-UA* request headers, and device, permission, network and privacy APIs from the profile
+ * (device-plan.ts, devices.ts).
  */
 // Must load before jsdom: stylesheet media queries are evaluated by lite (media-hook.ts).
 import './media-hook.js';
@@ -28,6 +29,16 @@ export {
   type Support,
   supportAt,
 } from './compat.js';
+export {
+  type GeolocationValues,
+  type LiteApis,
+  type MediaDeviceValues,
+  PERMISSION_NAMES,
+  type PermissionState,
+  type PromptAnswer,
+  type SensorValues,
+} from './device-plan.js';
+export { type DeviceLive, installDeviceApis, permissionState, privacyHeaders } from './devices.js';
 export { type DomFixes, installDomFixes, parsePseudoAttributes } from './dom.js';
 export { type FetchContext, installFetch, isLoopbackHost } from './fetch.js';
 export { type FrameHost, type FrameInit, framesHookActive, setFrameHost } from './frames.js';
@@ -54,7 +65,13 @@ export {
   type WebGLIdentity,
   type WebGLValues,
 } from './platform.js';
-export { liteProbe, type ProbeSpec } from './probe.js';
+export {
+  type DeviceProbeSpec,
+  liteDevicePermissionsProbe,
+  liteDeviceProbe,
+  liteProbe,
+  type ProbeSpec,
+} from './probe.js';
 export {
   type BuildReportInput,
   buildReport,

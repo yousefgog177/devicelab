@@ -1,7 +1,7 @@
 import vm from 'node:vm';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error: plain ESM generator script without type declarations
-import { buildKeyboardLayouts } from '../scripts/generate-keyboard-layouts.mjs';
+import { buildKeyboardLayouts } from '../../surface/scripts/generate-keyboard-layouts.mjs';
 import {
   chromiumLayoutMap,
   findKeyboardLayout,
@@ -32,7 +32,7 @@ const typed = (text: string, id: string) =>
   );
 
 describe('keyboard layout data generated from research/', () => {
-  it('is in sync with research/os/keyboard-layouts.json (regenerate with scripts/generate-keyboard-layouts.mjs)', () => {
+  it('is in sync with research/os/keyboard-layouts.json (regenerate with packages/surface/scripts/generate-keyboard-layouts.mjs)', () => {
     expect(KEYBOARD_LAYOUTS).toEqual(buildKeyboardLayouts(repoRoot));
   });
 

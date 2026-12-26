@@ -21,6 +21,7 @@ import {
   toUserAgentOverride,
 } from '@devicelab/surface';
 import { type CompatTarget, compatTargetFor } from './compat.js';
+import { deriveApis, type LiteApis } from './device-plan.js';
 import type { MediaEnvironment } from './media.js';
 
 export type EngineFamily = 'chromium' | 'gecko' | 'webkit';
@@ -137,6 +138,12 @@ export interface LitePlatform {
     webgl1?: WebGLValues;
     webgl2?: WebGLValues;
   };
+  /**
+   * What lite's device, permission, network and privacy APIs answer with (device-plan.ts, devices.ts): permissions,
+   * geolocation, sensors, battery, gamepads, media devices, the keyboard layout map, `navigator.connection` and
+   * `onLine`, Do Not Track and Global Privacy Control.
+   */
+  apis: LiteApis;
   /** Origins treated as secure contexts in addition to the spec's potentially trustworthy URLs. */
   treatAsSecure: string[];
   /** The compatibility-data browser and version feature gating uses (absent: no data for the browser). */
@@ -812,6 +819,9 @@ export function derivePlatform(resolved: ResolvedProfile, options: DeriveOptions
     }
   }
 
+  // --- device APIs, permissions, network conditions, privacy settings --------------------------------------------------
+  const apis = deriveApis({ resolved, family, browser: v.browser.name, ...(compat ? { compat } : {}), entry });
+
   // --- areas lite L1 does not implement -----------------------------------------------------------------------------
   for (const [field, detail] of AREAS) {
     entry({
@@ -872,6 +882,7 @@ export function derivePlatform(resolved: ResolvedProfile, options: DeriveOptions
     media,
     intl: { locale: v.locale, timeZone: v.timezone },
     ...(webgl ? { webgl } : {}),
+    apis,
     treatAsSecure: [...(v.network?.trust?.treatAsSecure ?? [])],
     ...(compat ? { compat } : {}),
     plan,
@@ -990,7 +1001,7 @@ const AREAS: [string, string][] = [
   ],
   [
     'area.surface',
-    "the Web IDL surface is jsdom's and V8's with lite's DOM additions (moveBefore, ProcessingInstruction attributes, fetch, window.open and opener: dom.ts, fetch.ts, windows.ts), gated per browser version from compatibility data; other members the version has that jsdom lacks are not implemented (see surface.*; L1 follow-up: @devicelab/surface)",
+    "the Web IDL surface is jsdom's and V8's with lite's additions (moveBefore, ProcessingInstruction attributes, fetch, window.open and opener, and the device, permission, network and privacy APIs: dom.ts, fetch.ts, windows.ts, devices.ts), gated per browser version from compatibility data; other members the version has that jsdom lacks are not implemented (see surface.*; L1 follow-up: @devicelab/surface)",
   ],
   [
     'area.realm',
@@ -1000,18 +1011,18 @@ const AREAS: [string, string][] = [
 
 const UNSUPPORTED_DETAIL: Record<string, string> = {
   'browser.settings': 'browser preference with no L1 implementation',
+  'input.pen': 'pen input (PointerEvent pointerType pen) is not generated in L1 (L4)',
   'browser.settings.popups':
     'no popup blocker: window.open() always opens a page (lite has no user activation, so blocking as browsers do without a user gesture cannot be modelled)',
-  permissions: 'the Permissions API and prompts are not modelled in L1 (L4)',
   network: 'the node transport (undici) does not apply profile network settings (L4: lite-net transports)',
   performance: 'no CPU or GPU shaping in L1 (session.clock controls time, not speed)',
   regional: 'regional preferences are not applied to Intl in L1',
   fonts: 'no font matching or text shaping in L1 (L2)',
   automation: 'lite L1 serves no CDP or BiDi endpoint (lite-cdp)',
-  devices: 'simulated devices are not implemented in L1 (L4)',
 };
 
-const HANDLED_SETTINGS = new Set(['languages', 'zoom']);
+/** Settings with their own entries (platform.ts, device-plan.ts). */
+const HANDLED_SETTINGS = new Set(['languages', 'zoom', 'doNotTrack', 'globalPrivacyControl']);
 
 function planUnsupportedSections(entry: (e: LitePlanEntry) => void, v: ResolvedProfileValue): void {
   const add = (field: string, requested: unknown, area: string) => {
@@ -1027,8 +1038,9 @@ function planUnsupportedSections(entry: (e: LitePlanEntry) => void, v: ResolvedP
   for (const [k, val] of Object.entries(v.browser.settings ?? {})) {
     if (!HANDLED_SETTINGS.has(k)) add(`browser.settings.${k}`, val, 'browser.settings');
   }
-  for (const [k, val] of Object.entries(v.permissions ?? {})) add(`permissions.${k}`, val, 'permissions');
+  // Permissions, devices, network.shaping and input.keyboardLayout have their own entries (device-plan.ts).
   for (const [group, sub] of Object.entries(v.network ?? {})) {
+    if (group === 'shaping') continue;
     const rec = asRecord(sub);
     if (!rec) add(`network.${group}`, sub, 'network');
     else for (const [k, val] of Object.entries(rec)) add(`network.${group}.${k}`, val, 'network');
@@ -1036,7 +1048,6 @@ function planUnsupportedSections(entry: (e: LitePlanEntry) => void, v: ResolvedP
   for (const [k, val] of Object.entries(v.performance ?? {})) add(`performance.${k}`, val, 'performance');
   for (const [k, val] of Object.entries(v.regional ?? {})) add(`regional.${k}`, val, 'regional');
   for (const [k, val] of Object.entries(v.automation ?? {})) add(`automation.${k}`, val, 'automation');
-  if (v.devices !== undefined) add('devices', v.devices, 'devices');
   if (v.fonts !== undefined) add('fonts', v.fonts.ref ?? 'profile fonts', 'fonts');
   const cpuEnforce = v.cpu?.enforceCores;
   if (cpuEnforce !== undefined) add('cpu.enforceCores', cpuEnforce, 'performance');
@@ -1062,7 +1073,6 @@ function planUnsupportedSections(entry: (e: LitePlanEntry) => void, v: ResolvedP
       reason: why('no-mechanism', 'navigator.mediaCapabilities and codecs are not implemented in L1 (L4: lite-media)'),
     });
   }
-  if (v.input?.pen !== undefined) add('input.pen', v.input.pen, 'devices');
-  if (v.input?.keyboardLayout !== undefined) add('input.keyboardLayout', v.input.keyboardLayout, 'devices');
+  if (v.input?.pen !== undefined) add('input.pen', v.input.pen, 'input.pen');
   if (v.theme?.accentColor !== undefined) add('theme.accentColor', v.theme.accentColor, 'fonts');
 }

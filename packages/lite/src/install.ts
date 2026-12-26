@@ -11,6 +11,10 @@
  * compatibility data (surface.ts): built-ins and interfaces the version lacks are removed, secure-context-only features
  * are removed from insecure windows, and `CSS.supports()` answers for the version.
  *
+ * Lite's device, permission, network and privacy APIs (devices.ts: permissions, geolocation, sensors, battery,
+ * gamepads, media devices, the keyboard layout map, `onLine` and `navigator.connection`, Do Not Track and Global
+ * Privacy Control) go in for the versions that have them, before gating.
+ *
  * With a frame host (frames.ts) the window's iframe and frame windows get an install too, and with window ops
  * (windows.ts) `window.open`, `opener`, `close` and `closed` are lite's, for versions that have them.
  *
@@ -18,6 +22,7 @@
  */
 import type { VirtualClock } from './clock.js';
 import { available, compatTable } from './compat.js';
+import { type DeviceLive, type DeviceSnapshot, installDeviceApis } from './devices.js';
 import { type DomFixes, installDomFixes } from './dom.js';
 import { type FetchContext, installFetch } from './fetch.js';
 import { type FrameHost, setFrameHost } from './frames.js';
@@ -307,6 +312,7 @@ export interface WindowState {
   metrics: string;
   orientation: string;
   media: Map<object, boolean>;
+  devices: DeviceSnapshot;
 }
 
 /**
@@ -326,7 +332,7 @@ export interface LiveWindow {
 
 const WINDOW_METRICS = ['innerWidth', 'innerHeight', 'outerWidth', 'outerHeight', 'screenX', 'screenY'] as const;
 
-function liveWindow(win: Win, p: LitePlatform, media: MediaLists): LiveWindow {
+function liveWindow(win: Win, p: LitePlatform, media: MediaLists, devices: DeviceLive): LiveWindow {
   const metricsOf = () => JSON.stringify(p.window);
   return {
     window: win,
@@ -339,6 +345,7 @@ function liveWindow(win: Win, p: LitePlatform, media: MediaLists): LiveWindow {
       metrics: metricsOf(),
       orientation: p.screen.orientation.type,
       media: media.snapshot(),
+      devices: devices.snapshot(),
     }),
     after(state, root) {
       const fired: string[] = [];
@@ -371,6 +378,7 @@ function liveWindow(win: Win, p: LitePlatform, media: MediaLists): LiveWindow {
         win.dispatchEvent(new win.Event('languagechange'));
         fired.push('languagechange');
       }
+      fired.push(...devices.fire(state.devices));
       return fired;
     },
   };
@@ -408,6 +416,8 @@ export interface InstallResult {
   frames?: boolean;
   /** Which of `open`, `opener` and `close` lite installed (windows.ts). */
   windows?: WindowOpsResult;
+  /** The device, permission, network and privacy APIs lite installed before gating (devices.ts). */
+  devices?: string[];
   /** The window for runtime updates (session.update). */
   live?: LiveWindow;
 }
@@ -465,13 +475,14 @@ export function installPlatform(win: Win, p: LitePlatform, url: string, options:
   const fetch = !!options.fetch && has('api.fetch');
   if (fetch && options.fetch) installFetch(win, options.fetch);
   const windows = options.windows && table ? installWindowOps(win, options.windows, has) : undefined;
+  const devices = installDeviceApis(win, p, has, secure);
   const frames = options.frameHost ? setFrameHost(win, options.frameHost) : false;
   let gate: GateResult | undefined;
   if (table) {
     installCssSupports(win, table);
     gate = gateSurface(win, table, secure);
   }
-  const live = liveWindow(win, p, mediaLists);
+  const live = liveWindow(win, p, mediaLists, devices);
   options.onLive?.(live);
   return {
     live,
@@ -481,6 +492,7 @@ export function installPlatform(win: Win, p: LitePlatform, url: string, options:
     htmlProcessingInstructions,
     fetch,
     frames,
+    devices: devices.installed,
     ...(windows ? { windows } : {}),
     ...(gate ? { gate } : {}),
     ...(detach ? { detach } : {}),

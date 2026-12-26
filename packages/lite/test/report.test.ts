@@ -89,7 +89,8 @@ describe('applied report (ADR 0010)', () => {
     }
     expect(e['browser.userAgent']).toMatchObject({ status: 'approximate', reason: { code: 'mechanism-limited' } });
     expect(e['display.viewport']).toMatchObject({ status: 'approximate', reason: { code: 'unknown-input' } });
-    expect(e['permissions.notifications']?.status).toBe('unsupported');
+    expect(e['permissions.notifications']).toMatchObject({ status: 'reported', observed: 'denied' });
+    expect(e['permissions.geolocation']).toMatchObject({ status: 'exact', observed: 'prompt' });
     expect(e['network.protocols.http3']?.status).toBe('unsupported');
     expect(Object.values(e).some((x) => x.status === 'simulated' || x.status === 'close')).toBe(false);
   });

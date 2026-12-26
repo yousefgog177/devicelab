@@ -142,7 +142,10 @@ describe("launch(profile) and launch(profile, { engine: 'lite' }) on the same pr
       const lo = l.entries[k]?.observed;
       // Lite observes the string with navigator.userAgentData; full mode's probe reads the string.
       const liteValue = k === 'browser.userAgent' ? (lo as { string: string }).string : lo;
-      expect(liteValue, k).toEqual(f.entries[k]?.observed);
+      // Full mode pairs the page's layout map with the browser's own (its isolated world); lite has only the page's.
+      const fo = f.entries[k]?.observed;
+      const fullValue = k === 'input.keyboardLayout' ? { layoutMap: (fo as { layoutMap: unknown }).layoutMap } : fo;
+      expect(liteValue, k).toEqual(fullValue);
     }
   });
 

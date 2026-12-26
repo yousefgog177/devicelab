@@ -14,41 +14,14 @@
  * `chargingTime` 0 when charging at level 1 and +Infinity otherwise, `dischargingTime` +Infinity unless given.
  */
 
-/** Seconds, or `'Infinity'` (JSON has no Infinity; the profile writes it this way too). */
-export type BatteryTime = number | 'Infinity';
+import type { BatteryValues } from '@devicelab/surface';
 
-/** What `BatteryManager` reports: every attribute, after the spec's defaults. */
-export interface BatteryValues {
-  level: number;
-  charging: boolean;
-  chargingTime: BatteryTime;
-  dischargingTime: BatteryTime;
-}
-
-/** `devices.battery` as the profile writes it. */
-export interface BatterySpec {
-  level?: number;
-  charging?: boolean;
-  chargingTime?: BatteryTime;
-  dischargingTime?: BatteryTime;
-}
+// The values (and the spec's defaults) are shared with lite mode through @devicelab/surface.
+export { type BatterySpec, type BatteryTime, type BatteryValues, batteryValues } from '@devicelab/surface';
 
 export const BATTERY_SCRIPT_URL = 'devicelab-battery.js';
 /** The symbol the script registers its updater under (on the global object, not enumerable). */
 export const BATTERY_HOOK = 'devicelab.battery';
-
-const time = (v: unknown): BatteryTime | undefined =>
-  v === 'Infinity' || v === Number.POSITIVE_INFINITY ? 'Infinity' : typeof v === 'number' && v >= 0 ? v : undefined;
-
-/** The four values a page reads for a profile's `devices.battery` (see the module comment for the defaults). */
-export function batteryValues(spec: BatterySpec | Record<string, unknown>): BatteryValues {
-  const s = spec as Record<string, unknown>;
-  const level = typeof s.level === 'number' && s.level >= 0 && s.level <= 1 ? s.level : 1;
-  const charging = typeof s.charging === 'boolean' ? s.charging : true;
-  const chargingTime = time(s.chargingTime) ?? (charging && level === 1 ? 0 : 'Infinity');
-  const dischargingTime = time(s.dischargingTime) ?? 'Infinity';
-  return { level, charging, chargingTime, dischargingTime };
-}
 
 /**
  * The page script for `values`. The first copy in a document wraps `Navigator.prototype.getBattery` (the browser's

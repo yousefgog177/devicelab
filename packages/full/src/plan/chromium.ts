@@ -10,7 +10,14 @@
  */
 
 import type { NetworkSection } from '@devicelab/schema';
-import { chromiumDeviceMemory } from '@devicelab/surface';
+import {
+  chromiumDeviceMemory,
+  pageSensorReading,
+  SENSOR_ROUNDING,
+  type ShapingLink,
+  sensorReading,
+  shapingLink,
+} from '@devicelab/surface';
 import { BATTERY_SCRIPT_URL, batteryScript, batteryValues } from '../devices/battery.js';
 import { GAMEPAD_SCRIPT_URL, gamepadScript, gamepadValues } from '../devices/gamepads.js';
 import { chromiumLayoutMap, findKeyboardLayout, LAYOUT_MAP_SOURCES, layoutMapScript } from '../input/keyboard.js';
@@ -19,7 +26,14 @@ import { applyBraveModifications, planBraveShields } from './brave.js';
 import type { PlanBuilder } from './builder.js';
 
 /** Shared with @devicelab/lite through @devicelab/surface (re-exported for existing importers). */
-export { chromiumDeviceMemory, navigatorPlatform } from '@devicelab/surface';
+export {
+  chromiumDeviceMemory,
+  navigatorPlatform,
+  roundSensorValue,
+  SENSOR_ROUNDING,
+  sensorReading,
+  shapingLink,
+} from '@devicelab/surface';
 
 const ZOOM_STEPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5];
 
@@ -1065,39 +1079,8 @@ function planNetwork(ctx: Ctx) {
   if (n.shaping !== undefined) planShaping(ctx, n.shaping);
 }
 
-type Shaping = NonNullable<NetworkSection['shaping']>;
-type ShapingPreset = NonNullable<Shaping['preset']>;
-type ShapingCustom = NonNullable<Shaping['custom']>;
-
-/**
- * plans/11 Part 12 preset table (down and up in kbit/s, round-trip time in ms, loss as a rate, jitter in ms). The
- * schema's `satellite` is the table's geostationary row.
- */
-const SHAPING_PRESETS: Record<
-  Exclude<ShapingPreset, 'offline' | 'custom'>,
-  { downKbps: number; upKbps: number; rttMs: number; loss?: number; jitterMs?: number }
-> = {
-  fiber: { downKbps: 500_000, upKbps: 250_000, rttMs: 5 },
-  cable: { downKbps: 50_000, upKbps: 10_000, rttMs: 20 },
-  dsl: { downKbps: 12_000, upKbps: 1_000, rttMs: 40 },
-  '4g': { downKbps: 12_000, upKbps: 6_000, rttMs: 70, loss: 0.001, jitterMs: 10 },
-  '3g': { downKbps: 1_600, upKbps: 750, rttMs: 300, loss: 0.01, jitterMs: 30 },
-  'slow-3g': { downKbps: 400, upKbps: 400, rttMs: 400, loss: 0.01 },
-  satellite: { downKbps: 25_000, upKbps: 3_000, rttMs: 600, loss: 0.005 },
-};
-
-/** The link a `network.shaping` value describes: a preset, with `custom` values over it (or on their own). */
-export function shapingLink(
-  shaping: Pick<NonNullable<NetworkSection['shaping']>, 'preset' | 'custom'>,
-): ({ offline: true } | ({ offline: false } & ShapingCustom)) | undefined {
-  if (shaping.preset === 'offline') return { offline: true };
-  const base = shaping.preset && shaping.preset !== 'custom' ? SHAPING_PRESETS[shaping.preset] : undefined;
-  if (!base && !shaping.custom) return undefined;
-  return { offline: false, ...base, ...shaping.custom };
-}
-
 /** CDP `Network.emulateNetworkConditions` parameters for a link: rates in bytes/s, -1 for no limit. */
-export function emulateNetworkConditionsParams(link: NonNullable<ReturnType<typeof shapingLink>>) {
+export function emulateNetworkConditionsParams(link: ShapingLink) {
   if (link.offline) return { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 };
   const rate = (kbps: number | undefined) => (kbps === undefined || kbps <= 0 ? -1 : (kbps * 1000) / 8);
   return {
@@ -1229,46 +1212,6 @@ const CDP_SENSOR_TYPES = new Set([
  */
 const EXTRA_CLASS_SENSORS = new Set(['magnetometer', 'ambient-light']);
 
-/**
- * Chromium's privacy rounding of sensor readings (services/device generic_sensor `RoundAccelerometerReading`,
- * `RoundGyroscopeReading`): what a page reads for a requested value. Half away from zero, as `std::round`.
- */
-export const SENSOR_ROUNDING: Record<string, number> = {
-  accelerometer: 0.1,
-  'linear-acceleration': 0.1,
-  gravity: 0.1,
-  gyroscope: Math.PI / 1800,
-};
-
-export function roundSensorValue(type: string, v: number): number {
-  const m = SENSOR_ROUNDING[type];
-  if (m === undefined) return v;
-  const r = Math.sign(v) * Math.round(Math.abs(v) / m) * m;
-  return Number(r.toFixed(12)) + 0;
-}
-
-/** The CDP reading for a sensor type: xyz for motion sensors, a quaternion for orientation, a single value for light. */
-export function sensorReading(type: string, r: Record<string, number>): Record<string, Record<string, number>> {
-  if (type.endsWith('-orientation')) {
-    return { quaternion: { x: r.x ?? 0, y: r.y ?? 0, z: r.z ?? 0, w: r.w ?? 1 } };
-  }
-  if (type === 'ambient-light') return { single: { value: r.illuminance ?? r.value ?? Object.values(r)[0] ?? 0 } };
-  return { xyz: { x: r.x ?? 0, y: r.y ?? 0, z: r.z ?? 0 } };
-}
-
-/** The reading a page reads back for a requested one (rounded motion values; orientation and light as requested). */
-function pageReading(type: string, reading: Record<string, Record<string, number>>): Record<string, number> {
-  const xyz = reading.xyz;
-  if (xyz) {
-    return {
-      x: roundSensorValue(type, xyz.x ?? 0),
-      y: roundSensorValue(type, xyz.y ?? 0),
-      z: roundSensorValue(type, xyz.z ?? 0),
-    };
-  }
-  return Object.values(reading)[0] ?? {};
-}
-
 export interface ChromiumFieldOptions {
   /**
    * How `devices.cameras`, `microphones` and `speakers` are presented: `virtual` (default) delegates them to
@@ -1375,7 +1318,7 @@ function planDevices(ctx: Ctx, opts: ChromiumFieldOptions) {
         fields: [field],
         phase: 'launch',
       });
-      applied = { available, reading: pageReading(type, reading) };
+      applied = { available, reading: pageSensorReading(type, reading) };
     }
     cdpEntry(field, requested, 'cdp:Emulation.setSensorOverrideEnabled', {
       ...(applied !== undefined && JSON.stringify(applied) !== JSON.stringify(requested) ? { applied } : {}),

@@ -17,6 +17,7 @@
  * not reach the browser shows up as a mismatch.
  */
 import type { EvidenceRecord } from '@devicelab/schema';
+import { effectiveTypeFor } from '@devicelab/surface';
 import type { CdpClient } from '../cdp/connection.js';
 import { type ReportEntry, setStatus } from '../report.js';
 import type { LaunchPlan } from '../types.js';
@@ -203,17 +204,8 @@ function bypassed(host: string, rules: readonly string[]): boolean {
 
 const LOOPBACK = /^(localhost|127(\.\d+){3}|\[::1\])$/i;
 
-/**
- * Chromium's effective connection type from the emulated round-trip time and downlink (net/nqe thresholds:
- * 2,010 / 1,420 / 272 ms; the NetInfo spec's 50 / 70 / 700 kbit/s).
- */
-export function effectiveTypeFor(rttMs: number, downKbps: number | undefined): string {
-  const down = downKbps ?? Number.POSITIVE_INFINITY;
-  if (rttMs >= 2010 || down < 50) return 'slow-2g';
-  if (rttMs >= 1420 || down < 70) return '2g';
-  if (rttMs >= 272 || down < 700) return '3g';
-  return '4g';
-}
+// Chromium's effective connection type for a link is shared with lite mode through @devicelab/surface.
+export { effectiveTypeFor } from '@devicelab/surface';
 
 /** Compares one observation with the plan's network configuration; returns the field checks it supports. */
 export function networkChecks(

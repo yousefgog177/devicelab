@@ -288,12 +288,12 @@ describe('env.update() in lite mode', () => {
   it('records fields lite has no mechanism for, and refuses relaunch-only fields', async () => {
     const env = await launch(PROFILE, lite());
     try {
-      const record = await env.update({ network: { shaping: { preset: 'offline' } } } as ProfileLayer);
-      expect(record.entries).toEqual(['network.shaping.preset']);
-      expect(record.warnings?.[0]).toMatch(/network\.shaping\.preset has no lite mechanism/);
-      expect(env.report().entry('network.shaping.preset')).toMatchObject({
+      const record = await env.update({ display: { screens: 2 } } as ProfileLayer);
+      expect(record.entries).toEqual(['display.screens']);
+      expect(record.warnings?.[0]).toMatch(/display\.screens has no lite mechanism/);
+      expect(env.report().entry('display.screens')).toMatchObject({
         status: 'unsupported',
-        requested: 'offline',
+        requested: 2,
       });
       const e = await rejection(env.update({ locale: 'fr-FR' } as ProfileLayer));
       expect(e).toMatchObject({ code: 'EB_PROFILE_INVALID', reason: 'RUNTIME_FIELD' });

@@ -6,7 +6,9 @@
  * Today it holds the values both engines derive from a profile, so one profile gives the same values in either
  * engine: the User-Agent string and User-Agent Client Hints (`generateUserAgent`, `toUserAgentOverride`),
  * `navigator.platform`, the Device Memory rounding and clamp, the CSS screen size from device pixels, the pinned
- * browser versions behind channel aliases, the dotted-version helpers and the error class they throw. Web IDL
+ * browser versions behind channel aliases, the dotted-version helpers and the error class they throw; the device API
+ * values (battery, gamepads, sensor rounding), the network conditions `navigator.connection` reports, and the
+ * keyboard layout tables with Chromium's `getLayoutMap()` rules. Web IDL
  * exposure sets, CSS tables and the other per-version surface data plans/02 lists come later.
  *
  * ```ts
@@ -18,7 +20,46 @@
  */
 export const packageName = '@devicelab/surface';
 
+// Device APIs
+export {
+  type BatterySpec,
+  type BatteryTime,
+  type BatteryValues,
+  batteryValues,
+  type GamepadValues,
+  gamepadValues,
+  pageSensorReading,
+  roundSensorValue,
+  SENSOR_CLASSES,
+  SENSOR_ROUNDING,
+  STANDARD_AXES,
+  STANDARD_BUTTONS,
+  sensorReading,
+} from './devices.js';
 export { DeviceLabError, type DeviceLabErrorCode, SURFACE_ERROR_CODES } from './errors.js';
+// Keyboard layouts
+export {
+  type ChromiumLayoutMap,
+  chromiumLayoutMap,
+  DEAD_KEY_COMBINING,
+  findKeyboardLayout,
+  isAsciiCapable,
+  KEYBOARD_LAYOUTS,
+  keyLevelValue,
+  LAYOUT_MAP_SOURCES,
+  layoutMapEntries,
+  WRITING_SYSTEM_CODES,
+} from './keyboard/layout-map.js';
+export type { KeyboardLayoutData, KeyboardLayoutRecord, KeyLevels, KeyLevelValue } from './keyboard/types.js';
+// Network conditions
+export {
+  effectiveTypeFor,
+  type NetworkInformationValues,
+  networkInformationValues,
+  SHAPING_PRESETS,
+  type ShapingLink,
+  shapingLink,
+} from './network.js';
 export { type BrowserPins, PINNED_BROWSERS, type PinnedBrowserVersions, pinnedVersion } from './pins.js';
 export { chromiumDeviceMemory, cssPixels, navigatorPlatform } from './platform.js';
 export type { Arch, OsName, UaBrand, UaClientHints } from './types.js';
