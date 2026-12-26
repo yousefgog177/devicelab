@@ -22,6 +22,7 @@ import {
 } from '@devicelab/surface';
 import { type CompatTarget, compatTargetFor } from './compat.js';
 import { deriveApis, type LiteApis } from './device-plan.js';
+import { intlDataFor, type LiteIntlData } from './intl-data.js';
 import type { MediaEnvironment } from './media.js';
 
 export type EngineFamily = 'chromium' | 'gecko' | 'webkit';
@@ -131,7 +132,8 @@ export interface LitePlatform {
     devicePixelRatio: number;
   };
   media: MediaEnvironment;
-  intl: { locale: string; timeZone: string };
+  /** `data`: measured Intl answers for the browser release (intl-data.ts), when research has them. */
+  intl: { locale: string; timeZone: string; data?: LiteIntlData };
   webgl?: {
     backend: string;
     identity: WebGLIdentity;
@@ -737,12 +739,18 @@ export function derivePlatform(resolved: ResolvedProfile, options: DeriveOptions
 
   // --- Intl and time zone -------------------------------------------------------------------------------------------
   const hostTimeZone = options.hostTimeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const intlData = intlDataFor(v.browser.name, chromiumMajor);
+  const nodeIcu = `Node's ICU ${process.versions.icu ?? '?'}, CLDR ${process.versions.cldr ?? '?'}, tz ${process.versions.tz ?? '?'}`;
   entry({
     field: 'locale',
     requested: v.locale,
     expected: 'exact',
-    mechanismDetail: 'lite:Intl default locale+toLocale*String',
-    note: "the host ICU (Node's full-icu) formats; ICU and CLDR versions are Node's, not the browser's",
+    mechanismDetail: intlData
+      ? 'lite:Intl default locale+toLocale*String+Intl.supportedValuesOf+supportedLocalesOf (measured data)'
+      : 'lite:Intl default locale+toLocale*String',
+    note: intlData
+      ? `Intl.supportedValuesOf and supportedLocalesOf answer from data measured in ${intlData.measuredIn} (${intlData.source}, ${intlData.date})${intlData.measured ? '' : ` for ${v.browser.name} at Chromium ${chromiumMajor}, whose ICU data is identical for those answers`}${intlData.hostAnswers.length > 0 ? `; ${intlData.hostAnswers.join(', ')} keep Node's answer (no identical data)` : ''}. Formatting and resolvedOptions().locale use ${nodeIcu}; the browser ships ICU ${intlData.versions.icu}, CLDR ${intlData.versions.cldr}, tz ${intlData.versions.tzdata}, with fewer locales`
+      : `the host ICU (Node's full-icu) formats and answers supportedValuesOf and supportedLocalesOf: ${nodeIcu}, not the browser's. Research has measured Intl data only for Chromium-family browsers at the measured milestone (research/intl/)`,
     probe: true,
   });
   entry({
@@ -880,7 +888,7 @@ export function derivePlatform(resolved: ResolvedProfile, options: DeriveOptions
       devicePixelRatio,
     },
     media,
-    intl: { locale: v.locale, timeZone: v.timezone },
+    intl: { locale: v.locale, timeZone: v.timezone, ...(intlData ? { data: intlData } : {}) },
     ...(webgl ? { webgl } : {}),
     apis,
     treatAsSecure: [...(v.network?.trust?.treatAsSecure ?? [])],

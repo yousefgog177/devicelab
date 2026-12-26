@@ -142,4 +142,54 @@ export const saverSupported = mechanismRule(
   ],
 );
 
-export const settingsRules = [trackingPreventionBrowser, gpcSupported, tpcSupported, autoplaySupported, saverSupported];
+/** Encoding Standard "get an encoding": strip leading and trailing ASCII whitespace, then ASCII lower-case. */
+export function encodingLabelKey(label: string): string {
+  return label.replace(/^[\t\n\f\r ]+|[\t\n\f\r ]+$/g, '').replace(/[A-Z]/g, (c) => c.toLowerCase());
+}
+
+/** The Encoding Standard encoding a label names (research/intl/encoding-labels.json), or undefined. */
+export function encodingForLabel(ctx: RuleContext, label: string): string | undefined {
+  const key = encodingLabelKey(label);
+  return ctx.data.intl.encodingLabels.encodings.find((e) => e.labels.includes(key))?.name;
+}
+
+// Applies to every browser: the label table is the Encoding Standard's, and the measured Edge 159 TextDecoder accepts
+// exactly its labels except the replacement encoding's (research/intl/edge-159/encodings.json).
+export const encodingLabel = defineRule({
+  id: 'settings.encoding-label',
+  category: 'settings',
+  severity: 'error',
+  title: '`browser.settings.defaultEncoding` is an Encoding Standard label of a decodable encoding (not replacement)',
+  cites: [
+    'https://encoding.spec.whatwg.org/#names-and-labels',
+    'https://encoding.spec.whatwg.org/#concept-encoding-get',
+    'research/intl/encoding-labels.json',
+    'research/intl/edge-159/encodings.json',
+  ],
+  appliesTo: (p) => p.browser.settings?.defaultEncoding !== undefined,
+  check(p, report, ctx) {
+    const label = p.browser.settings?.defaultEncoding as string;
+    const name = encodingForLabel(ctx, label);
+    if (name === undefined) {
+      report.fail(
+        'browser.settings.defaultEncoding',
+        `"${label}" is not an Encoding Standard label (${ctx.data.intl.encodingLabels.encodings.length} encodings; labels match case-insensitively after trimming ASCII whitespace)`,
+      );
+    } else if (name === 'replacement') {
+      report.fail(
+        'browser.settings.defaultEncoding',
+        `"${label}" is a label of the replacement encoding, which decodes every input to one U+FFFD and which TextDecoder rejects; it cannot be a default encoding`,
+        { fix: { 'browser.settings.defaultEncoding': null } },
+      );
+    }
+  },
+});
+
+export const settingsRules = [
+  trackingPreventionBrowser,
+  gpcSupported,
+  tpcSupported,
+  autoplaySupported,
+  saverSupported,
+  encodingLabel,
+];

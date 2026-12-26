@@ -1,0 +1,6013 @@
+{
+  "collector": "intl-harvest",
+  "revision": "0.1.0",
+  "generated": "2026-12-26",
+  "records": [
+    {
+      "run": "intl-harvest/2026-12-26/windows-11-26300-edge-159",
+      "provenance": "measured",
+      "date": "2026-12-26",
+      "host": {
+        "id": "dev-win11-local",
+        "referenceHost": false,
+        "os": "windows-11-26300",
+        "osBuild": "26300.10251",
+        "displayVersion": "26H2"
+      },
+      "browser": {
+        "name": "edge",
+        "version": "159.0.4402.78",
+        "engine": "chromium",
+        "mode": "headless=new"
+      },
+      "conditions": {
+        "userDataDir": "fresh temporary directory, removed after the run",
+        "overrides": "Emulation.setLocaleOverride en-US, Emulation.setTimezoneOverride UTC (set before the page loads)",
+        "page": "research/intl/harvest/harvest.html",
+        "runner": "research/intl/harvest/run.mjs 0.1.0"
+      },
+      "kind": "intl-available-locales",
+      "method": "A tag is available to a constructor when new Intl[ctor](tag, { localeMatcher: \"lookup\" }).resolvedOptions().locale returns the canonical tag unchanged (ECMA-402 LookupMatcher answers with the longest available prefix, else the default locale). Language subtags: all 702 + 17576 two- and three-letter strings, through supportedLocalesOf (lookup) in bulk (a bare language has no shorter prefix). Then language-script, language-region and language-script-region tags on each available language, with the script and region codes the browser's Intl.DisplayNames (\"en\", fallback \"none\") names. Not probed: variant subtags (ca-ES-valencia), extension and private-use subtags",
+      "candidateSubtags": {
+        "languages": 18252,
+        "scripts": 213,
+        "regions": 278
+      },
+      "defaults": {
+        "locale": "en-US",
+        "calendar": "gregory",
+        "numberingSystem": "latn",
+        "numberFormatLocale": "en-US"
+      },
+      "counts": {
+        "Collator": {
+          "locales": 116,
+          "languages": 84,
+          "tagsTried": 43190
+        },
+        "DateTimeFormat": {
+          "locales": 470,
+          "languages": 76,
+          "tagsTried": 41208
+        },
+        "DisplayNames": {
+          "locales": 470,
+          "languages": 76,
+          "tagsTried": 41208
+        },
+        "DurationFormat": {
+          "locales": 470,
+          "languages": 76,
+          "tagsTried": 41208
+        },
+        "ListFormat": {
+          "locales": 458,
+          "languages": 73,
+          "tagsTried": 38901
+        },
+        "NumberFormat": {
+          "locales": 470,
+          "languages": 76,
+          "tagsTried": 41208
+        },
+        "PluralRules": {
+          "locales": 223,
+          "languages": 221,
+          "tagsTried": 108789
+        },
+        "RelativeTimeFormat": {
+          "locales": 470,
+          "languages": 76,
+          "tagsTried": 41208
+        },
+        "Segmenter": {
+          "locales": 634,
+          "languages": 137,
+          "tagsTried": 73661
+        }
+      },
+      "locales": {
+        "Collator": [
+          "af",
+          "am",
+          "ar",
+          "ar-SA",
+          "as",
+          "az",
+          "be",
+          "bg",
+          "bn",
+          "bs",
+          "bs-Cyrl",
+          "ca",
+          "chr",
+          "cs",
+          "cy",
+          "da",
+          "de",
+          "de-AT",
+          "el",
+          "en",
+          "en-US",
+          "es",
+          "et",
+          "fa",
+          "fa-AF",
+          "fi",
+          "fil",
+          "fr",
+          "fr-CA",
+          "ga",
+          "gl",
+          "gu",
+          "he",
+          "he-IL",
+          "hi",
+          "hr",
+          "hu",
+          "hy",
+          "id",
+          "id-ID",
+          "is",
+          "it",
+          "ja",
+          "ka",
+          "kk",
+          "kk-Arab",
+          "km",
+          "kn",
+          "ko",
+          "kok",
+          "ky",
+          "lb",
+          "lo",
+          "lt",
+          "lv",
+          "mk",
+          "ml",
+          "mn",
+          "mr",
+          "ms",
+          "mt",
+          "nb",
+          "nb-NO",
+          "ne",
+          "nl",
+          "nn",
+          "no",
+          "or",
+          "pa",
+          "pa-Guru",
+          "pa-Guru-IN",
+          "pa-IN",
+          "pl",
+          "pt",
+          "ro",
+          "ru",
+          "si",
+          "sk",
+          "sl",
+          "sq",
+          "sr",
+          "sr-BA",
+          "sr-Cyrl",
+          "sr-Cyrl-BA",
+          "sr-Cyrl-ME",
+          "sr-Cyrl-RS",
+          "sr-Latn",
+          "sr-Latn-BA",
+          "sr-Latn-RS",
+          "sr-ME",
+          "sr-RS",
+          "sv",
+          "sw",
+          "sw-CD",
+          "ta",
+          "te",
+          "th",
+          "tk",
+          "tr",
+          "ug",
+          "uk",
+          "ur",
+          "vi",
+          "zh",
+          "zh-CN",
+          "zh-HK",
+          "zh-Hans",
+          "zh-Hans-CN",
+          "zh-Hans-SG",
+          "zh-Hant",
+          "zh-Hant-HK",
+          "zh-Hant-MO",
+          "zh-Hant-TW",
+          "zh-MO",
+          "zh-SG",
+          "zh-TW"
+        ],
+        "DateTimeFormat": [
+          "af",
+          "af-NA",
+          "af-ZA",
+          "ak",
+          "ak-GH",
+          "am",
+          "am-ET",
+          "ar",
+          "ar-AE",
+          "ar-BH",
+          "ar-DJ",
+          "ar-DZ",
+          "ar-EG",
+          "ar-ER",
+          "ar-IL",
+          "ar-IQ",
+          "ar-JO",
+          "ar-KM",
+          "ar-KW",
+          "ar-LB",
+          "ar-LY",
+          "ar-MA",
+          "ar-MR",
+          "ar-OM",
+          "ar-PS",
+          "ar-QA",
+          "ar-SA",
+          "ar-SD",
+          "ar-SO",
+          "ar-SS",
+          "ar-SY",
+          "ar-TD",
+          "ar-TN",
+          "ar-YE",
+          "az",
+          "az-AZ",
+          "az-Cyrl",
+          "az-Cyrl-AZ",
+          "bg",
+          "bg-BG",
+          "bn",
+          "bn-BD",
+          "bn-IN",
+          "bs",
+          "bs-BA",
+          "bs-Cyrl",
+          "bs-Cyrl-BA",
+          "ca",
+          "ca-AD",
+          "ca-ES",
+          "ca-FR",
+          "ca-IT",
+          "chr",
+          "chr-US",
+          "cs",
+          "cs-CZ",
+          "da",
+          "da-DK",
+          "da-GL",
+          "de",
+          "de-AT",
+          "de-BE",
+          "de-CH",
+          "de-DE",
+          "de-IT",
+          "de-LI",
+          "de-LU",
+          "el",
+          "el-CY",
+          "el-GR",
+          "en",
+          "en-AE",
+          "en-AG",
+          "en-AI",
+          "en-AS",
+          "en-AT",
+          "en-AU",
+          "en-BB",
+          "en-BE",
+          "en-BI",
+          "en-BM",
+          "en-BS",
+          "en-BW",
+          "en-BZ",
+          "en-CA",
+          "en-CC",
+          "en-CH",
+          "en-CK",
+          "en-CM",
+          "en-CX",
+          "en-CY",
+          "en-CZ",
+          "en-DE",
+          "en-DK",
+          "en-DM",
+          "en-EE",
+          "en-ER",
+          "en-ES",
+          "en-FI",
+          "en-FJ",
+          "en-FK",
+          "en-FM",
+          "en-FR",
+          "en-GB",
+          "en-GD",
+          "en-GE",
+          "en-GG",
+          "en-GH",
+          "en-GI",
+          "en-GM",
+          "en-GS",
+          "en-GU",
+          "en-GY",
+          "en-HK",
+          "en-HU",
+          "en-ID",
+          "en-IE",
+          "en-IL",
+          "en-IM",
+          "en-IN",
+          "en-IO",
+          "en-IT",
+          "en-JE",
+          "en-JM",
+          "en-JP",
+          "en-KE",
+          "en-KI",
+          "en-KN",
+          "en-KY",
+          "en-LC",
+          "en-LR",
+          "en-LS",
+          "en-LT",
+          "en-LV",
+          "en-MG",
+          "en-MH",
+          "en-MO",
+          "en-MP",
+          "en-MS",
+          "en-MT",
+          "en-MU",
+          "en-MV",
+          "en-MW",
+          "en-MY",
+          "en-NA",
+          "en-NF",
+          "en-NG",
+          "en-NL",
+          "en-NO",
+          "en-NR",
+          "en-NU",
+          "en-NZ",
+          "en-PG",
+          "en-PH",
+          "en-PK",
+          "en-PL",
+          "en-PN",
+          "en-PR",
+          "en-PT",
+          "en-PW",
+          "en-RO",
+          "en-RW",
+          "en-SB",
+          "en-SC",
+          "en-SD",
+          "en-SE",
+          "en-SG",
+          "en-SH",
+          "en-SI",
+          "en-SK",
+          "en-SL",
+          "en-SS",
+          "en-SX",
+          "en-SZ",
+          "en-TC",
+          "en-TK",
+          "en-TO",
+          "en-TT",
+          "en-TV",
+          "en-TZ",
+          "en-UA",
+          "en-UG",
+          "en-UM",
+          "en-US",
+          "en-VC",
+          "en-VG",
+          "en-VI",
+          "en-VU",
+          "en-WS",
+          "en-ZA",
+          "en-ZM",
+          "en-ZW",
+          "es",
+          "es-419",
+          "es-AR",
+          "es-BO",
+          "es-BR",
+          "es-BZ",
+          "es-CL",
+          "es-CO",
+          "es-CR",
+          "es-CU",
+          "es-DO",
+          "es-EA",
+          "es-EC",
+          "es-ES",
+          "es-GQ",
+          "es-GT",
+          "es-HN",
+          "es-MX",
+          "es-NI",
+          "es-PA",
+          "es-PE",
+          "es-PH",
+          "es-PR",
+          "es-PY",
+          "es-SV",
+          "es-US",
+          "es-UY",
+          "es-VE",
+          "et",
+          "et-EE",
+          "eu",
+          "eu-ES",
+          "fa",
+          "fa-AF",
+          "fa-IR",
+          "fi",
+          "fi-FI",
+          "fil",
+          "fil-PH",
+          "fr",
+          "fr-BE",
+          "fr-BF",
+          "fr-BI",
+          "fr-BJ",
+          "fr-BL",
+          "fr-CA",
+          "fr-CD",
+          "fr-CF",
+          "fr-CG",
+          "fr-CH",
+          "fr-CI",
+          "fr-CM",
+          "fr-DJ",
+          "fr-DZ",
+          "fr-FR",
+          "fr-GA",
+          "fr-GF",
+          "fr-GN",
+          "fr-GP",
+          "fr-GQ",
+          "fr-HT",
+          "fr-KM",
+          "fr-LU",
+          "fr-MA",
+          "fr-MC",
+          "fr-MF",
+          "fr-MG",
+          "fr-ML",
+          "fr-MQ",
+          "fr-MR",
+          "fr-MU",
+          "fr-NC",
+          "fr-NE",
+          "fr-PF",
+          "fr-PM",
+          "fr-RE",
+          "fr-RW",
+          "fr-SC",
+          "fr-SN",
+          "fr-SY",
+          "fr-TD",
+          "fr-TG",
+          "fr-TN",
+          "fr-VU",
+          "fr-WF",
+          "fr-YT",
+          "gu",
+          "gu-IN",
+          "he",
+          "he-IL",
+          "hi",
+          "hi-IN",
+          "hi-Latn",
+          "hi-Latn-IN",
+          "hr",
+          "hr-BA",
+          "hr-HR",
+          "hu",
+          "hu-HU",
+          "hy",
+          "hy-AM",
+          "id",
+          "id-ID",
+          "it",
+          "it-CH",
+          "it-IT",
+          "it-SM",
+          "it-VA",
+          "ja",
+          "ja-JP",
+          "kk",
+          "kk-Arab",
+          "kk-Arab-CN",
+          "kk-CN",
+          "kn",
+          "kn-IN",
+          "ko",
+          "ko-CN",
+          "ko-KP",
+          "ko-KR",
+          "kok",
+          "kok-IN",
+          "kok-Latn",
+          "kok-Latn-IN",
+          "ky",
+          "ky-KG",
+          "lb",
+          "lb-LU",
+          "lt",
+          "lt-LT",
+          "lv",
+          "lv-LV",
+          "ml",
+          "ml-IN",
+          "mr",
+          "mr-IN",
+          "ms",
+          "ms-BN",
+          "ms-ID",
+          "ms-MY",
+          "ms-SG",
+          "nb",
+          "ne",
+          "ne-IN",
+          "ne-NP",
+          "nl",
+          "nl-AW",
+          "nl-BE",
+          "nl-BQ",
+          "nl-CW",
+          "nl-NL",
+          "nl-SR",
+          "nl-SX",
+          "nn",
+          "nn-NO",
+          "no",
+          "no-NO",
+          "pa",
+          "pa-Arab",
+          "pa-Arab-PK",
+          "pa-PK",
+          "pl",
+          "pl-PL",
+          "pt",
+          "pt-AO",
+          "pt-BR",
+          "pt-CH",
+          "pt-CV",
+          "pt-GQ",
+          "pt-GW",
+          "pt-LU",
+          "pt-MO",
+          "pt-MZ",
+          "pt-PT",
+          "pt-ST",
+          "pt-TL",
+          "qu",
+          "qu-BO",
+          "qu-EC",
+          "qu-PE",
+          "ro",
+          "ro-MD",
+          "ro-RO",
+          "ru",
+          "ru-BY",
+          "ru-KG",
+          "ru-KZ",
+          "ru-MD",
+          "ru-RU",
+          "ru-UA",
+          "sd",
+          "sd-Deva",
+          "sd-Deva-IN",
+          "sd-IN",
+          "si",
+          "si-LK",
+          "sk",
+          "sk-SK",
+          "sl",
+          "sl-SI",
+          "sq",
+          "sq-AL",
+          "sq-MK",
+          "sq-XK",
+          "sr",
+          "sr-BA",
+          "sr-Cyrl",
+          "sr-Cyrl-BA",
+          "sr-Cyrl-ME",
+          "sr-Cyrl-RS",
+          "sr-Cyrl-XK",
+          "sr-Latn",
+          "sr-Latn-BA",
+          "sr-Latn-ME",
+          "sr-Latn-RS",
+          "sr-Latn-XK",
+          "sr-ME",
+          "sr-RS",
+          "sr-XK",
+          "sv",
+          "sv-AX",
+          "sv-FI",
+          "sv-SE",
+          "sw",
+          "sw-CD",
+          "sw-KE",
+          "sw-TZ",
+          "sw-UG",
+          "ta",
+          "ta-IN",
+          "ta-LK",
+          "ta-MY",
+          "ta-SG",
+          "te",
+          "te-IN",
+          "th",
+          "th-TH",
+          "tk",
+          "tk-TM",
+          "tr",
+          "tr-CY",
+          "tr-TR",
+          "ug",
+          "ug-CN",
+          "uk",
+          "uk-UA",
+          "ur",
+          "ur-IN",
+          "ur-PK",
+          "uz",
+          "uz-AF",
+          "uz-Arab",
+          "uz-Arab-AF",
+          "uz-Cyrl",
+          "uz-Cyrl-UZ",
+          "uz-Latn",
+          "uz-Latn-UZ",
+          "uz-UZ",
+          "vi",
+          "vi-VN",
+          "zh",
+          "zh-CN",
+          "zh-HK",
+          "zh-Hans",
+          "zh-Hans-CN",
+          "zh-Hans-HK",
+          "zh-Hans-MO",
+          "zh-Hans-MY",
+          "zh-Hans-SG",
+          "zh-Hant",
+          "zh-Hant-HK",
+          "zh-Hant-MO",
+          "zh-Hant-MY",
+          "zh-Hant-TW",
+          "zh-MO",
+          "zh-MY",
+          "zh-SG",
+          "zh-TW"
+        ],
+        "DisplayNames": [
+          "af",
+          "af-NA",
+          "af-ZA",
+          "ak",
+          "ak-GH",
+          "am",
+          "am-ET",
+          "ar",
+          "ar-AE",
+          "ar-BH",
+          "ar-DJ",
+          "ar-DZ",
+          "ar-EG",
+          "ar-ER",
+          "ar-IL",
+          "ar-IQ",
+          "ar-JO",
+          "ar-KM",
+          "ar-KW",
+          "ar-LB",
+          "ar-LY",
+          "ar-MA",
+          "ar-MR",
+          "ar-OM",
+          "ar-PS",
+          "ar-QA",
+          "ar-SA",
+          "ar-SD",
+          "ar-SO",
+          "ar-SS",
+          "ar-SY",
+          "ar-TD",
+          "ar-TN",
+          "ar-YE",
+          "az",
+          "az-AZ",
+          "az-Cyrl",
+          "az-Cyrl-AZ",
+          "bg",
+          "bg-BG",
+          "bn",
+          "bn-BD",
+          "bn-IN",
+          "bs",
+          "bs-BA",
+          "bs-Cyrl",
+          "bs-Cyrl-BA",
+          "ca",
+          "ca-AD",
+          "ca-ES",
+          "ca-FR",
+          "ca-IT",
+          "chr",
+          "chr-US",
+          "cs",
+          "cs-CZ",
+          "da",
+          "da-DK",
+          "da-GL",
+          "de",
+          "de-AT",
+          "de-BE",
+          "de-CH",
+          "de-DE",
+          "de-IT",
+          "de-LI",
+          "de-LU",
+          "el",
+          "el-CY",
+          "el-GR",
+          "en",
+          "en-AE",
+          "en-AG",
+          "en-AI",
+          "en-AS",
+          "en-AT",
+          "en-AU",
+          "en-BB",
+          "en-BE",
+          "en-BI",
+          "en-BM",
+          "en-BS",
+          "en-BW",
+          "en-BZ",
+          "en-CA",
+          "en-CC",
+          "en-CH",
+          "en-CK",
+          "en-CM",
+          "en-CX",
+          "en-CY",
+          "en-CZ",
+          "en-DE",
+          "en-DK",
+          "en-DM",
+          "en-EE",
+          "en-ER",
+          "en-ES",
+          "en-FI",
+          "en-FJ",
+          "en-FK",
+          "en-FM",
+          "en-FR",
+          "en-GB",
+          "en-GD",
+          "en-GE",
+          "en-GG",
+          "en-GH",
+          "en-GI",
+          "en-GM",
+          "en-GS",
+          "en-GU",
+          "en-GY",
+          "en-HK",
+          "en-HU",
+          "en-ID",
+          "en-IE",
+          "en-IL",
+          "en-IM",
+          "en-IN",
+          "en-IO",
+          "en-IT",
+          "en-JE",
+          "en-JM",
+          "en-JP",
+          "en-KE",
+          "en-KI",
+          "en-KN",
+          "en-KY",
+          "en-LC",
+          "en-LR",
+          "en-LS",
+          "en-LT",
+          "en-LV",
+          "en-MG",
+          "en-MH",
+          "en-MO",
+          "en-MP",
+          "en-MS",
+          "en-MT",
+          "en-MU",
+          "en-MV",
+          "en-MW",
+          "en-MY",
+          "en-NA",
+          "en-NF",
+          "en-NG",
+          "en-NL",
+          "en-NO",
+          "en-NR",
+          "en-NU",
+          "en-NZ",
+          "en-PG",
+          "en-PH",
+          "en-PK",
+          "en-PL",
+          "en-PN",
+          "en-PR",
+          "en-PT",
+          "en-PW",
+          "en-RO",
+          "en-RW",
+          "en-SB",
+          "en-SC",
+          "en-SD",
+          "en-SE",
+          "en-SG",
+          "en-SH",
+          "en-SI",
+          "en-SK",
+          "en-SL",
+          "en-SS",
+          "en-SX",
+          "en-SZ",
+          "en-TC",
+          "en-TK",
+          "en-TO",
+          "en-TT",
+          "en-TV",
+          "en-TZ",
+          "en-UA",
+          "en-UG",
+          "en-UM",
+          "en-US",
+          "en-VC",
+          "en-VG",
+          "en-VI",
+          "en-VU",
+          "en-WS",
+          "en-ZA",
+          "en-ZM",
+          "en-ZW",
+          "es",
+          "es-419",
+          "es-AR",
+          "es-BO",
+          "es-BR",
+          "es-BZ",
+          "es-CL",
+          "es-CO",
+          "es-CR",
+          "es-CU",
+          "es-DO",
+          "es-EA",
+          "es-EC",
+          "es-ES",
+          "es-GQ",
+          "es-GT",
+          "es-HN",
+          "es-MX",
+          "es-NI",
+          "es-PA",
+          "es-PE",
+          "es-PH",
+          "es-PR",
+          "es-PY",
+          "es-SV",
+          "es-US",
+          "es-UY",
+          "es-VE",
+          "et",
+          "et-EE",
+          "eu",
+          "eu-ES",
+          "fa",
+          "fa-AF",
+          "fa-IR",
+          "fi",
+          "fi-FI",
+          "fil",
+          "fil-PH",
+          "fr",
+          "fr-BE",
+          "fr-BF",
+          "fr-BI",
+          "fr-BJ",
+          "fr-BL",
+          "fr-CA",
+          "fr-CD",
+          "fr-CF",
+          "fr-CG",
+          "fr-CH",
+          "fr-CI",
+          "fr-CM",
+          "fr-DJ",
+          "fr-DZ",
+          "fr-FR",
+          "fr-GA",
+          "fr-GF",
+          "fr-GN",
+          "fr-GP",
+          "fr-GQ",
+          "fr-HT",
+          "fr-KM",
+          "fr-LU",
+          "fr-MA",
+          "fr-MC",
+          "fr-MF",
+          "fr-MG",
+          "fr-ML",
+          "fr-MQ",
+          "fr-MR",
+          "fr-MU",
+          "fr-NC",
+          "fr-NE",
+          "fr-PF",
+          "fr-PM",
+          "fr-RE",
+          "fr-RW",
+          "fr-SC",
+          "fr-SN",
+          "fr-SY",
+          "fr-TD",
+          "fr-TG",
+          "fr-TN",
+          "fr-VU",
+          "fr-WF",
+          "fr-YT",
+          "gu",
+          "gu-IN",
+          "he",
+          "he-IL",
+          "hi",
+          "hi-IN",
+          "hi-Latn",
+          "hi-Latn-IN",
+          "hr",
+          "hr-BA",
+          "hr-HR",
+          "hu",
+          "hu-HU",
+          "hy",
+          "hy-AM",
+          "id",
+          "id-ID",
+          "it",
+          "it-CH",
+          "it-IT",
+          "it-SM",
+          "it-VA",
+          "ja",
+          "ja-JP",
+          "kk",
+          "kk-Arab",
+          "kk-Arab-CN",
+          "kk-CN",
+          "kn",
+          "kn-IN",
+          "ko",
+          "ko-CN",
+          "ko-KP",
+          "ko-KR",
+          "kok",
+          "kok-IN",
+          "kok-Latn",
+          "kok-Latn-IN",
+          "ky",
+          "ky-KG",
+          "lb",
+          "lb-LU",
+          "lt",
+          "lt-LT",
+          "lv",
+          "lv-LV",
+          "ml",
+          "ml-IN",
+          "mr",
+          "mr-IN",
+          "ms",
+          "ms-BN",
+          "ms-ID",
+          "ms-MY",
+          "ms-SG",
+          "nb",
+          "ne",
+          "ne-IN",
+          "ne-NP",
+          "nl",
+          "nl-AW",
+          "nl-BE",
+          "nl-BQ",
+          "nl-CW",
+          "nl-NL",
+          "nl-SR",
+          "nl-SX",
+          "nn",
+          "nn-NO",
+          "no",
+          "no-NO",
+          "pa",
+          "pa-Arab",
+          "pa-Arab-PK",
+          "pa-PK",
+          "pl",
+          "pl-PL",
+          "pt",
+          "pt-AO",
+          "pt-BR",
+          "pt-CH",
+          "pt-CV",
+          "pt-GQ",
+          "pt-GW",
+          "pt-LU",
+          "pt-MO",
+          "pt-MZ",
+          "pt-PT",
+          "pt-ST",
+          "pt-TL",
+          "qu",
+          "qu-BO",
+          "qu-EC",
+          "qu-PE",
+          "ro",
+          "ro-MD",
+          "ro-RO",
+          "ru",
+          "ru-BY",
+          "ru-KG",
+          "ru-KZ",
+          "ru-MD",
+          "ru-RU",
+          "ru-UA",
+          "sd",
+          "sd-Deva",
+          "sd-Deva-IN",
+          "sd-IN",
+          "si",
+          "si-LK",
+          "sk",
+          "sk-SK",
+          "sl",
+          "sl-SI",
+          "sq",
+          "sq-AL",
+          "sq-MK",
+          "sq-XK",
+          "sr",
+          "sr-BA",
+          "sr-Cyrl",
+          "sr-Cyrl-BA",
+          "sr-Cyrl-ME",
+          "sr-Cyrl-RS",
+          "sr-Cyrl-XK",
+          "sr-Latn",
+          "sr-Latn-BA",
+          "sr-Latn-ME",
+          "sr-Latn-RS",
+          "sr-Latn-XK",
+          "sr-ME",
+          "sr-RS",
+          "sr-XK",
+          "sv",
+          "sv-AX",
+          "sv-FI",
+          "sv-SE",
+          "sw",
+          "sw-CD",
+          "sw-KE",
+          "sw-TZ",
+          "sw-UG",
+          "ta",
+          "ta-IN",
+          "ta-LK",
+          "ta-MY",
+          "ta-SG",
+          "te",
+          "te-IN",
+          "th",
+          "th-TH",
+          "tk",
+          "tk-TM",
+          "tr",
+          "tr-CY",
+          "tr-TR",
+          "ug",
+          "ug-CN",
+          "uk",
+          "uk-UA",
+          "ur",
+          "ur-IN",
+          "ur-PK",
+          "uz",
+          "uz-AF",
+          "uz-Arab",
+          "uz-Arab-AF",
+          "uz-Cyrl",
+          "uz-Cyrl-UZ",
+          "uz-Latn",
+          "uz-Latn-UZ",
+          "uz-UZ",
+          "vi",
+          "vi-VN",
+          "zh",
+          "zh-CN",
+          "zh-HK",
+          "zh-Hans",
+          "zh-Hans-CN",
+          "zh-Hans-HK",
+          "zh-Hans-MO",
+          "zh-Hans-MY",
+          "zh-Hans-SG",
+          "zh-Hant",
+          "zh-Hant-HK",
+          "zh-Hant-MO",
+          "zh-Hant-MY",
+          "zh-Hant-TW",
+          "zh-MO",
+          "zh-MY",
+          "zh-SG",
+          "zh-TW"
+        ],
+        "DurationFormat": [
+          "af",
+          "af-NA",
+          "af-ZA",
+          "ak",
+          "ak-GH",
+          "am",
+          "am-ET",
+          "ar",
+          "ar-AE",
+          "ar-BH",
+          "ar-DJ",
+          "ar-DZ",
+          "ar-EG",
+          "ar-ER",
+          "ar-IL",
+          "ar-IQ",
+          "ar-JO",
+          "ar-KM",
+          "ar-KW",
+          "ar-LB",
+          "ar-LY",
+          "ar-MA",
+          "ar-MR",
+          "ar-OM",
+          "ar-PS",
+          "ar-QA",
+          "ar-SA",
+          "ar-SD",
+          "ar-SO",
+          "ar-SS",
+          "ar-SY",
+          "ar-TD",
+          "ar-TN",
+          "ar-YE",
+          "az",
+          "az-AZ",
+          "az-Cyrl",
+          "az-Cyrl-AZ",
+          "bg",
+          "bg-BG",
+          "bn",
+          "bn-BD",
+          "bn-IN",
+          "bs",
+          "bs-BA",
+          "bs-Cyrl",
+          "bs-Cyrl-BA",
+          "ca",
+          "ca-AD",
+          "ca-ES",
+          "ca-FR",
+          "ca-IT",
+          "chr",
+          "chr-US",
+          "cs",
+          "cs-CZ",
+          "da",
+          "da-DK",
+          "da-GL",
+          "de",
+          "de-AT",
+          "de-BE",
+          "de-CH",
+          "de-DE",
+          "de-IT",
+          "de-LI",
+          "de-LU",
+          "el",
+          "el-CY",
+          "el-GR",
+          "en",
+          "en-AE",
+          "en-AG",
+          "en-AI",
+          "en-AS",
+          "en-AT",
+          "en-AU",
+          "en-BB",
+          "en-BE",
+          "en-BI",
+          "en-BM",
+          "en-BS",
+          "en-BW",
+          "en-BZ",
+          "en-CA",
+          "en-CC",
+          "en-CH",
+          "en-CK",
+          "en-CM",
+          "en-CX",
+          "en-CY",
+          "en-CZ",
+          "en-DE",
+          "en-DK",
+          "en-DM",
+          "en-EE",
+          "en-ER",
+          "en-ES",
+          "en-FI",
+          "en-FJ",
+          "en-FK",
+          "en-FM",
+          "en-FR",
+          "en-GB",
+          "en-GD",
+          "en-GE",
+          "en-GG",
+          "en-GH",
+          "en-GI",
+          "en-GM",
+          "en-GS",
+          "en-GU",
+          "en-GY",
+          "en-HK",
+          "en-HU",
+          "en-ID",
+          "en-IE",
+          "en-IL",
+          "en-IM",
+          "en-IN",
+          "en-IO",
+          "en-IT",
+          "en-JE",
+          "en-JM",
+          "en-JP",
+          "en-KE",
+          "en-KI",
+          "en-KN",
+          "en-KY",
+          "en-LC",
+          "en-LR",
+          "en-LS",
+          "en-LT",
+          "en-LV",
+          "en-MG",
+          "en-MH",
+          "en-MO",
+          "en-MP",
+          "en-MS",
+          "en-MT",
+          "en-MU",
+          "en-MV",
+          "en-MW",
+          "en-MY",
+          "en-NA",
+          "en-NF",
+          "en-NG",
+          "en-NL",
+          "en-NO",
+          "en-NR",
+          "en-NU",
+          "en-NZ",
+          "en-PG",
+          "en-PH",
+          "en-PK",
+          "en-PL",
+          "en-PN",
+          "en-PR",
+          "en-PT",
+          "en-PW",
+          "en-RO",
+          "en-RW",
+          "en-SB",
+          "en-SC",
+          "en-SD",
+          "en-SE",
+          "en-SG",
+          "en-SH",
+          "en-SI",
+          "en-SK",
+          "en-SL",
+          "en-SS",
+          "en-SX",
+          "en-SZ",
+          "en-TC",
+          "en-TK",
+          "en-TO",
+          "en-TT",
+          "en-TV",
+          "en-TZ",
+          "en-UA",
+          "en-UG",
+          "en-UM",
+          "en-US",
+          "en-VC",
+          "en-VG",
+          "en-VI",
+          "en-VU",
+          "en-WS",
+          "en-ZA",
+          "en-ZM",
+          "en-ZW",
+          "es",
+          "es-419",
+          "es-AR",
+          "es-BO",
+          "es-BR",
+          "es-BZ",
+          "es-CL",
+          "es-CO",
+          "es-CR",
+          "es-CU",
+          "es-DO",
+          "es-EA",
+          "es-EC",
+          "es-ES",
+          "es-GQ",
+          "es-GT",
+          "es-HN",
+          "es-MX",
+          "es-NI",
+          "es-PA",
+          "es-PE",
+          "es-PH",
+          "es-PR",
+          "es-PY",
+          "es-SV",
+          "es-US",
+          "es-UY",
+          "es-VE",
+          "et",
+          "et-EE",
+          "eu",
+          "eu-ES",
+          "fa",
+          "fa-AF",
+          "fa-IR",
+          "fi",
+          "fi-FI",
+          "fil",
+          "fil-PH",
+          "fr",
+          "fr-BE",
+          "fr-BF",
+          "fr-BI",
+          "fr-BJ",
+          "fr-BL",
+          "fr-CA",
+          "fr-CD",
+          "fr-CF",
+          "fr-CG",
+          "fr-CH",
+          "fr-CI",
+          "fr-CM",
+          "fr-DJ",
+          "fr-DZ",
+          "fr-FR",
+          "fr-GA",
+          "fr-GF",
+          "fr-GN",
+          "fr-GP",
+          "fr-GQ",
+          "fr-HT",
+          "fr-KM",
+          "fr-LU",
+          "fr-MA",
+          "fr-MC",
+          "fr-MF",
+          "fr-MG",
+          "fr-ML",
+          "fr-MQ",
+          "fr-MR",
+          "fr-MU",
+          "fr-NC",
+          "fr-NE",
+          "fr-PF",
+          "fr-PM",
+          "fr-RE",
+          "fr-RW",
+          "fr-SC",
+          "fr-SN",
+          "fr-SY",
+          "fr-TD",
+          "fr-TG",
+          "fr-TN",
+          "fr-VU",
+          "fr-WF",
+          "fr-YT",
+          "gu",
+          "gu-IN",
+          "he",
+          "he-IL",
+          "hi",
+          "hi-IN",
+          "hi-Latn",
+          "hi-Latn-IN",
+          "hr",
+          "hr-BA",
+          "hr-HR",
+          "hu",
+          "hu-HU",
+          "hy",
+          "hy-AM",
+          "id",
+          "id-ID",
+          "it",
+          "it-CH",
+          "it-IT",
+          "it-SM",
+          "it-VA",
+          "ja",
+          "ja-JP",
+          "kk",
+          "kk-Arab",
+          "kk-Arab-CN",
+          "kk-CN",
+          "kn",
+          "kn-IN",
+          "ko",
+          "ko-CN",
+          "ko-KP",
+          "ko-KR",
+          "kok",
+          "kok-IN",
+          "kok-Latn",
+          "kok-Latn-IN",
+          "ky",
+          "ky-KG",
+          "lb",
+          "lb-LU",
+          "lt",
+          "lt-LT",
+          "lv",
+          "lv-LV",
+          "ml",
+          "ml-IN",
+          "mr",
+          "mr-IN",
+          "ms",
+          "ms-BN",
+          "ms-ID",
+          "ms-MY",
+          "ms-SG",
+          "nb",
+          "ne",
+          "ne-IN",
+          "ne-NP",
+          "nl",
+          "nl-AW",
+          "nl-BE",
+          "nl-BQ",
+          "nl-CW",
+          "nl-NL",
+          "nl-SR",
+          "nl-SX",
+          "nn",
+          "nn-NO",
+          "no",
+          "no-NO",
+          "pa",
+          "pa-Arab",
+          "pa-Arab-PK",
+          "pa-PK",
+          "pl",
+          "pl-PL",
+          "pt",
+          "pt-AO",
+          "pt-BR",
+          "pt-CH",
+          "pt-CV",
+          "pt-GQ",
+          "pt-GW",
+          "pt-LU",
+          "pt-MO",
+          "pt-MZ",
+          "pt-PT",
+          "pt-ST",
+          "pt-TL",
+          "qu",
+          "qu-BO",
+          "qu-EC",
+          "qu-PE",
+          "ro",
+          "ro-MD",
+          "ro-RO",
+          "ru",
+          "ru-BY",
+          "ru-KG",
+          "ru-KZ",
+          "ru-MD",
+          "ru-RU",
+          "ru-UA",
+          "sd",
+          "sd-Deva",
+          "sd-Deva-IN",
+          "sd-IN",
+          "si",
+          "si-LK",
+          "sk",
+          "sk-SK",
+          "sl",
+          "sl-SI",
+          "sq",
+          "sq-AL",
+          "sq-MK",
+          "sq-XK",
+          "sr",
+          "sr-BA",
+          "sr-Cyrl",
+          "sr-Cyrl-BA",
+          "sr-Cyrl-ME",
+          "sr-Cyrl-RS",
+          "sr-Cyrl-XK",
+          "sr-Latn",
+          "sr-Latn-BA",
+          "sr-Latn-ME",
+          "sr-Latn-RS",
+          "sr-Latn-XK",
+          "sr-ME",
+          "sr-RS",
+          "sr-XK",
+          "sv",
+          "sv-AX",
+          "sv-FI",
+          "sv-SE",
+          "sw",
+          "sw-CD",
+          "sw-KE",
+          "sw-TZ",
+          "sw-UG",
+          "ta",
+          "ta-IN",
+          "ta-LK",
+          "ta-MY",
+          "ta-SG",
+          "te",
+          "te-IN",
+          "th",
+          "th-TH",
+          "tk",
+          "tk-TM",
+          "tr",
+          "tr-CY",
+          "tr-TR",
+          "ug",
+          "ug-CN",
+          "uk",
+          "uk-UA",
+          "ur",
+          "ur-IN",
+          "ur-PK",
+          "uz",
+          "uz-AF",
+          "uz-Arab",
+          "uz-Arab-AF",
+          "uz-Cyrl",
+          "uz-Cyrl-UZ",
+          "uz-Latn",
+          "uz-Latn-UZ",
+          "uz-UZ",
+          "vi",
+          "vi-VN",
+          "zh",
+          "zh-CN",
+          "zh-HK",
+          "zh-Hans",
+          "zh-Hans-CN",
+          "zh-Hans-HK",
+          "zh-Hans-MO",
+          "zh-Hans-MY",
+          "zh-Hans-SG",
+          "zh-Hant",
+          "zh-Hant-HK",
+          "zh-Hant-MO",
+          "zh-Hant-MY",
+          "zh-Hant-TW",
+          "zh-MO",
+          "zh-MY",
+          "zh-SG",
+          "zh-TW"
+        ],
+        "ListFormat": [
+          "af",
+          "af-NA",
+          "af-ZA",
+          "ak",
+          "ak-GH",
+          "am",
+          "am-ET",
+          "ar",
+          "ar-AE",
+          "ar-BH",
+          "ar-DJ",
+          "ar-DZ",
+          "ar-EG",
+          "ar-ER",
+          "ar-IL",
+          "ar-IQ",
+          "ar-JO",
+          "ar-KM",
+          "ar-KW",
+          "ar-LB",
+          "ar-LY",
+          "ar-MA",
+          "ar-MR",
+          "ar-OM",
+          "ar-PS",
+          "ar-QA",
+          "ar-SA",
+          "ar-SD",
+          "ar-SO",
+          "ar-SS",
+          "ar-SY",
+          "ar-TD",
+          "ar-TN",
+          "ar-YE",
+          "bg",
+          "bg-BG",
+          "bn",
+          "bn-BD",
+          "bn-IN",
+          "bs",
+          "bs-BA",
+          "bs-Cyrl",
+          "bs-Cyrl-BA",
+          "ca",
+          "ca-AD",
+          "ca-ES",
+          "ca-FR",
+          "ca-IT",
+          "chr",
+          "chr-US",
+          "cs",
+          "cs-CZ",
+          "da",
+          "da-DK",
+          "da-GL",
+          "de",
+          "de-AT",
+          "de-BE",
+          "de-CH",
+          "de-DE",
+          "de-IT",
+          "de-LI",
+          "de-LU",
+          "el",
+          "el-CY",
+          "el-GR",
+          "en",
+          "en-AE",
+          "en-AG",
+          "en-AI",
+          "en-AS",
+          "en-AT",
+          "en-AU",
+          "en-BB",
+          "en-BE",
+          "en-BI",
+          "en-BM",
+          "en-BS",
+          "en-BW",
+          "en-BZ",
+          "en-CA",
+          "en-CC",
+          "en-CH",
+          "en-CK",
+          "en-CM",
+          "en-CX",
+          "en-CY",
+          "en-CZ",
+          "en-DE",
+          "en-DK",
+          "en-DM",
+          "en-EE",
+          "en-ER",
+          "en-ES",
+          "en-FI",
+          "en-FJ",
+          "en-FK",
+          "en-FM",
+          "en-FR",
+          "en-GB",
+          "en-GD",
+          "en-GE",
+          "en-GG",
+          "en-GH",
+          "en-GI",
+          "en-GM",
+          "en-GS",
+          "en-GU",
+          "en-GY",
+          "en-HK",
+          "en-HU",
+          "en-ID",
+          "en-IE",
+          "en-IL",
+          "en-IM",
+          "en-IN",
+          "en-IO",
+          "en-IT",
+          "en-JE",
+          "en-JM",
+          "en-JP",
+          "en-KE",
+          "en-KI",
+          "en-KN",
+          "en-KY",
+          "en-LC",
+          "en-LR",
+          "en-LS",
+          "en-LT",
+          "en-LV",
+          "en-MG",
+          "en-MH",
+          "en-MO",
+          "en-MP",
+          "en-MS",
+          "en-MT",
+          "en-MU",
+          "en-MV",
+          "en-MW",
+          "en-MY",
+          "en-NA",
+          "en-NF",
+          "en-NG",
+          "en-NL",
+          "en-NO",
+          "en-NR",
+          "en-NU",
+          "en-NZ",
+          "en-PG",
+          "en-PH",
+          "en-PK",
+          "en-PL",
+          "en-PN",
+          "en-PR",
+          "en-PT",
+          "en-PW",
+          "en-RO",
+          "en-RW",
+          "en-SB",
+          "en-SC",
+          "en-SD",
+          "en-SE",
+          "en-SG",
+          "en-SH",
+          "en-SI",
+          "en-SK",
+          "en-SL",
+          "en-SS",
+          "en-SX",
+          "en-SZ",
+          "en-TC",
+          "en-TK",
+          "en-TO",
+          "en-TT",
+          "en-TV",
+          "en-TZ",
+          "en-UA",
+          "en-UG",
+          "en-UM",
+          "en-US",
+          "en-VC",
+          "en-VG",
+          "en-VI",
+          "en-VU",
+          "en-WS",
+          "en-ZA",
+          "en-ZM",
+          "en-ZW",
+          "es",
+          "es-419",
+          "es-AR",
+          "es-BO",
+          "es-BR",
+          "es-BZ",
+          "es-CL",
+          "es-CO",
+          "es-CR",
+          "es-CU",
+          "es-DO",
+          "es-EA",
+          "es-EC",
+          "es-ES",
+          "es-GQ",
+          "es-GT",
+          "es-HN",
+          "es-MX",
+          "es-NI",
+          "es-PA",
+          "es-PE",
+          "es-PH",
+          "es-PR",
+          "es-PY",
+          "es-SV",
+          "es-US",
+          "es-UY",
+          "es-VE",
+          "et",
+          "et-EE",
+          "eu",
+          "eu-ES",
+          "fa",
+          "fa-AF",
+          "fa-IR",
+          "fi",
+          "fi-FI",
+          "fil",
+          "fil-PH",
+          "fr",
+          "fr-BE",
+          "fr-BF",
+          "fr-BI",
+          "fr-BJ",
+          "fr-BL",
+          "fr-CA",
+          "fr-CD",
+          "fr-CF",
+          "fr-CG",
+          "fr-CH",
+          "fr-CI",
+          "fr-CM",
+          "fr-DJ",
+          "fr-DZ",
+          "fr-FR",
+          "fr-GA",
+          "fr-GF",
+          "fr-GN",
+          "fr-GP",
+          "fr-GQ",
+          "fr-HT",
+          "fr-KM",
+          "fr-LU",
+          "fr-MA",
+          "fr-MC",
+          "fr-MF",
+          "fr-MG",
+          "fr-ML",
+          "fr-MQ",
+          "fr-MR",
+          "fr-MU",
+          "fr-NC",
+          "fr-NE",
+          "fr-PF",
+          "fr-PM",
+          "fr-RE",
+          "fr-RW",
+          "fr-SC",
+          "fr-SN",
+          "fr-SY",
+          "fr-TD",
+          "fr-TG",
+          "fr-TN",
+          "fr-VU",
+          "fr-WF",
+          "fr-YT",
+          "gu",
+          "gu-IN",
+          "he",
+          "he-IL",
+          "hi",
+          "hi-IN",
+          "hi-Latn",
+          "hi-Latn-IN",
+          "hr",
+          "hr-BA",
+          "hr-HR",
+          "hu",
+          "hu-HU",
+          "hy",
+          "hy-AM",
+          "id",
+          "id-ID",
+          "it",
+          "it-CH",
+          "it-IT",
+          "it-SM",
+          "it-VA",
+          "ja",
+          "ja-JP",
+          "kk",
+          "kk-Arab",
+          "kk-Arab-CN",
+          "kk-CN",
+          "kn",
+          "kn-IN",
+          "ko",
+          "ko-CN",
+          "ko-KP",
+          "ko-KR",
+          "kok",
+          "kok-IN",
+          "kok-Latn",
+          "kok-Latn-IN",
+          "ky",
+          "ky-KG",
+          "lb",
+          "lb-LU",
+          "lt",
+          "lt-LT",
+          "lv",
+          "lv-LV",
+          "ml",
+          "ml-IN",
+          "mr",
+          "mr-IN",
+          "ms",
+          "ms-BN",
+          "ms-ID",
+          "ms-MY",
+          "ms-SG",
+          "nb",
+          "ne",
+          "ne-IN",
+          "ne-NP",
+          "nl",
+          "nl-AW",
+          "nl-BE",
+          "nl-BQ",
+          "nl-CW",
+          "nl-NL",
+          "nl-SR",
+          "nl-SX",
+          "nn",
+          "nn-NO",
+          "no",
+          "no-NO",
+          "pl",
+          "pl-PL",
+          "pt",
+          "pt-AO",
+          "pt-BR",
+          "pt-CH",
+          "pt-CV",
+          "pt-GQ",
+          "pt-GW",
+          "pt-LU",
+          "pt-MO",
+          "pt-MZ",
+          "pt-PT",
+          "pt-ST",
+          "pt-TL",
+          "qu",
+          "qu-BO",
+          "qu-EC",
+          "qu-PE",
+          "ro",
+          "ro-MD",
+          "ro-RO",
+          "ru",
+          "ru-BY",
+          "ru-KG",
+          "ru-KZ",
+          "ru-MD",
+          "ru-RU",
+          "ru-UA",
+          "si",
+          "si-LK",
+          "sk",
+          "sk-SK",
+          "sl",
+          "sl-SI",
+          "sq",
+          "sq-AL",
+          "sq-MK",
+          "sq-XK",
+          "sr",
+          "sr-BA",
+          "sr-Cyrl",
+          "sr-Cyrl-BA",
+          "sr-Cyrl-ME",
+          "sr-Cyrl-RS",
+          "sr-Cyrl-XK",
+          "sr-Latn",
+          "sr-Latn-BA",
+          "sr-Latn-ME",
+          "sr-Latn-RS",
+          "sr-Latn-XK",
+          "sr-ME",
+          "sr-RS",
+          "sr-XK",
+          "sv",
+          "sv-AX",
+          "sv-FI",
+          "sv-SE",
+          "sw",
+          "sw-CD",
+          "sw-KE",
+          "sw-TZ",
+          "sw-UG",
+          "ta",
+          "ta-IN",
+          "ta-LK",
+          "ta-MY",
+          "ta-SG",
+          "te",
+          "te-IN",
+          "th",
+          "th-TH",
+          "tk",
+          "tk-TM",
+          "tr",
+          "tr-CY",
+          "tr-TR",
+          "ug",
+          "ug-CN",
+          "uk",
+          "uk-UA",
+          "ur",
+          "ur-IN",
+          "ur-PK",
+          "uz",
+          "uz-AF",
+          "uz-Arab",
+          "uz-Arab-AF",
+          "uz-Cyrl",
+          "uz-Cyrl-UZ",
+          "uz-Latn",
+          "uz-Latn-UZ",
+          "uz-UZ",
+          "vi",
+          "vi-VN",
+          "zh",
+          "zh-CN",
+          "zh-HK",
+          "zh-Hans",
+          "zh-Hans-CN",
+          "zh-Hans-HK",
+          "zh-Hans-MO",
+          "zh-Hans-MY",
+          "zh-Hans-SG",
+          "zh-Hant",
+          "zh-Hant-HK",
+          "zh-Hant-MO",
+          "zh-Hant-MY",
+          "zh-Hant-TW",
+          "zh-MO",
+          "zh-MY",
+          "zh-SG",
+          "zh-TW"
+        ],
+        "NumberFormat": [
+          "af",
+          "af-NA",
+          "af-ZA",
+          "ak",
+          "ak-GH",
+          "am",
+          "am-ET",
+          "ar",
+          "ar-AE",
+          "ar-BH",
+          "ar-DJ",
+          "ar-DZ",
+          "ar-EG",
+          "ar-ER",
+          "ar-IL",
+          "ar-IQ",
+          "ar-JO",
+          "ar-KM",
+          "ar-KW",
+          "ar-LB",
+          "ar-LY",
+          "ar-MA",
+          "ar-MR",
+          "ar-OM",
+          "ar-PS",
+          "ar-QA",
+          "ar-SA",
+          "ar-SD",
+          "ar-SO",
+          "ar-SS",
+          "ar-SY",
+          "ar-TD",
+          "ar-TN",
+          "ar-YE",
+          "az",
+          "az-AZ",
+          "az-Cyrl",
+          "az-Cyrl-AZ",
+          "bg",
+          "bg-BG",
+          "bn",
+          "bn-BD",
+          "bn-IN",
+          "bs",
+          "bs-BA",
+          "bs-Cyrl",
+          "bs-Cyrl-BA",
+          "ca",
+          "ca-AD",
+          "ca-ES",
+          "ca-FR",
+          "ca-IT",
+          "chr",
+          "chr-US",
+          "cs",
+          "cs-CZ",
+          "da",
+          "da-DK",
+          "da-GL",
+          "de",
+          "de-AT",
+          "de-BE",
+          "de-CH",
+          "de-DE",
+          "de-IT",
+          "de-LI",
+          "de-LU",
+          "el",
+          "el-CY",
+          "el-GR",
+          "en",
+          "en-AE",
+          "en-AG",
+          "en-AI",
+          "en-AS",
+          "en-AT",
+          "en-AU",
+          "en-BB",
+          "en-BE",
+          "en-BI",
+          "en-BM",
+          "en-BS",
+          "en-BW",
+          "en-BZ",
+          "en-CA",
+          "en-CC",
+          "en-CH",
+          "en-CK",
+          "en-CM",
+          "en-CX",
+          "en-CY",
+          "en-CZ",
+          "en-DE",
+          "en-DK",
+          "en-DM",
+          "en-EE",
+          "en-ER",
+          "en-ES",
+          "en-FI",
+          "en-FJ",
+          "en-FK",
+          "en-FM",
+          "en-FR",
+          "en-GB",
+          "en-GD",
+          "en-GE",
+          "en-GG",
+          "en-GH",
+          "en-GI",
+          "en-GM",
+          "en-GS",
+          "en-GU",
+          "en-GY",
+          "en-HK",
+          "en-HU",
+          "en-ID",
+          "en-IE",
+          "en-IL",
+          "en-IM",
+          "en-IN",
+          "en-IO",
+          "en-IT",
+          "en-JE",
+          "en-JM",
+          "en-JP",
+          "en-KE",
+          "en-KI",
+          "en-KN",
+          "en-KY",
+          "en-LC",
+          "en-LR",
+          "en-LS",
+          "en-LT",
+          "en-LV",
+          "en-MG",
+          "en-MH",
+          "en-MO",
+          "en-MP",
+          "en-MS",
+          "en-MT",
+          "en-MU",
+          "en-MV",
+          "en-MW",
+          "en-MY",
+          "en-NA",
+          "en-NF",
+          "en-NG",
+          "en-NL",
+          "en-NO",
+          "en-NR",
+          "en-NU",
+          "en-NZ",
+          "en-PG",
+          "en-PH",
+          "en-PK",
+          "en-PL",
+          "en-PN",
+          "en-PR",
+          "en-PT",
+          "en-PW",
+          "en-RO",
+          "en-RW",
+          "en-SB",
+          "en-SC",
+          "en-SD",
+          "en-SE",
+          "en-SG",
+          "en-SH",
+          "en-SI",
+          "en-SK",
+          "en-SL",
+          "en-SS",
+          "en-SX",
+          "en-SZ",
+          "en-TC",
+          "en-TK",
+          "en-TO",
+          "en-TT",
+          "en-TV",
+          "en-TZ",
+          "en-UA",
+          "en-UG",
+          "en-UM",
+          "en-US",
+          "en-VC",
+          "en-VG",
+          "en-VI",
+          "en-VU",
+          "en-WS",
+          "en-ZA",
+          "en-ZM",
+          "en-ZW",
+          "es",
+          "es-419",
+          "es-AR",
+          "es-BO",
+          "es-BR",
+          "es-BZ",
+          "es-CL",
+          "es-CO",
+          "es-CR",
+          "es-CU",
+          "es-DO",
+          "es-EA",
+          "es-EC",
+          "es-ES",
+          "es-GQ",
+          "es-GT",
+          "es-HN",
+          "es-MX",
+          "es-NI",
+          "es-PA",
+          "es-PE",
+          "es-PH",
+          "es-PR",
+          "es-PY",
+          "es-SV",
+          "es-US",
+          "es-UY",
+          "es-VE",
+          "et",
+          "et-EE",
+          "eu",
+          "eu-ES",
+          "fa",
+          "fa-AF",
+          "fa-IR",
+          "fi",
+          "fi-FI",
+          "fil",
+          "fil-PH",
+          "fr",
+          "fr-BE",
+          "fr-BF",
+          "fr-BI",
+          "fr-BJ",
+          "fr-BL",
+          "fr-CA",
+          "fr-CD",
+          "fr-CF",
+          "fr-CG",
+          "fr-CH",
+          "fr-CI",
+          "fr-CM",
+          "fr-DJ",
+          "fr-DZ",
+          "fr-FR",
+          "fr-GA",
+          "fr-GF",
+          "fr-GN",
+          "fr-GP",
+          "fr-GQ",
+          "fr-HT",
+          "fr-KM",
+          "fr-LU",
+          "fr-MA",
+          "fr-MC",
+          "fr-MF",
+          "fr-MG",
+          "fr-ML",
+          "fr-MQ",
+          "fr-MR",
+          "fr-MU",
+          "fr-NC",
+          "fr-NE",
+          "fr-PF",
+          "fr-PM",
+          "fr-RE",
+          "fr-RW",
+          "fr-SC",
+          "fr-SN",
+          "fr-SY",
+          "fr-TD",
+          "fr-TG",
+          "fr-TN",
+          "fr-VU",
+          "fr-WF",
+          "fr-YT",
+          "gu",
+          "gu-IN",
+          "he",
+          "he-IL",
+          "hi",
+          "hi-IN",
+          "hi-Latn",
+          "hi-Latn-IN",
+          "hr",
+          "hr-BA",
+          "hr-HR",
+          "hu",
+          "hu-HU",
+          "hy",
+          "hy-AM",
+          "id",
+          "id-ID",
+          "it",
+          "it-CH",
+          "it-IT",
+          "it-SM",
+          "it-VA",
+          "ja",
+          "ja-JP",
+          "kk",
+          "kk-Arab",
+          "kk-Arab-CN",
+          "kk-CN",
+          "kn",
+          "kn-IN",
+          "ko",
+          "ko-CN",
+          "ko-KP",
+          "ko-KR",
+          "kok",
+          "kok-IN",
+          "kok-Latn",
+          "kok-Latn-IN",
+          "ky",
+          "ky-KG",
+          "lb",
+          "lb-LU",
+          "lt",
+          "lt-LT",
+          "lv",
+          "lv-LV",
+          "ml",
+          "ml-IN",
+          "mr",
+          "mr-IN",
+          "ms",
+          "ms-BN",
+          "ms-ID",
+          "ms-MY",
+          "ms-SG",
+          "nb",
+          "ne",
+          "ne-IN",
+          "ne-NP",
+          "nl",
+          "nl-AW",
+          "nl-BE",
+          "nl-BQ",
+          "nl-CW",
+          "nl-NL",
+          "nl-SR",
+          "nl-SX",
+          "nn",
+          "nn-NO",
+          "no",
+          "no-NO",
+          "pa",
+          "pa-Arab",
+          "pa-Arab-PK",
+          "pa-PK",
+          "pl",
+          "pl-PL",
+          "pt",
+          "pt-AO",
+          "pt-BR",
+          "pt-CH",
+          "pt-CV",
+          "pt-GQ",
+          "pt-GW",
+          "pt-LU",
+          "pt-MO",
+          "pt-MZ",
+          "pt-PT",
+          "pt-ST",
+          "pt-TL",
+          "qu",
+          "qu-BO",
+          "qu-EC",
+          "qu-PE",
+          "ro",
+          "ro-MD",
+          "ro-RO",
+          "ru",
+          "ru-BY",
+          "ru-KG",
+          "ru-KZ",
+          "ru-MD",
+          "ru-RU",
+          "ru-UA",
+          "sd",
+          "sd-Deva",
+          "sd-Deva-IN",
+          "sd-IN",
+          "si",
+          "si-LK",
+          "sk",
+          "sk-SK",
+          "sl",
+          "sl-SI",
+          "sq",
+          "sq-AL",
+          "sq-MK",
+          "sq-XK",
+          "sr",
+          "sr-BA",
+          "sr-Cyrl",
+          "sr-Cyrl-BA",
+          "sr-Cyrl-ME",
+          "sr-Cyrl-RS",
+          "sr-Cyrl-XK",
+          "sr-Latn",
+          "sr-Latn-BA",
+          "sr-Latn-ME",
+          "sr-Latn-RS",
+          "sr-Latn-XK",
+          "sr-ME",
+          "sr-RS",
+          "sr-XK",
+          "sv",
+          "sv-AX",
+          "sv-FI",
+          "sv-SE",
+          "sw",
+          "sw-CD",
+          "sw-KE",
+          "sw-TZ",
+          "sw-UG",
+          "ta",
+          "ta-IN",
+          "ta-LK",
+          "ta-MY",
+          "ta-SG",
+          "te",
+          "te-IN",
+          "th",
+          "th-TH",
+          "tk",
+          "tk-TM",
+          "tr",
+          "tr-CY",
+          "tr-TR",
+          "ug",
+          "ug-CN",
+          "uk",
+          "uk-UA",
+          "ur",
+          "ur-IN",
+          "ur-PK",
+          "uz",
+          "uz-AF",
+          "uz-Arab",
+          "uz-Arab-AF",
+          "uz-Cyrl",
+          "uz-Cyrl-UZ",
+          "uz-Latn",
+          "uz-Latn-UZ",
+          "uz-UZ",
+          "vi",
+          "vi-VN",
+          "zh",
+          "zh-CN",
+          "zh-HK",
+          "zh-Hans",
+          "zh-Hans-CN",
+          "zh-Hans-HK",
+          "zh-Hans-MO",
+          "zh-Hans-MY",
+          "zh-Hans-SG",
+          "zh-Hant",
+          "zh-Hant-HK",
+          "zh-Hant-MO",
+          "zh-Hant-MY",
+          "zh-Hant-TW",
+          "zh-MO",
+          "zh-MY",
+          "zh-SG",
+          "zh-TW"
+        ],
+        "PluralRules": [
+          "af",
+          "ak",
+          "am",
+          "an",
+          "ar",
+          "ars",
+          "as",
+          "asa",
+          "ast",
+          "az",
+          "bal",
+          "be",
+          "bem",
+          "bez",
+          "bg",
+          "bho",
+          "blo",
+          "bm",
+          "bn",
+          "bo",
+          "br",
+          "brx",
+          "bs",
+          "ca",
+          "ce",
+          "ceb",
+          "cgg",
+          "chr",
+          "ckb",
+          "cs",
+          "csw",
+          "cv",
+          "cy",
+          "da",
+          "de",
+          "doi",
+          "dsb",
+          "dv",
+          "dz",
+          "ee",
+          "el",
+          "en",
+          "eo",
+          "es",
+          "et",
+          "eu",
+          "fa",
+          "fa-AF",
+          "ff",
+          "fi",
+          "fil",
+          "fo",
+          "fr",
+          "fur",
+          "fy",
+          "ga",
+          "gd",
+          "gl",
+          "gsw",
+          "gu",
+          "guw",
+          "gv",
+          "ha",
+          "haw",
+          "he",
+          "hi",
+          "hnj",
+          "hr",
+          "hsb",
+          "hu",
+          "hy",
+          "ia",
+          "id",
+          "ie",
+          "ig",
+          "ii",
+          "io",
+          "is",
+          "it",
+          "iu",
+          "ja",
+          "jbo",
+          "jgo",
+          "jmc",
+          "jv",
+          "ka",
+          "kab",
+          "kaj",
+          "kcg",
+          "kde",
+          "kea",
+          "kk",
+          "kkj",
+          "kl",
+          "km",
+          "kn",
+          "ko",
+          "kok",
+          "kok-Latn",
+          "ks",
+          "ksb",
+          "ksh",
+          "ku",
+          "kw",
+          "ky",
+          "lag",
+          "lb",
+          "lg",
+          "lij",
+          "lkt",
+          "lld",
+          "ln",
+          "lo",
+          "lt",
+          "lv",
+          "mas",
+          "mg",
+          "mgo",
+          "mk",
+          "ml",
+          "mn",
+          "mr",
+          "ms",
+          "mt",
+          "my",
+          "nah",
+          "naq",
+          "nb",
+          "nd",
+          "ne",
+          "nl",
+          "nn",
+          "nnh",
+          "no",
+          "nqo",
+          "nr",
+          "nso",
+          "ny",
+          "nyn",
+          "om",
+          "or",
+          "os",
+          "osa",
+          "pa",
+          "pap",
+          "pcm",
+          "pl",
+          "prg",
+          "ps",
+          "pt",
+          "pt-PT",
+          "rm",
+          "ro",
+          "rof",
+          "ru",
+          "rwk",
+          "sah",
+          "saq",
+          "sat",
+          "sc",
+          "scn",
+          "sd",
+          "sdh",
+          "se",
+          "seh",
+          "ses",
+          "sg",
+          "sgs",
+          "shi",
+          "si",
+          "sk",
+          "sl",
+          "sma",
+          "smi",
+          "smj",
+          "smn",
+          "sms",
+          "sn",
+          "so",
+          "sq",
+          "sr",
+          "sr-Latn",
+          "sr-ME",
+          "ss",
+          "ssy",
+          "st",
+          "su",
+          "sv",
+          "sw",
+          "sw-CD",
+          "syr",
+          "ta",
+          "te",
+          "teo",
+          "th",
+          "ti",
+          "tig",
+          "tk",
+          "tn",
+          "to",
+          "tpi",
+          "tr",
+          "ts",
+          "tzm",
+          "ug",
+          "uk",
+          "ur",
+          "uz",
+          "ve",
+          "vec",
+          "vi",
+          "vo",
+          "vun",
+          "wa",
+          "wae",
+          "wo",
+          "xh",
+          "xog",
+          "yi",
+          "yo",
+          "yue",
+          "zh",
+          "zu"
+        ],
+        "RelativeTimeFormat": [
+          "af",
+          "af-NA",
+          "af-ZA",
+          "ak",
+          "ak-GH",
+          "am",
+          "am-ET",
+          "ar",
+          "ar-AE",
+          "ar-BH",
+          "ar-DJ",
+          "ar-DZ",
+          "ar-EG",
+          "ar-ER",
+          "ar-IL",
+          "ar-IQ",
+          "ar-JO",
+          "ar-KM",
+          "ar-KW",
+          "ar-LB",
+          "ar-LY",
+          "ar-MA",
+          "ar-MR",
+          "ar-OM",
+          "ar-PS",
+          "ar-QA",
+          "ar-SA",
+          "ar-SD",
+          "ar-SO",
+          "ar-SS",
+          "ar-SY",
+          "ar-TD",
+          "ar-TN",
+          "ar-YE",
+          "az",
+          "az-AZ",
+          "az-Cyrl",
+          "az-Cyrl-AZ",
+          "bg",
+          "bg-BG",
+          "bn",
+          "bn-BD",
+          "bn-IN",
+          "bs",
+          "bs-BA",
+          "bs-Cyrl",
+          "bs-Cyrl-BA",
+          "ca",
+          "ca-AD",
+          "ca-ES",
+          "ca-FR",
+          "ca-IT",
+          "chr",
+          "chr-US",
+          "cs",
+          "cs-CZ",
+          "da",
+          "da-DK",
+          "da-GL",
+          "de",
+          "de-AT",
+          "de-BE",
+          "de-CH",
+          "de-DE",
+          "de-IT",
+          "de-LI",
+          "de-LU",
+          "el",
+          "el-CY",
+          "el-GR",
+          "en",
+          "en-AE",
+          "en-AG",
+          "en-AI",
+          "en-AS",
+          "en-AT",
+          "en-AU",
+          "en-BB",
+          "en-BE",
+          "en-BI",
+          "en-BM",
+          "en-BS",
+          "en-BW",
+          "en-BZ",
+          "en-CA",
+          "en-CC",
+          "en-CH",
+          "en-CK",
+          "en-CM",
+          "en-CX",
+          "en-CY",
+          "en-CZ",
+          "en-DE",
+          "en-DK",
+          "en-DM",
+          "en-EE",
+          "en-ER",
+          "en-ES",
+          "en-FI",
+          "en-FJ",
+          "en-FK",
+          "en-FM",
+          "en-FR",
+          "en-GB",
+          "en-GD",
+          "en-GE",
+          "en-GG",
+          "en-GH",
+          "en-GI",
+          "en-GM",
+          "en-GS",
+          "en-GU",
+          "en-GY",
+          "en-HK",
+          "en-HU",
+          "en-ID",
+          "en-IE",
+          "en-IL",
+          "en-IM",
+          "en-IN",
+          "en-IO",
+          "en-IT",
+          "en-JE",
+          "en-JM",
+          "en-JP",
+          "en-KE",
+          "en-KI",
+          "en-KN",
+          "en-KY",
+          "en-LC",
+          "en-LR",
+          "en-LS",
+          "en-LT",
+          "en-LV",
+          "en-MG",
+          "en-MH",
+          "en-MO",
+          "en-MP",
+          "en-MS",
+          "en-MT",
+          "en-MU",
+          "en-MV",
+          "en-MW",
+          "en-MY",
+          "en-NA",
+          "en-NF",
+          "en-NG",
+          "en-NL",
+          "en-NO",
+          "en-NR",
+          "en-NU",
+          "en-NZ",
+          "en-PG",
+          "en-PH",
+          "en-PK",
+          "en-PL",
+          "en-PN",
+          "en-PR",
+          "en-PT",
+          "en-PW",
+          "en-RO",
+          "en-RW",
+          "en-SB",
+          "en-SC",
+          "en-SD",
+          "en-SE",
+          "en-SG",
+          "en-SH",
+          "en-SI",
+          "en-SK",
+          "en-SL",
+          "en-SS",
+          "en-SX",
+          "en-SZ",
+          "en-TC",
+          "en-TK",
+          "en-TO",
+          "en-TT",
+          "en-TV",
+          "en-TZ",
+          "en-UA",
+          "en-UG",
+          "en-UM",
+          "en-US",
+          "en-VC",
+          "en-VG",
+          "en-VI",
+          "en-VU",
+          "en-WS",
+          "en-ZA",
+          "en-ZM",
+          "en-ZW",
+          "es",
+          "es-419",
+          "es-AR",
+          "es-BO",
+          "es-BR",
+          "es-BZ",
+          "es-CL",
+          "es-CO",
+          "es-CR",
+          "es-CU",
+          "es-DO",
+          "es-EA",
+          "es-EC",
+          "es-ES",
+          "es-GQ",
+          "es-GT",
+          "es-HN",
+          "es-MX",
+          "es-NI",
+          "es-PA",
+          "es-PE",
+          "es-PH",
+          "es-PR",
+          "es-PY",
+          "es-SV",
+          "es-US",
+          "es-UY",
+          "es-VE",
+          "et",
+          "et-EE",
+          "eu",
+          "eu-ES",
+          "fa",
+          "fa-AF",
+          "fa-IR",
+          "fi",
+          "fi-FI",
+          "fil",
+          "fil-PH",
+          "fr",
+          "fr-BE",
+          "fr-BF",
+          "fr-BI",
+          "fr-BJ",
+          "fr-BL",
+          "fr-CA",
+          "fr-CD",
+          "fr-CF",
+          "fr-CG",
+          "fr-CH",
+          "fr-CI",
+          "fr-CM",
+          "fr-DJ",
+          "fr-DZ",
+          "fr-FR",
+          "fr-GA",
+          "fr-GF",
+          "fr-GN",
+          "fr-GP",
+          "fr-GQ",
+          "fr-HT",
+          "fr-KM",
+          "fr-LU",
+          "fr-MA",
+          "fr-MC",
+          "fr-MF",
+          "fr-MG",
+          "fr-ML",
+          "fr-MQ",
+          "fr-MR",
+          "fr-MU",
+          "fr-NC",
+          "fr-NE",
+          "fr-PF",
+          "fr-PM",
+          "fr-RE",
+          "fr-RW",
+          "fr-SC",
+          "fr-SN",
+          "fr-SY",
+          "fr-TD",
+          "fr-TG",
+          "fr-TN",
+          "fr-VU",
+          "fr-WF",
+          "fr-YT",
+          "gu",
+          "gu-IN",
+          "he",
+          "he-IL",
+          "hi",
+          "hi-IN",
+          "hi-Latn",
+          "hi-Latn-IN",
+          "hr",
+          "hr-BA",
+          "hr-HR",
+          "hu",
+          "hu-HU",
+          "hy",
+          "hy-AM",
+          "id",
+          "id-ID",
+          "it",
+          "it-CH",
+          "it-IT",
+          "it-SM",
+          "it-VA",
+          "ja",
+          "ja-JP",
+          "kk",
+          "kk-Arab",
+          "kk-Arab-CN",
+          "kk-CN",
+          "kn",
+          "kn-IN",
+          "ko",
+          "ko-CN",
+          "ko-KP",
+          "ko-KR",
+          "kok",
+          "kok-IN",
+          "kok-Latn",
+          "kok-Latn-IN",
+          "ky",
+          "ky-KG",
+          "lb",
+          "lb-LU",
+          "lt",
+          "lt-LT",
+          "lv",
+          "lv-LV",
+          "ml",
+          "ml-IN",
+          "mr",
+          "mr-IN",
+          "ms",
+          "ms-BN",
+          "ms-ID",
+          "ms-MY",
+          "ms-SG",
+          "nb",
+          "ne",
+          "ne-IN",
+          "ne-NP",
+          "nl",
+          "nl-AW",
+          "nl-BE",
+          "nl-BQ",
+          "nl-CW",
+          "nl-NL",
+          "nl-SR",
+          "nl-SX",
+          "nn",
+          "nn-NO",
+          "no",
+          "no-NO",
+          "pa",
+          "pa-Arab",
+          "pa-Arab-PK",
+          "pa-PK",
+          "pl",
+          "pl-PL",
+          "pt",
+          "pt-AO",
+          "pt-BR",
+          "pt-CH",
+          "pt-CV",
+          "pt-GQ",
+          "pt-GW",
+          "pt-LU",
+          "pt-MO",
+          "pt-MZ",
+          "pt-PT",
+          "pt-ST",
+          "pt-TL",
+          "qu",
+          "qu-BO",
+          "qu-EC",
+          "qu-PE",
+          "ro",
+          "ro-MD",
+          "ro-RO",
+          "ru",
+          "ru-BY",
+          "ru-KG",
+          "ru-KZ",
+          "ru-MD",
+          "ru-RU",
+          "ru-UA",
+          "sd",
+          "sd-Deva",
+          "sd-Deva-IN",
+          "sd-IN",
+          "si",
+          "si-LK",
+          "sk",
+          "sk-SK",
+          "sl",
+          "sl-SI",
+          "sq",
+          "sq-AL",
+          "sq-MK",
+          "sq-XK",
+          "sr",
+          "sr-BA",
+          "sr-Cyrl",
+          "sr-Cyrl-BA",
+          "sr-Cyrl-ME",
+          "sr-Cyrl-RS",
+          "sr-Cyrl-XK",
+          "sr-Latn",
+          "sr-Latn-BA",
+          "sr-Latn-ME",
+          "sr-Latn-RS",
+          "sr-Latn-XK",
+          "sr-ME",
+          "sr-RS",
+          "sr-XK",
+          "sv",
+          "sv-AX",
+          "sv-FI",
+          "sv-SE",
+          "sw",
+          "sw-CD",
+          "sw-KE",
+          "sw-TZ",
+          "sw-UG",
+          "ta",
+          "ta-IN",
+          "ta-LK",
+          "ta-MY",
+          "ta-SG",
+          "te",
+          "te-IN",
+          "th",
+          "th-TH",
+          "tk",
+          "tk-TM",
+          "tr",
+          "tr-CY",
+          "tr-TR",
+          "ug",
+          "ug-CN",
+          "uk",
+          "uk-UA",
+          "ur",
+          "ur-IN",
+          "ur-PK",
+          "uz",
+          "uz-AF",
+          "uz-Arab",
+          "uz-Arab-AF",
+          "uz-Cyrl",
+          "uz-Cyrl-UZ",
+          "uz-Latn",
+          "uz-Latn-UZ",
+          "uz-UZ",
+          "vi",
+          "vi-VN",
+          "zh",
+          "zh-CN",
+          "zh-HK",
+          "zh-Hans",
+          "zh-Hans-CN",
+          "zh-Hans-HK",
+          "zh-Hans-MO",
+          "zh-Hans-MY",
+          "zh-Hans-SG",
+          "zh-Hant",
+          "zh-Hant-HK",
+          "zh-Hant-MO",
+          "zh-Hant-MY",
+          "zh-Hant-TW",
+          "zh-MO",
+          "zh-MY",
+          "zh-SG",
+          "zh-TW"
+        ],
+        "Segmenter": [
+          "af",
+          "af-NA",
+          "af-ZA",
+          "ak",
+          "ak-GH",
+          "am",
+          "am-ET",
+          "an",
+          "ar",
+          "ar-AE",
+          "ar-BH",
+          "ar-DJ",
+          "ar-DZ",
+          "ar-EG",
+          "ar-ER",
+          "ar-IL",
+          "ar-IQ",
+          "ar-JO",
+          "ar-KM",
+          "ar-KW",
+          "ar-LB",
+          "ar-LY",
+          "ar-MA",
+          "ar-MR",
+          "ar-OM",
+          "ar-PS",
+          "ar-QA",
+          "ar-SA",
+          "ar-SD",
+          "ar-SO",
+          "ar-SS",
+          "ar-SY",
+          "ar-TD",
+          "ar-TN",
+          "ar-YE",
+          "as",
+          "as-IN",
+          "ast",
+          "ast-ES",
+          "az",
+          "az-AZ",
+          "az-Cyrl",
+          "az-Cyrl-AZ",
+          "az-Latn",
+          "az-Latn-AZ",
+          "be",
+          "be-BY",
+          "bg",
+          "bg-BG",
+          "bho",
+          "bho-IN",
+          "bm",
+          "bm-ML",
+          "bn",
+          "bn-BD",
+          "bn-IN",
+          "br",
+          "br-FR",
+          "bs",
+          "bs-BA",
+          "bs-Cyrl",
+          "bs-Cyrl-BA",
+          "bs-Latn",
+          "bs-Latn-BA",
+          "ca",
+          "ca-AD",
+          "ca-ES",
+          "ca-FR",
+          "ca-IT",
+          "ceb",
+          "ceb-PH",
+          "chr",
+          "chr-US",
+          "ckb",
+          "ckb-IQ",
+          "ckb-IR",
+          "cs",
+          "cs-CZ",
+          "cy",
+          "cy-GB",
+          "da",
+          "da-DK",
+          "da-GL",
+          "de",
+          "de-AT",
+          "de-BE",
+          "de-CH",
+          "de-DE",
+          "de-IT",
+          "de-LI",
+          "de-LU",
+          "doi",
+          "doi-IN",
+          "ee",
+          "ee-GH",
+          "ee-TG",
+          "el",
+          "el-CY",
+          "el-GR",
+          "en",
+          "en-AE",
+          "en-AG",
+          "en-AI",
+          "en-AS",
+          "en-AT",
+          "en-AU",
+          "en-BB",
+          "en-BE",
+          "en-BI",
+          "en-BM",
+          "en-BS",
+          "en-BW",
+          "en-BZ",
+          "en-CA",
+          "en-CC",
+          "en-CH",
+          "en-CK",
+          "en-CM",
+          "en-CX",
+          "en-CY",
+          "en-CZ",
+          "en-DE",
+          "en-DK",
+          "en-DM",
+          "en-EE",
+          "en-ER",
+          "en-ES",
+          "en-FI",
+          "en-FJ",
+          "en-FK",
+          "en-FM",
+          "en-FR",
+          "en-GB",
+          "en-GD",
+          "en-GE",
+          "en-GG",
+          "en-GH",
+          "en-GI",
+          "en-GM",
+          "en-GS",
+          "en-GU",
+          "en-GY",
+          "en-HK",
+          "en-HU",
+          "en-ID",
+          "en-IE",
+          "en-IL",
+          "en-IM",
+          "en-IN",
+          "en-IO",
+          "en-IT",
+          "en-JE",
+          "en-JM",
+          "en-JP",
+          "en-KE",
+          "en-KI",
+          "en-KN",
+          "en-KY",
+          "en-LC",
+          "en-LR",
+          "en-LS",
+          "en-LT",
+          "en-LV",
+          "en-MG",
+          "en-MH",
+          "en-MO",
+          "en-MP",
+          "en-MS",
+          "en-MT",
+          "en-MU",
+          "en-MV",
+          "en-MW",
+          "en-MY",
+          "en-NA",
+          "en-NF",
+          "en-NG",
+          "en-NL",
+          "en-NO",
+          "en-NR",
+          "en-NU",
+          "en-NZ",
+          "en-PG",
+          "en-PH",
+          "en-PK",
+          "en-PL",
+          "en-PN",
+          "en-PR",
+          "en-PT",
+          "en-PW",
+          "en-RO",
+          "en-RW",
+          "en-SB",
+          "en-SC",
+          "en-SD",
+          "en-SE",
+          "en-SG",
+          "en-SH",
+          "en-SI",
+          "en-SK",
+          "en-SL",
+          "en-SS",
+          "en-SX",
+          "en-SZ",
+          "en-TC",
+          "en-TK",
+          "en-TO",
+          "en-TT",
+          "en-TV",
+          "en-TZ",
+          "en-UA",
+          "en-UG",
+          "en-UM",
+          "en-US",
+          "en-VC",
+          "en-VG",
+          "en-VI",
+          "en-VU",
+          "en-WS",
+          "en-ZA",
+          "en-ZM",
+          "en-ZW",
+          "eo",
+          "es",
+          "es-419",
+          "es-AR",
+          "es-BO",
+          "es-BR",
+          "es-BZ",
+          "es-CL",
+          "es-CO",
+          "es-CR",
+          "es-CU",
+          "es-DO",
+          "es-EA",
+          "es-EC",
+          "es-ES",
+          "es-GQ",
+          "es-GT",
+          "es-HN",
+          "es-MX",
+          "es-NI",
+          "es-PA",
+          "es-PE",
+          "es-PH",
+          "es-PR",
+          "es-PY",
+          "es-SV",
+          "es-US",
+          "es-UY",
+          "es-VE",
+          "et",
+          "et-EE",
+          "eu",
+          "eu-ES",
+          "fa",
+          "fa-AF",
+          "fa-IR",
+          "fi",
+          "fi-FI",
+          "fil",
+          "fil-PH",
+          "fo",
+          "fo-DK",
+          "fo-FO",
+          "fr",
+          "fr-BE",
+          "fr-BF",
+          "fr-BI",
+          "fr-BJ",
+          "fr-BL",
+          "fr-CA",
+          "fr-CD",
+          "fr-CF",
+          "fr-CG",
+          "fr-CH",
+          "fr-CI",
+          "fr-CM",
+          "fr-DJ",
+          "fr-DZ",
+          "fr-FR",
+          "fr-GA",
+          "fr-GF",
+          "fr-GN",
+          "fr-GP",
+          "fr-GQ",
+          "fr-HT",
+          "fr-KM",
+          "fr-LU",
+          "fr-MA",
+          "fr-MC",
+          "fr-MF",
+          "fr-MG",
+          "fr-ML",
+          "fr-MQ",
+          "fr-MR",
+          "fr-MU",
+          "fr-NC",
+          "fr-NE",
+          "fr-PF",
+          "fr-PM",
+          "fr-RE",
+          "fr-RW",
+          "fr-SC",
+          "fr-SN",
+          "fr-SY",
+          "fr-TD",
+          "fr-TG",
+          "fr-TN",
+          "fr-VU",
+          "fr-WF",
+          "fr-YT",
+          "fy",
+          "fy-NL",
+          "ga",
+          "ga-GB",
+          "ga-IE",
+          "gd",
+          "gd-GB",
+          "gl",
+          "gl-ES",
+          "gu",
+          "gu-IN",
+          "ha",
+          "ha-GH",
+          "ha-NE",
+          "ha-NG",
+          "haw",
+          "haw-US",
+          "he",
+          "he-IL",
+          "hi",
+          "hi-IN",
+          "hi-Latn",
+          "hi-Latn-IN",
+          "hr",
+          "hr-BA",
+          "hr-HR",
+          "hu",
+          "hu-HU",
+          "hy",
+          "hy-AM",
+          "ia",
+          "id",
+          "id-ID",
+          "ig",
+          "ig-NG",
+          "is",
+          "is-IS",
+          "it",
+          "it-CH",
+          "it-IT",
+          "it-SM",
+          "it-VA",
+          "ja",
+          "ja-JP",
+          "jv",
+          "jv-ID",
+          "ka",
+          "ka-GE",
+          "kk",
+          "kk-Arab",
+          "kk-Arab-CN",
+          "kk-CN",
+          "kk-Cyrl",
+          "kk-Cyrl-KZ",
+          "kk-KZ",
+          "km",
+          "km-KH",
+          "kn",
+          "kn-IN",
+          "ko",
+          "ko-CN",
+          "ko-KP",
+          "ko-KR",
+          "kok",
+          "kok-Deva",
+          "kok-Deva-IN",
+          "kok-IN",
+          "kok-Latn",
+          "kok-Latn-IN",
+          "ku",
+          "ku-IQ",
+          "ku-Latn",
+          "ku-Latn-IQ",
+          "ku-Latn-SY",
+          "ku-Latn-TR",
+          "ku-SY",
+          "ku-TR",
+          "ky",
+          "ky-KG",
+          "lb",
+          "lb-LU",
+          "lg",
+          "lg-UG",
+          "ln",
+          "ln-AO",
+          "ln-CD",
+          "ln-CF",
+          "ln-CG",
+          "lo",
+          "lo-LA",
+          "lt",
+          "lt-LT",
+          "lv",
+          "lv-LV",
+          "mai",
+          "mai-IN",
+          "mg",
+          "mg-MG",
+          "mi",
+          "mi-NZ",
+          "mk",
+          "mk-MK",
+          "ml",
+          "ml-IN",
+          "mn",
+          "mn-MN",
+          "mni",
+          "mni-Beng",
+          "mni-Beng-IN",
+          "mni-IN",
+          "mr",
+          "mr-IN",
+          "ms",
+          "ms-BN",
+          "ms-ID",
+          "ms-MY",
+          "ms-SG",
+          "mt",
+          "mt-MT",
+          "my",
+          "my-MM",
+          "nb",
+          "nb-NO",
+          "nb-SJ",
+          "ne",
+          "ne-IN",
+          "ne-NP",
+          "nl",
+          "nl-AW",
+          "nl-BE",
+          "nl-BQ",
+          "nl-CW",
+          "nl-NL",
+          "nl-SR",
+          "nl-SX",
+          "nn",
+          "nn-NO",
+          "no",
+          "no-NO",
+          "nso",
+          "nso-ZA",
+          "oc",
+          "oc-ES",
+          "oc-FR",
+          "om",
+          "om-ET",
+          "om-KE",
+          "or",
+          "or-IN",
+          "pa",
+          "pa-Arab",
+          "pa-Arab-PK",
+          "pa-Guru",
+          "pa-Guru-IN",
+          "pa-IN",
+          "pa-PK",
+          "pl",
+          "pl-PL",
+          "ps",
+          "ps-AF",
+          "ps-PK",
+          "pt",
+          "pt-AO",
+          "pt-BR",
+          "pt-CH",
+          "pt-CV",
+          "pt-GQ",
+          "pt-GW",
+          "pt-LU",
+          "pt-MO",
+          "pt-MZ",
+          "pt-PT",
+          "pt-ST",
+          "pt-TL",
+          "qu",
+          "qu-BO",
+          "qu-EC",
+          "qu-PE",
+          "rm",
+          "rm-CH",
+          "ro",
+          "ro-MD",
+          "ro-RO",
+          "ru",
+          "ru-BY",
+          "ru-KG",
+          "ru-KZ",
+          "ru-MD",
+          "ru-RU",
+          "ru-UA",
+          "rw",
+          "rw-RW",
+          "sa",
+          "sa-IN",
+          "sd",
+          "sd-Arab",
+          "sd-Arab-PK",
+          "sd-Deva",
+          "sd-Deva-IN",
+          "sd-IN",
+          "sd-PK",
+          "si",
+          "si-LK",
+          "sk",
+          "sk-SK",
+          "sl",
+          "sl-SI",
+          "sn",
+          "sn-ZW",
+          "so",
+          "so-DJ",
+          "so-ET",
+          "so-KE",
+          "so-SO",
+          "sq",
+          "sq-AL",
+          "sq-MK",
+          "sq-XK",
+          "sr",
+          "sr-BA",
+          "sr-Cyrl",
+          "sr-Cyrl-BA",
+          "sr-Cyrl-ME",
+          "sr-Cyrl-RS",
+          "sr-Cyrl-XK",
+          "sr-Latn",
+          "sr-Latn-BA",
+          "sr-Latn-ME",
+          "sr-Latn-RS",
+          "sr-Latn-XK",
+          "sr-ME",
+          "sr-RS",
+          "sr-XK",
+          "st",
+          "st-LS",
+          "st-ZA",
+          "su",
+          "su-ID",
+          "su-Latn",
+          "su-Latn-ID",
+          "sv",
+          "sv-AX",
+          "sv-FI",
+          "sv-SE",
+          "sw",
+          "sw-CD",
+          "sw-KE",
+          "sw-TZ",
+          "sw-UG",
+          "ta",
+          "ta-IN",
+          "ta-LK",
+          "ta-MY",
+          "ta-SG",
+          "te",
+          "te-IN",
+          "tg",
+          "tg-TJ",
+          "th",
+          "th-TH",
+          "ti",
+          "ti-ER",
+          "ti-ET",
+          "tk",
+          "tk-TM",
+          "tn",
+          "tn-BW",
+          "tn-ZA",
+          "to",
+          "to-TO",
+          "tr",
+          "tr-CY",
+          "tr-TR",
+          "tt",
+          "tt-RU",
+          "ug",
+          "ug-CN",
+          "uk",
+          "uk-UA",
+          "ur",
+          "ur-IN",
+          "ur-PK",
+          "uz",
+          "uz-AF",
+          "uz-Arab",
+          "uz-Arab-AF",
+          "uz-Cyrl",
+          "uz-Cyrl-UZ",
+          "uz-Latn",
+          "uz-Latn-UZ",
+          "uz-UZ",
+          "vi",
+          "vi-VN",
+          "wa",
+          "wo",
+          "wo-SN",
+          "xh",
+          "xh-ZA",
+          "yi",
+          "yi-UA",
+          "yo",
+          "yo-BJ",
+          "yo-NG",
+          "zh",
+          "zh-CN",
+          "zh-HK",
+          "zh-Hans",
+          "zh-Hans-CN",
+          "zh-Hans-HK",
+          "zh-Hans-MO",
+          "zh-Hans-MY",
+          "zh-Hans-SG",
+          "zh-Hant",
+          "zh-Hant-HK",
+          "zh-Hant-MO",
+          "zh-Hant-MY",
+          "zh-Hant-TW",
+          "zh-MO",
+          "zh-MY",
+          "zh-SG",
+          "zh-TW",
+          "zu",
+          "zu-ZA"
+        ]
+      },
+      "supportedLocalesOf": {
+        "Collator": [
+          {
+            "request": [
+              "en-US"
+            ],
+            "lookup": [
+              "en-US"
+            ],
+            "bestFit": [
+              "en-US"
+            ]
+          },
+          {
+            "request": [
+              "en-ZZ"
+            ],
+            "lookup": [
+              "en-ZZ"
+            ],
+            "bestFit": [
+              "en-ZZ"
+            ]
+          },
+          {
+            "request": [
+              "de-DE-u-co-phonebk"
+            ],
+            "lookup": [
+              "de-DE-u-co-phonebk"
+            ],
+            "bestFit": [
+              "de-DE-u-co-phonebk"
+            ]
+          },
+          {
+            "request": [
+              "zh-TW"
+            ],
+            "lookup": [
+              "zh-TW"
+            ],
+            "bestFit": [
+              "zh-TW"
+            ]
+          },
+          {
+            "request": [
+              "zh-Hant-TW"
+            ],
+            "lookup": [
+              "zh-Hant-TW"
+            ],
+            "bestFit": [
+              "zh-Hant-TW"
+            ]
+          },
+          {
+            "request": [
+              "sr-ME"
+            ],
+            "lookup": [
+              "sr-ME"
+            ],
+            "bestFit": [
+              "sr-ME"
+            ]
+          },
+          {
+            "request": [
+              "es-419"
+            ],
+            "lookup": [
+              "es-419"
+            ],
+            "bestFit": [
+              "es-419"
+            ]
+          },
+          {
+            "request": [
+              "pt"
+            ],
+            "lookup": [
+              "pt"
+            ],
+            "bestFit": [
+              "pt"
+            ]
+          },
+          {
+            "request": [
+              "iw"
+            ],
+            "lookup": [
+              "he"
+            ],
+            "bestFit": [
+              "he"
+            ]
+          },
+          {
+            "request": [
+              "in-ID"
+            ],
+            "lookup": [
+              "id-ID"
+            ],
+            "bestFit": [
+              "id-ID"
+            ]
+          },
+          {
+            "request": [
+              "tlh"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "qaa"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "xx"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ja-JP-u-ca-japanese"
+            ],
+            "lookup": [
+              "ja-JP-u-ca-japanese"
+            ],
+            "bestFit": [
+              "ja-JP-u-ca-japanese"
+            ]
+          },
+          {
+            "request": [
+              "en-US",
+              "fr",
+              "xx",
+              "de-AT"
+            ],
+            "lookup": [
+              "en-US",
+              "fr",
+              "de-AT"
+            ],
+            "bestFit": [
+              "en-US",
+              "fr",
+              "de-AT"
+            ]
+          },
+          {
+            "request": [
+              "EN-gb"
+            ],
+            "lookup": [
+              "en-GB"
+            ],
+            "bestFit": [
+              "en-GB"
+            ]
+          },
+          {
+            "request": [
+              "und"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "sgn-US"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "yue-Hant-HK"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ff-Adlm-GN"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ca-ES-valencia"
+            ],
+            "lookup": [
+              "ca-ES-valencia"
+            ],
+            "bestFit": [
+              "ca-ES-valencia"
+            ]
+          },
+          {
+            "request": [
+              "en-US-POSIX"
+            ],
+            "lookup": [
+              "en-US-u-va-posix"
+            ],
+            "bestFit": [
+              "en-US-u-va-posix"
+            ]
+          },
+          {
+            "request": [],
+            "lookup": [],
+            "bestFit": []
+          }
+        ],
+        "DateTimeFormat": [
+          {
+            "request": [
+              "en-US"
+            ],
+            "lookup": [
+              "en-US"
+            ],
+            "bestFit": [
+              "en-US"
+            ]
+          },
+          {
+            "request": [
+              "en-ZZ"
+            ],
+            "lookup": [
+              "en-ZZ"
+            ],
+            "bestFit": [
+              "en-ZZ"
+            ]
+          },
+          {
+            "request": [
+              "de-DE-u-co-phonebk"
+            ],
+            "lookup": [
+              "de-DE-u-co-phonebk"
+            ],
+            "bestFit": [
+              "de-DE-u-co-phonebk"
+            ]
+          },
+          {
+            "request": [
+              "zh-TW"
+            ],
+            "lookup": [
+              "zh-TW"
+            ],
+            "bestFit": [
+              "zh-TW"
+            ]
+          },
+          {
+            "request": [
+              "zh-Hant-TW"
+            ],
+            "lookup": [
+              "zh-Hant-TW"
+            ],
+            "bestFit": [
+              "zh-Hant-TW"
+            ]
+          },
+          {
+            "request": [
+              "sr-ME"
+            ],
+            "lookup": [
+              "sr-ME"
+            ],
+            "bestFit": [
+              "sr-ME"
+            ]
+          },
+          {
+            "request": [
+              "es-419"
+            ],
+            "lookup": [
+              "es-419"
+            ],
+            "bestFit": [
+              "es-419"
+            ]
+          },
+          {
+            "request": [
+              "pt"
+            ],
+            "lookup": [
+              "pt"
+            ],
+            "bestFit": [
+              "pt"
+            ]
+          },
+          {
+            "request": [
+              "iw"
+            ],
+            "lookup": [
+              "he"
+            ],
+            "bestFit": [
+              "he"
+            ]
+          },
+          {
+            "request": [
+              "in-ID"
+            ],
+            "lookup": [
+              "id-ID"
+            ],
+            "bestFit": [
+              "id-ID"
+            ]
+          },
+          {
+            "request": [
+              "tlh"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "qaa"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "xx"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ja-JP-u-ca-japanese"
+            ],
+            "lookup": [
+              "ja-JP-u-ca-japanese"
+            ],
+            "bestFit": [
+              "ja-JP-u-ca-japanese"
+            ]
+          },
+          {
+            "request": [
+              "en-US",
+              "fr",
+              "xx",
+              "de-AT"
+            ],
+            "lookup": [
+              "en-US",
+              "fr",
+              "de-AT"
+            ],
+            "bestFit": [
+              "en-US",
+              "fr",
+              "de-AT"
+            ]
+          },
+          {
+            "request": [
+              "EN-gb"
+            ],
+            "lookup": [
+              "en-GB"
+            ],
+            "bestFit": [
+              "en-GB"
+            ]
+          },
+          {
+            "request": [
+              "und"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "sgn-US"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "yue-Hant-HK"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ff-Adlm-GN"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ca-ES-valencia"
+            ],
+            "lookup": [
+              "ca-ES-valencia"
+            ],
+            "bestFit": [
+              "ca-ES-valencia"
+            ]
+          },
+          {
+            "request": [
+              "en-US-POSIX"
+            ],
+            "lookup": [
+              "en-US-u-va-posix"
+            ],
+            "bestFit": [
+              "en-US-u-va-posix"
+            ]
+          },
+          {
+            "request": [],
+            "lookup": [],
+            "bestFit": []
+          }
+        ],
+        "DisplayNames": [
+          {
+            "request": [
+              "en-US"
+            ],
+            "lookup": [
+              "en-US"
+            ],
+            "bestFit": [
+              "en-US"
+            ]
+          },
+          {
+            "request": [
+              "en-ZZ"
+            ],
+            "lookup": [
+              "en-ZZ"
+            ],
+            "bestFit": [
+              "en-ZZ"
+            ]
+          },
+          {
+            "request": [
+              "de-DE-u-co-phonebk"
+            ],
+            "lookup": [
+              "de-DE-u-co-phonebk"
+            ],
+            "bestFit": [
+              "de-DE-u-co-phonebk"
+            ]
+          },
+          {
+            "request": [
+              "zh-TW"
+            ],
+            "lookup": [
+              "zh-TW"
+            ],
+            "bestFit": [
+              "zh-TW"
+            ]
+          },
+          {
+            "request": [
+              "zh-Hant-TW"
+            ],
+            "lookup": [
+              "zh-Hant-TW"
+            ],
+            "bestFit": [
+              "zh-Hant-TW"
+            ]
+          },
+          {
+            "request": [
+              "sr-ME"
+            ],
+            "lookup": [
+              "sr-ME"
+            ],
+            "bestFit": [
+              "sr-ME"
+            ]
+          },
+          {
+            "request": [
+              "es-419"
+            ],
+            "lookup": [
+              "es-419"
+            ],
+            "bestFit": [
+              "es-419"
+            ]
+          },
+          {
+            "request": [
+              "pt"
+            ],
+            "lookup": [
+              "pt"
+            ],
+            "bestFit": [
+              "pt"
+            ]
+          },
+          {
+            "request": [
+              "iw"
+            ],
+            "lookup": [
+              "he"
+            ],
+            "bestFit": [
+              "he"
+            ]
+          },
+          {
+            "request": [
+              "in-ID"
+            ],
+            "lookup": [
+              "id-ID"
+            ],
+            "bestFit": [
+              "id-ID"
+            ]
+          },
+          {
+            "request": [
+              "tlh"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "qaa"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "xx"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ja-JP-u-ca-japanese"
+            ],
+            "lookup": [
+              "ja-JP-u-ca-japanese"
+            ],
+            "bestFit": [
+              "ja-JP-u-ca-japanese"
+            ]
+          },
+          {
+            "request": [
+              "en-US",
+              "fr",
+              "xx",
+              "de-AT"
+            ],
+            "lookup": [
+              "en-US",
+              "fr",
+              "de-AT"
+            ],
+            "bestFit": [
+              "en-US",
+              "fr",
+              "de-AT"
+            ]
+          },
+          {
+            "request": [
+              "EN-gb"
+            ],
+            "lookup": [
+              "en-GB"
+            ],
+            "bestFit": [
+              "en-GB"
+            ]
+          },
+          {
+            "request": [
+              "und"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "sgn-US"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "yue-Hant-HK"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ff-Adlm-GN"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ca-ES-valencia"
+            ],
+            "lookup": [
+              "ca-ES-valencia"
+            ],
+            "bestFit": [
+              "ca-ES-valencia"
+            ]
+          },
+          {
+            "request": [
+              "en-US-POSIX"
+            ],
+            "lookup": [
+              "en-US-u-va-posix"
+            ],
+            "bestFit": [
+              "en-US-u-va-posix"
+            ]
+          },
+          {
+            "request": [],
+            "lookup": [],
+            "bestFit": []
+          }
+        ],
+        "DurationFormat": [
+          {
+            "request": [
+              "en-US"
+            ],
+            "lookup": [
+              "en-US"
+            ],
+            "bestFit": [
+              "en-US"
+            ]
+          },
+          {
+            "request": [
+              "en-ZZ"
+            ],
+            "lookup": [
+              "en-ZZ"
+            ],
+            "bestFit": [
+              "en-ZZ"
+            ]
+          },
+          {
+            "request": [
+              "de-DE-u-co-phonebk"
+            ],
+            "lookup": [
+              "de-DE-u-co-phonebk"
+            ],
+            "bestFit": [
+              "de-DE-u-co-phonebk"
+            ]
+          },
+          {
+            "request": [
+              "zh-TW"
+            ],
+            "lookup": [
+              "zh-TW"
+            ],
+            "bestFit": [
+              "zh-TW"
+            ]
+          },
+          {
+            "request": [
+              "zh-Hant-TW"
+            ],
+            "lookup": [
+              "zh-Hant-TW"
+            ],
+            "bestFit": [
+              "zh-Hant-TW"
+            ]
+          },
+          {
+            "request": [
+              "sr-ME"
+            ],
+            "lookup": [
+              "sr-ME"
+            ],
+            "bestFit": [
+              "sr-ME"
+            ]
+          },
+          {
+            "request": [
+              "es-419"
+            ],
+            "lookup": [
+              "es-419"
+            ],
+            "bestFit": [
+              "es-419"
+            ]
+          },
+          {
+            "request": [
+              "pt"
+            ],
+            "lookup": [
+              "pt"
+            ],
+            "bestFit": [
+              "pt"
+            ]
+          },
+          {
+            "request": [
+              "iw"
+            ],
+            "lookup": [
+              "he"
+            ],
+            "bestFit": [
+              "he"
+            ]
+          },
+          {
+            "request": [
+              "in-ID"
+            ],
+            "lookup": [
+              "id-ID"
+            ],
+            "bestFit": [
+              "id-ID"
+            ]
+          },
+          {
+            "request": [
+              "tlh"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "qaa"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "xx"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ja-JP-u-ca-japanese"
+            ],
+            "lookup": [
+              "ja-JP-u-ca-japanese"
+            ],
+            "bestFit": [
+              "ja-JP-u-ca-japanese"
+            ]
+          },
+          {
+            "request": [
+              "en-US",
+              "fr",
+              "xx",
+              "de-AT"
+            ],
+            "lookup": [
+              "en-US",
+              "fr",
+              "de-AT"
+            ],
+            "bestFit": [
+              "en-US",
+              "fr",
+              "de-AT"
+            ]
+          },
+          {
+            "request": [
+              "EN-gb"
+            ],
+            "lookup": [
+              "en-GB"
+            ],
+            "bestFit": [
+              "en-GB"
+            ]
+          },
+          {
+            "request": [
+              "und"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "sgn-US"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "yue-Hant-HK"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ff-Adlm-GN"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ca-ES-valencia"
+            ],
+            "lookup": [
+              "ca-ES-valencia"
+            ],
+            "bestFit": [
+              "ca-ES-valencia"
+            ]
+          },
+          {
+            "request": [
+              "en-US-POSIX"
+            ],
+            "lookup": [
+              "en-US-u-va-posix"
+            ],
+            "bestFit": [
+              "en-US-u-va-posix"
+            ]
+          },
+          {
+            "request": [],
+            "lookup": [],
+            "bestFit": []
+          }
+        ],
+        "ListFormat": [
+          {
+            "request": [
+              "en-US"
+            ],
+            "lookup": [
+              "en-US"
+            ],
+            "bestFit": [
+              "en-US"
+            ]
+          },
+          {
+            "request": [
+              "en-ZZ"
+            ],
+            "lookup": [
+              "en-ZZ"
+            ],
+            "bestFit": [
+              "en-ZZ"
+            ]
+          },
+          {
+            "request": [
+              "de-DE-u-co-phonebk"
+            ],
+            "lookup": [
+              "de-DE-u-co-phonebk"
+            ],
+            "bestFit": [
+              "de-DE-u-co-phonebk"
+            ]
+          },
+          {
+            "request": [
+              "zh-TW"
+            ],
+            "lookup": [
+              "zh-TW"
+            ],
+            "bestFit": [
+              "zh-TW"
+            ]
+          },
+          {
+            "request": [
+              "zh-Hant-TW"
+            ],
+            "lookup": [
+              "zh-Hant-TW"
+            ],
+            "bestFit": [
+              "zh-Hant-TW"
+            ]
+          },
+          {
+            "request": [
+              "sr-ME"
+            ],
+            "lookup": [
+              "sr-ME"
+            ],
+            "bestFit": [
+              "sr-ME"
+            ]
+          },
+          {
+            "request": [
+              "es-419"
+            ],
+            "lookup": [
+              "es-419"
+            ],
+            "bestFit": [
+              "es-419"
+            ]
+          },
+          {
+            "request": [
+              "pt"
+            ],
+            "lookup": [
+              "pt"
+            ],
+            "bestFit": [
+              "pt"
+            ]
+          },
+          {
+            "request": [
+              "iw"
+            ],
+            "lookup": [
+              "he"
+            ],
+            "bestFit": [
+              "he"
+            ]
+          },
+          {
+            "request": [
+              "in-ID"
+            ],
+            "lookup": [
+              "id-ID"
+            ],
+            "bestFit": [
+              "id-ID"
+            ]
+          },
+          {
+            "request": [
+              "tlh"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "qaa"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "xx"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ja-JP-u-ca-japanese"
+            ],
+            "lookup": [
+              "ja-JP-u-ca-japanese"
+            ],
+            "bestFit": [
+              "ja-JP-u-ca-japanese"
+            ]
+          },
+          {
+            "request": [
+              "en-US",
+              "fr",
+              "xx",
+              "de-AT"
+            ],
+            "lookup": [
+              "en-US",
+              "fr",
+              "de-AT"
+            ],
+            "bestFit": [
+              "en-US",
+              "fr",
+              "de-AT"
+            ]
+          },
+          {
+            "request": [
+              "EN-gb"
+            ],
+            "lookup": [
+              "en-GB"
+            ],
+            "bestFit": [
+              "en-GB"
+            ]
+          },
+          {
+            "request": [
+              "und"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "sgn-US"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "yue-Hant-HK"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ff-Adlm-GN"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ca-ES-valencia"
+            ],
+            "lookup": [
+              "ca-ES-valencia"
+            ],
+            "bestFit": [
+              "ca-ES-valencia"
+            ]
+          },
+          {
+            "request": [
+              "en-US-POSIX"
+            ],
+            "lookup": [
+              "en-US-u-va-posix"
+            ],
+            "bestFit": [
+              "en-US-u-va-posix"
+            ]
+          },
+          {
+            "request": [],
+            "lookup": [],
+            "bestFit": []
+          }
+        ],
+        "NumberFormat": [
+          {
+            "request": [
+              "en-US"
+            ],
+            "lookup": [
+              "en-US"
+            ],
+            "bestFit": [
+              "en-US"
+            ]
+          },
+          {
+            "request": [
+              "en-ZZ"
+            ],
+            "lookup": [
+              "en-ZZ"
+            ],
+            "bestFit": [
+              "en-ZZ"
+            ]
+          },
+          {
+            "request": [
+              "de-DE-u-co-phonebk"
+            ],
+            "lookup": [
+              "de-DE-u-co-phonebk"
+            ],
+            "bestFit": [
+              "de-DE-u-co-phonebk"
+            ]
+          },
+          {
+            "request": [
+              "zh-TW"
+            ],
+            "lookup": [
+              "zh-TW"
+            ],
+            "bestFit": [
+              "zh-TW"
+            ]
+          },
+          {
+            "request": [
+              "zh-Hant-TW"
+            ],
+            "lookup": [
+              "zh-Hant-TW"
+            ],
+            "bestFit": [
+              "zh-Hant-TW"
+            ]
+          },
+          {
+            "request": [
+              "sr-ME"
+            ],
+            "lookup": [
+              "sr-ME"
+            ],
+            "bestFit": [
+              "sr-ME"
+            ]
+          },
+          {
+            "request": [
+              "es-419"
+            ],
+            "lookup": [
+              "es-419"
+            ],
+            "bestFit": [
+              "es-419"
+            ]
+          },
+          {
+            "request": [
+              "pt"
+            ],
+            "lookup": [
+              "pt"
+            ],
+            "bestFit": [
+              "pt"
+            ]
+          },
+          {
+            "request": [
+              "iw"
+            ],
+            "lookup": [
+              "he"
+            ],
+            "bestFit": [
+              "he"
+            ]
+          },
+          {
+            "request": [
+              "in-ID"
+            ],
+            "lookup": [
+              "id-ID"
+            ],
+            "bestFit": [
+              "id-ID"
+            ]
+          },
+          {
+            "request": [
+              "tlh"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "qaa"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "xx"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ja-JP-u-ca-japanese"
+            ],
+            "lookup": [
+              "ja-JP-u-ca-japanese"
+            ],
+            "bestFit": [
+              "ja-JP-u-ca-japanese"
+            ]
+          },
+          {
+            "request": [
+              "en-US",
+              "fr",
+              "xx",
+              "de-AT"
+            ],
+            "lookup": [
+              "en-US",
+              "fr",
+              "de-AT"
+            ],
+            "bestFit": [
+              "en-US",
+              "fr",
+              "de-AT"
+            ]
+          },
+          {
+            "request": [
+              "EN-gb"
+            ],
+            "lookup": [
+              "en-GB"
+            ],
+            "bestFit": [
+              "en-GB"
+            ]
+          },
+          {
+            "request": [
+              "und"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "sgn-US"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "yue-Hant-HK"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ff-Adlm-GN"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ca-ES-valencia"
+            ],
+            "lookup": [
+              "ca-ES-valencia"
+            ],
+            "bestFit": [
+              "ca-ES-valencia"
+            ]
+          },
+          {
+            "request": [
+              "en-US-POSIX"
+            ],
+            "lookup": [
+              "en-US-u-va-posix"
+            ],
+            "bestFit": [
+              "en-US-u-va-posix"
+            ]
+          },
+          {
+            "request": [],
+            "lookup": [],
+            "bestFit": []
+          }
+        ],
+        "PluralRules": [
+          {
+            "request": [
+              "en-US"
+            ],
+            "lookup": [
+              "en-US"
+            ],
+            "bestFit": [
+              "en-US"
+            ]
+          },
+          {
+            "request": [
+              "en-ZZ"
+            ],
+            "lookup": [
+              "en-ZZ"
+            ],
+            "bestFit": [
+              "en-ZZ"
+            ]
+          },
+          {
+            "request": [
+              "de-DE-u-co-phonebk"
+            ],
+            "lookup": [
+              "de-DE-u-co-phonebk"
+            ],
+            "bestFit": [
+              "de-DE-u-co-phonebk"
+            ]
+          },
+          {
+            "request": [
+              "zh-TW"
+            ],
+            "lookup": [
+              "zh-TW"
+            ],
+            "bestFit": [
+              "zh-TW"
+            ]
+          },
+          {
+            "request": [
+              "zh-Hant-TW"
+            ],
+            "lookup": [
+              "zh-Hant-TW"
+            ],
+            "bestFit": [
+              "zh-Hant-TW"
+            ]
+          },
+          {
+            "request": [
+              "sr-ME"
+            ],
+            "lookup": [
+              "sr-ME"
+            ],
+            "bestFit": [
+              "sr-ME"
+            ]
+          },
+          {
+            "request": [
+              "es-419"
+            ],
+            "lookup": [
+              "es-419"
+            ],
+            "bestFit": [
+              "es-419"
+            ]
+          },
+          {
+            "request": [
+              "pt"
+            ],
+            "lookup": [
+              "pt"
+            ],
+            "bestFit": [
+              "pt"
+            ]
+          },
+          {
+            "request": [
+              "iw"
+            ],
+            "lookup": [
+              "he"
+            ],
+            "bestFit": [
+              "he"
+            ]
+          },
+          {
+            "request": [
+              "in-ID"
+            ],
+            "lookup": [
+              "id-ID"
+            ],
+            "bestFit": [
+              "id-ID"
+            ]
+          },
+          {
+            "request": [
+              "tlh"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "qaa"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "xx"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ja-JP-u-ca-japanese"
+            ],
+            "lookup": [
+              "ja-JP-u-ca-japanese"
+            ],
+            "bestFit": [
+              "ja-JP-u-ca-japanese"
+            ]
+          },
+          {
+            "request": [
+              "en-US",
+              "fr",
+              "xx",
+              "de-AT"
+            ],
+            "lookup": [
+              "en-US",
+              "fr",
+              "de-AT"
+            ],
+            "bestFit": [
+              "en-US",
+              "fr",
+              "de-AT"
+            ]
+          },
+          {
+            "request": [
+              "EN-gb"
+            ],
+            "lookup": [
+              "en-GB"
+            ],
+            "bestFit": [
+              "en-GB"
+            ]
+          },
+          {
+            "request": [
+              "und"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "sgn-US"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "yue-Hant-HK"
+            ],
+            "lookup": [
+              "yue-Hant-HK"
+            ],
+            "bestFit": [
+              "yue-Hant-HK"
+            ]
+          },
+          {
+            "request": [
+              "ff-Adlm-GN"
+            ],
+            "lookup": [
+              "ff-Adlm-GN"
+            ],
+            "bestFit": [
+              "ff-Adlm-GN"
+            ]
+          },
+          {
+            "request": [
+              "ca-ES-valencia"
+            ],
+            "lookup": [
+              "ca-ES-valencia"
+            ],
+            "bestFit": [
+              "ca-ES-valencia"
+            ]
+          },
+          {
+            "request": [
+              "en-US-POSIX"
+            ],
+            "lookup": [
+              "en-US-u-va-posix"
+            ],
+            "bestFit": [
+              "en-US-u-va-posix"
+            ]
+          },
+          {
+            "request": [],
+            "lookup": [],
+            "bestFit": []
+          }
+        ],
+        "RelativeTimeFormat": [
+          {
+            "request": [
+              "en-US"
+            ],
+            "lookup": [
+              "en-US"
+            ],
+            "bestFit": [
+              "en-US"
+            ]
+          },
+          {
+            "request": [
+              "en-ZZ"
+            ],
+            "lookup": [
+              "en-ZZ"
+            ],
+            "bestFit": [
+              "en-ZZ"
+            ]
+          },
+          {
+            "request": [
+              "de-DE-u-co-phonebk"
+            ],
+            "lookup": [
+              "de-DE-u-co-phonebk"
+            ],
+            "bestFit": [
+              "de-DE-u-co-phonebk"
+            ]
+          },
+          {
+            "request": [
+              "zh-TW"
+            ],
+            "lookup": [
+              "zh-TW"
+            ],
+            "bestFit": [
+              "zh-TW"
+            ]
+          },
+          {
+            "request": [
+              "zh-Hant-TW"
+            ],
+            "lookup": [
+              "zh-Hant-TW"
+            ],
+            "bestFit": [
+              "zh-Hant-TW"
+            ]
+          },
+          {
+            "request": [
+              "sr-ME"
+            ],
+            "lookup": [
+              "sr-ME"
+            ],
+            "bestFit": [
+              "sr-ME"
+            ]
+          },
+          {
+            "request": [
+              "es-419"
+            ],
+            "lookup": [
+              "es-419"
+            ],
+            "bestFit": [
+              "es-419"
+            ]
+          },
+          {
+            "request": [
+              "pt"
+            ],
+            "lookup": [
+              "pt"
+            ],
+            "bestFit": [
+              "pt"
+            ]
+          },
+          {
+            "request": [
+              "iw"
+            ],
+            "lookup": [
+              "he"
+            ],
+            "bestFit": [
+              "he"
+            ]
+          },
+          {
+            "request": [
+              "in-ID"
+            ],
+            "lookup": [
+              "id-ID"
+            ],
+            "bestFit": [
+              "id-ID"
+            ]
+          },
+          {
+            "request": [
+              "tlh"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "qaa"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "xx"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ja-JP-u-ca-japanese"
+            ],
+            "lookup": [
+              "ja-JP-u-ca-japanese"
+            ],
+            "bestFit": [
+              "ja-JP-u-ca-japanese"
+            ]
+          },
+          {
+            "request": [
+              "en-US",
+              "fr",
+              "xx",
+              "de-AT"
+            ],
+            "lookup": [
+              "en-US",
+              "fr",
+              "de-AT"
+            ],
+            "bestFit": [
+              "en-US",
+              "fr",
+              "de-AT"
+            ]
+          },
+          {
+            "request": [
+              "EN-gb"
+            ],
+            "lookup": [
+              "en-GB"
+            ],
+            "bestFit": [
+              "en-GB"
+            ]
+          },
+          {
+            "request": [
+              "und"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "sgn-US"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "yue-Hant-HK"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ff-Adlm-GN"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ca-ES-valencia"
+            ],
+            "lookup": [
+              "ca-ES-valencia"
+            ],
+            "bestFit": [
+              "ca-ES-valencia"
+            ]
+          },
+          {
+            "request": [
+              "en-US-POSIX"
+            ],
+            "lookup": [
+              "en-US-u-va-posix"
+            ],
+            "bestFit": [
+              "en-US-u-va-posix"
+            ]
+          },
+          {
+            "request": [],
+            "lookup": [],
+            "bestFit": []
+          }
+        ],
+        "Segmenter": [
+          {
+            "request": [
+              "en-US"
+            ],
+            "lookup": [
+              "en-US"
+            ],
+            "bestFit": [
+              "en-US"
+            ]
+          },
+          {
+            "request": [
+              "en-ZZ"
+            ],
+            "lookup": [
+              "en-ZZ"
+            ],
+            "bestFit": [
+              "en-ZZ"
+            ]
+          },
+          {
+            "request": [
+              "de-DE-u-co-phonebk"
+            ],
+            "lookup": [
+              "de-DE-u-co-phonebk"
+            ],
+            "bestFit": [
+              "de-DE-u-co-phonebk"
+            ]
+          },
+          {
+            "request": [
+              "zh-TW"
+            ],
+            "lookup": [
+              "zh-TW"
+            ],
+            "bestFit": [
+              "zh-TW"
+            ]
+          },
+          {
+            "request": [
+              "zh-Hant-TW"
+            ],
+            "lookup": [
+              "zh-Hant-TW"
+            ],
+            "bestFit": [
+              "zh-Hant-TW"
+            ]
+          },
+          {
+            "request": [
+              "sr-ME"
+            ],
+            "lookup": [
+              "sr-ME"
+            ],
+            "bestFit": [
+              "sr-ME"
+            ]
+          },
+          {
+            "request": [
+              "es-419"
+            ],
+            "lookup": [
+              "es-419"
+            ],
+            "bestFit": [
+              "es-419"
+            ]
+          },
+          {
+            "request": [
+              "pt"
+            ],
+            "lookup": [
+              "pt"
+            ],
+            "bestFit": [
+              "pt"
+            ]
+          },
+          {
+            "request": [
+              "iw"
+            ],
+            "lookup": [
+              "he"
+            ],
+            "bestFit": [
+              "he"
+            ]
+          },
+          {
+            "request": [
+              "in-ID"
+            ],
+            "lookup": [
+              "id-ID"
+            ],
+            "bestFit": [
+              "id-ID"
+            ]
+          },
+          {
+            "request": [
+              "tlh"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "qaa"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "xx"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ja-JP-u-ca-japanese"
+            ],
+            "lookup": [
+              "ja-JP-u-ca-japanese"
+            ],
+            "bestFit": [
+              "ja-JP-u-ca-japanese"
+            ]
+          },
+          {
+            "request": [
+              "en-US",
+              "fr",
+              "xx",
+              "de-AT"
+            ],
+            "lookup": [
+              "en-US",
+              "fr",
+              "de-AT"
+            ],
+            "bestFit": [
+              "en-US",
+              "fr",
+              "de-AT"
+            ]
+          },
+          {
+            "request": [
+              "EN-gb"
+            ],
+            "lookup": [
+              "en-GB"
+            ],
+            "bestFit": [
+              "en-GB"
+            ]
+          },
+          {
+            "request": [
+              "und"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "sgn-US"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "yue-Hant-HK"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ff-Adlm-GN"
+            ],
+            "lookup": [],
+            "bestFit": []
+          },
+          {
+            "request": [
+              "ca-ES-valencia"
+            ],
+            "lookup": [
+              "ca-ES-valencia"
+            ],
+            "bestFit": [
+              "ca-ES-valencia"
+            ]
+          },
+          {
+            "request": [
+              "en-US-POSIX"
+            ],
+            "lookup": [
+              "en-US-u-va-posix"
+            ],
+            "bestFit": [
+              "en-US-u-va-posix"
+            ]
+          },
+          {
+            "request": [],
+            "lookup": [],
+            "bestFit": []
+          }
+        ]
+      },
+      "localeOverride": {
+        "note": "Emulation.setLocaleOverride accepts a locale without data: the Intl default locale then reports it, but formatting uses the ICU root locale's data. navigator.language is not changed by this override",
+        "results": [
+          {
+            "locale": "de-AT",
+            "result": "ok",
+            "resolvedLocale": "de-AT",
+            "numberFormatLocale": "de-AT",
+            "fullDate": "Donnerstag, 1. Jänner 1970",
+            "number": "1 234,5",
+            "navigatorLanguage": "en-US"
+          },
+          {
+            "locale": "yue-Hant-HK",
+            "result": "ok",
+            "resolvedLocale": "yue-Hant-HK",
+            "numberFormatLocale": "yue-Hant-HK",
+            "fullDate": "1970 M01 1, Thu",
+            "number": "1,234.5",
+            "navigatorLanguage": "en-US"
+          },
+          {
+            "locale": "xx",
+            "result": "ok",
+            "resolvedLocale": "xx",
+            "numberFormatLocale": "xx",
+            "fullDate": "1970 M01 1, Thu",
+            "number": "1,234.5",
+            "navigatorLanguage": "en-US"
+          },
+          {
+            "locale": "en-US (run setting, for comparison)",
+            "result": "ok",
+            "resolvedLocale": "en-US",
+            "numberFormatLocale": "en-US",
+            "fullDate": "Thursday, January 1, 1970",
+            "number": "1,234.5",
+            "navigatorLanguage": "en-US"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "kind": "probe",
+          "run": "intl-harvest/2026-12-26/windows-11-26300-edge-159",
+          "host": "dev-win11-local"
+        },
+        {
+          "kind": "spec",
+          "url": "https://tc39.es/ecma402/#sec-lookupmatcher",
+          "checked": "2026-12-26"
+        },
+        {
+          "kind": "spec",
+          "url": "https://tc39.es/ecma402/#sec-supportedlocales",
+          "checked": "2026-12-26"
+        }
+      ],
+      "review": "draft"
+    }
+  ]
+}

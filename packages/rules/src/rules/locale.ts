@@ -1,7 +1,9 @@
 // locale: locale, languages and regional settings rules (plans/03 §1.8 and §6).
 
+import type { IntlData, IntlRelease } from '../data.js';
 import { defineRule } from '../engine.js';
 import type { RulesProfile } from '../types.js';
+import { chromiumMajor } from '../util.js';
 
 const INTL = 'research/specs/intl-locale-timezone.json';
 
@@ -98,4 +100,141 @@ export const regionalConsistent = defineRule({
   },
 });
 
-export const localeRules = [languagesAgree, regionalConsistent];
+/**
+ * The measured Intl release whose `what` answers apply to the profile: the release itself (same browser, same major),
+ * or another Chromium-family browser at the same milestone when research shows its ICU data gives that answer the
+ * same way (`sameAsChromium`). Undefined for every other browser and version: no measured data.
+ */
+export function intlReleaseFor(
+  p: RulesProfile,
+  data: IntlData,
+  what: keyof IntlRelease['sameAsChromium'],
+): { readonly release: IntlRelease; readonly measured: boolean } | undefined {
+  const major = chromiumMajor(p);
+  if (major === undefined) return undefined;
+  const own = data.releases.find((r) => r.browser === p.browser.name && r.chromiumMajor === major);
+  if (own) return { release: own, measured: true };
+  const shared = data.releases.find((r) => r.chromiumMajor === major && r.sameAsChromium[what]);
+  return shared ? { release: shared, measured: false } : undefined;
+}
+
+/** The canonical form of a BCP 47 tag (ECMA-402 CanonicalizeUnicodeLocaleId, host ICU), or undefined when invalid. */
+export function canonicalLocale(tag: string): string | undefined {
+  try {
+    return Intl.getCanonicalLocales(tag)[0];
+  } catch {
+    return undefined;
+  }
+}
+
+/** The tag without its Unicode `-u-` extension (ECMA-402 LookupMatcher step 1.b). */
+function withoutUnicodeExtension(tag: string): string {
+  const parts = tag.split('-');
+  const start = parts.findIndex((x, i) => i > 0 && x.toLowerCase() === 'u');
+  if (start < 0) return tag;
+  let end = start + 1;
+  while (end < parts.length && (parts[end] as string).length > 1) end++;
+  return [...parts.slice(0, start), ...parts.slice(end)].join('-');
+}
+
+/**
+ * ECMA-402 BestAvailableLocale: the longest prefix of `tag` (extension removed) in `available`, dropping a singleton
+ * left at the end; undefined when not even the language has data.
+ */
+export function bestAvailableLocale(available: ReadonlySet<string>, tag: string): string | undefined {
+  let candidate = withoutUnicodeExtension(tag);
+  for (;;) {
+    if (available.has(candidate)) return candidate;
+    let pos = candidate.lastIndexOf('-');
+    if (pos < 0) return undefined;
+    if (pos >= 2 && candidate[pos - 2] === '-') pos -= 2;
+    candidate = candidate.slice(0, pos);
+  }
+}
+
+function releaseLabel(p: RulesProfile, r: { release: IntlRelease; measured: boolean }): string {
+  return r.measured
+    ? `${r.release.browser} ${r.release.version} (measured ${r.release.date})`
+    : `${p.browser.name} ${r.release.chromiumMajor} (ICU data identical to ${r.release.browser} ${r.release.version}, measured ${r.release.date})`;
+}
+
+const localeSets = new WeakMap<IntlRelease, ReadonlySet<string>>();
+function localeSet(r: IntlRelease): ReadonlySet<string> {
+  let set = localeSets.get(r);
+  if (!set) {
+    set = new Set(r.locales);
+    localeSets.set(r, set);
+  }
+  return set;
+}
+
+// An error: Intl formats with the longest prefix of the tag that has data. With none, Emulation.setLocaleOverride still
+// takes the tag and Intl reports it as the default locale, but every Intl object and toLocale*String call formats with
+// the ICU root locale's data (research/intl/edge-159/locales.json `localeOverride`), which no real install shows.
+export const supportedByIcu = defineRule({
+  id: 'locale.supported-by-icu',
+  category: 'locale',
+  severity: 'error',
+  title: "The locale, or a prefix of it, is one the browser release's ICU data has (Intl would fall back otherwise)",
+  cites: [
+    'https://tc39.es/ecma402/#sec-lookupmatcher',
+    'https://tc39.es/ecma402/#sec-bestavailablelocale',
+    'research/intl/edge-159/locales.json',
+    'research/intl/edge-159/versions.json',
+  ],
+  appliesTo: (p, ctx) => p.locale !== undefined && intlReleaseFor(p, ctx.data.intl, 'locales') !== undefined,
+  check(p, report, ctx) {
+    const r = intlReleaseFor(p, ctx.data.intl, 'locales');
+    if (!r) return;
+    const locale = p.locale as string;
+    const tag = canonicalLocale(locale);
+    if (tag === undefined) {
+      report.fail('locale', `"${locale}" is not a well-formed BCP 47 language tag (Intl.getCanonicalLocales throws)`);
+      return;
+    }
+    if (bestAvailableLocale(localeSet(r.release), tag) !== undefined) return;
+    const language = tag.split('-')[0] as string;
+    report.fail(
+      'locale',
+      `${releaseLabel(p, r)} has no Intl locale data for "${locale}" or any shorter prefix of it (language "${language}" included): with the locale override, Intl reports "${tag}" but formats with the ICU root locale's data. ${r.release.locales.length} locales have data`,
+    );
+  },
+});
+
+export const zoneInTzdata = defineRule({
+  id: 'locale.zone-in-tzdata',
+  category: 'locale',
+  severity: 'error',
+  title: "The time zone is an identifier the browser release's tzdata knows, spelled as ICU spells it",
+  cites: [
+    'https://tc39.es/ecma402/#sec-isvalidtimezonename',
+    'https://chromedevtools.github.io/devtools-protocol/tot/Emulation/#method-setTimezoneOverride',
+    'research/intl/edge-159/time-zones.json',
+    'research/intl/edge-159/versions.json',
+  ],
+  appliesTo: (p, ctx) => p.timezone !== undefined && intlReleaseFor(p, ctx.data.intl, 'timeZones') !== undefined,
+  check(p, report, ctx) {
+    const r = intlReleaseFor(p, ctx.data.intl, 'timeZones');
+    if (!r) return;
+    const zone = p.timezone as string;
+    if (r.release.timeZones.includes(zone)) return;
+    const lower = zone.toLowerCase();
+    const spelled = r.release.timeZones.find((z) => z.toLowerCase() === lower);
+    if (spelled !== undefined) {
+      // Intl matches identifiers case-insensitively; Emulation.setTimezoneOverride does not (time-zones.json
+      // `timezoneOverride`)
+      report.fail(
+        'timezone',
+        `${releaseLabel(p, r)} spells the zone "${spelled}", not "${zone}": Intl accepts either, but Emulation.setTimezoneOverride rejects any other spelling`,
+        { fix: { timezone: spelled } },
+      );
+      return;
+    }
+    report.fail(
+      'timezone',
+      `"${zone}" is not a time-zone identifier ${releaseLabel(p, r)} accepts (tzdata ${r.release.tzdata}, ${r.release.timeZones.length} identifiers including links)`,
+    );
+  },
+});
+
+export const localeRules = [languagesAgree, regionalConsistent, supportedByIcu, zoneInTzdata];

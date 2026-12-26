@@ -4,6 +4,7 @@ import angleJson from './data/angle.json' with { type: 'json' };
 import cpuJson from './data/cpu.json' with { type: 'json' };
 import deviceMemoryJson from './data/device-memory.json' with { type: 'json' };
 import displayJson from './data/display.json' with { type: 'json' };
+import intlJson from './data/intl.json' with { type: 'json' };
 import netKnobsJson from './data/net-knobs.json' with { type: 'json' };
 import platformJson from './data/platform.json' with { type: 'json' };
 import webgpuTiersJson from './data/webgpu-tiers.json' with { type: 'json' };
@@ -199,6 +200,48 @@ export interface PlatformData {
   readonly releases: Readonly<Record<string, Readonly<Record<string, string>>>>;
 }
 
+/** One encoding of the Encoding Standard table and its labels (research/intl/encoding-labels.json). */
+export interface EncodingEntry {
+  readonly name: string;
+  readonly labels: readonly string[];
+}
+
+/** Intl data measured in one browser release (research/intl/<browser>-<major>/, research/intl/harvest/run.mjs). */
+export interface IntlRelease {
+  /** `edge-159`. */
+  readonly key: string;
+  readonly browser: string;
+  readonly version: string;
+  readonly chromiumMajor: number;
+  readonly date: string;
+  readonly run: string;
+  /** The research directory the release was read from. */
+  readonly source: string;
+  /**
+   * Whether the other Chromium-family browsers at the same milestone share the answer: every ICU item it is read from
+   * is byte-identical in Chromium's own icudtl.dat (research/intl/<release>/versions.json).
+   */
+  readonly sameAsChromium: { readonly locales: boolean; readonly timeZones: boolean };
+  /** tzdata release of the zone identifiers the run probed. */
+  readonly tzdata: string;
+  /** Locales Intl.DateTimeFormat has data for (canonical BCP 47 tags). */
+  readonly locales: readonly string[];
+  /** Time-zone identifiers Intl.DateTimeFormat accepts, spelled as ICU spells them. */
+  readonly timeZones: readonly string[];
+  /** Encoding Standard labels the release's TextDecoder rejects (the replacement encoding's). */
+  readonly textDecoderRejectsStandardLabels: readonly string[];
+}
+
+export interface IntlData {
+  readonly source: readonly string[];
+  readonly encodingLabels: {
+    readonly revision: string;
+    readonly generated: string;
+    readonly encodings: readonly EncodingEntry[];
+  };
+  readonly releases: readonly IntlRelease[];
+}
+
 /** Everything the built-in rules read from research/, as bundled at build time. */
 export interface ResearchData {
   readonly angle: AngleData;
@@ -208,6 +251,7 @@ export interface ResearchData {
   readonly netKnobs: NetKnobsData;
   readonly cpu: CpuData;
   readonly platform: PlatformData;
+  readonly intl: IntlData;
 }
 
 export const researchData: ResearchData = {
@@ -218,4 +262,5 @@ export const researchData: ResearchData = {
   netKnobs: netKnobsJson as NetKnobsData,
   cpu: cpuJson as CpuData,
   platform: platformJson as PlatformData,
+  intl: intlJson as IntlData,
 };

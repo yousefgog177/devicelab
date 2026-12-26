@@ -28,7 +28,7 @@ import { type FetchContext, installFetch } from './fetch.js';
 import { type FrameHost, setFrameHost } from './frames.js';
 import { enableHtmlProcessingInstructions } from './html-pi.js';
 
-import { installIntlDefaults } from './intl.js';
+import { installIntlData, installIntlDefaults } from './intl.js';
 import { evaluateMediaQuery, normalizeMediaQuery } from './media.js';
 import { registerMediaEnvironment } from './media-hook.js';
 import type { LitePlatform, UserAgentDataValues } from './platform.js';
@@ -452,6 +452,7 @@ export function installPlatform(win: Win, p: LitePlatform, url: string, options:
     () => p.intl.locale,
     () => p.intl.timeZone,
   );
+  if (p.intl.data) installIntlData(win, p.intl.data);
   const clock = options.clock;
   const detach = clock?.attach(win);
   installZonedDate(win, {

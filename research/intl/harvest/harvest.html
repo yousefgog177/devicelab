@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devicelab Intl and encoding harvest page</title>
+<!--
+  devicelab Intl and encoding harvest page. run.mjs loads it in a fresh browser profile and calls the functions below
+  over CDP. The page measures only what page script can observe:
+    - Intl.supportedValuesOf for every key ECMA-402 defines;
+    - which locales each Intl constructor has data for. Candidates are generated here, not read from a list: every
+      two- and three-letter language subtag, then language-script, language-region and language-script-region tags
+      built from the script and region codes the browser's own Intl.DisplayNames names. A tag is available to a
+      constructor when `resolvedOptions().locale` with `localeMatcher: "lookup"` gives the tag back unchanged (ECMA-402
+      LookupMatcher returns the longest available prefix, so any other answer means the tag itself has no data);
+    - which time-zone identifiers Intl.DateTimeFormat accepts (candidates passed in by run.mjs), the identifier
+      resolvedOptions reports for each, and the UTC offset of every zone at fixed instants (tzdata-dependent values);
+    - which encoding labels the TextDecoder constructor accepts (candidates passed in by run.mjs) and the encoding
+      name each one gives.
+  Nothing here depends on the machine beyond the browser: run.mjs sets the locale and time-zone overrides first.
+-->
+</head>
+<body>
+<script>
+'use strict';
+
+const AZ = 'abcdefghijklmnopqrstuvwxyz';
+const CTORS = ['Collator', 'DateTimeFormat', 'DisplayNames', 'DurationFormat', 'ListFormat', 'NumberFormat', 'PluralRules',
+  'RelativeTimeFormat', 'Segmenter'];
+const SUPPORTED_VALUES_KEYS = ['calendar', 'collation', 'currency', 'numberingSystem', 'timeZone', 'unit'];
+const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+function options(ctor) {
+  const o = { localeMatcher: 'lookup' };
+  if (ctor === 'DisplayNames') o.type = 'language';
+  return o;
+}
+
+/** Every string of `len` letters from `alphabet`, the first letter optionally upper-cased. */
+function strings(len, upperFirst) {
+  let out = [''];
+  for (let i = 0; i < len; i++) {
+    const next = [];
+    for (const s of out) for (const c of AZ) next.push(s + (i === 0 && upperFirst ? c.toUpperCase() : c));
+    out = next;
+  }
+  return out;
+}
+
+function canonical(tag) {
+  try { return Intl.getCanonicalLocales(tag)[0]; } catch { return null; }
+}
+
+/** The tag a constructor resolves `tag` to with the lookup matcher, or null when the constructor rejects it. */
+function resolved(ctor, tag) {
+  try { return new Intl[ctor](tag, options(ctor)).resolvedOptions().locale; } catch { return null; }
+}
+
+window.harvestSupportedValues = function () {
+  const out = {};
+  for (const key of SUPPORTED_VALUES_KEYS) out[key] = Intl.supportedValuesOf(key);
+  let rejects = null;
+  try { Intl.supportedValuesOf('nonsense'); } catch (e) { rejects = e.constructor.name; }
+  return { values: out, unknownKeyThrows: rejects };
+};
+
+window.harvestSubtags = function () {
+  // Script and region codes the browser has an English display name for (fallback "none" gives undefined otherwise).
+  const scripts = new Intl.DisplayNames('en', { type: 'script', fallback: 'none' });
+  const regions = new Intl.DisplayNames('en', { type: 'region', fallback: 'none' });
+  const scriptCodes = strings(4, true).filter((c) => { try { return scripts.of(c) !== undefined; } catch { return false; } });
+  const digits = [];
+  for (let i = 0; i < 1000; i++) digits.push(String(i).padStart(3, '0'));
+  const regionCodes = [...strings(2, false).map((c) => c.toUpperCase()), ...digits]
+    .filter((c) => { try { return regions.of(c) !== undefined; } catch { return false; } });
+  return { scripts: scriptCodes, regions: regionCodes };
+};
+
+/** Language subtags (two and three letters) each constructor has data for, from supportedLocalesOf in bulk. */
+window.harvestLanguages = function () {
+  const candidates = [...strings(2, false), ...strings(3, false)];
+  const out = {};
+  for (const ctor of CTORS) {
+    if (typeof Intl[ctor] !== 'function') continue;
+    const found = new Set();
+    for (let i = 0; i < candidates.length; i += 2000) {
+      const chunk = candidates.slice(i, i + 2000);
+      let got;
+      try { got = Intl[ctor].supportedLocalesOf(chunk, { localeMatcher: 'lookup' }); }
+      catch { got = chunk.filter((t) => { try { return Intl[ctor].supportedLocalesOf([t], { localeMatcher: 'lookup' }).length > 0; } catch { return false; } }); }
+      for (const t of got) found.add(t);
+    }
+    out[ctor] = [...found].sort(cmp);
+  }
+  return { candidates: candidates.length, languages: out };
+};
+
+/**
+ * Tags with a script, a region or both that `ctor` has data for, for the given base languages. Language-script-region
+ * candidates are built only on language-script tags the constructor has.
+ */
+window.harvestLocales = function (ctor, languages, scripts, regions) {
+  const exact = [];
+  let tried = 0;
+  const test = (tag) => {
+    tried++;
+    const c = canonical(tag);
+    if (c === null) return false;
+    const r = resolved(ctor, c);
+    if (r === c) { exact.push(c); return true; }
+    return false;
+  };
+  for (const lang of languages) {
+    const withScript = [];
+    for (const s of scripts) if (test(`${lang}-${s}`)) withScript.push(`${lang}-${s}`);
+    for (const r of regions) test(`${lang}-${r}`);
+    for (const ls of withScript) for (const r of regions) test(`${ls}-${r}`);
+  }
+  return { tried, tags: [...new Set(exact)].sort(cmp) };
+};
+
+/** supportedLocalesOf answers for a fixed list of requests, with both matchers, for comparison with lite. */
+window.harvestMatcherVectors = function (requests) {
+  const out = {};
+  for (const ctor of CTORS) {
+    if (typeof Intl[ctor] !== 'function') continue;
+    out[ctor] = requests.map((req) => {
+      const row = { request: req };
+      for (const m of ['lookup', 'best fit']) {
+        try { row[m === 'lookup' ? 'lookup' : 'bestFit'] = Intl[ctor].supportedLocalesOf(req, { localeMatcher: m }); }
+        catch (e) { row[m === 'lookup' ? 'lookup' : 'bestFit'] = { throws: e.constructor.name }; }
+      }
+      return row;
+    });
+  }
+  return out;
+};
+
+window.harvestDefaults = function () {
+  const o = new Intl.DateTimeFormat().resolvedOptions();
+  const n = new Intl.NumberFormat().resolvedOptions();
+  return { locale: o.locale, calendar: o.calendar, numberingSystem: o.numberingSystem, numberFormatLocale: n.locale };
+};
+
+/** Each candidate zone: accepted by Intl.DateTimeFormat, and the identifier resolvedOptions reports. */
+window.harvestZones = function (candidates, instants) {
+  const accepted = {};
+  const rejected = [];
+  for (const z of candidates) {
+    try { accepted[z] = new Intl.DateTimeFormat('en-US', { timeZone: z }).resolvedOptions().timeZone; }
+    catch { rejected.push(z); }
+  }
+  // UTC offsets of every zone supportedValuesOf lists, at fixed instants: values that change with tzdata releases
+  const offsets = {};
+  for (const z of Intl.supportedValuesOf('timeZone')) {
+    const f = new Intl.DateTimeFormat('en-US', { timeZone: z, timeZoneName: 'longOffset' });
+    offsets[z] = instants.map((t) => f.formatToParts(new Date(t)).find((p) => p.type === 'timeZoneName').value);
+  }
+  // Identifier matching is ASCII case-insensitive (ECMA-402 IsValidTimeZoneName); check on a few
+  const caseVectors = ['america/new_york', 'EUROPE/KYIV', 'utc', 'Etc/gmt+5'].map((z) => {
+    try { return { request: z, resolved: new Intl.DateTimeFormat('en-US', { timeZone: z }).resolvedOptions().timeZone }; }
+    catch (e) { return { request: z, throws: e.constructor.name }; }
+  });
+  return { accepted, rejected, offsets, caseVectors };
+};
+
+/** Each candidate label: the encoding TextDecoder gives for it, or the error it throws. */
+window.harvestEncodings = function (candidates) {
+  const accepted = {};
+  const rejected = {};
+  for (const label of candidates) {
+    try { accepted[label] = new TextDecoder(label).encoding; }
+    catch (e) { rejected[label] = e.constructor.name; }
+  }
+  // Label matching trims ASCII whitespace and is ASCII case-insensitive (Encoding Standard "get an encoding")
+  const variants = { upperCase: 0, padded: 0, mismatches: [] };
+  for (const [label, name] of Object.entries(accepted)) {
+    let up = null, pad = null;
+    try { up = new TextDecoder(label.toUpperCase()).encoding; } catch { /* rejected */ }
+    try { pad = new TextDecoder(`\t ${label}\n\f\r`).encoding; } catch { /* rejected */ }
+    if (up === name) variants.upperCase++; else variants.mismatches.push({ label, variant: 'upper-case', got: up });
+    if (pad === name) variants.padded++; else variants.mismatches.push({ label, variant: 'padded', got: pad });
+  }
+  return { accepted, rejected, variants };
+};
+
+window.harvestReady = true;
+</script>
+</body>
+</html>

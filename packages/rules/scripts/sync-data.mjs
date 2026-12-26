@@ -37,6 +37,9 @@ export const inputs = {
   keyboardLayouts: 'research/os/keyboard-layouts.json',
   uaCh: 'research/browsers/ua-ch.json',
   pins: 'research/pins.json',
+  encodingLabels: 'research/intl/encoding-labels.json',
+  /** Measured Intl data per browser release (research/intl/harvest/run.mjs), one directory per release. */
+  intlReleases: ['research/intl/edge-159'],
 };
 
 function readResearch(rel) {
@@ -616,6 +619,67 @@ function buildPlatform() {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
+// Intl locales, time zones and encoding labels (locale.supported-by-icu, locale.zone-in-tzdata,
+// settings.encoding-label)
+
+function buildIntl() {
+  const table = readResearch(inputs.encodingLabels);
+  const encodings = table.records.map((r) => ({ name: r.name, labels: r.labels }));
+  const labels = encodings.flatMap((e) => e.labels);
+  if (new Set(labels).size !== labels.length) fail('encoding-labels.json: a label belongs to two encodings');
+  if (!encodings.some((e) => e.name === 'replacement')) fail('encoding-labels.json has no replacement encoding');
+
+  const releases = inputs.intlReleases.map((dir) => {
+    const one = (file, kind) => {
+      const doc = readResearch(`${dir}/${file}`);
+      const r = doc.records?.[0];
+      if (doc.records?.length !== 1 || r.kind !== kind) fail(`${dir}/${file}: expected one ${kind} record`);
+      if (r.provenance !== 'measured') fail(`${dir}/${file}: provenance is ${r.provenance}, not measured`);
+      return r;
+    };
+    const locales = one('locales.json', 'intl-available-locales');
+    const zones = one('time-zones.json', 'intl-time-zones');
+    const versions = one('versions.json', 'intl-versions');
+    const decoder = one('encodings.json', 'text-decoder-labels');
+    const major = Number(locales.browser.version.split('.')[0]);
+    for (const r of [zones, versions, decoder]) {
+      if (r.browser.version !== locales.browser.version) fail(`${dir}: records from different browser versions`);
+    }
+    const dtf = locales.locales.DateTimeFormat;
+    if (!Array.isArray(dtf) || dtf.length === 0) fail(`${dir}/locales.json has no DateTimeFormat locales`);
+    return {
+      key: `${locales.browser.name}-${major}`,
+      browser: locales.browser.name,
+      version: locales.browser.version,
+      chromiumMajor: major,
+      date: locales.date,
+      run: locales.run,
+      source: dir,
+      // Which answers the other Chromium-family browsers at this milestone share: true where every ICU item the
+      // answer reads is byte-identical in Chromium's own icudtl.dat (versions.json icuDataFile)
+      sameAsChromium: {
+        locales:
+          versions.icuDataFile.identical ||
+          versions.icuDataFile.comparedWithChromium?.sameAsChromium?.['locales.DateTimeFormat'] === true,
+        timeZones:
+          versions.icuDataFile.identical ||
+          versions.icuDataFile.comparedWithChromium?.sameAsChromium?.timeZones === true,
+      },
+      tzdata: versions.tzdata.candidateRelease,
+      locales: dtf,
+      timeZones: zones.accepted,
+      textDecoderRejectsStandardLabels: decoder.agreesWithStandard.standardLabelsRejected,
+    };
+  });
+
+  return {
+    source: [inputs.encodingLabels, ...inputs.intlReleases],
+    encodingLabels: { revision: table.revision, generated: table.generated, encodings },
+    releases,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
 
 export function buildAll() {
   return {
@@ -626,6 +690,7 @@ export function buildAll() {
     'net-knobs.json': buildNetKnobs(),
     'cpu.json': buildCpu(),
     'platform.json': buildPlatform(),
+    'intl.json': buildIntl(),
   };
 }
 

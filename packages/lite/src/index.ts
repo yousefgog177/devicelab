@@ -50,7 +50,8 @@ export {
   type LiveWindow,
   type WindowState,
 } from './install.js';
-export { installIntlDefaults } from './intl.js';
+export { installIntlData, installIntlDefaults } from './intl.js';
+export { bestAvailableLocale, intlDataFor, type LiteIntlData } from './intl-data.js';
 export { evaluateMediaQuery, type MediaEnvironment, normalizeMediaQuery } from './media.js';
 export { mediaHookActive } from './media-hook.js';
 export type { ConsoleMessage, GotoOptions, LitePage, LiteResponse, OpenRequest } from './page.js';

@@ -1,0 +1,131 @@
+{
+  "collector": "intl-harvest",
+  "revision": "0.1.0",
+  "generated": "2026-12-26",
+  "records": [
+    {
+      "run": "intl-harvest/2026-12-26/windows-11-26300-edge-159",
+      "provenance": "measured",
+      "date": "2026-12-26",
+      "host": {
+        "id": "dev-win11-local",
+        "referenceHost": false,
+        "os": "windows-11-26300",
+        "osBuild": "26300.10251",
+        "displayVersion": "26H2"
+      },
+      "browser": {
+        "name": "edge",
+        "version": "159.0.4402.78",
+        "engine": "chromium",
+        "mode": "headless=new"
+      },
+      "conditions": {
+        "userDataDir": "fresh temporary directory, removed after the run",
+        "overrides": "Emulation.setLocaleOverride en-US, Emulation.setTimezoneOverride UTC (set before the page loads)",
+        "page": "research/intl/harvest/harvest.html",
+        "runner": "research/intl/harvest/run.mjs 0.1.0"
+      },
+      "kind": "intl-versions",
+      "note": "Page script cannot read the ICU, CLDR or tzdata version. The evidence: the ICU data file the browser ships, and whether the browser accepts exactly the zone identifiers of the tzdata release research names",
+      "icuDataFile": {
+        "file": "icudtl.dat in the browser version directory next to the executable",
+        "gitBlobId": "26b1c907596472c559b10ee6a2afdc125e68af95",
+        "chromiumCommonIcudtlBlobId": "fc14d76d561f670b8b2f0556e57e880c85d3e219",
+        "chromiumIcuRevision": "d3c612f4414600bd06a68db89944df130b5bc248",
+        "identical": false,
+        "comparedWithChromium": {
+          "method": "items of the ICU common data file (udata table of contents) compared byte for byte with Chromium third_party/icu common/icudtl.dat at the pinned ICU revision",
+          "items": {
+            "chromium": 2347,
+            "browser": 2633,
+            "onlyBrowserByDirectory": {
+              "coll": 33,
+              "curr": 68,
+              "region": 57,
+              "unit": 65,
+              "zone": 63
+            },
+            "onlyChromium": []
+          },
+          "indexes": {
+            "brkitr/res_index.res": "identical",
+            "coll/res_index.res": "differs",
+            "curr/res_index.res": "differs",
+            "lang/res_index.res": "identical",
+            "rbnf/res_index.res": "identical",
+            "region/res_index.res": "differs",
+            "res_index.res": "identical",
+            "unit/res_index.res": "differs",
+            "zone/res_index.res": "differs"
+          },
+          "itemsUsed": {
+            "brkitr/res_index.res": "identical",
+            "coll/res_index.res": "differs",
+            "metaZones.res": "identical",
+            "numberingSystems.res": "identical",
+            "plurals.res": "identical",
+            "res_index.res": "identical",
+            "supplementalData.res": "identical",
+            "timezoneTypes.res": "identical",
+            "units.res": "identical",
+            "zoneinfo64.res": "identical"
+          },
+          "sameAsChromium": {
+            "locales.DateTimeFormat": true,
+            "locales.DisplayNames": true,
+            "locales.DurationFormat": true,
+            "locales.ListFormat": true,
+            "locales.NumberFormat": true,
+            "locales.RelativeTimeFormat": true,
+            "locales.PluralRules": true,
+            "locales.Segmenter": true,
+            "locales.Collator": false,
+            "supportedValuesOf.calendar": true,
+            "supportedValuesOf.currency": true,
+            "supportedValuesOf.numberingSystem": true,
+            "supportedValuesOf.unit": true,
+            "supportedValuesOf.timeZone": true,
+            "supportedValuesOf.collation": false,
+            "timeZones": true
+          },
+          "note": "sameAsChromium is true when every ICU item the answer is read from is byte-identical in Chromium's file; it is a statement about the data files, not a measurement in Chrome"
+        }
+      },
+      "researchVersions": {
+        "icu": "78.2.0.0",
+        "cldr": "48",
+        "tzdata": "2026f",
+        "record": "research/os/icu-versions.json"
+      },
+      "tzdata": {
+        "candidateRelease": "2026f",
+        "candidateIdentifiers": 639,
+        "notAccepted": [
+          "Etc/Unknown"
+        ],
+        "consistent": false
+      },
+      "sources": [
+        {
+          "kind": "probe",
+          "run": "intl-harvest/2026-12-26/windows-11-26300-edge-159",
+          "host": "dev-win11-local"
+        },
+        {
+          "kind": "source",
+          "repo": "chromium.googlesource.com/chromium/deps/icu",
+          "path": "common/icudtl.dat",
+          "revision": "d3c612f4414600bd06a68db89944df130b5bc248",
+          "checked": "2026-12-26"
+        },
+        {
+          "kind": "dataset",
+          "name": "research/os/icu-versions.json",
+          "retrieved": "2026-12-20"
+        }
+      ],
+      "review": "draft"
+    }
+  ]
+}
